@@ -133,3 +133,11 @@ Origine : architecture · dropped
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Doublon, et dépassée par la réorientation (prd#d12, prd#d13) : elle ne visait que le super agent et proposait des SDK et un proxy ; le choix du harnais réutilisé est porté par architecture#q24.
+
+Origine : architecture · dropped
+- **q17** · 2026-10-20 · dropped · Quelle décision d'accès faut-il avant un déploiement partagé ? adr-024 laisse la première livraison sans authentification, pour un usage local ou d'une seule équipe ; le PRD ne dit pas si agf-studio tourne dans le réseau de l'entreprise (prd#q11), et la contrainte ck:7-securite#7-6-oidc-oauth2@6630f5f impose Authorization Code avec PKCE dès qu'il y a un OIDC.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Tranchée par adr-041 (connexion GitHub OAuth avec les comptes gérés de l'entreprise, appartenance à l'organisation, habilitation par trigramme) et adr-045 (un seul trigramme au MVP) ; la conformité PKCE reste dans architecture#q25. Le script ne permet pas de répondre à une question de l'architecture par une ADR, d'où l'abandon avec renvoi.

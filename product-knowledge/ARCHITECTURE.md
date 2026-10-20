@@ -10,7 +10,8 @@ template_version: 4
 ## Paradigme
 
 Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` pour le découpage en couches, `[hypothèse]` pour les adapters du vault, qui n'existent pas encore.
-Le produit est en lecture seule et ne garde aucun état : le vault est la seule source (`adr-027`).
+Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner les agents de la méthode par le Copilot SDK (`adr-039`) et n'écrit dans le vault que par les skills d'agf-method que ces agents exécutent (`adr-042`) ; le vault reste la seule source des artefacts.
+Les accès externes nouveaux passent par cinq ports : runtime d'agents, espace git, secrets, identité, mesure d'usage (`adr-037`).
 Deux parties construites séparément (back end, front end) ne se rencontrent que par l'API HTTP du back end (voir « Contrats »).
 Seule la règle « le domaine n'importe ni Spring, ni JPA, ni servlet » est vérifiée par un test d'architecture (`bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java`, `architecture#q1`).
 
@@ -40,7 +41,8 @@ La contrainte `ck:4-bases-de-donnees-offre-de-service` ne s'applique plus : le p
 ## Décisions
 
 `adr-001` à `adr-012` décrivent la chaîne de preuve de BMAD-IHM et ne sont pas réécrites ; le script n'envoie pas un adr remplacé à l'historique et le gabarit n'a pas de marque sur le bloc : la décision qui remplace dit `Remplace`, et la liste ci-dessous fait foi.
-Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-026` par `adr-036` ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
+Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-026` par `adr-036` ; `adr-017` par `adr-042` ; `adr-024` par `adr-041` ; `adr-027` par `adr-038` ; `adr-030` par `adr-044` ; `adr-033` par `adr-043` ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
+`adr-037` à `adr-045` installent la plateforme agentique (`prd#d12`).
 `adr-032` est une exception au standard d'entreprise ; `adr-033` complète `adr-018` et `adr-024` sans les remplacer.
 
 ```mermaid
@@ -571,13 +573,37 @@ flowchart LR
 - **Remplace :** adr-033
 - **Pas encore respectée par :** bmad-ihm n'a ni image de conteneur pour EKS ni volume persistant prévu.
 
+### adr-044 · Un clone du vault par espace, un worktree et une branche poussée dans GitLab par conversation, fusion par le bot sur « OK »
+
+- **Type :** decision
+- **Porte sur :** cap-super-agent, cap-administration
+- **Empêche :** Deux conversations qui écrivent dans le même dossier, une fusion concurrente sur la branche principale, ou le travail d'une conversation abandonnée perdu avec le volume.
+- **Règle :** Chaque espace a un clone de son vault sur le volume ; chaque conversation travaille dans son propre worktree, sur une branche agf-studio/conv-<id> poussée dans GitLab à chaque écriture d'un agent, avec le jeton du vault ; au clic sur « OK », le bot fusionne la branche dans la branche principale, une fusion à la fois par espace, puis supprime la branche ; un conflit que l'agent ne résout pas bloque la fusion ; une branche abandonnée est supprimée à la fin de sa rétention (jrn-013#q1) ; les repositories de code ne sont jamais écrits, leur jeton est en lecture seule ; le volume n'est qu'un cache, recréé depuis GitLab.
+- **Pourquoi :** Décisions du product owner d'agf-studio [déclaré] : prd#d30 (branche par conversation, fusion par le bot), cap-super-agent#d4 (relecture et « OK »), recommandation de pousser les branches confirmée le 2026-10-20. Remplace adr-030 : agf-studio écrit désormais dans le vault. Droit de fusion du jeton et ordre des fusions à prouver (architecture#q27).
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** adr-030
+- **Pas encore respectée par :** bmad-ihm lit git en lecture seule par JGit (adr-019) et n'écrit rien.
+
+### adr-045 · Un seul trigramme sur le serveur au MVP ; un pod et un volume par espace avant le deuxième trigramme
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un agent d'un trigramme qui lit le vault, le code ou les jetons d'un autre trigramme sur le volume ou dans le pod partagés.
+- **Règle :** Au MVP, le serveur ne porte qu'un espace, celui d'agf-studio (prd#d16) ; chaque session d'agent reçoit le seul worktree de sa conversation comme dossier de travail, et les règles de permission du Copilot SDK refusent tout accès hors de ce dossier ; aucun deuxième trigramme n'est ouvert sur le serveur avant que chaque espace ait son propre pod d'agents, avec son propre volume et ses seuls jetons, le back end principal n'orchestrant que les sessions.
+- **Pourquoi :** Les agents ont des outils de fichiers et de commandes, et tous les processus Copilot CLI d'un même pod partagent l'utilisateur système : un dossier par espace ne sépare pas les trigrammes. Principe du moindre privilège de l'entreprise [document] (ck:7-securite#7-1-architecture-reseau/principe-du-moindre-privilege@49c6674). Séparation en deux temps confirmée par le product owner d'agf-studio [déclaré] (2026-10-20). Écarté : un pod par conversation, trop lourd pour le gain.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** Aucun pod d'agents par espace n'est prévu dans bmad-ihm.
+
 ## Conventions
 
 | Sujet | Convention |
 |---|---|
-| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`req-014`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-033`, `architecture#q19`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
-| Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[hypothèse]` d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-026`). La date d'une entrée reste `AAAA-MM-JJ` comme la méthode l'écrit ; celle de git garde le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
-| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Aucune mutation : seules les lectures et l'action « actualiser », qui force le recalcul (`adr-027`, `architecture#q22`). Un script d'agf-method échoue ou dépasse son délai : l'API le dit pour la partie concernée, jamais les artefacts d'un autre vault (`req-028#ac5`, `adr-033`). Aucun secret dans la configuration commitée ; les dossiers des vaults sont une propriété du back end `[hypothèse]`. |
+| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`req-014`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-043`, `architecture#q19`). Une branche de conversation s'appelle `agf-studio/conv-<id>` (`adr-044`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
+| Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[hypothèse]` d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-036`). La date d'une entrée reste `AAAA-MM-JJ` comme la méthode l'écrit ; celle de git garde le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
+| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Le vault ne change que par les skills d'agf-method exécutés par les agents, puis par la fusion du bot sur « OK » (`adr-042`, `adr-044`) ; l'état de la plateforme ne change que dans ses trois agrégats MongoDB (`adr-038`). Un script d'agf-method échoue ou dépasse son délai : l'API le dit pour la partie concernée, jamais les artefacts d'un autre vault (`req-028#ac5`, `adr-043`). Aucun secret dans la configuration commitée ; jetons GitLab chiffrés, jamais renvoyés ni journalisés (`adr-040`) ; jeton GitHub en mémoire de session (`adr-041`). |
 
 ## Contrats
 
@@ -618,7 +644,9 @@ Versions lues dans les fichiers de build du code (`bmad-ihm:backend/pom.xml`, `b
 | Spring Boot | 3.5.3 (exception `adr-032`) |
 | JGit | 6.10.0 ; suivi des renommages : non vérifié, à vérifier dans le jar à la première story de l'historique (le jar n'est pas dans le cache Maven local) |
 | Bibliothèque de diff mot à mot | `io.github.java-diff-utils:java-diff-utils`, version à vérifier `[hypothèse]` |
-| Caffeine | version gérée par Spring Boot 3.5.3 (cache, `adr-027`) |
+| Caffeine | version gérée par Spring Boot 3.5.3 ; à revoir, le cache d'`adr-027` étant remplacé par `adr-038` `[hypothèse]` |
+| Copilot SDK Java | disponibilité générale depuis le 2026-06-02 (Maven, Gradle) ; version à fixer à la première story (`adr-039`) |
+| MongoDB, Spring Data MongoDB | versions à fixer avec l'équipe ABD (`adr-038`, `architecture#q29`) |
 | ArchUnit | 1.4.1 |
 | Maven (image de build) | 3.9 |
 | Angular, Angular CDK | 20.3, 20.2 (exception `adr-032`) ; Angular Material 20.2 jusqu'à son retrait (`adr-025`) |
@@ -633,24 +661,27 @@ La bibliothèque de graphe est une question datée (`architecture#q21`).
 
 | Repository | Rôle | Contenu |
 |---|---|---|
-| `bmad-ihm` | back end et front end (mono-repository) | Le back end Spring Boot, le front Angular, le fichier OpenAPI prévu (`adr-026`) et, tant qu'ils ne sont pas retirés, le code de la chaîne de preuve de BMAD-IHM, ses migrations et son infrastructure (`adr-027`) ; le repository garde son nom. |
+| `bmad-ihm` | back end et front end (mono-repository) | Le back end Spring Boot, le front Angular, le fichier OpenAPI prévu (`adr-036`) et, tant qu'ils ne sont pas retirés, le code de la chaîne de preuve de BMAD-IHM, ses migrations et son infrastructure (`adr-038`) ; le repository garde son nom. |
 
 ## Structure et déploiement
 
 ```mermaid
 flowchart TB
-  nav["Navigateur"] --> web["Front Angular"]
-  web -->|"/api"| be["Back end Spring Boot, 127.0.0.1"]
-  be -->|"uv run, processus bornés"| scripts["Scripts d'agf-method du vault"]
-  be -->|"JGit, lecture"| git[("Vault : dossier local")]
-  scripts --> git
-  be --> cache["Cache en mémoire, clé HEAD + dossier de travail"]
+  nav["Navigateur"] --> web["Front Angular (CloudFront)"]
+  nav -->|"OAuth, SSO de l'entreprise"| gh["GitHub (comptes gérés)"]
+  web -->|"/api"| be["Back end Spring Boot (EKS, un pod au MVP)"]
+  be -->|"Copilot SDK Java, une session par conversation"| cli["Copilot CLI"]
+  cli -->|"skills d'agf-method"| wt["Worktree de la conversation"]
+  be -->|"uv run, processus bornés"| scripts["Scripts d'agf-method"]
+  be --> mongo[("MongoDB : espaces, conversations, usage")]
+  wt --- vol[("Volume persistant : clones par espace, simple cache")]
+  be -->|"jetons de l'espace : vault en écriture, code en lecture"| gl["GitLab"]
+  vol -.->|"branches agf-studio/conv-id poussées"| gl
 ```
 
-Exécution locale `[hypothèse]` : `ng serve` pour le front (proxy de `/api` vers le port 8080, `bmad-ihm:frontend/proxy.conf.json`, dont les routes `/oauth2` et `/login` tombent avec `adr-024`) et le jar Spring Boot pour le back end, avec une propriété qui liste les dossiers des vaults, Java 21, Node 22 et `uv` avec Python présents sur la machine.
-Le back end hérité ne démarre pas sans variables d'annuaire `[observé]` (`bmad-ihm:backend/src/main/resources/application.yml`) : elles tombent avec `adr-024`.
-L'image d'exécution héritée est `cgr.dev/chainguard/jre:openjdk-21-dev`, qui a un shell busybox et `wget` et pas de Python `[observé]` (`bmad-ihm:backend/Dockerfile`) : `adr-018` impose Python et `uv`, donc une image avec Python et `uv` est à construire avant tout déploiement partagé (`architecture#q17`).
-Aucun environnement, aucune infrastructure et aucune supervision ne sont décidés pour la première livraison, qui tourne en local (voir « Reporté »).
+Le même conteneur tourne en local et sur EKS (`adr-043`) ; au MVP, un seul trigramme sur le serveur, et un pod et un volume par espace avant le deuxième (`adr-045`).
+L'image d'exécution héritée est `cgr.dev/chainguard/jre:openjdk-21-dev`, qui a un shell busybox et `wget` et pas de Python `[observé]` (`bmad-ihm:backend/Dockerfile`) : `adr-018` impose Python et `uv`, et `adr-039` Copilot CLI, donc une image avec Python, `uv` et Copilot CLI est à construire.
+Les pratiques EKS et CloudFront de l'entreprise sont à obtenir (`architecture#q28`) ; un déploiement partagé attend la revue de l'exception `adr-032`.
 
 ## Carte capabilities → architecture
 
@@ -659,22 +690,23 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 
 | Capability ou zone | Vit dans | Régie par |
 |---|---|---|
-| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` | `adr-024`, `adr-033` |
-| `cap-administration` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` | `adr-027`, `adr-018`, `adr-033` |
-| `cap-consultation` (liste, page, aperçu) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-035`, `adr-025`, `adr-026`, `adr-027` |
+| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` et un adapter d'IdentityPort | `adr-041`, `adr-043` |
+| `cap-administration` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/` (agrégat espace) | `adr-038`, `adr-040`, `adr-044`, `adr-045`, `adr-018` |
+| `cap-consultation` (liste, page, aperçu) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-035`, `adr-025`, `adr-036` |
 | `cap-navigation` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-031`, `adr-025` |
-| `cap-historique` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/` | `adr-019`, `adr-034`, `adr-030` |
-| `cap-super-agent` | aucune : hors de la première livraison | `architecture#q16` |
-| `cap-nfr` | transverse | conventions, `adr-013`, `adr-027`, `adr-024`, `adr-032`, `adr-033` |
+| `cap-historique` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/` | `adr-019`, `adr-034` |
+| `cap-super-agent` | un adapter d'AgentRuntimePort et de SpaceRepositoryGitPort (agrégat conversation) | `adr-039`, `adr-042`, `adr-044`, `adr-045` |
+| `cap-mesure-usage` | un adapter d'UsageEventPort | `adr-038` |
+| `cap-nfr` | transverse | conventions, `adr-013`, `adr-032`, `adr-037`, `adr-043` |
 
 ## Reporté
 
-- La discussion avec le super agent : hors de la première feature (`prd#d7`) ; à décider quand le runtime est tranché (`architecture#q16`).
-- L'authentification et les rôles : inutiles en local ; à décider avant tout déploiement partagé (`architecture#q17`).
-- La recherche à grande échelle : la liste se filtre sur le cache dans le back end (`?type=`, `?status=`) ; à décider au-delà de quelques milliers d'artefacts `[hypothèse]`.
-- Le clone persistant d'un vault distant par le produit, et l'authentification d'un remote privé : la première livraison lit un dossier local qui existe déjà (`adr-027`) ; à décider quand un vault n'est pas sur la machine du back end.
+- Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`) ; à décider après le MVP.
+- La délégation GitLab par utilisateur : à décider quand l'outil s'ouvre au-delà du premier cercle (`prd#d30`).
+- HashiCorp Vault pour les jetons : à décider si la sécurité le demande (`adr-040`).
+- Plusieurs exemplaires du back end : un seul au MVP, le volume persistant ne s'attachant qu'à un pod (`adr-043`, `adr-045`).
+- La recherche à grande échelle : la liste se filtre dans le back end (`?type=`, `?status=`) ; à décider au-delà de quelques milliers d'artefacts `[hypothèse]`.
 - La supervision, les traces et les logs : à décider avec le déploiement partagé.
-- Un cache externe : inutile pour un vault lu par une équipe ; à décider si plusieurs instances du back end le partagent.
 
 ## Questions ouvertes
 
@@ -684,11 +716,6 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q15** · 2026-10-20 · open · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-019 montre le nom de git tel quel en attendant la réponse [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q17** · 2026-10-20 · open · Quelle décision d'accès faut-il avant un déploiement partagé ? adr-024 laisse la première livraison sans authentification, pour un usage local ou d'une seule équipe ; le PRD ne dit pas si agf-studio tourne dans le réseau de l'entreprise (prd#q11), et la contrainte ck:7-securite#7-6-oidc-oauth2@6630f5f impose Authorization Code avec PKCE dès qu'il y a un OIDC.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
