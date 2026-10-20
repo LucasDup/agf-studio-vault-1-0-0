@@ -2,7 +2,7 @@
 id: ftr-005
 type: feature
 title: Lire un artefact du vault de son produit, avec ses liens et son historique
-status: draft
+status: validated
 template_version: 4
 kpis: []
 depends_on: []
@@ -115,3 +115,6 @@ Un fichier OpenAPI par contrat, dans le dossier `contracts/` de la feature, sour
 - **d4** · 2026-10-20 · Le contrat des routes que ftr-005 crée (vaults, artifact-list, artifact, artifact-links, artifact-history) est le fichier OpenAPI de adr-026, bmad-ihm:contracts/openapi.yaml, écrit avant les controllers ; la feature ne décrit pas ses routes dans un dossier contracts/.
   - Raison : adr-026 fixe le fichier OpenAPI comme seul endroit où la forme d'une route se lit ; il n'existe pas encore, son chemin est une [hypothèse]. Les lignes du tableau le nomment, ce que l'outil de contrôle lit comme un fichier absent du dossier contracts/ de la feature (voir le rapport).
   - Décidé par : exécution headless
+- **d5** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
