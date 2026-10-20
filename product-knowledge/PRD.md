@@ -1,7 +1,7 @@
 ---
 type: prd
 title: "agf-studio"
-status: draft
+status: active
 template_version: 2
 ---
 
@@ -67,16 +67,12 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 - La chaîne de preuve de BMAD-IHM : journal chaîné et archivé, export forensique, validation à quatre yeux, demandes de modification `[déclaré]` (Cadrage d'agf-studio, décision 3).
 - Éditer le markdown à la main dans le produit : ce sont les agents qui écrivent les artefacts `[document]` (`inbox/prd-suggestion.md`, section Non-goals ; product owner d'agf-studio, 2026-10-20).
 - Construire un harnais d'agents : agf-studio en réutilise un existant et n'en abstrait que le terminal `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-- Lire des artefacts BMAD : seul le vault agf-method est lu `[hypothèse]`.
+- Lire des artefacts BMAD : agf-studio ne sert que des espaces agf-method `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - Intégrer Jira ou gérer des tickets d'un outil de suivi `[document]` (`inbox/prd-suggestion.md`, section Non-goals).
 
 ## Décisions
 
-- **d2** · 2026-10-20 · Le produit est réorienté : BMAD-IHM, surcouche de gouvernance pour une banque régulée, devient agf-studio, application de lecture d'un vault agf-method pour les product owners et les business analysts, dans le même vault et le même produit.
-  - Raison : Décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md) : le PRD est réécrit, l'ancien brief et l'ancien PRD BMAD restent cités comme documents d'origine du code, et le verdict de revue du PRD de BMAD-IHM (prd#d1) ne porte plus sur la direction du produit.
-  - Remplace : prd#d1
-  - Décidé par : exécution headless
-_4 décisions remplacées, voir l'historique._
+_8 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -86,9 +82,6 @@ _4 décisions remplacées, voir l'historique._
   - Décidé par : exécution headless
 - **d6** · 2026-10-20 · Le design system « Agentic Factory » est utilisé à titre exceptionnel pour agf-studio, à la place du design system de l'entreprise (Propulsion) que ck:6-developpement-frontend-angular déclare obligatoire ; l'exception répond à design#q1, que l'UX designer doit confirmer dans le design.
   - Raison : Décision 8 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : l'exception est actée par le product owner le 2026-10-20 ; la copie du design system est dans inbox/design-system-agentic-factory.md. Ce qu'on abandonne : la conformité au design system imposé de l'entreprise.
-  - Décidé par : exécution headless
-- **d8** · 2026-10-20 · Revue critique du PRD d'agf-studio en l'état draft : verdict bon, aucun constat critique ni élevé ; le PRD tient comme base de travail, avec six questions ouvertes non bloquantes et trois tags [hypothèse].
-  - Raison : Checklist du PRD parcourue puis revue critique, exécutées l'une après l'autre en exécution headless. Constats moyens : l'exclusion de l'édition à la main s'appuie sur un brouillon écrit pour un autre kit ; la finalité et le périmètre décrivent des affichages, à la limite du haut niveau ; l'absence de graphe et de chat dans le code ne se lit que dans les routes. Les hypothèses sur les artefacts BMAD et les rôles lecteurs sont reportées en prd#q12 et prd#q13.
   - Décidé par : exécution headless
 - **d9** · 2026-10-20 · Le produit s'appelle agf-studio.
   - Raison : Décision 2 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : nom choisi après un brainstorming de noms (la lecture d'un corpus, la trame des liens, l'orientation, la lumière sur le vault) ; la forme « agf- suivi d'un mot » suit les repositories de la factory (agf-method, agf-builder, agf-tester, agf-orchestrator). Cette entrée remplace prd#d3 pour en retirer un texte entre chevrons que le contrôle de gate lit comme un texte à remplacer.
@@ -115,27 +108,59 @@ _4 décisions remplacées, voir l'historique._
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q8 : le succès est que les utilisateurs se retrouvent sans effort et gagnent du temps en travaillant avec la méthode dans agf-studio ; le KPI mesure directement que ce travail quitte VS Code.
   - Alternatives écartées : Le temps pour répondre à une question sur le produit, mesuré en sessions chronométrées : écarté pour l'instant, jugé insuffisant (prd#q14).
   - Décidé par : product owner d'agf-studio
+- **d16** · 2026-10-20 · Le premier espace ouvert dans agf-studio est celui d'agf-studio lui-même : l'équipe travaille son propre produit dans la plateforme.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q9.
+  - Alternatives écartées : Un produit pilote d'une autre équipe : non retenu pour le premier espace.
+  - Décidé par : product owner d'agf-studio
+- **d18** · 2026-10-20 · agf-studio ne sert que des espaces agf-method : il ne lit aucun artefact BMAD, et le code hérité de BMAD-IHM qui les lit est abandonné.
+  - Raison : Confirmation du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q12 : la plateforme fait tourner les agents d'agf-method, elle n'a donc de sens que pour ses vaults.
+  - Alternatives écartées : Garder la lecture des artefacts BMAD hérités de BMAD-IHM : écarté.
+  - Décidé par : product owner d'agf-studio
+- **d19** · 2026-10-20 · Le produit est réorienté : BMAD-IHM, surcouche de gouvernance pour une banque régulée, devient agf-studio, dans le même vault et le même produit ; ce qu'agf-studio est aujourd'hui est fixé par prd#d12.
+  - Raison : Revue critique du PRD (2026-10-20), constat élevé : prd#d2 décrivait encore agf-studio comme une application de lecture d'un vault, en contradiction avec prd#d12. Cette décision garde ce qui reste vrai de prd#d2 (l'origine du code, le même vault) et retire la lecture seule.
+  - Remplace : prd#d2
+  - Décidé par : product owner d'agf-studio
+- **d21** · 2026-10-20 · agf-studio tourne d'abord en local sur le poste du product owner, puis est hébergé sur AWS : le back end sur EKS et le front derrière CloudFront ; l'Architect en tire le déploiement dans l'architecture, et confirme le compte AWS visé (prd#q15).
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q11. Le compte AWS visé n'est pas précisé : prd#q15 le porte. Cette entrée remplace prd#d17 pour en retirer un tag d'hypothèse, relevé par la revue critique.
+  - Remplace : prd#d17
+  - Décidé par : product owner d'agf-studio
+- **d22** · 2026-10-20 · Revue critique du PRD réorienté (lentille adversarial) : verdict passable, aucun constat critique ; les trois constats élevés et les quatre moyens sont traités avant le passage en active, le constat faible (technologies nommées dans les décisions d'hébergement et de lecture du vault) est reporté.
+  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q16) ; données des conversations (prd#q17). Constats moyens : exclusion de l'équipe dans kpi-001 (retirée) ; tag d'hypothèse dans la décision d'hébergement (retiré, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q18). Cette entrée remplace prd#d20, dont la raison citait les mauvaises questions.
+  - Remplace : prd#d20
+  - Décidé par : product owner d'agf-studio
+- **d23** · 2026-10-20 · Passage au statut active confirmé : Aucun texte à remplacer ni étiquette `[HYPOTHÈSE]` ne reste non résolu : chacun est confirmé, ou déplacé dans `## Questions ouvertes` avec un responsable. ; L'objectif, les utilisateurs et le périmètre inclus et exclu sont renseignés, et la checklist est validée.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
-- **q9** · 2026-10-20 · open · Quels vaults agf-studio ouvre-t-il en premier ? Le vault d'agf-studio lui-même est le premier, mais c'est une déduction [hypothèse] : le cadrage ne nomme pas d'autre vault ni de produit pilote.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q10** · 2026-10-20 · open · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise ? Le cadrage (décision 7) laisse le choix à l'Architect, qui le consigne en décision d'architecture.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-- **q11** · 2026-10-20 · open · agf-studio doit-il tourner dans le réseau de l'entreprise, ou peut-il être hébergé hors de ce réseau ? Le cadrage ne le dit pas [hypothèse], et la réponse décide de ce que le socle technique peut garder (accès aux repositories, runtime de l'agent).
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q12** · 2026-10-20 · open · agf-studio ne lit-il vraiment que des vaults agf-method, sans artefacts BMAD ? Le PRD l'écrit comme une déduction [hypothèse] du cadrage, qui parle d'artefacts de product knowledge et de product delivery sans dire que ceux de BMAD sont écartés.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
 - **q14** · 2026-10-20 · open · Comment mesurer le gain de temps d'un product owner ou d'un business analyst qui fait évoluer son produit ou lui pose une question dans agf-studio ? Le product owner veut ce KPI, mais juge insuffisante la seule mesure du temps entre l'ouverture et l'arrivée sur l'artefact cherché [déclaré] (2026-10-20) ; la question est reportée.
   - Posée par : product owner d'agf-studio
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-12-01
+- **q15** · 2026-10-20 · open · Le compte AWS qui hébergera agf-studio (EKS et CloudFront, prd#d17) est-il celui de l'entreprise, et donc soumis à ses contraintes de sécurité et à son réseau ? Le product owner ne l'a pas précisé ; c'est une [hypothèse].
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q16** · 2026-10-20 · open · Comment est encadré ce que les agents écrivent dans un espace : qui valide ce qu'un agent a écrit, comment c'est enregistré dans git (agf-git ne fait jamais de push ni de merge), et que se passe-t-il quand deux utilisateurs du même espace font écrire les agents en même temps ?
+  - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q17** · 2026-10-20 · open · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.
+  - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q18** · 2026-10-20 · open · Qui crée un espace et y donne accès, et un espace correspond-il toujours à un seul vault ? Aucun rôle d'administration n'est listé parmi les utilisateurs.
+  - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q19** · 2026-10-20 · open · Quel harnais d'agents existant agf-studio réutilise-t-il pour faire tourner tous les agents de la méthode, en n'en abstrayant que le terminal (prd#d13) ? Les skills de la méthode ne tournent aujourd'hui que dans Claude Code ou Copilot (agf-method/help/agents.md), et le choix dépend des modèles joignables depuis l'hébergement (prd#d17).
+  - Posée par : revue critique
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20

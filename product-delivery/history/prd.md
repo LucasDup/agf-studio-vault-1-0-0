@@ -32,6 +32,39 @@ Origine : prd · replaced
   - Raison : Décision 7 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : le runtime envisagé (Claude Agent SDK, Copilot SDK, proxy LiteLLM de l'entreprise) reste à trancher. Ce qu'on diffère : l'interaction directe avec les artefacts, au profit d'une première feature de lecture.
   - Décidé par : exécution headless
 
+Origine : prd · replaced
+- **d2** · 2026-10-20 · Le produit est réorienté : BMAD-IHM, surcouche de gouvernance pour une banque régulée, devient agf-studio, application de lecture d'un vault agf-method pour les product owners et les business analysts, dans le même vault et le même produit.
+  - Raison : Décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md) : le PRD est réécrit, l'ancien brief et l'ancien PRD BMAD restent cités comme documents d'origine du code, et le verdict de revue du PRD de BMAD-IHM (prd#d1) ne porte plus sur la direction du produit.
+  - Remplace : prd#d1
+  - Décidé par : exécution headless
+
+Origine : prd · corrected
+- **d17** · 2026-10-20 · agf-studio tourne d'abord en local sur le poste du product owner, puis est hébergé sur AWS : le back end sur EKS et le front derrière CloudFront ; l'Architect en tire le déploiement dans l'architecture.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q11. Que le compte AWS soit celui de l'entreprise, et donc soumis à ses contraintes de sécurité et à son réseau, est une [hypothèse] que l'Architect confirme.
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d8** · 2026-10-20 · Revue critique du PRD d'agf-studio en l'état draft : verdict bon, aucun constat critique ni élevé ; le PRD tient comme base de travail, avec six questions ouvertes non bloquantes et trois tags [hypothèse].
+  - Raison : Checklist du PRD parcourue puis revue critique, exécutées l'une après l'autre en exécution headless. Constats moyens : l'exclusion de l'édition à la main s'appuie sur un brouillon écrit pour un autre kit ; la finalité et le périmètre décrivent des affichages, à la limite du haut niveau ; l'absence de graphe et de chat dans le code ne se lit que dans les routes. Les hypothèses sur les artefacts BMAD et les rôles lecteurs sont reportées en prd#q12 et prd#q13.
+  - Décidé par : exécution headless
+
+Origine : prd · corrected
+- **d20** · 2026-10-20 · Revue critique du PRD réorienté (lentille adversarial) : verdict passable, aucun constat critique ; les trois constats élevés et les quatre moyens sont traités avant le passage en active, le constat faible (technologies nommées dans prd#d17 et prd#d5) est reporté.
+  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q17) ; données des conversations (prd#q18). Constats moyens : exclusion de l'équipe dans kpi-001 (retirée) ; tag [hypothèse] dans prd#d17 (corrigé, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q16). Le verdict remplace celui de l'orientation en lecture seule.
+  - Remplace : prd#d8
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d17** · 2026-10-20 · agf-studio tourne d'abord en local sur le poste du product owner, puis est hébergé sur AWS : le back end sur EKS et le front derrière CloudFront ; l'Architect en tire le déploiement dans l'architecture, et confirme le compte AWS visé (prd#q15).
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q11. Que le compte AWS soit celui de l'entreprise, et donc soumis à ses contraintes de sécurité et à son réseau, est une [hypothèse] que l'Architect confirme.
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d20** · 2026-10-20 · Revue critique du PRD réorienté (lentille adversarial) : verdict passable, aucun constat critique ; les trois constats élevés et les quatre moyens sont traités avant le passage en active, le constat faible (technologies nommées dans prd#d17 et prd#d5) est reporté.
+  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q17) ; données des conversations (prd#q18). Constats moyens : exclusion de l'équipe dans kpi-001 (retirée) ; tag [hypothèse] dans prd#d17 (corrigé, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q16). Le verdict remplace celui de l'orientation en lecture seule.
+  - Remplace : prd#d8
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected
@@ -110,3 +143,34 @@ Origine : prd · answered
   - Bloquante : non
   - Réponse : prd#d15
   - Texte de la réponse : Le KPI north star d'agf-studio est kpi-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
+
+Origine : prd · answered
+- **q9** · 2026-10-20 · answered · Quels vaults agf-studio ouvre-t-il en premier ? Le vault d'agf-studio lui-même est le premier, mais c'est une déduction [hypothèse] : le cadrage ne nomme pas d'autre vault ni de produit pilote.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : prd#d16
+  - Texte de la réponse : Le premier espace ouvert dans agf-studio est celui d'agf-studio lui-même : l'équipe travaille son propre produit dans la plateforme.
+
+Origine : prd · answered
+- **q11** · 2026-10-20 · answered · agf-studio doit-il tourner dans le réseau de l'entreprise, ou peut-il être hébergé hors de ce réseau ? Le cadrage ne le dit pas [hypothèse], et la réponse décide de ce que le socle technique peut garder (accès aux repositories, runtime de l'agent).
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : prd#d17
+  - Texte de la réponse : agf-studio tourne d'abord en local sur le poste du product owner, puis est hébergé sur AWS : le back end sur EKS et le front derrière CloudFront ; l'Architect en tire le déploiement dans l'architecture.
+
+Origine : prd · answered
+- **q12** · 2026-10-20 · answered · agf-studio ne lit-il vraiment que des vaults agf-method, sans artefacts BMAD ? Le PRD l'écrit comme une déduction [hypothèse] du cadrage, qui parle d'artefacts de product knowledge et de product delivery sans dire que ceux de BMAD sont écartés.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : prd#d18
+  - Texte de la réponse : agf-studio ne sert que des espaces agf-method : il ne lit aucun artefact BMAD, et le code hérité de BMAD-IHM qui les lit est abandonné.
+
+Origine : prd · dropped
+- **q10** · 2026-10-20 · dropped · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise ? Le cadrage (décision 7) laisse le choix à l'Architect, qui le consigne en décision d'architecture.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - Raison : Décalée par rapport à prd#d13 (revue critique, 2026-10-20) : elle proposait des SDK et un proxy et ne visait que le super agent ; remplacée par une question sur le harnais existant à réutiliser pour tous les agents.

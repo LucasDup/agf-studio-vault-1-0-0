@@ -18,7 +18,7 @@ Ce KPI est le north star : il dit si le travail avec les agents a vraiment quitt
 ## Formule
 
 - **Calcul :** nombre d'utilisateurs distincts, product owners ou business analysts, qui ont eu au moins une conversation avec un agent de la méthode dans agf-studio pendant la semaine ; une semaine sans donnée de mesure n'est pas comptée à zéro mais signalée comme manquante.
-- **Population :** les product owners et les business analysts qui ont accès à au moins un espace ; les comptes de test et les membres de l'équipe d'agf-studio sont exclus `[hypothèse]` ; un utilisateur présent dans plusieurs espaces compte une fois.
+- **Population :** les product owners et les business analysts qui ont accès à au moins un espace ; les comptes de test sont exclus ; l'équipe d'agf-studio est comptée, son espace étant le premier ouvert (prd#d16) ; un utilisateur présent dans plusieurs espaces compte une fois.
 - **Période :** semaine calendaire, du lundi au dimanche, fuseau Europe/Paris `[hypothèse]`.
 - **Unité :** nombre d'utilisateurs, entier.
 - **Sens favorable :** hausse
