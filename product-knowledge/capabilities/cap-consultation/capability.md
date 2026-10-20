@@ -12,7 +12,7 @@ template_version: 3
 
 **Intention :** Un product owner ou un business analyst peut lire un artefact d'un vault agf-method, avec son frontmatter rendu en tags et en pastilles de statut et son corps rendu, sans éditeur markdown ni terminal.
 
-**Réussite :** Pour un artefact donné, la page montre son type, son titre, sa pastille de statut, ses tags, son corps rendu et le chemin de son fichier source.
+**Réussite :** Pour un vault ouvert, l'aperçu montre le nombre d'artefacts par type et par statut ; pour un artefact donné, la page montre son type, son titre, sa pastille de statut, ses tags, son corps rendu et le chemin de son fichier source.
 
 ## Utilisateurs servis
 
@@ -23,6 +23,7 @@ template_version: 3
 
 **Inclut :**
 
+- Un aperçu de ce qui existe, de ce qui est en cours et de ce qui est prévu, par type et par statut, avec la liste des artefacts d'un statut.
 - La liste des artefacts d'un vault, avec le type, le titre et le statut de chacun.
 - La page d'un artefact : son frontmatter en tags et en pastilles de statut à code couleur, son corps rendu.
 - Pour chaque élément affiché, le chemin de son fichier source et son type.
@@ -50,6 +51,9 @@ template_version: 3
 - **d1** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle décrit la lecture d'un artefact d'un vault agf-method (frontmatter en tags et en pastilles de statut, corps rendu, fichier source), à la place de la consultation de l'ancienne direction.
   - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : les rôles Lecteur, Validateur et Auditeur, l'historique d'approbations et les tableaux de bord par rôle.
   - Décidé par : exécution headless
+- **d2** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
+  - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
 

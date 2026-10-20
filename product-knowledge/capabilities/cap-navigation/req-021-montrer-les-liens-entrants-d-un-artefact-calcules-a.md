@@ -17,25 +17,25 @@ adrs: []
 
 ## Requirement
 
-Quand le système affiche la page d'un artefact, il doit lister les artefacts dont un champ de lien pointe vers lui, calculés au moment de l'affichage, avec l'ID, le titre et le statut de chacun.
+Quand le système affiche la page d'un artefact, il doit lister les artefacts dont un champ de lien pointe vers lui, avec l'ID, le titre et le statut de chacun.
 
 ## Critères d'acceptation
 
 ### ac1 · Les artefacts qui pointent vers celui-ci sont listés
 
 ```gherkin
-Étant donné `opp-013` cité dans le champ `opportunities` de deux requirements, `req-015` et `req-016`
-Quand la page de `opp-013` s'affiche
-Alors la liste des liens entrants contient deux lignes, `req-015` et `req-016`
+Étant donné `opp-901` cité dans le champ `opportunities` de deux requirements, `req-902` et `req-903`
+Quand la page de `opp-901` s'affiche
+Alors la liste des liens entrants contient deux lignes, `req-902` et `req-903`
 Et chaque ligne montre l'ID, le titre et le statut de l'artefact
 ```
 
 ### ac2 · Un lien retiré disparaît de la liste
 
 ```gherkin
-Étant donné `req-016` modifié pour ne plus citer `opp-013`
-Quand la page de `opp-013` s'affiche de nouveau
-Alors la liste des liens entrants ne contient plus que `req-015`
+Étant donné `req-903` modifié pour ne plus citer `opp-901`
+Quand la page de `opp-901` s'affiche de nouveau
+Alors la liste des liens entrants ne contient plus que `req-902`
 ```
 
 ### ac3 · Aucun lien entrant

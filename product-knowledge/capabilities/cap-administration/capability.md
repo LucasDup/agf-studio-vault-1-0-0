@@ -1,18 +1,18 @@
 ---
 id: cap-administration
 type: capability
-title: Vaults et repositories liés
+title: Configuration des vaults et repositories
 status: active
 template_version: 3
 ---
 
-# cap-administration · Vaults et repositories liés
+# cap-administration · Configuration des vaults et repositories
 
 ## Finalité
 
-**Intention :** Un product owner peut configurer les vaults que l'application ouvre `[hypothèse]`, et un product owner ou un business analyst peut voir les repositories liés à un vault, tels que le vault les déclare dans `agf-method/config.toml`.
+**Intention :** Un product owner peut configurer les vaults que l'application ouvre `[hypothèse]`, et un product owner ou un business analyst peut choisir l'un de ces vaults pour l'ouvrir et voir les repositories que le vault déclare.
 
-**Réussite :** Pour un vault ouvert, l'application liste chaque repository déclaré dans `agf-method/config.toml` avec son nom, son remote et sa branche.
+**Réussite :** Pour un vault ouvert, l'application liste chaque repository que le vault déclare avec son nom, son remote et sa branche.
 
 ## Utilisateurs servis
 
@@ -23,8 +23,9 @@ template_version: 3
 
 **Inclut :**
 
+- Choisir et ouvrir un vault configuré.
 - La configuration des vaults que l'application ouvre.
-- L'affichage des repositories liés d'un vault, lus dans `agf-method/config.toml`.
+- L'affichage des repositories que le vault déclare.
 
 **N'inclut pas :**
 
@@ -36,13 +37,16 @@ template_version: 3
 ## Provenance
 
 - Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « Autre point très important : on a la possibilité de lier des repositories ») `[déclaré]`
-- `agf-method/config.toml` de ce vault : un repository déclaré, avec `name`, `remote` et `branch` `[observé]`
+- `uv run agf-method/scripts/resolve.py --config` : les repositories que le vault déclare, sous la clé `repositories[]` avec `name`, `remote` et `branch` `[observé]`
 
 ## Décisions
 
 - **d1** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle décrit la configuration des vaults ouverts et l'affichage des repositories liés, lus dans agf-method/config.toml, à la place de l'administration de l'ancienne direction.
   - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : le raccordement d'un dépôt Git par un Admin, le mapping des groupes, le journal système et les webhooks.
   - Décidé par : exécution headless
+- **d2** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
+  - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
 

@@ -17,7 +17,7 @@ adrs: []
 
 ## Requirement
 
-Quand l'utilisateur choisit l'un des vaults configurés, le système doit ouvrir ce vault.
+Quand l'utilisateur ouvre l'application, le système doit proposer les vaults configurés par leur nom, puis ouvrir celui que l'utilisateur choisit.
 Si le vault choisi n'est pas lisible, alors le système doit dire quel vault ne s'ouvre pas, sans afficher les artefacts d'un autre vault.
 
 ## Critères d'acceptation
@@ -39,12 +39,21 @@ Alors la liste des artefacts montre « Export »
 Et elle ne montre pas « Relances »
 ```
 
-### ac3 · Un vault illisible
+### ac3 · Un vault configuré introuvable
 
 ```gherkin
-Étant donné un vault configuré « vault-c » dont le dossier n'existe plus
+Étant donné un vault configuré « vault-c » qui est introuvable
 Quand l'utilisateur choisit « vault-c »
 Alors le système dit que « vault-c » ne s'ouvre pas
+Et aucun artefact d'un autre vault n'est affiché
+```
+
+### ac4 · Un dossier qui n'est pas un vault
+
+```gherkin
+Étant donné un vault configuré « vault-d » dont le dossier existe mais ne contient pas de dossier `agf-method/`
+Quand l'utilisateur choisit « vault-d »
+Alors le système dit que « vault-d » n'est pas un vault
 Et aucun artefact d'un autre vault n'est affiché
 ```
 

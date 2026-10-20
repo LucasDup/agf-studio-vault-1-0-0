@@ -18,7 +18,7 @@ adrs: []
 ## Requirement
 
 Quand l'utilisateur choisit un artefact dans la liste, le système doit afficher la page de cet artefact, avec son titre et son type.
-Si l'artefact demandé n'existe pas dans le vault, alors le système doit indiquer qu'aucun artefact ne correspond.
+Si l'artefact choisi n'existe plus dans le vault, alors le système doit indiquer qu'aucun artefact ne correspond.
 
 ## Critères d'acceptation
 
@@ -31,13 +31,23 @@ Alors la page de cet artefact s'affiche
 Et elle montre le titre « Export » et le type requirement
 ```
 
-### ac2 · L'artefact demandé n'existe pas
+### ac2 · L'artefact n'existe plus dans le vault
 
 ```gherkin
-Étant donné un identifiant qui ne correspond à aucun artefact du vault
-Quand l'utilisateur ouvre l'adresse de la page de cet identifiant
-Alors le système indique qu'aucun artefact ne porte cet identifiant
+Étant donné la liste d'un vault affichée, qui contient le requirement « Export »
+Et ce requirement retiré du vault depuis l'affichage de la liste
+Quand l'utilisateur choisit la ligne « Export »
+Alors le système indique qu'aucun artefact ne correspond à « Export »
 Et aucune page vide n'est affichée
+```
+
+### ac3 · Un document vivant sans ID
+
+```gherkin
+Étant donné un vault dont le PRD n'a pas d'ID et porte le titre « Produit A »
+Quand l'utilisateur choisit la ligne de type prd
+Alors la page du PRD s'affiche, désigné par son type
+Et elle montre le titre « Produit A » et le type prd
 ```
 
 ## Hors périmètre

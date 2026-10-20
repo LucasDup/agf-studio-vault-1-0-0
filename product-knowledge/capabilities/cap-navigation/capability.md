@@ -10,7 +10,7 @@ template_version: 3
 
 ## Finalité
 
-**Intention :** Un product owner ou un business analyst qui lit un artefact peut voir les artefacts qui lui sont reliés, dans les deux sens, dans un graphe local à côté de lui, parcourir tous les artefacts du vault dans un graphe global, et voir ce qui existe, ce qui est en cours et ce qui est prévu.
+**Intention :** Un product owner ou un business analyst qui lit un artefact peut voir les artefacts qui lui sont reliés, dans les deux sens, dans un graphe local à côté de lui et parcourir tous les artefacts du vault dans un graphe global.
 
 **Réussite :** Pour un artefact qui a des liens, la page montre chacun de ses liens sortants et entrants, et le graphe local le relie à chacun d'eux.
 
@@ -26,10 +26,10 @@ template_version: 3
 - Les liens entrants, calculés à la lecture.
 - Le graphe local, à côté de l'artefact lu.
 - Le graphe global de tous les artefacts du vault.
-- Un aperçu de ce qui existe, de ce qui est en cours et de ce qui est prévu, par type et par statut.
 
 **N'inclut pas :**
 
+- L'aperçu de ce qui existe, de ce qui est en cours et de ce qui est prévu, par type et par statut (voir `cap-consultation`).
 - Le rendu du contenu d'un artefact et de son frontmatter (voir `cap-consultation`).
 - L'historique d'un artefact et le journal des décisions (voir `cap-historique`).
 - Créer, modifier ou supprimer un lien : agf-studio est une vue en lecture `[document]` (`inbox/prd-suggestion.md`, Non-goals).

@@ -24,7 +24,7 @@ template_version: 3
 
 **N'inclut pas :**
 
-- La première feature de lecture (voir `cap-consultation`, `cap-navigation`, `cap-historique`) `[déclaré]` (cadrage d'agf-studio, décision 7).
+- Modifier un artefact depuis la discussion (voir `cap-super-agent#q1`).
 - Le choix du runtime du super agent : il revient à l'Architect, qui le consigne en décision d'architecture (voir `prd#q10`).
 
 ## Contraintes

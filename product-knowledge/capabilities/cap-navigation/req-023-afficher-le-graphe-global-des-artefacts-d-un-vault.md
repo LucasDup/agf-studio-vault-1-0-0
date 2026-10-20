@@ -46,7 +46,33 @@ Quand l'utilisateur choisit le point de l'artefact A
 Alors la page de A s'affiche
 ```
 
+### ac4 · Un lien vers un ID absent du vault `[hypothèse]`
+
+```gherkin
+Étant donné un vault de deux artefacts A et B, où A cite B et cite aussi `ftr-901`, absent du vault
+Quand l'utilisateur demande le graphe global
+Alors le graphe contient un point « ftr-901 » marqué introuvable, en plus des points A et B
+Et un trait relie A à ce point
+```
+
+### ac5 · Deux champs qui lient la même paire
+
+```gherkin
+Étant donné un vault de deux artefacts A et B, où A cite B dans deux champs de lien différents
+Quand l'utilisateur demande le graphe global
+Alors un seul trait relie A à B
+```
+
+### ac6 · Un vault sans artefact
+
+```gherkin
+Étant donné un vault qui ne contient aucun artefact
+Quand l'utilisateur demande le graphe global
+Alors le système dit que le vault ne contient aucun artefact
+Et aucun point ni trait n'est affiché
+```
+
 ## Hors périmètre
 
 - Filtrer le graphe par type ou par statut : aucune opportunity ne le demande.
-- Enjeu faible : le product owner d'agf-studio le dit « plus pour le plaisir qu'autre chose » `[déclaré]` (opp-015), ce qui place ce requirement après ceux de la lecture.
+- Le product owner d'agf-studio dit le graphe global « plus pour le plaisir qu'autre chose » `[déclaré]` (opp-015).

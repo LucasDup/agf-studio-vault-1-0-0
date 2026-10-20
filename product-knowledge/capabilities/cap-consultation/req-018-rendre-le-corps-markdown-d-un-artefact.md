@@ -7,6 +7,7 @@ template_version: 3
 kind: functional
 provenance: null
 opportunities:
+  - opp-013
   - opp-020
 features: []
 replaces: null
@@ -52,3 +53,4 @@ Alors les deux lignes s'affichent telles quelles, dans un bloc distinct du texte
 
 - Le frontmatter, rendu par un autre requirement de `cap-consultation`.
 - Éditer le corps : agf-studio est une vue en lecture.
+- Source du besoin : « visualiser ce markdown, mais dans un outil très user friendly » `[déclaré]` (cadrage d'agf-studio, 2026-10-20), la demande de lire le frontmatter et le corps (opp-013).

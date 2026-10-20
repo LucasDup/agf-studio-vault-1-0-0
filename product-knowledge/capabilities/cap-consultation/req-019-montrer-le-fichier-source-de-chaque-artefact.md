@@ -40,3 +40,4 @@ Alors la page montre le chemin `product-knowledge/opportunities/opp-013-exemple.
 ## Hors périmètre
 
 - Ouvrir le fichier dans un éditeur ou le télécharger : le chemin s'affiche, rien d'autre.
+- Montrer le chemin source est un choix `[document]` (`inbox/prd-suggestion.md`, section 7 : chaque élément montre sa source), pas une demande du product owner.

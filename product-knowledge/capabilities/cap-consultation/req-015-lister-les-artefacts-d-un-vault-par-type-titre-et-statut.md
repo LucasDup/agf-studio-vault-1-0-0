@@ -17,18 +17,19 @@ adrs: []
 
 ## Requirement
 
-Tant qu'un vault est ouvert, le système doit lister ses artefacts, avec le type, le titre et le statut de chacun.
+Tant qu'un vault est ouvert, le système doit lister ses artefacts, classés par type puis par titre, avec le type, le titre et le statut de chacun.
 
 ## Critères d'acceptation
 
 ### ac1 · Chaque artefact est listé
 
 ```gherkin
-Étant donné un vault qui contient une feature « Relances » au statut draft et un requirement « Export » au statut proposed
+Étant donné un vault qui contient un requirement « Export » au statut proposed et une feature « Relances » au statut draft
 Quand l'utilisateur ouvre ce vault
 Alors la liste contient deux lignes
-Et la première montre le type feature, le titre « Relances » et le statut draft
-Et la seconde montre le type requirement, le titre « Export » et le statut proposed
+Et la feature « Relances » précède le requirement « Export », car le type feature précède le type requirement
+Et la ligne de la feature montre le type feature, le titre « Relances » et le statut draft
+Et la ligne du requirement montre le type requirement, le titre « Export » et le statut proposed
 ```
 
 ### ac2 · Un document vivant sans ID est listé
@@ -48,7 +49,16 @@ Alors la liste est vide
 Et un message dit que le vault ne contient aucun artefact
 ```
 
+### ac4 · Deux artefacts du même type
+
+```gherkin
+Étant donné un vault qui contient deux requirements, « Export » et « Archive »
+Quand l'utilisateur ouvre ce vault
+Alors « Archive » précède « Export » dans la liste
+```
+
 ## Hors périmètre
 
-- Le tri, le filtre et la recherche dans la liste : aucune opportunity ne les demande.
+- Le tri choisi par l'utilisateur et la recherche dans la liste : aucune opportunity ne les demande.
+- Le filtre par statut : il appartient à l'aperçu du vault (voir `req-030`).
 - Choisir le vault que l'application ouvre (voir `cap-administration`).

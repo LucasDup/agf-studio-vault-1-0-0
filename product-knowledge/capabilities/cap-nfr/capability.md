@@ -46,6 +46,9 @@ template_version: 3
 - **d2** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle porte les qualités de tout le produit (lecture d'un vault par les scripts d'agf-method, interface en français, accessibilité au clavier et au lecteur d'écran, ouverture rapide d'une page), à la place des NFR de l'ancienne direction.
   - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : les seuils de la chaîne de preuve, de la copie WORM et de la reprise après sinistre du journal.
   - Décidé par : exécution headless
+- **d3** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
+  - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
 

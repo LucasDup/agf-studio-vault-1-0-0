@@ -46,6 +46,23 @@ Quand sa page s'affiche
 Alors le graphe local contient un seul point, l'artefact lui-même
 ```
 
+### ac4 · Un lien vers un ID absent du vault `[hypothèse]`
+
+```gherkin
+Étant donné un artefact A dont un champ de lien contient `ftr-901`, absent du vault
+Quand la page de A s'affiche
+Alors le graphe local contient un point « ftr-901 » marqué introuvable
+Et un trait relie A à ce point
+```
+
+### ac5 · Deux champs qui lient la même paire
+
+```gherkin
+Étant donné un artefact A qui cite un artefact B dans deux champs de lien différents
+Quand la page de A s'affiche
+Alors un seul trait relie A à B
+```
+
 ## Hors périmètre
 
 - Les voisins des voisins : le graphe local montre les artefacts directement reliés `[hypothèse]`.

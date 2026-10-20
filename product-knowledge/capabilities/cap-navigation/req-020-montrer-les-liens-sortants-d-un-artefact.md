@@ -25,7 +25,7 @@ Si un champ de lien pointe vers un ID absent du vault, alors le système doit mo
 ### ac1 · Les artefacts visés sont listés
 
 ```gherkin
-Étant donné un requirement dont le champ `opportunities` contient `opp-013` et `opp-014`
+Étant donné un requirement dont le champ `opportunities` contient `opp-901` et `opp-902`
 Quand la page de ce requirement s'affiche
 Alors la liste des liens sortants contient deux lignes
 Et chaque ligne montre l'ID, le titre et le statut de l'artefact visé
@@ -42,10 +42,10 @@ Alors la page dit que l'artefact n'a aucun lien sortant
 ### ac3 · Un lien vers un ID absent
 
 ```gherkin
-Étant donné un artefact dont le champ `features` contient `ftr-999`, absent du vault, et dont le champ `opportunities` contient `opp-013`
+Étant donné un artefact dont le champ `features` contient `ftr-901`, absent du vault, et dont le champ `opportunities` contient `opp-901`
 Quand sa page s'affiche
-Alors « ftr-999 » apparaît marqué comme introuvable
-Et « opp-013 » apparaît avec son titre et son statut
+Alors « ftr-901 » apparaît marqué comme introuvable
+Et « opp-901 » apparaît avec son titre et son statut
 ```
 
 ## Hors périmètre
