@@ -24,7 +24,7 @@ template_version: 3
 **Inclut :**
 
 - L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`).
-- Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+- Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - Le choix, par le tech lead, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - La saisie, le renouvellement avant expiration et la suppression des deux jetons GitLab de l'espace, dans un écran d'administration et jamais dans une discussion (`prd#d25`, `prd#d30`).
 - L'affichage des repositories liés, avec le rôle de chacun.
@@ -62,6 +62,9 @@ template_version: 3
 - **d4** · 2026-10-20 · Le setup de l'espace est guidé pas à pas, comme un tutoriel qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), et il entre dans cette capability.
   - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : une prise en main ultra facile de l'espace. Piste [hypothèse] : le tutoriel peut s'appuyer sur les skills de setup et de démarrage d'un produit qu'agf-method fournit déjà, menés par le super agent.
   - Alternatives écartées : Une capability à part pour la prise en main : non retenue tant que le guide ne couvre que le setup de l'espace.
+  - Décidé par : product owner d'agf-studio
+- **d5** · 2026-10-20 · Le setup guidé de l'espace se fait en deux temps : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace.
+  - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : « ce n'est pas qu'au TL de le faire, le TL doit setup les connexions puis c'est un travail collectif ». Complète cap-administration#d4 sans la remplacer.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
