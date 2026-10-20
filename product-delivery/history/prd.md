@@ -65,6 +65,19 @@ Origine : prd · replaced
   - Remplace : prd#d8
   - Décidé par : product owner d'agf-studio
 
+Origine : prd · replaced
+- **d26** · 2026-10-20 · Entrent dans l'espace d'un trigramme les personnes membres d'un groupe de l'annuaire de l'entreprise attaché à ce trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q20 : l'accès suit l'annuaire de l'entreprise, déjà tenu pour les autres outils.
+  - Alternatives écartées : Une liste tenue par le tech lead dans agf-studio, une équipe GitHub tenue à la main, l'accès au repository du vault dans GitLab : non retenus.
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d27** · 2026-10-20 · Entrent dans l'espace d'un trigramme les personnes qui ont l'habilitation « agf-studio » de ce trigramme : demandée dans l'outil d'habilitations de l'entreprise, elle place la personne dans le groupe de l'annuaire attaché au trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs et n'a qu'un niveau d'accès par espace.
+  - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : l'accès se fait « en fonction d'un droit », une habilitation qui alimente le groupe de l'annuaire. Cette entrée remplace prd#d26 pour dire d'où vient le groupe.
+  - Alternatives écartées : Plusieurs niveaux d'accès par espace (lecture, écriture par les agents, administration), chacun lié à un droit : non retenu.
+  - Remplace : prd#d26
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected

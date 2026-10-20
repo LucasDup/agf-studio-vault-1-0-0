@@ -72,7 +72,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 ## Décisions
 
-_8 décisions remplacées, voir l'historique._
+_10 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -138,9 +138,9 @@ _8 décisions remplacées, voir l'historique._
 - **d25** · 2026-10-20 · Un trigramme correspond à un produit, donc à un espace et à un vault ; l'espace d'un trigramme est ouvert par son tech lead, qui génère dans GitLab les deux jetons de l'espace et les saisit dans un écran d'administration d'agf-studio, jamais dans une discussion avec un agent.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à la partie « qui crée un espace » et « un espace pour un vault » de prd#q18 ; qui peut entrer dans l'espace reste ouvert (nouvelle question).
   - Décidé par : product owner d'agf-studio
-- **d26** · 2026-10-20 · Entrent dans l'espace d'un trigramme les personnes membres d'un groupe de l'annuaire de l'entreprise attaché à ce trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
-  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q20 : l'accès suit l'annuaire de l'entreprise, déjà tenu pour les autres outils.
-  - Alternatives écartées : Une liste tenue par le tech lead dans agf-studio, une équipe GitHub tenue à la main, l'accès au repository du vault dans GitLab : non retenus.
+- **d28** · 2026-10-20 · Entrent dans l'espace d'un trigramme les personnes qui ont l'habilitation « agf-studio » de ce trigramme : demandée dans l'outil d'habilitations de l'entreprise, elle place la personne dans le groupe de l'annuaire attaché au trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
+  - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : l'accès se fait « en fonction d'un droit », une habilitation qui alimente le groupe de l'annuaire. Cette entrée remplace prd#d27, qui affirmait à tort un seul niveau d'accès par espace alors que le tech lead administre les jetons (prd#d25) ; ce point est posé en question.
+  - Remplace : prd#d27
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
@@ -162,6 +162,11 @@ _8 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q17** · 2026-10-20 · open · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.
   - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q21** · 2026-10-20 · open · Comment agf-studio reconnaît-il le tech lead qui administre l'espace d'un trigramme (saisie et remplacement des jetons GitLab, prd#d25) : une seconde habilitation, un autre groupe de l'annuaire, ou autre chose ?
+  - Posée par : product owner d'agf-studio
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
