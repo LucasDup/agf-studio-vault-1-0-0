@@ -141,3 +141,19 @@ Origine : architecture · dropped
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Tranchée par adr-041 (connexion GitHub OAuth avec les comptes gérés de l'entreprise, appartenance à l'organisation, habilitation par trigramme) et adr-045 (un seul trigramme au MVP) ; la conformité PKCE reste dans architecture#q25. Le script ne permet pas de répondre à une question de l'architecture par une ADR, d'où l'abandon avec renvoi.
+
+Origine : architecture · dropped
+- **q24** · 2026-10-20 · dropped · Le Copilot SDK (Copilot CLI piloté en mode serveur, un client par utilisateur, authentification OAuth GitHub, usage facturé à l'abonnement Copilot de chaque utilisateur [document] docs.github.com/en/copilot/how-tos/copilot-sdk/set-up-copilot-sdk/github-oauth) convient-il comme harnais réutilisé (prd#d13) ? Retenu comme piste par le product owner, tous les PO et BA ayant une licence Copilot [déclaré] (2026-10-20). À prouver : (1) Copilot CLI en mode serveur charge les agents et les skills d'agf-method depuis l'espace ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, compatibles avec les restrictions d'IP et le SSO, depuis le poste puis depuis EKS (prd#d21) ; (3) le stockage et le renouvellement des jetons GitHub respectent les contraintes de sécurité de l'entreprise ; (4) les conditions d'utilisation permettent ce mode d'usage ; (5) le risque de la préversion du SDK est acceptable. Devient bloquante pour la première feature qui fait discuter un agent ; les points 1 et 2 se prouvent par un spike.
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Dépassée par la revue du 2026-10-20 : le Copilot SDK est en disponibilité générale (adr-046) et Copilot CLI charge les skills de .github/skills ; les points encore à prouver sont repris dans une nouvelle question.
+
+Origine : architecture · dropped
+- **q25** · 2026-10-20 · dropped · Comment l'architecture tient-elle l'identité du MVP sur serveur (prd#d24) ? À fixer et à prouver : (1) la connexion « Se connecter avec GitHub » (comptes gérés, SSO de l'entreprise) respecte ck:7-securite#7-6-oidc-oauth2 (Authorization Code avec PKCE) ou demande une exception ; (2) l'application OAuth est autorisée par l'organisation GitHub de l'entreprise, et les IP de sortie d'EKS par ses restrictions d'IP ; (3) agf-studio vérifie que l'utilisateur appartient à l'organisation GitHub de l'entreprise ; (4) le jeton GitHub n'est gardé qu'en mémoire le temps de la session ; (5) les deux jetons GitLab de l'espace (lecture et écriture sur le vault, lecture seule sur le code) sont rangés dans un gestionnaire de secrets, leur expiration est signalée au tech lead avant l'échéance, et ils sont supprimés à la fermeture de l'espace ; (6) chaque commit et chaque merge request du bot GitLab nomme l'utilisateur qui l'a demandé ; (7) chaque session d'agent ne reçoit que les jetons de son utilisateur et de son espace. La délégation GitLab par utilisateur est l'étape suivante.
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-041, adr-046, adr-048, adr-050 et adr-052 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
