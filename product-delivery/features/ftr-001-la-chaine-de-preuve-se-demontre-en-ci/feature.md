@@ -2,7 +2,7 @@
 id: ftr-001
 type: feature
 title: La chaîne de preuve se démontre en CI
-status: draft
+status: validated
 template_version: 4
 kpis: []
 depends_on: []
@@ -74,3 +74,6 @@ Aucune.
 - **d1** · 2026-10-20 · Revue cas limites de la feature et de ses requirements req-001 à req-004 : verdict global excellent, aucun constat critique ni élevé ; 4 constats moyens ou faibles, dont 1 reporté en question ouverte (q2).
   - Raison : Revue cas limites (edge-case-hunter) menée en exécution headless, sans sous-agent. Dimension revue cas limites : correcte. Constats : [edge-case-hunter] moyenne · délai d'attente du service de signature non fixé (req-003#ac2) — aucun requirement ne le fixe, le contrôle 5 de « Terminé quand » n'est pas décidable sans lui, reporté en q2. [edge-case-hunter] moyenne · job non planifié (req-001) — le cas d'un job des scénarios absent du pipeline (filtre de chemins) n'a pas de critère, seul l'ignoré par base injoignable est couvert (req-001#ac3). [edge-case-hunter] moyenne · écriture concurrente (req-003, req-004) — une écriture simultanée pendant l'indisponibilité du service, ou pendant le calcul rétroactif, n'a pas de critère (architecture#q11). [edge-case-hunter] faible · archive altérée ailleurs que dans le journal (req-002#ac2) — la clé publique ou la signature modifiées ne sont pas testées. Aucune correction appliquée : les requirements relèvent de agf-capability.
   - Décidé par : exécution headless
+- **d2** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
