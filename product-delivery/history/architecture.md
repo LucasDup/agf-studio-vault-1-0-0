@@ -1,0 +1,103 @@
+# Historique : architecture
+
+Décisions et questions sorties de l'artefact ou conservées de la session : répondues, abandonnées, remplacées, corrigées ou jugées utiles à tous.
+Ce fichier est écrit par les scripts, jamais à la main.
+
+## Décisions
+
+## Questions ouvertes
+
+Origine : architecture · dropped
+- **q2** · 2026-10-20 · dropped · Quelle règle fixe ce qui entre dans le journal, qui ne s'efface pas, et ce qui reste dans une table effaçable ? Aujourd'hui seul le texte des commentaires est effaçable (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/GdprErasureService.java, qui précise que l'effacement n'affecte jamais event_log), alors que event_log garde l'identifiant OIDC de l'acteur et que cap-donnees-personnelles annonce la suppression des identifiants d'annuaire du journal. Le rôle d'écriture du journal, limité à INSERT et SELECT, interdit aussi toute pseudonymisation après coup.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur le journal d'approbations et l'effacement des données personnelles : adr-015 retire le journal signé et la capability cap-donnees-personnelles est retired.
+
+Origine : architecture · dropped
+- **q4** · 2026-10-20 · dropped · Est-il acceptable que l'échec de la copie WORM n'interrompe pas la requête (fail-open, après commit) ? EventLogWriter journalise l'erreur et continue, en renvoyant l'alerte à une requête de jointure qui n'existe pas dans le code (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java), alors que la preuve doit survivre à la perte de la base (scénario d'acceptation sur la suppression du dépôt, D1.2 du planning). Le commentaire du code renvoie à une décision du sponsor non datée et non retrouvée dans les documents.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur la copie WORM : adr-016 la retire.
+
+Origine : architecture · dropped
+- **q5** · 2026-10-20 · dropped · Les réglages de session du code sont-ils voulus ? Le planning fixe un cookie préfixé __Host-, SameSite Strict, une inactivité de 30 minutes et une durée absolue de 8 heures (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D2.3, 2026-05-10) ; le code pose SameSite Lax et ne configure aucun délai (bmad-ihm:backend/src/main/resources/application.yml, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auth/SecurityConfig.java).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur le cookie de session : adr-024 retire l'authentification et la session.
+
+Origine : architecture · dropped
+- **q8** · 2026-10-20 · dropped · Quel est l'annuaire d'authentification du produit : Ping Identity ou ForgeRock ? Le planning, le code et la capability cap-acces disent Ping Identity (bmad-ihm:backend/src/main/resources/application.yml) ; le README annonce un OIDC ForgeRock (bmad-ihm:README.md, section Stack cible) et la contrainte d'entreprise ck:7-securite#7-6-oidc-oauth2@6630f5f décrit un fournisseur d'entreprise propre. La capability et l'architecture supposent aujourd'hui Ping Identity.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur l'annuaire Ping Identity ou ForgeRock : adr-024 retire l'authentification.
+
+Origine : architecture · dropped
+- **q9** · 2026-10-20 · dropped · Le sponsor confirme-t-il la projection des demandes de modification dans artifact_index avec le discriminant source_type (git ou native) ? L'arbitrage du 2026-09-20 la recommandait en demandant une confirmation explicite avant le développement (bmad-ihm:_bmad-output/planning-artifacts/sprint-change-proposal-2026-09-20.md, section 2.4) ; elle est livrée (bmad-ihm:db/migration/V000000000028__add_source_type_to_artifact_index.sql) sans trace de confirmation dans les sources lues.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur la projection des demandes de modification : cap-demandes-modification est retired et adr-014 retire l'index.
+
+Origine : architecture · dropped
+- **q11** · 2026-10-20 · dropped · Deux écritures simultanées dans le journal peuvent-elles lire le même hash précédent et fourchonner la chaîne ? EventLogWriter lit la dernière entrée par SELECT ... ORDER BY ts_utc DESC LIMIT 1 puis insère, sous isolation REPEATABLE_READ, sans verrou sur la chaîne (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java) ; la chaîne est globale à l'instance. [hypothèse] aucun test lu ne couvre l'écriture concurrente.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur la chaîne de hash du journal : adr-015 la retire.
+
+Origine : architecture · dropped
+- **q13** · 2026-10-20 · dropped · Comment se construit l'identifiant source_event_id d'une entrée du journal pour chaque type d'événement ? La règle d'unicité (source, source_event_id) est décidée (adr-011), mais aucune convention n'est écrite : une clé sans l'acteur a fait fusionner deux approbations distinctes d'une demande de modification et bloqué le contrôle à quatre yeux, corrigé dans ApprovalService (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, commentaire de la Story 5.12). Deux services respectant l'unicité peuvent encore se tromper de clé.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La question portait sur la clé source_event_id du journal : adr-015 retire le journal et adr-023 retire l'ingestion des événements.
+
+Origine : architecture · dropped
+- **q3** · 2026-10-20 · dropped · Quelle est la cible d'hébergement réelle et qui la valide ? Le planning décrit un cluster Kubernetes managé sur AWS à Paris, une base managée multi-AZ, un déploiement par Helm, des images signées et une reprise sur Francfort (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D5.1 à D5.13, 2026-05-10) ; le code n'a que deux modules Terraform (réseau sur deux zones, stockage WORM), des étapes de construction et de déploiement vides dans la CI et aucun environnement (bmad-ihm:infra/README.md, bmad-ihm:.gitlab-ci.yml), et le README annonce « on-prem ou tenant AWS UE dédié » (bmad-ihm:README.md). De plus, la contrainte d'entreprise ck:4-bases-de-donnees-offre-de-service@3988ff9 demande une validation du choix de base par l'équipe responsable des bases : aucune source ne dit qu'elle a eu lieu (non vérifié).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : La cible d'hébergement de BMAD-IHM (cluster, base managée) et la validation de la base ne valent plus : adr-014 retire la base ; l'accès d'un déploiement partagé est dans architecture#q17 et prd#q11.
+
+Origine : architecture · dropped
+- **q6** · 2026-10-20 · dropped · Quelles conventions d'API gouvernent : celles du planning ou la contrainte d'entreprise ck:2-architecture#2-3-conception-d-api-rest@a02aa42 ? Le planning retient des réponses sans enveloppe, des erreurs RFC 9457 et une pagination par curseur (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D3.3, D3.5 et section Format Patterns, 2026-05-10) ; la contrainte demande une enveloppe data, un format d'erreur avec code applicatif et référence de log, et une pagination par offset sous 10 000 éléments. Le code suit le planning (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ArtifactPage.java) ; aucune exception à la contrainte n'est écrite.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Les conventions d'API comparées étaient celles du code de BMAD-IHM : l'API d'agf-studio est nouvelle, la question est reposée dans architecture#q19.
+
+Origine : architecture · dropped
+- **q7** · 2026-10-20 · dropped · Les décisions du planning sur la description OpenAPI du contrat (springdoc avec contrôle Spectral en CI, D3.2) et sur la mise à jour en direct de la piste d'audit par Server-Sent Events (D3.6), toutes deux du 2026-05-10 dans bmad-ihm:_bmad-output/planning-artifacts/architecture.md, sont-elles abandonnées ou seulement en attente ? Le code n'a ni dépendance OpenAPI ni point d'entrée text/event-stream (bmad-ihm:backend/pom.xml, bmad-ihm:frontend/package.json).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : OpenAPI et les événements poussés étaient des décisions du planning de BMAD-IHM : la documentation de l'API d'agf-studio est reposée dans architecture#q19, et aucun événement poussé n'est prévu (adr-023).
+
+Origine : architecture · dropped
+- **q10** · 2026-10-20 · dropped · Comment le produit s'exploite-t-il : supervision, traces et logs ? Le planning prévoit Prometheus et Grafana, des traces OpenTelemetry, des logs JSON vers la pile de la banque et des alertes sur la rupture de chaîne (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D3.10, D5.8 et D5.9, 2026-05-10) ; le code expose seulement /actuator/prometheus et ne contient ni exporteur OpenTelemetry ni encodeur de logs JSON (bmad-ihm:backend/pom.xml), et la pile de logs de la banque reste à confirmer par le sponsor selon le planning lui-même.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : L'exploitation décrite était celle de BMAD-IHM (supervision de la chaîne de preuve) : la première livraison tourne en local, et la supervision est reportée dans le document.
+
+Origine : architecture · corrected
+- **q1** · 2026-10-20 · open · Les services d'application doivent-ils rester en JDBC direct et importer des classes d'adapter, ou passer par des ports comme le prévoient le document de planification (ports de dépôt) et la contrainte d'entreprise ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 ? Aujourd'hui EventLogWriter et ApprovalService utilisent JdbcTemplate (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java), ChangeProposalService importe adapter.out.persistence (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java), et le seul test d'architecture de dépendance ne garde que le domaine. À trancher aussi : garder les noms de paquets adapter/in et adapter/out du code, ou ceux du planning et de la contrainte (infrastructure).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
