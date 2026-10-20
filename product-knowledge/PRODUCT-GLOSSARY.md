@@ -1,123 +1,73 @@
 ---
 type: product-glossary
-title: Product glossary — BMAD-IHM
+title: Product glossary — agf-studio
 status: active
 template_version: 3
 ---
 
-# Product glossary — BMAD-IHM
+# Product glossary — agf-studio
 
 Ce glossaire donne les mots du domaine du produit, tels que le produit et ses utilisateurs les emploient.
 Il ne décrit pas les données que le produit présente à ses utilisateurs : elles relèvent d'une capability du produit.
 Les artefacts utilisent ces termes tels quels, sans synonyme.
 
-### Admin
+### Diff en ligne
 
-Rôle qui raccorde un dépôt Git à la plateforme, rattache les autres rôles aux groupes de l'annuaire de la banque et exploite le produit.
-Il ne lit jamais le contenu des artefacts, pour que la configuration reste séparée de l'exploitation.
+Présentation d'un changement de texte où les passages ajoutés et retirés se voient dans le texte même de l'artefact, sans syntaxe technique.
+Elle se lit sans connaître git.
 
-- **Voir aussi :** Projet (ce qu'il raccorde)
+- **À éviter :** patch (nom technique), diff unifié (format de ligne de commande)
+- **Voir aussi :** Historique d'un artefact (où elle s'affiche)
 
-### Approbation
+### Graphe global
 
-Décision d'un Validateur qui accepte le contenu d'un artefact, enregistrée dans le journal avec son type et l'identité de son auteur.
-Elle vaut enregistrement d'audit horodaté et non signature électronique qualifiée.
+Vue de tous les artefacts d'un vault comme un réseau, un point par artefact et un trait par lien.
+Elle sert à parcourir le vault plus qu'à répondre à une question précise.
 
-- **À éviter :** signature (sens juridique distinct : la signature qualifiée est hors périmètre)
-- **Voir aussi :** Journal d'approbations (où elle est consignée), Type d'approbation (sa nature), Validateur (qui la donne)
+- **À éviter :** cartographie
+- **Voir aussi :** Graphe local (sa version centrée sur un artefact)
 
-### Auditeur
+### Graphe local
 
-Rôle de contrôle qui retrouve qui a validé quoi, consulte le journal du système et produit l'export forensique.
-Il ne modifie rien, et ne peut pas être aussi Validateur.
+Vue des artefacts reliés à l'artefact qu'on lit, dans les deux sens, affichée à côté de lui.
+Elle répond à « d'où vient cet artefact, et qu'est-ce qui en dépend ? ».
 
-- **Voir aussi :** Export forensique (ce qu'il produit), Validateur (rôle exclusif de celui-ci)
+- **Voir aussi :** Graphe global (sa version qui couvre tout le vault)
 
-### Demande de modification
+### Historique d'un artefact
 
-Objet de suivi, propre au produit, qu'un Validateur ou un Lecteur ouvre sur un artefact déjà terminé pour en proposer l'évolution.
-Il garde un lien vers l'artefact d'origine, passe lui-même par une validation à quatre yeux et ne crée rien dans le dépôt Git.
+Suite des modifications d'un artefact au fil du temps, avec qui l'a modifié et quand, tirée de l'historique git du vault.
+Elle ne se confond pas avec les fichiers d'historique de la méthode, qui gardent les décisions remplacées et les questions closes.
 
-- **À éviter :** change-proposal (nom technique), change (trop vague), Pull Request de modification (ce mécanisme a été écarté)
-- **Voir aussi :** Validation à quatre yeux (qui la clôt)
+- **Voir aussi :** Diff en ligne (comment ses changements se lisent), Journal des décisions (ce que gardent les fichiers d'historique de la méthode)
 
-### Export forensique
+### Journal des décisions
 
-Archive signée qui rassemble le journal d'approbations, le journal du système, les références de commit et la preuve d'intégrité d'un projet.
-Un auditeur externe peut la vérifier avec des outils courants, sans accès au produit.
+Vue, du plus récent au plus ancien, des décisions remplacées et des questions closes d'un produit, tirée de `product-delivery/history/`.
+Elle dit ce qui a été décidé, quand, pourquoi et par quel rôle, et ce que cette décision remplace.
 
-- **À éviter :** export auditeur (même objet, nommé d'après son demandeur)
-- **Voir aussi :** Auditeur (qui l'obtient), Journal d'approbations (son contenu principal)
+- **À éviter :** journal d'audit (renvoie à la chaîne de preuve de BMAD-IHM, hors périmètre)
+- **Voir aussi :** Historique d'un artefact (autre suite de changements, tirée de git)
 
-### Journal d'approbations
+### Pastille de statut
 
-Suite ordonnée des décisions de gouvernance où chaque entrée engage par hash la précédente, de sorte que toute altération soit détectable.
-Il est archivé hors de la base du produit, et c'est lui qui fait foi de la décision, pas le dépôt Git.
+Étiquette colorée qui montre d'un coup d'œil le statut d'un artefact, par exemple `active` ou `in-progress`.
+Le code couleur est le même pour tous les types d'artefacts.
 
-- **Voir aussi :** Approbation (ce qu'il consigne), Export forensique (ce qui l'emporte hors du produit)
+### Repository lié
 
-### Lecteur
+Repository de code que le vault déclare pour le produit et qu'agf-studio montre dans l'affichage des repositories du produit.
 
-Rôle de consultation : il lit les artefacts, leur historique et leurs métadonnées.
-Il peut commenter uniquement pour répondre sur un artefact dont il est l'auteur du commit, et ouvrir une demande de modification.
+- **À éviter :** dépôt lié
 
-- **À éviter :** viewer
-- **Voir aussi :** Demande de modification (ce qu'il peut ouvrir)
+### Super agent
 
-### Projet
+Agent d'accueil de la méthode, le Supervisor, avec lequel un utilisateur discutera à côté d'un artefact pour agir sur cet artefact.
 
-Dépôt Git d'artefacts BMad-Method raccordé à la plateforme par un Admin, avec ses accès et la correspondance entre rôles et groupes de l'annuaire.
+- **À éviter :** assistant, chatbot
 
-- **Voir aussi :** Admin (qui le raccorde)
+## Décisions
 
-### Revue de gouvernance
-
-Validation du contenu d'un artefact par des Validateurs dans le produit, une fois l'artefact fusionné dans la branche par défaut du dépôt.
-Elle se distingue de la relecture technique que les développeurs font sur une Pull Request selon leurs règles habituelles.
-
-- **Voir aussi :** Validation à quatre yeux (sa règle), Approbation (son résultat)
-
-### Scénario d'acceptation réglementaire
-
-Test que le produit doit réussir devant la Direction des Risques et de la Conformité : refus de l'auto-approbation, journal intact après suppression du dépôt, export vérifiable hors du système, traçabilité des demandes de modification.
-
-- **À éviter :** ACR (sigle interne des sources)
-- **Voir aussi :** Séparation des tâches (premier scénario), Export forensique (troisième scénario)
-
-### Séparation des tâches
-
-Règle qui interdit à un utilisateur d'approuver un artefact dont il est l'auteur du commit, et qui empêche un même utilisateur de cumuler des rôles opposés.
-Le produit la fait respecter avant tout appel vers le dépôt Git, et trace chaque tentative refusée.
-
-- **À éviter :** SoD (sigle anglais)
-- **Voir aussi :** Validation à quatre yeux (règle qu'elle garantit)
-
-### Statut de validation
-
-Signal propre au produit qui dit si un artefact a atteint le seuil d'approbations requis pour que le développement puisse commencer.
-Il repasse à non validé si le contenu de l'artefact change, et reste distinct du statut du cycle de vie écrit dans l'artefact et de l'état de la validation à quatre yeux.
-
-- **À éviter :** statut dev-ready (nom de travail)
-- **Voir aussi :** Validation à quatre yeux (dont il reprend le seuil)
-
-### Type d'approbation
-
-Nature de l'approbation donnée : Design, Compliance ou Architecture.
-Sans lui, « approuvé » ne dit pas à quel titre l'artefact a été validé.
-
-- **Voir aussi :** Approbation (dont il est un attribut)
-
-### Validateur
-
-Rôle qui commente, approuve ou rejette les artefacts qu'il n'a pas rédigés, et ouvre des demandes de modification.
-Il ne peut pas être aussi Auditeur.
-
-- **À éviter :** approbateur, reviewer (désigne aussi le relecteur d'une Pull Request)
-- **Voir aussi :** Approbation (ce qu'il donne), Séparation des tâches (ce qui le borne)
-
-### Validation à quatre yeux
-
-Exigence qu'au moins deux personnes distinctes valident un contenu avant qu'il soit considéré comme validé, appliquée dès la conception et non aux seules transactions.
-
-- **À éviter :** maker-checker (terme des transactions bancaires)
-- **Voir aussi :** Séparation des tâches (sa garantie), Revue de gouvernance (où elle s'applique)
+- **d1** · 2026-10-20 · Les termes de l'ancienne direction (Admin, Approbation, Auditeur, Demande de modification, Export forensique, Journal d'approbations, Lecteur, Projet, Revue de gouvernance, Scénario d'acceptation réglementaire, Séparation des tâches, Statut de validation, Type d'approbation, Validateur, Validation à quatre yeux) sont retirés, et les termes d'agf-studio sont ajoutés.
+  - Raison : Réorientation vers agf-studio (prd#d2), décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : le nouveau PRD n'emploie plus aucun de ces termes, et un terme ne reste que si le PRD l'emploie.
+  - Décidé par : exécution headless

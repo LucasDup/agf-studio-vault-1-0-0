@@ -1,114 +1,121 @@
 ---
 type: prd
-title: "BMAD-IHM"
+title: "agf-studio"
 status: draft
 template_version: 2
 ---
 
-# PRD : BMAD-IHM
+# PRD : agf-studio
 
 ## Finalité
 
-BMAD-IHM donne aux rôles non techniques d'une banque régulée un moyen de lire, commenter, valider et auditer les artefacts de conception (brief, PRD, architecture, epics, stories) que des agents IA produisent avec BMad-Method et qui ne vivent que dans un dépôt Git.
-Il apporte la preuve que la régulation exige de ces artefacts : qui les a validés, quand, sur la base de quel commentaire, avec une intégrité vérifiable en dehors du système.
-Ce PRD est lu par l'équipe produit et par les agents qui en dérivent les capabilities, l'expérience et l'architecture.
+agf-studio est une application web pour les product owners et les business analysts : elle lit un vault agf-method et rend ses artefacts dans un outil très convivial, plutôt qu'un markdown avec son YAML en tête `[déclaré]` (Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`).
+Un utilisateur s'y connecte pour voir la connaissance du produit, ce qui est en cours et ce qui est prévu `[déclaré]` (même source).
+Le frontmatter s'affiche en tags et en pastilles de statut, les artefacts reliés se voient en graphe, et l'historique d'un artefact se lit comme un diff en ligne ; le reste est dans le périmètre `[déclaré]` (même source).
+Ce PRD est lu par l'équipe produit et par les agents qui en dérivent les capabilities, l'experience et l'architecture.
 
 **Ce que le produit fait aujourd'hui.**
-Le code porte déjà la chaîne complète, de l'indexation d'un dépôt Git à l'export forensique : les artefacts sont indexés et consultables, un Validateur approuve ou rejette sous séparation des tâches, chaque approbation entre dans le journal d'approbations, un Auditeur produit l'export forensique signé, et une demande de modification d'un artefact `done` crée un objet de suivi propre au produit `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auditor/ForensicExportController.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/worm/S3ObjectLockWormWriterAdapter.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ChangeRequestController.java`).
-Le suivi de livraison du produit marque toutes les stories des cinq epics `done` au 2026-09-27, avec des restes explicites : le registre des tiers ICT et l'audit d'accessibilité par un tiers relèvent du sponsor, et la chaîne CI n'a pas tourné sur un vrai runner `[document]` (`sprint-status.yaml`, 2026-09-27, `bmad-ihm:_bmad-output/implementation-artifacts/sprint-status.yaml` ; `deferred-work.md`, `bmad-ihm:_bmad-output/implementation-artifacts/deferred-work.md`).
-Aucune source ne dit si le produit est déjà utilisé par de vrais utilisateurs.
+Le code de départ est celui de BMAD-IHM, une application avec un front Angular et un back end Spring Boot `[observé]` (`bmad-ihm:frontend/src/app/app.routes.ts`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/indexing/ArtifactIndexingService.java`).
+Il clone un repository git en lecture seule, indexe les fichiers markdown et analyse leur frontmatter `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/GitCloneAdapter.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/indexing/ArtifactIndexingService.java`).
+Il présente la liste des projets, la liste des artefacts d'un projet et la page d'un artefact, avec le frontmatter dans un panneau latéral et le corps rendu selon le type de l'artefact `[observé]` (`bmad-ihm:frontend/src/app/shared/components/project-tile/project-tile.component.ts`, `bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`, `bmad-ihm:frontend/src/app/shared/components/frontmatter-sidebar/frontmatter-sidebar.component.ts`, `bmad-ihm:frontend/src/app/shared/components/markdown-polymorphic-renderer/markdown-polymorphic-renderer.component.ts`).
+Il ne lit pas encore un vault agf-method : l'indexation ne retient que les fichiers sous `_bmad-output/`, convention de BMAD, et le rendu ne connaît que les types d'artefacts de BMAD `[observé]` (même `ArtifactIndexingService.java` et même `markdown-polymorphic-renderer.component.ts`).
+Les routes ne portent ni vue de graphe ni discussion avec un agent `[observé]` (`bmad-ihm:frontend/src/app/app.routes.ts`).
+L'application actuelle exige une connexion et quatre rôles (lecture, validation, audit, administration), avec des écrans d'onboarding `[observé]` (`bmad-ihm:frontend/src/app/app.routes.ts`).
+Le reste du code est la chaîne de preuve de BMAD-IHM (approbation, journal chaîné et archivé, export forensique, demandes de modification) `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auditor/ForensicExportController.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/worm/S3ObjectLockWormWriterAdapter.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ChangeRequestController.java`) : ce n'est plus la direction du produit, et ce code sert de référence plus que de produit `[déclaré]` (Cadrage d'agf-studio).
 
-**Ce qui est visé.**
-Le sponsor, CTO d'une banque régulée, vise une démonstration devant la Direction des Risques et de la Conformité, puis l'adoption interne, puis peut-être un don à la communauté BMad-Method `[document]` (Product Brief : BMAD-IHM, 2026-05-10, `bmad-ihm:_bmad-output/planning-artifacts/product-brief-ProjetBMADIHM.md`).
-Le test d'adoption qu'il pose : « Montre-moi qui a validé le PRD du Mobile Banking v3, quand, et avec quel commentaire », en trois clics et cinq secondes `[document]` (même source).
+**D'où vient le code.**
+Le code est né de BMAD-IHM, pensé par l'auteur initial du produit comme une surcouche de gouvernance aux artefacts de BMad-Method pour une banque régulée, où un auditeur revoit le travail après coup `[document]` (Product Brief : BMAD-IHM, 2026-05-10, `bmad-ihm:_bmad-output/planning-artifacts/product-brief-ProjetBMADIHM.md` ; PRD BMAD, 2026-10-14, `bmad-ihm:_bmad-output/planning-artifacts/prd.md`).
+Ces deux documents décrivent l'origine du code, pas la direction actuelle du produit.
 
 ## Vision
 
-Si l'adoption interne se confirme, BMAD-IHM devient l'outil de référence de la banque pour gouverner les artefacts de conception produits par des agents IA, sans sortir de Git comme source de vérité `[document]` (Product Brief, 2026-05-10).
-Une seconde trajectoire, non exclusive, est un don à la communauté BMad-Method comme interface officielle, avec un noyau commun et des packs réglementaires `[document]` (même source).
-L'ambition affichée n'est pas commerciale : elle est de faire de la gouvernance des artefacts générés par IA, en milieu régulé, une discipline outillée `[document]` (même source).
+agf-studio devient l'endroit où un product owner ou un business analyst se connecte pour voir la connaissance du produit, ce qui est en cours et ce qui est prévu, avec une utilisation fluide et la plus agréable possible `[déclaré]` (Cadrage d'agf-studio).
+Une fois la lecture installée, la discussion avec le super agent à côté de l'artefact permet d'interagir directement avec lui `[déclaré]` (même source).
 
 ## Utilisateurs
 
-- **Rôles métier validateurs** (BA, PO, PM, architectes d'entreprise) : ils lisent les artefacts de leur périmètre, les commentent en langage métier et les valident sans terminal ni accès au dépôt.
-  Le succès pour eux : valider sans créer de ticket IT ni demander d'extraction à un développeur `[document]` (PRD BMAD, 2026-10-14, section Success Criteria).
-- **Auditeurs IT et Conformité** : ils retrouvent qui a validé quoi, et exportent une preuve qu'un régulateur accepte sans question supplémentaire sur la gouvernance.
-  C'est la population la plus différenciante selon les sources `[document]` (Product Brief, 2026-05-10).
-- **Rôles de suivi** (Scrum Master, pilotage agile) : ils repèrent ce qui attend une validation.
-  Le code ne connaît pas ce profil à part : il n'y a que quatre rôles, et aucun écran de suivi de portefeuille `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/EffectiveRole.java`, `bmad-ihm:frontend/src/app/app.routes.ts`).
-- **Admins** : ils raccordent un projet à la plateforme, rattachent les rôles aux groupes de l'annuaire et exploitent le produit, sans lire le contenu des artefacts `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/ProjectOnboardingController.java`).
+- **Product owners et business analysts** : ils lisent la connaissance du produit, ce qui est en cours et ce qui est prévu, sans éditeur markdown ni terminal `[déclaré]` (Cadrage d'agf-studio).
+  Le succès pour eux : retrouver un artefact, ses liens, son historique et les décisions qui l'expliquent, en quelques gestes `[hypothèse]`.
+- **Les autres rôles de la méthode** (UX Designer, Architect, PM) : ils lisent les mêmes artefacts pour y trouver ce qui relève d'eux `[hypothèse]`.
+- **Les agents de la méthode** : ils écrivent les artefacts, dans le vault ; agf-studio ne les remplace pas, et ils agiront plus tard par le super agent depuis le produit `[déclaré]` (Cadrage d'agf-studio).
 
 **Non-utilisateurs.**
-Les développeurs qui rédigent les artefacts avec leurs agents restent dans leurs outils Git et ne sont pas la cible `[hypothèse]`.
-Le produit n'est pas destiné à d'autres banques en service partagé : l'offre multi-tenant est écartée `[document]` (PRD BMAD, 2026-10-14, section Vision).
+Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve de BMAD-IHM n'est plus la direction du produit `[déclaré]` (Cadrage d'agf-studio, décision 3).
 
 ## Périmètre
 
 **Dans le périmètre**
 
-Livré (lisible dans le code) :
-
-- Rendre les artefacts du dépôt Git source consultables par les rôles non techniques, avec leurs métadonnées et leur statut `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts`).
-- Faire porter l'approbation par le journal d'approbations, chaîné par hash et archivé hors de la base, la décision faisant foi dans ce journal et non dans le dépôt `[observé]` (`bmad-ihm:db/migration/V000000000016__add_event_log_hash_chain_columns.sql`).
-- Empêcher qu'un utilisateur approuve ce dont il est l'auteur, et séparer strictement quatre rôles : lecture, validation, audit, administration `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/auth/EffectiveRoleService.java`).
-- Conserver la preuve indépendamment du dépôt source et la livrer sous forme d'export forensique signé, vérifiable hors du système `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auditor/ForensicExportController.java`).
-- Gouverner les évolutions d'un artefact après son premier build, par des demandes de modification suivies dans le produit et liées à l'artefact d'origine `[observé]` (`bmad-ihm:db/migration/V000000000029__create_change_proposal_table.sql`).
-- Garder les données personnelles des commentaires effaçables sans rompre la preuve `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/GdprErasureController.java`).
-
-Visé, non livré ou non vérifié :
-
-- Démontrer devant la Direction des Risques et de la Conformité quatre scénarios d'acceptation réglementaires, dont la vérification hors système de l'export `[document]` (PRD BMAD, 2026-10-14) ; les tests existent dans le dépôt, leur exécution en CI sur un vrai runner n'est pas établie `[document]` (`sprint-status.yaml`).
-- Rester prêt pour DORA, la maîtrise des accès (ITGC), la recommandation ACPR sur les SI, le RGPD et la souveraineté de l'hébergement `[document]` (Product Brief, 2026-05-10).
+- Lire un vault agf-method : les artefacts de `product-knowledge/` et de `product-delivery/`, documents vivants compris, listés par titre, type et statut, chacun montrant son fichier source `[document]` (`inbox/prd-suggestion.md`).
+- Rendre le frontmatter en tags et en pastilles de statut à code couleur (`active`, `in-progress`…), et rendre le corps de l'artefact `[déclaré]` (Cadrage d'agf-studio).
+- Montrer les artefacts reliés, dans les deux sens, avec un graphe local à côté de l'artefact, puis un graphe global de tous les artefacts `[déclaré]` (même source) ; les liens se lisent par ID, et les liens inverses se calculent `[document]` (`agf-method/help/artefacts.md`).
+- Montrer l'historique d'un artefact, tiré de git, comme un diff en ligne, lisible sans être technique, avec qui l'a modifié et quand `[déclaré]` (Cadrage d'agf-studio, décision 3).
+- Montrer le journal des décisions : les entrées de `product-delivery/history/` ; si la façon dont la méthode construit cet historique s'y prête mal, un gap est ouvert dans l'inbox de l'umbrella, pas contourné dans le produit `[déclaré]` (même source, décision 3).
+- Montrer les repositories liés au produit `[déclaré]` (même source).
+- Discuter avec le super agent à côté de l'artefact : dans le périmètre, mais hors de la première feature `[déclaré]` (Cadrage d'agf-studio, décision 7).
 
 **Hors périmètre**
 
-- Éditer les artefacts depuis le produit : la source de vérité reste le dépôt Git, éditeur Markdown exclu durablement `[document]` (Product Brief, 2026-05-10).
-- Écrire du contenu dans le dépôt Git source : seul un commentaire sur le commit est autorisé, et un test d'architecture verrouille cette limite `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/GitReviewCommentAdapter.java`).
-- Générer des artefacts par IA : BMad-Method reste maître de la production `[document]` (Product Brief, 2026-05-10).
-- Gérer les sprints, la capacité ou les tickets d'un outil de suivi, et intégrer Jira `[document]` (Product Brief, 2026-05-10).
-- Offrir un service partagé à plusieurs banques `[document]` (PRD BMAD, 2026-10-14).
-- Valoir preuve électronique qualifiée au sens d'eIDAS : l'approbation est un enregistrement d'audit horodaté ; le niveau qualifié est différé `[document]` (Product Brief, 2026-05-10).
-- Différés : tableau kanban, tableaux de bord de portefeuille, notifications, séparation des tâches par groupe fonctionnel, archivage au format NF Z42-013 `[document]` (PRD BMAD, 2026-10-14, section Growth Features).
-
-## Ce qui nous différencie
-
-Les alternatives que les sources comparent sont un wiki avec un module de workflow d'approbation, des outils de documentation Git en lecture seule et BMad-Method seul en ligne de commande `[document]` (Product Brief, 2026-05-10).
-L'écart revendiqué est l'intersection de quatre propriétés : Git comme source de vérité, reconnaissance des artefacts produits par agents IA, validation à quatre yeux dès la conception, preuve vérifiable hors du système `[document]` (même source).
-Aucune étude de marché ne le confirme : c'est l'affirmation du sponsor, relue ici comme telle.
+- La chaîne de preuve de BMAD-IHM : journal chaîné et archivé, export forensique, validation à quatre yeux, demandes de modification `[déclaré]` (Cadrage d'agf-studio, décision 3).
+- Éditer le markdown à la main dans le produit : agf-studio est une vue en lecture `[document]` (`inbox/prd-suggestion.md`, section Non-goals).
+- Lire des artefacts BMAD : seul le vault agf-method est lu `[hypothèse]`.
+- Intégrer Jira ou gérer des tickets d'un outil de suivi `[document]` (`inbox/prd-suggestion.md`, section Non-goals).
 
 ## Décisions
 
-- **d1** · 2026-10-20 · Revue critique du PRD en l'état draft : aucun constat critique ; le PRD tient comme base de travail, avec sept questions ouvertes non bloquantes et un tag [hypothèse].
-  - Raison : Checklist du PRD parcourue puis revue critique, exécutées l'une après l'autre en exécution headless ; les écarts entre les documents de planification et le code sont portés par les questions q2, q3, q4 et q5.
+- **d2** · 2026-10-20 · Le produit est réorienté : BMAD-IHM, surcouche de gouvernance pour une banque régulée, devient agf-studio, application de lecture d'un vault agf-method pour les product owners et les business analysts, dans le même vault et le même produit.
+  - Raison : Décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md) : le PRD est réécrit, l'ancien brief et l'ancien PRD BMAD restent cités comme documents d'origine du code, et le verdict de revue du PRD de BMAD-IHM (prd#d1) ne porte plus sur la direction du produit.
+  - Remplace : prd#d1
   - Décidé par : exécution headless
+_2 décisions remplacées, voir l'historique._
+
+- **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
+  - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
+  - Décidé par : exécution headless
+- **d5** · 2026-10-20 · agf-studio lit un vault par les scripts d'agf-method quand ils existent (links.py pour les liens inverses et l'aperçu, resolve.py, vault_git.py, catalogue.py) ; l'analyse du frontmatter ne sert qu'au rendu, et une lacune des scripts est remontée comme feedback à agf-method, pas comblée dans agf-studio.
+  - Raison : Décision 6 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : c'est la règle que la factory s'applique à elle-même (ADR 04 de l'umbrella). Ce qu'on abandonne : la liberté d'interpréter le format du vault dans le produit.
+  - Décidé par : exécution headless
+- **d6** · 2026-10-20 · Le design system « Agentic Factory » est utilisé à titre exceptionnel pour agf-studio, à la place du design system de l'entreprise (Propulsion) que ck:6-developpement-frontend-angular déclare obligatoire ; l'exception répond à design#q1, que l'UX designer doit confirmer dans le design.
+  - Raison : Décision 8 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : l'exception est actée par le product owner le 2026-10-20 ; la copie du design system est dans inbox/design-system-agentic-factory.md. Ce qu'on abandonne : la conformité au design system imposé de l'entreprise.
+  - Décidé par : exécution headless
+- **d7** · 2026-10-20 · La discussion avec le super agent est dans le périmètre du PRD mais hors de la première feature ; son runtime est une question ouverte pour l'Architect.
+  - Raison : Décision 7 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : le runtime envisagé (Claude Agent SDK, Copilot SDK, proxy LiteLLM de l'entreprise) reste à trancher. Ce qu'on diffère : l'interaction directe avec les artefacts, au profit d'une première feature de lecture.
+  - Décidé par : exécution headless
+- **d8** · 2026-10-20 · Revue critique du PRD d'agf-studio en l'état draft : verdict bon, aucun constat critique ni élevé ; le PRD tient comme base de travail, avec six questions ouvertes non bloquantes et trois tags [hypothèse].
+  - Raison : Checklist du PRD parcourue puis revue critique, exécutées l'une après l'autre en exécution headless. Constats moyens : l'exclusion de l'édition à la main s'appuie sur un brouillon écrit pour un autre kit ; la finalité et le périmètre décrivent des affichages, à la limite du haut niveau ; l'absence de graphe et de chat dans le code ne se lit que dans les routes. Les hypothèses sur les artefacts BMAD et les rôles lecteurs sont reportées en prd#q12 et prd#q13.
+  - Décidé par : exécution headless
+- **d9** · 2026-10-20 · Le produit s'appelle agf-studio.
+  - Raison : Décision 2 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : nom choisi après un brainstorming de noms (la lecture d'un corpus, la trame des liens, l'orientation, la lumière sur le vault) ; la forme « agf- suivi d'un mot » suit les repositories de la factory (agf-method, agf-builder, agf-tester, agf-orchestrator). Cette entrée remplace prd#d3 pour en retirer un texte entre chevrons que le contrôle de gate lit comme un texte à remplacer.
+  - Alternatives écartées : agf-trame et agf-atlas, les deux autres finalistes du brainstorming.
+  - Remplace : prd#d3
+  - Décidé par : exécution headless
+- **d10** · 2026-10-20 · Le travail de delivery de l'ancienne direction est remis à plat : les features ftr-001 à ftr-004 et leurs stories sont dropped, leurs requirements retired, les opportunities opp-001 à opp-012 dropped ; aucun fichier n'est supprimé.
+  - Raison : Décision 4 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md). Ce qu'on abandonne : livrer la chaîne de preuve de BMAD-IHM.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Quel KPI de succès (north star) retenir pour BMAD-IHM ? Deux candidats viennent des sources : le cycle de préparation d'audit divisé par 5 (brief, 2026-05-10, indicateur primaire) et l'usage spontané de l'export forensique par la Direction des Risques et de la Conformité lors d'un audit réel (PRD BMAD, 2026-10-14, « seule métrique qui prouve la valeur »). Aucune référence chiffrée du cycle actuel n'existe dans les sources : « plusieurs semaines » n'est pas une mesure.
+- **q8** · 2026-10-20 · open · Quel KPI de succès (north star) retenir pour agf-studio ? Aucune source ne donne de résultat à mesurer ni de référence : le cadrage décrit ce que l'application montre, pas le changement attendu chez un product owner ou un business analyst (par exemple le temps pour retrouver pourquoi un artefact dit ce qu'il dit).
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
-- **q2** · 2026-10-20 · open · Le produit est-il mono-projet ou multi-projet aujourd'hui ? Le brief et le PRD BMAD disent mono-projet en v1 et multi-projet en v2, mais le code stocke plusieurs projets onboardés (table des projets, routes par identifiant de projet, vue « Mes projets ») sans limite visible à un seul.
+- **q9** · 2026-10-20 · open · Quels vaults agf-studio ouvre-t-il en premier ? Le vault d'agf-studio lui-même est le premier, mais c'est une déduction [hypothèse] : le cadrage ne nomme pas d'autre vault ni de produit pilote.
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
-- **q3** · 2026-10-20 · open · Un même utilisateur peut-il cumuler les rôles Lecteur et Validateur ? Le PRD BMAD (matrice des rôles) l'autorise pour les BA, PO et PM, mais le code rejette tout cumul de deux rôles ou plus et traite les quatre rôles comme strictement exclusifs.
+- **q10** · 2026-10-20 · open · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise ? Le cadrage (décision 7) laisse le choix à l'Architect, qui le consigne en décision d'architecture.
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : Architect
   - Bloquante : non
-- **q4** · 2026-10-20 · open · Le produit est-il « read-only » vis-à-vis du dépôt Git source ? Le PRD BMAD annonce en périmètre MVP des connecteurs read-only sans aucun connecteur d'écriture, alors que l'arbitrage du 2026-08-07 et le code autorisent un commentaire sur le commit de l'artefact (permission d'écriture de contenu accordée à l'application, limitée par un test d'architecture). La frontière à poser dans le périmètre est à confirmer.
+- **q11** · 2026-10-20 · open · agf-studio doit-il tourner dans le réseau de l'entreprise, ou peut-il être hébergé hors de ce réseau ? Le cadrage ne le dit pas [hypothèse], et la réponse décide de ce que le socle technique peut garder (accès aux repositories, runtime de l'agent).
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
-- **q5** · 2026-10-20 · open · Quel document fait foi sur l'intention produit : le brief (2026-05-10) ou le PRD BMAD (révisé jusqu'au 2026-10-14) ? Le brief n'a pas suivi les révisions du PRD : il décrit encore une Pull Request générée pour chaque demande de modification, une séparation des tâches sur deux couches, des connecteurs en lecture et écriture et trois scénarios d'acceptation, là où le PRD décrit un objet natif sans écriture Git, une couche unique et quatre scénarios.
+- **q12** · 2026-10-20 · open · agf-studio ne lit-il vraiment que des vaults agf-method, sans artefacts BMAD ? Le PRD l'écrit comme une déduction [hypothèse] du cadrage, qui parle d'artefacts de product knowledge et de product delivery sans dire que ceux de BMAD sont écartés.
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
-- **q6** · 2026-10-20 · open · Le produit est-il déjà utilisé par de vrais utilisateurs, et combien de projets sont onboardés ? Le README annonce « Epic 1 en cours » alors que le suivi de livraison marque les cinq epics en cours avec toutes leurs stories terminées ; aucune source ne donne de mesure d'usage, ce qui empêche de fixer une référence pour les indicateurs d'adoption.
+- **q13** · 2026-10-20 · open · L'UX Designer, l'Architect et le PM lisent-ils agf-studio comme les product owners et les business analysts, ou ont-ils des besoins de lecture propres ? Le PRD les place parmi les lecteurs par déduction [hypothèse] : le cadrage ne cible que les product owners et les business analysts.
   - Posée par : exécution headless
-  - Responsable : sponsor
-  - Bloquante : non
-- **q7** · 2026-10-20 · open · Quelle échéance pour les engagements que le code ne peut pas livrer : registre des tiers ICT, audit d'accessibilité par un tiers, pré-revue par la Direction des Risques et de la Conformité, identification du responsable sécurité pour la validation de la chaîne de preuve ? Les sources les listent comme actions du sponsor sans date.
-  - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
