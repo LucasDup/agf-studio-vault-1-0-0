@@ -4,7 +4,8 @@ type: opportunity
 title: "Voir les repositories liés au produit"
 status: new
 template_version: 2
-capabilities: []
+capabilities:
+  - cap-administration
 kpis: []
 ---
 
@@ -14,7 +15,7 @@ kpis: []
 
 Le product owner d'agf-studio veut qu'un product owner ou un business analyst voie, depuis l'application, les repositories qui ont été liés au produit `[déclaré]`.
 Il le présente comme un point très important `[déclaré]`.
-Aucune capability existante ne couvre ce besoin : celles qui restent viennent de l'ancienne direction `[hypothèse]`.
+La capability qui porte ce besoin est cap-administration `[hypothèse]`.
 
 ## Demandes
 

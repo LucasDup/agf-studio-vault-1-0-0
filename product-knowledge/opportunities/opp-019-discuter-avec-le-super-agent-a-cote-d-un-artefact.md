@@ -4,7 +4,8 @@ type: opportunity
 title: "Discuter avec le super agent à côté d'un artefact"
 status: new
 template_version: 2
-capabilities: []
+capabilities:
+  - cap-super-agent
 kpis: []
 ---
 
@@ -14,7 +15,7 @@ kpis: []
 
 Le product owner d'agf-studio voudrait, idéalement, qu'un product owner ou un business analyst discute avec le super agent à côté de l'artefact qu'il lit, pour interagir directement avec les artefacts `[déclaré]`.
 Le cadrage place cette discussion dans le périmètre du PRD mais hors de la première feature `[déclaré]`.
-Aucune capability existante ne couvre ce besoin `[hypothèse]`.
+La capability qui porte ce besoin est cap-super-agent `[hypothèse]`.
 
 ## Demandes
 

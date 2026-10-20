@@ -5,7 +5,7 @@ title: "Voir les artefacts reliés à celui qu'on lit, avec un graphe local"
 status: new
 template_version: 2
 capabilities:
-  - cap-consultation
+  - cap-navigation
 kpis: []
 ---
 
@@ -15,7 +15,7 @@ kpis: []
 
 Le product owner d'agf-studio veut qu'en lisant un artefact, un product owner ou un business analyst voie tous les artefacts qui lui sont reliés, sans chercher leurs ID à la main `[déclaré]`.
 Il les veut dans un petit graphe local, sur le côté de la page `[déclaré]`.
-La capability qui porte ce besoin est cap-consultation `[hypothèse]`.
+La capability qui porte ce besoin est cap-navigation `[hypothèse]`.
 
 ## Demandes
 

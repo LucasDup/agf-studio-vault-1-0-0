@@ -5,7 +5,7 @@ title: "Voir le graphe global de tous les artefacts du vault"
 status: new
 template_version: 2
 capabilities:
-  - cap-consultation
+  - cap-navigation
 kpis: []
 ---
 
@@ -15,7 +15,7 @@ kpis: []
 
 Le product owner d'agf-studio veut pouvoir parcourir tous les artefacts d'un vault comme un réseau, dans un graphe global `[déclaré]`.
 Il le dit lui-même : c'est « plus pour le plaisir qu'autre chose », donc un enjeu faible `[déclaré]`.
-La capability qui porte ce besoin est cap-consultation `[hypothèse]`.
+La capability qui porte ce besoin est cap-navigation `[hypothèse]`.
 
 ## Demandes
 

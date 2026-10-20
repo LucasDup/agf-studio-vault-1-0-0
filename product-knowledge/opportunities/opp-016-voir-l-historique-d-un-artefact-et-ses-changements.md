@@ -5,7 +5,7 @@ title: "Voir l'historique d'un artefact et ses changements en diff en ligne"
 status: new
 template_version: 2
 capabilities:
-  - cap-consultation
+  - cap-historique
 kpis: []
 ---
 
@@ -16,7 +16,7 @@ kpis: []
 Le product owner d'agf-studio veut qu'un product owner ou un business analyst voie comment un artefact a changé au fil du temps, à partir de l'historique git du vault `[déclaré]`.
 Il veut savoir qui a modifié l'artefact et quand `[déclaré]`, et voir ce qui a changé dans un diff en ligne lisible sans être technique `[déclaré]`.
 Cet affichage est la gouvernance simplifiée que le cadrage garde à la place de la chaîne de preuve de BMAD-IHM `[déclaré]`.
-La capability qui porte ce besoin est cap-consultation `[hypothèse]`.
+La capability qui porte ce besoin est cap-historique `[hypothèse]`.
 
 ## Demandes
 
