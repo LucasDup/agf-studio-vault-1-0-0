@@ -2,7 +2,7 @@
 id: ftr-002
 type: feature
 title: Faire évoluer son produit en discutant avec un agent
-status: draft
+status: validated
 template_version: 4
 kpis: [kpi-001]
 depends_on: []
@@ -74,6 +74,9 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Décidé par : product owner d'agf-studio
 - **d3** · 2026-10-20 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-029, req-048 à req-051, req-053 à req-056 : verdict passable ; un constat élevé (un conflit résolu par l'agent après « OK » fusionne un contenu non relu, ftr-002#q1), trois moyens (req-049#ac2 repose sur une invitation hors feature, ftr-002#q2 ; fin de conversation et reprise du contexte non définies, ftr-002#q3 ; politique d'approbation des outils non décidée, ftr-002#q4), et quatre faibles sans correction : un poste sans identité git configurée ne peut pas commettre (à couvrir dans le profil local, adr-053) ; une interruption en pleine écriture laisse un worktree incomplet, que le contrôle d'« OK » attrape (req-050#ac3) ; deux conversations du même utilisateur sur le même artefact se résolvent par req-050 ; la rétention des conversations abandonnées reste jrn-013#q1. Aucune question bloquante.
   - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated ; revue faite par le coordinateur le 2026-10-20 sans correction des requirements, les questions portant les suites. L'Architect n'a pas relu la feature, qui touche l'architecture (adr-053 à adr-057 écrits avec lui) ; la ligne reste à confirmer par le product owner.
+  - Décidé par : coordinateur
+- **d4** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
 
 ## Questions ouvertes

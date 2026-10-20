@@ -2,7 +2,7 @@
 id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
-status: draft
+status: validated
 template_version: 4
 kpis: []
 depends_on: []
@@ -48,8 +48,9 @@ Un product owner retrouve un artefact de son espace et le lit avec son frontmatt
 | `artifact-links` | `artifact-links.yaml` | compatible |
 | `artifact-history` | `artifact-history.yaml` | compatible |
 | `artifact-diff` | `artifact-diff.yaml` | compatible |
+| `vault-overview` | `vault-overview.yaml` | compatible |
 
-Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lecture, supprimée (`prd#d35`) ; `vault-overview` (`req-030`) reste à écrire par l'architecte avant la validation (`architecture#q33`).
+Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lecture, supprimée (`prd#d35`) ; `vault-overview` (`req-030`) et `artifact-diff` (`req-025`) sont écrits pour cette feature, sur la route que l'architecture leur donne (« Contrats »).
 
 ## Terminé quand
 
@@ -69,3 +70,17 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
 - **d1** · 2026-10-20 · La feature est de la tranche locale, sans dépendance à ftr-001 ; elle ajoute l'historique d'un artefact et le diff en ligne (req-024, req-025) et laisse les graphes et le journal des décisions à la tranche partagée ; ses contrats de lecture reprennent les fichiers écrits pour l'ancienne feature de lecture, supprimée (prd#d35).
   - Raison : Revue du MVP du 2026-10-20 et décisions du product owner d'agf-studio [déclaré] : prd#d32, prd#d33 ; l'historique avec son auteur est la gouvernance simplifiée du cadrage (décision 3).
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-20 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-025, req-030, les requirements de lecture restants (req-015 à req-021, req-024, req-028) ayant été revus le matin même pour l'ancienne feature de lecture : verdict passable ; un constat moyen (le diff d'un frontmatter autre que le statut n'est pas défini, ftr-003#q1), et quatre faibles sans correction : deux versions choisies dans le mauvais ordre se remettent dans l'ordre de l'historique avant l'appel du contrat artifact-diff ; un vault dont tous les artefacts sont hors des trois groupes (retired, dropped) montre des groupes à zéro et des comptes par type, ce que req-030#ac1 et le contrat vault-overview permettent ; un statut inconnu de la méthode compte par statut sans groupe, comme le dit req-030 ; le diff d'un document vivant long (ARCHITECTURE.md) relève du délai de req-037. La hypothèse « un espace a un seul vault » (prd#d25) couvre le mot « vault » encore employé par req-030.
+  - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated ; revue faite par le coordinateur le 2026-10-20. La feature ne touche pas l'architecture : ses six contrats suivent les routes de lecture déjà décidées (adr-018, adr-019, adr-033, adr-035, adr-036) ; le contrat vault-overview, que la feature attendait, a été écrit sur la route de la section « Contrats ». Aucune question bloquante.
+  - Décidé par : coordinateur
+- **d3** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
+
+## Questions ouvertes
+
+- **q1** · 2026-10-20 · open · Le diff en ligne de req-025 ne dit pas comment s'affiche un changement du frontmatter autre que le statut (une liste `features` qui gagne un ID, un `adrs` qui change, un titre renommé) : req-025#ac4 ne couvre que le statut, et req-017#ac1 interdit le YAML brut. Faut-il montrer ces changements en tags ajoutés et retirés, comme les pastilles de statut, ou les laisser hors du diff ?
+  - Posée par : coordinateur
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-05
