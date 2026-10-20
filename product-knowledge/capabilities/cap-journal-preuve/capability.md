@@ -1,0 +1,44 @@
+---
+id: cap-journal-preuve
+type: capability
+title: Journal d'approbations et preuve
+status: active
+template_version: 3
+---
+
+# cap-journal-preuve · Journal d'approbations et preuve
+
+## Finalité
+
+**Intention :** Le produit peut prouver qui a décidé quoi, quand et sur quel contenu, avec une intégrité vérifiable et indépendante du dépôt source.
+
+**Réussite :** Chaque approbation est enregistrée dans un journal chaîné par hash, archivé hors de la base, accompagné d'un instantané de l'artefact, et la preuve survit à la suppression du dépôt Git.
+
+## Utilisateurs servis
+
+- **Auditeur** : exploite le journal pour vérifier qui a validé quoi et intègre son contenu dans l'export forensique.
+
+## Frontière
+
+**Inclut :**
+
+- Entrées du journal chaînées par hash de précédent, chaînage détectable de rupture.
+- Archivage WORM (write-once) hors de la base de production.
+- Instantané SHA-256 et contenu complet de l'artefact à chaque approbation.
+- Enregistrement des tentatives refusées (auto-approbation, rôles incompatibles).
+- Rétention du journal selon les règles de conformité (année fiscale, délai de prescription).
+- Exploitation du journal après suppression du dépôt Git.
+- Détection et alerte de rupture de chaîne.
+
+**N'inclut pas :**
+
+- La génération de commentaires sur le commit : voir `cap-validation`.
+- L'interface utilisateur de consultation du journal hors audit : voir `cap-audit`.
+- L'approbation électronique qualifiée : hors périmètre.
+
+## Provenance
+
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/AuditJournalService.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/HashChainValidator.java` `[observé]`
+- Code : `bmad-ihm:db/migration/V000000000007__create_audit_journal_table.sql` `[observé]`
+- Planification : BMAD PRD, FR27, FR28, FR29, FR30, FR31, FR32, FR33, FR34, FR35, FR36 (2026-10-14) `[document]`
