@@ -1,6 +1,17 @@
 mode = "external"
+factory = true
 
 [[repositories]]
-name = "bmad-ihm"
-remote = "git@github.com:philparis/bmad-ihm.git"
+name = "agf-studio-back"
+remote = "https://github.com/sandbox/agf-studio-back.git"
+branch = "main"
+
+[[repositories]]
+name = "agf-studio-front"
+remote = "https://github.com/sandbox/agf-studio-front.git"
+branch = "main"
+
+[[repositories]]
+name = "agf-studio-acceptance"
+remote = "https://github.com/sandbox/agf-studio-acceptance.git"
 branch = "main"
