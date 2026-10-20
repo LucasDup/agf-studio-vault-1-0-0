@@ -24,6 +24,7 @@ template_version: 3
 **Inclut :**
 
 - L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`).
+- Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - Le choix, par le tech lead, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - La saisie, le renouvellement avant expiration et la suppression des deux jetons GitLab de l'espace, dans un écran d'administration et jamais dans une discussion (`prd#d25`, `prd#d30`).
 - L'affichage des repositories liés, avec le rôle de chacun.
@@ -57,6 +58,10 @@ template_version: 3
 - **d3** · 2026-10-20 · La capability devient « Administration des espaces » : ouverture de l'espace d'un trigramme par son tech lead, choix des repositories de code liés (pas forcément tous), jetons GitLab de l'espace, et une configuration d'agf-method par espace, modifiable au départ par tout membre et modifiée par les agents et leurs skills.
   - Raison : Réorientation d'agf-studio en plateforme (prd#d12), décisions prd#d25, prd#d29 et prd#d30, et précisions du product owner d'agf-studio [déclaré] (2026-10-20) sur le choix des repositories et la configuration par espace.
   - Alternatives écartées : Lier d'office tous les repositories que le vault déclare : écarté. Un écran dédié à la configuration d'agf-method : écarté, la configuration passe par les agents et leurs skills.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-10-20 · Le setup de l'espace est guidé pas à pas, comme un tutoriel qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), et il entre dans cette capability.
+  - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : une prise en main ultra facile de l'espace. Piste [hypothèse] : le tutoriel peut s'appuyer sur les skills de setup et de démarrage d'un produit qu'agf-method fournit déjà, menés par le super agent.
+  - Alternatives écartées : Une capability à part pour la prise en main : non retenue tant que le guide ne couvre que le setup de l'espace.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
