@@ -2,7 +2,7 @@
 id: req-008
 type: requirement
 title: Un échec de capture de snapshot est visible de l'Auditeur dans l'audit trail
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -44,3 +44,9 @@ Alors l'audit trail ne contient aucune entrée « capture du snapshot échouée 
 ## Hors périmètre
 
 - L'alerte envoyée à l'exploitation est couverte par `req-007`.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

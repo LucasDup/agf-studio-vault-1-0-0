@@ -2,7 +2,7 @@
 id: sty-001
 type: story
 title: "Le job des scénarios d'acceptation réglementaires exécute les quatre scénarios sur le runner de la CI"
-status: draft
+status: dropped
 template_version: 3
 requirements: [req-001, req-002]
 depends_on: []
@@ -42,3 +42,12 @@ Le job de la CI des scénarios d'acceptation réglementaires exécute et réussi
 - adr-009 — la gate E2E bloquante en CI garde la séparation des tâches
 - `bmad-ihm:.gitlab-ci.yml` — job `e2e:playwright`
 - `bmad-ihm:frontend/e2e/support/db.ts` — accès SQL du banc et réglage de sa commande
+
+## Décisions
+
+- **d1** · 2026-10-20 · Story abandonnée le 2026-10-20 : la feature ftr-001 est abandonnée, le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la chaîne de preuve de BMAD-IHM sort de la direction du produit.
+  - Raison : Décision du product owner d'agf-studio, voir inbox/cadrage-agf-studio-2026-10-20.md, section 2, point 4.
+  - Décidé par : coordinateur
+- **d2** · 2026-10-20 · Passage au statut dropped confirmé : Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon).
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

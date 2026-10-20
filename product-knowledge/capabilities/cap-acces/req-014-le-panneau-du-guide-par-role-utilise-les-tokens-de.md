@@ -2,7 +2,7 @@
 id: req-014
 type: requirement
 title: Le panneau du guide par rôle utilise les tokens de design
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -58,3 +58,9 @@ Et l'écart vertical entre le panneau et le bouton d'aide est de 70px
 ## Hors périmètre
 
 - La largeur du panneau, sa hauteur maximale et son ombre ne sont pas couvertes tant qu'aucun token ne correspond à leurs valeurs.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

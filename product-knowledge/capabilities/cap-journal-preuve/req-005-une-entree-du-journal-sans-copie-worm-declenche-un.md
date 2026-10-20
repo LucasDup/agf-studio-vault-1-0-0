@@ -2,7 +2,7 @@
 id: req-005
 type: requirement
 title: Une entrée du journal sans copie WORM déclenche un signal d'alerte
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -60,3 +60,9 @@ Alors le signal indique deux entrées sans copie WORM
 
 - L'acheminement du signal vers l'astreinte (règle d'alerte, outil de notification) relève de l'exploitation.
 - La nouvelle tentative de copie avant tout signalement est couverte par `req-011`.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

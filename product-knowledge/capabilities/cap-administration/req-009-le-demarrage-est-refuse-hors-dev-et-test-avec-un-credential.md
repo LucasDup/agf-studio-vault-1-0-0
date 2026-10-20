@@ -2,7 +2,7 @@
 id: req-009
 type: requirement
 title: Le démarrage est refusé hors dev et test avec un credential de développement
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -67,3 +67,9 @@ Alors le back end démarre
 ## Hors périmètre
 
 - Les autres valeurs de développement par défaut de la configuration (mot de passe de la base principale, jeton Vault) ne sont pas couvertes ici.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

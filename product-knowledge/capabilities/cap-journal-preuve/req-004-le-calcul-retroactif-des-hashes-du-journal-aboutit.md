@@ -2,7 +2,7 @@
 id: req-004
 type: requirement
 title: Le calcul rétroactif des hashes du journal aboutit après une interruption
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -66,3 +66,9 @@ Et le calcul se termine sans erreur
 ## Hors périmètre
 
 - Le déclenchement du calcul (au démarrage ou sur demande) n'est pas fixé ici.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

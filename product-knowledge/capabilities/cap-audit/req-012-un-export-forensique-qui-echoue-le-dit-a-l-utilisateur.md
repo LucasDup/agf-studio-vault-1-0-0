@@ -2,7 +2,7 @@
 id: req-012
 type: requirement
 title: Un export forensique qui échoue le dit à l'utilisateur
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -70,3 +70,9 @@ Et le bouton « Exporter pour audit » est de nouveau actif
 
 - Le message de limite d'export atteinte est déjà affiché et n'est pas modifié.
 - Le téléchargement d'un artefact par le Lecteur ou le Validateur n'est pas couvert (voir `cap-consultation`).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

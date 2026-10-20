@@ -2,7 +2,7 @@
 id: opp-004
 type: opportunity
 title: "Poser des garde-fous de configuration, de délais d'attente et de ressources"
-status: new
+status: dropped
 template_version: 2
 capabilities:
   - cap-administration
@@ -29,3 +29,13 @@ Aucune de ces situations n'a causé d'incident connu [document].
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.6 : « aucun timeout/circuit-breaker sur les appels Vault Transit » de l'Export forensique (calcul et export de la clé publique) ; le timeout par défaut de la connexion HTTP s'applique. [document]
 - **2026-09-22** · Revue de code (développement), BMAD-IHM · revue de code, Story 5.1 : la table `system_log_pre_partition_backup` (et son équivalent `event_log`) « reste en place indéfiniment sans mécanisme de nettoyage planifié » ; « nécessite une décision d'ops/runbook couvrant les deux tables ». [document]
 - **2026-09-23** · Revue de code (développement), BMAD-IHM · revue de code, Story 5.3 : « `infra/envs/{staging,prod}/` (configuration provider/backend racine) n'existe pas, empêchant un `terraform plan/apply` de bout en bout » ; « aucune story n'est actuellement scopée pour ce travail ». [document]
+
+## Disposition
+
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut dropped confirmé : La section Disposition donne la raison.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

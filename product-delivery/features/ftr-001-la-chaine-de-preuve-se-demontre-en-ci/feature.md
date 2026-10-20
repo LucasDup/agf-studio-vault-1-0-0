@@ -2,7 +2,7 @@
 id: ftr-001
 type: feature
 title: La chaîne de preuve se démontre en CI
-status: validated
+status: dropped
 template_version: 4
 kpis: []
 depends_on: []
@@ -80,3 +80,9 @@ Aucune.
 - **d3** · 2026-10-20 · Découpage de ftr-001 en 6 stories, dans l'ordre : sty-001 (balle traçante : le job des scénarios s'exécute sur le runner avec la base du banc et OpenSSL installé), sty-002 (un scénario ignoré ou absent du rapport fait échouer le job), sty-003 (archive altérée rejetée, OpenSSL absent nommé), sty-004 (le job backend:test dispose d'une base et d'un service de signature), sty-005 (écriture du journal refusée sans trace, req-003), sty-006 (calcul rétroactif, req-004). En parallèle après sty-001 : sty-002 et sty-003 ; sty-004 est indépendant de sty-001 ; sty-005 puis sty-006 suivent sty-004. Les 13 critères de req-001 à req-004 sont cités, dont req-004#ac1 et req-004#ac4 que le « Terminé quand » ne nomme pas. Périmètre différé : l'écriture concurrente pendant l'indisponibilité du service de signature ou pendant le calcul rétroactif (architecture#q11), l'archive altérée ailleurs que dans le journal d'approbations (clé publique, signature) et la valeur du délai d'attente du service de signature (ftr-001#q2). sty-004 est une mise en place sans requirement propre, ajoutée parce que [observé] le job backend:test n'a aucun service alors que les tests d'intégration du journal visent une base PostgreSQL (question sty-004#q1). [hypothèse] la cause de l'ignorance des scénarios en CI est que la commande SQL du banc (E2E_PSQL_CMD) n'est pas définie dans le job, donc la base y est jugée injoignable.
   - Raison : Un découpage par verrou de la chaîne de preuve : d'abord faire exécuter réellement les quatre scénarios (aujourd'hui ignorés sans que le job échoue), ensuite garder cette exécution (ignoré ou absent = échec), en parallèle les preuves de l'export, puis les tests du journal qui supposent un job de test outillé. Ordre et parallélisme vérifiés contre les règles de tree-rules.md : première tranche sans prérequis, prérequis réels et sans cycle, tickets parallèles sur des jobs et des fichiers distincts, chaque ticket vérifié par des critères cités ou locaux.
   - Décidé par : exécution headless
+- **d4** · 2026-10-20 · Feature abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la chaîne de preuve de BMAD-IHM sort de la direction du produit.
+  - Raison : Décision du product owner d'agf-studio, voir inbox/cadrage-agf-studio-2026-10-20.md, section 2, point 4.
+  - Décidé par : coordinateur
+- **d5** · 2026-10-20 · Passage au statut dropped confirmé : Une décision enregistre pourquoi la feature est `dropped`. ; Les requirements que seule cette feature met en œuvre sont retirés par le skill capability.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

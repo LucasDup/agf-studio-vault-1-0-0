@@ -2,7 +2,7 @@
 id: ftr-004
 type: feature
 title: Le front résiste aux erreurs
-status: draft
+status: dropped
 template_version: 4
 kpis: []
 depends_on: []
@@ -63,6 +63,12 @@ Aucune.
 - **d1** · 2026-10-20 · Revue cas limites de la feature et de ses requirements req-012 à req-014 : verdict global excellent, aucun constat critique ni élevé ; 6 constats moyens ou faibles, dont 1 reporté en question ouverte (q1).
   - Raison : Revue cas limites (edge-case-hunter) menée en exécution headless, sans sous-agent. Dimension revue cas limites : correcte. Constats : [edge-case-hunter] moyenne · export en cours ou sans réponse (req-012) — un second clic pendant l'export, ou une demande qui ne répond jamais, n'a pas de critère ; reporté en q1. [edge-case-hunter] moyenne · valeurs sans redéfinition (req-014) — aucun critère ne vérifie que les valeurs par défaut des tokens redonnent l'affichage actuel (18 px, 14 px), ni le comportement d'un token absent. [edge-case-hunter] moyenne · nom décodé dangereux ou vide (req-013) — un `filename*` qui décode en nom vide ou avec des séparateurs de chemin n'est pas traité (ac4 ne couvre que l'encodage invalide). [edge-case-hunter] faible · jeu de caractères (req-013) — un `filename*` en ISO-8859-1 ou avec étiquette de langue n'est pas couvert. [edge-case-hunter] faible · erreur de session (req-012) — une réponse 401 ou 403 à la demande d'export reçoit-elle le même message que l'erreur 500 ? [edge-case-hunter] faible · limite d'export atteinte (req-012) — la précédence entre ce message déjà affiché et le nouveau message d'échec n'est pas dite. Aucune correction appliquée : les requirements relèvent de agf-capability.
   - Décidé par : exécution headless
+- **d2** · 2026-10-20 · Feature abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la chaîne de preuve de BMAD-IHM sort de la direction du produit.
+  - Raison : Décision du product owner d'agf-studio, voir inbox/cadrage-agf-studio-2026-10-20.md, section 2, point 4.
+  - Décidé par : coordinateur
+- **d3** · 2026-10-20 · Passage au statut dropped confirmé : Une décision enregistre pourquoi la feature est `dropped`. ; Les requirements que seule cette feature met en œuvre sont retirés par le skill capability.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
 

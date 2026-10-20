@@ -2,7 +2,7 @@
 id: opp-011
 type: opportunity
 title: "Faire auditer l'accessibilité par un tiers indépendant"
-status: new
+status: dropped
 template_version: 2
 capabilities:
   - cap-nfr
@@ -22,3 +22,13 @@ Aucune source ne donne de date pour cet audit.
 
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Accessibility : « Audit RGAA tiers prévu post-MVP avant déploiement large. » [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, question ouverte TODO #6 : « à programmer post-MVP avant déploiement large. Prévoir un budget cabinet d'accessibilité externe. » [document]
+
+## Disposition
+
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut dropped confirmé : La section Disposition donne la raison.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

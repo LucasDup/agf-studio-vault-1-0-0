@@ -2,7 +2,7 @@
 id: sty-002
 type: story
 title: "Un scénario ignoré ou absent du rapport fait échouer le job et bloque la fusion"
-status: draft
+status: dropped
 template_version: 3
 requirements: [req-001]
 depends_on: [sty-001]
@@ -53,3 +53,12 @@ Le job des scénarios d'acceptation réglementaires échoue, et la merge request
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-20 · Story abandonnée le 2026-10-20 : la feature ftr-001 est abandonnée, le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la chaîne de preuve de BMAD-IHM sort de la direction du produit.
+  - Raison : Décision du product owner d'agf-studio, voir inbox/cadrage-agf-studio-2026-10-20.md, section 2, point 4.
+  - Décidé par : coordinateur
+- **d2** · 2026-10-20 · Passage au statut dropped confirmé : Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon).
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

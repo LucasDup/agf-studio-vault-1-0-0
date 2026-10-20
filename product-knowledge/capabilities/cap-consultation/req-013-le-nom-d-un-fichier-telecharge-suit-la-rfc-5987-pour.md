@@ -2,7 +2,7 @@
 id: req-013
 type: requirement
 title: Le nom d'un fichier téléchargé suit la RFC 5987 pour les caractères non ASCII
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -57,3 +57,9 @@ Alors le nom proposé est « forensic-export-p1.zip »
 ## Hors périmètre
 
 - Le nom du fichier est choisi par le back end ; ce requirement ne modifie pas les noms qu'il produit.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

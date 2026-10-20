@@ -2,7 +2,7 @@
 id: ftr-002
 type: feature
 title: La chaîne de preuve est observable
-status: draft
+status: dropped
 template_version: 4
 kpis: []
 depends_on:
@@ -76,3 +76,9 @@ Aucune.
 - **d1** · 2026-10-20 · Revue cas limites de la feature et de ses requirements req-005 à req-008 : verdict global excellent, aucun constat critique ni élevé ; 5 constats moyens ou faibles, dont 1 reporté en question ouverte (q2).
   - Raison : Revue cas limites (edge-case-hunter) menée en exécution headless, sans sous-agent. Dimension revue cas limites : correcte. Constats : [edge-case-hunter] moyenne · reprise après échec (req-005, req-007#ac4) — une entrée sans copie qui est copiée plus tard, ou un snapshot en échec capturé au rejeu, n'a pas de critère : le signal revient-il à zéro, l'entrée d'échec de l'audit trail reste-t-elle ? reporté en q2. [edge-case-hunter] moyenne · limite de mois et fuseau (req-006) — le passage au mois suivant retire une partition à venir ; le fuseau du « mois en cours » n'est pas dit. [edge-case-hunter] moyenne · absence de données (req-006) — un journal sans aucune partition à venir ou non partitionné n'a pas de critère. [edge-case-hunter] faible · limite des 15 minutes (req-005#ac1, req-005#ac2) — la minute exacte 10 h 15 n'est pas tranchée. [edge-case-hunter] faible · rôle non autorisé (req-008) — un Lecteur ou un Validateur qui ouvre l'audit trail n'a pas de critère. Aucune correction appliquée : les requirements relèvent de agf-capability.
   - Décidé par : exécution headless
+- **d2** · 2026-10-20 · Feature abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la chaîne de preuve de BMAD-IHM sort de la direction du produit.
+  - Raison : Décision du product owner d'agf-studio, voir inbox/cadrage-agf-studio-2026-10-20.md, section 2, point 4.
+  - Décidé par : coordinateur
+- **d3** · 2026-10-20 · Passage au statut dropped confirmé : Une décision enregistre pourquoi la feature est `dropped`. ; Les requirements que seule cette feature met en œuvre sont retirés par le skill capability.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

@@ -2,7 +2,7 @@
 id: req-002
 type: requirement
 title: L'export forensique se vérifie avec OpenSSL installé par le pipeline
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -54,3 +54,9 @@ Et le scénario n'est ni réussi ni ignoré
 ## Hors périmètre
 
 - L'exécution des quatre scénarios comme porte bloquante de la branche par défaut est couverte par `req-001`.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

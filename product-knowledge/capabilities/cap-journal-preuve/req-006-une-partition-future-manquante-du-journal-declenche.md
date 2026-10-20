@@ -2,7 +2,7 @@
 id: req-006
 type: requirement
 title: Une partition future manquante du journal déclenche un signal d'alerte
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -57,3 +57,9 @@ Et le signal n'est plus en alerte
 
 - Le journal du système est partitionné par le même mécanisme et n'est pas couvert ici.
 - La reprise de la maintenance des partitions est une action d'exploitation.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

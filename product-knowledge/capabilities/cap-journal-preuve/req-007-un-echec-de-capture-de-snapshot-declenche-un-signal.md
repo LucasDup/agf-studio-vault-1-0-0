@@ -2,7 +2,7 @@
 id: req-007
 type: requirement
 title: Un échec de capture de snapshot déclenche un signal d'alerte
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -63,3 +63,9 @@ Alors le signal d'alerte n'indique aucun nouvel échec de capture de snapshot
 
 - La visibilité de cet échec pour l'Auditeur dans l'historique de l'artefact est couverte par `req-008`.
 - L'échec de la copie WORM du snapshot n'est pas couvert ici.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

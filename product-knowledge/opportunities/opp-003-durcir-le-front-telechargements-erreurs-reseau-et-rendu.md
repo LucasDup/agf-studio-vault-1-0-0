@@ -2,7 +2,7 @@
 id: opp-003
 type: opportunity
 title: "Durcir le front : téléchargements, erreurs réseau, cohérence visuelle et pages publiques"
-status: new
+status: dropped
 template_version: 2
 capabilities:
   - cap-consultation
@@ -30,3 +30,13 @@ L'équipe de développement renvoie ces points à « un sprint de durcissement f
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.5 : `artifact.model.ts` porte des champs de la Story 3.10 (`validationStatus`/`approvedBy`) ajoutés dans le commit de la 4.5 ; « à revalider si Story 3.10 est amenée à modifier ces mêmes champs ». [document]
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.7 : le bandeau « dépôt Git source temporairement inaccessible » prévu en vue artefact (Story 1.8, critère 4) n'a aucun composant dédié ; « à vérifier/implémenter si un audit UX futur constate son absence réelle ». [document]
 - **2026-09-23** · Revue de code (développement), BMAD-IHM · revue de code, Story 5.4 : la section EULA de la page « À propos » reste derrière l'authentification, alors qu'« un EULA est habituellement consultable avant authentification » ; à réévaluer si la Conformité exige un accès public. [document]
+
+## Disposition
+
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut dropped confirmé : La section Disposition donne la raison.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

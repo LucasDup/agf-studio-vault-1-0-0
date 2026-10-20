@@ -2,7 +2,7 @@
 id: opp-001
 type: opportunity
 title: "Démontrer par des tests les chemins d'échec de la chaîne de preuve et combler les trous de couverture"
-status: new
+status: dropped
 template_version: 2
 capabilities:
   - cap-journal-preuve
@@ -29,3 +29,13 @@ Ces trous deviennent un sujet pour le sponsor dès que la Direction des Risques 
 - **2026-09-11** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.9 : le test de bascule T2 « ne contrôle que l'accessibilité du bucket WORM répliqué et le nombre d'objets, jamais la fraîcheur de la réplication » (prérequis documenté : retard de réplication inférieur à 5 minutes). [document]
 - **2026-09-22** · Revue de code (développement), BMAD-IHM · revue de code, Story 5.1 : « Aucun test ne vérifie l'enregistrement du bean `SystemLogRetentionPurgeScheduler`/`RetentionSchedulingConfig` dans le contexte Spring » ; risque jugé faible. [document]
 - **2026-09-23** · Revue de code (développement), BMAD-IHM · revue de code, Story 5.4 : la page « À propos » et sa section EULA n'ont « jamais eu de test E2E depuis [leur] création ». [document]
+
+## Disposition
+
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut dropped confirmé : La section Disposition donne la raison.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

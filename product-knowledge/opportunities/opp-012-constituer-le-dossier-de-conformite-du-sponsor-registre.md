@@ -2,7 +2,7 @@
 id: opp-012
 type: opportunity
 title: "Constituer le dossier de conformité du sponsor : registre des tiers ICT, pré-revue de la Direction des Risques et de la Conformité, sign-off sécurité"
-status: new
+status: dropped
 template_version: 2
 capabilities:
   - cap-nfr
@@ -26,3 +26,13 @@ Aucune source ne donne d'échéance ; le PRD du produit la porte en question ouv
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, question ouverte TODO #8 : « Pré-revue DRC informelle » environ deux semaines avant la démonstration officielle, pour faire valider le banc de test des scénarios d'acceptation par la Direction des Risques et de la Conformité. [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, question ouverte TODO #9 : confirmer avec l'équipe IAM de la banque la rétention des logs de l'IdP, « 1 an minimum requis pour DORA Art. 16.6 ». [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, question ouverte TODO #10 : confirmer l'engagement de la Direction et d'un audit interne après la première version : « Validateurs métier pour la démo + ≥ 1 audit interne dans les 12 mois utilisant l'export forensique. » [document]
+
+## Disposition
+
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut dropped confirmé : La section Disposition donne la raison.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

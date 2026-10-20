@@ -2,7 +2,7 @@
 id: req-001
 type: requirement
 title: Les quatre scénarios d'acceptation réglementaires bloquent la branche par défaut
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -56,3 +56,9 @@ Et le rapport de tests nomme chaque scénario ignoré
 
 - La vérification de l'export avec OpenSSL sur un runner qui ne l'embarque pas est couverte par `req-002`.
 - Le seuil d'accessibilité mesuré par le même job relève des requirements d'accessibilité de `cap-nfr`.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

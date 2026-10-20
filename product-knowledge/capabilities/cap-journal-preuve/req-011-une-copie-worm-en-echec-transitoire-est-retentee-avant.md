@@ -2,7 +2,7 @@
 id: req-011
 type: requirement
 title: Une copie WORM en échec transitoire est retentée avant d'être signalée
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -70,3 +70,9 @@ Et un échec de copie est consigné pour l'entrée « evt-203 »
 
 - Le signal d'alerte sur les entrées sans copie WORM est couvert par `req-005`.
 - Le choix de refuser ou non l'Approbation en cours quand la copie échoue définitivement n'est pas fixé ici.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

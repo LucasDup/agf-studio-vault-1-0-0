@@ -2,7 +2,7 @@
 id: req-003
 type: requirement
 title: Une entrée du journal n'est pas écrite quand le service de signature est indisponible
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -57,3 +57,9 @@ Et la vérification de la chaîne du journal ne signale aucune rupture
 ## Hors périmètre
 
 - Le délai d'attente du service de signature lui-même n'est pas fixé ici (voir `opp-004`).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

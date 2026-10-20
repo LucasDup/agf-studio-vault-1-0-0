@@ -2,7 +2,7 @@
 id: opp-005
 type: opportunity
 title: "Gérer plusieurs projets avec des droits différenciés par projet"
-status: new
+status: dropped
 template_version: 2
 capabilities:
   - cap-administration
@@ -21,3 +21,13 @@ Les sources se contredisent sur l'état réel : le code stocke déjà plusieurs 
 ## Demandes
 
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Growth Features : « Multi-projet avec droits différenciés (RBAC par projet). » Le périmètre de la première version dit « Mono-projet » et l'exigence de scalabilité NFR24 demande une « architecture compatible multi-projet en v2 sans refactor majeur ». [document]
+
+## Disposition
+
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut dropped confirmé : La section Disposition donne la raison.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

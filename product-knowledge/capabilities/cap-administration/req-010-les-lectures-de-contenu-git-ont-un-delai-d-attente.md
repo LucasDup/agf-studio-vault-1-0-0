@@ -2,7 +2,7 @@
 id: req-010
 type: requirement
 title: Les lectures de contenu Git ont un délai d'attente et un coupe-circuit
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -59,3 +59,9 @@ Et la lecture aboutit
 
 - Les autres appels sortants (service de signature, stockage WORM) ne sont pas couverts ici (voir `opp-004`).
 - Les valeurs par défaut du délai, du seuil et de la durée d'ouverture ne sont pas fixées ici.
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
