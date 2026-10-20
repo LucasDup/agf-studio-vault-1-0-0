@@ -24,7 +24,7 @@ Elle se lit sans connaître git.
 Ce sur quoi un utilisateur se connecte dans agf-studio pour travailler un produit.
 Un espace donne accès aux agents de la méthode, aux skills et à leur personnalisation, à la connaissance produit et à la livraison du produit, et aux liens vers ses sources externes.
 
-- **À éviter :** workspace (mot anglais), projet (terme de l'ancienne direction)
+- **À éviter :** workspace (mot anglais)
 - **Voir aussi :** Super agent (l'agent d'accueil de l'espace)
 
 ### Graphe global

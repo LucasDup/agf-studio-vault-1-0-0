@@ -125,3 +125,11 @@ Origine : architecture · dropped
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : adr-028, adr-029 et adr-030 remplacent adr-005, adr-008 et adr-006 : la question est tranchée par la demande de coordination.
+
+Origine : architecture · dropped
+- **q16** · 2026-10-20 · dropped · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise (prd#q10) ? Les skills de la méthode ne tournent aujourd'hui que dans Claude Code ou Copilot (agf-method/help/agents.md), ce qui contraint le choix : un runtime qui ne les charge pas ne ferait pas agir le super agent sur un artefact. La discussion est hors de la première feature (prd#d7) ; aucun composant n'est prévu pour elle dans cette architecture.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Doublon, et dépassée par la réorientation (prd#d12, prd#d13) : elle ne visait que le super agent et proposait des SDK et un proxy ; le choix du harnais réutilisé est porté par architecture#q24.

@@ -174,3 +174,11 @@ Origine : prd · dropped
   - Responsable : Architect
   - Bloquante : non
   - Raison : Décalée par rapport à prd#d13 (revue critique, 2026-10-20) : elle proposait des SDK et un proxy et ne visait que le super agent ; remplacée par une question sur le harnais existant à réutiliser pour tous les agents.
+
+Origine : prd · dropped
+- **q19** · 2026-10-20 · dropped · Quel harnais d'agents existant agf-studio réutilise-t-il pour faire tourner tous les agents de la méthode, en n'en abstrayant que le terminal (prd#d13) ? Les skills de la méthode ne tournent aujourd'hui que dans Claude Code ou Copilot (agf-method/help/agents.md), et le choix dépend des modèles joignables depuis l'hébergement (prd#d17).
+  - Posée par : revue critique
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Doublon : le choix du harnais existant à réutiliser est une question d'architecture, portée par architecture#q24 avec la piste du Copilot SDK.
