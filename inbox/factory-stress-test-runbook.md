@@ -53,7 +53,7 @@ done
 | `AGF_GIT_COMMITTER_NAME`, `AGF_GIT_COMMITTER_EMAIL` | every commit, merge and tag | set | none |
 | `AGF_GIT_SIGNING_KEY` | every commit, merge and tag (text of an OpenSSH private key) | set | see 2.3 |
 | `AGF_REPOSITORIES_ROOT` | harness build, vault scripts | unset | export `~/dev/agentic-factory/repositories` (see 2.4) |
-| `AGF_REFERENCE_REPOSITORY` | the design's scaffold step, see 2.6 | unset | export an HTTPS URL, see 2.6 |
+| `AGF_REFERENCE_REPOSITORY` | the design's scaffold step, see 2.6 | unset | none: since merge `31dbfca` it is read only when the acceptance repository is empty, which `agf-studio-acceptance` is not |
 | `AGF_CLAUDE_OAUTH_TOKEN` | profile `claude-subscription` | set | none |
 | `AGF_CODEX_HOME` | profile `codex-subscription` | set, as the literal `~/.codex`, the live Codex folder | decision 3.6 |
 | `AGF_ANTHROPIC_API_KEY` | profile `claude-api` | set | none |
@@ -115,7 +115,7 @@ The recipes pin plugins by commit (the builder's recipe pins agf-builder `e03e3b
 
 ### 2.5 Images, Temporal and the worker
 
-The images on 2026-10-20: `agf-egress-proxy:dev` built 12 hours before the check and `agf-runner-base:dev` an hour before.
+The images on 2026-10-20 at the end of the coordination: `agf-runner-base:dev` rebuilt from `main` `4c4f062`, `agf-egress-proxy:dev` from the morning.
 The runner image copies `src/`, so it must be rebuilt after every merge into `main` that touches `src/`, and at the start of the session from the `main` the session runs:
 
 ```sh
@@ -149,11 +149,7 @@ A rebuilt `agf-runner-base:dev` is picked up by the next run without restarting 
 Measured in the clones (`git ls-files`): `agf-studio-acceptance` holds a README and nothing else, so it is not « nothing but `.git` ».
 What `acceptance.py` does with it, read in `scaffold_acceptance`:
 
-1. It reads `AGF_REFERENCE_REPOSITORY` first, with `activities._env`, which raises `AGF_REFERENCE_REPOSITORY is not set` as a non-retryable error: with the variable unset the design of any feature ends `error` at the scaffold step, before it looks at the repository.
-2. The repository then holds a file (the README), so the reference project is not copied; with no `pom.xml` the activity returns `scaffolded = False` and touches nothing (`if not (work / "pom.xml").is_file()`).
-3. The reference project (the bank's `cucumber_selenium4_runner`) is therefore never cloned here, and it is unreachable anyway; `AGF_REFERENCE_REPOSITORY` only has to be a non-empty value without credentials in it.
-
-So export any HTTPS URL that is not a secret, for instance `AGF_REFERENCE_REPOSITORY=https://example.invalid/unused.git`, and write the fact down as feedback: a variable required before it is known to be needed.
+Since merge `31dbfca` of agf-orchestrator, `scaffold_acceptance` reads `AGF_REFERENCE_REPOSITORY` only when the clone holds nothing but `.git`; `agf-studio-acceptance` holds a README, so nothing is scaffolded, the variable is not needed, and devops and the tester start from a README.
 The consequence is the risk of the whole design phase: the acceptance repository starts as a README, so devops must write all of `ACCEPTANCE_FILES` (`.agf/runner.Dockerfile`, `ci/dry-run`, `ci/acceptance`, `compose.yaml`) and the tester a whole Cucumber project from nothing, where the recipes and agf-tester's skills assume the reference project's layout (`automation-java`).
 Whether they can is unmeasured; decision 3.9 lists the options.
 
@@ -177,7 +173,10 @@ uv run tools/smoke_profiles.py --profile claude-subscription --vault ~/dev/agent
 
 Expected: the checks print `ok` and the exit code is 0.
 Stop the dev server and the worker of 2.5 before it, or the script reuses the server that answers on `TEMPORAL_ADDRESS` and starts its own worker on the group of the smoke run, which is harmless but confusing in the Temporal UI.
-Measured on 2026-10-20 (`tools/smoke_profiles.py`, tier `light`): `claude-subscription` passed (`haiku`, 59 s, 0.024 USD); `codex-subscription` reached OpenAI on `gpt-6.1-sol` and failed on the strict schema, which the branch `build/codex-strict-schema` of the orchestrator fixes and the branch `build/codex-tiers` (D33: `gpt-6-luna` at `low`, `gpt-6.1-sol` at `medium`, `gpt-6-astra` at `high`) builds on; neither is merged into `main` as of this writing (`git branch -a` in `ORCH`); `mistral-api` cannot run on the key in the shell; `copilot-subscription` has no token.
+Measured on 2026-10-20: `claude-subscription` passed with `tools/smoke_profiles.py` on tier `light` (`haiku`, 59 s, 0.024 USD).
+`codex-subscription` ran four times on `sandbox/agf-studio-vault` after the merges `ba2b5d5` (`build/codex-strict-schema`) and `4c4f062` (`build/codex-tiers`, D33) in agf-orchestrator's `main`, and all four `succeeded`: no tier on `gpt-6.1-sol`, 74 s; `light` on `gpt-6-luna` at `low`, 54 s; `standard` on `gpt-6.1-sol` at `medium`, 74 s; `deep` on `gpt-6-astra` at `high`, 119 s.
+Each of the four made 40 denied `CONNECT` attempts to two `oaiusercontent.com` hosts and succeeded anyway, so the script's « egress refused » check fails while the run passes; whether to allow those hosts is a decision for the maintainer (D18).
+`mistral-api` cannot run on the key in the shell; `copilot-subscription` has no token.
 A designer run saves nothing, so the smoke run does not cover the save path (sign, commit, push): the first real step does.
 
 ### 2.9 The vault
@@ -196,7 +195,7 @@ The `ftr-002` and `ftr-003` features carry open questions (`ftr-002#q1` to `q3`,
 
 ### 2.10 The checklist, in order
 
-- [ ] 2.1 variables set (and `AGF_SANDBOX_GIT_TOKEN`, `AGF_GIT_BASE_URL`, `AGF_REPOSITORIES_ROOT`, `AGF_REFERENCE_REPOSITORY` added).
+- [ ] 2.1 variables set (and `AGF_SANDBOX_GIT_TOKEN`, `AGF_GIT_BASE_URL`, `AGF_REPOSITORIES_ROOT` added).
 - [ ] 2.2 four `ls-remote` lines.
 - [ ] 2.3 the signing key parses.
 - [ ] 2.4 the three clones under `AGF_REPOSITORIES_ROOT`.
@@ -211,13 +210,13 @@ Each decision has the coordinator's recommendation in one line; none is taken in
 
 ### 3.1 The profile of the design queue
 
-Options: `claude-subscription` (proved by a smoke run on 2026-10-20); `claude-api` (same runtime, billed per token on `AGF_ANTHROPIC_API_KEY`, never smoke-run); `codex-subscription` (after the merge of `build/codex-strict-schema` and `build/codex-tiers` and a green smoke run per tier; one run at a time per login, D29); `copilot-subscription` and `mistral-api` are out (no token, refused key).
+Options: `claude-subscription` (proved by a smoke run on 2026-10-20); `claude-api` (same runtime, billed per token on `AGF_ANTHROPIC_API_KEY`, never smoke-run); `codex-subscription` (proved by one smoke run per tier on 2026-10-20; one run at a time per login, D29); `copilot-subscription` and `mistral-api` are out (no token, refused key).
 Recommendation: `claude-subscription`; a comparison run on `codex-subscription` of the same feature doubles the cost and the time and goes in a separate session.
 
 ### 3.2 The profile of the build
 
 Same options.
-Recommendation: `claude-subscription` too, so that a failure is the factory's and not a second runtime's; `codex-subscription` for the build only once its smoke run has passed on all three tiers.
+Recommendation: `claude-subscription` too, so that a failure is the factory's and not a second runtime's; `codex-subscription` for the build, since its smoke run passed on all three tiers on 2026-10-20.
 
 ### 3.3 The tier override
 
@@ -241,6 +240,7 @@ Recommendation: leave both out; they are not the local tranche, and `ftr-004` ca
 ### 3.6 `AGF_CODEX_HOME`
 
 Today it is the live `~/.codex`; the README asks for a folder of its own (`~/.agf-codex`), because the worker copies `auth.json` into each run and writes the refreshed login back (D29), and a worker writing into the live folder can race the maintainer's own Codex.
+The runs of 2026-10-20 used `~/.codex` through an expanded `AGF_CODEX_HOME` (the worker does not expand `~`); export `$HOME/.codex` or the dedicated folder, never the literal `~`.
 Only relevant if `codex-subscription` is chosen.
 Recommendation: make `~/.agf-codex` with `CODEX_HOME=~/.agf-codex codex login` (README, "Run a product queue") before the first Codex run, and do not point the worker at `~/.codex`.
 
