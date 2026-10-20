@@ -2,7 +2,7 @@
 id: cap-super-agent
 type: capability
 title: Discussion avec le super agent
-status: draft
+status: active
 template_version: 3
 ---
 
@@ -10,7 +10,7 @@ template_version: 3
 
 ## Finalité
 
-**Intention :** Un product owner ou un business analyst peut discuter avec le super agent à côté de l'artefact qu'il lit, pour interagir directement avec cet artefact. La capability est dans le périmètre du PRD, mais hors de la première feature.
+**Intention :** Un product owner ou un business analyst peut discuter avec le super agent à côté de l'artefact qu'il lit, pour interagir directement avec cet artefact.
 
 ## Utilisateurs servis
 
@@ -41,3 +41,9 @@ template_version: 3
   - Posée par : exécution headless
   - Responsable : product owner
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut active confirmé : la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71). ; L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier. ; Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
