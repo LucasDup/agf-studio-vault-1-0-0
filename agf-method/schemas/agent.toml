@@ -1,0 +1,83 @@
+# Schéma des agents : les attributs que la source d'un agent (agf-method/agents/agf-<agent>.toml, table [agent])
+# et son fichier de surcharge (agf-method/custom/agf-<agent>.toml, table [agent]) peuvent porter.
+# Tiré de knowledge/attributes/agent_attributes.toml ; remplacé à l'update, jamais édité dans un vault.
+#
+# type   : string, array of strings, array of tables
+# merge  : replace (la surcharge l'emporte), append (la surcharge s'ajoute après), locked (non surchargeable)
+# state  : keep (surchargeable) ou lock (défini par le package seul)
+
+# Noms retirés d'agf-method : signalés « dropped in agf-method », pas « unknown ».
+dropped = ["activation_steps_prepend", "activation_steps_append", "identity"]
+deferred = []
+
+[attributes.name]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le prénom fait partie de l'identité de l'agent ; pour un autre nom, créer un agent propre."
+description = "Prénom de l'agent."
+
+[attributes.title]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le titre fait partie de l'identité de l'agent."
+description = "Intitulé de poste de l'agent."
+
+[attributes.icon]
+type = "string"
+merge = "replace"
+state = "keep"
+reason = "Purement cosmétique."
+description = "Emoji qui commence chaque message de l'agent."
+
+[attributes.role]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le rôle cadre ce à quoi sert l'agent dans la méthode."
+description = "Ce à quoi sert l'agent, en une phrase."
+
+[attributes.communication_style]
+type = "string"
+merge = "replace"
+state = "keep"
+reason = "Change la voix de l'agent sans changer son expertise."
+description = "La façon dont l'agent parle : ton, franchise, niveau de détail."
+
+[attributes.persistent_facts]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Le contexte propre à l'équipe s'ajoute, il ne remplace rien."
+description = "Faits que l'agent garde en tête toute la session : une phrase, ou « file: » suivi d'un chemin ou d'un glob."
+
+[attributes.principles]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les principes de base ne se retirent ni ne se réordonnent."
+description = "Règles de conduite de l'agent ; les surcharges s'ajoutent après les principes livrés."
+
+[attributes.menu]
+type = "array of tables"
+merge = "append"
+state = "keep"
+reason = "Les entrées s'ajoutent avec un nouveau code ; réutiliser un code livré est refusé, car le Supervisor route par les entrées livrées."
+description = "Menu de l'agent ; chaque entrée a un code, une description et exactement l'un de skill ou prompt."
+
+[attributes.menu.fields.code]
+type = "string"
+description = "Code court de l'entrée, unique dans le menu de l'agent."
+
+[attributes.menu.fields.description]
+type = "string"
+description = "Texte affiché à côté du code."
+
+[attributes.menu.fields.skill]
+type = "string"
+description = "Nom du skill lancé par l'entrée ; exclusif avec prompt."
+
+[attributes.menu.fields.prompt]
+type = "string"
+description = "Consigne exécutée directement par l'entrée ; exclusive avec skill."

@@ -1,0 +1,100 @@
+[artefact]
+type = "feature"
+trigram = "ftr"
+owner = "pm"
+skill = "agf-feature"
+path = "product-delivery/features/ftr-<nnn>-<slug>/feature.md"
+template_version = 4
+statuses = ["draft", "validated", "ready", "in-progress", "done", "dropped"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["validated", "dropped"]
+validated = ["ready", "draft", "dropped"]
+ready = ["in-progress", "validated", "dropped"]
+in-progress = ["done", "dropped"]
+done = []
+dropped = []
+
+[artefact.frontmatter]
+required = [
+  "id",
+  "type",
+  "title",
+  "status",
+  "template_version",
+  "kpis",
+  "depends_on",
+]
+
+[[artefact.links]]
+field = "kpis"
+targets = ["kpi"]
+cardinality = "0..n" # recommended, never blocking
+
+[[artefact.links]]
+field = "depends_on"
+targets = ["feature"]
+cardinality = "0..n"
+
+[artefact.gates]
+validated = [
+  "[review] 3 to 6 'done when' checks are written, each observable without opening a story.",
+  "[review] Scope has at least one entry under 'out'.",
+  "[review] The feature checklist passes.",
+  "[script] At least one requirement names this feature in its `features`.",
+  "[review] Every requirement that names this feature in its `features` passes the requirement checklist.",
+  "[review] The `edge-case-hunter` lens of `agf-review` has run on the feature and its requirements and its verdict is recorded in the decisions; the architect has also reviewed it if it touches the architecture.",
+  "[review] No open question blocks the breakdown into stories.",
+]
+ready = [
+  "[review] The breakdown workflow has cut the feature's stories.",
+  "[script] Coverage: every acceptance criterion of the `proposed` functional requirements naming this feature is cited by at least one of its stories, and every `proposed` non-functional requirement naming it is cited by at least one story.",
+  "[script] The feature's decision in force carries `Verdict : acceptée`.",
+  "[review] Each contract change in « Évolutions de contrat » is confirmed by the developer, the UX designer, the PM and the architect, and each confirmation is recorded in the decisions.",
+  "[review] Each breaking change has a decision saying why a compatible change was not possible, with the architect's analysis of the impact on the consumers.",
+  "[review] Every decision recorded since the feature became `validated`, the breakdown's scope changes included, is reviewed in the acceptance verdict.",
+]
+in-progress = [
+  "[script] At least one story or spike of the feature is `in-progress` or `done`.",
+]
+done = [
+  "[script] Every story, spike and bug in the feature folder is `done` or dropped.",
+  "[review] Every decision that is product-wide has been carried over to the PRD's standing decisions or to the architecture as an ADR, citing this feature.",
+  "[script] No question is open.",
+]
+dropped = [
+  "[review] A decision records why the feature is dropped.",
+  "[review] Requirements that only this feature implements are retired by the capability skill.",
+]
+
+[artefact.gates_fr]
+validated = [
+  "3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story.",
+  "Le périmètre a au moins une entrée sous « hors périmètre ».",
+  "La checklist de la feature est validée.",
+  "Au moins un requirement nomme cette feature dans son champ `features`.",
+  "Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements.",
+  "La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture.",
+  "Aucune question ouverte ne bloque le découpage en stories.",
+]
+ready = [
+  "Le skill breakdown a découpé les stories de la feature.",
+  "Couverture : chaque critère d'acceptation des functional requirements `proposed` qui nomment cette feature est cité par au moins une de ses stories, et chaque non-functional requirement `proposed` qui la nomme est cité par au moins une story.",
+  "La décision en vigueur de la feature porte `Verdict : acceptée`.",
+  "Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le développeur, le UX designer, le PM et l'architecte, et chaque confirmation est enregistrée dans les décisions.",
+  "Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'architecte sur l'impact pour les consommateurs.",
+  "Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.",
+]
+in-progress = [
+  "Au moins une story ou un spike de la feature est `in-progress` ou `done`.",
+]
+done = [
+  "Chaque story, spike et bug du dossier de la feature est `done` ou `dropped`.",
+  "Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.",
+  "Aucune question n'est ouverte.",
+]
+dropped = [
+  "Une décision enregistre pourquoi la feature est `dropped`.",
+  "Les requirements que seule cette feature met en œuvre sont retirés par le skill capability.",
+]

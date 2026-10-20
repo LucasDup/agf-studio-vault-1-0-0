@@ -1,0 +1,45 @@
+[artefact]
+type = "capability"
+trigram = "cap"
+owner = "analyst"
+skill = "agf-capability"
+path = "product-knowledge/capabilities/cap-<name>/capability.md"
+template_version = 3
+statuses = ["draft", "active", "retired"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["active", "retired"]
+active = ["retired"]
+retired = []
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version"]
+
+# A capability stores no link fields: its requirements are its folder, and features, KPIs, opportunities and journeys link to it.
+
+[artefact.gates]
+active = [
+  "[review] Reached from `draft` once an analyst approved the shell; `agf-onboarding` creates the capability `active` directly, after the analyst approved the whole list (D71).",
+  "[review] `id` is `cap-<descriptive-name>` (lowercase ASCII, French word), unique, and equal to the folder name; `cap-nfr` is reserved for product-wide non-functional requirements.",
+  "[review] The shell states an intent and at least one line of inclusion or exclusion; the success signal and the users served are optional.",
+]
+retired = [
+  "[review] No requirement in the folder is `proposed` or `active`.",
+  "[review] No feature that is `draft`, `validated`, `ready` or `in-progress` has requirements in this capability.",
+  "[review] No `active` KPI or opportunity still names this capability as its scope or as affected; otherwise they are re-pointed first.",
+  "[review] `cap-nfr` can never be retired.",
+]
+
+[artefact.gates_fr]
+active = [
+  "la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71).",
+  "L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier.",
+  "Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.",
+]
+retired = [
+  "Aucun requirement du dossier n'est `proposed` ou `active`.",
+  "Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability.",
+  "Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés.",
+  "`cap-nfr` ne peut jamais être retirée.",
+]

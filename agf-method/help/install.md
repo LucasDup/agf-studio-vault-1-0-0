@@ -1,0 +1,82 @@
+# Setup et update
+
+## Le vault
+
+Un vault est un repository git qui contient les dossiers `agf-method/`, `product-knowledge/` et `product-delivery/`.
+Les repositories du code sont clonés dans un dossier `repositories/` ignoré par git.
+Aucun repository n'est demandé au setup : on documente le produit d'abord, et « ajoute un repository » en déclare un plus tard.
+Un vault par application, ou un seul pour plusieurs applications qui forment un même produit : l'équipe choisit.
+La racine du vault est le dossier le plus proche qui contient `agf-method/`.
+
+## Faire le setup (une fois par produit, par une seule personne)
+
+Sous Windows :
+
+1. Décompresser le package n'importe où, entrer dans le dossier décompressé et double-cliquer sur `installer-agf-method-windows.bat`.
+2. Le programme installe Scoop et les outils manquants (git, `uv`, jq), puis ne demande qu'une chose : le dossier du vault.
+   Un repository git existant est utilisé tel quel ; un dossier qui n'est pas un repository git est transformé en repository git, qu'il soit vide ou non (il faudra créer le projet sur GitLab et pousser).
+   Il fait ensuite le setup sans autre question ; en cas d'erreur, il affiche le log du setup.
+3. Redémarrer VS Code, ouvrir le dossier, faire confiance au dossier, puis demander au Supervisor de finir le setup : il applique le plan sans poser de question sur les repositories, et ne demande un accord que si le plan retire des fichiers.
+   Il ne pose la question du mode que si le dossier contient le code d'une application (mode embedded ou mode external) ; sinon le mode external est choisi sans question, et le Supervisor propose de déplacer dans `inbox/` ce que le dossier contenait déjà.
+   Un vault d'usine (`factory = true` dans `agf-method/config.toml`, réponse donnée sur demande, jamais posée) laisse le verdict enregistré du rôle reviewer confirmer les lignes de gate à jugement.
+4. Le setup se termine par un état, puis le Supervisor enregistre les fichiers du setup dans git (skill git, voir `git.md`) ; le travail suivant est enregistré de la même façon, sans rien vous demander.
+   Si le repository n'a pas encore de remote, le Supervisor dit que l'on pourra demander plus tard au tech lead de créer le repository sur GitLab (ou le faire directement) ; quand l'URL du projet est donnée, il relie lui-même le vault à ce projet.
+   Il donne enfin un conseil sur les LLM (`copilot.md`) et propose une présentation de la méthode avec un exemple, ou de commencer.
+
+Le programme règle aussi `UV_SYSTEM_CERTS`, pour que `uv` fasse confiance au certificat de l'entreprise sur le réseau interne.
+Il vérifie VS Code et dit comment l'obtenir s'il manque, sans l'installer.
+Il peut être relancé sans risque.
+
+Sous macOS, par double-clic :
+
+1. Décompresser le package n'importe où, entrer dans le dossier décompressé et double-cliquer sur `installer-agf-method-macos.command`.
+2. Le programme installe Homebrew s'il manque, puis les outils manquants (git, `uv`, jq), règle `UV_SYSTEM_CERTS`, vérifie VS Code sans l'installer, et ne demande qu'une chose : le dossier du vault, à glisser dans la fenêtre.
+   Il installe les mêmes outils que `installer-agf-method-windows.bat` et pose la même question, avec les mêmes règles pour le dossier ; il peut être relancé sans risque.
+3. Si macOS bloque le fichier, faire un clic droit puis « Ouvrir », ou lancer `bash installer-agf-method-macos.command` dans un terminal.
+4. Continuer ensuite comme sous Windows, à l'étape 3 ci-dessus.
+
+Avec Copilot CLI, ou sans le programme, en terminal :
+
+1. Décompresser le package n'importe où.
+2. Créer le repository vide du vault sur GitLab et le cloner.
+3. Dans un terminal, à la racine du vault, lancer `uv run <package>/agf-method/scripts/setup.py setup`.
+   Le script montre le plan : prérequis, fichiers à copier, ce qui manque.
+   Le relancer avec `--apply` copie les fichiers, génère les agents et ajoute le fichier de hooks, le bloc de `.github/copilot-instructions.md`, les entrées de `.gitignore` et le bloc de `.gitattributes`.
+4. Dans Copilot, le Supervisor lance le skill setup : il applique le plan sans poser de question sur les repositories, et ne demande un accord que si le plan retire des fichiers.
+5. Le setup se termine par un état, puis le Supervisor enregistre les fichiers du setup dans git (skill git, voir `git.md`) ; le travail suivant est enregistré de la même façon, sans rien vous demander.
+
+## Prérequis
+
+git, `uv` (il télécharge Python 3.11 ou plus récent au premier usage), jq et un shell pour les hooks d'usage, et Copilot CLI (0.0.422 ou plus) ou VS Code (1.109.3 ou plus).
+Le shell est `sh` sous Windows (Scoop l'apporte avec git : `scoop install git`, `scoop install uv`, `scoop install jq`) et `bash` ailleurs.
+Le script de setup vérifie chaque prérequis et dit comment installer celui qui manque.
+
+## Un collègue arrive
+
+Il clone le vault avec git : le vault et ses scripts (`agf-method/scripts/`) sont enregistrés dans le vault, il n'y a pas d'autre entrée dans le programme.
+Sous Windows (`installer-agf-method-windows.bat`) ou sous macOS (`installer-agf-method-macos.command`), il décompresse le package et double-clique sur le programme, en donnant le dossier cloné : le programme prépare son poste et ne change rien quand la version du package est celle du vault.
+Puis il redémarre VS Code et ouvre le dossier du vault.
+
+Si son package est plus ancien que le vault, le programme le refuse.
+Il lance alors le `setup.py` du vault lui-même (`uv run agf-method/scripts/setup.py setup --apply`), qui garde la version installée et clone les repositories.
+
+Ailleurs, il clone le vault et parle au Supervisor.
+Le programme de setup clone les repositories déclarés qui manquent ; le Supervisor vérifie l'état et signale un clone qui manquerait encore.
+
+## Où en est le setup
+
+Demander « où en est le setup ? » : le Supervisor lance l'état, répond en français et finit par la seule chose à faire ensuite.
+L'état signale aussi quand la version installée diffère de celle du package.
+
+## Faire une update
+
+1. Décompresser la nouvelle version du package.
+   Sous Windows (`installer-agf-method-windows.bat`) ou sous macOS (`installer-agf-method-macos.command`), double-cliquer sur le programme et donner le dossier du vault : il lance les étapes 2 et 3.
+   Le programme refuse un package plus ancien que la version installée dans le vault, et liste les fichiers que l'update retire.
+2. Lancer `setup.py setup` depuis ce package : le plan montre le changement de version, les fichiers remplacés, les skills retirés supprimés, les agents régénérés et les nouvelles questions.
+3. Le relancer avec `--apply`.
+4. Dans Copilot, le Supervisor ne pose que les nouvelles questions.
+
+Une update remplace seulement ce qui vient de la méthode (les skills et agents préfixés `agf-`, les scripts, l'aide).
+Elle ne touche jamais à `config.toml`, à `custom/`, aux logs, aux dossiers du produit, à `repositories/`, ni aux skills et agents de l'équipe.
+Une version majeure peut casser des choses : lire le plan avant d'appliquer.

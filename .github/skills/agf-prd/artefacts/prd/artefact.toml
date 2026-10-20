@@ -1,0 +1,35 @@
+[artefact]
+type = "prd"
+trigram = ""                      # living document: no ID, fixed name
+owner = "pm"
+skill = "agf-prd"
+path = "product-knowledge/PRD.md"
+template_version = 2
+statuses = ["draft", "active"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["active"]
+active = []        # the PRD stays active and is updated in place
+
+[artefact.frontmatter]
+required = [
+  "type",
+  "title",
+  "status",
+  "template_version",
+] # no id: living document
+
+# No link fields: the PRD is linked to, never links. It lists no capabilities, KPIs or journeys.
+
+[artefact.gates]
+active = [
+  "[review] No placeholder or `[HYPOTHÈSE]` tag is left unresolved: each is confirmed, or moved to `## Questions ouvertes` with an owner.",
+  "[review] Purpose, users and scope in and out are filled, and the checklist passes.",
+]
+
+[artefact.gates_fr]
+active = [
+  "Aucun texte à remplacer ni étiquette `[HYPOTHÈSE]` ne reste non résolu : chacun est confirmé, ou déplacé dans `## Questions ouvertes` avec un responsable.",
+  "L'objectif, les utilisateurs et le périmètre inclus et exclu sont renseignés, et la checklist est validée.",
+]

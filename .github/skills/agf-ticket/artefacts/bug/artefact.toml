@@ -1,0 +1,81 @@
+[artefact]
+type = "bug"
+trigram = "bug"
+owner = "analyst"
+skill = "agf-ticket"
+path = "product-delivery/features/ftr-<nnn>-<slug>/bug-<nnn>-<slug>.md"
+standalone_path = "product-delivery/backlog/bug-<nnn>-<slug>.md"   # a bug with no feature
+template_version = 2
+statuses = ["draft", "ready", "in-progress", "blocked", "done", "dropped"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["ready", "dropped"]
+ready = ["draft", "in-progress", "dropped"]
+in-progress = ["ready", "blocked", "done", "dropped"]
+blocked = ["ready", "in-progress", "dropped"]
+done = []
+dropped = []
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "severity", "requirements", "depends_on"]
+
+[artefact.fields.severity]
+values = ["P0", "P1", "P2", "P3"]
+description = "P0: service down or data loss; P1: main flow blocked, no workaround; P2: degraded, workaround exists; P3: cosmetic or rare. One-line reason in the body."
+
+[[artefact.links]]
+field = "requirements"
+targets = ["requirement"]
+cardinality = "0..n"
+when = "optional; when the broken behaviour is a business rule not documented yet, the capability skill first writes it as an `active` requirement with its provenance (progressive documentation); a cosmetic defect stays unlinked"
+
+[[artefact.links]]
+field = "depends_on"
+targets = ["story", "spike", "bug"]
+cardinality = "0..n"
+when = "tickets that must be done before this one can start; stored on the waiting side"
+
+[artefact.gates]
+ready = [
+  "[script] No requirement the ticket cites has `provenance.verified` false: a person confirms the behaviour first.",
+  "[review] The reproduction can be followed by someone who was not in the conversation, with actual and expected values.",
+  "[review] The cause hypothesis names where the defect likely lives and prescribes no fix.",
+  "[review] `severity` is set, with a one-line reason in the body.",
+  "[review] `requirements` lists the requirement(s) the bug breaks, or the description says the broken behaviour is not documented yet.",
+  "[review] The acceptance criteria are runnable and include the tests-cover-the-fix criterion and the no-change-needed criterion.",
+  "[script] No blocking question is open.",
+]
+in-progress = ["[script] The bug was `ready`, and every ticket in `depends_on` is `done` or `in-progress`."]
+blocked = ["[script] The ticket has an open blocking question: it names what blocks it, and its owner is who can unblock it."]
+done = [
+  "[review] Either criteria 1 and 2 hold, or criterion 3 holds with its evidence recorded as a decision.",
+  "[script] No question is open.",
+]
+dropped = [
+  "[review] A decision records why the ticket is dropped (cut from the feature, won't fix, duplicate)."
+]
+
+[artefact.gates_fr]
+ready = [
+  "Aucun requirement cité par le ticket n'a `provenance.verified` à false : une personne confirme d'abord le comportement.",
+  "La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues.",
+  "L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif.",
+  "La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps.",
+  "Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté.",
+  "Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.",
+  "Aucune question bloquante n'est ouverte.",
+]
+in-progress = [
+  "Le bug était `ready`, et chaque ticket de `depends_on` est `done` ou `in-progress`.",
+]
+blocked = [
+  "Le ticket a une question ouverte et bloquante : elle dit ce qui le bloque, et son responsable est celui qui peut la lever.",
+]
+done = [
+  "Soit les critères 1 et 2 sont tenus, soit le critère 3 est tenu et sa preuve est enregistrée dans une décision.",
+  "Aucune question n'est ouverte.",
+]
+dropped = [
+  "Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon).",
+]

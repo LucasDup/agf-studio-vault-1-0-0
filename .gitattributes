@@ -1,0 +1,3 @@
+# agf-method:start
+agf-method/scripts/hooks/** text eol=lf
+# agf-method:end

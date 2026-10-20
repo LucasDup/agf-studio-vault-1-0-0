@@ -1,0 +1,41 @@
+# Schéma de la configuration centrale : agf-method/config.toml, une seule couche, sans surcharge.
+# Écrit par setup une fois, jamais régénéré ; une clé renommée ou retirée est signalée par le résolveur.
+#
+# type     : string, array of tables
+# required : la clé doit être présente
+
+[attributes.mode]
+type = "string"
+required = true
+values = ["embedded", "external"]
+description = "Mode choisi au setup : embedded (le vault vit dans le repository de l'application) ou external (le vault est son propre repository)."
+
+[attributes.factory]
+type = "boolean"
+required = false
+description = "Coffre d'usine : l'orchestrateur y fait passer les statuts, et le verdict enregistré du rôle reviewer confirme une ligne de porte à jugement. Absent ou false : une personne confirme. Écrit par setup quand la réponse `factory` est true."
+
+[attributes.repositories]
+type = "array of tables"
+required = true
+description = "Repositories déclarés ; en mode embedded, la seule entrée est le repository de l'application ; en mode external, la liste peut être vide."
+
+[attributes.repositories.fields.name]
+type = "string"
+required = true
+description = "Nom du repository, celui des références <repository>:<chemin>."
+
+[attributes.repositories.fields.remote]
+type = "string"
+required = true
+description = "Adresse du repository distant."
+
+[attributes.repositories.fields.branch]
+type = "string"
+required = true
+description = "Branche déclarée du repository."
+
+[attributes.repositories.fields.readonly]
+type = "boolean"
+required = false
+description = "Repository de référence en lecture seule : déclaré comme les autres et cloné de même, mais aucun rôle n'y écrit ; l'usine le fait respecter. Absent ou false : le repository peut être modifié. Mode external seulement."

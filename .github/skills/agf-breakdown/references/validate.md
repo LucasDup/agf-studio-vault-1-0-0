@@ -1,0 +1,26 @@
+# Vérification d'un découpage
+
+Run on a draft set, before the user is asked to approve it, and again when the user's changes add, remove, merge or reorder tickets.
+This check always runs: no path, mode or setting skips it.
+
+## How
+
+1. Walk the draft yourself through the rules of `{skill-root}/references/tree-rules.md` ("Set check, the rules"), and fix what that finds mechanically.
+2. For a feature of more than three tickets, give the corrected draft as text to one subagent that was not in this conversation, with the feature, its requirements and criteria, and the rules; it returns only a compact summary.
+   When subagents are unavailable, say so, run the rules again yourself, and flush the first pass from working context before.
+3. After the tickets are written, `tickets.py status --feature <ftr-nnn>` reports the dependency problems (cycle, unknown ID, `dropped` prerequisite) and `check.py --paths <files written>` the mechanical errors; the coverage is the check of `transition.py set <ftr-nnn> in-progress --check-only`.
+
+## Dimensions
+
+- **Couverture**: every criterion and every non-functional requirement is cited.
+- **Tranches**: each ticket is one slice, a tracer bullet first, parallel work named.
+- **Prérequis**: real, acyclic, written on the waiting side.
+- **Vérification**: each ticket says how it is checked.
+- **Périmètre**: the feature's scope is covered or deferred, never silently lost.
+
+## Output
+
+Write the result in the format of `{project-root}/agf-method/findings.md`: a verdict per dimension, one line per finding, then the overall verdict.
+Merge findings into fix (mechanical), suggest (a guideline, with its reason) or ask (needs the user); resolve coverage gaps, missing prerequisites and contradictions before the user approves; the user decides suggestions and scope changes.
+A declined suggestion is recorded as a decision of the feature and not raised again unless new evidence changes its basis.
+Record the overall verdict as a decision of the feature with `entries.py decision <ftr-nnn> --input -`; no report file is written.

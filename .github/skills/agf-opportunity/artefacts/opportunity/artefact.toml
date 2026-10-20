@@ -1,0 +1,40 @@
+[artefact]
+type = "opportunity"
+trigram = "opp"
+owner = "pm"
+skill = "agf-opportunity"
+path = "product-knowledge/opportunities/opp-<nnn>-<slug>.md"
+template_version = 2
+statuses = ["new", "exploring", "parked", "dropped"]   # `promoted` is computed, never stored: a requirement that is not `retired` lists the opportunity in `opportunities`
+initial_status = "new"
+
+[artefact.transitions]
+new = ["exploring", "parked", "dropped"]
+exploring = ["parked", "dropped"]
+parked = ["exploring", "dropped"]
+dropped = []                                  # terminal: a revival is a new opportunity citing the old one
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "capabilities", "kpis"]
+
+[[artefact.links]]
+field = "capabilities"
+targets = ["capability"]
+cardinality = "0..n"
+
+[[artefact.links]]
+field = "kpis"
+targets = ["kpi"]
+cardinality = "0..n"
+
+[artefact.gates]
+parked = ["[review] The Disposition section gives the reason and, when there is one, the revisit trigger."]
+dropped = ["[review] The Disposition section gives the reason."]
+
+[artefact.gates_fr]
+parked = [
+  "La section Disposition donne la raison et, quand il y en a un, le déclencheur de réexamen.",
+]
+dropped = [
+  "La section Disposition donne la raison.",
+]

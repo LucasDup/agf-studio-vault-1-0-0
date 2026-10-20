@@ -1,0 +1,109 @@
+category,technique_name,description,detail,provenance,good_for,audience
+collaboratif,"Oui, et…","Ne jamais nier : chacun ouvre avec « Oui, et… » et ajoute à l'idée précédente, pour empiler une chaîne d'ajouts acceptés",,classic,novel|unstuck|planning,group
+collaboratif,Brainwriting en tournante,"Chacun écrit ses idées en silence, puis passe sa feuille ; on enrichit celle qui arrive devant soi, tour après tour",,classic,novel|feature,group
+collaboratif,Stimulation aléatoire,Tirer un mot ou une image au hasard et forcer le lien avec le problème : « en quoi ceci inspire-t-il une solution ? »,,classic,unstuck|novel,either
+collaboratif,Jeu de rôle,"Chacun parle comme une partie prenante différente et dit ce que ce rôle veut, craint et exigerait de l'idée",,classic,strategy|personal|feature,either
+collaboratif,Relais d'idéation,"Tours de 30 secondes, sans pause : ajouter une idée, la passer au suivant, garder le témoin en mouvement avant que quiconque ne réfléchisse trop",,playful,unstuck,group
+collaboratif,Patate chaude d'idées,"Une idée circule dans le cercle ; chacun doit la transformer en 10 secondes avant de la passer, sans répétition",,playful,unstuck,group
+collaboratif,Voler et améliorer,"Choisir l'idée d'un voisin qu'on envie, la réclamer à voix haute, puis la rendre visiblement meilleure avant de la restituer",,signature,novel|unstuck,group
+collaboratif,Le papier plié,"Chacun ajoute une ligne à un dessin ou une phrase cachés, ne voit que le fragment précédent, puis on déplie le tout surréaliste",,playful,unstuck|novel,group
+créatif,Scénarios « et si… »,"Faire sauter une contrainte à la fois (budget illimité, l'inverse est vrai, le problème a disparu) et suivre ce qui s'engouffre",,signature,novel|strategy|unstuck,either
+créatif,Pensée par analogie,Demander « c'est comme quoi ? » et emprunter le schéma de solution du domaine qui répond,,signature,feature|novel|diagnosis,either
+créatif,Raisonnement par premiers principes,"Réduire chaque hypothèse à des faits de base, puis rebâtir la solution à partir de la seule vérité",,classic,feature|novel|diagnosis|strategy,either
+créatif,Relations forcées,Prendre deux choses sans rapport au hasard et forcer un pont entre elles jusqu'à ce qu'une idée tombe,,signature,novel|unstuck,either
+créatif,Voyage dans le temps,"Résoudre le problème en artisan de 1900, puis en colon de 2150, et récolter les contraintes et astuces propres à chaque époque",,signature,novel|unstuck,either
+créatif,Cartographie par la métaphore,"Déclarer que le problème EST une métaphore choisie, la filer jusqu'au bout, puis rapporter chaque élément au problème pour en tirer des enseignements",,signature,novel|diagnosis,either
+créatif,Pollinisation croisée,"Se demander comment une industrie radicalement différente (casinos, urgences, apiculture) s'y prendrait, puis adapter sa manœuvre",,signature,novel|feature|strategy,either
+créatif,Fusion de concepts,"Fusionner deux concepts en une nouvelle catégorie hybride et nommer ce que devient la fusion, pas seulement ce qu'elle combine",,signature,novel,either
+créatif,Brainstorming inversé,"Produire des problèmes plutôt que des solutions (« comment faire échouer cela ? »), puis tirer de chacun son inverse",,classic,diagnosis|feature|unstuck,either
+créatif,Exploration sensorielle,"Interroger l'idée par chaque sens (goût, odeur, son, texture) pour faire surgir des angles non analytiques",,signature,novel|unstuck,either
+approfondissement,5 pourquoi,"Demander « pourquoi ? » cinq fois à la suite, chaque réponse nourrissant la suivante, jusqu'à la cause racine sous le symptôme",,classic,diagnosis,either
+approfondissement,Technique de provocation,"Énoncer une absurdité délibérée, puis l'exploiter : « en quoi cela pourrait-il servir ? » Extraire le principe utilisable qu'elle cache",,classic,unstuck|novel,either
+approfondissement,Renversement des hypothèses,"Lister chaque hypothèse du problème, la retourner en son contraire, puis rebâtir une solution sur ce socle inversé",,classic,novel|diagnosis|strategy,either
+approfondissement,Tempête de questions,"Ne produire que des questions sur le problème, aucune réponse permise, jusqu'à ce que le vrai problème à résoudre apparaisse",,classic,diagnosis|strategy|unstuck,either
+approfondissement,Cartographie des contraintes,"Recenser chaque contrainte, séparer le réel de l'imaginaire, puis s'y attaquer : la dissoudre, la contourner ou en faire un atout",,signature,feature|strategy|diagnosis,either
+approfondissement,Analyse d'échec,"Disséquer un échec pertinent : ce qui a cassé, pourquoi, la leçon qu'il laisse et comment appliquer cette sagesse ici",,signature,diagnosis|strategy|feature,either
+approfondissement,Pensée émergente,Cesser de forcer une solution ; observer les schémas que le système produit sans cesse et nommer ce qui cherche à émerger de lui-même,,signature,strategy|novel,either
+approfondissement,Cartographie des boucles causales,"Schématiser les boucles de rétroaction reliant causes et effets, repérer les cycles d'amplification et d'équilibrage, et viser le point de levier",,classic,diagnosis|strategy,either
+approfondissement,Analyse morphologique,"Lister les paramètres indépendants du problème, produire des options pour chacun, puis les combiner pour faire apparaître des configurations jamais essayées",,classic,feature|novel|planning,either
+approfondissement,Échelle des pourquoi,"Demander « et qu'est-ce que cela vous apporterait ? » en remontant la chaîne jusqu'au vrai besoin sous-jacent, puis idéer à nouveau à ce niveau",,classic,personal|strategy|diagnosis,either
+introspection_joyeuse,Conférence avec l'enfant intérieur,"Répondre comme son moi de 7 ans : poser des « pourquoi pourquoi pourquoi » naïfs, chasser l'émerveillement, bannir toute pensée d'adulte ennuyeuse",,signature,personal|unstuck,solo
+introspection_joyeuse,Exploration de l'ombre,"Nommer ce qu'on évite, ce à quoi on résiste ou ce qui fait peur dans ce sujet, puis creuser là pour trouver l'intuition enfouie",,signature,personal|diagnosis,solo
+introspection_joyeuse,Archéologie des valeurs,Se demander « pourquoi est-ce que j'y tiens ? » jusqu'au socle : la valeur non négociable qui oriente en secret le choix,,signature,personal|strategy,solo
+introspection_joyeuse,Entretien avec son moi futur,Interroger son moi sage de 80 ans sur ce problème et noter les conseils qu'il donne,,signature,personal,solo
+introspection_joyeuse,Dialogue avec le corps,"Repérer la tension, le frémissement ou l'intuition viscérale que chaque option déclenche ; laisser le oui ou non du corps guider les idées",,signature,personal,solo
+introspection_joyeuse,Se donner la permission,"S'écrire une autorisation explicite de penser la pensée interdite ou impossible, puis la penser à voix haute",,signature,personal|unstuck,solo
+introspection_joyeuse,Confession du souhait secret,"Murmurer la chose gênante qu'on veut en secret ici sans l'avouer, puis bâtir l'idée qui l'honore",,signature,personal,solo
+introspection_joyeuse,Bulletin météo intérieur,"Nommer la météo intérieure du moment (brouillard, orage, soleil) et laisser ce climat émotionnel exact générer les idées",,signature,personal|unstuck,solo
+structuré,SCAMPER,"Passer l'idée au crible de sept lentilles : Substituer, Combiner, Adapter, Modifier, Proposer un autre usage, Éliminer, Renverser",,classic,feature|novel,either
+structuré,Six chapeaux de Bono,"Examiner le problème de six façons, une à la fois : faits, émotions, bénéfices, risques, idées nouvelles, processus",,classic,strategy|diagnosis|planning|personal,either
+structuré,Arbre de décision,"Tracer chaque point de choix et les chemins qui s'en détachent, en suivant chaque branche jusqu'à son issue et son risque",,signature,planning|strategy|diagnosis,either
+structuré,Matrice de solutions,"Croiser les variables du problème avec les approches de solution, noter chaque case, chasser les meilleures associations et les cases vides",,signature,feature|planning,either
+structuré,Transfert de traits,"Nommer ce qui fait fonctionner un succès sans rapport, puis greffer ces traits gagnants sur son propre problème",,signature,novel|feature,either
+structuré,Fleur de lotus,"Placer le thème au centre d'une grille 3x3, remplir les 8 cases autour, puis promouvoir chacune au centre de sa propre grille 3x3",,classic,feature|planning|novel,either
+structuré,La pire idée possible,"Produire délibérément les pires solutions imaginables, puis retourner chacune en ce qu'elle enseigne à bien faire",,classic,unstuck|novel,either
+structuré,Méthode Disney,"Faire passer l'idée par trois salles : Rêveur (tout est permis), Réaliste (comment la construire), Critique (ce qui casse)",,classic,feature|strategy|planning,either
+structuré,Étoile de questions,"Interroger l'idée avec des questions seulement (qui, quoi, où, quand, pourquoi, comment), en épuisant chacune avant de répondre",,classic,feature|planning|diagnosis,either
+structuré,Carte mentale,"Ramifier le sujet central vers l'extérieur, chaque nœud engendrant des enfants ; suivre les digressions où elles mènent et laisser la toile s'étendre",,classic,planning|novel|feature,either
+structuré,Crazy 8,"Huit idées en huit minutes, une par case, sans corriger : la vitesse dépasse le critique intérieur",,classic,feature|novel|unstuck,either
+théâtral,Talk-show à travers le temps,"Animer un talk-show où l'on interroge ses moi passé, présent et futur pour tirer de chaque époque des conseils sur le problème",,playful,novel|personal,either
+théâtral,L'anthropologue extraterrestre,"Devenir un extraterrestre perplexe qui étudie le problème et raconter à voix haute ce qui paraît étrange, arbitraire ou insensé",,playful,diagnosis|unstuck|strategy,either
+théâtral,Laboratoire du rêve,"Énoncer d'abord la solution fantasmée et impossible, puis reconstituer à rebours les étapes qui la ramènent à la réalité",,signature,novel|unstuck,either
+théâtral,Orchestre des émotions,"Mener une manche d'idéation par émotion (rage, joie, peur, espoir), puis harmoniser leurs idées contradictoires",,playful,personal|strategy,either
+théâtral,Café de l'univers parallèle,"Réécrire une règle fondamentale de la réalité (physique, économie, normes sociales) et résoudre le problème sous ces lois",,playful,novel|unstuck,either
+théâtral,Voyage en persona,"Incarner un archétype et résoudre le problème dans son rôle, en nommant ce que ce persona voit et que l'on manque d'ordinaire",,signature,feature|strategy,either
+théâtral,Tribunal de l'avocat du diable,"Mettre en scène un procès : accuser l'idée, la défendre, puis rendre le verdict du jury, chaque rôle plaidé à fond",,signature,strategy|diagnosis,group
+déjanté,Ingénierie du chaos,"Casser délibérément l'idée de toutes les façons dont elle pourrait échouer, puis ne rebâtir que ce qui survit aux décombres",,signature,feature|diagnosis|strategy,either
+déjanté,Jardinage de guérilla,Planter sa solution à l'endroit le plus inattendu et la laisser pousser en sous-sol jusqu'à surprendre tout le monde,,playful,strategy|unstuck,either
+déjanté,Code des pirates,"Voler le meilleur d'où l'on peut, remixer sans demander la permission, prendre ce qui marche et filer",,playful,novel|unstuck,either
+déjanté,Planification d'apocalypse zombie,"La société vient de s'effondrer : réduire l'idée à ce qui survit sans électricité, sans règles, sans plan de secours",,playful,feature|strategy|unstuck,either
+déjanté,Récit sans filtre,"Expliquer comme après trois verres : sans filtre, sans jargon, la vérité brute et simplissime",,playful,unstuck|diagnosis,either
+déjanté,Anti-solution,"Chercher comment aggraver spectaculairement le problème, puis retourner chaque sabotage en correctif",,signature,diagnosis|unstuck,either
+déjanté,Forces élémentaires,"Laisser le feu, l'eau, la terre et l'air sculpter chacun l'idée à leur façon brutale et voir ce qui survit",,playful,novel|unstuck,either
+biomimétique,Les solutions de la nature,"Nommer un organisme qui a déjà résolu le problème, puis copier son mécanisme dans sa conception",,signature,feature|novel,either
+biomimétique,Pensée écosystémique,"Cartographier le problème comme un écosystème : qui mange qui, qui s'associe, ce qui se décompose, ce qui comble les vides",,signature,strategy|diagnosis,either
+biomimétique,Pression évolutive,"Faire naître de nombreuses variantes laides, appliquer une règle de sélection brutale, croiser les survivantes, recommencer jusqu'à l'adaptation",,signature,feature|novel,either
+biomimétique,Prédateur et proie,"Choisir une menace pour l'idée, puis concevoir la défense, le camouflage ou la fuite qu'un animal développerait contre elle",,signature,strategy|feature,either
+biomimétique,Stades de métamorphose,"Faire passer l'idée par l'œuf, la larve, la chrysalide, l'adulte : une forme et un but radicalement différents à chaque stade",,signature,novel|strategy,either
+biomimétique,Logique d'essaim,"Interdire le plan maître : résoudre avec de simples règles locales que suit chaque agent, pour que l'ordre émerge par le bas",,signature,feature|strategy,either
+quantique,Effet de l'observateur,"Se demander comment l'acte d'observer, de mesurer ou de livrer cette idée change la chose même qu'on cherche à saisir",,signature,strategy|diagnosis,either
+quantique,Pensée par intrication,Associer deux parties éloignées du problème et exiger qu'un changement de l'une modifie aussitôt l'autre : révéler le lien caché,,signature,diagnosis|strategy,either
+quantique,Effondrement de la superposition,"Garder en vie toutes les solutions rivales à la fois, puis nommer la contrainte qui les réduit à un seul vainqueur",,signature,strategy|diagnosis,either
+quantique,Changement de référentiel,"Rejouer l'idée depuis le point de vue d'un observateur radicalement différent (l'utilisateur lent, le concurrent, soi dans le futur) et voir ce qui se déforme",,signature,strategy|novel,either
+quantique,Lignes de champ,Traiter l'objectif comme une charge et cartographier les forces invisibles qui attirent ou repoussent chaque partie prenante,,signature,strategy,either
+quantique,Effet tunnel,"Supposer que l'idée peut traverser la barrière « impossible » au lieu de la franchir par-dessus : qu'y a-t-il de l'autre côté, atteint à peu de frais ?",,signature,unstuck|novel,either
+culturel,Sagesse des peuples premiers,"Se demander comment un système de savoirs autochtone ou traditionnel aborderait le sujet : nommer la culture, convoquer sa façon ancestrale de résoudre",,signature,personal|strategy|novel,either
+culturel,Cuisine fusion,Choisir deux cultures sans rapport et mêler de force leurs approches ; récolter l'hybride qu'aucune n'inventerait seule,,signature,novel,either
+culturel,Innovation rituelle,"Redessiner l'idée comme une cérémonie : définir le seuil, les gestes, la transformation que vivent les participants",,signature,novel|personal,either
+culturel,Cadres mythiques,"Projeter le problème sur un mythe : nommer les archétypes, trouver le récit parallèle, laisser sa structure dicter le dénouement",,signature,strategy|personal|novel,either
+culturel,Fouille de proverbes,"Rassembler des proverbes de nombreuses cultures sur ce thème, puis bâtir la solution à partir de celui qui heurte le plus vos hypothèses",,signature,personal|strategy,either
+culturel,Conseil des anciens,"Réunir trois ancêtres ou sages de traditions différentes, faire dire à chacun son verdict sur l'idée, puis réconcilier leurs désaccords",,signature,personal|strategy,either
+culturel,Le coup du filou,"Incarner la figure du filou (coyote, Anansi, Loki) et résoudre en trichant, en inversant ou en brisant la règle sacrée",,playful,unstuck|strategy,either
+absurde,Monologue du méchant,Présenter le problème en grand méchant qui se réjouit de son plan ; le plan diabolique révèle la vraie solution,,playful,diagnosis|strategy|unstuck,either
+absurde,Expliquer à un golden retriever,"Reformuler l'idée devant un chien surexcité qui ne pense qu'aux friandises, aux balles et aux siestes ; ne garder que ce qui survit",,playful,unstuck|diagnosis|feature,either
+absurde,Téléachat de 3 h du matin,Vendre son idée à moitié mûre comme un téléachat désespéré de nuit : « Et ce n'est pas tout ! » jusqu'à ce que des fonctions tombent,,playful,strategy|novel,either
+absurde,Le tonton du repas de famille,Laisser le parent le plus bruyant et le moins filtré pester contre le problème ; fouiller ses avis tranchés et déjantés pour en tirer une vérité enfouie,,playful,unstuck|diagnosis,either
+absurde,Le génie maléfique,"Faire un vœu, puis laisser un génie malveillant l'exaucer de la façon la plus littérale et désastreuse ; colmater chaque faille",,playful,diagnosis|feature,either
+absurde,Trois manches de bêtise,Manche 1 : idées absurdes ; manche 2 : rendre chacune PLUS absurde ; manche 3 : trouver la plus petite chose sérieuse cachée dans la plus stupide,,playful,unstuck|novel,either
+contraintes,Tuer le joyau de la couronne,"Supprimer la meilleure fonction, la plus chérie, puis redessiner l'ensemble pour réussir sans elle",,signature,feature|strategy|unstuck,either
+contraintes,Budget multiplié par 1000,"Faire comme si l'argent, le temps et les gens étaient infinis : concevoir la version absurde, puis y puiser des idées réellement réutilisables",,signature,novel|strategy,either
+contraintes,Livrer en 60 minutes,"Lancer dans une heure avec ce qu'on a sous la main : nommer ce qu'on coupe, simule ou emprunte pour que cela existe",,signature,feature|planning|unstuck,either
+contraintes,Le mandat à 0 €,"Atteindre l'objectif sans dépenser un centime, sans outils, recrutements ni publicité : seulement des personnes, des faveurs et ce que l'on possède",,signature,planning|strategy|feature,either
+contraintes,Une seule fonction,"Ne garder qu'UNE capacité et rien d'autre : la choisir, puis rendre cette unique chose incroyablement bonne",,signature,feature|strategy,either
+contraintes,Monter le curseur à 11,"Choisir une dimension et l'exagérer à un extrême ridicule (plus rapide, plus grand, moins cher, plus bizarre) et voir ce qui s'ouvre",,signature,novel|unstuck,either
+contraintes,Roulette des contraintes,"À chaque manche, tirer une limite brutale au hasard (pas d'écran, moitié de l'équipe, un jour) et résoudre à nouveau ; les survivantes deviennent de vraies idées",,signature,unstuck|feature,either
+futurs_spéculatifs,Échelle des horizons,"Résoudre l'idée pour dans 1 an, puis 10, puis 100, et noter ce qui survit, casse ou devient absurde à chaque barreau",,signature,strategy|planning|novel,either
+futurs_spéculatifs,Test de l'abondance,"Supposer que la contrainte centrale (argent, énergie, temps, attention) est désormais infinie et gratuite : que devient l'idée ?",,signature,novel|strategy,either
+futurs_spéculatifs,Utopie contre dystopie en écran partagé,Écrire deux fois le même futur : la brochure où tout s'est passé à merveille et le gros titre où tout a mal tourné,,signature,strategy|diagnosis,either
+futurs_spéculatifs,Artefact de science-fiction venu du futur,"Décrire un objet, une publicité ou un extrait d'actualité du monde où cette idée a déjà gagné, puis le rétroconcevoir",,signature,novel|feature,either
+futurs_spéculatifs,Collision avec une technologie émergente,"Marier de force son idée à une technologie de pointe (IA générale, fusion, implants neuronaux, édition génétique) et se demander ce qui naît",,signature,novel|feature|strategy,either
+futurs_spéculatifs,Carte « et si le monde changeait »,"Tirer un bouleversement du monde (plus de vie privée, moitié moins d'habitants, vies de 200 ans) et redessiner l'idée pour ce monde",,signature,novel|unstuck,either
+futurs_spéculatifs,Fouille de l'anthropologue du futur,"Un chercheur de 2200 exhume votre idée comme une relique : que conclut-il qu'elle révèle de nous, et par quoi a-t-elle été remplacée ?",,signature,strategy|novel,either
+structuré,Comment pourrions-nous,"Reformuler d'abord le problème en une série de questions d'opportunité « Comment pourrions-nous… », puis idéer sur la plus tranchante",,classic,feature|novel|strategy|diagnosis,either
+structuré,Job to be done,"Demander ce que l'utilisateur « embauche » vraiment cela pour faire, puis idéer autour de ce travail sous-jacent, non de la fonction supposée",,classic,feature|strategy|novel,either
+structuré,Carte d'empathie,"Cartographier ce que l'utilisateur dit, pense, fait et ressent autour du problème, puis fouiller chaque quadrant pour trouver le besoin non satisfait",,classic,feature|personal,either
+structuré,Backcasting,"Fixer l'avenir abouti dans le détail, puis remonter pas à pas jusqu'au premier geste à accomplir",,classic,strategy|planning|novel,either
+approfondissement,Contradiction TRIZ,"Nommer la contradiction centrale (ce qui ne s'améliore qu'en aggravant autre chose), puis chercher comment gagner sur les deux plans au lieu d'arbitrer",,classic,feature|novel|diagnosis,either
+approfondissement,Diagramme d'Ishikawa,"Brancher sur l'arête centrale des catégories de causes (personnes, processus, outils, environnement) et fouiller chaque arête pour ses causes contributives",,classic,diagnosis,either
+approfondissement,S'appuyer sur ce qui marche,"Nommer ce qui réussit déjà et pourquoi, puis idéer pour l'amplifier et le prolonger plutôt que de réparer ce qui est cassé",,classic,personal|strategy,either
+futurs_spéculatifs,Croisement de scénarios,"Choisir deux incertitudes à fort impact, les croiser en quatre futurs, puis idéer le mouvement gagnant dans chacun",,classic,strategy|planning,either

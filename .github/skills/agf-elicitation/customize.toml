@@ -1,0 +1,31 @@
+# NE PAS MODIFIER : remplacé à chaque mise à jour.
+#
+# Surface de personnalisation du skill agf-elicitation.
+# Les surcharges de l'équipe vont dans {project-root}/agf-method/custom/agf-elicitation.toml.
+
+[workflow]
+
+# Faits permanents : le glossaire de la méthode est toujours chargé ; les surcharges s'ajoutent, sans le retirer.
+persistent_facts = [
+  "file:{project-root}/agf-method/glossary.md",
+]
+
+# Catalogue des méthodes servi par scripts/pick_methods.py (colonnes : num, category, method_name,
+# description, output_pattern), traduit en français. Verrouillé : le paquet le fournit.
+methods_file = "{skill-root}/assets/methods.csv"
+
+# Préférences que l'élicitation respecte à chaque session : méthodes à favoriser ou à éviter.
+# Phrases libres ; les surcharges s'ajoutent.
+preferences = []
+
+# Méthodes ajoutées au catalogue, sans toucher au CSV : category, method_name, description, output_pattern.
+# Le nom français (method_name) est la clé : un nom identique à une méthode livrée la remplace
+# (elle garde son num), un autre nom s'ajoute, avec sa catégorie même nouvelle.
+#
+# Exemple (dans la surcharge de l'équipe) :
+#   [[workflow.additional_methods]]
+#   category = "domaine"
+#   method_name = "Inversion réglementaire"
+#   description = "Partir de la contrainte de conformité et chercher ce qu'elle rend possible - transforme la règle en cadre créatif"
+#   output_pattern = "contrainte → possibilités → conception"
+additional_methods = []

@@ -1,0 +1,27 @@
+# Version du paquet et skills livrés (un nom par ligne, triés).
+version = "0.6.9"
+
+skills = [
+  "agf-architecture",
+  "agf-brainstorming",
+  "agf-breakdown",
+  "agf-capability",
+  "agf-company-knowledge",
+  "agf-customize",
+  "agf-elicitation",
+  "agf-feature",
+  "agf-feedback",
+  "agf-forge",
+  "agf-git",
+  "agf-inbox",
+  "agf-next-opportunity",
+  "agf-onboarding",
+  "agf-opportunity",
+  "agf-party-mode",
+  "agf-prd",
+  "agf-review",
+  "agf-scaffold",
+  "agf-setup",
+  "agf-ticket",
+  "agf-ux",
+]

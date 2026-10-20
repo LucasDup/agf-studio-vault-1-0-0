@@ -1,0 +1,73 @@
+# Schéma des types d'artefact : les attributs d'une définition de type (artefact.toml, table [artefact])
+# et de sa surcharge (agf-method/custom/artefacts.toml, table [artefacts.<type>]).
+# Tiré de knowledge/attributes/artefact_attributes.toml ; remplacé à l'update, jamais édité dans un vault.
+#
+# type   : string, array of strings
+# merge  : replace (la surcharge l'emporte), append (la surcharge s'ajoute après), locked (non surchargeable)
+# state  : keep (surchargeable) ou lock (défini par le package seul)
+
+dropped = ["report_template"]
+deferred = []
+
+[attributes.trigram]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Les identifiants et les noms de fichier en dépendent."
+description = "Code de trois lettres, en minuscules, du type d'artefact."
+
+[attributes.owner]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Un seul propriétaire par type, fixé par le package."
+description = "L'agent propriétaire du type d'artefact."
+
+[attributes.folder]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Les dossiers du vault ont des noms fixes."
+description = "Dossier du vault où le type est écrit : knowledge ou delivery."
+
+[attributes.template]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Les templates sont verrouillés pour que les artefacts gardent la même structure d'un produit à l'autre."
+description = "Chemin du template de l'artefact."
+
+[attributes.examples]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Un exemple propre à l'équipe s'ajoute aux exemples livrés."
+description = "Documents de référence qui ancrent la forme de l'artefact : « file: » suivi d'un chemin, ou un chemin."
+
+[attributes.editorial_passes]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les passes livrées ne se retirent pas."
+description = "Passes éditoriales appliquées avant que l'utilisateur voie le brouillon : skill:NOM, file:CHEMIN ou une consigne."
+
+[attributes.checklist]
+type = "string"
+merge = "replace"
+state = "keep"
+reason = "Une équipe peut imposer sa propre grille de qualité."
+description = "Chemin de la grille de qualité utilisée à la validation de l'artefact."
+
+[attributes.validators]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les relecteurs de l'équipe s'ajoutent aux validateurs livrés."
+description = "Relecteurs supplémentaires à la validation : skill:NOM, file:CHEMIN, script:CHEMIN ou une consigne."
+
+[attributes.handoffs]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les transmissions de l'équipe s'ajoutent aux transmissions livrées."
+description = "Consignes pour publier l'artefact hors du repository (Neurones, Jira…) une fois fini."

@@ -1,0 +1,44 @@
+[artefact]
+type = "journey"
+trigram = "jrn"
+owner = "ux-designer"
+skill = "agf-ux"
+path = "product-knowledge/journeys/jrn-<nnn>-<slug>.md"
+template_version = 3
+statuses = ["draft", "active", "retired"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["active", "retired"]
+active = ["retired"]
+retired = []
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "capabilities"]
+
+[[artefact.links]]
+field = "capabilities"
+targets = ["capability"]
+cardinality = "1..n"
+
+[artefact.gates]
+active = [
+  "[review] Every step has an id (`s1`, `s2`, ...), a user action, a visible result and at least one requirement or capability it relies on in the body, unless the step is marked as outside the product.",
+  "[review] Every requirement or capability cited by a step exists and is not `retired`.",
+  "[review] The journey has a climax beat and at least one failure or alternative path, or says in one line why none applies.",
+  "[review] Every capability in `capabilities` exists and is not `retired`.",
+]
+retired = [
+  "[review] No other artefact still relies on the journey as the reference for a requirement, or the reason is recorded in the journey.",
+]
+
+[artefact.gates_fr]
+active = [
+  "Chaque étape a un identifiant (`s1`, `s2`, ...), une action de l'utilisateur, un résultat visible et, dans le corps, au moins un requirement ou une capability sur laquelle elle s'appuie, sauf si l'étape est marquée hors du produit.",
+  "Chaque requirement ou capability cité par une étape existe et n'est pas `retired`.",
+  "La journey a un temps fort et au moins un chemin d'échec ou une alternative, ou dit en une ligne pourquoi aucun ne s'applique.",
+  "Chaque capability de `capabilities` existe et n'est pas `retired`.",
+]
+retired = [
+  "Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.",
+]

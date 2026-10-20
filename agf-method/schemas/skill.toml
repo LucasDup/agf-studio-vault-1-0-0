@@ -1,0 +1,150 @@
+# Schéma des skills : les attributs du customize.toml d'un skill livré (table [workflow]) et de sa surcharge
+# (agf-method/custom/<skill>.toml, table [workflow]).
+# Tiré de knowledge/attributes/skill_attributes.toml ; remplacé à l'update, jamais édité dans un vault.
+# Un skill n'offre que les attributs que son customize.toml livré porte.
+#
+# type   : string, array of strings, array of tables, table of arrays of strings
+# merge  : replace (la surcharge l'emporte), append (la surcharge s'ajoute après), locked (non surchargeable)
+# state  : keep (surchargeable) ou lock (défini par le package seul)
+
+dropped = [
+  "activation_steps_prepend",
+  "activation_steps_append",
+  "on_complete",
+  "on_activation",
+  "on_block_activation",
+  "on_block_complete",
+  "slice_to_epics",
+  "favorite_techniques",
+  "output_preferences",
+  "style_guide",
+  "audience",
+  "publication",
+]
+
+deferred = [
+  "route",
+  "route_selection",
+  "implementation_handoff",
+  "open_plan",
+  "review",
+  "quick_lenses",
+  "thorough_lenses",
+  "lenses",
+  "review_guidance",
+  "preset",
+  "subagents",
+  "max_sources_per_round",
+  "max_depth",
+  "validation",
+  "red_team",
+  "use_workflows",
+  "subagent_models",
+  "preferred_sources",
+  "banned_sources",
+  "research_types",
+  "default_party",
+  "party_memory",
+  "memory_dir",
+  "party_members",
+  "party_groups",
+  "html_theme",
+]
+
+[attributes.persistent_facts]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Le contexte propre à l'équipe s'ajoute, il ne remplace rien."
+description = "Faits que le skill garde en tête pendant toute son exécution : une phrase, ou « file: » suivi d'un chemin ou d'un glob."
+
+[attributes.external_sources]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les sources de l'équipe s'ajoutent à celle qui nomme agf-company-knowledge."
+description = "Bases de connaissance ou outils consultés à la demande, quand la conversation en montre le besoin."
+
+[attributes.checks]
+type = "table of arrays of strings"
+merge = "replace"
+state = "keep"
+reason = "Les contrôles de l'équipe remplacent la table, une liste par portée."
+description = "Contrôles de l'équipe lancés avec ceux du skill, une liste par portée : ticket, set, dependencies, closure."
+
+[attributes.methods_file]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le catalogue est traduit en français au build."
+description = "Chemin du catalogue des méthodes d'élicitation."
+
+[attributes.preferences]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les préférences de l'équipe s'ajoutent."
+description = "Préférences que l'élicitation respecte à chaque session : méthodes à favoriser ou à éviter."
+
+[attributes.additional_methods]
+type = "array of tables"
+merge = "append"
+state = "keep"
+reason = "Un nom identique à une méthode livrée la remplace dans le catalogue, sinon la méthode s'ajoute."
+description = "Méthodes d'élicitation ajoutées au catalogue : category, method_name, description, output_pattern."
+
+[attributes.brain_methods]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le catalogue est traduit en français au build."
+description = "Chemin du catalogue des techniques de brainstorming."
+
+[attributes.additional_techniques]
+type = "array of tables"
+merge = "append"
+state = "keep"
+reason = "Un nom identique à une technique livrée la remplace dans le catalogue, sinon la technique s'ajoute."
+description = "Techniques de brainstorming ajoutées au catalogue, sans toucher au fichier CSV."
+
+[attributes.party_mode]
+type = "string"
+merge = "replace"
+state = "keep"
+reason = "Deux modes en v0 ; une demande explicite à l'exécution l'emporte."
+description = "Qui parle dans party mode : session (un seul esprit joue toutes les voix) ou subagent (un sous-agent par tour)."
+
+[attributes.report_path]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Les chemins de sortie sont fixes."
+description = "Où la revue écrit son rapport ; vide, elle présente ses constats dans la conversation."
+
+[attributes.output_format]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le format de sortie est fixé par le package."
+description = "Formats de présentation produits par la revue."
+
+[attributes.reader_type]
+type = "string"
+merge = "locked"
+state = "lock"
+reason = "Le lecteur visé par les passes éditoriales est fixé par le package."
+description = "Lecteur pour lequel les passes éditoriales calibrent le texte."
+
+[attributes.creative_tools]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les outils de l'équipe s'ajoutent aux outils livrés."
+description = "Outils créatifs appelés à la demande pendant la conception UX : file:CHEMIN, skill:NOM, tool:NOM ou une consigne."
+
+[attributes.design_handoffs]
+type = "array of strings"
+merge = "append"
+state = "keep"
+reason = "Les outils de design de l'équipe s'ajoutent."
+description = "Outils de design externes qui peuvent prendre le relais de l'identité visuelle : tool:NOM, skill:NOM ou une consigne."

@@ -1,0 +1,11 @@
+# NE PAS MODIFIER : remplacé à chaque mise à jour.
+#
+# Surface de personnalisation du skill agf-setup.
+# Les surcharges de l'équipe vont dans {project-root}/agf-method/custom/agf-setup.toml.
+
+[workflow]
+
+# Faits permanents : le glossaire de la méthode est toujours chargé ; les surcharges s'ajoutent, sans le retirer.
+persistent_facts = [
+  "file:{project-root}/agf-method/glossary.md",
+]

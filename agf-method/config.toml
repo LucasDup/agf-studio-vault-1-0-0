@@ -1,0 +1,6 @@
+mode = "external"
+
+[[repositories]]
+name = "bmad-ihm"
+remote = "git@github.com:philparis/bmad-ihm.git"
+branch = "main"

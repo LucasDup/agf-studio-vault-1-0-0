@@ -1,0 +1,16 @@
+# NE PAS MODIFIER : remplacé à chaque mise à jour.
+#
+# Surface de personnalisation du skill agf-architecture.
+# Les surcharges de l'équipe vont dans {project-root}/agf-method/custom/agf-architecture.toml.
+
+[workflow]
+
+# Faits permanents : le glossaire de la méthode est toujours chargé ; les surcharges s'ajoutent, sans le retirer.
+persistent_facts = [
+  "file:{project-root}/agf-method/glossary.md",
+]
+
+# Sources consultées à la demande, jamais en prévention ; les entrées de l'équipe s'ajoutent.
+external_sources = [
+  "Avant de fixer un paradigme, une base de données, une convention d'API ou d'événements, une authentification ou un chiffrement, consulter les contraintes d'entreprise par le skill agf-company-knowledge (chercher, puis lire la section utile) et citer la norme par son épingle.",
+]

@@ -1,0 +1,11 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Workflow customization surface for agf-git.
+# Override file (not edited here): {project-root}/agf-method/custom/agf-git.toml
+
+[workflow]
+
+# Facts the workflow keeps in mind for the whole run.
+persistent_facts = [
+  "file:{project-root}/agf-method/glossary.md",
+]

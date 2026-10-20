@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# ///
+"""Change le statut d'un artefact après les contrôles mécaniques (knowledge/scripts.md, new 7).
+
+Commande :
+  set <id> <statut> [--check-only]   n'écrit le nouveau statut que si aucun contrôle ne bloque
+  stories <ftr-id> ready [--check-only] [--confirm -]   met `ready` toutes les stories `draft` d'une feature, d'un bloc :
+      les contrôles de chaque story sont lancés, les lignes `review` sont rendues une fois (`to_confirm`, les mêmes pour chaque
+      story) ; tout ou rien : une ligne `script` en échec bloque l'ensemble (rien n'est écrit, la story et la ligne sont nommées) ;
+      avec `--confirm -` (même entrée que `set`), chaque story passe `ready` et reçoit une seule décision qui liste les lignes
+      confirmées pour l'ensemble et nomme la feature (G-076)
+
+Contrôles tirés de artefact.toml : transition permise, frontmatter requis, cardinalité et résolution des liens,
+état des `depends_on`, aucune question bloquante ouverte pour `validated`, `ready` et `active`, aucune question ouverte pour `done`,
+une question ouverte et bloquante pour qu'un ticket passe `blocked` (D108).
+Contrôles communs : marqueurs de conflit, texte à remplir (<…>, TBD, TODO), commentaires de template, taille (avertissement).
+Les validateurs `script:<chemin>` du type (relatifs à son skill) sont lancés avec le fichier en argument : succès = code 0.
+Chaque ligne de porte porte une étiquette : `[script]` (décidée ici, rendue dans `script_passed` ou, si elle échoue, dans
+`script_failed` avec l'erreur qui bloque) ou `[review]` (un jugement, rendue dans `to_confirm`). Les validateurs sans script
+sont rendus dans `validator_review` (information, rien à confirmer).
+`--confirm -` lit en JSON {confirmed: [<ligne>...], by: <rôle>} : quand chaque ligne `review` est confirmée, le statut est écrit et
+chaque confirmation est inscrite comme décision (entries.py). Dans un vault `factory = true`, `by: "reviewer"` n'est accepté
+que si l'artefact porte déjà une décision du rôle reviewer qui cite la ligne ; une personne confirme dans tous les vaults.
+Contrôles ajoutés : une feature ne devient `validated` que si un requirement la nomme, et `ready` que si sa couverture est complète et que sa décision en vigueur porte `Verdict : acceptée` ; un requirement ne devient `active` que si chacun de ses critères est cité par un ticket `done` (hors `cap-nfr`) ;
+un ticket ne devient `ready` que si les requirements qu'il cite n'ont pas une provenance non vérifiée ;
+une story d'une feature ne devient `ready` que si la feature est `ready` ou `in-progress` et que sa décision en vigueur porte `Verdict : acceptée` (D76, D88).
+Les suites (requirements à activer ou retirer, tickets ouverts qui citent un requirement remplacé) sont rendues dans `follow_ups`, jamais appliquées.
+Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
+Chaque appel imprime un objet JSON ; code de sortie 0, 1 (contrôle bloquant ou entrée invalide) ou 2 (usage).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import config_utils as cu  # pyright: ignore[reportMissingImports]
+import entries  # pyright: ignore[reportMissingImports]
+import vault as vl  # pyright: ignore[reportMissingImports]
+
+sys.dont_write_bytecode = True
+
+SIZE_CAP = {"prd": 300, "architecture": 300, "design": 300, "experience": 300}
+PLACEHOLDER_RE = re.compile(r"<[A-Za-zÀ-ÿ…][^<>\n]{0,80}>|<…>")
+TODO_RE = re.compile(r"\b(?:TBD|TODO)\b")
+CARDINALITY_RE = re.compile(r"^(\d+)\.\.(\d+|n)$")
+VALIDATOR_TIMEOUT = 120
+FEATURE_FOLDER_RE = re.compile(r"^product-delivery/features/(ftr-\d+)-[^/]+/")
+TICKET_TYPES = ("story", "spike", "bug")
+OPEN_TICKET_STATUSES = ("draft", "ready", "in-progress", "blocked")
+NFR = "cap-nfr"
+# The check behind each `[script]` gate line: a pattern on the line text -> the finding rules that decide it.
+# A `[script]` line matching no pattern is not decided here and is returned to be confirmed (tests/.../test_transition_gates.py).
+SCRIPT_GATES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
+    (
+        re.compile(r"^For a story in a feature, the feature is `ready` or `in-progress` and its decision"),
+        ("feature-not-accepted",),
+    ),
+    (re.compile(r"^The feature's decision in force carries"), ("feature-not-accepted",)),
+    (re.compile(r"^No (?:blocking )?question is open\.$"), ("open-question",)),
+    (re.compile(r"^No placeholder or template comment is left\.$"), ("placeholder", "template-comment")),
+    (re.compile(r"every ticket in `depends_on` is"), ("depends-on",)),
+    (re.compile(r"^Coverage: "), ("coverage",)),
+    (re.compile(r"^At least one requirement names this feature"), ("no-requirement",)),
+    (re.compile(r"^Every acceptance criterion \(a non-functional requirement counts"), ("activation",)),
+    (re.compile(r"^In `cap-nfr`, a product-wide requirement may instead"), ("activation",)),
+    (re.compile(r"^No requirement the ticket cites has `provenance.verified` false"), ("unverified-requirement",)),
+    (re.compile(r"^The ticket has an open blocking question"), ("no-blocking-question",)),
+    (re.compile(r"^At least one story or spike of the feature is `in-progress` or `done`"), ("no-started-ticket",)),
+    (re.compile(r"^Every story, spike and bug in the feature folder is `done` or dropped"), ("ticket-not-done",)),
+)
+
+
+def finding(rule: str, message: str, severity: str = "error", line: int | None = None) -> dict[str, Any]:
+    out: dict[str, Any] = {"rule": rule, "severity": severity, "message": message}
+    if line:
+        out["line"] = line
+    return out
+
+
+def shared_checks(art: vl.Artefact, kind: vl.ArtefactType, target: str) -> list[dict[str, Any]]:
+    found: list[dict[str, Any]] = []
+    for line in art.conflict_lines:
+        found.append(finding("conflict-marker", "git conflict marker: resolve the conflict first", line=line))
+    if target not in ("retired", "dropped"):
+        text = vl.mask(art.text, comments=False, inline_code=True)
+        for number, line in enumerate(text.split("\n"), 1):
+            if "<!--" in line:
+                found.append(finding("template-comment", "a template comment is left: remove it", line=number))
+            for match in PLACEHOLDER_RE.finditer(re.sub(r"<!--.*?-->|<!--.*$|^.*-->", "", line)):
+                found.append(finding("placeholder", f"placeholder left: {match.group(0)}", line=number))
+            if TODO_RE.search(line):
+                found.append(finding("placeholder", "TBD or TODO left", line=number))
+    cap = SIZE_CAP.get(kind.name)
+    lines = art.text.count("\n") + 1
+    if cap and lines > cap:
+        found.append(finding("size", f"{lines} lines, above the {cap} lines a {kind.name} should keep to", "warning"))
+    return found
+
+
+def cardinality_check(field: str, count: int, spec: str) -> str | None:
+    match = CARDINALITY_RE.match(spec)
+    if not match:
+        return None
+    low, high = int(match.group(1)), match.group(2)
+    if count < low:
+        return f"{field} needs at least {low} link(s), has {count}"
+    if high != "n" and count > int(high):
+        return f"{field} takes at most {high} link(s), has {count}"
+    return None
+
+
+def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, target: str) -> list[dict[str, Any]]:
+    found: list[dict[str, Any]] = []
+    current = art.status
+    if target not in kind.statuses:
+        return [finding("unknown-status", f"{target} is not a status of {kind.name}: {', '.join(kind.statuses)}")]
+    if current not in kind.transitions or target not in kind.transitions[current]:
+        allowed = ", ".join(kind.transitions.get(current or "", [])) or "none"
+        return [finding("transition", f"{current} → {target} is not allowed; from {current}: {allowed}")]
+    for key in kind.required:
+        if key not in art.frontmatter:
+            found.append(finding("frontmatter", f"required frontmatter key missing: {key}"))
+    for spec, (field, values) in zip(kind.links, vl.link_fields(kind, art.frontmatter), strict=True):
+        problem = cardinality_check(field, len(values), str(spec.get("cardinality", "")))
+        if problem:
+            found.append(finding("link-cardinality", problem))
+        targets = spec.get("targets", [])
+        for value in values:
+            if value in targets:
+                continue
+            ident, _entry = vl.parse_ref(value)
+            if not vault.resolve(value):
+                found.append(finding("link-unresolved", f"{field}: {value} points to nothing"))
+                continue
+            owner = vault.find("architecture") if ident.startswith("adr-") else vault.find(ident)
+            if owner is not None and owner.type not in targets:
+                found.append(
+                    finding("link-type", f"{field}: {value} is a {owner.type}, expected {' or '.join(targets)}")
+                )
+    if target in ("in-progress", "done"):
+        for ref in art.frontmatter.get("depends_on") or []:
+            dep = vault.find(vl.parse_ref(str(ref))[0])
+            if dep is None:
+                found.append(finding("depends-on", f"depends_on: {ref} points to nothing"))
+            elif dep.status != "done" and not (
+                art.type in TICKET_TYPES and target == "in-progress" and dep.status == "in-progress"
+            ):
+                found.append(finding("depends-on", f"depends_on: {ref} is {dep.status}, it must be done first"))
+    if art.type == "feature" and target == "validated" and not grouped_requirements(vault, art):
+        found.append(finding("no-requirement", f"no requirement names {art.id} in its `features`: group at least one"))
+    if art.type == "feature" and target == "ready":
+        found += coverage_findings(vault, art)
+        found += verdict_findings(art)
+    if art.type == "feature" and target in ("in-progress", "done"):
+        found += feature_tickets_findings(vault, art, target)
+    if art.type == "requirement" and target == "active":
+        found += activation_findings(vault, art)
+    if art.type in TICKET_TYPES and target == "ready":
+        found += unverified_findings(vault, art)
+        found += acceptance_findings(vault, art)
+    questions = vl.questions_of(art.text)
+    leaves_blocked = art.type in TICKET_TYPES and target == "in-progress" and art.status == "blocked"
+    if target in ("ready", "active") or leaves_blocked or (art.type == "feature" and target == "validated"):
+        for q in questions:
+            if q.open and q.blocking:
+                found.append(finding("open-question", f"blocking question {art.id}#{q.id} is open", line=q.line))
+    if art.type in TICKET_TYPES and target == "blocked" and not any(q.open and q.blocking for q in questions):
+        found.append(
+            finding(
+                "no-blocking-question", f"{art.id} has no open blocking question: write one that names what blocks it"
+            )
+        )
+    if target == "done":
+        for q in questions:
+            if q.open:
+                found.append(finding("open-question", f"question {art.id}#{q.id} is open", line=q.line))
+    return found
+
+
+def grouped_requirements(vault: vl.Vault, feature: vl.Artefact) -> list[vl.Artefact]:
+    """The requirements that name the feature in their `features`."""
+    return [
+        r
+        for r in vault.of_type("requirement")
+        if not r.error and feature.id in [vl.parse_ref(str(f))[0] for f in r.frontmatter.get("features") or []]
+    ]
+
+
+def missing_refs(req: vl.Artefact, cited: set[tuple[str, str | None]]) -> list[str]:
+    """What `cited` leaves out of a requirement: each acceptance criterion, or the requirement as a whole when it is
+    non-functional or has no criterion."""
+    criteria = re.findall(r"^### (ac\d+) ·", vl.mask(req.text), re.MULTILINE)
+    if req.frontmatter.get("kind") == "non-functional" or not criteria:
+        return [] if any(ident == req.id for ident, _entry in cited) else [req.id or ""]
+    return [f"{req.id}#{ac}" for ac in criteria if (req.id, ac) not in cited]
+
+
+def citations(vault: vl.Vault, tickets: list[vl.Artefact]) -> set[tuple[str, str | None]]:
+    cited: set[tuple[str, str | None]] = set()
+    for ticket in tickets:
+        cited |= {(link.id, link.entry) for link in vl.all_links(ticket, vault.types.get(ticket.type or ""))}
+    return cited
+
+
+def uncovered(vault: vl.Vault, feature: vl.Artefact) -> list[str]:
+    """What the feature's stories do not cite: each acceptance criterion of its `proposed` functional requirements, and each
+    `proposed` non-functional requirement (or a functional one that has no criterion) as a whole."""
+    folder = str(feature.path.parent.relative_to(vault.root).as_posix()) + "/"
+    cited = citations(vault, [s for s in vault.of_type("story") if not s.error and s.rel.startswith(folder)])
+    missing: list[str] = []
+    for req in sorted(vault.of_type("requirement"), key=lambda a: a.id or ""):
+        features = [vl.parse_ref(str(f))[0] for f in req.frontmatter.get("features") or []]
+        if feature.id not in features or req.status != "proposed" or not req.id:
+            continue
+        missing += missing_refs(req, cited)
+    return missing
+
+
+def done_tickets(vault: vl.Vault, also: str | None = None) -> list[vl.Artefact]:
+    """The tickets that are `done`, plus the one named `also` as if it were."""
+    return [
+        t
+        for kind in TICKET_TYPES
+        for t in vault.of_type(kind)
+        if not t.error and (t.status == "done" or (also and t.id == also))
+    ]
+
+
+def activation_missing(vault: vl.Vault, req: vl.Artefact, also: str | None = None) -> list[str]:
+    """The criteria of `req` that no `done` ticket cites; a product-wide `cap-nfr` requirement is active once merged."""
+    if req.path.parent.name == NFR:
+        return []
+    return missing_refs(req, citations(vault, done_tickets(vault, also)))
+
+
+def activation_findings(vault: vl.Vault, req: vl.Artefact) -> list[dict[str, Any]]:
+    return [
+        finding("activation", f"{ref} is cited by no `done` ticket: a requirement is active once all its criteria are")
+        for ref in activation_missing(vault, req)
+    ]
+
+
+def feature_tickets(vault: vl.Vault, feature: vl.Artefact) -> list[vl.Artefact]:
+    """The stories, spikes and bugs in the feature's folder."""
+    return sorted(
+        (
+            t
+            for kind in TICKET_TYPES
+            for t in vault.of_type(kind)
+            if not t.error and (m := FEATURE_FOLDER_RE.match(t.rel)) and m.group(1) == feature.id
+        ),
+        key=lambda t: t.id or "",
+    )
+
+
+def feature_tickets_findings(vault: vl.Vault, feature: vl.Artefact, target: str) -> list[dict[str, Any]]:
+    """A feature starts once a story or spike has, and is done once every ticket of its folder is done or dropped."""
+    tickets = feature_tickets(vault, feature)
+    if target == "in-progress":
+        started = [t for t in tickets if t.type in ("story", "spike") and t.status in ("in-progress", "done")]
+        if started:
+            return []
+        return [finding("no-started-ticket", f"no story or spike of {feature.id} is `in-progress` or `done` yet")]
+    return [
+        finding("ticket-not-done", f"{t.id} is {t.status}: it must be `done` or `dropped` first")
+        for t in tickets
+        if t.status not in ("done", "dropped")
+    ]
+
+
+def verdict_findings(feature: vl.Artefact) -> list[dict[str, Any]]:
+    """A feature is ready only once its decision in force says `Verdict : acceptée`."""
+    verdicts = [e.fields["Verdict"] for e in vl.decisions_of(feature.text) if "Verdict" in e.fields]
+    if verdicts and verdicts[-1] == "acceptée":
+        return []
+    cause = (
+        f"the latest verdict of {feature.id} is `refusée`"
+        if verdicts
+        else f"{feature.id} has no decision with a `Verdict`"
+    )
+    return [
+        finding(
+            "feature-not-accepted",
+            f"{cause}: record an acceptance (agf-feature, Accept) before {feature.id} is ready",
+        )
+    ]
+
+
+def acceptance_findings(vault: vl.Vault, story: vl.Artefact) -> list[dict[str, Any]]:
+    """A story in a feature folder is ready only once the feature is `ready` or `in-progress` and its decision in force
+    says `Verdict : acceptée`."""
+    match = FEATURE_FOLDER_RE.match(story.rel) if story.type == "story" else None
+    if match is None:
+        return []
+    fid = match.group(1)
+    feature = vault.find(fid)
+    if feature is None:
+        cause = f"{fid} has no feature.md"
+    elif feature.error:
+        cause = f"{fid} cannot be read ({feature.error})"
+    elif feature.status not in ("ready", "in-progress"):
+        cause = f"{fid} is {feature.status}, not ready"
+    else:
+        verdicts = [e.fields["Verdict"] for e in vl.decisions_of(feature.text) if "Verdict" in e.fields]
+        if verdicts and verdicts[-1] == "acceptée":
+            return []
+        cause = f"the latest verdict of {fid} is `refusée`" if verdicts else f"{fid} has no decision with a `Verdict`"
+    return [
+        finding(
+            "feature-not-accepted",
+            f"{cause}: ask the product manager for an acceptance (agf-feature, Accept) before {story.id} is ready",
+        )
+    ]
+
+
+def unverified_findings(vault: vl.Vault, ticket: vl.Artefact) -> list[dict[str, Any]]:
+    found = []
+    for link in vl.all_links(ticket, vault.types.get(ticket.type or "")):
+        req = vault.find(link.id)
+        provenance = req.frontmatter.get("provenance") if req is not None and req.type == "requirement" else None
+        if isinstance(provenance, dict) and provenance.get("verified") is False:
+            found.append(
+                finding(
+                    "unverified-requirement",
+                    f"{link.id} has provenance.verified false: a person must confirm the behaviour before {ticket.id} is ready",
+                )
+            )
+    return list(({f["message"]: f for f in found}).values())
+
+
+def coverage_findings(vault: vl.Vault, feature: vl.Artefact) -> list[dict[str, Any]]:
+    return [
+        finding("coverage", f"{ref} is cited by no story of {feature.id}: cut a story for it or cite it in one")
+        for ref in uncovered(vault, feature)
+    ]
+
+
+def run_validators(art: vl.Artefact, kind: vl.ArtefactType, vault_root: Path) -> tuple[list[dict[str, Any]], list[str]]:
+    found: list[dict[str, Any]] = []
+    review: list[str] = []
+    for entry in kind.validators:
+        if not entry.startswith("script:"):
+            review.append(entry)
+            continue
+        script = kind.skill_dir / entry[len("script:") :]
+        if not script.is_file():
+            found.append(finding("validator", f"validator not found: {entry}"))
+            continue
+        try:
+            done = subprocess.run(
+                [sys.executable, str(script), str(art.path)],
+                cwd=vault_root,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=VALIDATOR_TIMEOUT,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            found.append(finding("validator", f"{entry} did not finish in {VALIDATOR_TIMEOUT} s"))
+            continue
+        if done.returncode != 0:
+            detail = (done.stdout.strip() or done.stderr.strip())[:500]
+            found.append(finding("validator", f"{entry} failed (exit {done.returncode}): {detail}"))
+    return found, review
+
+
+def open_tickets_citing(vault: vl.Vault, ident: str) -> list[vl.Artefact]:
+    out = []
+    for kind in TICKET_TYPES:
+        for t in vault.of_type(kind):
+            if not t.error and t.status in OPEN_TICKET_STATUSES:
+                if any(link.id == ident for link in vl.all_links(t, vault.types.get(kind))):
+                    out.append(t)
+    return sorted(out, key=lambda t: t.id or "")
+
+
+def replaced_ups(vault: vl.Vault, old: str, new: str) -> list[dict[str, str]]:
+    return [
+        {"id": t.id or "", "action": "review", "why": f"{t.status} ticket cites {old}, replaced by {new}"}
+        for t in open_tickets_citing(vault, old)
+    ]
+
+
+def split_gates(gates: list[tuple[str, str]], findings: list[dict[str, Any]]) -> tuple[list[str], list[str], list[str]]:
+    """The gate lines of the target status as (script lines passed, script lines failed, lines to confirm)."""
+    failed_rules = {f["rule"] for f in findings if f["severity"] == "error"}
+    passed: list[str] = []
+    failed: list[str] = []
+    to_confirm: list[str] = []
+    for tag, text in gates:
+        rules = next((r for pattern, r in SCRIPT_GATES if pattern.search(text)), None) if tag == "script" else None
+        if rules is None:
+            to_confirm.append(text)
+        elif failed_rules & set(rules):
+            failed.append(text)
+        else:
+            passed.append(text)
+    return passed, failed, to_confirm
+
+
+def reviewer_cited(art: vl.Artefact, line: str, french: str = "") -> bool:
+    """True when the artefact holds a decision by the reviewer role that cites the gate line, in English or in French."""
+    cites = [x for x in (line, french) if x]
+    return any(
+        e.fields.get("Décidé par") == "reviewer" and any(x in e.text or x in e.fields.get("Raison", "") for x in cites)
+        for e in vl.decisions_of(art.text)
+    )
+
+
+def confirmed_lines(
+    art: vl.Artefact,
+    to_confirm: list[str],
+    confirm: dict[str, Any],
+    factory: bool,
+    status: str = "",
+    root: Path | None = None,
+) -> tuple[list[str], str]:
+    """The lines of `to_confirm` the input confirms, and who confirms; a reviewer in a factory vault needs a recorded verdict."""
+    by = vl.text_field(confirm, "by", required=True)
+    given = confirm.get("confirmed")
+    if not isinstance(given, list) or not all(isinstance(x, str) for x in given):
+        raise vl.VaultError("confirmed must be a list of gate lines")
+    unknown = [x for x in given if x not in to_confirm]
+    if unknown:
+        raise vl.VaultError(f"not a line to confirm: {unknown[0]}")
+    if factory and by == "reviewer":
+        kind = vl.Vault(root).types.get(art.type or "") if root else None
+        given = [x for x in given if reviewer_cited(art, x, kind.gate_text_fr(status, x) if kind else "")]
+    return given, by
+
+
+def record_confirmations(root: Path, art_id: str, status: str, lines: list[str], by: str, feature: str = "") -> None:
+    """One French decision per transition listing the confirmed lines, through entries.py. The architecture keeps ADRs there, so it records none."""
+    vault = vl.Vault(root)
+    art = vault.find(art_id)
+    if not lines or art is None or art.type == "architecture":
+        return
+    kind = vault.types.get(art.type or "")
+    order = [text for _tag, text in kind.tagged_gates().get(status, [])] if kind else []
+    ordered = sorted(lines, key=lambda x: order.index(x) if x in order else len(order))
+    texts = [kind.gate_text_fr(status, x) if kind else x for x in ordered]
+    data = {
+        "text": f"Passage au statut {status} confirmé"
+        + (f" pour les stories de {feature}" if feature else "")
+        + " : "
+        + " ; ".join(texts),
+        "reason": f"confirmé par {by}",
+        "by": by,
+    }
+    entries.add_decision(vault, art, data)
+
+
+def follow_ups(vault: vl.Vault, art: vl.Artefact, target: str) -> list[dict[str, str]]:
+    ups: list[dict[str, str]] = []
+    if art.type == "feature" and target == "dropped":
+        for req in vault.of_type("requirement"):
+            features = [str(f) for f in req.frontmatter.get("features") or []]
+            if req.status != "proposed" or art.id not in features:
+                continue
+            states = [target if f == art.id else (o.status if (o := vault.find(f)) else None) for f in features]
+            if all(s == "dropped" for s in states):
+                ups.append({"id": req.id or "", "set": "retired", "why": "every feature of the requirement is dropped"})
+    if art.type in TICKET_TYPES and target == "done":
+        cited = {link.id for link in vl.all_links(art, vault.types.get(art.type))}
+        for req in sorted(vault.of_type("requirement"), key=lambda a: a.id or ""):
+            if req.id in cited and req.status == "proposed" and not activation_missing(vault, req, also=art.id):
+                ups.append(
+                    {"id": req.id or "", "set": "active", "why": "every acceptance criterion is cited by a done ticket"}
+                )
+                ups += replaced_follow_ups(vault, req)
+    if art.type == "requirement" and target == "active":
+        ups += replaced_follow_ups(vault, art)
+    if art.type == "requirement" and target == "retired":
+        for new in vault.of_type("requirement"):
+            if new.status == "active" and vl.parse_ref(str(new.frontmatter.get("replaces") or ""))[0] == art.id:
+                ups += replaced_ups(vault, art.id or "", new.id or "")
+    return ups
+
+
+def replaced_follow_ups(vault: vl.Vault, req: vl.Artefact) -> list[dict[str, str]]:
+    replaced = req.frontmatter.get("replaces")
+    if not replaced:
+        return []
+    old = vl.parse_ref(str(replaced))[0]
+    return [{"id": str(replaced), "set": "retired", "why": f"replaced by {req.id}"}] + replaced_ups(
+        vault, old, req.id or ""
+    )
+
+
+def set_status(text: str, target: str) -> str:
+    source, _body = vl.split_frontmatter(text)
+    head = text[: 4 + len(source or "")]
+    new_head, count = re.subn(r"^status:[^\n]*$", f"status: {target}", head, count=1, flags=re.MULTILINE)
+    if count != 1:
+        raise vl.VaultError("no status line in the frontmatter")
+    return new_head + text[len(head) :]
+
+
+def evaluate(
+    vault: vl.Vault, root: Path, art: vl.Artefact, status: str
+) -> tuple[vl.ArtefactType, list[dict[str, Any]], list[str], list[tuple[str, str]]]:
+    """The type, the findings, the validators to review and the gate lines of `art` going to `status`."""
+    kind = vault.types.get(art.type or "")
+    if kind is None:
+        raise vl.VaultError(f"{art.rel}: unknown artefact type {art.type!r}")
+    findings = generic_checks(vault, art, kind, status)
+    blocked_early = any(f["rule"] in ("unknown-status", "transition") for f in findings)
+    review: list[str] = []
+    gates = [] if blocked_early else kind.tagged_gates().get(status, [])
+    if not blocked_early:
+        findings += shared_checks(art, kind, status)
+        more, review = run_validators(art, kind, root)
+        findings += more
+    return kind, findings, review, gates
+
+
+def find_root(args: argparse.Namespace) -> Path:
+    root = Path(args.vault) if args.vault else vl.find_vault(Path.cwd())
+    if root is None or not (root / "agf-method").is_dir():
+        raise vl.VaultError("no agf-method/ folder found above the working directory: run agf-setup first")
+    return root
+
+
+def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    root = find_root(args)
+    vault = vl.Vault(root)
+    found = vault.by_id(args.id)
+    if not found:
+        raise vl.VaultError(f"{args.id} not found in the vault")
+    if len(found) > 1:
+        raise vl.VaultError(f"{args.id} is used by several files: {', '.join(a.rel for a in found)}")
+    art = found[0]
+    if art.error:
+        raise vl.VaultError(f"{art.rel}: {art.error}")
+    kind, findings, review, gates = evaluate(vault, root, art, args.status)
+    errors = [f for f in findings if f["severity"] == "error"]
+    passed, failed, to_confirm = split_gates(gates, findings)
+    confirm = vl.read_json_input() if args.confirm else {}
+    by = ""
+    if confirm and not errors:
+        factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
+        confirmed, by = confirmed_lines(art, to_confirm, confirm, factory, args.status, root)
+        to_confirm = [x for x in to_confirm if x not in confirmed]
+    else:
+        confirmed = []
+    result: dict[str, Any] = {
+        "id": args.id,
+        "type": kind.name,
+        "file": art.rel,
+        "from": art.status,
+        "to": args.status,
+        "written": False,
+        "findings": findings,
+        "script_passed": passed,
+        "script_failed": failed,
+        "to_confirm": to_confirm,
+        "validator_review": review,
+        "follow_ups": [] if errors else follow_ups(vault, art, args.status),
+    }
+    if not errors and not args.check_only and not to_confirm:
+        # the decisions first: a failure leaves the status unwritten
+        record_confirmations(root, art.id or "", args.status, confirmed, by)
+        current = vl.Vault(root).find(art.id or "") or art
+        vl.write_text(art.path, set_status(current.text, args.status))
+        result["written"] = True
+    return result, 1 if errors else 0
+
+
+def run_stories(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    """`stories <ftr-id> ready`: every `draft` story of the feature, all or nothing, one confirmation for the set."""
+    root = find_root(args)
+    vault = vl.Vault(root)
+    feature = vault.find(args.id)
+    if feature is None or feature.type != "feature":
+        raise vl.VaultError(f"{args.id} is not a feature of the vault")
+    stories = sorted(
+        (
+            a
+            for a in vault.of_type("story")
+            if a.status == "draft" and (m := FEATURE_FOLDER_RE.match(a.rel)) and m.group(1) == args.id
+        ),
+        key=lambda a: a.id or "",
+    )
+    if not stories:
+        raise vl.VaultError(f"{args.id} has no draft story")
+    results: list[dict[str, Any]] = []
+    gates_of: dict[str, list[str]] = {}
+    to_confirm: list[str] = []
+    blocked = False
+    for story in stories:
+        if story.error:
+            raise vl.VaultError(f"{story.rel}: {story.error}")
+        _kind, findings, review, gates = evaluate(vault, root, story, args.status)
+        passed, failed, lines = split_gates(gates, findings)
+        errors = [f for f in findings if f["severity"] == "error"]
+        blocked = blocked or bool(errors)
+        gates_of[story.id or ""] = lines
+        to_confirm += [x for x in lines if x not in to_confirm]
+        results.append(
+            {
+                "id": story.id,
+                "file": story.rel,
+                "findings": findings,
+                "script_passed": passed,
+                "script_failed": failed,
+                "validator_review": review,
+            }
+        )
+    confirmed: list[str] = []
+    by = ""
+    if args.confirm and not blocked:
+        factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
+        confirm = vl.read_json_input()
+        per_story = []
+        for story in stories:
+            lines, by = confirmed_lines(story, to_confirm, confirm, factory, args.status, root)
+            per_story.append(set(lines))
+        confirmed = [x for x in to_confirm if all(x in s for s in per_story)]
+    remaining = [x for x in to_confirm if x not in confirmed]
+    result: dict[str, Any] = {
+        "id": args.id,
+        "to": args.status,
+        "written": False,
+        "stories": results,
+        "to_confirm": remaining,
+    }
+    if not blocked and not args.check_only and not remaining:
+        for story in stories:
+            record_confirmations(root, story.id or "", args.status, confirmed, by, feature=args.id)
+        for story in stories:
+            current = vl.Vault(root).find(story.id or "") or story
+            vl.write_text(story.path, set_status(current.text, args.status))
+        result["written"] = True
+    return result, 1 if blocked else 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--vault", help="racine du vault (par défaut : le dossier courant et ses parents)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    setter = sub.add_parser("set")
+    setter.add_argument("id")
+    setter.add_argument("status")
+    setter.add_argument("--check-only", action="store_true")
+    setter.add_argument("--confirm", choices=["-"], help="JSON sur l'entrée standard : {confirmed: [...], by: <rôle>}")
+    group = sub.add_parser("stories")
+    group.add_argument("id", help="the feature")
+    group.add_argument("status", choices=["ready"])
+    group.add_argument("--check-only", action="store_true")
+    group.add_argument("--confirm", choices=["-"], help="JSON sur l'entrée standard : {confirmed: [...], by: <rôle>}")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    vl.configure_stdout()
+    args = build_parser().parse_args(argv)
+    try:
+        result, code = (run_stories if args.command == "stories" else run)(args)
+    except vl.VaultError as error:
+        result, code = {"error": str(error)}, 1
+    print(json.dumps(result, ensure_ascii=False))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result of a headless run (agf-method/headless.md)",
+  "type": "object",
+  "required": ["status", "intent", "artefacts", "decisions", "assumptions", "open_questions", "manual_gates", "blockers"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {"enum": ["complete", "partial", "blocked"]},
+    "intent": {"enum": ["create", "update", "validate", "accept"]},
+    "reason": {"type": "string"},
+    "verdict": {"enum": ["accepted", "refused", ""]},
+    "acceptance_tests": {"type": "string"},
+    "artefacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "path": {"type": "string"},
+          "action": {"enum": ["created", "updated", "unchanged"]}
+        }
+      }
+    },
+    "decisions": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "manual_gates": {"type": "array", "items": {"type": "string"}},
+    "blockers": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "blocked"}}, "required": ["status"]},
+      "then": {
+        "required": ["reason"],
+        "properties": {"reason": {"minLength": 1}, "artefacts": {"maxItems": 0}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"intent": {"const": "accept"}, "status": {"enum": ["complete", "partial"]}},
+        "required": ["intent", "status"]
+      },
+      "then": {"required": ["verdict"], "properties": {"verdict": {"enum": ["accepted", "refused"]}}}
+    }
+  ]
+}

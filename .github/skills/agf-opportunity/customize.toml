@@ -1,0 +1,16 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Workflow customization surface for agf-opportunity.
+# Override file (not edited here): {project-root}/agf-method/custom/agf-opportunity.toml.
+
+[workflow]
+
+# Facts the workflow keeps in mind for the whole run; overrides append and never remove the glossary.
+persistent_facts = [
+  "file:{project-root}/agf-method/glossary.md",
+]
+
+# Sources consulted on demand: the Neurones reader, never a mandatory step.
+external_sources = [
+  "Neurones pages the user points to, read through fetch_confluence.py as evidence.",
+]

@@ -1,0 +1,24 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Workflow customization surface for agf-brainstorming.
+# Override file (not edited here): {project-root}/agf-method/custom/agf-brainstorming.toml
+
+[workflow]
+
+# Facts the workflow keeps in mind for the whole run.
+persistent_facts = [
+  "file:{project-root}/agf-method/glossary.md",
+]
+
+# The technique catalogue, in French, loaded on demand with brain.py (always passed as --file).
+brain_methods = "{skill-root}/assets/brain-methods.csv"
+
+# Techniques the team adds to the catalogue, without touching the CSV.
+# A technique_name identical to a shipped one replaces it; otherwise the technique is added.
+#
+# Example (set in the override file):
+#   [[workflow.additional_techniques]]
+#   category = "métier"
+#   technique_name = "Inversion réglementaire"
+#   description = "Partir de la contrainte de conformité et chercher ce qu'elle rend possible."
+additional_techniques = []

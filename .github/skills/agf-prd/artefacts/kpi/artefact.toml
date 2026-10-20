@@ -1,0 +1,60 @@
+[artefact]
+type = "kpi"
+trigram = "kpi"
+owner = "pm"
+skill = "agf-prd"
+path = "product-knowledge/kpis/kpi-<nnn>-<slug>.md"
+template_version = 2
+statuses = ["draft", "not-measurable", "active", "retired"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["not-measurable", "active", "retired"]
+not-measurable = ["draft", "active", "retired"]
+active = ["not-measurable", "retired"]
+retired = []
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "scope", "contributes_to"]
+
+[[artefact.links]]
+field = "scope"
+targets = ["product", "capability"]
+cardinality = "1..n"
+when = "`product` alone, or a list of capabilities"
+
+[[artefact.links]]
+field = "contributes_to"
+targets = ["kpi"]
+cardinality = "0..1"
+when = "optional; no self-reference, no cycle"
+
+[artefact.gates]
+not-measurable = [
+  "[review] The `Mesurabilité` section states a concrete blocker (missing data, instrumentation or access), who unblocks it and the next review date.",
+  "[review] No baseline or reading is invented.",
+]
+active = [
+  "[review] Outcome, scope and every formula line (calculation, population, period, unit, better direction, data source, data owner) are filled and unambiguous.",
+  "[review] Baseline, target and target date are set, and the baseline names its origin.",
+  "[review] The data source is reachable and the data owner is named by role.",
+]
+retired = [
+  "[review] No feature that is `draft`, `validated`, `ready` or `in-progress` still lists this KPI as an expected outcome.",
+  "[review] No active KPI still has it as `contributes_to`, or that link is changed in the same move.",
+]
+
+[artefact.gates_fr]
+not-measurable = [
+  "La section `Mesurabilité` énonce un blocage concret (données, instrumentation ou accès manquants), qui le lève et la date de la prochaine revue.",
+  "Aucune valeur de départ ni mesure n'est inventée.",
+]
+active = [
+  "Le résultat, le périmètre et chaque ligne de formule (calcul, population, période, unité, sens d'amélioration, source des données, responsable des données) sont renseignés et sans ambiguïté.",
+  "La valeur de départ, la cible et la date cible sont fixées, et la valeur de départ indique son origine.",
+  "La source des données est accessible et le responsable des données est nommé par son rôle.",
+]
+retired = [
+  "Aucune feature `draft`, `validated`, `ready` ou `in-progress` ne liste encore ce KPI comme résultat attendu.",
+  "Aucun KPI actif ne l'a encore dans `contributes_to`, ou ce lien est changé dans le même mouvement.",
+]

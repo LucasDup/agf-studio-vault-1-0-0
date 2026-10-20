@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "bash": "bash \"agf-method/scripts/hooks/log-skill.sh\"",
+        "powershell": "sh \"agf-method/scripts/hooks/log-skill.sh\"",
+        "timeout": 10,
+        "timeoutSec": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "bash": "bash \"agf-method/scripts/hooks/log-agent.sh\"",
+        "powershell": "sh \"agf-method/scripts/hooks/log-agent.sh\"",
+        "timeout": 10,
+        "timeoutSec": 10
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "bash \"agf-method/scripts/hooks/log-command.sh\"",
+        "powershell": "sh \"agf-method/scripts/hooks/log-command.sh\"",
+        "timeout": 10,
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

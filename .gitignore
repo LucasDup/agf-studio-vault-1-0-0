@@ -1,0 +1,9 @@
+agf-method/sessions/
+agf-method/cache/
+agf-method/.env
+agf-method/logs/
+__pycache__/
+repositories/
+inbox/**
+!inbox/**/
+!inbox/**/*.md
