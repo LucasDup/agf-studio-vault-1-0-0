@@ -1,0 +1,21 @@
+---
+id: opp-019
+type: opportunity
+title: "Discuter avec le super agent à côté d'un artefact"
+status: new
+template_version: 2
+capabilities: []
+kpis: []
+---
+
+# opp-019 · Discuter avec le super agent à côté d'un artefact
+
+## Besoin
+
+Le product owner d'agf-studio voudrait, idéalement, qu'un product owner ou un business analyst discute avec le super agent à côté de l'artefact qu'il lit, pour interagir directement avec les artefacts `[déclaré]`.
+Le cadrage place cette discussion dans le périmètre du PRD mais hors de la première feature `[déclaré]`.
+Aucune capability existante ne couvre ce besoin `[hypothèse]`.
+
+## Demandes
+
+- **2026-10-20** · Product owner d'agf-studio, équipe Agentic Factory · transcription vocale de cadrage : « Idéalement, pouvoir discuter avec le super agent sur le côté, pour interagir directement avec ces artefacts. » `[déclaré]`
