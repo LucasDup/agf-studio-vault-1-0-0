@@ -19,6 +19,14 @@ Elle se lit sans connaître git.
 - **À éviter :** patch (nom technique), diff unifié (format de ligne de commande)
 - **Voir aussi :** Historique d'un artefact (où elle s'affiche)
 
+### Espace
+
+Ce sur quoi un utilisateur se connecte dans agf-studio pour travailler un produit.
+Un espace donne accès aux agents de la méthode, aux skills et à leur personnalisation, à la connaissance produit et à la livraison du produit, et aux liens vers ses sources externes.
+
+- **À éviter :** workspace (mot anglais), projet (terme de l'ancienne direction)
+- **Voir aussi :** Super agent (l'agent d'accueil de l'espace)
+
 ### Graphe global
 
 Vue de tous les artefacts d'un vault comme un réseau, un point par artefact et un trait par lien.
@@ -62,7 +70,7 @@ Repository de code que le vault déclare pour le produit et qu'agf-studio montre
 
 ### Super agent
 
-Agent d'accueil de la méthode, le Supervisor, avec lequel un utilisateur discutera à côté d'un artefact pour agir sur cet artefact.
+Agent d'accueil de la méthode, le Supervisor, avec lequel un utilisateur discute dans son espace, y compris à côté d'un artefact, pour agir sur cet artefact.
 
 - **À éviter :** assistant, chatbot
 

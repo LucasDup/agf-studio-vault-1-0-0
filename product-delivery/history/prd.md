@@ -27,6 +27,11 @@ Origine : prd · corrected
   - Remplace : prd#d10
   - Décidé par : product owner d'agf-studio
 
+Origine : prd · replaced
+- **d7** · 2026-10-20 · La discussion avec le super agent est dans le périmètre du PRD mais hors de la première feature ; son runtime est une question ouverte pour l'Architect.
+  - Raison : Décision 7 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : le runtime envisagé (Claude Agent SDK, Copilot SDK, proxy LiteLLM de l'entreprise) reste à trancher. Ce qu'on diffère : l'interaction directe avec les artefacts, au profit d'une première feature de lecture.
+  - Décidé par : exécution headless
+
 ## Questions ouvertes
 
 Origine : prd · corrected
@@ -89,3 +94,19 @@ Origine : prd · corrected
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
+
+Origine : prd · answered
+- **q13** · 2026-10-20 · answered · L'UX Designer, l'Architect et le PM lisent-ils agf-studio comme les product owners et les business analysts, ou ont-ils des besoins de lecture propres ? Le PRD les place parmi les lecteurs par déduction [hypothèse] : le cadrage ne cible que les product owners et les business analysts.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : prd#d14
+  - Texte de la réponse : Au départ, seuls les product owners et les business analysts sont utilisateurs d'agf-studio ; l'Architect, l'UX Designer et les développeurs ne sont pas une cible et gardent leurs outils.
+
+Origine : prd · answered
+- **q8** · 2026-10-20 · answered · Quel KPI de succès (north star) retenir pour agf-studio ? Aucune source ne donne de résultat à mesurer ni de référence : le cadrage décrit ce que l'application montre, pas le changement attendu chez un product owner ou un business analyst (par exemple le temps pour retrouver pourquoi un artefact dit ce qu'il dit).
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : prd#d15
+  - Texte de la réponse : Le KPI north star d'agf-studio est kpi-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
