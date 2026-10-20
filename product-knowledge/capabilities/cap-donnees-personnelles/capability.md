@@ -2,7 +2,7 @@
 id: cap-donnees-personnelles
 type: capability
 title: Données personnelles et conformité RGPD
-status: active
+status: retired
 template_version: 3
 ---
 
@@ -40,3 +40,9 @@ template_version: 3
 - Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/GdprErasureService.java` `[observé]`
 - Code : `bmad-ihm:db/migration/V000000000026__create_artifact_comment_table.sql` `[observé]`
 - Planification : BMAD PRD, FR42, FR43 (2026-10-14) `[document]`
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun requirement du dossier n'est `proposed` ou `active`. ; Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. ; Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. ; `cap-nfr` ne peut jamais être retirée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

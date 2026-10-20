@@ -1,61 +1,52 @@
 ---
 id: cap-administration
 type: capability
-title: Administration et configuration
+title: Vaults et repositories liés
 status: active
 template_version: 3
 ---
 
-# cap-administration · Administration et configuration
+# cap-administration · Vaults et repositories liés
 
 ## Finalité
 
-**Intention :** Un Admin peut raccorder un dépôt Git à la plateforme, configurer le mapping entre rôles et groupes d'annuaire, exploiter et surveiller le produit, sans jamais lire le contenu des artefacts.
+**Intention :** Un product owner peut configurer les vaults que l'application ouvre `[hypothèse]`, et un product owner ou un business analyst peut voir les repositories liés à un vault, tels que le vault les déclare dans `agf-method/config.toml`.
 
-**Réussite :** Le dépôt est indexé et accessible, les rôles et groupes sont correctement appliqués, les alertes système remontent au Système ou à des outils externes, et aucune tentative de contourner la séparation Admin/contenu n'est possible.
+**Réussite :** Pour un vault ouvert, l'application liste chaque repository déclaré dans `agf-method/config.toml` avec son nom, son remote et sa branche.
 
 ## Utilisateurs servis
 
-- **Admin** : configure les connexions Git, gère les accès par rôle et groupe, surveille l'état du système et le journal technique.
+- **Product owner** : choisit les vaults que l'application ouvre `[hypothèse]`.
+- **Product owner** et **business analyst** : voient les repositories liés au produit `[déclaré]` (cadrage d'agf-studio, 2026-10-20 : « un affichage qui montre les repositories qui ont été liés »).
 
 ## Frontière
 
 **Inclut :**
 
-- Configuration de la connexion au dépôt Git (URL, authentification en lecture seule, secret webhook).
-- Configuration du mapping utilisateur : groupes de l'annuaire vers rôles du produit.
-- Création de projets (raccordement d'un dépôt).
-- Surveillance du statut de synchronisation et d'indexation.
-- Interface de lecture du journal système (alertes, changements, erreurs, tentatives refusées).
-- Gestion de la rétention du journal système.
-- Webhooks avec authentification HMAC-SHA256, relayés vers Webhook Git ou polling.
+- La configuration des vaults que l'application ouvre.
+- L'affichage des repositories liés d'un vault, lus dans `agf-method/config.toml`.
 
 **N'inclut pas :**
 
-- Lecture du contenu des artefacts, même pour dépannage.
-- Modification d'un artefact ou création de branche.
-- Édition directe du journal : immutable.
-- Gestion des rôles utilisateurs individuels (c'est l'annuaire qui les attribue).
+- Déclarer, modifier ou supprimer un repository lié : agf-studio le lit, il ne l'écrit pas `[hypothèse]` (agf-studio est une vue en lecture, `PRD` Périmètre).
+- Lire le contenu d'un repository lié : seule la liste est montrée `[hypothèse]`.
+- Le rôle d'administrateur, le mapping des groupes d'annuaire, le journal système et les webhooks de l'ancienne direction : ils ne font plus partie du produit (voir `prd#d2`).
+- La lecture d'un artefact (voir `cap-consultation`).
 
 ## Provenance
 
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/ProjectOnboardingController.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/SystemLogController.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/webhook/GitWebhookController.java` `[observé]`
-- Code : `bmad-ihm:db/migration/V000000000001__create_system_log.sql` `[observé]`
-- Planification : BMAD PRD, FR13, FR41, FR44 (2026-10-14) `[document]`
+- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « Autre point très important : on a la possibilité de lier des repositories ») `[déclaré]`
+- `agf-method/config.toml` de ce vault : un repository déclaré, avec `name`, `remote` et `branch` `[observé]`
+
+## Décisions
+
+- **d1** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle décrit la configuration des vaults ouverts et l'affichage des repositories liés, lus dans agf-method/config.toml, à la place de l'administration de l'ancienne direction.
+  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : le raccordement d'un dépôt Git par un Admin, le mapping des groupes, le journal système et les webhooks.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · À propos de req-009 : comment le profil actif est-il choisi ? Le code ne définit aucun profil Spring ni activation de profil (recherche sans résultat dans bmad-ihm:backend/src et bmad-ihm:docker-compose.yml) [observé] : « dev » et « test » sont les noms imposés par la demande, mais aucun déploiement ne les pose aujourd'hui. Le job e2e:playwright de la CI lance le back end sans profil et sans EVENT_LOG_WRITER_DB_PASSWORD (bmad-ihm:.gitlab-ci.yml) [observé] : il échouerait au démarrage avec ce requirement tant qu'il ne pose pas le profil « test ».
+- **q4** · 2026-10-20 · open · Qui configure les vaults que l'application ouvre, et comment un vault se désigne-t-il (chemin local, remote git) ? Le cadrage ne le dit pas ; le product owner est supposé [hypothèse] ; lié à prd#q9, qui demande quels vaults ouvrir en premier.
   - Posée par : exécution headless
-  - Responsable : sponsor
-  - Bloquante : non
-- **q2** · 2026-10-20 · open · À propos de req-009 : d'autres valeurs de développement par défaut doivent-elles aussi bloquer le démarrage ? Le mot de passe de la base principale a une valeur par défaut dans la configuration (bmad-ihm:backend/src/main/resources/application.yml, spring.datasource.password) [observé] ; seul le rôle d'écriture du journal est visé par la demande (opp-004).
-  - Posée par : exécution headless
-  - Responsable : sponsor
-  - Bloquante : non
-- **q3** · 2026-10-20 · open · À propos de req-010 : quelles lectures de contenu Git sont visées et avec quelles valeurs par défaut ? Le fetch JGit de la capture de snapshot n'a aucun délai d'attente explicite (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/GitContentFetcherAdapter.java) [observé] ; seul le client des API Git a un délai de 2 s en connexion et 5 s en lecture (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/GitClientConfig.java) [observé] ; le clone d'indexation n'a pas été lu et reste à confirmer. Le coupe-circuit existant (3 appels, 50 % d'échecs, 60 s d'ouverture) ne protège que les appels à l'annuaire (bmad-ihm:backend/src/main/resources/application.yml) [observé]. [hypothèse] ces valeurs servent de référence ; elles ne sont fixées par aucune source. L'architecture ne tranche pas la résilience des appels sortants hors annuaire : seule architecture#q10 touche l'exploitation.
-  - Posée par : exécution headless
-  - Responsable : architecte
+  - Responsable : product owner
   - Bloquante : non

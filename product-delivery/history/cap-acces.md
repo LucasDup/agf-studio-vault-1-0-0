@@ -14,3 +14,17 @@ Origine : cap-acces · dropped
   - Bloquante : non
   - Justification : Non vérifié dans le code.
   - Raison : Doublon de q2, écrite à la main par la session puis réenregistrée par le script.
+
+Origine : cap-acces · dropped
+- **q2** · 2026-10-20 · dropped · Le guide contextuel par rôle (FR52-53) existe-t-il au-delà de l'écran « about » ? Non vérifié dans le code.
+  - Posée par : exécution headless
+  - Responsable : analyste
+  - Bloquante : non
+  - Raison : Question sur le guide par rôle de l'ancienne direction ; agf-studio n'a plus de rôles applicatifs ni de guide par rôle, et la capability est réécrite pour agf-studio (prd#d2).
+
+Origine : cap-acces · dropped
+- **q3** · 2026-10-20 · dropped · À propos de req-014 : quels tokens remplacent les valeurs restantes du panneau ? Le panneau écrit en dur 18px et 14px de police, des hauteurs de ligne en pixels (24px, 20px) là où les tokens de typographie donnent un coefficient (1,6), une largeur de 380px, une hauteur maximale de calc(100vh - 80px), une ombre et un décalage de 16 et 64 en TypeScript (bmad-ihm:frontend/src/app/shared/components/role-guide-panel/role-guide-panel.component.scss, bmad-ihm:frontend/src/app/shared/components/role-guide-panel/role-guide-panel.component.ts) [observé]. Les tokens existent pour la police (title-large 18px, body-medium 14px), pour l'espacement (space-4 16px, space-16 64px) et pour l'élévation (bmad-ihm:frontend/src/styles/tokens/) [observé], mais aucun ne vaut 80px ou 380px. Passer à la hauteur de ligne des tokens change la mise en page (28,8px au lieu de 24px) : à confirmer avec le design (product-knowledge/DESIGN.md, cp13). [hypothèse] ac4 associe -16 à space-4 et 64 à space-16.
+  - Posée par : exécution headless
+  - Responsable : UX designer
+  - Bloquante : non
+  - Raison : Question sur req-014, retiré par la réorientation en agf-studio (prd#d2) : le guide par rôle et ses tokens ne font plus partie du produit.

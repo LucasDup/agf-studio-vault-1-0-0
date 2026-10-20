@@ -10,50 +10,54 @@ template_version: 3
 
 ## Finalité
 
-**Intention :** Un Lecteur, un Validateur ou un Auditeur peut trouver et lire un artefact du dépôt Git source, avec son statut et son historique, sans terminal ni accès au dépôt.
+**Intention :** Un product owner ou un business analyst peut lire un artefact d'un vault agf-method, avec son frontmatter rendu en tags et en pastilles de statut et son corps rendu, sans éditeur markdown ni terminal.
 
-**Réussite :** L'artefact est rendu dans l'interface avec son contenu, ses métadonnées, son statut de validation, et l'historique de ses approbations.
+**Réussite :** Pour un artefact donné, la page montre son type, son titre, sa pastille de statut, ses tags, son corps rendu et le chemin de son fichier source.
 
 ## Utilisateurs servis
 
-- **Lecteur** : consulte les artefacts, leur contenu rendu et leur historique d'approbations.
-- **Validateur** : consulte les artefacts avant d'y répondre (voir `cap-validation`).
-- **Auditeur** : consulte les artefacts et le journal pour préparer l'export forensique.
+- **Product owner** et **business analyst** : retrouvent un artefact dans la liste du vault et le lisent `[déclaré]` (cadrage d'agf-studio, 2026-10-20).
+- **Autres rôles de la méthode** (UX Designer, Architect, PM) : lisent les mêmes artefacts `[hypothèse]` (voir `prd#q13`).
 
 ## Frontière
 
 **Inclut :**
 
-- Liste des projets accessibles selon les rôles et les groupes de l'annuaire.
-- Liste des artefacts filtrée par phase et par statut, recherche sur titre et contenu.
-- Contenu rendu d'un artefact en HTML, panneaux de métadonnées (frontmatter).
-- Historique d'approbations d'un artefact : qui, quand, type d'approbation.
-- Tableaux de bord synthétiques par rôle (nombre d'artefacts en attente, derniers validés).
-- Indexation automatique des artefacts du dépôt et leur mise à jour via webhook ou polling.
-- Signalement dégradé d'un dépôt supprimé ou indisponible `[hypothèse]`.
+- La liste des artefacts d'un vault, avec le type, le titre et le statut de chacun.
+- La page d'un artefact : son frontmatter en tags et en pastilles de statut à code couleur, son corps rendu.
+- Pour chaque élément affiché, le chemin de son fichier source et son type.
 
 **N'inclut pas :**
 
-- Approuver, rejeter ou commenter un artefact (voir `cap-validation`).
-- Éditer un artefact ou écrire dans le dépôt : exclu durablement.
-- Lecture du journal système ou forensique : réservé à l'Auditeur (voir `cap-audit`).
-- L'Admin ne lit jamais le contenu des artefacts (voir `cap-administration`, `cap-acces`).
+- Les liens entre artefacts et les graphes (voir `cap-navigation`).
+- L'historique git d'un artefact et le journal des décisions (voir `cap-historique`).
+- Le choix des vaults que l'application ouvre et l'affichage des repositories liés (voir `cap-administration`).
+- L'ouverture de l'application et la connexion (voir `cap-acces`).
+- Éditer le markdown dans le produit : agf-studio est une vue en lecture `[document]` (`inbox/prd-suggestion.md`, Non-goals).
+- La discussion avec le super agent (voir `cap-super-agent`).
+
+## Contraintes
+
+- Le frontmatter n'est analysé que pour le rendu ; le reste d'un vault se lit par les scripts d'agf-method (source : `prd#d5`).
 
 ## Provenance
 
-- Code : `bmad-ihm:frontend/src/app/features/artifacts/artifact-list` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactContentController.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/sync/GitSyncWorker.java` `[observé]`
-- Code : `bmad-ihm:db/migration/V000000000004__create_artifact_index.sql` `[observé]`
-- Planification : BMAD PRD, FR10, FR11, FR12, FR14, FR15, FR16, FR17, FR18 (2026-10-14) `[document]`
+- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « le frontmatter doit être rendu avec des petits tags, des pastilles […] avec un code couleur ») `[déclaré]`
+- PRD d'agf-studio, section Périmètre (`product-knowledge/PRD.md`) `[document]`
+
+## Décisions
+
+- **d1** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle décrit la lecture d'un artefact d'un vault agf-method (frontmatter en tags et en pastilles de statut, corps rendu, fichier source), à la place de la consultation de l'ancienne direction.
+  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : les rôles Lecteur, Validateur et Auditeur, l'historique d'approbations et les tableaux de bord par rôle.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Quel téléchargement d'artefact le Lecteur ou le Validateur a-t-il, et que doit-il afficher en cas d'échec ? La demande d'origine parle du téléchargement d'un artefact (opp-003), mais le front ne contient aucun téléchargement d'artefact : le seul téléchargement est l'archive de l'export forensique (bmad-ihm:frontend/src/app/core/artifact/artifact.service.ts, bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.ts) [observé]. Aucun requirement d'échec de téléchargement d'artefact n'est donc écrit ici ; l'échec de l'export est couvert dans cap-audit (req-012).
+- **q3** · 2026-10-20 · open · Quel code couleur donne-t-on aux statuts des artefacts (active, in-progress, draft, retired, dropped…), tous types confondus ? Le cadrage ne cite que « actif » et « encore en cours » [déclaré] ; les couleurs relèvent du design d'agf-studio, avec le design system « Agentic Factory » (prd#d6).
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : UX Designer
   - Bloquante : non
-- **q2** · 2026-10-20 · open · À propos de req-013 : quel téléchargement porte aujourd'hui un nom non ASCII ? Le back end nomme l'archive forensique « forensic-export-<8 caractères>.zip » (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auditor/ForensicExportController.java) [observé] et le front ne lit que filename="..." (bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.ts) [observé] : aucun nom non ASCII n'existe aujourd'hui, le requirement est préventif. Le même décodage est dupliqué dans trois composants (cap-audit, cap-administration). La RFC 5987 est remplacée par la RFC 8187, à syntaxe identique pour ce paramètre [hypothèse].
+- **q4** · 2026-10-20 · open · Quels champs du frontmatter s'affichent en tags, lesquels se masquent, et comment se présente un champ de lien ? Le cadrage dit « des petits tags, des pastilles » [déclaré] sans lister de champs ; req-017 pose le type et chaque ID d'un champ de lien en tags [hypothèse].
   - Posée par : exécution headless
-  - Responsable : sponsor
+  - Responsable : UX Designer
   - Bloquante : non

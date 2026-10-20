@@ -2,7 +2,7 @@
 id: cap-audit
 type: capability
 title: Audit et export forensique
-status: active
+status: retired
 template_version: 3
 ---
 
@@ -56,3 +56,9 @@ template_version: 3
   - Posée par : exécution headless
   - Responsable : sponsor
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun requirement du dossier n'est `proposed` ou `active`. ; Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. ; Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. ; `cap-nfr` ne peut jamais être retirée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

@@ -2,7 +2,7 @@
 id: cap-demandes-modification
 type: capability
 title: Demandes de modification
-status: active
+status: retired
 template_version: 3
 ---
 
@@ -41,3 +41,9 @@ template_version: 3
 - Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeRequestService.java` `[observé]`
 - Code : `bmad-ihm:db/migration/V000000000025__normalize_event_log_retention_to_months.sql` `[observé]`
 - Planification : BMAD PRD, FR45, FR46, FR47, FR48, FR49, FR50, FR51, FR54, FR55 (2026-10-14) `[document]`
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun requirement du dossier n'est `proposed` ou `active`. ; Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. ; Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. ; `cap-nfr` ne peut jamais être retirée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
