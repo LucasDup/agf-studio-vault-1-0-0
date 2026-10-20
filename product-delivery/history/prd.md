@@ -237,3 +237,12 @@ Origine : prd · answered
   - À revoir le : 2026-11-20
   - Réponse : prd#d30
   - Texte de la réponse : Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code. Chaque conversation avec un agent travaille sur sa propre branche ; à la fin de la conversation, le bot fusionne cette branche dans la branche principale, l'agent résout les conflits, et un conflit qu'il ne sait pas résoudre bloque la fusion et est signalé à l'utilisateur dans la conversation ; chaque commit porte l'identité de l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
+
+Origine : prd · answered
+- **q17** · 2026-10-20 · answered · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.
+  - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : prd#d31
+  - Texte de la réponse : Pour l'analyse fine des conversations avec les agents, agf-studio garde tout leur contenu, mais les utilisateurs y sont pseudonymisés.

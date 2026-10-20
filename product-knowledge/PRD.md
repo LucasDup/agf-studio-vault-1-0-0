@@ -147,6 +147,10 @@ _11 décisions remplacées, voir l'historique._
   - Alternatives écartées : Une merge request fusionnée par un humain dans GitLab (prd#d24) : écartée pour le MVP, trop lourde pour des product owners et des business analysts. Forcer la fusion en cas de conflit non résolu : écarté.
   - Remplace : prd#d24
   - Décidé par : product owner d'agf-studio
+- **d31** · 2026-10-20 · Pour l'analyse fine des conversations avec les agents, agf-studio garde tout leur contenu, mais les utilisateurs y sont pseudonymisés.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q17. Points de vigilance : le texte des conversations peut contenir des données personnelles ou sensibles, que la pseudonymisation de l'utilisateur ne retire pas ; la branche d'une conversation et ses commits portent l'identité de l'utilisateur (prd#d30), ce qui permet de lever la pseudonymisation ; la règle d'agf-method qui interdit de journaliser le texte de l'utilisateur vise la télémétrie de la méthode, pas ce produit.
+  - Alternatives écartées : Ne garder que des métadonnées (durée, agent, skill, artefacts touchés, issue) : écarté, l'analyse fine demande le contenu.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -160,8 +164,8 @@ _11 décisions remplacées, voir l'historique._
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q17** · 2026-10-20 · open · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.
-  - Posée par : revue critique
+- **q22** · 2026-10-20 · open · Combien de temps les conversations gardées pour l'analyse (prd#d31) sont-elles conservées, qui peut les lire, et que disent les contraintes de l'entreprise sur les données personnelles et la sécurité pour ce stockage ? La pseudonymisation se lève en rapprochant une conversation des commits de sa branche, qui portent l'identité de l'utilisateur (prd#d30).
+  - Posée par : product owner d'agf-studio
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
