@@ -16,6 +16,17 @@ Origine : prd · replaced
   - Alternatives écartées : agf-trame et agf-atlas, les deux autres finalistes du brainstorming.
   - Décidé par : exécution headless
 
+Origine : prd · replaced
+- **d10** · 2026-10-20 · Le travail de delivery de l'ancienne direction est remis à plat : les features ftr-001 à ftr-004 et leurs stories sont dropped, leurs requirements retired, les opportunities opp-001 à opp-012 dropped ; aucun fichier n'est supprimé.
+  - Raison : Décision 4 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md). Ce qu'on abandonne : livrer la chaîne de preuve de BMAD-IHM.
+  - Décidé par : coordinateur
+
+Origine : prd · corrected
+- **d11** · 2026-10-20 · Toute la livraison est retirée du vault : les dossiers des features et de leurs stories sont supprimés, ainsi que les contrats OpenAPI de la dernière feature ; les requirements ne sont plus rangés dans aucune feature et gardent leur statut ; les opportunities restent comme d'avance. La livraison reprendra une fois la connaissance produit terminée.
+  - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : finir la connaissance produit avant toute livraison, et supprimer les fichiers plutôt que de les passer en dropped, par exception à la règle de la méthode. La décision remplacée disait qu'aucun fichier n'était supprimé.
+  - Remplace : prd#d10
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected

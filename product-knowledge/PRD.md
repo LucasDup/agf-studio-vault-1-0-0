@@ -67,7 +67,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
   - Raison : Décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md) : le PRD est réécrit, l'ancien brief et l'ancien PRD BMAD restent cités comme documents d'origine du code, et le verdict de revue du PRD de BMAD-IHM (prd#d1) ne porte plus sur la direction du produit.
   - Remplace : prd#d1
   - Décidé par : exécution headless
-_2 décisions remplacées, voir l'historique._
+_3 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -89,9 +89,10 @@ _2 décisions remplacées, voir l'historique._
   - Alternatives écartées : agf-trame et agf-atlas, les deux autres finalistes du brainstorming.
   - Remplace : prd#d3
   - Décidé par : exécution headless
-- **d10** · 2026-10-20 · Le travail de delivery de l'ancienne direction est remis à plat : les features ftr-001 à ftr-004 et leurs stories sont dropped, leurs requirements retired, les opportunities opp-001 à opp-012 dropped ; aucun fichier n'est supprimé.
-  - Raison : Décision 4 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md). Ce qu'on abandonne : livrer la chaîne de preuve de BMAD-IHM.
-  - Décidé par : coordinateur
+- **d11** · 2026-10-20 · Toute la livraison est retirée du vault : les dossiers des features et de leurs stories sont supprimés, ainsi que les contrats OpenAPI de la dernière feature ; les requirements ne sont plus rangés dans aucune feature et gardent leur statut ; les opportunities restent inchangées. La livraison reprendra une fois la connaissance produit terminée.
+  - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : finir la connaissance produit avant toute livraison, et supprimer les fichiers plutôt que de les passer en dropped, par exception à la règle de la méthode. La décision remplacée disait qu'aucun fichier n'était supprimé.
+  - Remplace : prd#d10
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 

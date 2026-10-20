@@ -362,7 +362,7 @@ flowchart LR
 - **Depuis :** 2026-10-20
 - **Décidé par :** exécution headless
 - **Remplace :** aucune
-- **Pas encore respectée par :** Le fichier n'existe pas ; il s'écrit avant la première route (ftr-005).
+- **Pas encore respectée par :** Le fichier n'existe pas ; il s'écrit avant la première route.
 
 ### adr-027 · Le cache en mémoire est clé par le HEAD git et l'état du dossier de travail, revérifié à chaque ouverture ; aucune base ; le vault se lit dans un dossier local
 
@@ -485,19 +485,19 @@ flowchart LR
 - **Depuis :** 2026-10-20
 - **Décidé par :** exécution headless
 - **Remplace :** adr-026
-- **Pas encore respectée par :** bmad-ihm:contracts/openapi.yaml n'existe pas ; la première story de ftr-005 le crée à partir des cinq fichiers de contracts/.
+- **Pas encore respectée par :** bmad-ihm:contracts/openapi.yaml n'existe pas ; la première story de la première feature qui crée une route le crée à partir des fichiers de contracts/ de cette feature.
 
 ## Conventions
 
 | Sujet | Convention |
 |---|---|
-| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`ftr-002`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-033`, `architecture#q19`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
+| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`req-014`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-033`, `architecture#q19`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
 | Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[hypothèse]` d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-026`). La date d'une entrée reste `AAAA-MM-JJ` comme la méthode l'écrit ; celle de git garde le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
 | État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Aucune mutation : seules les lectures et l'action « actualiser », qui force le recalcul (`adr-027`, `architecture#q22`). Un script d'agf-method échoue ou dépasse son délai : l'API le dit pour la partie concernée, jamais les artefacts d'un autre vault (`req-028#ac5`, `adr-033`). Aucun secret dans la configuration commitée ; les dossiers des vaults sont une propriété du back end `[hypothèse]`. |
 
 ## Contrats
 
-Le contrat HTTP est le fichier OpenAPI `bmad-ihm:contracts/openapi.yaml`, chemin prévu qui n'existe pas encore `[hypothèse]` ; tant qu'il manque, la source est le dossier `contracts/` de la feature qui crée la route, un fichier par contrat (`adr-036`, `ftr-005`) ; le code hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`).
+Le contrat HTTP est le fichier OpenAPI `bmad-ihm:contracts/openapi.yaml`, chemin prévu qui n'existe pas encore `[hypothèse]` ; tant qu'il manque, la source est le dossier `contracts/` de la feature qui crée la route, un fichier par contrat (`adr-036`) ; le code hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`).
 Une ligne par route, nommée court ; la route et les requirements qu'elle sert sont ci-dessous.
 
 | Contrat | Type | Propriétaire | Emplacement |
@@ -614,7 +614,7 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q19** · 2026-10-20 · open · Les artefacts s'adressent-ils par leur ID dans les URI de l'API, malgré la contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 qui veut des identifiants techniques (UUID) et jamais d'identifiant fonctionnel ? Le vault n'a pas d'UUID : l'identité d'un artefact est son ID (ftr-002, req-014) et les cinq documents vivants n'ont que leur nom de type. Les conventions de l'API (enveloppe data, format d'erreur, pagination, documentation OpenAPI) sont une [hypothèse] tant que cette question et celle des conventions ne sont pas tranchées.
+- **q19** · 2026-10-20 · open · Les artefacts s'adressent-ils par leur ID dans les URI de l'API, malgré la contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 qui veut des identifiants techniques (UUID) et jamais d'identifiant fonctionnel ? Le vault n'a pas d'UUID : l'identité d'un artefact est son ID (req-014, opp-013) et les cinq documents vivants n'ont que leur nom de type. Les conventions de l'API (enveloppe data, format d'erreur, pagination, documentation OpenAPI) sont une [hypothèse] tant que cette question et celle des conventions ne sont pas tranchées.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non

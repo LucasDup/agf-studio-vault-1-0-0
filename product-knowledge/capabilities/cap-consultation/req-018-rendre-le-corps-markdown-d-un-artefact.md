@@ -9,8 +9,7 @@ provenance: null
 opportunities:
   - opp-013
   - opp-020
-features:
-  - ftr-005
+features: []
 replaces: null
 adrs: []
 ---
@@ -62,7 +61,7 @@ Et le texte « Besoin » s'affiche
 
 ## Hors périmètre
 
-- Assainir le corps répond à la contrainte d'entreprise `ck:7-securite#7-5-securite-frontend-typescript` · `43cd2ce` `[document]` (pas d'affichage de HTML d'un contenu sans assainissement) ; il vient de la revue cas limites de `ftr-005`, pas d'une demande du product owner.
+- Assainir le corps répond à la contrainte d'entreprise `ck:7-securite#7-5-securite-frontend-typescript` · `43cd2ce` `[document]` (pas d'affichage de HTML d'un contenu sans assainissement) ; il vient d'une revue cas limites, pas d'une demande du product owner.
 
 - Le frontmatter, rendu par un autre requirement de `cap-consultation`.
 - Éditer le corps : agf-studio est une vue en lecture.
