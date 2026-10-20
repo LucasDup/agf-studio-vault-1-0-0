@@ -42,10 +42,9 @@ Au départ, l'espace est branché mais vide de connaissance produit.
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · La progression de l'espace va jusqu'à une documentation complète, jamais finie mais considérée complète quand il existe au moins un artefact de chaque type [déclaré] (product owner d'agf-studio, 2026-10-20) : quels types comptent (PRD, KPI, glossaire, capability, requirement, journey, design, experience, architecture, opportunity, et ceux de la livraison ?) et quelles étapes du setup y figurent avant ?
-  - Posée par : product owner d'agf-studio
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-
 ## Décisions
+
+- **d1** · 2026-10-20 · La documentation d'un espace est considérée complète quand il existe au moins un artefact de chaque type de la connaissance produit (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity) ; les types de la livraison ne comptent pas.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à jrn-012#q1 : « juste le produit ».
+  - Alternatives écartées : Compter aussi les features et les tickets : écarté.
+  - Décidé par : product owner d'agf-studio
