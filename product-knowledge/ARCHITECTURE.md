@@ -487,6 +487,90 @@ flowchart LR
 - **Remplace :** adr-026
 - **Pas encore respectée par :** bmad-ihm:contracts/openapi.yaml n'existe pas ; la première story de la première feature qui crée une route le crée à partir des fichiers de contracts/ de cette feature.
 
+### adr-037 · La plateforme ajoute cinq ports à l'hexagonal : runtime d'agents, espace git, secrets, identité, mesure d'usage
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un appel au Copilot SDK, à git, au chiffrement, à GitHub ou à la base écrit directement dans un service d'application ou un contrôleur, qui lierait le domaine à une technologie.
+- **Règle :** Tout accès externe nouveau passe par un port sortant défini dans le domaine ou l'application : AgentRuntimePort (sessions d'agents, Copilot SDK), SpaceRepositoryGitPort (clone, worktree, commit, fusion), SecretCipherPort (chiffrement des jetons), IdentityPort (connexion GitHub, appartenance à l'organisation et à l'habilitation), UsageEventPort (événements d'usage et conversations) ; chaque port a un seul adapter en production ; adr-013 reste la base du paradigme.
+- **Pourquoi :** Règles non négociables de l'hexagonal de l'entreprise [document] (ck:2-architecture#2-1-architecture-hexagonale-java/regles-non-negociables@336af2a, règle 11 : tout accès à une ressource externe passe par un port) et réorientation en plateforme (prd#d12). Décidé avec le product owner d'agf-studio le 2026-10-20.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** Aucun de ces ports n'existe encore dans bmad-ihm.
+
+### adr-038 · L'état de la plateforme vit dans MongoDB : espaces, conversations, événements d'usage ; le vault reste la source des artefacts
+
+- **Type :** decision
+- **Porte sur :** cap-acces, cap-administration, cap-super-agent, cap-mesure-usage
+- **Empêche :** Un état réparti entre fichiers, mémoire et base, ou un artefact recopié en base qui divergerait du vault.
+- **Règle :** Trois agrégats, chacun un document MongoDB et une frontière transactionnelle : l'espace (trigramme, vault, repositories liés, jetons chiffrés, progression calculée), la conversation (espace, utilisateur pseudonymisé, messages, branche, état), l'événement d'usage ; aucun artefact du vault n'est copié en base, il se lit dans le vault par les scripts d'agf-method (adr-018) ; MongoDB tourne en conteneur en local et sur MongoDB Atlas sur AWS ; connexion en TLS avec vérification du certificat, avec un compte applicatif sans droit d'administration.
+- **Pourquoi :** Le produit garde désormais un état (prd#d25, prd#d30, prd#d31) ; choix du product owner d'agf-studio [déclaré] (2026-10-20) : MongoDB, accès facile et le plus simple ; MongoDB Atlas est au catalogue de l'entreprise, sous réserve de l'accord de l'équipe ABD [document] (ck:4-bases-de-donnees-offre-de-service@3988ff9). Écarté : PostgreSQL (aussi au catalogue, moins naturel pour des conversations), tout garder dans git ou des fichiers (fragile pour les conversations et l'usage).
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** adr-027
+- **Pas encore respectée par :** bmad-ihm n'a aucune dépendance MongoDB ; l'accord d'ABD n'est pas obtenu.
+
+### adr-039 · Un processus Copilot CLI par conversation, piloté par le Copilot SDK Java dans le pod du back end
+
+- **Type :** decision
+- **Porte sur :** cap-super-agent
+- **Empêche :** Des conversations qui partagent un processus d'agent, et donc un jeton GitHub ou un worktree, entre deux utilisateurs.
+- **Règle :** Chaque conversation ouvre sa propre session du Copilot SDK Java, avec le jeton GitHub de son utilisateur et le worktree de sa conversation comme dossier de travail ; la session ne reçoit aucun jeton d'un autre utilisateur ni d'un autre espace ; au MVP, les processus tournent dans le pod du back end. Alternative notée pour plus tard : des pods dédiés aux agents, plus isolés mais plus lourds.
+- **Pourquoi :** Le Copilot SDK est en disponibilité générale depuis le 2026-06-02 et existe en Java (Maven, Gradle) [document] (github.blog, changelog du 2026-06-02) ; un client par utilisateur est le modèle recommandé par GitHub [document] (docs.github.com, Copilot SDK, GitHub OAuth) ; harnais réutilisé (prd#d13). Le chargement des agents et des skills d'agf-method reste à prouver (architecture#q24). Décidé avec le product owner d'agf-studio le 2026-10-20.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** Aucun adapter du Copilot SDK dans bmad-ihm.
+
+### adr-040 · Les jetons GitLab des espaces sont chiffrés par l'application en AES-GCM-256 et rangés dans MongoDB
+
+- **Type :** decision
+- **Porte sur :** cap-administration
+- **Empêche :** Un jeton GitLab lisible en base, dans un journal ou dans une réponse de l'API.
+- **Règle :** Le jeton est chiffré en AES-GCM-256 par SecretCipherPort avant d'être écrit dans le document de l'espace ; la clé vient d'une variable d'environnement, jamais d'un fichier commité ; le jeton n'est jamais renvoyé par l'API, jamais journalisé, et n'est déchiffré qu'au moment de l'appel à GitLab ; HashiCorp Vault pourra remplacer ce chiffrement si la sécurité le demande.
+- **Pourquoi :** Choix du product owner d'agf-studio [déclaré] (2026-10-20), option la plus simple pour le MVP, utilisable en local. Contraintes [document] : chiffrement côté application recommandé (ck:7-securite#7-3-chiffrement-des-donnees-en-base/approche-recommandee-chiffrement-cote-client-cse@3ef49c0), secrets jamais commités, via variable d'environnement ou Vault (ck:7-securite#7-4-securite-backend-java/gestion-des-secrets@9a26e31). Écartés : Vault dès le MVP (une dépendance de plus), gestionnaire de secrets d'AWS (non documenté dans les contraintes d'entreprise, absent en local).
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** Aucun SecretCipherPort dans bmad-ihm.
+
+### adr-041 · Connexion par GitHub OAuth avec les comptes gérés de l'entreprise, accès aux espaces par habilitation
+
+- **Type :** decision
+- **Porte sur :** cap-acces
+- **Empêche :** Un serveur partagé ouvert sans connexion, ou un compte GitHub hors de l'entreprise qui entre dans un espace.
+- **Règle :** L'utilisateur se connecte par GitHub OAuth, qui passe par le SSO de l'entreprise pour les comptes gérés ; IdentityPort vérifie l'appartenance à l'organisation GitHub de l'entreprise, puis l'habilitation agf-studio du trigramme avant d'ouvrir un espace ; le jeton GitHub reste en mémoire le temps de la session, n'est jamais écrit en base et sert aussi de licence Copilot (adr-039) ; il n'y a qu'un droit par espace au MVP.
+- **Pourquoi :** Décisions du product owner d'agf-studio [déclaré] : prd#d28, prd#d29, prd#d30. La conformité au flux Authorization Code avec PKCE (ck:7-securite#7-6-oidc-oauth2@6630f5f) et la lecture de l'habilitation restent à prouver (architecture#q25, architecture#q26). Remplace l'absence d'authentification, qui ne tient pas sur un serveur partagé.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** adr-024
+- **Pas encore respectée par :** bmad-ihm n'a pas de connexion GitHub.
+
+### adr-042 · Les artefacts et leurs statuts ne changent que par les skills d'agf-method lancés par les agents
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Deux chemins d'écriture d'un artefact, l'un par un écran d'agf-studio, l'autre par un skill, qui feraient diverger le vault des règles de la méthode.
+- **Règle :** Le code propre d'agf-studio n'écrit jamais un fichier d'artefact, une entrée ou un statut ; toute écriture dans le vault vient d'un agent qui exécute un skill d'agf-method dans le worktree de sa conversation ; agf-studio orchestre (sessions, relecture, fusion) et lit le vault par les scripts d'agf-method (adr-018).
+- **Pourquoi :** Réorientation en plateforme : les agents écrivent les artefacts (prd#d12, cap-super-agent) ; règle de la factory : agf-method possède le format du vault [déclaré] (prd#d5). Remplace adr-017, qui interdisait au produit de changer un statut quand il n'était qu'une vue en lecture.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** adr-017
+- **Pas encore respectée par :** aucun
+
+### adr-043 · Le même conteneur tourne en local et sur EKS, le front derrière CloudFront ; les appels de scripts restent bornés et validés
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un back end configuré différemment en local et sur le serveur, ou un appel de script d'agf-method sans borne sur un serveur partagé.
+- **Règle :** Le back end est une seule image de conteneur, lancée en local et sur EKS avec la même configuration, aux valeurs près fournies par l'environnement ; le front est servi en fichiers statiques derrière CloudFront ; les clones des vaults vivent sur un volume persistant du pod du back end ; les appels aux scripts d'agf-method gardent les règles d'adr-033 (vault et clé validés, délai de 10 s, pool borné), sauf l'écoute sur 127.0.0.1 seulement, qui ne vaut plus qu'en local.
+- **Pourquoi :** Hébergement décidé par le product owner d'agf-studio [déclaré] (prd#d21) ; EKS, Kubernetes et CloudFront sont non documentés dans les contraintes d'entreprise (architecture#q28 à venir). Un déploiement partagé attend la revue de l'exception adr-032 (2026-11-15). Remplace adr-033, dont l'écoute locale seule ne tient plus sur un serveur.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** adr-033
+- **Pas encore respectée par :** bmad-ihm n'a ni image de conteneur pour EKS ni volume persistant prévu.
+
 ## Conventions
 
 | Sujet | Convention |
@@ -652,5 +736,15 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 - **q27** · 2026-10-20 · open · Comment tenir la fusion par le bot (prd#d30) : le jeton de projet GitLab du vault a-t-il le droit de fusionner dans la branche principale malgré sa protection, et avec quel rôle ; comment l'agent résout-il un conflit sur un artefact sans casser son frontmatter ni ses entrées (check.py après résolution) ; et comment deux conversations qui finissent en même temps sont-elles fusionnées l'une après l'autre ?
   - Posée par : product owner d'agf-studio
   - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-043, prd#q15).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q29** · 2026-10-20 · open · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-038) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
