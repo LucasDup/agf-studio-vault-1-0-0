@@ -64,5 +64,5 @@ Et le texte « Besoin » s'affiche
 - Assainir le corps répond à la contrainte d'entreprise `ck:7-securite#7-5-securite-frontend-typescript` · `43cd2ce` `[document]` (pas d'affichage de HTML d'un contenu sans assainissement) ; il vient d'une revue cas limites, pas d'une demande du product owner.
 
 - Le frontmatter, rendu par un autre requirement de `cap-consultation`.
-- Éditer le corps : agf-studio est une vue en lecture.
+- Éditer le corps à la main : ce sont les agents qui écrivent les artefacts (voir `cap-super-agent`).
 - Source du besoin : « visualiser ce markdown, mais dans un outil très user friendly » `[déclaré]` (cadrage d'agf-studio, 2026-10-20), la demande de lire le frontmatter et le corps (opp-013).

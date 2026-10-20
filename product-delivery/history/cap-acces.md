@@ -28,3 +28,11 @@ Origine : cap-acces · dropped
   - Responsable : UX designer
   - Bloquante : non
   - Raison : Question sur req-014, retiré par la réorientation en agf-studio (prd#d2) : le guide par rôle et ses tokens ne font plus partie du produit.
+
+Origine : cap-acces · answered
+- **q4** · 2026-10-20 · answered · agf-studio exige-t-il une connexion de l'utilisateur, et par quel moyen (annuaire de l'entreprise ou autre), ou s'ouvre-t-il sans connexion ? Le cadrage dit « qu'ils s'y connectent » [déclaré] sans nommer de moyen ; le code de départ exige une connexion et quatre rôles [document] (PRD, Finalité) ; l'hébergement dans le réseau de l'entreprise (prd#q11) pèse sur la réponse.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - Réponse : cap-acces#d3
+  - Texte de la réponse : La capability devient « Connexion et accès aux espaces » : connexion par le compte GitHub d'entreprise et le SSO, accès à l'espace d'un trigramme selon son habilitation agf-studio ; d1 reste l'historique de la réécriture précédente.

@@ -17,7 +17,6 @@ template_version: 3
 ## Utilisateurs servis
 
 - **Product owner** et **business analyst** : retrouvent un artefact dans la liste du vault et le lisent `[déclaré]` (cadrage d'agf-studio, 2026-10-20).
-- **Autres rôles de la méthode** (UX Designer, Architect, PM) : lisent les mêmes artefacts `[hypothèse]` (voir `prd#q13`).
 
 ## Frontière
 
@@ -32,10 +31,10 @@ template_version: 3
 
 - Les liens entre artefacts et les graphes (voir `cap-navigation`).
 - L'historique git d'un artefact et le journal des décisions (voir `cap-historique`).
-- Le choix des vaults que l'application ouvre et l'affichage des repositories liés (voir `cap-administration`).
-- L'ouverture de l'application et la connexion (voir `cap-acces`).
-- Éditer le markdown dans le produit : agf-studio est une vue en lecture `[document]` (`inbox/prd-suggestion.md`, Non-goals).
-- La discussion avec le super agent (voir `cap-super-agent`).
+- L'ouverture d'un espace et l'affichage des repositories liés (voir `cap-administration`).
+- La connexion et l'accès aux espaces (voir `cap-acces`).
+- Éditer le markdown à la main : ce sont les agents qui écrivent les artefacts (voir `cap-super-agent`, `prd#d12`).
+- La discussion avec les agents (voir `cap-super-agent`).
 
 ## Contraintes
 

@@ -1,42 +1,49 @@
 ---
 id: cap-administration
 type: capability
-title: Configuration des vaults et repositories
+title: Administration des espaces
 status: active
 template_version: 3
 ---
 
-# cap-administration · Configuration des vaults et repositories
+# cap-administration · Administration des espaces
 
 ## Finalité
 
-**Intention :** Un product owner peut configurer les vaults que l'application ouvre `[hypothèse]`, et un product owner ou un business analyst peut choisir l'un de ces vaults pour l'ouvrir et voir les repositories que le vault déclare.
+**Intention :** Le tech lead d'un trigramme ouvre l'espace de son trigramme, y relie son vault et les repositories de code qu'il choisit, en fournissant les jetons GitLab de l'espace, et les membres de l'espace font évoluer la configuration d'agf-method de cet espace.
 
-**Réussite :** Pour un vault ouvert, l'application liste chaque repository que le vault déclare avec son nom, son remote et sa branche.
+**Réussite :** Un espace ouvert par son tech lead montre son vault et les seuls repositories qu'il a choisis, avec le rôle de chacun, et les agents de l'espace appliquent la configuration d'agf-method de cet espace et aucune autre.
 
 ## Utilisateurs servis
 
-- **Product owner** : choisit les vaults que l'application ouvre `[hypothèse]`.
-- **Product owner** et **business analyst** : voient les repositories liés au produit `[déclaré]` (cadrage d'agf-studio, 2026-10-20 : « un affichage qui montre les repositories qui ont été liés »).
+- **Tech lead d'un trigramme** : ouvre l'espace, choisit les repositories à lier, saisit et renouvelle les jetons GitLab `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `prd#d25`).
+- **Product owner** et **business analyst** : voient les repositories liés et font évoluer la configuration d'agf-method de l'espace par les agents ; pour le MVP, tout membre habilité peut aussi administrer l'espace (`prd#d29`).
 
 ## Frontière
 
 **Inclut :**
 
-- Choisir et ouvrir un vault configuré.
-- La configuration des vaults que l'application ouvre.
-- L'affichage des repositories que le vault déclare.
+- L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`).
+- Le choix, par le tech lead, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+- La saisie, le renouvellement avant expiration et la suppression des deux jetons GitLab de l'espace, dans un écran d'administration et jamais dans une discussion (`prd#d25`, `prd#d30`).
+- L'affichage des repositories liés, avec le rôle de chacun.
+- Une configuration d'agf-method par espace (agents, skills, personnalisation), modifiable au départ par tout membre de l'espace, et modifiée par les agents et leurs skills, pas par un écran dédié `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 
 **N'inclut pas :**
 
-- Déclarer, modifier ou supprimer un repository lié : agf-studio le lit, il ne l'écrit pas `[hypothèse]` (agf-studio est une vue en lecture, `PRD` Périmètre).
-- Lire le contenu d'un repository lié : seule la liste est montrée `[hypothèse]`.
-- Le rôle d'administrateur, le mapping des groupes d'annuaire, le journal système et les webhooks de l'ancienne direction : ils ne font plus partie du produit (voir `prd#d2`).
+- La connexion et l'accès à un espace (voir `cap-acces`).
+- Un droit d'administration distinct du droit d'accès : pas pour le MVP (`prd#d29`).
+- Écrire dans les repositories de code : l'espace n'a qu'un accès en lecture sur eux (`prd#d30`).
 - La lecture d'un artefact (voir `cap-consultation`).
+
+## Contraintes
+
+- Le rôle de chaque repository se lit dans la section `## Repositories` de l'architecture du vault : pour que le tech lead choisisse en connaissance de cause, cette section doit décrire chaque repository (source : product owner d'agf-studio, 2026-10-20 ; `agf-method/help/artefacts.md`).
 
 ## Provenance
 
 - Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « Autre point très important : on a la possibilité de lier des repositories ») `[déclaré]`
+- PRD d'agf-studio, décisions `prd#d25`, `prd#d29` et `prd#d30` `[déclaré]`
 - `uv run agf-method/scripts/resolve.py --config` : les repositories que le vault déclare, sous la clé `repositories[]` avec `name`, `remote` et `branch` `[observé]`
 
 ## Décisions
@@ -47,10 +54,9 @@ template_version: 3
 - **d2** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
   - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
   - Décidé par : coordinateur
+- **d3** · 2026-10-20 · La capability devient « Administration des espaces » : ouverture de l'espace d'un trigramme par son tech lead, choix des repositories de code liés (pas forcément tous), jetons GitLab de l'espace, et une configuration d'agf-method par espace, modifiable au départ par tout membre et modifiée par les agents et leurs skills.
+  - Raison : Réorientation d'agf-studio en plateforme (prd#d12), décisions prd#d25, prd#d29 et prd#d30, et précisions du product owner d'agf-studio [déclaré] (2026-10-20) sur le choix des repositories et la configuration par espace.
+  - Alternatives écartées : Lier d'office tous les repositories que le vault déclare : écarté. Un écran dédié à la configuration d'agf-method : écarté, la configuration passe par les agents et leurs skills.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
-
-- **q4** · 2026-10-20 · open · Qui configure les vaults que l'application ouvre, et comment un vault se désigne-t-il (chemin local, remote git) ? Le cadrage ne le dit pas ; le product owner est supposé [hypothèse] ; lié à prd#q9, qui demande quels vaults ouvrir en premier.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non

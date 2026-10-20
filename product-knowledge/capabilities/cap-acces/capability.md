@@ -1,38 +1,40 @@
 ---
 id: cap-acces
 type: capability
-title: Accès à l'application et au vault
+title: Connexion et accès aux espaces
 status: active
 template_version: 3
 ---
 
-# cap-acces · Accès à l'application et au vault
+# cap-acces · Connexion et accès aux espaces
 
 ## Finalité
 
-**Intention :** Un product owner ou un business analyst peut ouvrir l'application, qui l'amène aux vaults agf-method (voir `cap-administration`), pour voir la connaissance du produit, ce qui est en cours et ce qui est prévu.
+**Intention :** Un product owner ou un business analyst se connecte à agf-studio avec son compte GitHub d'entreprise, par le SSO de l'entreprise, et entre dans les espaces des trigrammes pour lesquels il a l'habilitation agf-studio.
+
+**Réussite :** Une personne habilitée pour un trigramme entre dans l'espace de ce trigramme et dans aucun autre ; une personne sans habilitation, ou dont le compte GitHub n'appartient pas à l'organisation de l'entreprise, n'entre dans aucun espace.
 
 ## Utilisateurs servis
 
-- **Product owner** et **business analyst** : ouvrent l'application, « s'y connectent » pour lire un vault `[déclaré]` (cadrage d'agf-studio, 2026-10-20).
+- **Product owner** et **business analyst** : se connectent une fois, puis passent d'un espace à l'autre parmi ceux de leurs trigrammes `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 
 ## Frontière
 
 **Inclut :**
 
-- L'ouverture de l'application.
-- Le moyen par lequel l'application sait qui l'utilise, si le produit en impose un (voir la question q4).
+- La connexion avec le compte GitHub d'entreprise, qui porte aussi la licence Copilot de l'utilisateur pour faire tourner les agents (`prd#d30`).
+- L'accès à l'espace d'un trigramme selon l'habilitation agf-studio de ce trigramme (`prd#d28`).
+- Le choix de l'espace où entrer, parmi ceux auxquels l'utilisateur a accès.
 
 **N'inclut pas :**
 
-- Le choix des vaults que l'application ouvre et l'arrivée sur un vault (voir `cap-administration`).
-- La lecture d'un artefact (voir `cap-consultation`).
-- Les quatre rôles applicatifs de l'ancienne direction (lecture, validation, audit, administration) et la séparation des tâches qui en découlait : ils ne font plus partie du produit (voir `prd#d2`).
+- L'ouverture, la configuration et la fermeture d'un espace (voir `cap-administration`).
+- Une liste d'utilisateurs tenue dans agf-studio : l'accès suit l'annuaire de l'entreprise (`prd#d28`).
+- Plusieurs niveaux d'accès dans un espace : pas pour le MVP (`prd#d29`).
 
 ## Provenance
 
-- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « qu'ils s'y connectent pour voir la connaissance du produit ») `[déclaré]`
-- PRD d'agf-studio, section Finalité : le code de départ exige une connexion et quatre rôles (`product-knowledge/PRD.md`) `[document]`
+- PRD d'agf-studio, décisions `prd#d28`, `prd#d29` et `prd#d30` (product owner d'agf-studio, 2026-10-20) `[déclaré]`
 
 ## Décisions
 
@@ -42,10 +44,8 @@ template_version: 3
 - **d2** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
   - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
   - Décidé par : coordinateur
+- **d3** · 2026-10-20 · La capability devient « Connexion et accès aux espaces » : connexion par le compte GitHub d'entreprise et le SSO, accès à l'espace d'un trigramme selon son habilitation agf-studio ; d1 reste l'historique de la réécriture précédente.
+  - Raison : Réorientation d'agf-studio en plateforme (prd#d12) et décisions du product owner sur l'identité et l'accès (prd#d28, prd#d29, prd#d30) [déclaré] ; carte des capabilities approuvée par le product owner le 2026-10-20.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
-
-- **q4** · 2026-10-20 · open · agf-studio exige-t-il une connexion de l'utilisateur, et par quel moyen (annuaire de l'entreprise ou autre), ou s'ouvre-t-il sans connexion ? Le cadrage dit « qu'ils s'y connectent » [déclaré] sans nommer de moyen ; le code de départ exige une connexion et quatre rôles [document] (PRD, Finalité) ; l'hébergement dans le réseau de l'entreprise (prd#q11) pèse sur la réponse.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non

@@ -29,7 +29,7 @@ template_version: 3
 **N'inclut pas :**
 
 - La chaîne de preuve de BMAD-IHM : journal chaîné et archivé, export forensique, validation à quatre yeux, demandes de modification `[déclaré]` (cadrage d'agf-studio, décision 3).
-- Restaurer ou modifier une version : agf-studio est une vue en lecture.
+- Restaurer une version à la main : ce sont les agents qui écrivent les artefacts (voir `cap-super-agent`, `prd#d12`).
 - Le rendu de la version courante d'un artefact (voir `cap-consultation`).
 
 ## Contraintes

@@ -27,3 +27,11 @@ Origine : cap-administration · dropped
   - Responsable : architecte
   - Bloquante : non
   - Raison : Question sur req-010, retiré par la réorientation en agf-studio (prd#d2) ; la capability est réécrite pour agf-studio.
+
+Origine : cap-administration · answered
+- **q4** · 2026-10-20 · answered · Qui configure les vaults que l'application ouvre, et comment un vault se désigne-t-il (chemin local, remote git) ? Le cadrage ne le dit pas ; le product owner est supposé [hypothèse] ; lié à prd#q9, qui demande quels vaults ouvrir en premier.
+  - Posée par : exécution headless
+  - Responsable : product owner
+  - Bloquante : non
+  - Réponse : cap-administration#d3
+  - Texte de la réponse : La capability devient « Administration des espaces » : ouverture de l'espace d'un trigramme par son tech lead, choix des repositories de code liés (pas forcément tous), jetons GitLab de l'espace, et une configuration d'agf-method par espace, modifiable au départ par tout membre et modifiée par les agents et leurs skills.

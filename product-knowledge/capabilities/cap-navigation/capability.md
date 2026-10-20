@@ -32,7 +32,7 @@ template_version: 3
 - L'aperçu de ce qui existe, de ce qui est en cours et de ce qui est prévu, par type et par statut (voir `cap-consultation`).
 - Le rendu du contenu d'un artefact et de son frontmatter (voir `cap-consultation`).
 - L'historique d'un artefact et le journal des décisions (voir `cap-historique`).
-- Créer, modifier ou supprimer un lien : agf-studio est une vue en lecture `[document]` (`inbox/prd-suggestion.md`, Non-goals).
+- Créer, modifier ou supprimer un lien à la main : ce sont les agents qui écrivent les artefacts (voir `cap-super-agent`, `prd#d12`).
 
 ## Contraintes
 
