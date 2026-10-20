@@ -1,0 +1,106 @@
+---
+id: ftr-005
+type: feature
+title: Lire un artefact du vault de son produit, avec ses liens et son historique
+status: draft
+template_version: 4
+kpis: []
+depends_on: []
+---
+
+# ftr-005 · Lire un artefact du vault de son produit, avec ses liens et son historique
+
+## Pourquoi
+
+agf-studio n'a encore aucun écran qui lise un vault agf-method : le code hérité ne lit que les fichiers de BMAD `[observé]` (`prd#d2`).
+Les product owners et les business analysts se connectent d'abord pour « voir la connaissance du produit, ce qui est en cours, ce qui est prévu » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`), la discussion avec le super agent venant après la lecture (`prd#d7`).
+Cette feature est la tranche la plus mince qui traverse toute la chaîne, du vault configuré jusqu'à la page d'un artefact : elle prouve en une fois le front, le back end, les scripts d'agf-method et la lecture de git, avant les graphes, le diff et le journal des décisions `[hypothèse]`.
+
+## Résultat attendu
+
+Un product owner ouvre dans agf-studio le vault de son produit et lit un artefact avec sa pastille de statut, son corps, son fichier source, ses liens dans les deux sens et la liste de ceux qui l'ont modifié et quand, sans éditeur markdown ni terminal.
+Aucun KPI n'existe dans le vault : la feature n'en lie aucun, et le résultat se décide par la démonstration des « Terminé quand » ci-dessous (`prd#q8`).
+
+## Périmètre
+
+La feature suit la frontière de la consultation d'un seul artefact : ouvrir un vault, le parcourir en liste, lire une page, la relier à ses voisins et à ses modifications.
+
+**Dans le périmètre**
+
+- Choisir l'un des vaults configurés, et savoir lequel ne s'ouvre pas.
+- Parcourir la liste des artefacts du vault ouvert, documents vivants compris, avec le type, le titre, le statut et le chemin du fichier source de chacun.
+- Ouvrir la page d'un artefact, lire son statut en pastille, son type en tag et son corps mis en forme, sans YAML ni symboles du markdown.
+- Voir sur cette page les artefacts qu'il cite et ceux qui le citent, chacun avec son ID, son titre et son statut, un ID absent du vault étant marqué introuvable.
+- Voir la liste des modifications de l'artefact, de la plus récente à la plus ancienne, avec leur date et leur auteur.
+
+**Hors périmètre**
+
+- L'aperçu du vault avec ses comptes par type et par statut (`req-030`) : la liste suffit à une première lecture.
+- Le graphe local et le graphe global (`req-022`, `req-023`) : les liens se lisent ici en listes.
+- Le diff en ligne entre deux versions (`req-025`) : l'historique se limite à la liste des modifications.
+- Le journal des décisions (`req-026`) et l'affichage des repositories liés (`req-027`).
+- La discussion avec le super agent (`req-029`) : hors de la première feature (`prd#d7`).
+- La connexion de l'utilisateur et la configuration des vaults depuis l'application : les vaults se configurent hors du produit (`cap-administration#q4`, `cap-acces#q4`).
+- Relire le vault après un changement pendant que l'application tourne : aucun requirement ne le demande ; le cache de l'architecture se renouvelle autrement (`adr-023`).
+- Éditer un artefact : agf-studio est une vue en lecture.
+
+**Contraintes**
+
+- Le produit ne garde aucune base de données : le vault, lu sur le disque, est la seule source (`adr-014`).
+- Le vault se lit par les scripts d'agf-method appelés comme processus, Python 3.11 et `uv` étant présents sur l'hôte du back end ; là où aucun script n'existe, la lecture directe est provisoire et nommée comme telle (`adr-018`).
+- L'historique et l'auteur viennent de git, lu par JGit sur un clone complet ou le dossier local ; l'auteur est montré tel que git l'enregistre tant que `architecture#q15` n'est pas répondue (`adr-019`).
+- L'interface suit le design system « Agentic Factory » à titre d'exception au design system de l'entreprise (`prd#d6`, `ck:6-developpement-frontend-angular@7599d1c` `[document]`), sans ombre ni couleur inventée hors du design (`adr-025`).
+- Le premier usage est local ou d'une seule équipe, sans authentification (`adr-024`).
+
+## Évolutions de contrat
+
+Aucune pour l'instant : la feature crée les routes de l'API listées dans la section « Contrats » de l'architecture, et leur description dans `contracts/` reste à décider (`ftr-005#q2`).
+
+## Terminé quand
+
+1. Quand on ouvre l'application, les vaults configurés sont proposés par leur nom ; choisir le vault du produit montre la liste de ses artefacts classés par type puis par titre, chaque ligne avec son type, son titre, son statut et son chemin source, le PRD sans ID compris ; un vault introuvable ou qui n'est pas un vault est nommé sans montrer les artefacts d'un autre. `req-028#ac1`, `req-028#ac2`, `req-028#ac3`, `req-028#ac4`, `req-015#ac1`, `req-015#ac2`, `req-015#ac4`, `req-019#ac1`
+2. Choisir une ligne ouvre la page de l'artefact avec son titre, son type et son chemin source ; un document vivant s'ouvre par son type ; un artefact retiré du vault depuis l'affichage de la liste donne le message « aucun artefact ne correspond », sans page vide. `req-016#ac1`, `req-016#ac2`, `req-016#ac3`, `req-019#ac2`
+3. Le haut de la page montre le statut en pastille et le type en tag, sans ligne `clé: valeur` ni `---` ; deux statuts différents ont deux couleurs, un même statut la même couleur pour deux types, un statut sans couleur définie une pastille neutre qui écrit son mot ; un frontmatter illisible est dit tel et le corps s'affiche quand même. `req-017#ac1`, `req-017#ac3`, `req-017#ac4`, `req-017#ac5`, `req-017#ac6`
+4. Le corps s'affiche mis en forme : intertitres, listes, gras, tableaux et blocs de code, sans les symboles du markdown. `req-018#ac1`, `req-018#ac2`, `req-018#ac3`
+5. La page liste les artefacts qu'elle cite et ceux qui la citent, chacun avec son ID, son titre et son statut ; un ID absent du vault est marqué introuvable, et l'absence de lien est dite. `req-020#ac1`, `req-020#ac3`, `req-021#ac1`, `req-021#ac3`
+6. L'historique de l'artefact liste ses modifications de la plus récente à la plus ancienne avec la date et l'auteur, sans celles d'un autre fichier ; un artefact jamais enregistré dans git, ou un vault qui n'est pas un repository git, le disent et laissent l'artefact lisible. `req-024#ac1`, `req-024#ac2`, `req-024#ac3`, `req-024#ac4`
+
+## Hypothèses
+
+- Les vaults sont déjà sur la machine du back end, en dossier local ou en clone complet : le produit ne clone rien dans cette feature `[hypothèse]` (`architecture` « Reporté »).
+- Le premier vault ouvert est celui d'agf-studio lui-même `[hypothèse]` (`prd#q9`).
+- Le suivi d'un fichier renommé (`req-024#ac5`) suppose que JGit suit les renommages, ce qui n'est pas vérifié pour la version du code `[hypothèse]` (`adr-019`) ; le critère reste à la charge des stories mais aucun « Terminé quand » ne le prouve.
+
+## Questions ouvertes
+
+- **q1** · 2026-10-20 · open · Un lien de la liste des liens sortants ou entrants ouvre-t-il la page de l'artefact visé d'un geste ? req-020 et req-021 listent l'ID, le titre et le statut sans dire que la ligne s'ouvre, et la lecture d'un artefact relié est le moment clé de jrn-007 (experience#q26, jrn-007#q1) [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q2** · 2026-10-20 · open · Les routes de l'API que cette feature crée sont-elles décrites dans le dossier contracts/ de la feature ? L'architecture les liste dans « Contrats » sans fichier de description, le code hérité n'ayant aucun fichier OpenAPI (architecture#q19), et le gabarit demande une ligne par contrat créé ; « Évolutions de contrat » dit « Aucune » en attendant.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q3** · 2026-10-20 · open · Que fait la page d'un artefact dont le corps contient du HTML ou un script ? req-018 rend titres, listes, tableaux et blocs de code mais aucun critère ne dit que le contenu du corps est assaini avant l'affichage, alors que la contrainte ck:7-securite#7-5-securite-frontend-typescript@43cd2ce interdit d'afficher du HTML sans assainissement [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q4** · 2026-10-20 · open · Que montre la page quand un script d'agf-method échoue ou dépasse son délai alors que le vault s'est ouvert ? req-028#ac3 ne traite que l'ouverture ; aucun critère ne dit si la page affiche son corps sans les liens, ou une erreur, quand les liens entrants (links.py incoming) ne se calculent pas [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q5** · 2026-10-20 · open · Que montre l'historique d'un artefact dont le fichier a des changements non enregistrés, ou d'un vault cloné en profondeur limitée ? req-024#ac3 ne traite que l'artefact jamais enregistré : un historique tronqué ou en retard sur le dossier se lirait comme complet [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+
+## Décisions
+
+- **d1** · 2026-10-20 · Revue cas limites (agf-review, lentille edge-case-hunter) de ftr-005 et de req-015, req-016, req-017, req-018, req-019, req-020, req-021, req-024 et req-028 : verdict correcte, 12 constats dont 2 élevés (corps markdown non assaini, échec d'un script pendant la lecture d'une page) reportés en ftr-005#q3 et ftr-005#q4 ; l'historique tronqué ou en retard est reporté en ftr-005#q5.
+  - Raison : Constats sans criterion qui les traite : aucun vault configuré (req-028) ; ligne de liste d'un artefact au frontmatter illisible (req-015, req-017#ac6) ; deux artefacts de même titre, la ligne se choisit par titre (req-016#ac2) ; ordre des types au-delà de feature avant requirement (req-015#ac1) ; citations id#dN du corps absentes des liens entrants (req-021) ; historique très long ou commit de fusion (req-024) ; page composée de deux états du vault quand le HEAD change entre deux appels ; vault de plusieurs milliers d'artefacts sans seuil (cap-nfr) ; auteur sans nom (req-024#ac1). Aucune correction appliquée par cette exécution ; l'architecte n'a pas relu la feature, ce que la gate demande puisqu'elle touche l'architecture.
+  - Décidé par : exécution headless
