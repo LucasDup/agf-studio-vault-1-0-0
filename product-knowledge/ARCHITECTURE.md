@@ -649,3 +649,8 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q27** · 2026-10-20 · open · Comment tenir la fusion par le bot (prd#d30) : le jeton de projet GitLab du vault a-t-il le droit de fusionner dans la branche principale malgré sa protection, et avec quel rôle ; comment l'agent résout-il un conflit sur un artefact sans casser son frontmatter ni ses entrées (check.py après résolution) ; et comment deux conversations qui finissent en même temps sont-elles fusionnées l'une après l'autre ?
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20

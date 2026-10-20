@@ -72,7 +72,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 ## Décisions
 
-_10 décisions remplacées, voir l'historique._
+_11 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -131,10 +131,6 @@ _10 décisions remplacées, voir l'historique._
 - **d23** · 2026-10-20 · Passage au statut active confirmé : Aucun texte à remplacer ni étiquette `[HYPOTHÈSE]` ne reste non résolu : chacun est confirmé, ou déplacé dans `## Questions ouvertes` avec un responsable. ; L'objectif, les utilisateurs et le périmètre inclus et exclu sont renseignés, et la checklist est validée.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
-- **d24** · 2026-10-20 · Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code ; ce qui est écrit part sur une branche de travail avec une merge request, jamais directement sur la branche principale, et nomme l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
-  - Raison : Choix du product owner d'agf-studio [déclaré] (2026-10-20) pour ne pas porter toute la sécurité d'une délégation par utilisateur dès le MVP : un seul secret GitLab par espace, aucun jeton utilisateur durable. Les comptes GitHub de l'entreprise sont des comptes gérés, connectés par le SSO [déclaré] (le product owner saisit son matricule sur GitHub) ; le Copilot SDK facture l'usage à l'abonnement de chaque utilisateur [document] (docs.github.com, Copilot SDK, GitHub OAuth). Ce que l'architecture doit prouver est porté par architecture#q24 et la question d'identité de l'architecture.
-  - Alternatives écartées : Délégation GitLab par utilisateur dès le MVP (commits à la vraie identité, mais deux jetons par utilisateur à protéger) : reportée. Un seul compte Copilot partagé : écarté, ce serait partager une licence. MVP local sans serveur : écarté par le product owner.
-  - Décidé par : product owner d'agf-studio
 - **d25** · 2026-10-20 · Un trigramme correspond à un produit, donc à un espace et à un vault ; l'espace d'un trigramme est ouvert par son tech lead, qui génère dans GitLab les deux jetons de l'espace et les saisit dans un écran d'administration d'agf-studio, jamais dans une discussion avec un agent.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à la partie « qui crée un espace » et « un espace pour un vault » de prd#q18 ; qui peut entrer dans l'espace reste ouvert (nouvelle question).
   - Décidé par : product owner d'agf-studio
@@ -145,6 +141,11 @@ _10 décisions remplacées, voir l'historique._
 - **d29** · 2026-10-20 · Pour le MVP, l'administration de l'espace d'un trigramme (saisie et remplacement des jetons GitLab) n'a pas de droit distinct : toute personne qui a l'habilitation « agf-studio » du trigramme peut le faire ; un droit d'administration propre viendra après le MVP.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q21 : « idem pour l'instant, on reste MVP ». Risque accepté : un membre de l'espace peut remplacer les jetons de l'espace.
   - Alternatives écartées : Une seconde habilitation réservée au tech lead : reportée après le MVP.
+  - Décidé par : product owner d'agf-studio
+- **d30** · 2026-10-20 · Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code. Chaque conversation avec un agent travaille sur sa propre branche ; à la fin de la conversation, le bot fusionne cette branche dans la branche principale, l'agent résout les conflits, et un conflit qu'il ne sait pas résoudre bloque la fusion et est signalé à l'utilisateur dans la conversation ; chaque commit porte l'identité de l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q16 : « pas parfait mais c'est un début ». Écart assumé avec la règle d'agf-method selon laquelle la fusion reste à l'équipe (agf-git ne fait jamais de merge) : une plateforme partagée doit fusionner ; à revoir après le MVP. Cette entrée remplace prd#d24, qui envoyait chaque changement en merge request relue par un humain.
+  - Alternatives écartées : Une merge request fusionnée par un humain dans GitLab (prd#d24) : écartée pour le MVP, trop lourde pour des product owners et des business analysts. Forcer la fusion en cas de conflit non résolu : écarté.
+  - Remplace : prd#d24
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
@@ -157,11 +158,6 @@ _10 décisions remplacées, voir l'historique._
 - **q15** · 2026-10-20 · open · Le compte AWS qui hébergera agf-studio (EKS et CloudFront, prd#d17) est-il celui de l'entreprise, et donc soumis à ses contraintes de sécurité et à son réseau ? Le product owner ne l'a pas précisé ; c'est une [hypothèse].
   - Posée par : product owner d'agf-studio
   - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q16** · 2026-10-20 · open · Comment est encadré ce que les agents écrivent dans un espace : qui valide ce qu'un agent a écrit, comment c'est enregistré dans git (agf-git ne fait jamais de push ni de merge), et que se passe-t-il quand deux utilisateurs du même espace font écrire les agents en même temps ?
-  - Posée par : revue critique
-  - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q17** · 2026-10-20 · open · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.

@@ -78,6 +78,12 @@ Origine : prd · replaced
   - Remplace : prd#d26
   - Décidé par : product owner d'agf-studio
 
+Origine : prd · replaced
+- **d24** · 2026-10-20 · Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code ; ce qui est écrit part sur une branche de travail avec une merge request, jamais directement sur la branche principale, et nomme l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
+  - Raison : Choix du product owner d'agf-studio [déclaré] (2026-10-20) pour ne pas porter toute la sécurité d'une délégation par utilisateur dès le MVP : un seul secret GitLab par espace, aucun jeton utilisateur durable. Les comptes GitHub de l'entreprise sont des comptes gérés, connectés par le SSO [déclaré] (le product owner saisit son matricule sur GitHub) ; le Copilot SDK facture l'usage à l'abonnement de chaque utilisateur [document] (docs.github.com, Copilot SDK, GitHub OAuth). Ce que l'architecture doit prouver est porté par architecture#q24 et la question d'identité de l'architecture.
+  - Alternatives écartées : Délégation GitLab par utilisateur dès le MVP (commits à la vraie identité, mais deux jetons par utilisateur à protéger) : reportée. Un seul compte Copilot partagé : écarté, ce serait partager une licence. MVP local sans serveur : écarté par le product owner.
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected
@@ -222,3 +228,12 @@ Origine : prd · answered
   - À revoir le : 2026-11-20
   - Réponse : prd#d29
   - Texte de la réponse : Pour le MVP, l'administration de l'espace d'un trigramme (saisie et remplacement des jetons GitLab) n'a pas de droit distinct : toute personne qui a l'habilitation « agf-studio » du trigramme peut le faire ; un droit d'administration propre viendra après le MVP.
+
+Origine : prd · answered
+- **q16** · 2026-10-20 · answered · Comment est encadré ce que les agents écrivent dans un espace : qui valide ce qu'un agent a écrit, comment c'est enregistré dans git (agf-git ne fait jamais de push ni de merge), et que se passe-t-il quand deux utilisateurs du même espace font écrire les agents en même temps ?
+  - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : prd#d30
+  - Texte de la réponse : Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code. Chaque conversation avec un agent travaille sur sa propre branche ; à la fin de la conversation, le bot fusionne cette branche dans la branche principale, l'agent résout les conflits, et un conflit qu'il ne sait pas résoudre bloque la fusion et est signalé à l'utilisateur dans la conversation ; chaque commit porte l'identité de l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
