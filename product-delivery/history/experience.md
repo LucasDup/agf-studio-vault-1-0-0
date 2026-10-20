@@ -135,3 +135,19 @@ Origine : experience · corrected
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
+
+Origine : experience · answered
+- **q24** · 2026-10-20 · answered · Où et comment s'ouvre la discussion avec le super agent (panneau à côté de l'artefact, ouverture et fermeture, conversation gardée d'un artefact à l'autre) ? req-029 la pose à côté de l'artefact sans plus ; elle est pour plus tard et aucune journey ne l'atteint, si bien que sc10 n'a ni état ni identifiant de test.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d3
+  - Texte de la réponse : L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
+
+Origine : experience · answered
+- **q21** · 2026-10-20 · answered · Un écran d'agf-studio a-t-il une action principale, donc un bouton principal en sun ? Le design system veut un seul bouton principal par vue et agf-studio est une vue en lecture : aucun écran décrit ici n'en porte, et les ouvertures de page passent par des lignes et des liens.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d3
+  - Texte de la réponse : L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.

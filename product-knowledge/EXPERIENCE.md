@@ -23,7 +23,7 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 
 | ID | Écran | Accès depuis | Rôle | Journeys |
 |---|---|---|---|---|
-| sc1 | Choix du vault | L'ouverture de l'application | Choisir le vault à ouvrir parmi les vaults configurés | jrn-007, jrn-009, jrn-010 |
+| sc1 | Choix de l'espace | La connexion (sc11) | Choisir l'espace à ouvrir parmi ceux des trigrammes pour lesquels l'utilisateur a l'habilitation agf-studio (`prd#d28`) ; l'écran s'appelait « Choix du vault » | jrn-011, jrn-012 |
 | sc2 | Accueil du vault | Un vault choisi dans sc1 ; la navigation du vault `[hypothèse]` | Lire l'aperçu : le nombre d'artefacts par type et par statut, regroupés en cours, prévu et en vigueur, et lister les artefacts d'un statut (`req-030`) | jrn-007, jrn-009, jrn-010 |
 | sc3 | Liste des artefacts | Sous l'aperçu de sc2 `[hypothèse]` | Parcourir les artefacts par type, titre et statut, chacun avec le chemin de son fichier source, et en ouvrir un (`req-015`, `req-019#ac1`) | jrn-007, jrn-008, jrn-009 |
 | sc4 | Page d'un artefact | Une ligne de sc3, un point de sc5 ou de sc8, ou son adresse | Lire le frontmatter en tags et en pastille de statut, le corps rendu et le chemin du fichier source | jrn-007, jrn-008, jrn-009 |
@@ -31,13 +31,20 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 | sc6 | Historique d'un artefact | La page d'un artefact (sc4) | Lire les modifications avec leur date et leur auteur, et le diff en ligne entre deux versions | jrn-008 |
 | sc7 | Journal des décisions | La navigation du vault `[hypothèse]` | Lire les décisions et les questions du vault, du plus récent au plus ancien, chacune avec l'artefact dont elle vient (`req-026`) | jrn-008 |
 | sc8 | Graphe global | La navigation du vault `[hypothèse]` | Parcourir tous les artefacts du vault et en ouvrir un | jrn-009 |
-| sc9 | Repositories liés | La navigation du vault `[hypothèse]` | Lire les repositories que le vault déclare, avec leur remote et leur branch | jrn-010 |
-| sc10 | Discussion avec le super agent | La page d'un artefact (sc4) | Discuter à côté de l'artefact ; plus tard (`req-029`) | — |
+| sc9 | Repositories liés | La navigation du vault ; le setup guidé (sc12) | Lire les seuls repositories liés à l'espace, avec le rôle de chacun (`cap-administration`) | jrn-012 |
+| sc10 | Conversation avec un agent | Le bouton de conversation de la navigation ou de la page d'un artefact (sc4) ; une ligne de sc16 ; une étape de sc12 ou de sc15 | Discuter avec les agents, à plusieurs membres de l'espace, en panneau à côté de l'artefact ou en page entière ; suivre la réponse de l'agent ; ouvrir la relecture (sc14) | jrn-012, jrn-013, jrn-014 |
+| sc11 | Connexion | L'adresse d'agf-studio, sans session | Se connecter avec son compte GitHub d'entreprise, par le SSO de l'entreprise (`prd#d30`) | jrn-011, jrn-012 |
+| sc12 | Setup guidé | L'ouverture d'un espace dont le setup n'est pas fini ; la progression (sc15) | Suivre pas à pas le setup de l'espace : le temps du tech lead (jetons, repositories), puis le temps collectif (repositories liés, inbox, configuration, démarrage de la connaissance produit) | jrn-011, jrn-012 |
+| sc13 | Administration de l'espace | La navigation de l'espace ; l'étape des connexions de sc12 | Saisir, remplacer et suivre l'expiration des deux jetons GitLab, choisir les repositories de code à lier (`cap-administration`) | jrn-011 |
+| sc14 | Relecture des changements | La conversation (sc10), quand l'agent propose des changements | Relire très simplement les changements proposés, puis cliquer sur « OK » (`cap-super-agent#d4`) | jrn-013, jrn-014 |
+| sc15 | Progression de l'espace | L'accueil de l'espace (sc2) et la navigation, sur tous les écrans | Voir les types d'artefacts de la connaissance produit faits et à faire, dans l'ordre de la méthode, jusqu'à « documentation complète » (`jrn-012#d1`), et ouvrir le type suivant | jrn-012, jrn-014 |
+| sc16 | Mes conversations | La conversation en page entière (sc10) | Lister ses conversations en cours et abandonnées sans « OK », et en reprendre une (`jrn-013#q1`) | jrn-013 |
 
 - Le vault s'ouvre sur sc2 ; la navigation du vault, présente sur tous ses écrans, mène à sc2, sc7, sc8 et sc9 (`experience#q14`).
-- sc5 et sc10 se posent à côté de sc4 et ne la remplacent pas (`req-022`, `req-029#ac1`) ; sc6 la remplace, avec un retour à l'artefact.
-- Aucun écran ne modifie un artefact : agf-studio est une vue en lecture (`product-knowledge/PRD.md`, Périmètre).
-- Aucune journey n'atteint sc10 ; il reste dans l'experience pour `req-029` (`experience#q24`).
+- sc5 et sc10 en panneau se posent à côté de sc4 et ne la remplacent pas (`req-022`, `req-029#ac1`) ; sc6 la remplace, avec un retour à l'artefact.
+- sc10 suit le modèle hybride courant : un panneau à côté de l'artefact pour l'aide en contexte, qui s'agrandit en page entière pour les sessions longues (setup, documentation) et donne alors accès à sc16 ; la conversation reste la même d'un mode à l'autre `[document]` (pratiques courantes : composite.com, design.visa.com) ; choix confirmé par le product owner d'agf-studio [déclaré] (2026-10-20).
+- Aucun écran n'édite un artefact à la main : toute écriture passe par un agent dans sc10, puis par sc14 et « OK » (`prd#d12`, `adr-042`).
+- La connexion (sc11) précède tout écran ; sc12 s'ouvre tant que le setup de l'espace n'est pas fini, et peut être sauté.
 
 ## Ton et formulations
 
@@ -64,6 +71,13 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | « Fichier source : » suivi du chemin en `code` (`req-019`) | Un chemin sans libellé, ou aucun chemin |
 | « Changements entre le 08/10/2026 et le 15/10/2026 » `[hypothèse]` | Un mot ou un signe de git, dont `@@`, `+++` et `---` (`req-025#ac2`) |
 | « Super agent » | Un des synonymes que le product glossary donne à éviter pour le super agent |
+| « Espace », « trigramme » | Le mot anglais que le product glossary donne à éviter pour l'espace, ou « projet » |
+| « Ce jeton donne un droit d'écriture sur le code. Utilisez un jeton en lecture seule. » `[hypothèse]` (`jrn-011#s4`) | « Erreur 403 », « scope invalide » |
+| « Ce jeton expire le 30/11/2026. Remplacez-le avant cette date. » `[hypothèse]` (`adr-052`) | Un compte à rebours sans action |
+| « Ces changements entrent en conflit avec le travail d'un collègue. Rien n'a été enregistré. » `[hypothèse]` (`prd#d30`) | « Merge conflict », « rebase » |
+| « Deux artefacts portent le même identifiant. L'agent va le corriger avant un nouvel OK. » `[hypothèse]` (`adr-049`) | « check.py a échoué » |
+| « L'agent travaille encore… » avec un bouton « Interrompre » `[hypothèse]` (`req-039`) | Un indicateur qui tourne sans fin et sans sortie |
+| « Documentation complète » (`jrn-012#d1`) | « 100 % », « terminé » |
 
 ## Comportement des composants
 
@@ -75,8 +89,18 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | Tuile d'indicateur | sc2 | Lecture seule ; une tuile par groupe, en cours, prévu et en vigueur, avec son compte (`req-030#ac4`, groupes à confirmer, `experience#d2`) |
 | Aperçu du vault | sc2 | Montre le nombre d'artefacts par type et par statut sous les trois tuiles, puis laisse choisir un statut pour en lister les artefacts, avec le type, le titre et le statut de chacun (`req-030#ac1`, `req-030#ac2`) ; le geste du choix n'est pas fixé (`experience#q27`) |
 | Chemin du fichier source | sc3, sc4 | Lecture seule ; introduit par « Fichier source : » (`req-019#ac1`, `req-019#ac2`) |
-| Sélecteur de vault | sc1 | Propose les vaults configurés par leur nom (`req-028#ac1`) ; un clic ou Entrée sur un élément ouvre ce vault (`req-028#ac2`) ; un vault qui ne s'ouvre pas, ou qui n'est pas un vault, est nommé dans un message d'état au-dessus de la liste (`req-028#ac3`, `req-028#ac4`) |
-| Navigation du vault | sc2, sc3, sc4, sc6 à sc9 | Présente sur chaque écran d'un vault ouvert `[hypothèse]` ; mène à sc2, sc7, sc8 et sc9 ; marque l'écran courant (`experience#q14`) |
+| Sélecteur d'espace | sc1 | Propose les espaces des trigrammes de l'utilisateur par leur trigramme et leur nom (`prd#d28`) ; un clic ou Entrée ouvre l'espace ; un espace qui ne s'ouvre pas est nommé dans un message d'état au-dessus de la liste (`req-028#ac3`) |
+| Navigation de l'espace | sc2 à sc10, sc12 à sc16 | Présente sur chaque écran d'un espace ouvert ; mène à sc2, sc7, sc8, sc9, sc13 et sc16, et ouvre sc10 ; montre la progression de l'espace (sc15) ; marque l'écran courant (`experience#q14`) |
+| Bouton de connexion | sc11 | Un seul bouton, « Se connecter avec GitHub », qui mène au SSO de l'entreprise ; un compte hors de l'organisation de l'entreprise est refusé par un message d'état (`adr-041`) |
+| Étape du setup | sc12 | Une étape par point (connexions, repositories liés, inbox, configuration, démarrage), dans l'ordre ; chacune explique ce qu'elle fait avant de le faire ; une étape faite est marquée comme telle pour tous les membres ; le setup se reprend là où l'équipe l'a laissé, et peut être sauté (`cap-administration#d5`, `jrn-012`) |
+| Champ de jeton | sc13 | Saisie masquée ; le jeton n'est jamais réaffiché après l'enregistrement, seule sa date d'expiration l'est ; le jeton des repositories de code est refusé s'il donne un droit d'écriture ; un jeton refusé par GitLab est nommé dans un message d'état (`jrn-011#s4`, `adr-052`) |
+| Choix des repositories | sc13 | Liste les repositories que le vault déclare, avec le rôle de chacun lu dans l'architecture ; le tech lead coche ceux à lier, pas forcément tous (`cap-administration`, `adr-050`) |
+| Panneau de conversation | sc10 | À côté de l'artefact sans le masquer, ou en page entière ; un bouton passe de l'un à l'autre sans perdre la conversation ; les messages ont une largeur limitée pour rester lisibles `[document]` (design.visa.com, Toyota design system) ; l'artefact lu est donné à l'agent comme contexte |
+| Message d'agent | sc10 | Un retour visible en 1 s au plus après l'envoi, puis le début de la réponse ; au-delà de 10 s, une phrase de progression et un bouton « Interrompre » (`req-039`) ; chaque message montre qui l'a écrit, membre ou agent |
+| Inviter un membre | sc10 | Propose les membres de l'espace ; un membre invité voit toute la conversation et peut écrire (`jrn-014`) |
+| Relecture des changements | sc14 | Montre chaque artefact touché avec ses passages ajoutés et retirés, en diff en ligne, sans mot de git ; un seul bouton principal, « OK », que **n'importe quel participant** de la conversation peut cliquer ; « OK » lance les contrôles puis la fusion ; une correction se demande à l'agent dans la conversation (`cap-super-agent#d4`, `adr-049`) |
+| Progression | sc2, sc15, navigation | Liste les types d'artefacts de la connaissance produit dans l'ordre de la méthode (PRD, capabilities, journeys, architecture…), chacun fait ou à faire ; un type à faire ouvre une conversation avec l'agent qui l'écrit ; l'ensemble fait affiche « Documentation complète » (`jrn-012#d1`, `jrn-014`) |
+| Ligne de conversation | sc16 | Montre le sujet, l'artefact de départ, les participants et l'état (en cours, en attente de « OK », abandonnée) ; un clic ou Entrée reprend la conversation (`jrn-013#q1`) |
 | Ligne de lien | sc5 | Montre l'ID, le titre et la pastille de statut de l'artefact lié (`req-020#ac1`, `req-021#ac1`) ; un ID absent du vault est suivi de « introuvable » (`req-020#ac3`) ; la ligne ne s'ouvre pas tant que `experience#q26` est ouvert `[hypothèse]` |
 | Choix de deux versions | sc6 | Désigne deux entrées de la frise de l'historique (`req-025`) ; le geste et la paire par défaut ne sont pas fixés (`experience#q18`) |
 | Panneau latéral | sc4, sc5 | À côté de l'artefact, sans le masquer ; il porte la liste des liens sortants, celle des liens entrants et le graphe local (`req-020`, `req-021`, `req-022`) ; les listes précèdent le graphe |
@@ -118,6 +142,19 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | st25 | sc7 | Vault sans artefact | Message d'état « Le journal des décisions est vide. » (`req-026#ac4`) |
 | st26 | sc8 | Vault sans artefact | Message d'état « Ce vault ne contient aucun artefact. » ; aucun point ni trait (`req-023#ac6`) |
 | st27 | sc8 | Graphe très grand | Non décrit par les sources (`design#q12`, `experience#q23`) |
+| st28 | sc11 | Compte hors de l'organisation de l'entreprise | Message d'état qui dit que ce compte GitHub n'a pas accès à agf-studio ; aucun espace n'est montré (`adr-041`) |
+| st29 | sc1 | Aucune habilitation | Message d'état qui dit que l'utilisateur n'a accès à aucun espace et qu'il faut demander l'habilitation agf-studio de son trigramme (`prd#d28`) `[hypothèse]` pour la phrase |
+| st30 | sc13 | Jeton des repositories de code avec un droit d'écriture | Message d'état « Ce jeton donne un droit d'écriture sur le code. Utilisez un jeton en lecture seule. » ; rien n'est enregistré (`jrn-011#s4`) |
+| st31 | sc13 | Jeton refusé par GitLab | Message d'état qui dit lequel des deux jetons est refusé et pourquoi (expiré, droits insuffisants, mauvais repository) (`jrn-011`) |
+| st32 | sc13, navigation | Jeton qui expire bientôt | Message d'état qui donne la date d'expiration et mène au remplacement (`adr-052`) ; le délai d'alerte n'est pas fixé (`experience#q28` à venir) |
+| st33 | sc13 | Aucun repository de code lié | La phrase « Aucun repository de code n'est lié. » ; le setup continue (`jrn-011`) `[hypothèse]` pour la phrase |
+| st34 | sc10 | Réponse de l'agent au-delà de 10 s | Phrase « L'agent travaille encore… » et bouton « Interrompre » (`req-039`) |
+| st35 | sc14 | Conflit que l'agent ne sait pas résoudre | Message d'état du conflit ; rien n'est fusionné ; la conversation reste ouverte (`prd#d30`) |
+| st36 | sc14 | Contrôle en échec avant la fusion, ID en double compris | Message d'état qui dit ce qui bloque ; rien n'est fusionné ; l'agent corrige avant un nouvel « OK » (`adr-049`) |
+| st37 | sc16 | Aucune conversation | La phrase « Aucune conversation pour l'instant. » `[hypothèse]` |
+| st38 | sc16 | Conversation abandonnée | La ligne montre l'état « abandonnée » et la date jusqu'à laquelle elle est gardée (`jrn-013#q1`) |
+| st39 | sc12 | Setup sauté | L'espace s'ouvre sur sc2 ; la progression reste visible et le setup peut reprendre (`jrn-012`) |
+| st40 | sc15 | Documentation complète | « Documentation complète » ; le super agent demande s'il reste quelque chose à livrer (`jrn-014#d1`) |
 
 ## Identifiants de test
 
@@ -188,18 +225,57 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | sc9 | Remote d'un repository lié | `linked-repositories-row-remote` |
 | sc9 | Branch d'un repository lié | `linked-repositories-row-branch` |
 | sc9 | Message d'absence de repository | `linked-repositories-empty-message` |
+| sc9 | Rôle d'un repository lié | `linked-repositories-row-role` |
+| sc1 | Liste des espaces | `space-picker-list` |
+| sc1 | Un espace de la liste | `space-picker-item` |
+| sc1 | Message sans habilitation | `space-picker-no-access-message` |
+| sc10 | Panneau de conversation | `conversation-panel` |
+| sc10 | Bouton panneau ou page entière | `conversation-expand-toggle` |
+| sc10 | Champ de message | `conversation-input` |
+| sc10 | Un message | `conversation-message` |
+| sc10 | Auteur d'un message | `conversation-message-author` |
+| sc10 | Indication que l'agent travaille | `conversation-agent-working` |
+| sc10 | Bouton Interrompre | `conversation-interrupt-button` |
+| sc10 | Bouton Inviter un membre | `conversation-invite-button` |
+| sc10 | Liste des participants | `conversation-participants` |
+| sc11 | Bouton Se connecter avec GitHub | `login-github-button` |
+| sc11 | Message de compte refusé | `login-denied-message` |
+| sc12 | Liste des étapes du setup | `setup-steps` |
+| sc12 | Une étape du setup | `setup-step` |
+| sc12 | Bouton Passer le setup | `setup-skip-button` |
+| sc13 | Champ du jeton du vault | `space-admin-vault-token-input` |
+| sc13 | Champ du jeton du code | `space-admin-code-token-input` |
+| sc13 | Date d'expiration d'un jeton | `space-admin-token-expiry` |
+| sc13 | Message de jeton refusé | `space-admin-token-error-message` |
+| sc13 | Liste des repositories à lier | `space-admin-repository-choice` |
+| sc13 | Case d'un repository | `space-admin-repository-checkbox` |
+| sc14 | Liste des artefacts touchés | `change-review-artifacts` |
+| sc14 | Diff d'un artefact | `change-review-diff` |
+| sc14 | Bouton OK | `change-review-ok-button` |
+| sc14 | Message de conflit | `change-review-conflict-message` |
+| sc14 | Message de contrôle en échec | `change-review-check-error-message` |
+| sc15 | Progression | `space-progress` |
+| sc15 | Un type d'artefact de la progression | `space-progress-type` |
+| sc15 | Mention Documentation complète | `space-progress-complete` |
+| sc16 | Liste des conversations | `conversation-list` |
+| sc16 | Une conversation | `conversation-list-row` |
+| sc16 | État d'une conversation | `conversation-list-row-state` |
+| sc16 | Message sans conversation | `conversation-list-empty-message` |
 
 ## Interactions
 
 - Un clic ou Entrée sur une ligne d'artefact ou sur un nœud ouvre la page visée (`req-016#ac1`, `req-022#ac2`, `req-023#ac3`) ; il n'y a pas de double clic.
 - Chaque ouverture d'un écran relit le vault : un lien retiré ou un repository ajouté apparaît à l'ouverture suivante (`req-021#ac2`, `req-027#ac3`).
-- Aucune confirmation n'est demandée : aucune action ne modifie un artefact.
+- La seule action qui écrit dans le vault est « OK » dans sc14, après une relecture ; n'importe quel participant de la conversation peut la faire, et le commit porte son identité [déclaré] (product owner d'agf-studio, 2026-10-20 ; `adr-048`).
+- Un jeton enregistré n'est jamais réaffiché ; le remplacer demande d'en saisir un nouveau (`adr-052`).
+- Après « OK », la page de l'artefact montre la version fusionnée à son ouverture suivante (`adr-048`).
 
-**Interdit partout :** une action qui modifie un artefact `[document]` (`product-knowledge/PRD.md`, Hors périmètre), une information portée par la seule couleur, un émoji `[document]` (`inbox/design-system-agentic-factory.md`, sections Color et Iconography), un écran vide sans message (`req-016#ac2`).
+**Interdit partout :** l'édition à la main d'un artefact `[document]` (`product-knowledge/PRD.md`, Hors périmètre), un jeton ou un secret affiché (`req-032`), une information portée par la seule couleur, un émoji `[document]` (`inbox/design-system-agentic-factory.md`, sections Color et Iconography), un écran vide sans message (`req-016#ac2`).
 
 ## Accessibilité
 
-- **Niveau visé :** non fixé ; les contraintes d'entreprise n'en disent rien (non documenté dans les contraintes d'entreprise) et la norme reste à choisir (`cap-nfr#q4`).
+- **Niveau visé :** WCAG 2.2 niveau AA (`req-038`), standard du marché, les contraintes d'entreprise n'en disant rien.
+- Les messages d'un agent qui arrivent au fil de l'eau sont annoncés poliment au lecteur d'écran, sans voler le focus du champ de message `[hypothèse]`.
 - Tout se manie au clavier et se lit au lecteur d'écran, ce que `cap-nfr` pose comme intention `[document]`.
 - Le focus est toujours visible : anneau `focus` en `navy`, décalé de 2 px (`design`, Élévation et profondeur).
 - Un statut n'est jamais porté par la seule couleur : la pastille de statut écrit le mot (`design#cp1`).
@@ -216,6 +292,10 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
   - Raison : Correction 2 de la coordination à la suite de la revue 07r, constat 2 : req-030 existe et pose ces trois groupes, ce qui répond à experience#q17. La confirmation du product owner reste à faire.
   - Alternatives écartées : Laisser q17 ouverte sans groupes : écarté, req-030 les pose.
   - Décidé par : exécution headless
+- **d3** · 2026-10-20 · L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
+  - Raison : Réorientation en plateforme (prd#d12) et réponses du product owner d'agf-studio [déclaré] (2026-10-20) : modèle hybride recommandé d'après les pratiques courantes [document] (composite.com, design.visa.com), progression aux deux endroits, conversations reprises depuis une liste, interaction avec les membres de l'espace, « OK » ouvert à tout participant ; journeys jrn-011 à jrn-014, NFR req-037 à req-039.
+  - Alternatives écartées : Conversation en panneau seulement, ou en page seulement : écartées ; « OK » réservé à celui qui a ouvert la conversation : écarté par le product owner.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -243,19 +323,11 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
-- **q21** · 2026-10-20 · open · Un écran d'agf-studio a-t-il une action principale, donc un bouton principal en sun ? Le design system veut un seul bouton principal par vue et agf-studio est une vue en lecture : aucun écran décrit ici n'en porte, et les ouvertures de page passent par des lignes et des liens.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
 - **q22** · 2026-10-20 · open · Comment nomme-t-on dans l'interface les notions de git et du vault qu'une règle d'interface écarte : le remote et la branch d'un repository lié (req-027), l'auteur d'une modification, les valeurs de statut en anglais (in-progress) ? Le brouillon du kit antérieur demande aucun mot de git ni de markdown dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
 - **q23** · 2026-10-20 · open · Quelle alternative en texte pour les graphes local et global (liste des voisins, résumé lu par le lecteur d'écran, navigation au clavier de nœud en nœud) ? L'experience pose les listes de liens de sc5 comme version en texte du graphe local [hypothèse] ; le graphe global, de plus de cent nœuds, n'a pas de version en texte, hors la liste des artefacts de sc3.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q24** · 2026-10-20 · open · Où et comment s'ouvre la discussion avec le super agent (panneau à côté de l'artefact, ouverture et fermeture, conversation gardée d'un artefact à l'autre) ? req-029 la pose à côté de l'artefact sans plus ; elle est pour plus tard et aucune journey ne l'atteint, si bien que sc10 n'a ni état ni identifiant de test.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
@@ -271,3 +343,8 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
+- **q28** · 2026-10-20 · open · Combien de temps avant l'expiration d'un jeton GitLab l'espace prévient-il ses membres, et où (navigation, administration de l'espace, les deux) ? adr-052 demande l'alerte sans en fixer le délai.
+  - Posée par : UX Designer
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
