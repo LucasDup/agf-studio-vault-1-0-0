@@ -45,3 +45,14 @@ template_version: 3
 - **d1** · 2026-10-20 · `cap-nfr` est un identifiant réservé, jamais retiré
   - Raison : Le produit aura toujours des exigences non-fonctionnelles ; il n'est jamais retraité ou fermé.
   - Décidé par : analyste
+
+## Questions ouvertes
+
+- **q1** · 2026-10-20 · open · À propos de req-001 : que désigne « un vrai runner » (runner partagé de la banque, runner auto-hébergé) et sur quelle branche protégée la gate s'applique-t-elle ? Le job e2e:playwright existe, sans règle de branche et sans autorisation d'échec (bmad-ihm:.gitlab-ci.yml) [observé], mais le PRD note que la chaîne CI n'a pas tourné sur un vrai runner [document].
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+- **q2** · 2026-10-20 · open · À propos de req-001#ac3 : la gate doit-elle échouer quand un scénario est ignoré ? Le scénario de l'export vérifiable s'ignore de lui-même quand la base du banc est injoignable (bmad-ihm:frontend/e2e/tests/acr/acr3-forensic-export-verifiable-offline.spec.ts, test.skip) [observé] et laisserait le job en succès. [hypothèse] le requirement pose que non.
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
