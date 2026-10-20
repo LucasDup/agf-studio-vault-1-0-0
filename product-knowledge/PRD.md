@@ -142,6 +142,10 @@ _10 décisions remplacées, voir l'historique._
   - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : l'accès se fait « en fonction d'un droit », une habilitation qui alimente le groupe de l'annuaire. Cette entrée remplace prd#d27, qui affirmait à tort un seul niveau d'accès par espace alors que le tech lead administre les jetons (prd#d25) ; ce point est posé en question.
   - Remplace : prd#d27
   - Décidé par : product owner d'agf-studio
+- **d29** · 2026-10-20 · Pour le MVP, l'administration de l'espace d'un trigramme (saisie et remplacement des jetons GitLab) n'a pas de droit distinct : toute personne qui a l'habilitation « agf-studio » du trigramme peut le faire ; un droit d'administration propre viendra après le MVP.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q21 : « idem pour l'instant, on reste MVP ». Risque accepté : un membre de l'espace peut remplacer les jetons de l'espace.
+  - Alternatives écartées : Une seconde habilitation réservée au tech lead : reportée après le MVP.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -162,11 +166,6 @@ _10 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q17** · 2026-10-20 · open · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.
   - Posée par : revue critique
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q21** · 2026-10-20 · open · Comment agf-studio reconnaît-il le tech lead qui administre l'espace d'un trigramme (saisie et remplacement des jetons GitLab, prd#d25) : une seconde habilitation, un autre groupe de l'annuaire, ou autre chose ?
-  - Posée par : product owner d'agf-studio
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20

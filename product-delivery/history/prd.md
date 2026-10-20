@@ -213,3 +213,12 @@ Origine : prd · answered
   - À revoir le : 2026-11-20
   - Réponse : prd#d26
   - Texte de la réponse : Entrent dans l'espace d'un trigramme les personnes membres d'un groupe de l'annuaire de l'entreprise attaché à ce trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
+
+Origine : prd · answered
+- **q21** · 2026-10-20 · answered · Comment agf-studio reconnaît-il le tech lead qui administre l'espace d'un trigramme (saisie et remplacement des jetons GitLab, prd#d25) : une seconde habilitation, un autre groupe de l'annuaire, ou autre chose ?
+  - Posée par : product owner d'agf-studio
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : prd#d29
+  - Texte de la réponse : Pour le MVP, l'administration de l'espace d'un trigramme (saisie et remplacement des jetons GitLab) n'a pas de droit distinct : toute personne qui a l'habilitation « agf-studio » du trigramme peut le faire ; un droit d'administration propre viendra après le MVP.
