@@ -28,7 +28,7 @@ Au départ, l'espace du trigramme n'est pas branché.
 | s3 | Génère dans GitLab un jeton en lecture et écriture sur le vault et un jeton en lecture seule sur les repositories de code | Les deux jetons et leur date d'expiration, dans GitLab | hors produit |
 | s4 | Saisit les deux jetons dans l'écran d'administration de l'espace | Les jetons sont acceptés après contrôle, dont celui que le jeton des repositories de code est bien en lecture seule ; ils ne sont plus jamais réaffichés | cap-administration |
 | s5 | Choisit les repositories de code à lier, en lisant le rôle de chacun | **Le vault et les repositories choisis sont reliés à l'espace** | cap-administration |
-| s6 | Copie le message prêt à envoyer que propose agf-studio et le poste dans le canal de son équipe | Un message avec le lien de l'espace, qui invite l'équipe à suivre le setup guidé `[hypothèse]` | cap-administration |
+| s6 | Copie le message prêt à envoyer que propose agf-studio et le poste dans le canal de son équipe | Un message avec le lien de l'espace, qui invite l'équipe à suivre le setup guidé (`jrn-011#d1`) | cap-administration |
 
 ## Moment clé
 
@@ -43,10 +43,9 @@ Au départ, l'espace du trigramme n'est pas branché.
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Le passage de relais à l'équipe (s6) se fait par un message prêt à envoyer, avec le lien de l'espace, que le tech lead copie et poste dans le canal de son équipe : recommandation de l'UX, sans notification envoyée par agf-studio, qui ne tient pas de liste d'utilisateurs (prd#d28). Le product owner la confirme-t-il ?
-  - Posée par : product owner d'agf-studio
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-
 ## Décisions
+
+- **d1** · 2026-10-20 · Le passage de relais à l'équipe se fait par un message prêt à copier, avec le lien de l'espace, que le tech lead poste dans le canal de son équipe ; agf-studio n'envoie pas de notification.
+  - Raison : Recommandation de l'UX confirmée par le product owner d'agf-studio [déclaré] (2026-10-20) : agf-studio ne tient pas de liste d'utilisateurs (prd#d28), une notification demanderait une intégration de plus pour le MVP.
+  - Alternatives écartées : Une notification envoyée par agf-studio aux membres du groupe de l'annuaire : écartée pour le MVP.
+  - Décidé par : product owner d'agf-studio
