@@ -37,7 +37,7 @@ template_version: 3
 
 ## Provenance
 
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/changerequest/ChangeRequestController.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/changerequest/ChangeRequestService.java` `[observé]`
-- Code : `bmad-ihm:db/migration/V000000000025__create_change_request_table.sql` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ChangeRequestController.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeRequestService.java` `[observé]`
+- Code : `bmad-ihm:db/migration/V000000000025__normalize_event_log_retention_to_months.sql` `[observé]`
 - Planification : BMAD PRD, FR45, FR46, FR47, FR48, FR49, FR50, FR51, FR54, FR55 (2026-10-14) `[document]`

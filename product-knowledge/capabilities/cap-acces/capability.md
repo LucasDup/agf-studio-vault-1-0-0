@@ -40,9 +40,9 @@ template_version: 3
 
 ## Provenance
 
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auth/OidcAuthenticationController.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/security/RoleBasedAccessControl.java` `[observé]`
-- Code : `bmad-ihm:frontend/src/app/shared/components/about-screen` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auth/SecurityConfig.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/auth/EffectiveRoleService.java` `[observé]`
+- Code : `bmad-ihm:frontend/src/app/shared/components/role-guide-panel` `[observé]`
 - Planification : BMAD PRD, FR1, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, FR52, FR53 (2026-10-14) `[document]`
 
 ## Questions ouvertes

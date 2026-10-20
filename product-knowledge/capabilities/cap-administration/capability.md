@@ -39,8 +39,8 @@ template_version: 3
 
 ## Provenance
 
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/ProjectManagementController.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/ProjectOnboardingController.java` `[observé]`
 - Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/admin/SystemLogController.java` `[observé]`
 - Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/webhook/GitWebhookController.java` `[observé]`
-- Code : `bmad-ihm:db/migration/V000000000001__create_project_table.sql` `[observé]`
+- Code : `bmad-ihm:db/migration/V000000000001__create_system_log.sql` `[observé]`
 - Planification : BMAD PRD, FR13, FR41, FR44 (2026-10-14) `[document]`

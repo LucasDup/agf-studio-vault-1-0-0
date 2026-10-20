@@ -38,7 +38,7 @@ template_version: 3
 
 ## Provenance
 
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/AuditJournalService.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/HashChainValidator.java` `[observé]`
-- Code : `bmad-ihm:db/migration/V000000000007__create_audit_journal_table.sql` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/ChainStateVerificationService.java` `[observé]`
+- Code : `bmad-ihm:db/migration/V000000000007__add_sync_tracking_to_projects.sql` `[observé]`
 - Planification : BMAD PRD, FR27, FR28, FR29, FR30, FR31, FR32, FR33, FR34, FR35, FR36 (2026-10-14) `[document]`

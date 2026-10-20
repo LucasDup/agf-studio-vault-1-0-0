@@ -37,7 +37,7 @@ template_version: 3
 
 ## Provenance
 
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/audit/AuditLogController.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auditor/ForensicExportController.java` `[observé]`
 - Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/ForensicExportService.java` `[observé]`
-- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/SignatureService.java` `[observé]`
+- Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/ForensicExportService.java` `[observé]`
 - Planification : BMAD PRD, FR37, FR38, FR39, FR40, FR41 (2026-10-14) `[document]`
