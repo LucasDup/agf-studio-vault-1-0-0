@@ -9,7 +9,8 @@ provenance: null
 opportunities:
   - opp-001
   - opp-004
-features: []
+features:
+  - ftr-003
 replaces: null
 adrs:
   - adr-003

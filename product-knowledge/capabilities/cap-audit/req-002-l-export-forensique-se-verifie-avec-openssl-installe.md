@@ -8,7 +8,8 @@ kind: functional
 provenance: null
 opportunities:
   - opp-010
-features: []
+features:
+  - ftr-001
 replaces: null
 adrs:
   - adr-002
