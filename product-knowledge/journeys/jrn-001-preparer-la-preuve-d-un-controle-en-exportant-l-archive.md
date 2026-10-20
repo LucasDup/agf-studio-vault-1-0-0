@@ -2,7 +2,7 @@
 id: jrn-001
 type: journey
 title: "Préparer la preuve d'un contrôle en exportant l'archive forensique"
-status: draft
+status: retired
 template_version: 3
 capabilities: [cap-acces, cap-consultation, cap-journal-preuve, cap-audit]
 ---
@@ -56,3 +56,9 @@ s6 : l'Auditeur obtient en quelques secondes une preuve signée qu'un tiers peut
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

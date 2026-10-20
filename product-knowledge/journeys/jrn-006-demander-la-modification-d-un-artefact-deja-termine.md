@@ -2,7 +2,7 @@
 id: jrn-006
 type: journey
 title: "Demander la modification d'un artefact déjà terminé"
-status: draft
+status: retired
 template_version: 3
 capabilities: [cap-consultation, cap-demandes-modification, cap-validation, cap-journal-preuve]
 ---
@@ -60,3 +60,9 @@ s4 : la demande existe immédiatement dans le produit, liée à l'artefact d'ori
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
