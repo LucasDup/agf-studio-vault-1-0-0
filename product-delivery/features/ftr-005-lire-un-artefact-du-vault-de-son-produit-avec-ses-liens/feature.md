@@ -58,11 +58,11 @@ Aucune pour l'instant : la feature crée les routes de l'API listées dans la se
 
 ## Terminé quand
 
-1. Quand on ouvre l'application, les vaults configurés sont proposés par leur nom ; choisir le vault du produit montre la liste de ses artefacts classés par type puis par titre, chaque ligne avec son type, son titre, son statut et son chemin source, le PRD sans ID compris ; un vault introuvable ou qui n'est pas un vault est nommé sans montrer les artefacts d'un autre. `req-028#ac1`, `req-028#ac2`, `req-028#ac3`, `req-028#ac4`, `req-015#ac1`, `req-015#ac2`, `req-015#ac4`, `req-019#ac1`
+1. Quand on ouvre l'application, les vaults configurés sont proposés par leur nom ; choisir le vault du produit montre la liste de ses artefacts classés par type puis par titre, chaque ligne avec son type, son titre, son statut et son chemin source, le PRD sans ID compris ; un vault introuvable ou qui n'est pas un vault est nommé sans montrer les artefacts d'un autre ; une liste que la lecture ne produit pas dans le délai est dite indisponible, sans page vide. `req-028#ac1`, `req-028#ac2`, `req-028#ac3`, `req-028#ac4`, `req-028#ac5`, `req-015#ac1`, `req-015#ac2`, `req-015#ac4`, `req-019#ac1`
 2. Choisir une ligne ouvre la page de l'artefact avec son titre, son type et son chemin source ; un document vivant s'ouvre par son type ; un artefact retiré du vault depuis l'affichage de la liste donne le message « aucun artefact ne correspond », sans page vide. `req-016#ac1`, `req-016#ac2`, `req-016#ac3`, `req-019#ac2`
 3. Le haut de la page montre le statut en pastille et le type en tag, sans ligne `clé: valeur` ni `---` ; deux statuts différents ont deux couleurs, un même statut la même couleur pour deux types, un statut sans couleur définie une pastille neutre qui écrit son mot ; un frontmatter illisible est dit tel et le corps s'affiche quand même. `req-017#ac1`, `req-017#ac3`, `req-017#ac4`, `req-017#ac5`, `req-017#ac6`
-4. Le corps s'affiche mis en forme : intertitres, listes, gras, tableaux et blocs de code, sans les symboles du markdown. `req-018#ac1`, `req-018#ac2`, `req-018#ac3`
-5. La page liste les artefacts qu'elle cite et ceux qui la citent, chacun avec son ID, son titre et son statut ; un ID absent du vault est marqué introuvable, et l'absence de lien est dite. `req-020#ac1`, `req-020#ac3`, `req-021#ac1`, `req-021#ac3`
+4. Le corps s'affiche mis en forme : intertitres, listes, gras, tableaux et blocs de code, sans les symboles du markdown ; une balise de script du corps ne s'exécute pas et n'est pas rendue comme un contenu actif. `req-018#ac1`, `req-018#ac2`, `req-018#ac3`, `req-018#ac4`
+5. La page liste les artefacts qu'elle cite et ceux qui la citent, chacun avec son ID, son titre et son statut ; un ID absent du vault est marqué introuvable, et l'absence de lien est dite ; quand leur lecture échoue ou dépasse le délai, la page garde son corps et dit que les liens sont indisponibles, sans dire qu'il n'y en a aucun. `req-020#ac1`, `req-020#ac3`, `req-020#ac4`, `req-021#ac1`, `req-021#ac3`, `req-021#ac4`
 6. L'historique de l'artefact liste ses modifications de la plus récente à la plus ancienne avec la date et l'auteur, sans celles d'un autre fichier ; un artefact jamais enregistré dans git, ou un vault qui n'est pas un repository git, le disent et laissent l'artefact lisible. `req-024#ac1`, `req-024#ac2`, `req-024#ac3`, `req-024#ac4`
 
 ## Hypothèses
@@ -83,16 +83,6 @@ Aucune pour l'instant : la feature crée les routes de l'API listées dans la se
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q3** · 2026-10-20 · open · Que fait la page d'un artefact dont le corps contient du HTML ou un script ? req-018 rend titres, listes, tableaux et blocs de code mais aucun critère ne dit que le contenu du corps est assaini avant l'affichage, alors que la contrainte ck:7-securite#7-5-securite-frontend-typescript@43cd2ce interdit d'afficher du HTML sans assainissement [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q4** · 2026-10-20 · open · Que montre la page quand un script d'agf-method échoue ou dépasse son délai alors que le vault s'est ouvert ? req-028#ac3 ne traite que l'ouverture ; aucun critère ne dit si la page affiche son corps sans les liens, ou une erreur, quand les liens entrants (links.py incoming) ne se calculent pas [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 - **q5** · 2026-10-20 · open · Que montre l'historique d'un artefact dont le fichier a des changements non enregistrés, ou d'un vault cloné en profondeur limitée ? req-024#ac3 ne traite que l'artefact jamais enregistré : un historique tronqué ou en retard sur le dossier se lirait comme complet [hypothèse].
   - Posée par : exécution headless
   - Responsable : business analyst
@@ -103,4 +93,8 @@ Aucune pour l'instant : la feature crée les routes de l'API listées dans la se
 
 - **d1** · 2026-10-20 · Revue cas limites (agf-review, lentille edge-case-hunter) de ftr-005 et de req-015, req-016, req-017, req-018, req-019, req-020, req-021, req-024 et req-028 : verdict correcte, 12 constats dont 2 élevés (corps markdown non assaini, échec d'un script pendant la lecture d'une page) reportés en ftr-005#q3 et ftr-005#q4 ; l'historique tronqué ou en retard est reporté en ftr-005#q5.
   - Raison : Constats sans criterion qui les traite : aucun vault configuré (req-028) ; ligne de liste d'un artefact au frontmatter illisible (req-015, req-017#ac6) ; deux artefacts de même titre, la ligne se choisit par titre (req-016#ac2) ; ordre des types au-delà de feature avant requirement (req-015#ac1) ; citations id#dN du corps absentes des liens entrants (req-021) ; historique très long ou commit de fusion (req-024) ; page composée de deux états du vault quand le HEAD change entre deux appels ; vault de plusieurs milliers d'artefacts sans seuil (cap-nfr) ; auteur sans nom (req-024#ac1). Aucune correction appliquée par cette exécution ; l'architecte n'a pas relu la feature, ce que la gate demande puisqu'elle touche l'architecture.
+  - Décidé par : exécution headless
+- **d2** · 2026-10-20 · Le corps markdown assaini est un critère de req-018 (ac4), et l'échec ou le dépassement de délai d'un script d'agf-method pendant la construction d'une page est un critère de req-028 (ac5), de req-020 (ac4) et de req-021 (ac4), le délai de 10 secondes restant une [hypothèse].
+  - Raison : Revue cas limites de ftr-005#d1 : deux constats élevés qui sont des manques de requirement, pas des questions de feature ; la coordination a décidé de les fermer dans les requirements avant le découpage. Le comportement n'est pas porté par req-028 seul : la liste, les liens sortants et les liens entrants se construisent par des lectures différentes, chacune avec son critère. Alternatives écartées : un critère unique sur req-028 (les deux listes de liens de la page n'auraient aucun critère à citer par leur story).
+  - Alternatives écartées : Un seul critère sur req-028 pour tout écran construit par un script.
   - Décidé par : exécution headless

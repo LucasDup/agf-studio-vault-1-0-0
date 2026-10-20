@@ -19,7 +19,7 @@ adrs: []
 
 ## Requirement
 
-Quand le système affiche la page d'un artefact, il doit rendre le corps markdown de l'artefact en texte mis en forme, sans les symboles du markdown.
+Quand le système affiche la page d'un artefact, il doit rendre le corps markdown de l'artefact en texte mis en forme assaini, sans les symboles du markdown.
 
 ## Critères d'acceptation
 
@@ -50,7 +50,19 @@ Quand la page de l'artefact s'affiche
 Alors les deux lignes s'affichent telles quelles, dans un bloc distinct du texte courant
 ```
 
+### ac4 · Du HTML ou un script dans le corps
+
+```gherkin
+Étant donné un corps markdown qui contient une balise de script, `<script>` suivie d'une instruction, et un texte « Besoin »
+Quand la page de l'artefact s'affiche
+Alors l'instruction ne s'exécute pas
+Et le script n'est pas rendu comme un contenu actif : la page l'affiche comme du texte ou le retire
+Et le texte « Besoin » s'affiche
+```
+
 ## Hors périmètre
+
+- Assainir le corps répond à la contrainte d'entreprise `ck:7-securite#7-5-securite-frontend-typescript` · `43cd2ce` `[document]` (pas d'affichage de HTML d'un contenu sans assainissement) ; il vient de la revue cas limites de `ftr-005`, pas d'une demande du product owner.
 
 - Le frontmatter, rendu par un autre requirement de `cap-consultation`.
 - Éditer le corps : agf-studio est une vue en lecture.

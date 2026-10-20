@@ -20,6 +20,7 @@ adrs: []
 
 Quand le système affiche la page d'un artefact, il doit lister les artefacts vers lesquels pointent les champs de lien de cet artefact, avec l'ID, le titre et le statut de chacun.
 Si un champ de lien pointe vers un ID absent du vault, alors le système doit montrer cet ID marqué comme introuvable.
+Si la lecture des liens sortants échoue ou dépasse 10 secondes `[hypothèse]`, alors le système doit afficher le reste de la page et dire que les liens sortants sont indisponibles.
 
 ## Critères d'acceptation
 
@@ -47,6 +48,17 @@ Alors la page dit que l'artefact n'a aucun lien sortant
 Quand sa page s'affiche
 Alors « ftr-901 » apparaît marqué comme introuvable
 Et « opp-901 » apparaît avec son titre et son statut
+```
+
+### ac4 · La lecture des liens échoue ou dépasse le délai
+
+```gherkin
+Étant donné un artefact dont le corps et le frontmatter sont lisibles
+Et la lecture de ses liens sortants qui échoue, ou qui dépasse 10 secondes `[hypothèse]`
+Quand sa page s'affiche
+Alors le corps de l'artefact s'affiche
+Et la page dit que les liens sortants sont indisponibles
+Et la page ne laisse pas croire que l'artefact n'a aucun lien sortant
 ```
 
 ## Hors périmètre

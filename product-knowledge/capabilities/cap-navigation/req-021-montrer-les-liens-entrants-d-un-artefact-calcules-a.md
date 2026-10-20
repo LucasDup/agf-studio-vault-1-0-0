@@ -19,6 +19,7 @@ adrs: []
 ## Requirement
 
 Quand le système affiche la page d'un artefact, il doit lister les artefacts dont un champ de lien pointe vers lui, avec l'ID, le titre et le statut de chacun.
+Si le calcul des liens entrants échoue ou dépasse 10 secondes `[hypothèse]`, alors le système doit afficher le reste de la page et dire que les liens entrants sont indisponibles.
 
 ## Critères d'acceptation
 
@@ -45,6 +46,17 @@ Alors la liste des liens entrants ne contient plus que `req-902`
 Étant donné un artefact qu'aucun champ de lien ne cite
 Quand sa page s'affiche
 Alors la page dit qu'aucun artefact ne pointe vers lui
+```
+
+### ac4 · Le calcul échoue ou dépasse le délai
+
+```gherkin
+Étant donné un artefact cité par un autre artefact et dont le corps est lisible
+Et le calcul de ses liens entrants qui échoue, ou qui dépasse 10 secondes `[hypothèse]`
+Quand sa page s'affiche
+Alors le corps de l'artefact s'affiche
+Et la page dit que les liens entrants sont indisponibles
+Et la page ne dit pas qu'aucun artefact ne pointe vers lui
 ```
 
 ## Hors périmètre
