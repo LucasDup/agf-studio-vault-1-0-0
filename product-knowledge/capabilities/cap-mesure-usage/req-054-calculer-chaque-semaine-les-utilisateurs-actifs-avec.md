@@ -7,7 +7,8 @@ template_version: 3
 kind: functional
 provenance: null
 opportunities: []
-features: []
+features:
+  - ftr-002
 replaces: null
 adrs:
   - adr-050
@@ -18,7 +19,7 @@ adrs:
 
 ## Requirement
 
-Le système doit calculer kpi-001 pour chaque semaine calendaire à partir d'événements d'usage (connexion, ouverture d'un espace, message à un agent, « OK ») qui portent chacun un pseudonyme stable de l'utilisateur et son rôle, sans qu'aucune identité n'apparaisse dans les données d'usage.
+Le système doit calculer kpi-001 pour chaque semaine calendaire à partir des conversations de l'espace, dont chaque message d'utilisateur porte un pseudonyme stable de l'utilisateur et son rôle, sans qu'aucune identité n'apparaisse dans les données d'usage ; les autres événements d'usage (connexion, ouverture d'un espace, « OK ») viennent avec la tranche partagée (`cap-mesure-usage#d2`).
 
 ## Critères d'acceptation
 
@@ -40,10 +41,10 @@ Alors ses événements portent le même pseudonyme et le rôle product owner
 Et ni « dev-a » ni aucune autre identité n'apparaît dans les données d'usage
 ```
 
-### ac3 · Les événements d'usage enregistrés
+### ac3 · Une semaine sans donnée est signalée manquante
 
 ```gherkin
-Étant donné un utilisateur qui se connecte, ouvre l'espace « ABC », envoie un message à un agent puis clique « OK »
-Quand les données d'usage de la semaine sont consultées
-Alors elles contiennent un événement connexion, un événement ouverture d'un espace, un événement message à un agent et un événement « OK », pour ce même pseudonyme
+Étant donné une semaine calendaire pour laquelle aucune conversation n'est enregistrée et la mesure n'a pas tourné
+Quand kpi-001 est consulté pour cette semaine
+Alors la semaine est signalée comme manquante et n'est pas comptée à zéro
 ```

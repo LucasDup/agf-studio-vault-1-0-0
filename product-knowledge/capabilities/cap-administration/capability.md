@@ -23,9 +23,9 @@ template_version: 3
 
 **Inclut :**
 
-- L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`).
+- L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`) ; dans la tranche locale, l'espace est déclaré dans la configuration du poste, sans jeton GitLab ni connexion (`prd#d32`, `req-028`).
 - Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-- La progression de l'espace, visible de ses membres, qui va jusqu'à une documentation complète : jamais finie, elle est considérée complète quand il existe au moins un artefact de chaque type de la connaissance produit `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-012#d1`) ; elle suit l'ordre conseillé par la méthode, et une fois complète l'espace passe « en attente de nouvelles opportunités » ou se voit proposer une feature (`jrn-014`).
+- La progression de l'espace, visible de ses membres : la liste des types de la connaissance produit dans l'ordre conseillé par la méthode, chacun fait ou à faire, qui affiche « Documentation complète » quand chaque type a au moins un artefact `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-012#d1`) ; elle guide et ne bloque rien : ni une conversation, ni une feature (`cap-administration#d6`, `jrn-014`).
 - Le choix, par le tech lead, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - La saisie, le renouvellement avant expiration et la suppression des deux jetons GitLab de l'espace, dans un écran d'administration et jamais dans une discussion (`prd#d25`, `prd#d30`).
 - L'affichage des repositories liés, avec le rôle de chacun.
@@ -66,6 +66,10 @@ template_version: 3
   - Décidé par : product owner d'agf-studio
 - **d5** · 2026-10-20 · Le setup guidé de l'espace se fait en deux temps : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace.
   - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : « ce n'est pas qu'au TL de le faire, le TL doit setup les connexions puis c'est un travail collectif ». Complète cap-administration#d4 sans la remplacer.
+  - Décidé par : product owner d'agf-studio
+- **d6** · 2026-10-20 · La progression de l'espace est simplifiée : la liste des types de la connaissance produit dans l'ordre de la méthode, fait ou à faire, qui affiche « Documentation complète » quand chaque type a un artefact ; elle guide et ne bloque rien, ni une conversation ni une feature ; l'état « en attente de nouvelles opportunités » et la question automatique du super agent sont retirés. Dans la tranche locale, l'espace est déclaré dans la configuration du poste, sans jeton ni connexion.
+  - Raison : Revue du MVP par le coordinateur : la méthode dit de ne pas tout documenter avant de commencer et laisse une capability longtemps sans requirement (agf-method/help/progressive-documentation.md) ; le product owner d'agf-studio garde la progression parce que ses utilisateurs ont besoin d'être guidés, et accepte de la simplifier [déclaré] (2026-10-20) ; tranches : prd#d32.
+  - Alternatives écartées : Retirer la progression : écarté par le product owner. Garder la question automatique à la fin : écartée, elle fait de la progression une porte.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

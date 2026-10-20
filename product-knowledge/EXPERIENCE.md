@@ -32,7 +32,7 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 | sc7 | Journal des décisions | La navigation du vault `[hypothèse]` | Lire les décisions et les questions du vault, du plus récent au plus ancien, chacune avec l'artefact dont elle vient (`req-026`) | jrn-008 |
 | sc8 | Graphe global | La navigation du vault `[hypothèse]` | Parcourir tous les artefacts du vault et en ouvrir un | jrn-009 |
 | sc9 | Repositories liés | La navigation du vault ; le setup guidé (sc12) | Lire les seuls repositories liés à l'espace, avec le rôle de chacun (`cap-administration`) | jrn-012 |
-| sc10 | Conversation avec un agent | Le bouton de conversation de la navigation ou de la page d'un artefact (sc4) ; une ligne de sc16 ; une étape de sc12 ou de sc15 | Discuter avec les agents, à plusieurs membres de l'espace, en panneau à côté de l'artefact ou en page entière ; suivre la réponse de l'agent ; ouvrir la relecture (sc14) | jrn-012, jrn-013, jrn-014 |
+| sc10 | Conversation avec le super agent | Le bouton de conversation de la navigation ou de la page d'un artefact (sc4) ; une ligne de sc16 ; une étape de sc12 ou de sc15 | Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée, en panneau à côté de l'artefact ou en page entière ; suivre la réponse au fil de l'eau ; ouvrir la relecture (sc14) | jrn-012, jrn-013, jrn-014 |
 | sc11 | Connexion | L'adresse d'agf-studio, sans session | Se connecter avec son compte GitHub d'entreprise, par le SSO de l'entreprise (`prd#d30`) | jrn-011, jrn-012 |
 | sc12 | Setup guidé | L'ouverture d'un espace dont le setup n'est pas fini ; la progression (sc15) | Suivre pas à pas le setup de l'espace : le temps du tech lead (jetons, repositories), puis le temps collectif (repositories liés, inbox, configuration, démarrage de la connaissance produit) | jrn-011, jrn-012 |
 | sc13 | Administration de l'espace | La navigation de l'espace ; l'étape des connexions de sc12 | Saisir, remplacer et suivre l'expiration des deux jetons GitLab, choisir les repositories de code à lier (`cap-administration`) | jrn-011 |
@@ -97,9 +97,9 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | Choix des repositories | sc13 | Liste les repositories que le vault déclare, avec le rôle de chacun lu dans l'architecture ; le tech lead coche ceux à lier, pas forcément tous (`cap-administration`, `adr-050`) |
 | Panneau de conversation | sc10 | À côté de l'artefact sans le masquer, ou en page entière ; un bouton passe de l'un à l'autre sans perdre la conversation ; les messages ont une largeur limitée pour rester lisibles `[document]` (design.visa.com, Toyota design system) ; l'artefact lu est donné à l'agent comme contexte |
 | Message d'agent | sc10 | Un retour visible en 1 s au plus après l'envoi, puis le début de la réponse ; au-delà de 10 s, une phrase de progression et un bouton « Interrompre » (`req-039`) ; chaque message montre qui l'a écrit, membre ou agent |
-| Inviter un membre | sc10 | Propose les membres de l'espace ; un membre invité voit toute la conversation et peut écrire (`jrn-014`) |
+| Inviter un membre | sc10 | Propose les membres de l'espace ; un membre invité voit toute la conversation et peut écrire (`jrn-014`) ; tranche partagée seulement (`prd#d32`) |
 | Relecture des changements | sc14 | Montre chaque artefact touché avec ses passages ajoutés et retirés, en diff en ligne, sans mot de git ; un seul bouton principal, « OK », que **n'importe quel participant** de la conversation peut cliquer ; « OK » lance les contrôles puis la fusion ; une correction se demande à l'agent dans la conversation (`cap-super-agent#d4`, `adr-049`) |
-| Progression | sc2, sc15, navigation | Liste les types d'artefacts de la connaissance produit dans l'ordre de la méthode (PRD, capabilities, journeys, architecture…), chacun fait ou à faire ; un type à faire ouvre une conversation avec l'agent qui l'écrit ; l'ensemble fait affiche « Documentation complète » (`jrn-012#d1`, `jrn-014`) |
+| Progression | sc2, sc15, navigation | Liste les types d'artefacts de la connaissance produit dans l'ordre de la méthode (PRD, capabilities, journeys, architecture…), chacun fait ou à faire ; un type à faire ouvre une conversation avec le super agent ; l'ensemble fait affiche « Documentation complète » ; elle ne bloque ni une conversation ni une feature (`jrn-012#d1`, `cap-administration#d6`) |
 | Ligne de conversation | sc16 | Montre le sujet, l'artefact de départ, les participants et l'état (en cours, en attente de « OK », abandonnée) ; un clic ou Entrée reprend la conversation (`jrn-013#q1`) |
 | Ligne de lien | sc5 | Montre l'ID, le titre et la pastille de statut de l'artefact lié (`req-020#ac1`, `req-021#ac1`) ; un ID absent du vault est suivi de « introuvable » (`req-020#ac3`) ; la ligne ne s'ouvre pas tant que `experience#q26` est ouvert `[hypothèse]` |
 | Choix de deux versions | sc6 | Désigne deux entrées de la frise de l'historique (`req-025`) ; le geste et la paire par défaut ne sont pas fixés (`experience#q18`) |
@@ -154,7 +154,7 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | st37 | sc16 | Aucune conversation | La phrase « Aucune conversation pour l'instant. » `[hypothèse]` |
 | st38 | sc16 | Conversation abandonnée | La ligne montre l'état « abandonnée » et la date jusqu'à laquelle elle est gardée (`jrn-013#q1`) |
 | st39 | sc12 | Setup sauté | L'espace s'ouvre sur sc2 ; la progression reste visible et le setup peut reprendre (`jrn-012`) |
-| st40 | sc15 | Documentation complète | « Documentation complète » ; le super agent demande s'il reste quelque chose à livrer (`jrn-014#d1`) |
+| st40 | sc15 | Documentation complète | « Documentation complète » ; rien d'autre ne change, la progression ne bloque rien (`cap-administration#d6`) |
 
 ## Identifiants de test
 
@@ -295,6 +295,9 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 - **d3** · 2026-10-20 · L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
   - Raison : Réorientation en plateforme (prd#d12) et réponses du product owner d'agf-studio [déclaré] (2026-10-20) : modèle hybride recommandé d'après les pratiques courantes [document] (composite.com, design.visa.com), progression aux deux endroits, conversations reprises depuis une liste, interaction avec les membres de l'espace, « OK » ouvert à tout participant ; journeys jrn-011 à jrn-014, NFR req-037 à req-039.
   - Alternatives écartées : Conversation en panneau seulement, ou en page seulement : écartées ; « OK » réservé à celui qui a ouvert la conversation : écarté par le product owner.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-10-20 · sc10 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; « Inviter un membre », st40 et la progression suivent prd#d34, prd#d32 et cap-administration#d6 ; les écrans sc11 à sc13, sc16 pour plusieurs membres et les graphes sont de la tranche partagée.
+  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-055.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

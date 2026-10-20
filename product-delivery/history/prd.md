@@ -84,6 +84,19 @@ Origine : prd · replaced
   - Alternatives écartées : Délégation GitLab par utilisateur dès le MVP (commits à la vraie identité, mais deux jetons par utilisateur à protéger) : reportée. Un seul compte Copilot partagé : écarté, ce serait partager une licence. MVP local sans serveur : écarté par le product owner.
   - Décidé par : product owner d'agf-studio
 
+Origine : prd · replaced
+- **d11** · 2026-10-20 · Toute la livraison est retirée du vault : les dossiers des features et de leurs stories sont supprimés, ainsi que les contrats OpenAPI de la dernière feature ; les requirements ne sont plus rangés dans aucune feature et gardent leur statut ; les opportunities restent inchangées. La livraison reprendra une fois la connaissance produit terminée.
+  - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : finir la connaissance produit avant toute livraison, et supprimer les fichiers plutôt que de les passer en dropped, par exception à la règle de la méthode. La décision remplacée disait qu'aucun fichier n'était supprimé.
+  - Remplace : prd#d10
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d33** · 2026-10-20 · La livraison reprend maintenant, avec une première feature de la tranche locale ; les dossiers supprimés (ftr-001 à ftr-005, leurs stories et leurs contrats) ne sont pas restaurés, et les requirements gardent leur statut.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-10-20) : il veut essayer une autre approche du découpage et du build de cette application, et la connaissance produit a aujourd'hui au moins un artefact de chaque type (jrn-012#d1), ce qui lève la condition posée par prd#d11 ; la méthode elle-même demande de ne pas tout documenter avant de commencer (agf-method/help/progressive-documentation.md).
+  - Alternatives écartées : Restaurer ftr-005 et ses stories depuis git : écarté par le product owner.
+  - Remplace : prd#d11
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected

@@ -1,0 +1,110 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat artifact-list
+  version: 0.1.0
+  description: |
+    Contrat `artifact-list` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-015, req-019#ac1, req-028#ac2 à ac5). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Les paramètres `type` et `status` servent le filtre de req-030, hors de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (architecture, « Contrats »).
+paths:
+  /api/v1/vaults/{vault}/artifacts:
+    get:
+      operationId: listArtifacts
+      summary: Les artefacts du vault, classés par type puis par titre
+      parameters:
+        - $ref: "#/components/parameters/Vault"
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Ne garde que les artefacts de ce type (nom de type de la méthode).
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Ne garde que les artefacts de ce statut.
+      responses:
+        "200":
+          description: |
+            La liste ; vide quand le vault ne contient aucun artefact (le message est celui du front, req-015#ac3).
+            Classement par type puis par titre (req-015#ac1, ac4) ; l'ordre des types au-delà de « feature avant requirement » est à préciser (ftr-005#d1).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ArtifactListItem"
+        "404":
+          description: Le vault est introuvable (`vault-not-found`, req-028#ac3).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: Le dossier existe mais n'est pas un vault (`not-a-vault`, req-028#ac4).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: La lecture de la liste échoue ou dépasse le délai (`artifact-list-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033). Aucun artefact d'un autre vault n'est renvoyé.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  parameters:
+    Vault:
+      name: vault
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
+  schemas:
+    ArtifactListItem:
+      type: object
+      required: [key, type, title, status, family, sourcePath]
+      properties:
+        key:
+          type: string
+          description: ID de l'artefact (`ftr-005`) ou, pour un document vivant sans ID, son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) (adr-035).
+        type:
+          type: string
+          description: Nom de type de la méthode, lu par resolve.py --artefact (adr-035).
+        title:
+          type: string
+        status:
+          type: string
+          description: Valeur du statut telle que la méthode l'écrit (`in-progress`).
+        family:
+          type: [string, "null"]
+          description: Famille de la pastille, calculée par le back end d'après design#cp1 (adr-035) ; nulle quand le statut est inconnu, le front montre alors une pastille neutre (req-017#ac5). Les valeurs sont à préciser avec le design (design#q10).
+        sourcePath:
+          type: string
+          description: Chemin du fichier source dans le vault (req-019#ac1).
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`. `code` et `reference` suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault.
+        code:
+          type: string
+          description: Code applicatif de l'erreur.
+        reference:
+          type: string
+          description: Référence de log.

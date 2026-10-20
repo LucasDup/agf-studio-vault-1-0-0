@@ -25,7 +25,7 @@ Au départ, la demande n'existe que dans les notes du product owner.
 |---|---|---|---|
 | s1 | Entre dans l'espace de son trigramme | L'aperçu du produit et la progression de l'espace | cap-acces, cap-consultation |
 | s2 | Ouvre la capability concernée | Sa page, ses requirements, ses liens et son graphe local | cap-consultation, cap-navigation |
-| s3 | Ouvre la discussion à côté de la capability et décrit la demande au super agent | Le super agent l'oriente vers l'agent qui note les demandes du métier `[hypothèse]` | cap-super-agent |
+| s3 | Ouvre la discussion à côté de la capability et décrit la demande au super agent | Le super agent prend la voix de l'agent qui note les demandes du métier et pose ses questions (`prd#d34`) | cap-super-agent |
 | s4 | Répond aux questions de l'agent (qui demande, pourquoi, quelle échéance) | Les changements que l'agent propose, affichés très simplement pour être relus | cap-super-agent |
 | s5 | Relit les changements et clique sur « OK » | **La demande est écrite et fusionnée dans le vault, et elle apparaît dans les liens de la capability** | cap-super-agent, cap-navigation |
 | s6 | Ouvre l'historique du nouvel artefact | Le changement, avec son auteur et sa date | cap-historique |
@@ -50,3 +50,7 @@ Au départ, la demande n'existe que dans les notes du product owner.
   - À revoir le : 2026-11-20
 
 ## Décisions
+
+- **d1** · 2026-10-20 · À l'étape s3, le super agent prend la voix de l'agent qui note les demandes du métier au lieu d'orienter vers lui.
+  - Raison : prd#d34 : un seul agent dans agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20).
+  - Décidé par : product owner d'agf-studio

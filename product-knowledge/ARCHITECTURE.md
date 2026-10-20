@@ -10,7 +10,7 @@ template_version: 4
 ## Paradigme
 
 Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` pour le découpage en couches, `[hypothèse]` pour les adapters du vault, qui n'existent pas encore.
-Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner les agents de la méthode par le Copilot SDK, une session par conversation dans son propre conteneur (`adr-046`) et n'écrit dans le vault que par les skills d'agf-method que ces agents exécutent (`adr-042`) ; le vault reste la seule source des artefacts.
+Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner le super agent de la méthode par le Copilot SDK, une session par conversation dans son propre conteneur (`adr-046`, `adr-056`) et n'écrit dans le vault que par les skills d'agf-method que cet agent exécute (`adr-042`) ; le vault reste la seule source des artefacts. Le même back end tourne sous un profil local, sans connexion, et un profil partagé (`adr-053`).
 Les accès externes nouveaux passent par cinq ports : runtime d'agents, espace git, secrets, identité, mesure d'usage (`adr-037`).
 Deux parties construites séparément (back end, front end) ne se rencontrent que par l'API HTTP du back end (voir « Contrats »).
 Seule la règle « le domaine n'importe ni Spring, ni JPA, ni servlet » est vérifiée par un test d'architecture (`bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java`, `architecture#q1`).
@@ -49,8 +49,8 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 
 `adr-001` à `adr-012` décrivent la chaîne de preuve de BMAD-IHM et ne sont pas réécrites ; le script n'envoie pas un adr remplacé à l'historique et le gabarit n'a pas de marque sur le bloc : la décision qui remplace dit `Remplace`, et la liste ci-dessous fait foi.
 Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-026` par `adr-036` ; `adr-017` par `adr-042` ; `adr-024` par `adr-041` ; `adr-027` par `adr-038` ; `adr-030` par `adr-044`, elle-même remplacée par `adr-048` ; `adr-033` par `adr-043` ; `adr-039` par `adr-046` ; `adr-040` par `adr-052` ; `adr-045` par `adr-047` ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
-`adr-037` à `adr-052` installent la plateforme agentique (`prd#d12`) ; `adr-046` à `adr-052` viennent de la revue de l'architecture du 2026-10-20.
-`adr-032` est une exception au standard d'entreprise ; `adr-033` complète `adr-018` et `adr-024` sans les remplacer.
+`adr-037` à `adr-052` installent la plateforme agentique (`prd#d12`) ; `adr-046` à `adr-052` viennent de la revue de l'architecture du 2026-10-20 ; `adr-053` à `adr-057` viennent de la revue du MVP du 2026-10-20 (deux tranches, `prd#d32`).
+`adr-032` est une exception au standard d'entreprise, `adr-057` une exception à la règle de l'umbrella sur les mécanismes en double ; `adr-033` complète `adr-018` et `adr-024` sans les remplacer ; `adr-053` fait d'`adr-024` le profil local et d'`adr-041` le profil partagé.
 
 ```mermaid
 flowchart LR
@@ -688,6 +688,69 @@ flowchart LR
 - **Remplace :** adr-040
 - **Pas encore respectée par :** Aucun SecretCipherPort dans bmad-ihm.
 
+### adr-053 · Deux profils d'un même back end : local sans connexion, un espace déclaré dans la configuration, l'utilisateur du poste ; partagé avec la connexion GitHub et les espaces de MongoDB
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un premier utilisateur qui attend la connexion GitHub, l'habilitation, les jetons GitLab et l'hébergement pour parler au super agent, ou deux codes distincts pour le poste et le serveur.
+- **Règle :** Le même back end (adr-043) tourne sous deux profils. Profil local : aucune connexion, un seul espace déclaré dans la configuration du poste avec le chemin de son clone, aucun jeton GitLab, l'identité des commits lue dans la configuration git du poste, la fusion faite dans ce clone sans push, l'écoute sur 127.0.0.1 seulement, MongoDB en conteneur. Profil partagé : adr-041 (connexion et habilitation), adr-048 (push et fusion avec le jeton du vault), adr-052 (jetons chiffrés) et les espaces de MongoDB (adr-038). Les ports sont les mêmes ; seuls les adapters d'identité et d'espace git changent de réglage. Dans la tranche locale, la branche principale du clone n'est pas protégée et aucun jeton ne fusionne.
+- **Pourquoi :** Tranches du product owner d'agf-studio [déclaré] (prd#d32, 2026-10-20) : le premier utilisateur de kpi-001 est l'équipe sur son propre vault. adr-024 avait raison pour le poste et adr-041 pour le serveur : les deux deviennent des profils. Décidé avec le product owner le 2026-10-20.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** bmad-ihm n'a ni profil ni configuration d'espace.
+
+### adr-054 · Les journaux d'agf-method d'une session d'agent sont copiés tels quels dans MongoDB à la fin de la conversation
+
+- **Type :** decision
+- **Porte sur :** cap-mesure-usage, cap-super-agent
+- **Empêche :** La perte, avec le conteneur de session, des journaux d'usage, de feedback et de snapshot que les hooks d'agf-method écrivent dans agf-method/logs/, gitignoré.
+- **Règle :** À la fin d'une conversation, avant de détruire le conteneur (adr-046), le back end lit agf-method/logs/ du worktree et écrit chaque fichier tel quel dans une collection MongoDB d'agrégat « journal de session » (trigramme, date, nom du fichier, contenu), sans le lire ni le transformer ; cette collection n'est pas chiffrée au-delà du chiffrement de la base, agf-method n'y écrivant jamais le texte de l'utilisateur (agf-method/help/privacy.md) ; les responsables de la méthode l'exportent eux-mêmes. UsageEventPort n'est pas concerné.
+- **Pourquoi :** Revue du MVP par le coordinateur : la boucle de feedback de la méthode mourrait avec le conteneur. Choix du product owner d'agf-studio [déclaré] (2026-10-20) : « on peut être paresseux et stocker dans MongoDB pour commencer, pas idéal mais le plus rapide ». Alternative notée : un puits distant fourni par agf-method, feedback donné.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** Aucun conteneur de session ni collection MongoDB dans bmad-ihm.
+
+### adr-055 · La réponse d'un agent arrive au front en flux, par Server-Sent Events sur une route de la conversation ; le reste de l'API reste en requête-réponse
+
+- **Type :** decision
+- **Porte sur :** cap-super-agent
+- **Empêche :** Une conversation qui attend la fin de la réponse pour l'afficher, contre req-039, ou une seconde pile de transport (WebSocket) pour une seule route.
+- **Règle :** La route conversation-stream envoie en text/event-stream les événements de la session (début, fragment de texte, appel d'outil résumé, changements proposés, fin, erreur), un événement par ligne JSON ; les autres routes (créer une conversation, envoyer un message, relire, « OK », interrompre, lister) gardent l'enveloppe { data } et problem+json ; Cache-Control: no-store sur le flux ; le flux se reprend à partir du dernier événement reçu.
+- **Pourquoi :** req-039 (retour en 1 s, début de réponse en 10 s) et experience sc10 (réponse au fil de l'eau) ; SSE suffit à un flux descendant et passe les proxys HTTP de l'entreprise sans règle nouvelle [hypothèse] ; WebSocket écarté pour cette raison. Décidé avec le product owner d'agf-studio le 2026-10-20.
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** bmad-ihm n'a aucune route en flux.
+
+### adr-056 · Chaque session d'agent démarre sur le super agent, configuré par l'espace pour prendre la voix des autres agents et exécuter leurs skills
+
+- **Type :** decision
+- **Porte sur :** cap-super-agent, cap-administration
+- **Empêche :** Un sélecteur d'agent dans agf-studio, ou un redémarrage de session pour changer d'agent, qui ferait perdre le contexte de la conversation.
+- **Règle :** La session Copilot d'une conversation est ouverte avec le seul agent super agent ; la configuration d'agf-method de l'espace (custom/) étend le Supervisor pour qu'il adopte la voix et les principes de l'agent concerné (PM, Business Analyst, Architect, UX Designer) et exécute ses skills au lieu d'orienter l'utilisateur ; le message affiche la voix prise ; l'écart avec le Supervisor de la méthode, qui n'écrit aucun artefact, est remonté à agf-method en feedback, et la personnalisation est remplacée par la version de la méthode qui le permettra.
+- **Pourquoi :** prd#d34, décision du product owner d'agf-studio [déclaré] (2026-10-20) ; agf-method/help/agents.md : le Supervisor oriente et n'écrit pas ; agf-customize permet d'étendre un agent dans custom/ [document] (agf-method/help/customization.md). Risque : un seul agent cumule les principes de quatre rôles ; à mesurer sur le taux de bonnes réponses (garde-fou de kpi-001).
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** Aucune configuration custom/ du super agent dans le vault.
+
+### adr-057 · Exception : agf-studio garde son propre runtime d'agents et sa propre couche git, en double de ceux d'agf-orchestrator, jusqu'à ce que l'orchestrateur sépare ce runtime
+
+- **Type :** exception
+- **Porte sur :** cap-super-agent
+- **Empêche :** Une dépendance d'agf-studio à agf-orchestrator (Python, Temporal, workflows sans utilisateur) avant que celui-ci n'ait isolé un runtime réutilisable, ou un refus de livrer tant qu'il ne l'a pas fait.
+- **Règle :** AgentRuntimePort et SpaceRepositoryGitPort (adr-037) sont implémentés dans agf-studio avec le Copilot SDK Java, les conteneurs de session et JGit (adr-046, adr-048), bien que l'umbrella de la factory fasse déjà tourner des agents en conteneur, clone, commette, pousse et fusionne dans agf-orchestrator (ADR D02 et D04 de l'umbrella). La duplication est acceptée et datée : quand agf-orchestrator aura séparé son runtime (images, isolation, enregistrement des runs) de ses workflows, agf-studio le réutilisera et ces deux adapters seront remplacés. Les sessions interactives (réponse au fil de l'eau, utilisateur dans la boucle) restent la raison pour laquelle le runtime d'agf-studio n'est pas un workflow Temporal.
+- **Pourquoi :** Revue du MVP par le coordinateur : la plateforme reconstruisait l'orchestrateur sans le dire. Décision du product owner d'agf-studio [déclaré] (2026-10-20) : « on peut réutiliser le runtime de l'orchestrateur ; j'accepte la duplication de code jusqu'à ce qu'on soit plus mûrs sur le repository de l'orchestrateur, avec une vraie séparation ». Règle de l'umbrella : une exception se lève avec le product owner, pas seule (AGENTS.md, Working rules).
+- **Depuis :** 2026-10-20
+- **Décidé par :** Architect, avec le product owner d'agf-studio
+- **Remplace :** aucune
+- **Pas encore respectée par :** aucun
+- **Portée de l'exception :** AgentRuntimePort et SpaceRepositoryGitPort d'agf-studio, et leurs adapters.
+- **Risque et parades :** Deux conceptions d'isolation et deux enregistrements d'usage dans la factory ; une correction de sécurité à porter deux fois.
+- **À revoir avant le :** 2027-03-31
+
 ## Conventions
 
 | Sujet | Convention |
@@ -715,6 +778,9 @@ Une ligne par route, nommée court ; la route et les requirements qu'elle sert s
 | `decision-log` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
 | `repositories` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
 | `refresh` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `conversations` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `conversation-stream` | API (SSE) | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `conversation-review` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
 | Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
 
 - `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé, et lesquels ne s'ouvrent pas (`req-028`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche (`req-027`).
@@ -723,7 +789,8 @@ Une ligne par route, nommée court ; la route et les requirements qu'elle sert s
 - `artifact-graph` : `…/artifacts/{key}/graph`, et `vault-graph` : `GET …/vaults/{vault}/graph` ; nœuds (clé, type, statut, titre) et liens (source, cible, champ), nœud introuvable compris (`req-022`, `req-023`).
 - `artifact-history` : `…/history`, des commits (identifiant, date, auteur, objet) ; `artifact-diff` : `…/diff?from=&to=` où `from` et `to` sont des identifiants de commit, des segments de genre `added`, `removed` ou `kept` avec leur texte (`req-024`, `req-025`).
 - `decision-log` : `GET …/vaults/{vault}/decisions`, des entrées (artefact d'origine, genre, ID, date, état ou raison, texte, rôle, décision remplacée ; `req-026`). `refresh` : `POST …/vaults/{vault}/refresh` (`architecture#q22`).
-- Le back end n'appelle ni `check.py` ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py`, qui ne servent pas la lecture ; `adr-018` reste.
+- `conversations` : `GET`, `POST …/spaces/{trigramme}/conversations`, `POST …/conversations/{id}/messages`, `POST …/conversations/{id}/interrupt` ; une conversation porte son espace, l'artefact de départ, son état (`req-048`, `req-051`, `req-053`). `conversation-stream` : `GET …/conversations/{id}/stream`, les événements de la session en `text/event-stream` (`adr-055`). `conversation-review` : `GET …/conversations/{id}/review`, les changements proposés en segments par artefact touché ; `POST …/conversations/{id}/ok`, qui lance les contrôles puis la fusion et dit ce qui bloque (`req-049`, `req-050`, `adr-049`). Les contrats des espaces, de la connexion, des jetons et de la progression restent à écrire (`architecture#q33`).
+- Le back end appelle `check.py` avant chaque fusion (`adr-049`) ; il n'appelle ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py`, qui ne servent pas la lecture ; `adr-018` reste.
 
 ## Pile technique
 
@@ -780,19 +847,20 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 
 | Capability ou zone | Vit dans | Régie par |
 |---|---|---|
-| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` et un adapter d'IdentityPort | `adr-041`, `adr-043` |
+| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` et un adapter d'IdentityPort | `adr-041`, `adr-043`, `adr-053` |
 | `cap-administration` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/` (agrégat espace) | `adr-038`, `adr-050`, `adr-052`, `adr-048`, `adr-047`, `adr-018` |
 | `cap-consultation` (liste, page, aperçu) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-035`, `adr-025`, `adr-036` |
 | `cap-navigation` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-031`, `adr-025` |
 | `cap-historique` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/` | `adr-019`, `adr-034` |
-| `cap-super-agent` | un adapter d'AgentRuntimePort et de SpaceRepositoryGitPort (agrégat conversation) | `adr-046`, `adr-042`, `adr-048`, `adr-049`, `adr-051` |
-| `cap-mesure-usage` | un adapter d'UsageEventPort | `adr-038`, `adr-050`, `adr-051` |
+| `cap-super-agent` | un adapter d'AgentRuntimePort et de SpaceRepositoryGitPort (agrégat conversation) | `adr-046`, `adr-042`, `adr-048`, `adr-049`, `adr-051`, `adr-053`, `adr-055`, `adr-056`, `adr-057` |
+| `cap-mesure-usage` | un adapter d'UsageEventPort et la collection des journaux de session | `adr-038`, `adr-050`, `adr-051`, `adr-054` |
 | `cap-nfr` | transverse | conventions, `adr-013`, `adr-032`, `adr-037`, `adr-043` |
 
 ## Reporté
 
 - Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`) ; à décider après le MVP.
 - La délégation GitLab par utilisateur : à décider quand l'outil s'ouvre au-delà du premier cercle (`prd#d30`).
+- La réutilisation du runtime d'agf-orchestrator : à la revue d'`adr-057`, quand l'orchestrateur aura séparé son runtime de ses workflows.
 - HashiCorp Vault pour les clés : à décider si la sécurité le demande (`adr-052`).
 - Plusieurs exemplaires du back end : un seul au MVP, le volume EBS ne s'attachant qu'à un nœud et une zone ; un volume partagé (EFS) le permettrait (`adr-047`).
 - La recherche à grande échelle : la liste se filtre dans le back end (`?type=`, `?status=`) ; à décider au-delà de quelques milliers d'artefacts `[hypothèse]`.

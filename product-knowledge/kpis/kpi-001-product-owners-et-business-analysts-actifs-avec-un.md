@@ -22,12 +22,12 @@ Ce KPI est le north star : il dit si le travail avec les agents a vraiment quitt
 - **Période :** semaine calendaire, du lundi au dimanche, fuseau Europe/Paris `[hypothèse]`.
 - **Unité :** nombre d'utilisateurs, entier.
 - **Sens favorable :** hausse
-- **Source :** à préciser : la mesure d'usage d'agf-studio n'existe pas encore.
+- **Source :** les conversations enregistrées par agf-studio, chacune avec le pseudonyme et le rôle de son utilisateur (`req-054`, `cap-mesure-usage#d2`) ; la mesure n'existe pas encore.
 - **Responsable des données :** product owner d'agf-studio `[hypothèse]`
 
 ## Cible
 
 - **Référence :** 0 utilisateur par semaine, agf-studio n'ayant pas encore de discussion avec les agents `[observé]` (PRD, « Ce que le produit fait aujourd'hui »).
-- **Cible :** à préciser
-- **Date cible :** à préciser
+- **Cible :** tranche locale : toute l'équipe d'agf-studio active chaque semaine ; tranche partagée : un premier trigramme pilote actif chaque semaine `[hypothèse]` (`prd#q23`)
+- **Date cible :** à préciser (`prd#q23`)
 - **Justification :** tant que ce nombre ne monte pas, la configuration de la méthode reste éparpillée sur les postes. Le taux de bonnes réponses des agents et la rétention à 4 semaines ne doivent pas baisser : des conversations nombreuses mais inutiles ne comptent pas.

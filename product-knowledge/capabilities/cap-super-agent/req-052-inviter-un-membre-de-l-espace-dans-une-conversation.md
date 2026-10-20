@@ -7,8 +7,7 @@ template_version: 3
 kind: functional
 provenance: null
 opportunities: []
-features:
-  - ftr-002
+features: []
 replaces: null
 adrs: []
 ---

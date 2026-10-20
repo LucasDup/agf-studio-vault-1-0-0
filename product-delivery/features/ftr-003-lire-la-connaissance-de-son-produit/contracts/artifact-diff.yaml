@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat artifact-diff
+  version: 0.1.0
+  description: |
+    Contrat `artifact-diff` de ftr-003 (req-025). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Le diff se calcule mot à mot entre deux commits de l'historique de l'artefact (adr-019) ; aucun signe de git n'est renvoyé (req-025#ac2).
+paths:
+  /api/v1/vaults/{vault}/artifacts/{key}/diff:
+    get:
+      operationId: getArtifactDiff
+      summary: Le diff en ligne entre deux versions d'un artefact
+      parameters:
+        - { name: vault, in: path, required: true, schema: { type: string } }
+        - { name: key, in: path, required: true, schema: { type: string, pattern: "^([a-z]{3}-[0-9]{3,}|prd|architecture|design|experience|product-glossary)$" } }
+        - { name: from, in: query, required: true, description: Identifiant du commit le plus ancien, pris dans artifact-history., schema: { type: string, pattern: "^[0-9a-f]{7,40}$" } }
+        - { name: to, in: query, required: true, description: Identifiant du commit le plus récent., schema: { type: string, pattern: "^[0-9a-f]{7,40}$" } }
+      responses:
+        "200":
+          description: Les segments du texte, dans l'ordre de lecture ; deux versions identiques donnent des segments `kept` seulement (req-025#ac3).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Diff"
+        "404":
+          description: Artefact ou commit inconnu de ce vault (problem+json).
+          content: { application/problem+json: { schema: { type: object } } }
+components:
+  schemas:
+    Diff:
+      type: object
+      required: [from, to, segments]
+      properties:
+        from: { type: string }
+        to: { type: string }
+        segments:
+          type: array
+          items:
+            type: object
+            required: [kind, text]
+            properties:
+              kind: { type: string, enum: [added, removed, kept] }
+              text: { type: string }

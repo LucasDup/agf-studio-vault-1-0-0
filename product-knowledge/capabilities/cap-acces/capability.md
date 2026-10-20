@@ -22,7 +22,7 @@ template_version: 3
 
 **Inclut :**
 
-- La connexion avec le compte GitHub d'entreprise, qui porte aussi la licence Copilot de l'utilisateur pour faire tourner les agents (`prd#d30`).
+- La connexion avec le compte GitHub d'entreprise, qui porte aussi la licence Copilot de l'utilisateur pour faire tourner les agents (`prd#d30`) ; tranche partagée : la tranche locale n'a pas de connexion (`prd#d32`).
 - L'accès à l'espace d'un trigramme selon l'habilitation agf-studio de ce trigramme (`prd#d28`).
 - Le choix de l'espace où entrer, parmi ceux auxquels l'utilisateur a accès.
 
@@ -46,6 +46,9 @@ template_version: 3
   - Décidé par : coordinateur
 - **d3** · 2026-10-20 · La capability devient « Connexion et accès aux espaces » : connexion par le compte GitHub d'entreprise et le SSO, accès à l'espace d'un trigramme selon son habilitation agf-studio ; d1 reste l'historique de la réécriture précédente.
   - Raison : Réorientation d'agf-studio en plateforme (prd#d12) et décisions du product owner sur l'identité et l'accès (prd#d28, prd#d29, prd#d30) [déclaré] ; carte des capabilities approuvée par le product owner le 2026-10-20.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-10-20 · La connexion et l'habilitation sont de la tranche partagée ; la tranche locale n'a aucune connexion, et l'utilisateur est celui du poste.
+  - Raison : prd#d32, décision du product owner d'agf-studio [déclaré] (2026-10-20) ; adr-053 porte le profil local.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

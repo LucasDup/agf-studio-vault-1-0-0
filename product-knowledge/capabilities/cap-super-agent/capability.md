@@ -10,7 +10,7 @@ template_version: 3
 
 ## Finalité
 
-**Intention :** Un product owner ou un business analyst discute avec les agents de la méthode, le super agent en tête, dans son espace et, s'il le veut, à côté de l'artefact qu'il lit ; les agents lisent et écrivent les artefacts de l'espace pour lui, sans VS Code ni terminal.
+**Intention :** Un product owner ou un business analyst discute avec le super agent dans son espace et, s'il le veut, à côté de l'artefact qu'il lit ; le super agent prend la voix des autres agents de la méthode selon la demande, lit et écrit les artefacts de l'espace pour lui, sans VS Code ni terminal (`prd#d34`).
 
 **Réussite :** Une conversation qui fait écrire un artefact aboutit à ce changement dans la branche principale du vault, avec l'identité de l'utilisateur dans le commit ; un conflit que l'agent ne sait pas résoudre est dit à l'utilisateur dans la conversation et rien n'est fusionné.
 
@@ -22,15 +22,16 @@ template_version: 3
 
 **Inclut :**
 
-- Les conversations avec les agents et les skills de la méthode, selon la configuration d'agf-method de l'espace (voir `cap-administration`).
+- Les conversations avec le super agent, seul agent visible, qui exécute les skills de la méthode selon la configuration d'agf-method de l'espace (voir `cap-administration`) ; tranche locale (`prd#d32`).
 - L'écriture des artefacts par les agents, sur une branche propre à chaque conversation, fusionnée par le bot à la fin de la conversation, conflits résolus par l'agent ou signalés (`prd#d30`).
 - La discussion affichée à côté de l'artefact lu.
-- Inviter un autre membre de l'espace dans une conversation, par exemple le tech lead pour l'architecture `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-014`).
+- Inviter un autre membre de l'espace dans une conversation, par exemple le tech lead pour l'architecture `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-014`) ; tranche partagée (`prd#d32`).
 - La relecture des changements proposés par l'agent, affichés très simplement, validés d'un clic sur « OK », qui déclenche la fusion ; une conversation abandonnée sans « OK » garde sa branche un temps pour y revenir `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 
 **N'inclut pas :**
 
 - Construire un harnais d'agents : agf-studio en réutilise un existant et n'en abstrait que le terminal (`prd#d13`, `architecture#q24`).
+- Un sélecteur d'agent ou un passage de main entre agents : le super agent porte la voix des autres (`prd#d34`).
 - Éditer le markdown à la main : ce sont les agents qui écrivent.
 - L'analyse des conversations (voir `cap-mesure-usage`).
 
@@ -54,4 +55,8 @@ _1 décision remplacée, voir l'historique._
 
 - **d4** · 2026-10-20 · L'utilisateur relit les changements que l'agent propose, affichés très simplement, et les valide d'un clic sur « OK », qui déclenche la fusion de la branche de la conversation ; une conversation abandonnée sans « OK » n'est pas fusionnée et garde sa branche un temps pour y revenir.
   - Raison : Réponses du product owner d'agf-studio [déclaré] (2026-10-20) : afficher très simplement les changements pour relecture, valider par un clic, garder une durée de rétention pour une conversation abandonnée. Précise le moment de la fusion de prd#d30. Durée de rétention : jrn-013#q1.
+  - Décidé par : product owner d'agf-studio
+- **d5** · 2026-10-20 · Le super agent est le seul agent de la conversation : il prend la voix des autres agents de la méthode selon la demande et exécute leurs skills ; l'invitation d'un membre dans une conversation est de la tranche partagée.
+  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : prd#d34 (un seul agent, la voix des autres) et prd#d32 (deux tranches). Écart avec la méthode, où le Supervisor n'écrit aucun artefact (agf-method/help/agents.md) : porté par la configuration d'agf-method de l'espace (adr-056) et remonté en feedback à agf-method.
+  - Alternatives écartées : Un sélecteur d'agent : écarté par le product owner.
   - Décidé par : product owner d'agf-studio

@@ -54,5 +54,8 @@ template_version: 3
 - **d4** · 2026-10-20 · Les seuils de performance, d'accessibilité, de réponse d'un agent et de disponibilité suivent les standards du marché : Core Web Vitals « bons » au 75e centile (req-037), WCAG 2.2 niveau AA (req-038), limites de temps de réponse de Nielsen (req-039), 99,5 % de disponibilité mensuelle (req-040).
   - Raison : Consigne du product owner d'agf-studio [déclaré] (2026-10-20) : « utilise les standards du marché » ; ces points sont non documentés dans les contraintes d'entreprise ; seuils vérifiés sur le web [document] (web.dev et corewebvitals.io, EN 301 549 v4.1.1, nngroup.com, uptime.is). Répond à cap-nfr#q3 et cap-nfr#q4.
   - Décidé par : product owner d'agf-studio
+- **d5** · 2026-10-20 · Les seuils de performance et de disponibilité (req-037, req-039, req-040) se jugent sur le déploiement partagé ; dans la tranche locale, req-039 est mesuré sans seuil bloquant et req-037 et req-040 ne s'appliquent pas ; les requirements de sécurité (req-031 à req-036) et l'accessibilité (req-038) s'appliquent dès la tranche locale.
+  - Raison : Revue du MVP par le coordinateur, acceptée par le product owner d'agf-studio [déclaré] (2026-10-20) : une disponibilité mensuelle et des Core Web Vitals au 75e centile n'ont pas de sens sur un poste, alors que l'isolation des sessions et les secrets conditionnent la conception dès la première feature ; tranches : prd#d32.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

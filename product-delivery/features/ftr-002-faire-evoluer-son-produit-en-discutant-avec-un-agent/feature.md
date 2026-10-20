@@ -5,7 +5,7 @@ title: Faire évoluer son produit en discutant avec un agent
 status: draft
 template_version: 4
 kpis: [kpi-001]
-depends_on: [ftr-001]
+depends_on: []
 ---
 
 # ftr-002 · Faire évoluer son produit en discutant avec un agent
@@ -13,7 +13,7 @@ depends_on: [ftr-001]
 ## Pourquoi
 
 C'est la promesse du produit : les product owners et les business analysts quittent VS Code, lourd et configuré différemment sur chaque poste, pour travailler la méthode avec ses agents dans agf-studio (`prd#d12`, `prd#d13`) `[déclaré]`.
-Elle porte le north star `kpi-001`, qui reste à zéro tant qu'aucune conversation n'est possible.
+Elle porte le north star `kpi-001`, qui reste à zéro tant qu'aucune conversation n'est possible, et elle est la première feature de la tranche locale (`prd#d32`, `prd#d33`) : un seul espace, celui d'agf-studio, sur le poste, sans connexion.
 
 ## Résultat attendu
 
@@ -21,30 +21,38 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 | KPI | Valeur de départ | Cible | Date cible | Garde-fou |
 |---|---|---|---|---|
-| kpi-001 | référence de kpi-001 (0 par semaine) | au moins un product owner ou business analyst de l'équipe d'agf-studio actif avec un agent chaque semaine `[hypothèse]` | à préciser | taux de bonnes réponses des agents et rétention à 4 semaines, nommés dans kpi-001 |
+| kpi-001 | référence de kpi-001 (0 par semaine) | toute l'équipe d'agf-studio active avec le super agent chaque semaine `[hypothèse]` (`prd#q23`) | à préciser (`prd#q23`) | taux de bonnes réponses des agents et rétention à 4 semaines, nommés dans kpi-001 |
 
 ## Périmètre
 
 **Dans le périmètre**
 
-- La conversation avec les agents de la méthode, en panneau à côté de l'artefact ou en page entière, chacune dans son propre conteneur (`cap-super-agent`, `adr-046`).
+- La conversation avec le super agent, seul agent visible, qui prend la voix des autres agents de la méthode (`prd#d34`, `adr-056`), en panneau à côté de l'artefact ou en page entière, chacune dans son propre conteneur (`cap-super-agent`, `adr-046`), la réponse affichée au fil de l'eau (`adr-055`).
 - La relecture des changements et « OK », cliquable par tout participant, puis la fusion dans le vault après le contrôle de cohérence (`cap-super-agent#d4`, `adr-048`, `adr-049`).
-- Le conflit ou le contrôle en échec signalés sans fusion, l'interruption d'un agent qui fait attendre, l'invitation d'un membre, la liste « mes conversations » et la reprise d'une conversation abandonnée (`jrn-013`).
+- Le conflit ou le contrôle en échec signalés sans fusion, l'interruption d'un agent qui fait attendre, la liste « mes conversations » et la reprise d'une conversation abandonnée (`jrn-013`).
+- La mesure de `kpi-001` sur les conversations et la conservation des journaux d'agf-method de chaque session (`cap-mesure-usage#d2`, `adr-054`).
 
 **Hors périmètre**
 
 - Construire un harnais d'agents : agf-studio réutilise Copilot CLI par le Copilot SDK (`prd#d13`).
 - Éditer un artefact à la main.
-- L'analyse des conversations (feature de la mesure d'usage).
+- L'analyse des conversations, les événements d'usage et les irritants : tranche partagée (`cap-mesure-usage#d2`).
+- Inviter un membre dans une conversation (`req-052`), la connexion et l'habilitation : tranche partagée (`ftr-001`, `prd#d32`).
+- Pousser la branche d'une conversation dans GitLab : en local, le clone du poste suffit (`adr-053`).
 
 **Contraintes**
 
 - Prérequis : le spike qui prouve le Copilot SDK comme harnais, dont le chargement des agents d'agf-method et le CLI en conteneur (`architecture#q30`).
-- Isolation des sessions (`req-031`), aucun secret exposé (`req-032`), conversations chiffrées (`req-033`), aucune fusion en erreur (`req-036`), temps de réponse (`req-039`).
+- Isolation des sessions (`req-031`), aucun secret exposé (`req-032`), conversations chiffrées (`req-033`), aucune fusion en erreur (`req-036`) ; le temps de réponse (`req-039`) se mesure dès cette feature et se juge sur le serveur (`cap-nfr#d5`).
+- L'identité portée par les commits est celle de l'utilisateur du poste, lue dans sa configuration git `[hypothèse]` (`adr-053`).
 
 ## Évolutions de contrat
 
-À définir par l'architecte : les contrats des conversations et de la relecture ne sont pas encore listés (`architecture#q33`).
+| Contrat | Fichier | Nature |
+|---|---|---|
+| `conversations` | `conversations.yaml` | compatible |
+| `conversation-stream` | `conversations.yaml` | compatible |
+| `conversation-review` | `conversations.yaml` | compatible |
 
 ## Terminé quand
 
@@ -53,5 +61,10 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 3. Deux conversations qui créent le même identifiant ne fusionnent pas toutes les deux, et la conversation bloquée dit pourquoi (`req-050#ac2`).
 4. Au-delà de 10 s sans réponse, « Interrompre » arrête l'agent sans rien fusionner (`req-051#ac2`, `req-051#ac3`).
 5. Une conversation abandonnée se reprend depuis la liste des conversations (`req-053#ac2`).
+6. kpi-001 de la semaine compte une fois un utilisateur qui a parlé au super agent, et les journaux d'agf-method de la session sont conservés après la fin de la conversation (`req-054#ac1`, `req-055#ac1`).
 
 ## Décisions
+
+- **d1** · 2026-10-20 · La feature est la première de la tranche locale : aucune dépendance à ftr-001, un seul espace déclaré sur le poste, sans connexion ; le super agent est le seul agent ; elle inclut la mesure de kpi-001 et la conservation des journaux d'agf-method ; l'invitation d'un membre (req-052) en sort.
+  - Raison : Revue du MVP du 2026-10-20 et décisions du product owner d'agf-studio [déclaré] : prd#d32 (tranches), prd#d33 (la livraison reprend), prd#d34 (un seul agent), cap-mesure-usage#d2, adr-053 à adr-057.
+  - Décidé par : product owner d'agf-studio

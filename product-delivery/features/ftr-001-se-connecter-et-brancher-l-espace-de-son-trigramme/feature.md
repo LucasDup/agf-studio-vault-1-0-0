@@ -12,7 +12,7 @@ depends_on: []
 
 ## Pourquoi
 
-Sans connexion ni espace, aucun agent ne tourne : c'est le socle du MVP sur serveur, où le premier espace est celui d'agf-studio (`prd#d16`, `prd#d24` remplacée par `prd#d30`) `[déclaré]`.
+C'est le socle de la tranche partagée (`prd#d32`) : sur le serveur, aucun agent ne tourne sans connexion ni espace branché, et le premier espace est celui d'agf-studio (`prd#d16`, `prd#d30`) `[déclaré]`. La tranche locale n'en a pas besoin : l'espace y est déclaré dans la configuration du poste (`ftr-002`, `ftr-003`).
 Le tech lead du trigramme et les product owners et business analysts habilités sont concernés ; aujourd'hui, chacun configure la méthode sur son poste dans VS Code `[déclaré]` (`prd#d12`).
 
 ## Résultat attendu
@@ -31,7 +31,8 @@ Le tech lead ouvre l'espace d'agf-studio et le relie à son vault et aux seuls r
 
 - Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`).
 - Plusieurs trigrammes sur le serveur (`adr-047`).
-- Le setup guidé et la progression (feature de la mise en route guidée).
+- Le setup guidé et la progression (`ftr-004`).
+- La tranche locale : aucune connexion, aucun jeton (`prd#d32`).
 
 **Contraintes**
 
@@ -40,7 +41,7 @@ Le tech lead ouvre l'espace d'agf-studio et le relie à son vault et aux seuls r
 
 ## Évolutions de contrat
 
-À définir par l'architecte : les contrats de la plateforme (connexion, espaces, jetons, repositories liés) ne sont pas encore listés (`architecture#q33`).
+À définir par l'architecte avant la validation de cette feature : les contrats de la plateforme (connexion, espaces, jetons, repositories liés) ne sont pas encore listés (`architecture#q33`) ; cette feature est de la tranche partagée et vient après `ftr-002` et `ftr-003`.
 
 ## Terminé quand
 
@@ -51,3 +52,7 @@ Le tech lead ouvre l'espace d'agf-studio et le relie à son vault et aux seuls r
 5. La date d'expiration de chaque jeton est visible des membres de l'espace (`req-045#ac1`).
 
 ## Décisions
+
+- **d1** · 2026-10-20 · La feature est de la tranche partagée et vient après ftr-002 et ftr-003 ; la tranche locale n'a ni connexion ni jeton.
+  - Raison : prd#d32, décision du product owner d'agf-studio [déclaré] (2026-10-20) ; adr-053.
+  - Décidé par : product owner d'agf-studio

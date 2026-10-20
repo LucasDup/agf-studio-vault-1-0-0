@@ -17,7 +17,7 @@ adrs: []
 
 ## Requirement
 
-Le système doit afficher la progression de l'espace comme la liste des types de la connaissance produit dans l'ordre de la méthode (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity), chacun marqué fait s'il a au moins un artefact et à faire sinon, puis, quand chaque type a au moins un artefact, afficher « Documentation complète » et faire demander par le super agent s'il reste quelque chose à livrer.
+Le système doit afficher la progression de l'espace comme la liste des types de la connaissance produit dans l'ordre de la méthode (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity), chacun marqué fait s'il a au moins un artefact et à faire sinon, puis, quand chaque type a au moins un artefact, afficher « Documentation complète » ; la progression ne doit empêcher ni une conversation ni la création d'une feature.
 
 ## Critères d'acceptation
 
@@ -37,7 +37,7 @@ Et « Documentation complète » n'est pas affiché
 Étant donné l'espace « ABC » dont le vault a au moins un artefact de chacun des dix types
 Quand un membre de l'espace affiche la progression
 Alors « Documentation complète » est affiché
-Et le super agent demande s'il reste quelque chose à livrer
+Et une conversation avec le super agent peut s'ouvrir
 ```
 
 ### ac3 · Un seul type manquant

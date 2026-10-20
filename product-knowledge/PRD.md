@@ -40,7 +40,8 @@ La configuration de la méthode est portée par l'espace, plus par le poste de c
 
 - **Product owners et business analysts** : les seuls utilisateurs au départ ; ils travaillent la méthode entièrement dans agf-studio, et VS Code disparaît pour eux `[déclaré]` (product owner d'agf-studio, 2026-10-20).
   Le succès pour eux : se retrouver sans effort dans les artefacts, et gagner beaucoup de temps pour faire évoluer leur produit ou lui poser des questions `[déclaré]` (même source).
-- **Les agents de la méthode** : ils écrivent les artefacts de l'espace, à la demande de l'utilisateur qui discute avec eux dans agf-studio `[déclaré]` (même source).
+- **Le super agent** : le seul agent avec lequel l'utilisateur discute ; il prend la voix des autres agents de la méthode selon la demande et écrit les artefacts de l'espace pour l'utilisateur `[déclaré]` (product owner d'agf-studio, 2026-10-20, `prd#d34`).
+- **Le tech lead d'un trigramme** : il branche l'espace de son trigramme (jetons GitLab, repositories liés) puis laisse son équipe le mettre en route ; il n'utilise pas la méthode dans agf-studio `[déclaré]` (product owner d'agf-studio, 2026-10-20, `prd#d25`, `cap-administration#d5`).
 
 **Pas encore utilisateurs.**
 Les autres rôles de la méthode (Architect, UX Designer, développeurs) ne sont pas une cible au départ et gardent leurs outils `[déclaré]` (product owner d'agf-studio, 2026-10-20).
@@ -58,9 +59,11 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 - Montrer l'historique d'un artefact, tiré de git, comme un diff en ligne, lisible sans être technique, avec qui l'a modifié et quand `[déclaré]` (Cadrage d'agf-studio, décision 3).
 - Montrer le journal des décisions : les entrées de `product-delivery/history/` ; si la façon dont la méthode construit cet historique s'y prête mal, un gap est ouvert dans l'inbox de l'umbrella, pas contourné dans le produit `[déclaré]` (même source, décision 3).
 - Montrer les repositories liés au produit `[déclaré]` (même source).
-- Les espaces : les créer, y donner accès, et y porter la personnalisation de la méthode `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-- Discuter avec les agents de la méthode, le super agent en tête, dès le début, y compris à côté d'un artefact ; les agents écrivent les artefacts de l'espace `[déclaré]` (même source).
-- Mesurer l'usage : l'adoption (espaces, connexions), l'usage des fonctions, les irritants, et une analyse fine des conversations avec les agents `[déclaré]` (même source).
+- Les espaces : les créer, y donner accès, y porter la personnalisation de la méthode, et guider l'équipe par la progression de l'espace, qui suit l'ordre conseillé par la méthode sans rien bloquer `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-administration#d6`).
+- Discuter avec le super agent dès le début, y compris à côté d'un artefact ; il porte la voix des autres agents de la méthode et écrit les artefacts de l'espace, que l'utilisateur relit et valide d'un « OK » `[déclaré]` (même source ; `prd#d34`, `cap-super-agent#d4`).
+- Mesurer l'usage : d'abord `kpi-001` seul, calculé sur les conversations ; puis l'adoption (espaces, connexions), l'usage des fonctions, les irritants et une analyse fine des conversations `[déclaré]` (même source ; `cap-mesure-usage#d2`).
+
+**Deux tranches** (`prd#d32`). La tranche locale : un seul espace, celui d'agf-studio, sur le poste, sans connexion, l'équipe pour utilisateurs ; on y lit le vault et on y fait écrire le super agent, avec relecture et « OK ». La tranche partagée : le serveur, la connexion et l'habilitation, l'administration des jetons, le chiffrement, la mesure d'usage complète, le journal des décisions, les graphes, le setup guidé et les invitations.
 
 **Hors périmètre**
 
@@ -72,7 +75,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 ## Décisions
 
-_11 décisions remplacées, voir l'historique._
+_13 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -88,10 +91,6 @@ _11 décisions remplacées, voir l'historique._
   - Alternatives écartées : agf-trame et agf-atlas, les deux autres finalistes du brainstorming.
   - Remplace : prd#d3
   - Décidé par : exécution headless
-- **d11** · 2026-10-20 · Toute la livraison est retirée du vault : les dossiers des features et de leurs stories sont supprimés, ainsi que les contrats OpenAPI de la dernière feature ; les requirements ne sont plus rangés dans aucune feature et gardent leur statut ; les opportunities restent inchangées. La livraison reprendra une fois la connaissance produit terminée.
-  - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : finir la connaissance produit avant toute livraison, et supprimer les fichiers plutôt que de les passer en dropped, par exception à la règle de la méthode. La décision remplacée disait qu'aucun fichier n'était supprimé.
-  - Remplace : prd#d10
-  - Décidé par : product owner d'agf-studio
 - **d12** · 2026-10-20 · agf-studio devient la plateforme où les product owners et les business analysts travaillent avec agf-method, dimension agentique comprise dès le début : ils se connectent à un espace qui porte les agents, les skills, leur personnalisation, la connaissance produit, la livraison et les liens vers les sources externes ; VS Code disparaît pour ces deux rôles ; la discussion avec les agents n'est plus différée.
   - Raison : Déclaration du product owner d'agf-studio [déclaré] (2026-10-20) : la méthode s'utilise aujourd'hui dans VS Code, ce qui est lourd et difficile à gérer parce que chacun a sa configuration ; la plateforme doit simplifier cela. La décision remplacée mettait la discussion avec le super agent hors de la première feature.
   - Alternatives écartées : Garder agf-studio comme simple vue en lecture du vault, avec la discussion plus tard : écarté, car cela ne règle pas le problème de configuration dans VS Code.
@@ -151,6 +150,19 @@ _11 décisions remplacées, voir l'historique._
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q17. Points de vigilance : le texte des conversations peut contenir des données personnelles ou sensibles, que la pseudonymisation de l'utilisateur ne retire pas ; la branche d'une conversation et ses commits portent l'identité de l'utilisateur (prd#d30), ce qui permet de lever la pseudonymisation ; la règle d'agf-method qui interdit de journaliser le texte de l'utilisateur vise la télémétrie de la méthode, pas ce produit.
   - Alternatives écartées : Ne garder que des métadonnées (durée, agent, skill, artefacts touchés, issue) : écarté, l'analyse fine demande le contenu.
   - Décidé par : product owner d'agf-studio
+- **d32** · 2026-10-20 · Le produit se livre en deux tranches : d'abord la tranche locale, un seul espace (celui d'agf-studio, prd#d16) sur le poste, sans connexion, l'équipe pour utilisateurs, où l'on lit le vault et où l'on fait écrire le super agent avec relecture et « OK » ; puis la tranche partagée sur serveur : connexion GitHub et habilitation, administration des jetons GitLab, chiffrement, mesure d'usage complète, journal des décisions, graphes, setup guidé, invitations. Les décisions prd#d21, prd#d25, prd#d28 à prd#d31 et les capabilities restent ; chacune dit à quelle tranche elle appartient.
+  - Raison : Revue du MVP par le coordinateur, acceptée par le product owner d'agf-studio [déclaré] (2026-10-20) : le premier utilisateur de kpi-001 est l'équipe sur son propre vault, et la délégation GitLab par utilisateur attend déjà que l'outil s'ouvre au-delà du premier cercle (prd#d30) ; la connexion, l'habilitation et l'hébergement ne sont donc pas sur le chemin du premier utilisateur.
+  - Alternatives écartées : Livrer la plateforme d'un bloc, connexion et serveur compris : écarté, trop long avant un premier utilisateur et dépendant d'équipes externes (sécurité, ABD, AWS).
+  - Décidé par : product owner d'agf-studio
+- **d34** · 2026-10-20 · L'utilisateur ne discute qu'avec le super agent, qui prend la voix des autres agents de la méthode (PM, Business Analyst, Architect, UX Designer) selon la demande et exécute leurs skills ; agf-studio n'a pas de sélecteur d'agent.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-10-20), en réponse à la question du changement d'agent dans une conversation. Écart avec la méthode, où le Supervisor n'écrit aucun artefact et oriente l'utilisateur vers l'agent qu'il choisit (agf-method/help/agents.md) : la configuration de l'espace le porte (architecture), et un feedback est donné à agf-method.
+  - Alternatives écartées : Un sélecteur d'agent comme dans VS Code : écarté, c'est ce que les utilisateurs trouvent lourd. Un super agent qui passe la main à un autre agent dans la même conversation : écarté, la voix suffit.
+  - Décidé par : product owner d'agf-studio
+- **d35** · 2026-10-20 · La livraison reprend maintenant, avec une première feature de la tranche locale ; les dossiers de features supprimés le 2026-10-20 (cinq features, leurs stories et leurs contrats) ne sont pas restaurés, et les requirements gardent leur statut.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-10-20) : il veut essayer une autre approche du découpage et du build de cette application, et la connaissance produit a aujourd'hui au moins un artefact de chaque type (jrn-012#d1), ce qui lève la condition posée par la décision remplacée ; la méthode elle-même demande de ne pas tout documenter avant de commencer (agf-method/help/progressive-documentation.md). Cette entrée remplace prd#d33, dont le texte citait l'identifiant d'une feature supprimée, lu comme un lien cassé par check.py.
+  - Alternatives écartées : Restaurer l'ancienne feature de lecture et ses stories depuis git : écarté par le product owner.
+  - Remplace : prd#d33
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -166,6 +178,11 @@ _11 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q22** · 2026-10-20 · open · Combien de temps les conversations gardées pour l'analyse (prd#d31) sont-elles conservées, qui peut les lire, et que disent les contraintes de l'entreprise sur les données personnelles et la sécurité pour ce stockage ? La pseudonymisation se lève en rapprochant une conversation des commits de sa branche, qui portent l'identité de l'utilisateur (prd#d30).
   - Posée par : product owner d'agf-studio
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q23** · 2026-10-20 · open · Quelle cible chiffrée et quelle date pour kpi-001 ? La tranche locale vise l'équipe d'agf-studio au complet chaque semaine, la tranche partagée un premier trigramme pilote [hypothèse] ; sans cible ni date, rien ne dit quand le MVP a réussi.
+  - Posée par : coordinateur
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
