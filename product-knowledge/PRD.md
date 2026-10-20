@@ -131,6 +131,13 @@ _8 décisions remplacées, voir l'historique._
 - **d23** · 2026-10-20 · Passage au statut active confirmé : Aucun texte à remplacer ni étiquette `[HYPOTHÈSE]` ne reste non résolu : chacun est confirmé, ou déplacé dans `## Questions ouvertes` avec un responsable. ; L'objectif, les utilisateurs et le périmètre inclus et exclu sont renseignés, et la checklist est validée.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d24** · 2026-10-20 · Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code ; ce qui est écrit part sur une branche de travail avec une merge request, jamais directement sur la branche principale, et nomme l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
+  - Raison : Choix du product owner d'agf-studio [déclaré] (2026-10-20) pour ne pas porter toute la sécurité d'une délégation par utilisateur dès le MVP : un seul secret GitLab par espace, aucun jeton utilisateur durable. Les comptes GitHub de l'entreprise sont des comptes gérés, connectés par le SSO [déclaré] (le product owner saisit son matricule sur GitHub) ; le Copilot SDK facture l'usage à l'abonnement de chaque utilisateur [document] (docs.github.com, Copilot SDK, GitHub OAuth). Ce que l'architecture doit prouver est porté par architecture#q24 et la question d'identité de l'architecture.
+  - Alternatives écartées : Délégation GitLab par utilisateur dès le MVP (commits à la vraie identité, mais deux jetons par utilisateur à protéger) : reportée. Un seul compte Copilot partagé : écarté, ce serait partager une licence. MVP local sans serveur : écarté par le product owner.
+  - Décidé par : product owner d'agf-studio
+- **d25** · 2026-10-20 · Un trigramme correspond à un produit, donc à un espace et à un vault ; l'espace d'un trigramme est ouvert par son tech lead, qui génère dans GitLab les deux jetons de l'espace et les saisit dans un écran d'administration d'agf-studio, jamais dans une discussion avec un agent.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à la partie « qui crée un espace » et « un espace pour un vault » de prd#q18 ; qui peut entrer dans l'espace reste ouvert (nouvelle question).
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -154,8 +161,8 @@ _8 décisions remplacées, voir l'historique._
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q18** · 2026-10-20 · open · Qui crée un espace et y donne accès, et un espace correspond-il toujours à un seul vault ? Aucun rôle d'administration n'est listé parmi les utilisateurs.
-  - Posée par : revue critique
+- **q20** · 2026-10-20 · open · Parmi les personnes connectées avec leur compte GitHub d'entreprise, qui peut entrer dans l'espace d'un trigramme : une liste tenue par son tech lead, un groupe de l'annuaire, une équipe GitHub, ou l'accès au repository du vault dans GitLab ?
+  - Posée par : product owner d'agf-studio
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20

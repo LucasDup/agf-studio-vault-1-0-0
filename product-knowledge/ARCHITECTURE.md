@@ -639,3 +639,8 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q25** · 2026-10-20 · open · Comment l'architecture tient-elle l'identité du MVP sur serveur (prd#d24) ? À fixer et à prouver : (1) la connexion « Se connecter avec GitHub » (comptes gérés, SSO de l'entreprise) respecte ck:7-securite#7-6-oidc-oauth2 (Authorization Code avec PKCE) ou demande une exception ; (2) l'application OAuth est autorisée par l'organisation GitHub de l'entreprise, et les IP de sortie d'EKS par ses restrictions d'IP ; (3) agf-studio vérifie que l'utilisateur appartient à l'organisation GitHub de l'entreprise ; (4) le jeton GitHub n'est gardé qu'en mémoire le temps de la session ; (5) les deux jetons GitLab de l'espace (lecture et écriture sur le vault, lecture seule sur le code) sont rangés dans un gestionnaire de secrets, leur expiration est signalée au tech lead avant l'échéance, et ils sont supprimés à la fermeture de l'espace ; (6) chaque commit et chaque merge request du bot GitLab nomme l'utilisateur qui l'a demandé ; (7) chaque session d'agent ne reçoit que les jetons de son utilisateur et de son espace. La délégation GitLab par utilisateur est l'étape suivante.
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20

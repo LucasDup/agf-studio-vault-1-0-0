@@ -74,6 +74,13 @@ Agent d'accueil de la méthode, le Supervisor, avec lequel un utilisateur discut
 
 - **À éviter :** assistant, chatbot
 
+### Trigramme
+
+Code de trois lettres qui désigne un produit dans l'entreprise.
+Dans agf-studio, un trigramme a un espace, un vault et un tech lead qui ouvre cet espace.
+
+- **Voir aussi :** Espace (ce que le trigramme ouvre dans agf-studio)
+
 ## Décisions
 
 - **d1** · 2026-10-20 · Les termes de l'ancienne direction (Admin, Approbation, Auditeur, Demande de modification, Export forensique, Journal d'approbations, Lecteur, Projet, Revue de gouvernance, Scénario d'acceptation réglementaire, Séparation des tâches, Statut de validation, Type d'approbation, Validateur, Validation à quatre yeux) sont retirés, et les termes d'agf-studio sont ajoutés.

@@ -182,3 +182,12 @@ Origine : prd · dropped
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Doublon : le choix du harnais existant à réutiliser est une question d'architecture, portée par architecture#q24 avec la piste du Copilot SDK.
+
+Origine : prd · answered
+- **q18** · 2026-10-20 · answered · Qui crée un espace et y donne accès, et un espace correspond-il toujours à un seul vault ? Aucun rôle d'administration n'est listé parmi les utilisateurs.
+  - Posée par : revue critique
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : prd#d25
+  - Texte de la réponse : Un trigramme correspond à un produit, donc à un espace et à un vault ; l'espace d'un trigramme est ouvert par son tech lead, qui génère dans GitLab les deux jetons de l'espace et les saisit dans un écran d'administration d'agf-studio, jamais dans une discussion avec un agent.
