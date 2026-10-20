@@ -24,7 +24,7 @@ La journey réussit quand le product owner lit, pour chaque repository lié, son
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
 | s1 | Ouvre l'application | Les vaults configurés sont proposés par leur nom | cap-acces, req-028#ac1 |
-| s2 | Choisit le vault de son produit | Le vault s'ouvre sur la liste de ses artefacts | req-028#ac2 |
+| s2 | Choisit le vault de son produit | Le vault s'ouvre sur son aperçu, avec la liste de ses artefacts dessous | req-028#ac2, req-030#ac1 |
 | **s3** | **Ouvre l'affichage des repositories** | **Chaque repository lié est listé avec son nom, son remote et sa branche** | **req-027#ac1** |
 
 ## Moment clé

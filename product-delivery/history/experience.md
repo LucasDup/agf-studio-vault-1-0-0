@@ -115,3 +115,23 @@ Origine : experience · dropped
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Les écrans Mes projets, Cockpit forensique et Provisioning, et le filtre de statut « En revue » de la liste, sont ceux de l'ancienne direction ; les états de chargement, vide et erreur d'agf-studio sont dans le tableau « États » et leurs lacunes dans une nouvelle question.
+
+Origine : experience · corrected
+- **q15** · 2026-10-20 · open · Quels requirements décrivent les comportements que l'experience pose sans en avoir : l'aperçu du vault (comptes par type et par statut, sans requirement), l'écran sans vault configuré, la lecture de l'historique d'un fichier qui échoue, et le chargement ou l'échec de lecture d'un écran ? Ce sont des constats pour agf-capability ; l'experience ne les invente pas, ses états st2, st14 et st19 les marquent non décrits.
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
+
+Origine : experience · answered
+- **q17** · 2026-10-20 · answered · Quels statuts comptent pour « ce qui est en cours » et pour « ce qui est prévu » dans l'aperçu du vault ? Le cadrage parle de ce qui existe, de ce qui est en cours et de ce qui est prévu [déclaré] sans lier ces mots aux statuts de la méthode ; les familles de pastilles du design (cp1) sont une hypothèse de rangement, non une définition de ces trois mots.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : experience#d2
+  - Texte de la réponse : Les statuts de l'aperçu du vault sont regroupés comme dans req-030 : en cours = in-progress, exploring, ready, validated ; prévu = draft, proposed, new ; en vigueur = active, done. C'est une [hypothèse] que le product owner confirme ; les autres statuts sont comptés par statut sans groupe.
+
+Origine : experience · corrected
+- **q23** · 2026-10-20 · open · Quelle alternative en texte pour les graphes local et global (liste des voisins, résumé lu par le lecteur d'écran, parcours au clavier de nœud en nœud) ? L'experience pose les listes de liens de sc5 comme version en texte du graphe local [hypothèse] ; le graphe global, de plus de cent nœuds, n'a pas de version en texte, hors la liste des artefacts de sc3.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non

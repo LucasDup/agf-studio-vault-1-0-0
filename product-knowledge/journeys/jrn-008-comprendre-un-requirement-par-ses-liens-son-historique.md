@@ -17,8 +17,8 @@ Il a déjà ouvert le vault de son produit et sait où est le requirement `[hypo
 
 ## Objectif
 
-Partir de la page du requirement et arriver à une explication : ses liens dans les deux sens, la suite de ses modifications avec leur auteur et leur date, le changement de texte entre deux versions, et les décisions qui le concernent.
-La journey réussit quand le business analyst peut dire pourquoi le requirement a sa forme actuelle sans ouvrir git ni un fichier markdown.
+Partir de la page du requirement et arriver à une explication : ses liens dans les deux sens, la suite de ses modifications avec leur auteur et leur date, le changement de texte entre deux versions, et, dans le journal des décisions, les entrées qui le concernent.
+La journey réussit quand le business analyst peut dire pourquoi le requirement a sa forme actuelle sans ouvrir git ni un fichier markdown ; le journal liste toutes les entrées du vault, et il retrouve celles du requirement par l'artefact d'origine de chaque entrée, ce qui lui demande de parcourir la liste (`jrn-008#q1`).
 
 ## Étapes
 
@@ -30,12 +30,12 @@ La journey réussit quand le business analyst peut dire pourquoi le requirement 
 | s4 | Lit les liens entrants | Les artefacts qui citent le requirement sont listés, chacun avec son ID, son titre et son statut | req-021#ac1 |
 | s5 | Ouvre l'historique du requirement | La liste des modifications s'affiche, de la plus récente à la plus ancienne, avec la date et l'auteur de chacune | req-024#ac1 |
 | s6 | Choisit deux versions dans l'historique | Le diff en ligne s'affiche : les passages retirés et ajoutés se voient dans le texte, sans syntaxe technique | req-025#ac1, req-025#ac2 |
-| **s7** | **Ouvre le journal des décisions** | **Les décisions remplacées et les questions closes s'affichent, du plus récent au plus ancien, avec leur date, leur texte, le rôle qui les a écrites et la décision qu'elles remplacent** | **req-026#ac1, req-026#ac2, req-026#ac3** |
+| **s7** | **Passe de l'historique au journal des décisions** | **Les décisions et les questions du vault s'affichent, du plus récent au plus ancien, chacune avec l'artefact dont elle vient, sa date, son texte, le rôle qui l'a écrite, son état ou sa raison, et la décision qu'elle remplace** | **req-026#ac1, req-026#ac2, req-026#ac3, req-026#ac5** |
 
 ## Moment clé
 
-C'est s7 : le business analyst lit, à côté du diff de s6, ce qui a été décidé, quand, pourquoi et par quel rôle, et ce que cette décision remplace.
-Il comprend alors pourquoi le requirement dit ce qu'il dit, ce que l'historique git seul ne lui apprend pas.
+C'est s7 : le business analyst quitte l'historique du requirement (un écran) pour le journal des décisions (un autre écran), où il retrouve, parmi toutes les entrées du vault, celles dont l'artefact d'origine est le requirement.
+Il lit alors ce qui a été décidé, quand, par quel rôle, et ce que cette décision remplace ; c'est ce que l'historique des modifications seul ne lui apprend pas, mais il doit parcourir la liste tant que le journal n'a pas de filtre.
 
 ## Variantes et échecs
 

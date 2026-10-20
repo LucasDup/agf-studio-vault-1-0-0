@@ -55,3 +55,9 @@ Origine : design · corrected
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
+
+Origine : design · corrected
+- **q10** · 2026-10-20 · open · Les six familles de pastilles (À venir, Prêt, Actif, Bloqué, Terminé, Retiré) distinguent-elles assez les 14 statuts ? Faut-il distinguer « Prêt » de « Actif » d'un coup d'œil, in-progress peut-il prendre photon (le design system le range sous « en bonne voie »), et quel rang pour promoted, statut calculé d'une opportunity que resolve.py ne liste pas ? Le rangement vient d'une analyse de la coordination, pas d'une source du design system [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non

@@ -25,7 +25,7 @@ La journey réussit quand le product owner a lu la feature et en a ouvert un art
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
 | s1 | Ouvre l'application | Les vaults configurés sont proposés par leur nom | cap-acces, req-028#ac1 |
-| s2 | Choisit le vault de son produit | La liste des artefacts du vault s'affiche, chaque ligne montrant le type, le titre et la pastille de statut | req-028#ac2, req-015#ac1 |
+| s2 | Choisit le vault de son produit | Le vault s'ouvre sur son aperçu, et la liste des artefacts s'affiche dessous, chaque ligne montrant le type, le titre, la pastille de statut et le chemin du fichier source | req-028#ac2, req-030#ac1, req-015#ac1, req-019#ac1 |
 | s3 | Repère une feature dans la liste et la choisit | La page de la feature s'affiche avec son titre et son type | req-016#ac1 |
 | s4 | Lit le haut de la page | Le statut est une pastille, le type et les ID liés sont des tags, et aucun YAML n'est visible | req-017#ac1, req-017#ac2 |
 | s5 | Lit le corps de la feature | Le texte de la feature est rendu, et le chemin de son fichier source est indiqué | req-018, req-019 |
@@ -41,7 +41,7 @@ Les liens ne sont écrits que du côté qui dépend : sans calcul des liens entr
 
 - **s2 · Le vault choisi ne s'ouvre pas** : le système dit quel vault ne s'ouvre pas et n'affiche aucun artefact d'un autre vault ; le product owner choisit un autre vault ou prévient la personne qui configure les vaults (`cap-administration#q4`). Requirements : req-028#ac3.
 - **s2 · Le vault ne contient aucun artefact** : la liste est vide et un message le dit ; la journey s'arrête là. Requirements : req-015#ac3.
-- **s3 · L'artefact demandé n'existe pas** : à l'ouverture d'une adresse qui ne correspond à aucun artefact, le système indique qu'aucun artefact ne porte cet identifiant, sans page vide ; le product owner revient à la liste. Requirements : req-016#ac2.
+- **s3 · L'artefact choisi n'existe plus dans le vault** : le système indique qu'aucun artefact ne correspond au titre choisi, sans page vide ; le product owner revient à la liste. Requirements : req-016#ac2.
 - **s6 · Aucun artefact ne cite la feature** : la page dit qu'aucun artefact ne pointe vers elle ; le product owner garde la lecture de la feature seule. Requirements : req-021#ac3.
 - **s6 · Un lien de la feature pointe vers un ID absent** : l'ID apparaît marqué comme introuvable à côté des liens qui se résolvent ; le product owner lit les autres liens. Requirements : req-020#ac3.
 - **s7 · Variante** : le product owner choisit un requirement dans la liste des liens plutôt que dans le graphe ; la liste ne dit pas qu'un lien s'ouvre en un geste (`jrn-007#q1`). Requirements : req-020, req-021.

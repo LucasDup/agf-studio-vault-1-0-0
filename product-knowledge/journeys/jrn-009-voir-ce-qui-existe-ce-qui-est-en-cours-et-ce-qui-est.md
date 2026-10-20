@@ -23,8 +23,8 @@ La journey réussit quand le product owner a une idée de l'état du produit et 
 
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
-| s1 | Ouvre l'application et choisit le vault de son produit | Le vault s'ouvre sur son aperçu et sur la liste de ses artefacts | cap-acces, req-028#ac1, req-028#ac2 |
-| **s2** | **Lit l'aperçu du vault** | **Les artefacts sont comptés par type et par statut : ce qui existe, ce qui est en cours, ce qui est prévu** | **cap-navigation** |
+| s1 | Ouvre l'application et choisit le vault de son produit | Le vault s'ouvre sur son aperçu, avec la liste de ses artefacts dessous | cap-acces, req-028#ac1, req-028#ac2 |
+| **s2** | **Lit l'aperçu du vault** | **Les artefacts sont comptés par type et par statut, regroupés en cours, prévu et en vigueur : ce qui existe, ce qui est en cours, ce qui est prévu** | **req-030#ac1, req-030#ac4** |
 | s3 | Parcourt la liste des artefacts | Chaque ligne montre son type, son titre et sa pastille de statut, et deux statuts différents ont deux couleurs différentes | req-015#ac1, req-017#ac3, req-017#ac4 |
 | s4 | Demande le graphe global | Un point par artefact et un trait par lien s'affichent | req-023#ac1 |
 | s5 | Repère les points sans trait | Les artefacts sans lien apparaissent comme des points isolés | req-023#ac2 |
@@ -33,14 +33,14 @@ La journey réussit quand le product owner a une idée de l'état du produit et 
 ## Moment clé
 
 C'est s2 : le product owner voit d'un coup, par type et par statut, ce qui existe, ce qui est en cours et ce qui est prévu.
-Aucun requirement n'écrit encore cet aperçu : la capability `cap-navigation` le porte dans sa frontière, et l'écrire est un travail d'`agf-capability`.
+Le requirement `req-030` écrit cet aperçu ; ses groupes en cours, prévu et en vigueur sont une `[hypothèse]` que le product owner confirme.
 
 ## Variantes et échecs
 
 - **s1 · Le vault choisi ne s'ouvre pas** : le système dit quel vault ne s'ouvre pas, sans afficher les artefacts d'un autre vault ; le product owner choisit un autre vault. Requirements : req-028#ac3.
-- **s1 · Le vault ne contient aucun artefact** : la liste est vide et un message le dit ; l'aperçu et le graphe n'ont rien à montrer. Requirements : req-015#ac3.
+- **s1 · Le vault ne contient aucun artefact** : l'aperçu dit que le vault est vide, sans compte, la liste est vide et un message le dit ; le graphe n'a rien à montrer. Requirements : req-030#ac3, req-015#ac3, req-023#ac6.
 - **s5 · Les artefacts d'un vault n'ont aucun lien** : le graphe montre des points isolés et aucun trait ; le product owner passe à s6 ou retourne à la liste. Requirements : req-023#ac2.
-- **s4 · Un lien pointe vers un ID absent du vault** : le comportement du graphe n'est écrit nulle part (`jrn-009#q1`) ; la journey continue avec les autres liens.
+- **s4 · Un lien pointe vers un ID absent du vault** : le graphe montre un point marqué introuvable, relié à l'artefact qui cite l'ID, ce que `jrn-009#q1` demande de confirmer ; la journey continue avec les autres liens. Requirements : req-023#ac4.
 
 ## Questions ouvertes
 

@@ -29,13 +29,13 @@ Un statut n'est jamais jaune : `sun` et `sun-tint` ne portent aucun statut.
 | `background` | héritée (#ffffff) | Fond de la page et des pastilles « À venir » | Un panneau, qui prend `surface` |
 | `surface` | héritée (#f5f3ed) | Panneaux, tuiles, en-têtes de table, blocs de code, pastilles « Prêt », « Terminé » et « Retiré » | Le fond de la page |
 | `ink` | héritée (#4b3c3c) | Tout le texte, les traits du graphe, l'icône ✓ | Un statut en bonne santé ou en retard `[hypothèse]` |
-| `ink-muted` | héritée (#6e6a5f) | Texte secondaire : légendes, sources, auteurs, dates | Un texte plus clair que lui (règle du design system) |
+| `ink-muted` | héritée (#6e6a5f) | Texte secondaire : légendes, sources, auteurs, dates | Un texte plus clair que lui (règle du design system) ; un texte sur `navy-tint` (4,2:1) |
 | `line` | héritée (#e3dfd5) | Filets de séparation, contours de carte, anneau de la pastille « À venir » | Une bordure qui porte un sens : c'est `line-strong` |
-| `line-strong` | héritée (#8c857a) | Bordures qui portent un sens : anneau creux « À venir », point « Retiré », contour d'un champ | Un filet décoratif |
+| `line-strong` | héritée (#8c857a) | Bordures qui portent un sens : anneau creux « À venir », point « Retiré », contour d'un champ, anneau en pointillé d'un lien introuvable `[hypothèse]` | Un filet décoratif |
 | `navy` | héritée (#1d418a) | Liens, anneau de focus, point des pastilles « Prêt » et « Actif » | Un statut de santé `[hypothèse]` |
 | `navy-tint` | héritée (#dfe4ef) | Fond de la pastille « Actif », fond d'un passage ajouté dans le diff en ligne | Un état d'alerte |
-| `red` | héritée (#af282c) | Seul le statut `blocked` et un lien introuvable | Un passage retiré du diff en ligne (retirer n'est pas un défaut) |
-| `red-tint` | héritée (#f4e1e1) | Fond de la pastille « Bloqué » et d'un lien introuvable | Tout statut autre que `blocked` |
+| `red` | héritée (#af282c) | Seul le statut `blocked`, comme dans le design system | Un lien introuvable (traitement neutre, cp2), un passage retiré du diff en ligne (retirer n'est pas un défaut) |
+| `red-tint` | héritée (#f4e1e1) | Fond de la pastille « Bloqué » | Tout statut autre que `blocked`, un lien introuvable |
 | `sun` | héritée (#ffcd00) | Fond du bouton principal, s'il en existe un (`experience#q21`) | Du texte, un trait fin, un statut, une tuile |
 | `sun-tint` | héritée (#fff2bf) | Surlignage de la ligne ou du nœud de l'artefact lu `[hypothèse]` | Un statut |
 
@@ -43,10 +43,10 @@ Un statut n'est jamais jaune : `sun` et `sun-tint` ne portent aucun statut.
 - `ink` sur `surface` : contraste visé 9,4:1, annoncé par le design system.
 - `ink-muted` sur `background` : contraste visé 5,4:1 ; sur `surface` 4,9:1, annoncés par le design system.
 - `navy` sur `background` : contraste visé 9,7:1, annoncé par le design system.
-- `red` sur `background` : contraste visé 6,6:1, annoncé par le design system ; sur `red-tint`, 4,5:1 visé, ratio non donné par le design system.
-- `ink` sur `navy-tint` : 4,5:1 visé, ratio non donné par le design system, qui dit seulement que `ink` s'y lit.
+- `red` sur `background` : contraste visé 6,6:1, annoncé par le design system ; sur `red-tint`, 5,3:1, calculé à partir des valeurs du design system `[hypothèse]`.
+- `ink` sur `navy-tint` : 8,2:1, calculé à partir des valeurs du design system `[hypothèse]` ; `ink-muted` n'est jamais posé sur `navy-tint` (4,2:1, sous 4,5:1).
 - `ink` sur `sun` : 7,0:1, annoncé par le design system.
-- `ink` sur `sun-tint` : 4,5:1 visé, ratio non donné par le design system ; `ink-muted` n'est pas posé sur `sun-tint`.
+- `ink` sur `sun-tint` : 9,3:1, calculé à partir des valeurs du design system `[hypothèse]` ; `ink-muted` n'est pas posé sur `sun-tint`.
 
 ## Typographie
 
@@ -107,28 +107,35 @@ Le design system donne `radius-sm` aux badges dans son tableau de rayons et `rad
 
 ## Composants
 
-Repris du socle sans changement : bouton secondaire (`.af-btn`, hauteur 36 px, bordure `line-strong`, focus `focus` en `navy`) ; tuile d'indicateur (KpiTile) pour le compte d'un type dans l'aperçu, sur `surface`, avec `kpi-value` ; icônes en traits de 1,5 px (famille proche de Lucide, 16, 20 ou 24 px, en `ink` ou `ink-muted`, jamais pleines, jamais d'émoji) `[document]` (même copie, section Iconography).
+Repris du socle sans changement : bouton secondaire (`.af-btn`, hauteur 36 px, bordure `line-strong`, focus `focus` en `navy`) ; tuile d'indicateur (KpiTile) pour le compte d'un groupe de statuts dans l'aperçu, sur `surface`, avec `kpi-value` (une tuile par groupe : en cours, prévu, en vigueur, voir cp15) ; icônes en traits de 1,5 px (famille proche de Lucide, 16, 20 ou 24 px, en `ink` ou `ink-muted`, jamais pleines, jamais d'émoji) `[document]` (même copie, section Iconography).
 Non employés : le nœud d'architecture (ArchNode), dont les six genres ne correspondent pas aux types d'artefacts, la ligne de flux (StreamRow) avec sa barre de progression, le style de graphique (ChartStyle), car aucun graphique de données n'est prévu.
 La bibliothèque de composants du front est une décision de l'Architect (`design#q19`) ; les composants ci-dessous sont décrits par leurs tokens, non par leur bibliothèque.
 
 | ID | Composant | Anatomie et tokens | États visuels |
 |---|---|---|---|
-| cp1 | Pastille de statut | Pastille du design system (StatusBadge) : `label` en capitales, `radius-full`, point ou marque, remplissage `space-xs` ; le texte est la valeur du statut telle que la méthode l'écrit (`in-progress`) `[hypothèse]` (`design#q9`). Les 14 statuts de la méthode se rangent dans six familles, ci-dessous | Une famille par couleur ; normale ; une pastille est toujours accompagnée de son mot |
-| cp2 | Tag de frontmatter | `label` en capitales, `radius-sm`, fond `surface`, contour `line`, remplissage `space-xs` ; un ID s'écrit en `code` ; un champ de lien donne un tag par ID `[hypothèse]` | Normal ; focus au clavier (anneau `focus`) si le tag est un lien vers l'artefact ; ID introuvable : fond `red-tint`, texte `red`, mot « introuvable » |
-| cp3 | Ligne d'artefact | Ligne séparée par un filet `line` : type en `label`, titre en `body-strong`, ID en `code`, pastille cp1 à droite ; sans barre de progression | Normale ; survol et focus : fond `surface` ; ligne de l'artefact lu : fond `sun-tint` `[hypothèse]` |
-| cp4 | Panneau latéral | Fond `surface`, `radius-md`, filet `hairline` `line`, remplissage `space-md`, titre en `h2` ; il porte la liste des liens et le graphe local | Ouvert ; la largeur et le repli ne sont pas fixés (`design#q16`) |
-| cp5 | Nœud et lien du graphe | Nœud : contour `stroke` en `line-strong`, fond `surface`, `radius-sm`, type en `label` (sans couleur par type, `design#q11`), ID en `code` ; lien : trait `stroke` en `ink`, flèche dans le sens du lien ; aucun trait pointillé `[hypothèse]` (`design#q12`) | Normal ; survol et focus : contour `ink` et anneau `focus` ; nœud de l'artefact lu : fond `sun-tint` ; nœud introuvable : contour `red` |
+| cp1 | Pastille de statut | Pastille du design system (StatusBadge) : `label` en capitales, `radius-full`, point ou marque, remplissage `space-xs` ; le texte est la valeur du statut telle que la méthode l'écrit (`in-progress`) `[hypothèse]` (`design#q9`). Les 14 statuts de la méthode se rangent dans six familles, ci-dessous | Un seul état : normale, en lecture seule, sans survol ni focus |
+| cp2 | Tag de frontmatter | `label` en capitales, `radius-sm`, fond `surface`, contour `line`, remplissage `space-xs` ; le type s'écrit en `label`, un ID en `code` ; les champs de lien ne sont pas rendus en tags : ils sont dans la liste des liens (`req-017#ac2`, cp13) ; si un ID peut ouvrir l'artefact, voir `experience#q26` | Normal ; focus au clavier (anneau `focus`) si le tag ouvre un artefact (`experience#q26`) |
+| cp3 | Ligne d'artefact | Ligne séparée par un filet `line`, remplissage vertical `space-sm` et horizontal `space-md` : type en `label` (`ink-muted`), titre en `body-strong` (`ink`), ID en `code` (`ink`), pastille cp1 à droite ; sous le titre, le chemin du fichier source en `code` et `ink-muted` (`req-019#ac1`) ; écart de `space-sm` entre les éléments ; sans barre de progression | Normale ; survol et focus : fond `surface` ; ligne de l'artefact lu : fond `sun-tint` `[hypothèse]` |
+| cp4 | Panneau latéral | Fond `surface`, `radius-md`, filet `hairline` `line`, remplissage `space-md`, titre en `h2` ; il porte la liste des liens (cp13) puis le graphe local, séparés par `space-md` ; une phrase d'absence de lien en `body` et `ink-muted` | Ouvert, seul état défini ; replié et fenêtre étroite non définis (`design#q16`) ; liste sans lien : la phrase d'absence à la place de la liste |
+| cp5 | Nœud et lien du graphe | Nœud : contour `stroke` en `line-strong`, fond `surface`, `radius-sm`, type en `label` (sans couleur par type, `design#q11`), ID en `code` ; lien : trait `stroke` en `ink`, flèche dans le sens du lien ; aucun trait pointillé `[hypothèse]` (`design#q12`) | Normal ; survol et focus : contour `ink` et anneau `focus` ; nœud de l'artefact lu : fond `sun-tint` ; nœud introuvable : anneau en pointillé `line-strong`, fond `background` et mot « introuvable » `[hypothèse]` |
 | cp6 | Diff en ligne | Dans le texte de l'artefact : passage ajouté sur fond `navy-tint`, passage retiré en `ink-muted` barré sur fond `surface` ; aucun `+` ni `-` en début de ligne (`req-025#ac2`) `[hypothèse]` (`design#q13`) | Ajouté ; retiré ; inchangé (texte normal) |
-| cp7 | Frise des modifications et des décisions | Filet vertical `line`, un point `radius-full` par entrée, date en `label`, texte en `body`, rôle ou auteur en `ink-muted`, type d'entrée (décision, question) en tag cp2 | Normale ; focus d'une entrée ; entrée remplacée : texte en `ink-muted` et mention de la décision qui la remplace |
-| cp8 | Message d'état | Panneau `surface`, `radius-md`, titre en `h2`, phrase en `body`, icône de 20 px en `ink-muted` ; sans illustration (`design#q17`) `[hypothèse]` | Un seul état par message : vide, introuvable, erreur |
-| cp9 | Rendu du markdown | Colonne de lecture ; `#` en `h1`, `##` en `h2`, paragraphes et listes en `body`, emphase en `body-strong`, code en ligne et ID en `code` sur `surface`, bloc de code en `code` sur `surface` avec `hairline` et `radius-md`, liens en `navy`, citations et titres de niveau 3 et 4 non définis (`design#q14`) `[hypothèse]` | Normal ; lien : survol et focus avec l'anneau `focus` |
-| cp10 | Ligne de repository lié | Ligne séparée par un filet `line` : nom en `body-strong`, remote en `code`, branch en `label` | Normale ; lecture seule, sans action |
+| cp7 | Frise des modifications et des décisions | Filet vertical `line`, un point `radius-full` par entrée (8 px, `line-strong`), entrées séparées par `space-md`, écart de `space-sm` entre le point et le texte ; date en `label` (`ink-muted`), texte en `body` (`ink`), rôle ou auteur en `small` (`ink-muted`), artefact d'origine et type d'entrée (décision, question) en tags cp2 | Normale ; focus d'une entrée (anneau `focus`) ; entrée remplacée : texte en `ink-muted` et mention de la décision qui la remplace |
+| cp8 | Message d'état | Panneau `surface`, `radius-md`, remplissage `space-md`, titre en `h2` (`ink`), phrase en `body` (`ink`), sortie en lien `navy`, icône de 20 px en `ink-muted`, écart `space-sm` ; sans illustration (`design#q17`) `[hypothèse]` | Un seul état par message : chargement (icône et phrase « Chargement… » en `ink-muted`, sans animation définie), vide, introuvable, erreur |
+| cp9 | Rendu du markdown | Colonne de lecture ; `#` en `h1`, `##` en `h2`, paragraphes et listes en `body` (`ink`), emphase en `body-strong`, code en ligne et ID en `code` sur `surface`, bloc de code en `code` sur `surface` avec `hairline` et `radius-md`, liens en `navy` ; `space-md` entre deux blocs et `space-lg` avant un `h2` ; citations et titres de niveau 3 et 4 non définis (`design#q14`) `[hypothèse]` | Normal ; lien : survol et focus avec l'anneau `focus` |
+| cp10 | Ligne de repository lié | Ligne séparée par un filet `line`, remplissage vertical `space-sm` et horizontal `space-md` : nom en `body-strong` (`ink`), remote en `code` (`ink`), branch en `label` (`ink-muted`), écart `space-md` | Normale ; lecture seule, sans action |
+| cp11 | Sélecteur de vault | Liste de lignes séparées par un filet `line`, titre de l'écran en `h1` ; chaque élément : nom du vault en `body-strong` (`ink`), remplissage `space-sm` et `space-md` | Élément normal ; survol et focus : fond `surface` et anneau `focus` ; élément d'un vault qui ne s'ouvre pas : phrase en cp8 au-dessus de la liste, l'élément reste dans la liste |
+| cp12 | Navigation du vault | Bande de liens en `body-strong` (`navy`) au-dessus du contenu, séparée du contenu par un filet `line`, écart `space-md` entre liens ; nom du vault en `label` (`ink-muted`) ; sa forme (en-tête ou barre latérale) n'est pas fixée (`experience#q14`) `[hypothèse]` | Lien normal ; lien de l'écran courant : `ink` et soulignement ; focus : anneau `focus` |
+| cp13 | Ligne de lien | Ligne séparée par un filet `line`, remplissage vertical `space-sm` : ID en `code` (`ink`), titre en `body` (`ink`), pastille cp1 à droite, écart `space-sm` | Normale ; lien introuvable : l'ID en `code` dans un anneau en pointillé `line-strong` suivi du mot « introuvable » en `ink-muted` `[hypothèse]` ; survol et focus selon `experience#q26` |
+| cp14 | Choix de deux versions | Dans la frise cp7, un contrôle par entrée pour la désigner comme version à comparer ; son geste n'est pas fixé (`experience#q18`) ; l'entrée choisie porte un contour `ink` de `hairline` | Non choisie ; choisie ; deux choisies : le diff cp6 s'affiche sous la frise `[hypothèse]` |
+| cp15 | Aperçu du vault | Trois tuiles d'indicateur sur `surface` (en cours, prévu, en vigueur), libellé du groupe en `label`, compte en `kpi-value`, écart `space-md` ; sous elles, par type, une ligne `body-strong` suivie des comptes par statut en `code` (`ink`) ; un compte de plus de 999 s'écrit avec une espace insécable `[hypothèse]` (`req-030`) | Tuile normale ; l'état du contrôle qui liste un statut n'est pas défini (`experience#q27`) |
+| cp16 | Chemin du fichier source | Libellé « Fichier source : » en `small` (`ink-muted`) suivi du chemin en `code` (`ink-muted`) ; sur la page d'un artefact, sous le titre ; dans la liste, sous le titre de la ligne cp3 | Normal ; un chemin long passe à la ligne sans couper un mot `[hypothèse]` |
 
 **Familles de pastilles.** Les statuts de la méthode sont des états de cycle de vie, pas une santé de projet : le design system réserve ses couleurs `status-*` à la santé d'une feuille de route `[document]` (même copie, section Color).
 Seul `blocked` a le même sens que `status-blocked` (« a besoin d'une décision ») et prend `red` ; les autres statuts prennent des fonds neutres `[hypothèse]`.
 Le même mot veut dire des choses proches d'un type à l'autre (`active` : en vigueur pour un requirement, approuvé pour le PRD) : le rangement se fait par mot, avec une note de type.
+Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du design system `[document]` (même copie, section StatusBadge) : « Don't invent extra states or colors » et « Use the same six states everywhere ». Les familles « Prêt », « Actif » et « Retiré » sont des états ajoutés ; l'exception est demandée dans `design#q10`.
 
-| Famille | Statuts de la méthode | Fond | Texte | Marque |
+| Famille `[hypothèse]` | Statuts de la méthode | Fond | Texte | Marque |
 |---|---|---|---|---|
 | À venir | `draft`, `new`, `proposed`, `parked`, `not-measurable` | `background`, anneau `hairline` `line` | `ink-muted` | anneau creux `line-strong` |
 | Prêt | `validated`, `ready` | `surface` | `ink` | point plein `navy` |
@@ -139,7 +146,7 @@ Le même mot veut dire des choses proches d'un type à l'autre (`active` : en vi
 
 - `promoted`, statut d'une opportunity que la méthode calcule sans l'écrire, n'est rangé nulle part : il n'est pas dans les statuts que `resolve.py` donne pour le type (`design#q10`).
 - `in-progress` ne prend pas `photon` : le design system l'emploie pour « en bonne voie », ce qu'un statut de cycle de vie ne dit pas `[hypothèse]` (`design#q10`).
-- « Prêt », « Actif » et « Terminé » ne se distinguent que par le mot, le fond et la marque, jamais par la couleur seule `[hypothèse]`.
+- « Prêt », « Actif » et « Terminé » ne se distinguent que par le mot, le fond et la marque, jamais par la couleur seule ; « Prêt » et « Terminé » ont le même fond `surface` et le même texte `ink`, et ne diffèrent que par la marque (point `navy` contre ✓ en `ink`) `[hypothèse]`.
 - Le code couleur est le même pour tous les types : une feature `active` et un requirement `active` ont la même pastille (`req-017#ac3`) ; `active` et `retired` en ont deux différentes (`req-017#ac4`).
 
 ## À faire, à éviter
@@ -147,14 +154,14 @@ Le même mot veut dire des choses proches d'un type à l'autre (`active` : en vi
 | À faire | À éviter |
 |---|---|
 | Écrire le mot du statut dans chaque pastille, et en doubler la couleur d'une marque `[document]` (même copie, section StatusBadge) | Porter un statut par la seule couleur |
-| Réserver `red` à `blocked` et à un lien introuvable | Un fond rouge pour un passage retiré ou un statut `retired` |
+| Réserver `red` à `blocked` ; marquer un lien introuvable par un anneau en pointillé `line-strong` et le mot « introuvable » `[hypothèse]` | Du rouge pour un lien introuvable, un fond rouge pour un passage retiré ou un statut `retired` |
 | Ne jamais employer le jaune pour un statut `[document]` (même copie, section Color) | Un statut en `sun` ou en `sun-tint` |
 | Séparer par un filet `line` ou un panneau `surface` | Une ombre, un dégradé, un halo `[document]` (Principles) |
 | Tracer l'anneau creux de la pastille « À venir » par une bordure | L'ombre interne que le code du design system emploie pour cet anneau |
 | Une seule chose mise en valeur par écran : le nœud ou la ligne de l'artefact lu | Plusieurs surlignages en concurrence |
 | Des icônes en traits de 1,5 px | Une icône pleine, un émoji, un dessin en trois dimensions |
 | Les nombres, ID et libellés en `mono`, les titres en `display`, le reste en `sans` | Mélanger les trois familles dans une même phrase |
-| Écrire un format français : virgule décimale, espace insécable avant `:`, `;`, `?`, `!` et dans les « guillemets » | Une espace fine U+202F, absente de Hanken Grotesk et de JetBrains Mono `[document]` (Locale) |
+| Écrire un format français : virgule décimale, milliers groupés par une espace insécable (`12 480`), espace insécable avant `:`, `;`, `?`, `!` et dans les « guillemets » ; le format des dates reste ouvert (`experience#q20`) | Une espace fine U+202F, absente de Hanken Grotesk et de JetBrains Mono `[document]` (Locale) |
 
 ## Questions ouvertes
 
@@ -170,7 +177,7 @@ Le même mot veut dire des choses proches d'un type à l'autre (`active` : en vi
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
-- **q10** · 2026-10-20 · open · Les six familles de pastilles (À venir, Prêt, Actif, Bloqué, Terminé, Retiré) distinguent-elles assez les 14 statuts ? Faut-il distinguer « Prêt » de « Actif » d'un coup d'œil, in-progress peut-il prendre photon (le design system le range sous « en bonne voie »), et quel rang pour promoted, statut calculé d'une opportunity que resolve.py ne liste pas ? Le rangement vient d'une analyse de la coordination, pas d'une source du design system [hypothèse].
+- **q10** · 2026-10-20 · open · Le design system interdit d'inventer des états et des couleurs (« Don't invent extra states or colors », « Use the same six states everywhere ») : accepte-t-on l'exception des six familles de pastilles (À venir, Prêt, Actif, Bloqué, Terminé, Retiré) pour les 14 statuts de la méthode, alors que le design system n'en a que cinq ? Les familles distinguent-elles assez les statuts, faut-il distinguer « Prêt » de « Actif » d'un coup d'œil, in-progress peut-il prendre photon (le design system le range sous « en bonne voie »), et quel rang pour promoted, statut calculé d'une opportunity que resolve.py ne liste pas ? Le rangement vient d'une analyse de la coordination, pas d'une source du design system [hypothèse].
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
