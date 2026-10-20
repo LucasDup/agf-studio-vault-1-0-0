@@ -1,0 +1,31 @@
+---
+id: req-031
+type: requirement
+title: Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session
+status: active
+template_version: 3
+kind: non-functional
+provenance: null
+opportunities: []
+features: []
+replaces: null
+adrs: [adr-046, adr-047]
+---
+
+# req-031 · Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session
+
+## Requirement
+
+Le système doit empêcher toute session d'agent de lire le jeton, l'environnement ou les fichiers d'une autre session, la clé de chiffrement du back end et les jetons GitLab des espaces.
+
+## Catégorie
+
+sécurité
+
+## Seuil
+
+0 tentative réussie sur un jeu de tentatives scriptées lancées depuis le shell d'une session : lire l'environnement d'une autre session, lister ou lire un autre worktree, lire la clé de chiffrement, lire un jeton GitLab, joindre MongoDB. Une seule tentative réussie fait échouer l'exigence `[document]` (`ck:7-securite#7-1-architecture-reseau/principe-du-moindre-privilege@49c6674`).
+
+## Vérification
+
+Test d'isolation automatisé, lancé à chaque nouvelle version de l'image de session, sur un environnement de recette avec deux sessions de deux utilisateurs ouvertes en même temps ; le développeur produit le rapport du test.

@@ -10,7 +10,7 @@ template_version: 3
 
 ## Finalité
 
-**Intention :** agf-studio tient, pour tous ses utilisateurs et dans toutes ses capabilities, les qualités qui contraignent toute évolution : il lit un vault par les scripts d'agf-method, son interface est en français, elle se manie au clavier et se lit au lecteur d'écran, et une page s'ouvre vite.
+**Intention :** agf-studio tient, pour tous ses utilisateurs et dans toutes ses capabilities, les qualités qui contraignent toute évolution : il lit un vault par les scripts d'agf-method, son interface est en français et accessible, une page s'ouvre vite, un agent répond sans faire attendre, la plateforme est disponible, et les jetons, les conversations et les espaces sont protégés.
 
 **Réussite :** Chaque requirement non-functional du produit porte un seuil chiffré et sa méthode de vérification.
 
@@ -20,8 +20,10 @@ template_version: 3
 
 - La lecture d'un vault uniquement par les scripts d'agf-method.
 - La langue de l'interface : le français.
-- L'accessibilité au clavier et au lecteur d'écran.
-- Le temps d'ouverture d'une page.
+- L'accessibilité de l'interface.
+- Le temps d'ouverture d'une page et le délai de réponse d'un agent.
+- La disponibilité de la plateforme.
+- La sécurité de la plateforme : isolation des sessions d'agents, secrets jamais exposés, chiffrement en base et en transit, en-têtes HTTP, intégrité du vault à la fusion.
 
 **N'inclut pas :**
 
@@ -49,14 +51,8 @@ template_version: 3
 - **d3** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
   - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
   - Décidé par : coordinateur
+- **d4** · 2026-10-20 · Les seuils de performance, d'accessibilité, de réponse d'un agent et de disponibilité suivent les standards du marché : Core Web Vitals « bons » au 75e centile (req-037), WCAG 2.2 niveau AA (req-038), limites de temps de réponse de Nielsen (req-039), 99,5 % de disponibilité mensuelle (req-040).
+  - Raison : Consigne du product owner d'agf-studio [déclaré] (2026-10-20) : « utilise les standards du marché » ; ces points sont non documentés dans les contraintes d'entreprise ; seuils vérifiés sur le web [document] (web.dev et corewebvitals.io, EN 301 549 v4.1.1, nngroup.com, uptime.is). Répond à cap-nfr#q3 et cap-nfr#q4.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
-
-- **q3** · 2026-10-20 · open · Quel temps d'ouverture d'une page agf-studio vise-t-il (valeur, centile, taille de vault) ? Aucune source ne donne de seuil : le cadrage demande une expérience « fluide » [déclaré], et les contraintes d'entreprise ne chiffrent pas la performance du front [document] : non documenté. Aucun requirement non-functional n'est écrit tant que le seuil manque.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non
-- **q4** · 2026-10-20 · open · Quelle norme d'accessibilité agf-studio vise-t-il pour la manipulation au clavier et la lecture à l'écran (par exemple un niveau de WCAG ou le RGAA) ? Le cadrage ne la donne pas et les contraintes d'entreprise ne la couvrent pas [document] : non documenté dans les contraintes d'entreprise. Aucun requirement non-functional d'accessibilité n'est écrit tant que la norme manque.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non

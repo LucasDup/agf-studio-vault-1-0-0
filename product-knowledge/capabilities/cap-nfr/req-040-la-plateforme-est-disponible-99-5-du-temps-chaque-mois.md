@@ -1,0 +1,31 @@
+---
+id: req-040
+type: requirement
+title: La plateforme est disponible 99,5 % du temps chaque mois
+status: active
+template_version: 3
+kind: non-functional
+provenance: null
+opportunities: []
+features: []
+replaces: null
+adrs: [adr-043, adr-047]
+---
+
+# req-040 · La plateforme est disponible 99,5 % du temps chaque mois
+
+## Requirement
+
+Le système doit être disponible pour ouvrir un espace et lancer une conversation au moins 99,5 % du temps chaque mois, sur son déploiement partagé.
+
+## Catégorie
+
+disponibilité
+
+## Seuil
+
+99,5 % de disponibilité sur le mois calendaire, soit environ 3 h 39 min d'indisponibilité au plus par mois, maintenances planifiées comprises ; une indisponibilité de GitHub Copilot ou de GitLab est comptée à part `[document]` (99,5 % est l'objectif courant pour un outil interne à impact modéré ; uptime.is, manageengine.com). Standard du marché retenu par le product owner d'agf-studio [déclaré] (2026-10-20). Ne s'applique pas au MVP en local.
+
+## Vérification
+
+Sonde de supervision qui ouvre l'espace de test et démarre une conversation toutes les minutes, avec un rapport mensuel ; responsable : l'équipe qui opère agf-studio sur EKS (`architecture#q28`).
