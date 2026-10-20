@@ -25,6 +25,7 @@ template_version: 3
 - Les conversations avec les agents et les skills de la méthode, selon la configuration d'agf-method de l'espace (voir `cap-administration`).
 - L'écriture des artefacts par les agents, sur une branche propre à chaque conversation, fusionnée par le bot à la fin de la conversation, conflits résolus par l'agent ou signalés (`prd#d30`).
 - La discussion affichée à côté de l'artefact lu.
+- Inviter un autre membre de l'espace dans une conversation, par exemple le tech lead pour l'architecture `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-014`).
 - La relecture des changements proposés par l'agent, affichés très simplement, validés d'un clic sur « OK », qui déclenche la fusion ; une conversation abandonnée sans « OK » garde sa branche un temps pour y revenir `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 
 **N'inclut pas :**

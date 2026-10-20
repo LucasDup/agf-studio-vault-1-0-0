@@ -25,7 +25,7 @@ template_version: 3
 
 - L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`).
 - Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-- La progression de l'espace, visible de ses membres, qui va jusqu'à une documentation complète : jamais finie, elle est considérée complète quand il existe au moins un artefact de chaque type de la connaissance produit `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-012#d1`).
+- La progression de l'espace, visible de ses membres, qui va jusqu'à une documentation complète : jamais finie, elle est considérée complète quand il existe au moins un artefact de chaque type de la connaissance produit `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-012#d1`) ; elle suit l'ordre conseillé par la méthode, et une fois complète l'espace passe « en attente de nouvelles opportunités » ou se voit proposer une feature (`jrn-014`).
 - Le choix, par le tech lead, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - La saisie, le renouvellement avant expiration et la suppression des deux jetons GitLab de l'espace, dans un écran d'administration et jamais dans une discussion (`prd#d25`, `prd#d30`).
 - L'affichage des repositories liés, avec le rôle de chacun.
