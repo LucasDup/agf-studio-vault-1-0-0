@@ -1,0 +1,45 @@
+---
+id: req-044
+type: requirement
+title: Choisir les repositories de code liés à l'espace
+status: proposed
+template_version: 3
+kind: functional
+provenance: null
+opportunities: []
+features:
+  - ftr-001
+replaces: null
+adrs:
+  - adr-050
+---
+
+# req-044 · Choisir les repositories de code liés à l'espace
+
+## Requirement
+
+Quand le tech lead choisit les repositories de code de l'espace, le système doit lui proposer les repositories que le vault déclare, chacun avec son rôle lu dans l'architecture, et ne lier à l'espace que ceux qu'il a choisis.
+
+## Critères d'acceptation
+
+### ac1 · Les repositories déclarés sont proposés avec leur rôle
+
+```gherkin
+Étant donné un vault qui déclare les repositories « front » et « api », dont l'architecture donne les rôles « interface » et « services »
+Quand le tech lead ouvre le choix des repositories de l'espace
+Alors « front » est proposé avec le rôle « interface »
+Et « api » est proposé avec le rôle « services »
+```
+
+### ac2 · Seuls les repositories choisis sont liés
+
+```gherkin
+Étant donné un vault qui déclare les repositories « front » et « api »
+Quand le tech lead choisit seulement « api » et valide
+Alors « api » est un repository lié de l'espace
+Et « front » n'est pas un repository lié de l'espace
+```
+
+## Hors périmètre
+
+- Les jetons GitLab qui donnent accès au code (voir req-043).
