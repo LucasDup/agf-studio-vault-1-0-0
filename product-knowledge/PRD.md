@@ -138,6 +138,10 @@ _8 décisions remplacées, voir l'historique._
 - **d25** · 2026-10-20 · Un trigramme correspond à un produit, donc à un espace et à un vault ; l'espace d'un trigramme est ouvert par son tech lead, qui génère dans GitLab les deux jetons de l'espace et les saisit dans un écran d'administration d'agf-studio, jamais dans une discussion avec un agent.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à la partie « qui crée un espace » et « un espace pour un vault » de prd#q18 ; qui peut entrer dans l'espace reste ouvert (nouvelle question).
   - Décidé par : product owner d'agf-studio
+- **d26** · 2026-10-20 · Entrent dans l'espace d'un trigramme les personnes membres d'un groupe de l'annuaire de l'entreprise attaché à ce trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q20 : l'accès suit l'annuaire de l'entreprise, déjà tenu pour les autres outils.
+  - Alternatives écartées : Une liste tenue par le tech lead dans agf-studio, une équipe GitHub tenue à la main, l'accès au repository du vault dans GitLab : non retenus.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -158,11 +162,6 @@ _8 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q17** · 2026-10-20 · open · Que garde-t-on des conversations avec les agents pour l'analyse fine : leur contenu, ou seulement des métadonnées (durée, agent, skill, issue), et les utilisateurs sont-ils pseudonymisés ? La méthode ne journalise jamais le texte de l'utilisateur ni le contenu des documents, et suivre des utilisateurs nommés touche aux données personnelles.
   - Posée par : revue critique
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q20** · 2026-10-20 · open · Parmi les personnes connectées avec leur compte GitHub d'entreprise, qui peut entrer dans l'espace d'un trigramme : une liste tenue par son tech lead, un groupe de l'annuaire, une équipe GitHub, ou l'accès au repository du vault dans GitLab ?
-  - Posée par : product owner d'agf-studio
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20

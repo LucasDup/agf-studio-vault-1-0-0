@@ -191,3 +191,12 @@ Origine : prd · answered
   - À revoir le : 2026-11-20
   - Réponse : prd#d25
   - Texte de la réponse : Un trigramme correspond à un produit, donc à un espace et à un vault ; l'espace d'un trigramme est ouvert par son tech lead, qui génère dans GitLab les deux jetons de l'espace et les saisit dans un écran d'administration d'agf-studio, jamais dans une discussion avec un agent.
+
+Origine : prd · answered
+- **q20** · 2026-10-20 · answered · Parmi les personnes connectées avec leur compte GitHub d'entreprise, qui peut entrer dans l'espace d'un trigramme : une liste tenue par son tech lead, un groupe de l'annuaire, une équipe GitHub, ou l'accès au repository du vault dans GitLab ?
+  - Posée par : product owner d'agf-studio
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : prd#d26
+  - Texte de la réponse : Entrent dans l'espace d'un trigramme les personnes membres d'un groupe de l'annuaire de l'entreprise attaché à ce trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
