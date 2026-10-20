@@ -27,6 +27,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 **Dans le périmètre**
 
+- La preuve du Copilot SDK comme harnais, première tranche de la feature : un Copilot CLI dans un conteneur de session, piloté par le SDK Java, qui charge les agents et les skills d'agf-method du vault et écrit un artefact par un skill (`req-056`, `architecture#q30`).
 - La conversation avec le super agent, seul agent visible, qui prend la voix des autres agents de la méthode (`prd#d34`, `adr-056`), en panneau à côté de l'artefact ou en page entière, chacune dans son propre conteneur (`cap-super-agent`, `adr-046`), la réponse affichée au fil de l'eau (`adr-055`).
 - La relecture des changements et « OK », cliquable par tout participant, puis la fusion dans le vault après le contrôle de cohérence (`cap-super-agent#d4`, `adr-048`, `adr-049`).
 - Le conflit ou le contrôle en échec signalés sans fusion, l'interruption d'un agent qui fait attendre, la liste « mes conversations » et la reprise d'une conversation abandonnée (`jrn-013`).
@@ -42,7 +43,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 **Contraintes**
 
-- Prérequis : le spike qui prouve le Copilot SDK comme harnais, dont le chargement des agents d'agf-method et le CLI en conteneur (`architecture#q30`).
+- Le spike qui prouve le Copilot SDK comme harnais est le premier ticket de la feature et conditionne tous les autres (`req-056`, `architecture#q30`) ; s'il échoue, la feature est bloquée et l'Architect choisit un autre harnais avant toute story.
 - Isolation des sessions (`req-031`), aucun secret exposé (`req-032`), conversations chiffrées (`req-033`), aucune fusion en erreur (`req-036`) ; le temps de réponse (`req-039`) se mesure dès cette feature et se juge sur le serveur (`cap-nfr#d5`).
 - L'identité portée par les commits est celle de l'utilisateur du poste, lue dans sa configuration git `[hypothèse]` (`adr-053`).
 
@@ -56,7 +57,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 ## Terminé quand
 
-1. Une demande faite dans une conversation devient un artefact écrit par l'agent concerné (`req-048#ac1`).
+1. Une conversation tourne dans un Copilot CLI en conteneur, piloté par le SDK Java, avec le super agent et les skills d'agf-method du vault chargés, et un skill écrit l'artefact demandé sans approbation d'outil à la main (`req-056`, `req-048#ac1`).
 2. Rien n'est fusionné avant « OK », et après « OK » le changement est dans la branche principale du vault avec l'identité de celui qui a cliqué (`req-049#ac3`, `req-049#ac2`).
 3. Deux conversations qui créent le même identifiant ne fusionnent pas toutes les deux, et la conversation bloquée dit pourquoi (`req-050#ac2`).
 4. Au-delà de 10 s sans réponse, « Interrompre » arrête l'agent sans rien fusionner (`req-051#ac2`, `req-051#ac3`).
@@ -67,4 +68,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 - **d1** · 2026-10-20 · La feature est la première de la tranche locale : aucune dépendance à ftr-001, un seul espace déclaré sur le poste, sans connexion ; le super agent est le seul agent ; elle inclut la mesure de kpi-001 et la conservation des journaux d'agf-method ; l'invitation d'un membre (req-052) en sort.
   - Raison : Revue du MVP du 2026-10-20 et décisions du product owner d'agf-studio [déclaré] : prd#d32 (tranches), prd#d33 (la livraison reprend), prd#d34 (un seul agent), cap-mesure-usage#d2, adr-053 à adr-057.
+  - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-20 · La feature exige la preuve du Copilot SDK comme harnais (req-056) : le spike est son premier ticket, et aucune story ne démarre avant son résultat, consigné ici en décision ; un échec bloque la feature et renvoie le choix du harnais à l'Architect.
+  - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : au moins une feature doit demander activement ce SDK, dont le chargement des agents et des skills d'agf-method, le CLI en conteneur piloté par le SDK Java et l'approbation automatique des outils restent à prouver (architecture#q30, adr-046, adr-057).
   - Décidé par : product owner d'agf-studio
