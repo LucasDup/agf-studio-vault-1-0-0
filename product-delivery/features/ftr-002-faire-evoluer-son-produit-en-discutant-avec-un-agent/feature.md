@@ -72,3 +72,29 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - **d2** · 2026-10-20 · La feature exige la preuve du Copilot SDK comme harnais (req-056) : le spike est son premier ticket, et aucune story ne démarre avant son résultat, consigné ici en décision ; un échec bloque la feature et renvoie le choix du harnais à l'Architect.
   - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : au moins une feature doit demander activement ce SDK, dont le chargement des agents et des skills d'agf-method, le CLI en conteneur piloté par le SDK Java et l'approbation automatique des outils restent à prouver (architecture#q30, adr-046, adr-057).
   - Décidé par : product owner d'agf-studio
+- **d3** · 2026-10-20 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-029, req-048 à req-051, req-053 à req-056 : verdict passable ; un constat élevé (un conflit résolu par l'agent après « OK » fusionne un contenu non relu, ftr-002#q1), trois moyens (req-049#ac2 repose sur une invitation hors feature, ftr-002#q2 ; fin de conversation et reprise du contexte non définies, ftr-002#q3 ; politique d'approbation des outils non décidée, ftr-002#q4), et quatre faibles sans correction : un poste sans identité git configurée ne peut pas commettre (à couvrir dans le profil local, adr-053) ; une interruption en pleine écriture laisse un worktree incomplet, que le contrôle d'« OK » attrape (req-050#ac3) ; deux conversations du même utilisateur sur le même artefact se résolvent par req-050 ; la rétention des conversations abandonnées reste jrn-013#q1. Aucune question bloquante.
+  - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated ; revue faite par le coordinateur le 2026-10-20 sans correction des requirements, les questions portant les suites. L'Architect n'a pas relu la feature, qui touche l'architecture (adr-053 à adr-057 écrits avec lui) ; la ligne reste à confirmer par le product owner.
+  - Décidé par : coordinateur
+
+## Questions ouvertes
+
+- **q1** · 2026-10-20 · open · Quand l'agent résout un conflit après « OK » (prd#d30, req-050#ac1), le contenu fusionné n'est plus celui que le participant a relu : faut-il une nouvelle relecture et un nouveau « OK » après toute résolution de conflit par l'agent, ou la fusion suit-elle directement ? La revue cas limites recommande un nouveau « OK ».
+  - Posée par : coordinateur
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-05
+- **q2** · 2026-10-20 · open · req-049#ac2 prouve l'identité du commit avec un participant invité (« dev-b »), alors que l'invitation (req-052) est hors de cette feature et que la tranche locale n'a qu'un utilisateur, celui du poste : le critère est-il réécrit pour un seul participant, ou prouvé seulement dans la tranche partagée ?
+  - Posée par : coordinateur
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-05
+- **q3** · 2026-10-20 · open · Qu'est-ce que la « fin d'une conversation » qui détruit le conteneur de session (adr-046) : la fermeture du panneau, « OK », un délai d'inactivité ? Et comment une conversation reprise depuis la liste (req-053#ac2) retrouve-t-elle son contexte dans une nouvelle session : messages rejoués, résumé, ou worktree seul ?
+  - Posée par : coordinateur
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-05
+- **q4** · 2026-10-20 · open · Quelle politique d'approbation automatique des outils la session Copilot applique-t-elle (req-056, point 3) : la liste conseillée par la méthode (shell(uv:*) et write, agf-method/help/copilot.md), ou tout autoriser en comptant sur l'isolation du conteneur (req-031) ? À décider en ADR avant le spike.
+  - Posée par : coordinateur
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-05
