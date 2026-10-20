@@ -40,7 +40,7 @@ La contrainte `ck:4-bases-de-donnees-offre-de-service` ne s'applique plus : le p
 ## Décisions
 
 `adr-001` à `adr-012` décrivent la chaîne de preuve de BMAD-IHM et ne sont pas réécrites ; le script n'envoie pas un adr remplacé à l'historique et le gabarit n'a pas de marque sur le bloc : la décision qui remplace dit `Remplace`, et la liste ci-dessous fait foi.
-Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
+Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-026` par `adr-036` ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
 `adr-032` est une exception au standard d'entreprise ; `adr-033` complète `adr-018` et `adr-024` sans les remplacer.
 
 ```mermaid
@@ -475,6 +475,18 @@ flowchart LR
 - **Remplace :** adr-021
 - **Pas encore respectée par :** aucun
 
+### adr-036 · Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, puis est copié dans bmad-ihm:contracts/openapi.yaml par la première story ; chaque feature qui change des routes écrit son propre fichier
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un fichier OpenAPI du code qui n'existe pas quand la feature est spécifiée, ou une feature qui change une route sans écrire le changement.
+- **Règle :** Le fichier de contrat d'une feature, un par contrat dans le dossier contracts/ de la feature, est la source tant que le fichier du code n'existe pas ; la première story le copie dans bmad-ihm:contracts/openapi.yaml (chemin prévu [hypothèse]), qui devient alors la référence du contrat, comme adr-026 le dit ; une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées, et le code reste la référence.
+- **Pourquoi :** Proposition du coordinateur (brief 09d) [déclaré] ; à confirmer par le product owner. Le skill veut un fichier par contrat dans contracts/ de la feature et le code pour référence, alors qu'adr-026 fixait un seul fichier du code écrit avant les controllers : cette règle concilie les deux sans écrire le contrat deux fois comme référence. Remplace adr-026.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-026
+- **Pas encore respectée par :** bmad-ihm:contracts/openapi.yaml n'existe pas ; la première story de ftr-005 le crée à partir des cinq fichiers de contracts/.
+
 ## Conventions
 
 | Sujet | Convention |
@@ -485,7 +497,7 @@ flowchart LR
 
 ## Contrats
 
-Le contrat HTTP est le fichier OpenAPI `bmad-ihm:contracts/openapi.yaml`, chemin prévu qui n'existe pas encore `[hypothèse]` (`adr-026`) ; le code hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`).
+Le contrat HTTP est le fichier OpenAPI `bmad-ihm:contracts/openapi.yaml`, chemin prévu qui n'existe pas encore `[hypothèse]` ; tant qu'il manque, la source est le dossier `contracts/` de la feature qui crée la route, un fichier par contrat (`adr-036`, `ftr-005`) ; le code hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`).
 Une ligne par route, nommée court ; la route et les requirements qu'elle sert sont ci-dessous.
 
 | Contrat | Type | Propriétaire | Emplacement |

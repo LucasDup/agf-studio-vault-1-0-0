@@ -1,0 +1,34 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat vaults
+  version: 0.1.0
+  description: |
+    Contrat `vaults` de ftr-005 (req-028#ac1). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    L'ouverture d'un vault qui échoue se dit sur la route artifact-list (req-028#ac3, ac4, ac5).
+paths:
+  /api/v1/vaults:
+    get:
+      operationId: listVaults
+      summary: Les vaults configurés, proposés par leur nom
+      responses:
+        "200":
+          description: Les vaults configurés, dans l'ordre de la configuration.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Vault"
+components:
+  schemas:
+    Vault:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          description: Nom que la configuration donne au dossier du vault, unique ; c'est la clé `{vault}` des autres routes (adr-027). Le format du nom et la façon de désigner un vault sont à préciser (cap-administration#q4).

@@ -1,0 +1,110 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat artifact-links
+  version: 0.1.0
+  description: |
+    Contrat `artifact-links` de ftr-005 (req-020, req-021). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Un lien est un champ de lien typé du frontmatter ; une mention d'ID dans le corps n'en est pas un (adr-031, cap-navigation#d1).
+paths:
+  /api/v1/vaults/{vault}/artifacts/{key}/links:
+    get:
+      operationId: getArtifactLinks
+      summary: Les liens sortants et entrants d'un artefact
+      parameters:
+        - name: vault
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-033).
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^([a-z]{3}-[0-9]{3,}|prd|architecture|design|experience|product-glossary)$"
+          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-033).
+      responses:
+        "200":
+          description: |
+            Les deux sens, chacun avec son état, pour que la page garde son corps et dise lequel est indisponible (req-020#ac4, req-021#ac4).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [outgoing, incoming]
+                    properties:
+                      outgoing:
+                        $ref: "#/components/schemas/LinkList"
+                      incoming:
+                        $ref: "#/components/schemas/LinkList"
+        "400":
+          description: La clé n'a pas la forme d'un ID ni d'un nom de type (`invalid-key`, ftr-005#q6).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Aucun artefact ne correspond à la clé (`artifact-not-found`), ou le vault est introuvable (`vault-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    LinkList:
+      type: object
+      required: [state, items]
+      properties:
+        state:
+          type: string
+          enum: [available, unavailable]
+          description: "`unavailable` quand la lecture échoue ou dépasse 10 secondes [hypothèse] (adr-033) ; `items` est alors vide et le front dit que ces liens sont indisponibles, jamais qu'il n'y en a aucun (req-020#ac4, req-021#ac4)."
+        items:
+          type: array
+          description: Vide avec l'état `available` quand l'artefact n'a aucun lien dans ce sens (req-020#ac2, req-021#ac3). L'ordre est à préciser.
+          items:
+            $ref: "#/components/schemas/LinkItem"
+    LinkItem:
+      type: object
+      required: [key, field, missing]
+      properties:
+        key:
+          type: string
+          description: ID de l'artefact au bout du lien.
+        title:
+          type: [string, "null"]
+          description: Nul quand la cible est absente du vault.
+        status:
+          type: [string, "null"]
+          description: Nul quand la cible est absente du vault.
+        family:
+          type: [string, "null"]
+          description: Famille de la pastille (adr-035) ; nulle quand le statut est absent ou inconnu.
+        field:
+          type: string
+          description: Nom du champ de lien qui porte le lien (`opportunities`, `features`…) ; pour un lien entrant, le champ de l'artefact qui pointe vers celui-ci.
+        missing:
+          type: boolean
+          description: Vrai quand l'ID est absent du vault ; le front le marque introuvable (req-020#ac3). Ne se produit que pour un lien sortant.
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`. `code` et `reference` suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        code:
+          type: string
+        reference:
+          type: string

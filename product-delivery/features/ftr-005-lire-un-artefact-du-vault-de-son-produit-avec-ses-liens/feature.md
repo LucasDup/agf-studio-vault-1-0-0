@@ -38,23 +38,34 @@ La feature suit la frontière de la consultation d'un seul artefact : ouvrir un 
 - L'aperçu du vault avec ses comptes par type et par statut (`req-030`) : la liste suffit à une première lecture.
 - Le graphe local et le graphe global (`req-022`, `req-023`) : les liens se lisent ici en listes.
 - Le diff en ligne entre deux versions (`req-025`) : l'historique se limite à la liste des modifications.
-- Le journal des décisions (`req-026`) et l'affichage des repositories liés (`req-027`).
+- Le journal des décisions (`req-026`, `adr-034`) et l'affichage des repositories liés (`req-027`).
 - La discussion avec le super agent (`req-029`) : hors de la première feature (`prd#d7`).
 - La connexion de l'utilisateur et la configuration des vaults depuis l'application : les vaults se configurent hors du produit (`cap-administration#q4`, `cap-acces#q4`).
-- Relire le vault après un changement pendant que l'application tourne : aucun requirement ne le demande ; le cache de l'architecture se renouvelle autrement (`adr-023`).
+- L'action « actualiser » : aucun requirement ne la demande ; le vault est relu à chaque ouverture d'une page et sur « actualiser », qui ne fait que forcer le recalcul (`adr-027`, `adr-023`, `architecture#q22`).
 - Éditer un artefact : agf-studio est une vue en lecture.
 
 **Contraintes**
 
-- Le produit ne garde aucune base de données : le vault, lu sur le disque, est la seule source (`adr-014`).
-- Le vault se lit par les scripts d'agf-method appelés comme processus, Python 3.11 et `uv` étant présents sur l'hôte du back end ; là où aucun script n'existe, la lecture directe est provisoire et nommée comme telle (`adr-018`).
-- L'historique et l'auteur viennent de git, lu par JGit sur un clone complet ou le dossier local ; l'auteur est montré tel que git l'enregistre tant que `architecture#q15` n'est pas répondue (`adr-019`).
+- Le produit ne garde aucune base de données : le vault, lu sur le disque dans un dossier local, est la seule source, et chaque ouverture de page revérifie le cache, donc une page n'est jamais plus ancienne que les fichiers (`adr-027`).
+- Le vault se lit par les scripts d'agf-method appelés comme processus, Python et `uv` étant présents sur l'hôte du back end (`adr-018`).
+- Trois lectures sont provisoires, faute de script, et nommées comme telles dans le code : la liste de tous les artefacts, les liens sortants et l'historique git (`adr-018`).
+- L'historique et l'auteur viennent de git, lu par JGit sur le dossier local ; l'auteur est montré tel que git l'enregistre tant que `architecture#q15` n'est pas répondue (`adr-019`).
+- Les clés `{vault}` et `{key}` d'une route sont validées avant tout processus, chaque appel de script a une limite de temps et un nombre de processus borné, et le back end n'écoute que `127.0.0.1` (`adr-033`) ; aucun requirement ne le décrit, voir `ftr-005#q6`.
+- Le socle garde Java 21, Spring Boot 3.5.3 et Angular 20.3 par une exception à revoir avant le 2026-11-15 (`adr-032`).
 - L'interface suit le design system « Agentic Factory » à titre d'exception au design system de l'entreprise (`prd#d6`, `ck:6-developpement-frontend-angular@7599d1c` `[document]`), sans ombre ni couleur inventée hors du design (`adr-025`).
-- Le premier usage est local ou d'une seule équipe, sans authentification (`adr-024`).
+- Le premier usage est local, sans authentification (`adr-024`, `adr-033`).
 
 ## Évolutions de contrat
 
-Aucune pour l'instant : la feature crée les routes de l'API listées dans la section « Contrats » de l'architecture, et leur description dans `contracts/` reste à décider (`ftr-005#q2`).
+Un fichier OpenAPI par contrat, dans le dossier `contracts/` de la feature, source du fichier `bmad-ihm:contracts/openapi.yaml` que la première story crée `[hypothèse]` (`adr-036`, `ftr-005#d4`).
+
+| Contrat | Fichier | Nature |
+|---|---|---|
+| `vaults` | `vaults.yaml` | compatible |
+| `artifact-list` | `artifact-list.yaml` | compatible |
+| `artifact` | `artifact.yaml` | compatible |
+| `artifact-links` | `artifact-links.yaml` | compatible |
+| `artifact-history` | `artifact-history.yaml` | compatible |
 
 ## Terminé quand
 
@@ -67,7 +78,7 @@ Aucune pour l'instant : la feature crée les routes de l'API listées dans la se
 
 ## Hypothèses
 
-- Les vaults sont déjà sur la machine du back end, en dossier local ou en clone complet : le produit ne clone rien dans cette feature `[hypothèse]` (`architecture` « Reporté »).
+- Les vaults sont déjà sur la machine du back end, en dossier local : le produit ne clone rien dans cette feature, le clone persistant étant reporté `[hypothèse]` (`adr-027`, `architecture` « Reporté »).
 - Le premier vault ouvert est celui d'agf-studio lui-même `[hypothèse]` (`prd#q9`).
 - Le suivi d'un fichier renommé (`req-024#ac5`) suppose que JGit suit les renommages, ce qui n'est pas vérifié pour la version du code `[hypothèse]` (`adr-019`) ; le critère reste à la charge des stories mais aucun « Terminé quand » ne le prouve.
 
@@ -78,16 +89,16 @@ Aucune pour l'instant : la feature crée les routes de l'API listées dans la se
   - Responsable : UX Designer
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q2** · 2026-10-20 · open · Les routes de l'API que cette feature crée sont-elles décrites dans le dossier contracts/ de la feature ? L'architecture les liste dans « Contrats » sans fichier de description, le code hérité n'ayant aucun fichier OpenAPI (architecture#q19), et le gabarit demande une ligne par contrat créé ; « Évolutions de contrat » dit « Aucune » en attendant.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 - **q5** · 2026-10-20 · open · Que montre l'historique d'un artefact dont le fichier a des changements non enregistrés, ou d'un vault cloné en profondeur limitée ? req-024#ac3 ne traite que l'artefact jamais enregistré : un historique tronqué ou en retard sur le dossier se lirait comme complet [hypothèse].
   - Posée par : exécution headless
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q6** · 2026-10-20 · open · Quel requirement décrit le refus d'une clé qui n'est pas un ID et l'écoute du seul poste local ? adr-033 valide {vault} et {key} avant tout processus et lie le back end à 127.0.0.1, mais aucun critère des requirements groupés ne le rend observable (une requête sur une clé qui n'est pas un ID est refusée avec un message ; l'application ne répond que sur l'adresse locale) : un requirement manque, et aucun « Terminé quand » ne le prouve [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-15
 
 ## Décisions
 
@@ -100,4 +111,7 @@ Aucune pour l'instant : la feature crée les routes de l'API listées dans la se
   - Décidé par : exécution headless
 - **d3** · 2026-10-20 · Validation de ftr-005 contre l'architecture mise à jour : verdict global passable, la feature ne se conforme pas encore ; dimensions Décisions citées correcte, Contrats cassée, Exposition et limites mince, Pile et exception correcte ; 2 constats élevés, 3 moyens, 2 faibles.
   - Raison : Élevée : (1) la feature cite adr-014 et adr-023, remplacées pour la fraîcheur par adr-027 ; son hypothèse « dossier local ou clone complet » contredit adr-027 (clone persistant reporté) et son hors périmètre « le cache se renouvelle autrement (adr-023) » est faux (chaque ouverture revérifie la clé) ; (2) adr-026 veut un fichier OpenAPI écrit avant les controllers, la feature crée au moins vaults, artifact-list, artifact, artifact-links et artifact-history et dit « Aucune » dans Évolutions de contrat. Moyenne : (3) adr-033 valide {vault} et {key} avant tout processus et borne les appels, aucun « Terminé quand » ni requirement ne le prouve ; (4) la contrainte « local ou d'une seule équipe » (adr-024) contredit adr-033, qui n'écoute que 127.0.0.1 ; (5) l'exception adr-032 (Java 21, Spring Boot 3.5.3, Angular 20.3, revue au 2026-11-15) n'est pas citée dans les contraintes. Faible : (6) adr-018 demande que chaque lecture provisoire (liste de tous les artefacts, liens sortants, historique) soit nommée et son gap déposé, la feature n'en dit rien ; (7) le suivi des renommages de req-024#ac5 reste non vérifié (JGit, pile technique). Conformes : adr-018, adr-019, adr-024 (sans authentification), adr-025, adr-031 (seuls les champs de lien), adr-035 (statuts de resolve.py, pastille neutre). Corrections à faire par agf-feature : réécrire les contraintes et l'hypothèse, répondre à ftr-005#q2 par adr-026 avec les lignes de contrat, ajouter la validation des clés au découpage. Aucune correction appliquée par cette exécution et le statut ne change pas.
+  - Décidé par : exécution headless
+- **d4** · 2026-10-20 · Le contrat des routes que ftr-005 crée (vaults, artifact-list, artifact, artifact-links, artifact-history) est le fichier OpenAPI de adr-026, bmad-ihm:contracts/openapi.yaml, écrit avant les controllers ; la feature ne décrit pas ses routes dans un dossier contracts/.
+  - Raison : adr-026 fixe le fichier OpenAPI comme seul endroit où la forme d'une route se lit ; il n'existe pas encore, son chemin est une [hypothèse]. Les lignes du tableau le nomment, ce que l'outil de contrôle lit comme un fichier absent du dossier contracts/ de la feature (voir le rapport).
   - Décidé par : exécution headless
