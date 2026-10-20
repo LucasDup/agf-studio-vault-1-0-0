@@ -10,7 +10,7 @@ template_version: 4
 ## Paradigme
 
 Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` pour le découpage en couches, `[hypothèse]` pour les adapters du vault, qui n'existent pas encore.
-Le produit est en lecture seule et ne garde aucun état : le vault est la seule source (`adr-014`).
+Le produit est en lecture seule et ne garde aucun état : le vault est la seule source (`adr-027`).
 Deux parties construites séparément (back end, front end) ne se rencontrent que par l'API HTTP du back end (voir « Contrats »).
 Seule la règle « le domaine n'importe ni Spring, ni JPA, ni servlet » est vérifiée par un test d'architecture (`bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java`, `architecture#q1`).
 
@@ -30,17 +30,18 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 |---|---|---|---|
 | `ck:2-architecture#2-1-architecture-hexagonale-java` | `4853a77` | Paradigme du back end (l'application ne dépend que du domaine, tout accès externe passe par un port) | Paradigme et `adr-013`, suivi en partie (`architecture#q1`) |
 | `ck:2-architecture#2-3-conception-d-api-rest` | `a02aa42` | Conventions de l'API HTTP (noms, enveloppe `data`, erreurs, pagination, OpenAPI) | Conventions, `[hypothèse]` ; identifiant dans les URI non suivi (`architecture#q19`) |
-| `ck:3-developpement-backend-java#3-1-stack-technique` | `636d758` | Versions du back end (Java 25, Spring Boot 4.x) | non suivi : `adr-013` garde Java 21 et Spring Boot 3.5 (`architecture#q14`) |
-| `ck:6-developpement-frontend-angular` | `7599d1c` | Version d'Angular (19.x) et design system de l'entreprise | non suivi : Angular 20 (`architecture#q14`) ; design system : exception du PRD `prd#d6`, `adr-025` |
+| `ck:3-developpement-backend-java#3-1-stack-technique` | `636d758` | Versions du back end (Java 25, Spring Boot 4.x) | non suivi : exception `adr-032` (Java 21, Spring Boot 3.5) |
+| `ck:6-developpement-frontend-angular` | `7599d1c` | Version d'Angular (19.x) et design system de l'entreprise | non suivi : exception `adr-032` (Angular 20) ; design system : exception du PRD `prd#d6`, `adr-025` |
+| `ck:7-securite#7-5-securite-frontend-typescript` | `43cd2ce` | Rendu d'un corps markdown sans HTML actif (`req-018#ac4`) | `[hypothèse]` : assainissement par le front (`EXPERIENCE.md`), à fixer dans le fichier OpenAPI (`adr-026`) |
 | `ck:7-securite#7-6-oidc-oauth2` | `6630f5f` | Authentification par Authorization Code avec PKCE, dès qu'il y a un OIDC | sans objet tant que `adr-024` n'authentifie personne (`architecture#q17`) |
 
-La contrainte `ck:4-bases-de-donnees-offre-de-service` ne s'applique plus : le produit n'a aucune base (`adr-014`).
+La contrainte `ck:4-bases-de-donnees-offre-de-service` ne s'applique plus : le produit n'a aucune base (`adr-027`).
 
 ## Décisions
 
-`adr-001` à `adr-012` décrivent la chaîne de preuve de BMAD-IHM et ne sont pas réécrites ; une décision remplacée l'est par la ligne `Remplace` d'une décision suivante, et le gabarit ne donne pas d'autre renvoi.
-Sont remplacées : `adr-001` par `adr-014`, `adr-002` par `adr-015`, `adr-003` par `adr-016`, `adr-009` par `adr-017`, `adr-010` par `adr-024`, `adr-011` par `adr-023`, `adr-012` par `adr-021`, ainsi qu'`adr-004` par `adr-005` et `adr-007` par `adr-008` plus tôt.
-`adr-005`, `adr-006` et `adr-008` restent en place et décrivent le code hérité (`architecture#q18`).
+`adr-001` à `adr-012` décrivent la chaîne de preuve de BMAD-IHM et ne sont pas réécrites ; le script n'envoie pas un adr remplacé à l'historique et le gabarit n'a pas de marque sur le bloc : la décision qui remplace dit `Remplace`, et la liste ci-dessous fait foi.
+Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
+`adr-032` est une exception au standard d'entreprise ; `adr-033` complète `adr-018` et `adr-024` sans les remplacer.
 
 ```mermaid
 flowchart LR
@@ -351,69 +352,208 @@ flowchart LR
 - **Remplace :** aucune
 - **Pas encore respectée par :** bmad-ihm:frontend/src/styles/tokens/ porte les noms Material 3, bmad-ihm:frontend/public/fonts/ n'a ni Bricolage Grotesque ni Hanken Grotesk ; mise en conformité par écran.
 
+### adr-026 · Le contrat HTTP est un fichier OpenAPI du repository bmad-ihm, écrit avant les controllers et le client du front
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un back end et un front construits séparément qui lisent deux formes différentes pour le diff, les graphes, l'historique ou le journal des décisions.
+- **Règle :** Le contrat de l'API est le fichier bmad-ihm:contracts/openapi.yaml (chemin prévu, il n'existe pas encore [hypothèse]) ; il est écrit et relu avant les controllers et avant le client du front, et une route absente du fichier n'est pas construite ; il fixe pour chaque route le nom, les paramètres, la forme de la réponse et la forme de l'erreur, dont le diff (des segments de genre added, removed ou kept avec leur texte), le graphe (des nœuds avec clé, type, statut et titre, des liens avec source, cible et champ), l'historique (des commits avec identifiant, date, auteur et objet) et le journal des décisions (des entrées avec artefact d'origine, genre, ID, date, état ou raison, texte, rôle et décision remplacée) ; le fichier est le seul endroit où la forme se lit.
+- **Pourquoi :** Revue 08r, constat 1 (aucun requirement ne fixe une forme JSON ; le code hérité n'a pas de fichier OpenAPI, bmad-ihm:backend/pom.xml) ; décision de la demande de coordination, à confirmer par le product owner. Écarté : laisser le code des controllers faire le contrat, que check.py ne lit pas. La contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 demande une documentation OpenAPI.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** aucune
+- **Pas encore respectée par :** Le fichier n'existe pas ; il s'écrit avant la première route (ftr-005).
+
+### adr-027 · Le cache en mémoire est clé par le HEAD git et l'état du dossier de travail, revérifié à chaque ouverture ; aucune base ; le vault se lit dans un dossier local
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Une page plus ancienne que les fichiers du vault, ou une page qui mêle des frontmatters en cache et des liens frais des scripts.
+- **Règle :** Le back end ne persiste rien ; dans la première livraison le vault se lit dans un dossier local seulement (le clone persistant est reporté) ; le cache en mémoire est clé par le HEAD git plus un condensat de l'état du dossier de travail (git status --porcelain) quand le dossier est un repository, et par un condensat des dates de modification sous product-knowledge/ et product-delivery/ quand il n'en est pas un ; chaque ouverture de page revérifie la clé, donc une page n'est jamais plus ancienne que les fichiers ; l'action « actualiser » ne fait que forcer le recalcul ; PostgreSQL, Flyway, Spring Session JDBC, JPA, HashiCorp Vault, S3 WORM, Bouncy Castle, Ping Identity OIDC, Resilience4j et Bucket4j restent hors des dépendances.
+- **Pourquoi :** Revue 08r, constats 2, 6 et 13 ; décision de la demande de coordination, à confirmer par le product owner. Les agents écrivent sans committer, donc un cache clé par le seul HEAD sert des pages périmées et contredit req-021#ac2 et req-027#ac3 ; un vault sans git n'a pas de HEAD ; un clone persistant est reporté et ne peut pas rester dans la règle. Écarté : garder la relève périodique seule (adr-023). Remplace adr-014.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-014
+- **Pas encore respectée par :** Le code hérité garde ses dépendances jusqu'au retrait (bmad-ihm:backend/pom.xml) ; aucun cache n'existe encore.
+
+### adr-028 · Le produit n'approuve ni ne rejette rien et ne tient aucune revue de gouvernance ni statut de rejet
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Une revue de gouvernance ou un statut propre au produit qui contredit le statut écrit dans l'artefact.
+- **Règle :** Le produit ne tient ni revue de gouvernance, ni statut de rejet (status_override), ni miroir de commentaire de commit ; il n'écrit aucun état d'artefact ; la règle d'adr-017 s'applique à ces cas.
+- **Pourquoi :** Décision 3 du cadrage [déclaré] (2026-10-20) : la validation à quatre yeux n'est plus la direction du produit ; revue 08r, constat 3 (adr-005 contredit adr-017) ; décision de la demande de coordination, à confirmer par le product owner. Remplace adr-005.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-005
+- **Pas encore respectée par :** bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/RejectionService.java existe encore ; retiré avec la chaîne de preuve.
+
+### adr-029 · Aucune demande de modification n'est tenue par le produit, ni en base ni dans git
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un objet de demande de modification natif qui exige une table que le produit n'a plus.
+- **Règle :** Le produit ne crée, ne tient ni ne projette aucune demande de modification ; aucun code de application/change n'est repris.
+- **Pourquoi :** Décision 3 du cadrage [déclaré] : les demandes de modification ne sont plus la direction du produit ; revue 08r, constat 3 (adr-008 contredit adr-014 et adr-017) ; décision de la demande de coordination, à confirmer par le product owner. Remplace adr-008.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-008
+- **Pas encore respectée par :** bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java existe encore ; retiré avec la chaîne de preuve.
+
+### adr-030 · Le produit n'écrit jamais dans un repository, ni commentaire ni fichier, et ne demande aucune permission d'écriture au fournisseur git
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un glissement vers l'écriture dans le repository du vault ou du code, ou une permission d'écriture réclamée à GitHub.
+- **Règle :** Aucun adapter n'appelle un endpoint qui écrit un contenu, une référence, un commit ou un commentaire ; JGit ne sert qu'en lecture ; le produit ne demande aucune permission d'écriture (Contents: Write) à un fournisseur git ; le test qui garde l'écriture reste en CI et se resserre à cette règle.
+- **Pourquoi :** Décision 3 du cadrage [déclaré] et PRD (périmètre : vue en lecture) ; revue 08r, constat 3 (adr-006 autorise un commentaire de commit, ce que Conventions « Aucune mutation » contredit) ; décision de la demande de coordination, à confirmer par le product owner. Remplace adr-006.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-006
+- **Pas encore respectée par :** bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/GitWriteScopeRestrictionTest.java garde encore l'écriture d'un commentaire de commit ; à resserrer.
+
+### adr-031 · Les liens sont les champs de lien typés seulement ; une mention d'ID dans un corps n'est pas un lien
+
+- **Type :** decision
+- **Porte sur :** cap-navigation
+- **Empêche :** Un lien sortant qui n'a pas de lien entrant en face, et deux graphes qui se contredisent selon le côté qui construit l'arête.
+- **Règle :** Un lien est un champ de lien typé du frontmatter ; les citations id#dN du corps ne sont pas des liens et ne s'affichent pas comme tels ; les liens sortants se lisent dans les champs que resolve.py --artefact <type> nomme, les liens entrants viennent de links.py incoming ; le graphe local se calcule par artefact ; le graphe global se calcule par N appels de links.py incoming en parallèle borné, une seule fois par clé de cache (adr-027) ; un lien vers un ID absent est un nœud introuvable.
+- **Pourquoi :** La règle de la méthode : les liens sont des champs de lien, écrits du côté qui dépend (agf-method/help/artefacts.md [document]) ; revue 08r, constats 4 et 8 ; décision de la demande de coordination, à confirmer par le product owner, qui répond à cap-navigation#q1. Écarté : un second lecteur des liens en Java, que adr-018 interdit. Remplace adr-022.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-022
+- **Pas encore respectée par :** aucun
+
+### adr-032 · Exception : le socle garde Java 21, Spring Boot 3.5.3 et Angular 20.3 contre les standards d'entreprise
+
+- **Type :** exception
+- **Porte sur :** all
+- **Empêche :** Un écart au standard d'entreprise sans enregistrement, sans risque dit ni date de revue.
+- **Règle :** Le produit garde Java 21, Spring Boot 3.5.3 et Angular 20.3 (adr-013) ; aucune montée de version n'est faite sans décision, et aucun déploiement partagé n'est fait avant la revue de cette exception.
+- **Pourquoi :** Décision 5 du cadrage [déclaré] : Angular et Spring Boot sont conservés « pour l'instant » ; revue 08r, constat 5 ; décision de la demande de coordination, à confirmer par le product owner. Standards non suivis : ck:3-developpement-backend-java#3-1-stack-technique@636d758 (Java 25, « aucune alternative acceptée », Spring Boot 4.x) et ck:6-developpement-frontend-angular@7599d1c (Angular 19.x). Remplace la question architecture#q14.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** aucune
+- **Pas encore respectée par :** aucun
+- **Portée de l'exception :** Les versions Java 21, Spring Boot 3.5.3 et Angular 20.3 du repository bmad-ihm, contre Java 25 et Spring Boot 4.x (ck:3-developpement-backend-java#3-1-stack-technique@636d758) et Angular 19.x (ck:6-developpement-frontend-angular@7599d1c).
+- **Risque et parades :** Fin du support open source de Spring Boot 3.5 (2026-06-30) et d'Angular 20 (2026-11-28) selon le document de planning de BMAD-IHM, dates non vérifiées sur le web ; parades : pas de déploiement partagé, revue avant la première feature construite, politique de montée de version décidée par le product owner. Responsable : product owner d'agf-studio.
+- **À revoir avant le :** 2026-11-15
+
+### adr-033 · Les appels de scripts sont bornés et validés avant tout processus, et le back end n'écoute que 127.0.0.1
+
+- **Type :** decision
+- **Porte sur :** cap-acces, cap-administration, cap-consultation, cap-navigation, cap-historique, cap-nfr
+- **Empêche :** Un ID ou un nom de vault de l'URL qui devient une option ou un chemin d'une ligne de commande, un back end ouvert sur toutes les interfaces, ou des processus sans borne.
+- **Règle :** Chaque {vault} et chaque {key} d'une route est validé avant qu'un processus ne démarre : le vault contre la liste configurée, la clé contre la forme d'ID de la méthode (<trigramme>-<nnn>) ou un nom de type de document vivant ; rien de ce que l'utilisateur fournit ne devient une option (--…) ; le back end fixe server.address=127.0.0.1 dans sa propre configuration dans la première livraison ; chaque appel de script a une limite de 10 secondes [hypothèse] (le chiffre de req-028#ac5) et un pool de processus borné ; Python 3.12 et uv 0.13 sont fixés pour l'hôte et l'image [hypothèse à vérifier dans l'image] ; cette décision complète adr-018 et adr-024 sans les remplacer.
+- **Pourquoi :** Revue 08r, constats 7 et 12 ; décision de la demande de coordination, à confirmer par le product owner. uv 0.13.3 est celui de la machine de développement [observé], les scripts exigent Python 3.11 ou plus (agf-method/scripts/links.py) ; un démarrage à froid dans l'image n'est pas mesuré.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** aucune
+- **Pas encore respectée par :** bmad-ihm:backend/src/main/resources/application.yml ne fixe que server.port, donc le back end écoute sur toutes les interfaces ; aucune validation d'ID ni de pool n'existe encore.
+
+### adr-034 · Le journal des décisions lit les entrées des artefacts et de product-delivery/history/, trié par la date de l'entrée
+
+- **Type :** decision
+- **Porte sur :** cap-historique
+- **Empêche :** Un journal trié par une date que le requirement ne donne pas, ou qui lit plus de sources que lui.
+- **Règle :** Les sources sont les entrées restées dans les artefacts et les fichiers de product-delivery/history/ (req-026) ; les adr de l'architecture sont une extension [hypothèse] à confirmer ; la date affichée et triée est la date écrite dans l'entrée ; la date du commit git qui a ajouté le bloc à l'historique est une colonne en plus quand elle est connue ; une entrée est identifiée par (fichier, origine, raison, position), jamais par son seul ID ; la lecture est provisoire tant que la méthode n'expose ni les entrées ni la date d'un déplacement (adr-018).
+- **Pourquoi :** Revue 08r, constat 9 : adr-020 triait par la date du commit, req-026#ac1 et ac2 par la date de l'entrée ; décision de la demande de coordination, à confirmer par le product owner. Remplace adr-020.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-020
+- **Pas encore respectée par :** aucun
+
+### adr-035 · Statuts, types et champs de lien viennent de resolve.py --artefact ; la famille de pastille est calculée par le back end d'après le design
+
+- **Type :** decision
+- **Porte sur :** cap-consultation, cap-navigation
+- **Empêche :** Une liste de statuts ou de types écrite en dur, ou deux couleurs pour le même statut.
+- **Règle :** Les statuts, les transitions et les champs de lien d'un type se lisent par resolve.py --artefact <type>, jamais en dur, le résultat étant mis en cache car il est fixe par type ; le back end envoie un type, un statut, une famille et des liens typés ; la famille est calculée par le back end d'après la table du design (design#cp1) et la même pour tous les types ; un statut hors de la table est envoyé sans famille et le front le montre en famille neutre ; les cinq documents vivants ont pour clé leur nom de type (prd, architecture, design, experience, product-glossary).
+- **Pourquoi :** Revue 08r, constats 14 et 19 ; la table des familles est du design [document] (product-knowledge/DESIGN.md), elle-même une [hypothèse] contre une règle du design system (design#q10), et n'est pas répétée ici ; aucun script ne donne la famille (gap pour agf-method) ; décision de la demande de coordination, à confirmer par le product owner. Remplace adr-021.
+- **Depuis :** 2026-10-20
+- **Décidé par :** exécution headless
+- **Remplace :** adr-021
+- **Pas encore respectée par :** aucun
+
 ## Conventions
 
 | Sujet | Convention |
 |---|---|
-| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`ftr-002`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-021`, `architecture#q19`). |
-| Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[hypothèse]` d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42`. Les dates d'une entrée restent `AAAA-MM-JJ` comme la méthode les écrit ; celles de git gardent le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
-| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Aucune mutation : seules les lectures et l'action « actualiser » (`adr-023`). Un script d'agf-method échoue ou dépasse son délai : l'API répond une erreur nommant le vault et la commande, jamais les artefacts d'un autre vault (`req-028#ac3`). Aucun secret dans la configuration commitée ; le chemin d'un vault est une propriété du back end `[hypothèse]`. |
+| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`ftr-002`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-033`, `architecture#q19`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
+| Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[hypothèse]` d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-026`). La date d'une entrée reste `AAAA-MM-JJ` comme la méthode l'écrit ; celle de git garde le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
+| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Aucune mutation : seules les lectures et l'action « actualiser », qui force le recalcul (`adr-027`, `architecture#q22`). Un script d'agf-method échoue ou dépasse son délai : l'API le dit pour la partie concernée, jamais les artefacts d'un autre vault (`req-028#ac5`, `adr-033`). Aucun secret dans la configuration commitée ; les dossiers des vaults sont une propriété du back end `[hypothèse]`. |
 
 ## Contrats
 
-Le contrat HTTP est le code des controllers : le back end hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`). Les routes ci-dessous sont à créer `[hypothèse]`  ; les noms et les formes sont fixés par les requirements cités, pas par le code.
+Le contrat HTTP est le fichier OpenAPI `bmad-ihm:contracts/openapi.yaml`, chemin prévu qui n'existe pas encore `[hypothèse]` (`adr-026`) ; le code hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`).
+Une ligne par route, nommée court ; la route et les requirements qu'elle sert sont ci-dessous.
 
 | Contrat | Type | Propriétaire | Emplacement |
 |---|---|---|---|
-| `GET /api/v1/vaults` : les vaults configurés par leur nom, et lesquels ne s'ouvrent pas (`req-028`) ; `GET /api/v1/vaults/{vault}/repositories` : nom, remote sans credential, branche (`req-027`) | API | back end | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` |
-| `GET /api/v1/vaults/{vault}/artifacts` : liste (clé, type, titre, statut, famille, fichier source ; `req-015`, `req-019`) ; `GET /api/v1/vaults/{vault}/overview` : comptes par type et par statut (`req-030`) | API | back end | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/` |
-| `GET /api/v1/vaults/{vault}/artifacts/{key}` : frontmatter typé, corps markdown, statut, famille (`req-016`, `req-017`, `req-018`) ; `…/links` : liens sortants et entrants (`req-020`, `req-021`) | API | back end | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/` |
-| `GET …/artifacts/{key}/graph` et `GET /api/v1/vaults/{vault}/graph` : nœuds et liens, nœud introuvable compris (`req-022`, `req-023`) | API | back end | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/` |
-| `GET …/artifacts/{key}/history` ; `GET …/artifacts/{key}/diff?from=&to=` : diff mot à mot (`req-024`, `req-025`) ; `GET /api/v1/vaults/{vault}/decisions` : journal (`req-026`) | API | back end | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/` |
-| `POST /api/v1/vaults/{vault}/refresh` : relit le HEAD et vide le cache (`adr-023`) | API | back end | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` |
-| Sorties JSON de `links.py`, `resolve.py`, `check.py`, `entries.py verdict` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault ; formes à garder stables, lacunes en feedback (`adr-018`) |
+| `vaults` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `vault-overview` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `artifact-list` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `artifact` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `artifact-links` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `artifact-history` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `artifact-diff` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `vault-graph` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `artifact-graph` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `decision-log` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `repositories` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `refresh` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
+
+- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé, et lesquels ne s'ouvrent pas (`req-028`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche (`req-027`).
+- `artifact-list` : `GET …/vaults/{vault}/artifacts`, avec `?type=` et `?status=` ; clé, type, titre, statut, famille, fichier source (`req-015`, `req-019`, `req-030`). `vault-overview` : `GET …/vaults/{vault}/overview`, les comptes par type et par statut et les trois groupes de `req-030` (`[hypothèse]`, `experience#q17`).
+- `artifact` : `GET …/artifacts/{key}`, frontmatter typé, corps markdown, statut, famille et fichier source (`req-016` à `req-019`). `artifact-links` : `…/links`, liens sortants et entrants (`req-020`, `req-021`).
+- `artifact-graph` : `…/artifacts/{key}/graph`, et `vault-graph` : `GET …/vaults/{vault}/graph` ; nœuds (clé, type, statut, titre) et liens (source, cible, champ), nœud introuvable compris (`req-022`, `req-023`).
+- `artifact-history` : `…/history`, des commits (identifiant, date, auteur, objet) ; `artifact-diff` : `…/diff?from=&to=` où `from` et `to` sont des identifiants de commit, des segments de genre `added`, `removed` ou `kept` avec leur texte (`req-024`, `req-025`).
+- `decision-log` : `GET …/vaults/{vault}/decisions`, des entrées (artefact d'origine, genre, ID, date, état ou raison, texte, rôle, décision remplacée ; `req-026`). `refresh` : `POST …/vaults/{vault}/refresh` (`architecture#q22`).
+- Le back end n'appelle ni `check.py` ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py`, qui ne servent pas la lecture ; `adr-018` reste.
 
 ## Pile technique
 
-Versions lues dans les fichiers de build du code (`bmad-ihm:backend/pom.xml`, `bmad-ihm:frontend/package.json`, `bmad-ihm:frontend/Dockerfile`, `bmad-ihm:backend/Dockerfile`) ; le code en reste propriétaire. Retirés par `adr-014` : PostgreSQL 16, Flyway, Spring Vault 3.1.3, AWS SDK S3 2.25.33, Bouncy Castle 1.78.1, Resilience4j 2.3.0, Bucket4j 8.14.0, HashiCorp Vault, Terraform.
+Versions lues dans les fichiers de build du code (`bmad-ihm:backend/pom.xml`, `bmad-ihm:frontend/package.json`, `bmad-ihm:frontend/Dockerfile`, `bmad-ihm:backend/Dockerfile`) ; le code en reste propriétaire. Retirés par `adr-027` : PostgreSQL 16, Flyway, Spring Vault 3.1.3, AWS SDK S3 2.25.33, Bouncy Castle 1.78.1, Resilience4j 2.3.0, Bucket4j 8.14.0, HashiCorp Vault, Terraform.
 
 | Nom | Version |
 |---|---|
-| Java | 21 |
-| Spring Boot | 3.5.3 |
-| JGit | 6.10.0 (non vérifié pour le suivi des renommages, `adr-019`) |
-| Caffeine | version gérée par Spring Boot 3.5.3 (cache par HEAD) |
+| Java | 21 (exception `adr-032`) |
+| Spring Boot | 3.5.3 (exception `adr-032`) |
+| JGit | 6.10.0 ; suivi des renommages : non vérifié, à vérifier dans le jar à la première story de l'historique (le jar n'est pas dans le cache Maven local) |
+| Bibliothèque de diff mot à mot | `io.github.java-diff-utils:java-diff-utils`, version à vérifier `[hypothèse]` |
+| Caffeine | version gérée par Spring Boot 3.5.3 (cache, `adr-027`) |
 | ArchUnit | 1.4.1 |
 | Maven (image de build) | 3.9 |
-| Angular, Angular CDK | 20.3, 20.2 (Angular Material 20.2 jusqu'à son retrait, `adr-025`) |
+| Angular, Angular CDK | 20.3, 20.2 (exception `adr-032`) ; Angular Material 20.2 jusqu'à son retrait (`adr-025`) |
 | TypeScript | 5.9 |
 | marked (rendu du markdown) | 15.0 |
 | Node.js (image de build) | 22 |
-| Python et uv (hôte et image du back end) | Python 3.11 ou plus, déclaré par les scripts (`agf-method/scripts/links.py`) ; uv : version non fixée |
+| Python, uv (hôte et image du back end) | 3.12 et 0.13 `[hypothèse]` à vérifier dans l'image (`adr-033`) ; les scripts exigent Python 3.11 ou plus (`agf-method/scripts/links.py`) |
 
-La bibliothèque de graphe n'est pas choisie : le code n'en a aucune `[observé]` et elle est une `[hypothèse]` à trancher à la première feature de graphe, sur ce que le design demande (nœud en `radius-sm`, trait de `stroke`, `design#q11`, `design#q12`).
+La bibliothèque de graphe est une question datée (`architecture#q21`).
 
 ## Repositories
 
 | Repository | Rôle | Contenu |
 |---|---|---|
-| `bmad-ihm` | back end et front end (mono-repository) | Le back end Spring Boot, le front Angular, et, tant qu'ils ne sont pas retirés, le code de la chaîne de preuve de BMAD-IHM, ses migrations et son infrastructure (`adr-014`) ; le repository garde son nom. |
+| `bmad-ihm` | back end et front end (mono-repository) | Le back end Spring Boot, le front Angular, le fichier OpenAPI prévu (`adr-026`) et, tant qu'ils ne sont pas retirés, le code de la chaîne de preuve de BMAD-IHM, ses migrations et son infrastructure (`adr-027`) ; le repository garde son nom. |
 
 ## Structure et déploiement
 
 ```mermaid
 flowchart TB
   nav["Navigateur"] --> web["Front Angular"]
-  web -->|"/api"| be["Back end Spring Boot"]
-  be -->|"uv run, processus"| scripts["Scripts d'agf-method du vault"]
-  be -->|"JGit, lecture"| git[("Vault : dossier avec .git")]
+  web -->|"/api"| be["Back end Spring Boot, 127.0.0.1"]
+  be -->|"uv run, processus bornés"| scripts["Scripts d'agf-method du vault"]
+  be -->|"JGit, lecture"| git[("Vault : dossier local")]
   scripts --> git
-  be --> cache["Cache en mémoire, clé par HEAD"]
+  be --> cache["Cache en mémoire, clé HEAD + dossier de travail"]
 ```
 
-Exécution locale `[hypothèse]` : `ng serve` pour le front (proxy de `/api` vers le port 8080, `bmad-ihm:frontend/proxy.conf.json`, dont les routes `/oauth2` et `/login` tombent avec `adr-024`) et le jar Spring Boot pour le back end, avec une propriété qui donne le dossier du vault (une liste de dossiers pour plusieurs vaults), Java 21, Node 22 et `uv` avec Python 3.11 présents sur la machine.
+Exécution locale `[hypothèse]` : `ng serve` pour le front (proxy de `/api` vers le port 8080, `bmad-ihm:frontend/proxy.conf.json`, dont les routes `/oauth2` et `/login` tombent avec `adr-024`) et le jar Spring Boot pour le back end, avec une propriété qui liste les dossiers des vaults, Java 21, Node 22 et `uv` avec Python présents sur la machine.
 Le back end hérité ne démarre pas sans variables d'annuaire `[observé]` (`bmad-ihm:backend/src/main/resources/application.yml`) : elles tombent avec `adr-024`.
-L'image du back end n'a ni shell ni Python (`bmad-ihm:backend/Dockerfile`, image d'exécution minimale d'après `bmad-ihm:backend/pom.xml`) : `adr-018` impose Python et `uv` dans l'image, donc une image à revoir avant tout déploiement partagé (`architecture#q17`).
+L'image d'exécution héritée est `cgr.dev/chainguard/jre:openjdk-21-dev`, qui a un shell busybox et `wget` et pas de Python `[observé]` (`bmad-ihm:backend/Dockerfile`) : `adr-018` impose Python et `uv`, donc une image avec Python et `uv` est à construire avant tout déploiement partagé (`architecture#q17`).
 Aucun environnement, aucune infrastructure et aucune supervision ne sont décidés pour la première livraison, qui tourne en local (voir « Reporté »).
 
 ## Carte capabilities → architecture
@@ -423,20 +563,20 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 
 | Capability ou zone | Vit dans | Régie par |
 |---|---|---|
-| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` | `adr-024` |
-| `cap-administration` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` | `adr-014`, `adr-018`, `adr-023` |
-| `cap-consultation` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-021`, `adr-025` |
-| `cap-navigation` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-022`, `adr-025` |
-| `cap-historique` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/` | `adr-019`, `adr-020` |
+| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` | `adr-024`, `adr-033` |
+| `cap-administration` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` | `adr-027`, `adr-018`, `adr-033` |
+| `cap-consultation` (liste, page, aperçu) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-035`, `adr-025`, `adr-026`, `adr-027` |
+| `cap-navigation` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-031`, `adr-025` |
+| `cap-historique` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/` | `adr-019`, `adr-034`, `adr-030` |
 | `cap-super-agent` | aucune : hors de la première livraison | `architecture#q16` |
-| `cap-nfr` | transverse | conventions, `adr-013`, `adr-014`, `adr-024` |
+| `cap-nfr` | transverse | conventions, `adr-013`, `adr-027`, `adr-024`, `adr-032`, `adr-033` |
 
 ## Reporté
 
 - La discussion avec le super agent : hors de la première feature (`prd#d7`) ; à décider quand le runtime est tranché (`architecture#q16`).
 - L'authentification et les rôles : inutiles en local ; à décider avant tout déploiement partagé (`architecture#q17`).
-- La recherche à grande échelle : la liste se filtre en mémoire sur le cache ; à décider au-delà de quelques milliers d'artefacts `[hypothèse]`.
-- Le clonage d'un vault distant par le produit, avec l'authentification d'un remote privé : la première livraison lit un dossier qui existe déjà ; à décider quand un vault n'est pas sur la machine du back end.
+- La recherche à grande échelle : la liste se filtre sur le cache dans le back end (`?type=`, `?status=`) ; à décider au-delà de quelques milliers d'artefacts `[hypothèse]`.
+- Le clone persistant d'un vault distant par le produit, et l'authentification d'un remote privé : la première livraison lit un dossier local qui existe déjà (`adr-027`) ; à décider quand un vault n'est pas sur la machine du back end.
 - La supervision, les traces et les logs : à décider avec le déploiement partagé.
 - Un cache externe : inutile pour un vault lu par une équipe ; à décider si plusieurs instances du back end le partagent.
 
@@ -445,16 +585,6 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 - **q1** · 2026-10-20 · open · Le test d'architecture doit-il garder plus que la règle du domaine, et quels noms de paquets garder ? Aujourd'hui le seul test de dépendance ne garde que le domaine (bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java), des services d'application importent des classes d'adapter, et le planning et la contrainte ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 nomment la couche externe infrastructure là où le code a adapter/in et adapter/out. La question du JDBC direct tombe avec la base (adr-014).
   - Posée par : exécution headless
   - Responsable : sponsor
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q12** · 2026-10-20 · open · Quelle est la politique de montée de version des composants épinglés ? Le planning note que le support open source de Spring Boot 3.5 s'arrête le 2026-06-30 et celui d'Angular 20 le 2026-11-28 (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, section Starter Template Evaluation, 2026-05-10) ; le code épingle Spring Boot 3.5.3 et Angular 20.3.26 (bmad-ihm:backend/pom.xml, bmad-ihm:frontend/package-lock.json). Ces dates n'ont pas pu être revérifiées sur le web dans cette exécution (non vérifié).
-  - Posée par : exécution headless
-  - Responsable : sponsor
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q14** · 2026-10-20 · open · Garder Angular 20, Spring Boot 3.5 et Java 21 est-il une exception aux contraintes d'entreprise, et faut-il l'écrire comme telle ? La contrainte ck:6-developpement-frontend-angular@7599d1c donne Angular 19.x, TypeScript 5.8 et Node 24, et ck:3-developpement-backend-java#3-1-stack-technique@636d758 donne Java 25 et Spring Boot 4.x ; le code a Angular 20.3, TypeScript 5.9, Java 21 et Spring Boot 3.5.3 (bmad-ihm:frontend/package.json, bmad-ihm:backend/pom.xml) et le cadrage garde ce socle « pour l'instant » [déclaré]. Aucune décision de type exception n'est écrite : la date de revue et le risque sont à donner par le product owner.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q15** · 2026-10-20 · open · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-019 montre le nom de git tel quel en attendant la réponse [hypothèse].
@@ -472,11 +602,6 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q18** · 2026-10-20 · open · adr-005, adr-006 et adr-008 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-006 reste vraie par sa borne, puisque adr-019 n'écrit jamais dans git.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 - **q19** · 2026-10-20 · open · Les artefacts s'adressent-ils par leur ID dans les URI de l'API, malgré la contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 qui veut des identifiants techniques (UUID) et jamais d'identifiant fonctionnel ? Le vault n'a pas d'UUID : l'identité d'un artefact est son ID (ftr-002, req-014) et les cinq documents vivants n'ont que leur nom de type. Les conventions de l'API (enveloppe data, format d'erreur, pagination, documentation OpenAPI) sont une [hypothèse] tant que cette question et celle des conventions ne sont pas tranchées.
   - Posée par : exécution headless
   - Responsable : Architect
@@ -487,3 +612,18 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q21** · 2026-10-20 · open · Quelle bibliothèque de graphe pour le front ? Le code n'en a aucune (bmad-ihm:frontend/package.json) et le graphe local et le graphe global doivent rendre le nœud en radius-sm, le trait de 1,5 px et la flèche du design (design#cp5) ; le choix dépend de ce que le design autorise (design#q11, design#q12) et se fait à la première feature de graphe.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-027 la garde comme recalcul forcé du cache, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+- **q23** · 2026-10-20 · open · Le product owner confirme-t-il les décisions que la coordination a proposées ? Sont à confirmer : adr-013 à adr-016, adr-017 à adr-019, adr-023 à adr-031, adr-033 à adr-035 et l'exception adr-032 ; chacune porte « Décidé par : exécution headless » tant qu'il ne les a pas confirmées, ce qui est une porte avant le statut active.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-15

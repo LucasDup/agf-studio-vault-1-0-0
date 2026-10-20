@@ -101,3 +101,27 @@ Origine : architecture · corrected
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
+
+Origine : architecture · dropped
+- **q14** · 2026-10-20 · dropped · Garder Angular 20, Spring Boot 3.5 et Java 21 est-il une exception aux contraintes d'entreprise, et faut-il l'écrire comme telle ? La contrainte ck:6-developpement-frontend-angular@7599d1c donne Angular 19.x, TypeScript 5.8 et Node 24, et ck:3-developpement-backend-java#3-1-stack-technique@636d758 donne Java 25 et Spring Boot 4.x ; le code a Angular 20.3, TypeScript 5.9, Java 21 et Spring Boot 3.5.3 (bmad-ihm:frontend/package.json, bmad-ihm:backend/pom.xml) et le cadrage garde ce socle « pour l'instant » [déclaré]. Aucune décision de type exception n'est écrite : la date de revue et le risque sont à donner par le product owner.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Remplacée par l exception adr-032, qui enregistre l écart de version avec les standards d entreprise, son risque et sa date de revue.
+
+Origine : architecture · dropped
+- **q12** · 2026-10-20 · dropped · Quelle est la politique de montée de version des composants épinglés ? Le planning note que le support open source de Spring Boot 3.5 s'arrête le 2026-06-30 et celui d'Angular 20 le 2026-11-28 (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, section Starter Template Evaluation, 2026-05-10) ; le code épingle Spring Boot 3.5.3 et Angular 20.3.26 (bmad-ihm:backend/pom.xml, bmad-ihm:frontend/package-lock.json). Ces dates n'ont pas pu être revérifiées sur le web dans cette exécution (non vérifié).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Remplacée par l exception adr-032 : les dates de fin de support du planning y sont dans le risque, avec la revue au 2026-11-15, plus tôt que la date d Angular 20 ; la question était datée du 2026-11-20 et son responsable, sponsor, est un rôle de l ancienne direction que correct ne peut pas changer.
+
+Origine : architecture · dropped
+- **q18** · 2026-10-20 · dropped · adr-005, adr-006 et adr-008 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-006 reste vraie par sa borne, puisque adr-019 n'écrit jamais dans git.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : adr-028, adr-029 et adr-030 remplacent adr-005, adr-008 et adr-006 : la question est tranchée par la demande de coordination.

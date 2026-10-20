@@ -45,7 +45,8 @@ template_version: 3
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Les mentions d'un ID dans le texte d'un artefact comptent-elles comme des liens dans les graphes, ou seuls les champs de lien du frontmatter ? Le cadrage dit « tous les artefacts reliés » [déclaré] sans préciser ; les liens de la méthode sont les champs de lien, écrits du côté qui dépend [document] (agf-method/help/artefacts.md).
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non
+## Décisions
+
+- **d1** · 2026-10-20 · Une mention d'ID dans le corps d'un artefact n'est pas un lien : seuls les champs de lien du frontmatter forment les liens et les graphes.
+  - Raison : La règle de la méthode : un lien est écrit une seule fois, du côté qui dépend, dans un champ de lien (agf-method/help/artefacts.md [document]) ; l'architecture l'enregistre dans adr-031, à confirmer par le product owner.
+  - Décidé par : exécution headless
