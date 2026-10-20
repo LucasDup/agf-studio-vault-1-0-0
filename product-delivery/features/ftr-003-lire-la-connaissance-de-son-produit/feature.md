@@ -43,7 +43,7 @@ Un product owner retrouve un artefact de son espace et le lit avec son frontmatt
 ## Terminé quand
 
 1. L'aperçu de l'espace montre le nombre d'artefacts par type et par statut (`req-030#ac1`).
-2. La liste montre les artefacts classés par type puis par titre, avec leur statut et leur fichier source (`req-015#ac1`, `req-019#ac1`).
+2. La liste montre les artefacts classés par type puis par titre, avec leur statut et leur fichier source (`req-015#ac1`, `req-015#ac4`, `req-019#ac1`).
 3. La page d'un artefact montre son frontmatter en tags et en pastille de statut, sans YAML (`req-017#ac1`).
 4. Un script dans le corps d'un artefact ne s'exécute pas (`req-018#ac4`).
 5. La page montre les liens sortants et entrants, un ID absent marqué introuvable (`req-020#ac1`, `req-020#ac3`, `req-021#ac1`).

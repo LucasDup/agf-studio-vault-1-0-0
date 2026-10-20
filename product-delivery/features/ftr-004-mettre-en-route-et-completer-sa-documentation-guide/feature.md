@@ -45,9 +45,10 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 
 ## Terminé quand
 
-1. Le setup guidé reprend à la première étape non faite, et une étape faite l'est pour tous les membres (`req-046#ac1`, `req-046#ac2`).
-2. La progression marque chaque type de la connaissance produit fait ou à faire (`req-047#ac1`).
-3. Quand chaque type a au moins un artefact, la progression affiche « Documentation complète » et le super agent demande s'il reste quelque chose à livrer (`req-047#ac2`).
-4. L'équipe d'agf-studio passe de l'espace branché au premier PRD fusionné en suivant le setup (`jrn-012#s5`).
+1. Le setup guidé propose d'abord les connexions au tech lead, puis les étapes collectives dans l'ordre (`req-046#ac1`).
+2. Le setup reprend à la première étape non faite, et une étape faite l'est pour tous les membres (`req-046#ac2`).
+3. La progression marque chaque type de la connaissance produit fait ou à faire (`req-047#ac1`).
+4. Quand chaque type a au moins un artefact, la progression affiche « Documentation complète » et le super agent demande s'il reste quelque chose à livrer (`req-047#ac2`).
+5. L'équipe d'agf-studio passe de l'espace branché au premier PRD fusionné en suivant le setup (`jrn-012#s5`).
 
 ## Décisions

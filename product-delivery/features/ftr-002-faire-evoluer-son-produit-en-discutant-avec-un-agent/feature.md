@@ -49,9 +49,9 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 ## Terminé quand
 
 1. Une demande faite dans une conversation devient un artefact écrit par l'agent concerné (`req-048#ac1`).
-2. Rien n'est fusionné avant « OK », et après « OK » le changement est dans la branche principale du vault avec l'identité de celui qui a cliqué (`req-049#ac1`, `req-049#ac2`).
+2. Rien n'est fusionné avant « OK », et après « OK » le changement est dans la branche principale du vault avec l'identité de celui qui a cliqué (`req-049#ac3`, `req-049#ac2`).
 3. Deux conversations qui créent le même identifiant ne fusionnent pas toutes les deux, et la conversation bloquée dit pourquoi (`req-050#ac2`).
-4. Au-delà de 10 s sans réponse, « Interrompre » arrête l'agent sans rien fusionner (`req-051#ac2`).
+4. Au-delà de 10 s sans réponse, « Interrompre » arrête l'agent sans rien fusionner (`req-051#ac2`, `req-051#ac3`).
 5. Une conversation abandonnée se reprend depuis la liste des conversations (`req-053#ac2`).
 
 ## Décisions
