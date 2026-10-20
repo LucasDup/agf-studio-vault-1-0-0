@@ -25,6 +25,7 @@ template_version: 3
 - Les conversations avec les agents et les skills de la méthode, selon la configuration d'agf-method de l'espace (voir `cap-administration`).
 - L'écriture des artefacts par les agents, sur une branche propre à chaque conversation, fusionnée par le bot à la fin de la conversation, conflits résolus par l'agent ou signalés (`prd#d30`).
 - La discussion affichée à côté de l'artefact lu.
+- La relecture des changements proposés par l'agent, affichés très simplement, validés d'un clic sur « OK », qui déclenche la fusion ; une conversation abandonnée sans « OK » garde sa branche un temps pour y revenir `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 
 **N'inclut pas :**
 
@@ -49,3 +50,7 @@ template_version: 3
   - Remplace : cap-super-agent#d2
   - Décidé par : product owner d'agf-studio
 _1 décision remplacée, voir l'historique._
+
+- **d4** · 2026-10-20 · L'utilisateur relit les changements que l'agent propose, affichés très simplement, et les valide d'un clic sur « OK », qui déclenche la fusion de la branche de la conversation ; une conversation abandonnée sans « OK » n'est pas fusionnée et garde sa branche un temps pour y revenir.
+  - Raison : Réponses du product owner d'agf-studio [déclaré] (2026-10-20) : afficher très simplement les changements pour relecture, valider par un clic, garder une durée de rétention pour une conversation abandonnée. Précise le moment de la fusion de prd#d30. Durée de rétention : jrn-013#q1.
+  - Décidé par : product owner d'agf-studio
