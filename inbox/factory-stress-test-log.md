@@ -233,3 +233,36 @@ The procedure is in `inbox/factory-stress-test-runbook.md` (sections 4 and 5); t
 2026-10-21T16:42:35Z · worker redémarré sur d34ab43 (fixes 61, 62, 66, 69, 70) ; le retour sty-016 doit rejouer
 2026-10-21T16:47:35Z · retour sty-016 repris sur worker d34ab43 (étape devops du retour lancée) : fix 70 vérifié en direct
 2026-10-21T16:52:11Z · sty-016 : le retour 1 n'a rien changé (test ID manquant dans l'expérience, hors périmètre du tester), PM accepte fbffdbd inchangé (accepted-10) ; CI ci-7 en cours, échec attendu ; le coordinateur arrêtera le run et posera la question bloquante au ux
+2026-10-21T18:30:36Z briefs 72 (0.7.0 plan, p8) and 73 (G-106 proposal, p6) sent
+2026-10-21T18:33:41Z agf-method plan 0.7.0 merged a7e00b5 and pushed (report 72)
+2026-10-21T18:36:25Z 0.7.0 build briefs 74 (p8) 75 (p7) 76 (p1) 77 (pB) and triage brief 71 (p9) sent
+2026-10-21T18:38:34Z umbrella: triage archive 512bfc5 + pointer bump pushed (report 71)
+2026-10-21T18:38:39Z brief 78 (contracts link) sent to p9
+2026-10-21T18:41:03Z agf-method breakdown rules merged fa3662e and pushed (report 77)
+2026-10-21T18:41:08Z brief 79 (release gate) sent to pB
+2026-10-21T18:41:40Z agf-method manifest paths merged a28c1ac and pushed (report 76)
+2026-10-21T18:43:13Z agf-method ready rule merged 1834593 and pushed (report 74)
+2026-10-21T18:43:49Z agf-method contracts link merged 5ff23c2 and pushed (report 78)
+2026-10-21T18:44:53Z agf-method G-106 proposal merged ef5d415 and pushed (report 73)
+2026-10-21T18:45:55Z brief 81 (plan 0.8.0, D111) sent to p6
+2026-10-21T18:46:20Z follow-up 75b (done exempt from replaced-adr rule) sent to p7
+2026-10-21T18:46:31Z agf-method release gate merged e8746e5 and pushed (report 79)
+2026-10-21T18:48:34Z agf-method check rules merged e8746e5 and pushed (reports 75, 75b; coordinator fixed a literal 
+ in the docstring)
+2026-10-21T18:50:03Z agf-method: check rules 9eae2b2 (quality green on main) and plan 0.8.0 merged 4ac51c5, pushed (reports 75, 81)
+2026-10-21T18:50:13Z briefs 80 (release 0.7.0, p7) and 82 (0.8.0 types and core scripts, p8) sent
+2026-10-21T18:57:59Z agf-method 0.7.0 merged 4962fd5, tagged v0.7.0, pushed (report 80)
+2026-10-21T18:58:42Z umbrella pointer bump 4086806 pushed; brief 86 (inbox batch of reports 71-81) sent to p9
+2026-10-21T19:00:32Z umbrella inbox batch ca0cf17 pushed (report 86); inbox 193 bullets of today (145 after the archive + 49)
+2026-10-21T19:14:07Z agf-method folder types merged 67e71ba and pushed (report 82)
+2026-10-21T19:14:23Z brief 83 (0.8.0 checks, links, lint) sent to p8
+2026-10-21T19:24:07Z session resumed; brief 83 still running on p8 (4 commits on build/folder-checks), waiter relaunched
+2026-10-21T19:29:53Z agf-method folder checks merged bc633da and pushed (report 83)
+2026-10-21T19:30:41Z briefs 84 (migration engine, p8) and 85a (artefact skills and knowledge, p6) sent
+2026-10-21T19:41:48Z agf-method folder skills merged 9c5f3a4 and pushed (report 85a); 84 still running
+2026-10-21T19:54:00Z agf-method migration engine merged ecb9347, quality green on main, pushed (report 84)
+2026-10-21T19:54:06Z brief 85b (agf-setup narration, changelog copy, proposal deleted) sent to p8
+2026-10-21T19:57:57Z agf-method setup narration merged 161b635 and pushed (report 85b); release brief 87 sent to p8
+2026-10-21T20:03:19Z agf-method 0.8.0 merged 796fd33, tagged v0.8.0, pushed (report 87)
+2026-10-21T20:03:25Z umbrella pointer bump to agf-method 0.8.0 pushed; brief 88 (inbox batch 82-87) sent to p9
+2026-10-21T20:04:50Z umbrella inbox batch pushed (report 88); session closing report
