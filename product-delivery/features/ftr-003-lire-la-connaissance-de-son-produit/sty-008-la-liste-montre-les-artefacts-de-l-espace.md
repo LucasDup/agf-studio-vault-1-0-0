@@ -69,3 +69,8 @@ Un product owner ou un business analyst voit, de l'écran du vault au back end, 
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
+
+- **q2** · 2026-10-21 · open · the triage changed the frozen part of agf-studio-acceptance: coverage/white-box.md, src/test/resources/features/ftr-002/sty-017.feature, src/test/resources/features/ftr-002/sty-018.feature, src/test/resources/features/ftr-002/sty-019.feature, src/test/resources/features/ftr-002/sty-020.feature, src/test/resources/features/ftr-002/sty-021.feature, src/test/resources/features/ftr-002/sty-022.feature, src/test/resources/features/ftr-002/sty-023.feature, src/test/resources/features/ftr-002/sty-024.feature, src/test/resources/features/ftr-002/sty-025.feature, src/test/resources/features/ftr-002/sty-026.feature, src/test/resources/features/ftr-002/sty-027.feature, src/test/resources/features/ftr-002/sty-028.feature, src/test/resources/features/ftr-002/sty-029.feature, src/test/resources/features/ftr-002/sty-030.feature (commit none, to revert)
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
