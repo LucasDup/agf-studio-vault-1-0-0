@@ -104,7 +104,3 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
   - Posée par : exécution headless
   - Responsable : architecte
   - Bloquante : non
-- **q4** · 2026-10-21 · open · l'étape devops est bloquée : aucune raison donnée
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : oui

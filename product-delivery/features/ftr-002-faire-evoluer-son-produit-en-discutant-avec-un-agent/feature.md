@@ -121,7 +121,3 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
-- **q7** · 2026-10-21 · open · l'étape devops est bloquée : aucune raison donnée
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : oui
