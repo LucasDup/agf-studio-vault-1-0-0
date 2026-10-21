@@ -90,22 +90,24 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - **d8** · 2026-10-21 · Each breaking change has a decision saying why a compatible change was not possible, with the architect's analysis of the impact on the consumers.
   - Raison : Revue de spécification : les trois évolutions de contrat sont compatibles, aucune n'est cassante.
   - Décidé par : reviewer
+- **d9** · 2026-10-21 · Le spike spk-001 est conduit par le mainteneur hors de l'usine (accès Copilot, politiques de l'organisation GitHub) ; la conception de ftr-002 va jusqu'à ready sans attendre sa réponse, et la construction des stories commence quand le spike est done.
+  - Raison : L'usine ne lance pas de spike (BuildFeatureWorkflow ne construit que des stories) et la réponse demande des accès que seul le mainteneur a ; le découpage reste celui de ftr-002#d2.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d10** · 2026-10-21 · Après une résolution de conflit par l'agent, l'utilisateur relit le résultat et donne un nouveau « OK » avant la fusion : aucune fusion sans « OK » sur le contenu final.
+  - Raison : Fusionner un contenu non relu contredit req-050 ; le coût d'une relecture de plus est faible.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d11** · 2026-10-21 · Une conversation se termine par le « OK » de l'utilisateur (fusionnée) ou par son abandon explicite, porté par une route d'abandon du contrat conversations ; une conversation sans activité au-delà de la durée de rétention configurée passe à abandonnee ; la reprise d'une conversation abandonnée n'est pas dans ftr-002.
+  - Raison : Le contrat a l'état abandonnee sans route qui le pose ; l'architecte ajoute la route à la prochaine conception (sty-028, sty-030).
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d12** · 2026-10-21 · La feature reste entière avec ses 15 tickets : les trois stories de contrat sont des copies de YAML comptées à part du plafond de 8 ; pas de scission.
+  - Raison : Scinder ajouterait une feature sans valeur propre.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Quand l'agent résout un conflit après « OK » (prd#d30, req-050#ac1), le contenu fusionné n'est plus celui que le participant a relu : faut-il une nouvelle relecture et un nouveau « OK » après toute résolution de conflit par l'agent, ou la fusion suit-elle directement ? La revue cas limites recommande un nouveau « OK ».
-  - Posée par : coordinateur
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-05
 - **q2** · 2026-10-20 · open · req-049#ac2 prouve l'identité du commit avec un participant invité (« dev-b »), alors que l'invitation (req-052) est hors de cette feature et que la tranche locale n'a qu'un utilisateur, celui du poste : le critère est-il réécrit pour un seul participant, ou prouvé seulement dans la tranche partagée ?
   - Posée par : coordinateur
   - Responsable : business analyst
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-- **q3** · 2026-10-20 · open · Qu'est-ce que la « fin d'une conversation » qui détruit le conteneur de session (adr-046) : la fermeture du panneau, « OK », un délai d'inactivité ? Et comment une conversation reprise depuis la liste (req-053#ac2) retrouve-t-elle son contexte dans une nouvelle session : messages rejoués, résumé, ou worktree seul ?
-  - Posée par : coordinateur
-  - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-05
 - **q4** · 2026-10-20 · open · Quelle politique d'approbation automatique des outils la session Copilot applique-t-elle (req-056, point 3) : la liste conseillée par la méthode (shell(uv:*) et write, agf-method/help/copilot.md), ou tout autoriser en comptant sur l'isolation du conteneur (req-031) ? À décider en ADR avant le spike.
@@ -113,10 +115,6 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-05
-- **q5** · 2026-10-21 · open · Le découpage compte 15 tickets, au-delà de 8 : la feature n'est pas scindée (exécution headless). [hypothèse] : garder une seule feature, les tickets de contrat et le spike étant courts ; le product owner dit s'il faut scinder, par exemple la mesure (req-054, req-055) dans une feature à part.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
 - **q6** · 2026-10-21 · open · Le fichier de contrat conversations.yaml des trois évolutions de contrat n'existe pas dans le dossier de la feature (pas de dossier contracts/) : sty-017, sty-018 et sty-019 le supposent écrit avant leur départ. Qui l'écrit (architecture#q33) ?
   - Posée par : exécution headless
   - Responsable : Architect

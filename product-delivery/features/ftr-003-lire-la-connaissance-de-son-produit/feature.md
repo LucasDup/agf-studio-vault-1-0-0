@@ -88,6 +88,12 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
 - **d7** · 2026-10-21 · Each breaking change has a decision saying why a compatible change was not possible, with the architect's analysis of the impact on the consumers.
   - Raison : Revue de conception : les sept lignes des Évolutions de contrat sont compatibles, aucune évolution cassante n'appelle de décision.
   - Décidé par : reviewer
+- **d8** · 2026-10-21 · La feature reste entière avec ses 16 tickets : les sept stories de contrat sont des copies de YAML comptées à part du plafond de 8 ; pas de scission.
+  - Raison : Scinder ajouterait une feature sans valeur propre.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d9** · 2026-10-21 · L'architecture est alignée sur agf-method/config.toml : les repositories du produit sont agf-studio-back et agf-studio-front ; la section Repositories de ARCHITECTURE.md est à corriger par l'architecte à la prochaine conception.
+  - Raison : La configuration est la source que le découpage lit ; l'architecture a pris du retard sur le pivot.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -96,11 +102,3 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
-- **q2** · 2026-10-21 · open · La feature se coupe en 16 tickets (7 stories de contrat, une par ligne des Évolutions de contrat, et 9 stories de lecture), au-delà de huit. Faut-il la scinder en deux features (par exemple la page d'un artefact d'un côté, l'historique de l'autre) ou garder une seule feature ? [hypothèse] : les 7 stories de contrat sont minces et la coupe reste lisible ; aucune scission n'est faite.
-  - Posée par : exécution headless
-  - Responsable : coordinateur
-  - Bloquante : non
-- **q3** · 2026-10-21 · open · L'architecture (section Repositories) nomme un seul repository, bmad-ihm, alors que config.toml déclare agf-studio-back et agf-studio-front. Les stories prennent les repositories déclarés : le back end pour les contrats et la lecture, le front pour les écrans [hypothèse]. L'architecture doit-elle être alignée sur la configuration ?
-  - Posée par : exécution headless
-  - Responsable : architecte
-  - Bloquante : non
