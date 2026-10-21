@@ -2,7 +2,7 @@
 id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
-status: validated
+status: ready
 template_version: 4
 kpis: []
 depends_on: []
@@ -105,6 +105,9 @@ _1 décision remplacée, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@8052e186400ababd020e72da674265fcfb54218b
+- **d13** · 2026-10-21 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le développeur, le UX designer, le PM et l'architecte, et chaque confirmation est enregistrée dans les décisions. ; Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'architecte sur l'impact pour les consommateurs. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -113,7 +116,3 @@ _1 décision remplacée, voir l'historique._
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
-- **q5** · 2026-10-21 · open · ftr-003 ne peut pas passer prête : transition.py set ftr-003 ready:
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : oui
