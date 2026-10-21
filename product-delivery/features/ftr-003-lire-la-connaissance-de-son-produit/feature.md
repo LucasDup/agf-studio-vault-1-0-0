@@ -108,6 +108,9 @@ _1 décision remplacée, voir l'historique._
 - **d13** · 2026-10-21 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le développeur, le UX designer, le PM et l'architecte, et chaque confirmation est enregistrée dans les décisions. ; Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'architecte sur l'impact pour les consommateurs. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d14** · 2026-10-21 · Deux stories de mise en place sont ajoutées en tête de ftr-003, parce que agf-studio-back et agf-studio-front sont vides et que l'étape d'acceptation de la CI construit toute la pile : une story « squelette du back end » (application Spring Boot démarrable avec le profil local sans service externe, qui sert contracts/openapi.yaml sur /v3/api-docs, ci/build, ci/unit et ci/contract verts sans repli) et une story « squelette du front end » (projet Angular avec package.json et angular.json, une page vide, ci/build, ci/unit et ci/accessibility verts). sty-001 dépend de la story du back ; toute story qui touche agf-studio-front dépend de la story du front. Le périmètre fonctionnel ne change pas.
+  - Raison : sty-001 est bloquée : l'étape d'acceptation échoue sur agf-studio-front, sans package.json, qu'aucune story ne met en place (sty-001#q1) ; le découpage permet les stories de mise en place (agf-breakdown, rôle et repositories d'une story).
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
