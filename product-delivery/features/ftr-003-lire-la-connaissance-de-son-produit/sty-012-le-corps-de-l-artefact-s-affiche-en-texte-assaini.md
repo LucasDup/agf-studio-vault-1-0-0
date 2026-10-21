@@ -5,7 +5,7 @@ title: "Le corps de l'artefact s'affiche en texte assaini"
 status: ready
 template_version: 3
 requirements: [req-018]
-depends_on: [sty-010]
+depends_on: [sty-010, sty-032]
 role: builder
 repositories: [agf-studio-front]
 ---

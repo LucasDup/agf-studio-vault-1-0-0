@@ -5,7 +5,7 @@ title: "Le diff en ligne compare deux versions"
 status: ready
 template_version: 3
 requirements: [req-025]
-depends_on: [sty-007, sty-015]
+depends_on: [sty-007, sty-015, sty-032]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---

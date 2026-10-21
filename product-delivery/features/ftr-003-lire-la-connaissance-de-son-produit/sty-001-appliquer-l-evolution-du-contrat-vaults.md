@@ -5,7 +5,7 @@ title: "Le fichier OpenAPI du back end existe et porte le contrat vaults"
 status: ready
 template_version: 3
 requirements: []
-depends_on: []
+depends_on: [sty-031]
 role: builder
 repositories: [agf-studio-back]
 ---

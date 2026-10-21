@@ -5,7 +5,7 @@ title: "La page d'un artefact s'ouvre depuis la liste"
 status: ready
 template_version: 3
 requirements: [req-016, req-019]
-depends_on: [sty-004, sty-008]
+depends_on: [sty-004, sty-008, sty-032]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---

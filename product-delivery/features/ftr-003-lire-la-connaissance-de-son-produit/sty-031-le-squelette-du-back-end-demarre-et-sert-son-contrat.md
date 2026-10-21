@@ -1,0 +1,72 @@
+---
+id: sty-031
+type: story
+title: "Le squelette du back end démarre et sert son contrat et sa santé"
+status: draft
+template_version: 3
+requirements: []
+depends_on: []
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-031 · Le squelette du back end démarre et sert son contrat et sa santé
+
+## Description
+
+Story de mise en place sans requirement propre : elle crée l'application Spring Boot du back end, vide de toute route de lecture, pour que la CI construise, teste et vérifie le contrat de la pile et que les autres stories de la feature la complètent (ftr-003#d14).
+
+## Critères d'acceptation
+
+1. **La pile du back end suit l'architecture** (`sty-031#c1`)
+   **Étant donné** le dépôt du back end
+   **Quand** son descripteur de build Maven est lu
+   **Alors** il déclare un module unique en Java 21 et en Spring Boot 3.5.3
+2. **L'application démarre sans service externe et dit qu'elle est en bonne santé** (`sty-031#c2`)
+   **Étant donné** le jar construit par `ci/build` et aucun service externe joignable, MongoDB compris
+   **Quand** l'application est lancée avec le profil `local`
+   **Alors** elle reste démarrée
+   **Et** sa route de santé répond 200 avec l'état « UP »
+3. **Le contrat versionné est servi tel quel** (`sty-031#c3`)
+   **Étant donné** un fichier `contracts/openapi.yaml` dans le dépôt au moment du build
+   **Quand** l'application lancée avec le profil `local` reçoit une requête sur `/v3/api-docs`
+   **Alors** elle répond un document OpenAPI 3 qui décrit les mêmes chemins et les mêmes schémas que le fichier
+4. **Sans fichier de contrat, la route de santé est décrite** (`sty-031#c4`)
+   **Étant donné** aucun fichier `contracts/openapi.yaml` dans le dépôt au moment du build
+   **Quand** l'application lancée avec le profil `local` reçoit une requête sur `/v3/api-docs`
+   **Alors** elle répond un document OpenAPI 3 qui décrit au moins une opération
+5. **Le jar est exécutable et seul** (`sty-031#c5`)
+   **Étant donné** le dépôt après `ci/build`
+   **Quand** les jars du dossier `target` sont listés
+   **Alors** il y en a un seul, hors jar « plain » et jar « original »
+   **Et** la commande `java -jar` sur ce jar lance l'application
+6. **Les contrôles de la CI du back end passent** (`sty-031#c6`)
+   **Étant donné** le dépôt et un dossier `AGF_REPORTS_DIR`
+   **Quand** `ci/build`, `ci/unit` puis `ci/contract` sont lancés dans cet ordre
+   **Alors** chacun se termine avec le code 0
+   **Et** `ci/unit` laisse au moins un rapport JUnit sans échec sous `AGF_REPORTS_DIR/junit`
+7. **L'image de l'application sert la route de santé** (`sty-031#c7`)
+   **Étant donné** le dépôt après `ci/build`
+   **Quand** l'image décrite par `.agf/app.Dockerfile` est construite depuis la racine du dépôt, puis lancée avec le profil `local`
+   **Alors** la route de santé répond 200 sur le port 8080
+
+## Limites
+
+- À ne pas modifier : les scripts de CI et le Dockerfile de l'application du dépôt ; l'application s'y conforme.
+- À ne pas modifier : le fichier de contrat de la feature, source de la forme des routes.
+
+## Références
+
+- ftr-003#d14 — la décision qui ajoute cette story
+- adr-032 — Java 21 et Spring Boot 3.5.3
+- adr-053 — le profil local, sans connexion
+- adr-043 — le même conteneur en local et sur EKS
+- adr-058 — le fichier OpenAPI du dépôt du back end et sa création par la première story
+- architecture#q34 — les paquets du back end ne sont pas encore fixés ; cette story n'en choisit aucun au-delà de ce que ses critères demandent
+
+## Questions ouvertes
+
+- **q1** · 2026-10-21 · open · Sans fichier contracts/openapi.yaml, /v3/api-docs doit décrire au moins une opération pour que ci/contract passe : la route de santé suffit-elle, et le fichier versionné la remplace-t-il dès qu il existe (sty-031#c3, sty-031#c4) ?
+  - Posée par : analyste
+  - Responsable : architecte
+  - Bloquante : non

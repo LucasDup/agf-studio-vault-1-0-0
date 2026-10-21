@@ -5,7 +5,7 @@ title: "La page montre les liens entrants"
 status: ready
 template_version: 3
 requirements: [req-021]
-depends_on: [sty-013]
+depends_on: [sty-013, sty-032]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---

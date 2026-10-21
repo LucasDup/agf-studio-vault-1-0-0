@@ -5,7 +5,7 @@ title: "L'historique liste les modifications d'un artefact"
 status: ready
 template_version: 3
 requirements: [req-024]
-depends_on: [sty-006, sty-010]
+depends_on: [sty-006, sty-010, sty-032]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---

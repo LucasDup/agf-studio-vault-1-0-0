@@ -5,7 +5,7 @@ title: "La liste montre les artefacts de l'espace"
 status: ready
 template_version: 3
 requirements: [req-015, req-019]
-depends_on: [sty-001, sty-003]
+depends_on: [sty-001, sty-003, sty-032]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
