@@ -2,7 +2,7 @@
 id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
-status: ready
+status: in-progress
 template_version: 4
 kpis: []
 depends_on: []
