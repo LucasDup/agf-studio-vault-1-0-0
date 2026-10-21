@@ -52,3 +52,6 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
   - Raison : Revue de conception de ftr-003 (ftr-003#d5) : la ligne tient pour cette story.
   - Décidé par : reviewer
+- **d5** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d10) : le contrat revu par l architecte porte ce que les critères demandent, la ligne tient pour cette story.
+  - Décidé par : reviewer
