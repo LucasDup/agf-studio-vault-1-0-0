@@ -65,3 +65,7 @@ Un product owner lit le frontmatter d'un artefact en tags et en pastille de stat
 - **d9** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t122645z-ftr-003-build-sty-011/build-20 · agf-studio-acceptance@3a8bdf7c4a73a53b6955d9bc0d42c0b4570c9592, agf-studio-back@565de9223ba55caa83052609ec81814521b5a9f6, agf-studio-front@2c344f9317f2257dc0926109af90576fca82039f · build passed, unit passed, contract passed, accessibility passed, acceptance passed
