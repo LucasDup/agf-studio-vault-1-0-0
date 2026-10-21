@@ -38,6 +38,25 @@ La configuration de la méthode est portée par l'espace, plus par le poste de c
 L'expérience doit être fluide, claire et soignée, et paraître vraiment moderne, parce que le produit offre une toute nouvelle façon de travailler, sans tomber dans l'apparence basique que l'on voit partout `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`).
 Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `product-knowledge/EXPERIENCE.md`).
 
+**Où l'on va.**
+Le product owner d'agf-studio dit l'état final qu'il vise : « L'objectif final est bien plus ambitieux : je veux que ce soit L'outil que tout le monde utilise. » `[déclaré]` (product owner d'agf-studio, 2026-10-21, traduction de travail du coordinateur, `inbox/vision-cible-agf-studio-2026-10-21.md`).
+Il le décrit en sept thèmes `[déclaré]` (même source), chacun noté en opportunity `[hypothèse]` :
+
+1. Les gens du produit gardent l'onglet toujours ouvert : capter une demande du métier, déposer des notes de réunion, poser une question, regarder leur roadmap, rédiger un e-mail à partir de la connaissance du produit, dans une expérience additive, fluide et compréhensible (`opp-022`).
+2. Les business analysts l'ont ouvert pour relire ce qu'ils ont écrit, s'assurer que les règles métier sont bien implémentées et trouver la réponse à toute question (`opp-023`).
+3. Les techniques y voient le graphe du code relié au graphe de la connaissance, pour vérifier l'architecture, ce qui est en place, le runbook et si tout est à jour (`opp-024`).
+4. Un serveur MCP et un front : tout ce que l'on voit est disponible partout où l'on va (`opp-025`).
+5. Les agents sont des membres visibles de l'équipe (`opp-026`).
+6. Ils démarrent génériques et soignés, puis l'équipe les personnalise : nouvelle connaissance, instructions propres, façon de travailler (`opp-027`) ; l'espace porte déjà la configuration d'agf-method de l'équipe (`cap-administration#d3`).
+7. On leur confie du travail, une tâche ou un workflow : une feature découpée est prise par un agent pour exécution, comme un développeur prend un ticket (`opp-028`).
+
+Le product owner ajoute : « Et ce doit être notre ambition, rien de moins. Nous écrivons la façon dont le logiciel se fabrique demain. » `[déclaré]` (même source, texte original : « And that should be our ambition, nothing less. We are writing how software engineering is made tomorrow. »).
+
+Le septième thème ferait d'agf-studio le point d'entrée de la factory pour l'équipe `[hypothèse]` : la factory prend déjà une feature `validated` pour la concevoir puis la construire, et sa frontière est fixée `[document]` (`~/dev/agentic-factory/README.md`, `~/dev/agentic-factory/architecture/adr/adr-04-orchestrator-scope-and-boundary.md`).
+Cela touche `prd#d13` (pas de harnais construit dans agf-studio) et appelle une décision d'architecture avant toute feature `[hypothèse]`.
+
+Ces sept thèmes décrivent la cible, pas le premier pas : la première étape reste la tranche locale (`prd#d32`) et les premiers utilisateurs restent les product owners et les business analysts (`prd#d14`).
+
 ## Utilisateurs
 
 - **Product owners et business analysts** : les seuls utilisateurs au départ ; ils travaillent la méthode entièrement dans agf-studio, et VS Code disparaît pour eux `[déclaré]` (product owner d'agf-studio, 2026-10-20).
@@ -47,6 +66,7 @@ Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `pr
 
 **Pas encore utilisateurs.**
 Les autres rôles de la méthode (Architect, UX Designer, développeurs) ne sont pas une cible au départ et gardent leurs outils `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+L'état final visé les fait entrer : les techniques viennent pour le graphe du code relié au graphe de la connaissance, l'architecture et le runbook `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/vision-cible-agf-studio-2026-10-21.md`) ; cela ne change pas `prd#d14` pour le départ.
 
 **Non-utilisateurs.**
 Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve de BMAD-IHM n'est plus la direction du produit `[déclaré]` (Cadrage d'agf-studio, décision 3).
@@ -170,6 +190,9 @@ _13 décisions remplacées, voir l'historique._
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d37** · 2026-10-21 · La Vision retient l'intention d'expérience du product owner : fluide, claire et soignée, vraiment moderne parce que le produit offre une nouvelle façon de travailler, et sans l'apparence basique vue partout ; le design et l'experience portent le comment. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/intention-ux-agf-studio-2026-10-21.md)
   - Raison : Déclaration écrite du product owner le 2026-10-21, déposée dans l'inbox. Il ne nomme ni ce qui est « vu partout » ni ce qui ferait la différence : c'est aux artefacts design et experience de le proposer, en hypothèses, et au product owner de trancher.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d38** · 2026-10-21 · La vision de l'état final d'agf-studio est consignée dans le PRD : être l'outil que tout le monde utilise, en sept thèmes (l'onglet toujours ouvert des gens du produit, le poste de travail du business analyst, la vue des techniques, un serveur MCP et un front, les agents membres visibles de l'équipe, des agents personnalisables, des agents à qui l'on confie du travail), avec l'ambition « Nous écrivons la façon dont le logiciel se fabrique demain ». Elle ne change ni les tranches (prd#d32) ni les premiers utilisateurs (prd#d14) ; les sept thèmes deviennent les opportunities opp-022 à opp-028. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/vision-cible-agf-studio-2026-10-21.md)
+  - Raison : Déclaration écrite du product owner le 2026-10-21, transmise par le coordinateur. Le septième thème (confier une feature découpée à un agent) ferait d'agf-studio le point d'entrée de la factory : il croise prd#d13 et la frontière de l'orchestrateur (ADR 04 de l'umbrella) et appelle une décision d'architecture avant toute feature [hypothèse]. Les thèmes ne sont pas dans le périmètre : ce sont des opportunities.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes

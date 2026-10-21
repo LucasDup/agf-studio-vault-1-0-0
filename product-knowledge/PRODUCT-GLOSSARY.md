@@ -11,6 +11,13 @@ Ce glossaire donne les mots du domaine du produit, tels que le produit et ses ut
 Il ne décrit pas les données que le produit présente à ses utilisateurs : elles relèvent d'une capability du produit.
 Les artefacts utilisent ces termes tels quels, sans synonyme.
 
+### Agent de l'équipe
+
+Agent de la méthode que l'équipe d'un espace configure pour elle-même et que ses membres voient comme l'un des leurs.
+Il démarre générique, puis l'équipe lui donne de la connaissance, des instructions et sa façon de travailler.
+
+- **Voir aussi :** Espace (dont la configuration le porte), Super agent (l'agent avec lequel on discute aujourd'hui)
+
 ### Conversation
 
 Échange d'un utilisateur avec le super agent dans un espace, qui travaille sur sa propre branche du vault.
@@ -72,6 +79,13 @@ Elle dit ce qui a été décidé, quand, pourquoi et par quel rôle, et ce que c
 
 - **À éviter :** journal d'audit (renvoie à la chaîne de preuve de BMAD-IHM, hors périmètre)
 - **Voir aussi :** Historique d'un artefact (autre suite de changements, tirée de git)
+
+### MCP
+
+Protocole par lequel un autre outil ou un autre agent lit ce qu'agf-studio montre.
+Le product owner veut que tout ce que l'utilisateur voit dans le front soit disponible ainsi, partout où il travaille.
+
+- **Voir aussi :** Espace (dont il donne le contenu)
 
 ### Membre de l'espace
 
@@ -154,4 +168,7 @@ Dans agf-studio, un trigramme a un espace, un vault et un tech lead qui ouvre ce
   - Décidé par : exécution headless
 - **d2** · 2026-10-21 · Neuf termes sont ajoutés au glossaire : Conversation, Harnais, Membre de l'espace, OK, Progression de l'espace, Pseudonyme, Setup guidé, Tranche locale et Tranche partagée. Deux définitions sont corrigées : Super agent (le seul agent avec lequel l'utilisateur discute, qui prend la voix des autres agents et écrit les artefacts de l'espace, et n'est pas le Supervisor de la méthode, prd#d34) et Espace (dans la tranche locale, il est déclaré dans la configuration du poste et ne demande aucune connexion, prd#d32). [déclaré] (product owner d'agf-studio, 2026-10-21)
   - Raison : Les décisions prd#d30, prd#d31, prd#d32, prd#d13, prd#d28, prd#d34 et cap-administration#d4 à d6 emploient ces mots sans que le glossaire les définisse ; un lecteur pourrait les employer à tort ou prendre un synonyme. Chaque définition vient de ces décisions, rien n'est inventé.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d3** · 2026-10-21 · Deux termes sont ajoutés au glossaire : Agent de l'équipe (agent de la méthode configuré par et pour l'équipe d'un espace, visible comme un membre) et MCP (protocole par lequel un autre outil ou un autre agent lit ce qu'agf-studio montre). Le mot « insight » n'est pas ajouté : les textes français disent « demande du métier » et « opportunity », termes de la méthode. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/vision-cible-agf-studio-2026-10-21.md)
+  - Raison : Le PRD (prd#d38) et les opportunities opp-025 à opp-028 emploient ces deux mots, que le glossaire ne définissait pas ; un lecteur pourrait les prendre pour un autre sens ou employer un synonyme. Chaque définition vient de la déclaration du product owner, rien n'est inventé.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
