@@ -70,6 +70,10 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Posée par : analyste
   - Responsable : architecte
   - Bloquante : non
+- **q3** · 2026-10-21 · open · no run of the story left a commit in any of its repositories: nothing to merge or tag
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
 
 ## Décisions
 
