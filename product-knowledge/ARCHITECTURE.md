@@ -751,6 +751,18 @@ flowchart LR
 - **Risque et parades :** Deux conceptions d'isolation et deux enregistrements d'usage dans la factory ; une correction de sécurité à porter deux fois.
 - **À revoir avant le :** 2027-03-31
 
+### adr-058 · Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, puis est copié dans agf-studio-back:contracts/openapi.yaml par la première story ; chaque fichier de contrat est complet et ses schémas partagés sont identiques
+
+- **Type :** decision
+- **Porte sur :** all
+- **Empêche :** Un fichier OpenAPI attendu dans un repository que le produit n'a plus, ou deux fichiers de contrat dont la fusion par le contrôle de contrat perd un paramètre ou garde la mauvaise version d'un schéma partagé.
+- **Règle :** Le fichier de contrat d'une feature, un par contrat dans le dossier contracts/ de la feature, est la source tant que le fichier du code n'existe pas ; la première story le copie dans agf-studio-back:contracts/openapi.yaml, qui devient la référence ; une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées. Un fichier de contrat complet ne référence que ses components.schemas, jamais components.parameters ni components.responses ; un schéma du même nom (Problem) est identique dans chaque fichier où il figure.
+- **Pourquoi :** Les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9) [déclaré] ; agf-studio-back:ci/contract attend contracts/openapi.yaml et fusionne les fichiers de contrat complets par leurs paths et leurs components.schemas seulement, le dernier schéma du même nom l'emportant [observé]. Garde la règle d'adr-036 et en change le chemin.
+- **Depuis :** 2026-10-21
+- **Décidé par :** exécution headless
+- **Remplace :** adr-036
+- **Pas encore respectée par :** agf-studio-back:contracts/openapi.yaml n'existe pas ; sty-001 de ftr-003 le crée à partir des fichiers de contracts/ de la feature.
+
 ## Conventions
 
 | Sujet | Convention |
@@ -761,33 +773,34 @@ flowchart LR
 
 ## Contrats
 
-Le contrat HTTP est le fichier OpenAPI `bmad-ihm:contracts/openapi.yaml`, chemin prévu qui n'existe pas encore `[hypothèse]` ; tant qu'il manque, la source est le dossier `contracts/` de la feature qui crée la route, un fichier par contrat (`adr-036`) ; le code hérité n'a aucun fichier OpenAPI `[observé]` (`bmad-ihm:backend/pom.xml`).
+Le contrat HTTP est le fichier OpenAPI `agf-studio-back:contracts/openapi.yaml`, chemin que le contrôle de contrat attend et qui n'existe pas encore `[observé]` (`agf-studio-back:ci/contract`) ; tant qu'il manque, la source est le dossier `contracts/` de la feature qui crée la route, un fichier par contrat, complet, et le schéma d'erreur `Problem` identique dans chacun (`adr-058`).
 Une ligne par route, nommée court ; la route et les requirements qu'elle sert sont ci-dessous.
 
 | Contrat | Type | Propriétaire | Emplacement |
 |---|---|---|---|
-| `vaults` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `vault-overview` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `artifact-list` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `artifact` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `artifact-links` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `artifact-history` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `artifact-diff` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `vault-graph` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `artifact-graph` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `decision-log` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `repositories` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `refresh` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `conversations` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `conversation-stream` | API (SSE) | back end | `bmad-ihm:contracts/openapi.yaml` |
-| `conversation-review` | API | back end | `bmad-ihm:contracts/openapi.yaml` |
+| `vaults` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `vault-overview` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `artifact-list` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `artifact` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `artifact-links` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `artifact-history` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `artifact-diff` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `vault-graph` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `artifact-graph` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `decision-log` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `repositories` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `refresh` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `conversations` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `conversation-stream` | API (SSE) | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `conversation-review` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
 
-- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé, et lesquels ne s'ouvrent pas (`req-028`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche (`req-027`).
+- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` ou `422` (`req-028`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche (`req-027`).
 - `artifact-list` : `GET …/vaults/{vault}/artifacts`, avec `?type=` et `?status=` ; clé, type, titre, statut, famille, fichier source (`req-015`, `req-019`, `req-030`). `vault-overview` : `GET …/vaults/{vault}/overview`, les comptes par type et par statut et les trois groupes de `req-030` (`[hypothèse]`, `experience#q17`).
 - `artifact` : `GET …/artifacts/{key}`, frontmatter typé, corps markdown, statut, famille et fichier source (`req-016` à `req-019`). `artifact-links` : `…/links`, liens sortants et entrants (`req-020`, `req-021`).
 - `artifact-graph` : `…/artifacts/{key}/graph`, et `vault-graph` : `GET …/vaults/{vault}/graph` ; nœuds (clé, type, statut, titre) et liens (source, cible, champ), nœud introuvable compris (`req-022`, `req-023`).
-- `artifact-history` : `…/history`, des commits (identifiant, date, auteur, objet) ; `artifact-diff` : `…/diff?from=&to=` où `from` et `to` sont des identifiants de commit, des segments de genre `added`, `removed` ou `kept` avec leur texte (`req-024`, `req-025`).
+- `artifact-history` : `…/history`, des commits (identifiant, date, auteur, objet) ; `artifact-diff` : `…/diff?from=&to=` où `from` et `to` sont des identifiants de commit, `from` absent pour la version précédente ; un état (`changed`, `identical`, `first-version`), le changement de statut en deux pastilles et les segments du corps de genre `added`, `removed` ou `kept` avec leur texte : le front ne lit jamais le YAML (`req-024`, `req-025`, `adr-018`).
+- Une route de lecture dont le script ou la lecture git échoue ou dépasse le délai répond `503` avec `Retry-After` et un code `<contrat>-unavailable`, sauf les liens, qui le disent par sens dans une réponse `200` (`req-028#ac5`, `ck:2-architecture#2-3-conception-d-api-rest@a02aa42`).
 - `decision-log` : `GET …/vaults/{vault}/decisions`, des entrées (artefact d'origine, genre, ID, date, état ou raison, texte, rôle, décision remplacée ; `req-026`). `refresh` : `POST …/vaults/{vault}/refresh` (`architecture#q22`).
 - `conversations` : `GET`, `POST …/spaces/{trigramme}/conversations`, `POST …/conversations/{id}/messages`, `POST …/conversations/{id}/interrupt` ; une conversation porte son espace, l'artefact de départ, son état (`req-048`, `req-051`, `req-053`). `conversation-stream` : `GET …/conversations/{id}/stream`, les événements de la session en `text/event-stream` (`adr-055`). `conversation-review` : `GET …/conversations/{id}/review`, les changements proposés en segments par artefact touché ; `POST …/conversations/{id}/ok`, qui lance les contrôles puis la fusion et dit ce qui bloque (`req-049`, `req-050`, `adr-049`). Les contrats des espaces, de la connexion, des jetons et de la progression restent à écrire (`architecture#q33`).
 - Le back end appelle `check.py` avant chaque fusion (`adr-049`) ; il n'appelle ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py`, qui ne servent pas la lecture ; `adr-018` reste.
@@ -819,7 +832,9 @@ La bibliothèque de graphe est une question datée (`architecture#q21`).
 
 | Repository | Rôle | Contenu |
 |---|---|---|
-| `bmad-ihm` | back end et front end (mono-repository) | Le back end Spring Boot, le front Angular, le fichier OpenAPI prévu (`adr-036`) et, tant qu'ils ne sont pas retirés, le code de la chaîne de preuve de BMAD-IHM, ses migrations et son infrastructure (`adr-038`) ; le repository garde son nom. |
+| `agf-studio-back` | back end | Le back end Spring Boot et le fichier OpenAPI prévu (`adr-058`) ; aujourd'hui ses seuls scripts de CI et ses Dockerfiles `[observé]` (`agf-studio-back:ci/contract`, `agf-studio-back:.agf/app.Dockerfile`) (`ftr-003#d9`). |
+| `agf-studio-front` | front end | Le front Angular ; aujourd'hui sa configuration de CI seulement `[observé]` (`agf-studio-front:karma.ci.conf.js`) (`ftr-003#d9`). |
+| `agf-studio-acceptance` | tests d'acceptation `[hypothèse]` | À préciser : déclaré dans la configuration du vault, sans rôle donné par `ftr-003#d9`. |
 
 ## Structure et déploiement
 
@@ -943,3 +958,7 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q34** · 2026-10-21 · open · Les emplacements du Paradigme, des Conventions, de la Pile technique et de la Carte capabilities → architecture nomment encore bmad-ihm (backend/src/main/java/tech/bank/bmadihm/…, frontend/src/app/) alors que les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9), qui n'ont encore aucun code [observé]. Quels paquets et quels dossiers le back end et le front gardent-ils, et les conventions [ADOPTÉ] lues dans bmad-ihm valent-elles encore ? La décision adr-058 corrige le seul chemin du fichier OpenAPI.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non

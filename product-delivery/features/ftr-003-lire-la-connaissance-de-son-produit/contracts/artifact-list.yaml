@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat artifact-list
   version: 0.1.0
   description: |
-    Contrat `artifact-list` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-015, req-019#ac1, req-028#ac2 à ac5). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Contrat `artifact-list` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-015, req-019#ac1, req-028#ac2 à ac5). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
     Les paramètres `type` et `status` servent le filtre de req-030, hors de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (architecture, « Contrats »).
 paths:
   /api/v1/vaults/{vault}/artifacts:
@@ -11,7 +11,12 @@ paths:
       operationId: listArtifacts
       summary: Les artefacts du vault, classés par type puis par titre
       parameters:
-        - $ref: "#/components/parameters/Vault"
+        - name: vault
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
         - name: type
           in: query
           required: false
@@ -53,19 +58,16 @@ paths:
                 $ref: "#/components/schemas/Problem"
         "503":
           description: La lecture de la liste échoue ou dépasse le délai (`artifact-list-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033). Aucun artefact d'un autre vault n'est renvoyé.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
           content:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
 components:
-  parameters:
-    Vault:
-      name: vault
-      in: path
-      required: true
-      schema:
-        type: string
-      description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
   schemas:
     ArtifactListItem:
       type: object
@@ -91,7 +93,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`. `code` et `reference` suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string
@@ -101,10 +103,10 @@ components:
           type: integer
         detail:
           type: string
-          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault.
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
         code:
           type: string
-          description: Code applicatif de l'erreur.
+          description: Code applicatif de l'erreur (`vault-not-found`…).
         reference:
           type: string
           description: Référence de log.

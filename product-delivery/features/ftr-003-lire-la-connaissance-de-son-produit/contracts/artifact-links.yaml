@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat artifact-links
   version: 0.1.0
   description: |
-    Contrat `artifact-links` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-020, req-021). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Contrat `artifact-links` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-020, req-021). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
     Un lien est un champ de lien typé du frontmatter ; une mention d'ID dans le corps n'en est pas un (adr-031, cap-navigation#d1).
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}/links:
@@ -54,6 +54,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+        "422":
+          description: Le dossier existe mais n'est pas un vault (`not-a-vault`, req-028#ac4). Une lecture de liens qui échoue n'est pas une erreur, elle répond 200 avec l'état `unavailable` du sens concerné.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
 components:
   schemas:
     LinkList:
@@ -94,7 +100,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`. `code` et `reference` suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string
@@ -104,7 +110,10 @@ components:
           type: integer
         detail:
           type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
         code:
           type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
         reference:
           type: string
+          description: Référence de log.

@@ -5,6 +5,11 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Décisions
 
+Origine : architecture · kept
+- **d1** · 2026-10-21 · agf-studio-back:ci/contract fusionne les fichiers de contrat complets par paths et components.schemas seulement : un schéma partagé (Problem) doit être identique dans chaque fichier, et aucun components.parameters ne survit [observé]. Le chemin agf-studio-back:contracts/openapi.yaml est prévu par ce script [observé]. ck:2-architecture#2-3-conception-d-api-rest@a02aa42 : 503 avec Retry-After, erreur avec code, reference, message [document].
+  - Raison : retenu du session log
+  - Décidé par : session
+
 ## Questions ouvertes
 
 Origine : architecture · dropped

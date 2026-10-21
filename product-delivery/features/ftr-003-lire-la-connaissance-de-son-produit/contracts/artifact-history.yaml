@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat artifact-history
   version: 0.1.0
   description: |
-    Contrat `artifact-history` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-024). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Contrat `artifact-history` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-024). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
     L'historique est lu dans git par JGit, en lecture seule (adr-019, adr-030).
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}/history:
@@ -60,6 +60,23 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+        "422":
+          description: Le dossier existe mais n'est pas un vault (`not-a-vault`, req-028#ac4). Un vault qui n'est pas un repository git n'est pas une erreur, il répond 200 avec l'état `no-git-repository`.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: La lecture de l'historique échoue ou dépasse le délai (`artifact-history-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033) ; la page de l'artefact reste affichée.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
 components:
   schemas:
     Commit:
@@ -82,7 +99,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`. `code` et `reference` suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string
@@ -92,7 +109,10 @@ components:
           type: integer
         detail:
           type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
         code:
           type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
         reference:
           type: string
+          description: Référence de log.
