@@ -38,7 +38,7 @@ Un product owner ou un business analyst relit, dans l'écran de relecture de la 
 ## Références
 
 - adr-048 — la vue d'une conversation lit son worktree
-- adr-019 — le diff est envoyé au front mot à mot
+- adr-060 — le diff est envoyé au front mot à mot
 - contrat conversation-review (`conversations.yaml`) — lecture des changements proposés
 - `sc-014`
 
