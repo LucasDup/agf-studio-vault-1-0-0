@@ -25,10 +25,11 @@ Le tech lead ouvre l'espace d'agf-studio et le relie à son vault et aux seuls r
 
 - La connexion par le compte GitHub d'entreprise, par le SSO, avec le contrôle d'appartenance à l'organisation (`cap-acces`).
 - L'accès aux espaces selon l'habilitation agf-studio du trigramme (`prd#d28`).
-- L'administration de l'espace : saisie des deux jetons GitLab, contrôle de la lecture seule du jeton du code, expiration, choix des repositories liés et leur affichage avec leur rôle (`cap-administration`, `jrn-011`).
+- L'administration de l'espace : saisie des deux jetons GitLab, contrôle de la lecture seule du jeton du code, expiration, et choix des repositories liés par le tech lead (`cap-administration`, `jrn-011`).
 
 **Hors périmètre**
 
+- L'affichage des repositories liés avec leur rôle : il est dans `ftr-005`, de la tranche locale (`ftr-001#d2`).
 - Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`).
 - Plusieurs trigrammes sur le serveur (`adr-047`).
 - Le setup guidé et la progression (`ftr-004`).
@@ -56,3 +57,6 @@ Le tech lead ouvre l'espace d'agf-studio et le relie à son vault et aux seuls r
 - **d1** · 2026-10-20 · La feature est de la tranche partagée et vient après ftr-002 et ftr-003 ; la tranche locale n'a ni connexion ni jeton.
   - Raison : prd#d32, décision du product owner d'agf-studio [déclaré] (2026-10-20) ; adr-053.
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-21 · L'affichage des repositories liés avec leur rôle (req-027) quitte ftr-001 pour ftr-005, de la tranche locale ; le choix des repositories par le tech lead (req-044) reste dans ftr-001. La ligne « Dans le périmètre » de l'administration de l'espace ne garde que le choix. [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Le product owner juge l'affichage des repositories liés « clé » et le veut dans la tranche locale maintenant ; il n'a besoin ni de connexion ni de jeton, alors que le choix par le tech lead dépend des jetons GitLab, de la tranche partagée (prd#d32). req-027 ne nomme plus que ftr-005.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

@@ -259,3 +259,12 @@ Origine : prd · answered
   - À revoir le : 2026-11-20
   - Réponse : prd#d31
   - Texte de la réponse : Pour l'analyse fine des conversations avec les agents, agf-studio garde tout leur contenu, mais les utilisateurs y sont pseudonymisés.
+
+Origine : prd · answered
+- **q23** · 2026-10-20 · answered · Quelle cible chiffrée et quelle date pour kpi-001 ? La tranche locale vise l'équipe d'agf-studio au complet chaque semaine, la tranche partagée un premier trigramme pilote [hypothèse] ; sans cible ni date, rien ne dit quand le MVP a réussi.
+  - Posée par : coordinateur
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : kpi-001#d1
+  - Texte de la réponse : La cible de kpi-001 est fixée : tranche locale, chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine pendant quatre semaines consécutives, comptées à partir de la première semaine entière qui suit le passage de ftr-002 à done ; tranche partagée, un trigramme pilote actif chaque semaine, sa date fixée au démarrage de la tranche partagée. La période est confirmée : semaine calendaire, du lundi au dimanche, fuseau Europe/Paris. Le responsable des données est confirmé : le product owner d'agf-studio. [déclaré] (product owner d'agf-studio, 2026-10-21)

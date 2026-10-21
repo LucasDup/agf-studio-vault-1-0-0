@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat repositories
+  version: 0.1.0
+  description: |
+    Contrat `repositories` : la liste des repositories liés d'un vault, avec le rôle que l'architecture donne à chacun (req-027#ac1, ac2, ac3, ac4). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Le vault déclare les repositories (`uv run agf-method/scripts/resolve.py --config`, clé `repositories[]`) ; agf-studio les lit et n'en déclare, n'en modifie et n'en supprime aucun (req-027, hors périmètre).
+    Le rôle vient de la section « Repositories » de l'architecture du vault, jamais de la configuration d'agf-method ; il vaut `null` quand l'architecture ne décrit pas le repository (req-027#ac1).
+paths:
+  /api/v1/vaults/{vault}/repositories:
+    get:
+      operationId: listVaultRepositories
+      summary: Les repositories liés d'un vault, dans l'ordre où le vault les déclare
+      parameters:
+        - name: vault
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
+      responses:
+        "200":
+          description: |
+            Un élément par repository que le vault déclare, avec son nom, son remote sans credential, sa branche et son rôle (req-027#ac1).
+            Un repository déclaré après une première lecture apparaît à la lecture suivante (req-027#ac3).
+            La liste est vide quand le vault ne déclare aucun repository : le front dit alors qu'aucun repository n'est lié à ce vault (req-027#ac2).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/LinkedRepository"
+        "404":
+          description: Le vault est introuvable (`vault-not-found`, req-028#ac3).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: Le dossier existe mais n'est pas un vault (`not-a-vault`, req-028#ac4).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: La lecture de la configuration du vault échoue ou dépasse le délai (`repositories-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033). Aucun repository d'un autre vault n'est renvoyé.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    LinkedRepository:
+      type: object
+      required: [name, remote, branch, role]
+      properties:
+        name:
+          type: string
+          description: Nom du repository tel que le vault le déclare (`name` de `repositories[]`), par exemple `agf-studio-back` (req-027#ac1).
+        remote:
+          type: string
+          description: |
+            Remote du repository sans credential : l'utilisateur et le mot de passe d'une URL `https://utilisateur:secret@hôte/…` sont retirés avant l'envoi, jamais seulement masqués par le front (req-027#ac4).
+            Un remote sans credential (`git@example.org:produit/api.git`) est envoyé tel que le vault le déclare (req-027#ac1).
+            Le masquage est un choix de prudence [hypothèse] (req-027, hors périmètre) ; la forme d'un remote qui ne se lit pas comme une URL est à préciser.
+        branch:
+          type: string
+          description: Branche que le vault déclare pour ce repository (`branch` de `repositories[]`) (req-027#ac1).
+        role:
+          type:
+            - string
+            - "null"
+          description: |
+            Rôle du repository en une phrase, lu dans la section « Repositories » de l'architecture du vault (par exemple « back end », « front end », « tests d'acceptation ») ; `null` quand l'architecture ne décrit pas ce repository.
+            Le rôle n'est jamais lu dans la configuration d'agf-method (agf-architecture, mode « Record a repository »).
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

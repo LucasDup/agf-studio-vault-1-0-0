@@ -19,22 +19,24 @@ Aujourd'hui, la méthode s'utilise dans VS Code : c'est lourd, et chaque utilisa
 Ce PRD est lu par l'équipe produit et par les agents qui en dérivent les capabilities, l'experience et l'architecture.
 
 **Ce que le produit fait aujourd'hui.**
-Le code de départ est celui de BMAD-IHM, une application avec un front Angular et un back end Spring Boot `[observé]` (`bmad-ihm:frontend/src/app/app.routes.ts`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/indexing/ArtifactIndexingService.java`).
-Il clone un repository git en lecture seule, indexe les fichiers markdown et analyse leur frontmatter `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/GitCloneAdapter.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/indexing/ArtifactIndexingService.java`).
-Il présente la liste des repositories indexés, la liste des artefacts de chacun et la page d'un artefact, avec le frontmatter dans un panneau latéral et le corps rendu selon le type de l'artefact `[observé]` (`bmad-ihm:frontend/src/app/shared/components/project-tile/project-tile.component.ts`, `bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`, `bmad-ihm:frontend/src/app/shared/components/frontmatter-sidebar/frontmatter-sidebar.component.ts`, `bmad-ihm:frontend/src/app/shared/components/markdown-polymorphic-renderer/markdown-polymorphic-renderer.component.ts`).
-Il ne lit pas encore un vault agf-method : l'indexation ne retient que les fichiers sous `_bmad-output/`, convention de BMAD, et le rendu ne connaît que les types d'artefacts de BMAD `[observé]` (même `ArtifactIndexingService.java` et même `markdown-polymorphic-renderer.component.ts`).
-Les routes ne portent ni vue de graphe ni discussion avec un agent `[observé]` (`bmad-ihm:frontend/src/app/app.routes.ts`).
-L'application actuelle exige une connexion et quatre rôles (lecture, validation, audit, administration), avec des écrans d'onboarding `[observé]` (`bmad-ihm:frontend/src/app/app.routes.ts`).
-Le reste du code est la chaîne de preuve de BMAD-IHM (approbation, journal chaîné et archivé, export forensique, demandes de modification) `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auditor/ForensicExportController.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/worm/S3ObjectLockWormWriterAdapter.java`, `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ChangeRequestController.java`) : ce n'est plus la direction du produit, et ce code sert de référence plus que de produit `[déclaré]` (Cadrage d'agf-studio).
+agf-studio compte trois repositories : un back end Spring Boot, un front end Angular et les tests d'acceptation `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/AgfStudioBackApplication.java`, `agf-studio-front:src/app/app.routes.ts`, `agf-studio-acceptance:src/test/resources/features/ftr-003/sty-008.feature`).
+Il ouvre le vault que sa configuration déclare et liste ses artefacts par type, titre et statut, chacun avec son fichier source `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/ConfiguredVaultCatalogAdapter.java`, `agf-studio-front:src/app/artifacts/artifact-list.component.html`).
+Il montre l'aperçu du vault par type et par statut `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java`, `agf-studio-front:src/app/artifacts/vault-overview.component.ts`).
+La page d'un artefact montre son frontmatter en tags et en pastille de statut, son corps assaini, ses liens sortants et ses liens entrants `[observé]` (`agf-studio-front:src/app/artifacts/artifact-page.component.html`, `agf-studio-front:src/app/artifacts/markdown.ts`, `agf-studio-front:src/app/artifacts/artifact-links.component.html`).
+Elle donne aussi l'historique git de l'artefact, avec la date et l'auteur de chaque modification `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java`, `agf-studio-front:src/app/artifacts/artifact-history.component.html`).
+Le diff en ligne est en construction : la story sty-016 est en cours `[document]` (`ftr-003`), et le back end n'a pas encore de route pour lui `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web`).
+Aucune discussion avec un agent n'existe encore : les routes du front n'en portent aucune `[observé]` (`agf-studio-front:src/app/app.routes.ts`), donc kpi-001 est à zéro.
 
 **D'où vient le code.**
-Le code est né de BMAD-IHM, pensé par l'auteur initial du produit comme une surcouche de gouvernance aux artefacts de BMad-Method pour une banque régulée, où un auditeur revoit le travail après coup `[document]` (Product Brief : BMAD-IHM, 2026-05-10, `bmad-ihm:_bmad-output/planning-artifacts/product-brief-ProjetBMADIHM.md` ; PRD BMAD, 2026-10-14, `bmad-ihm:_bmad-output/planning-artifacts/prd.md`).
-Ces deux documents décrivent l'origine du code, pas la direction actuelle du produit.
+Le code est né de BMAD-IHM, une surcouche de gouvernance aux artefacts de BMad-Method pour une banque régulée, où un auditeur revoit le travail après coup `[document]` (Product Brief : BMAD-IHM, 2026-05-10, `bmad-ihm:_bmad-output/planning-artifacts/product-brief-ProjetBMADIHM.md` ; PRD BMAD, 2026-10-14, `bmad-ihm:_bmad-output/planning-artifacts/prd.md`).
+C'est l'origine seulement : ces documents ne disent pas la direction du produit, et le code de BMAD-IHM n'est plus cité comme celui d'agf-studio `[déclaré]` (Cadrage d'agf-studio ; `prd#d36`).
 
 ## Vision
 
 Pour un product owner ou un business analyst, agf-studio est le seul endroit où travailler son produit avec la méthode, avec une utilisation fluide et la plus agréable possible `[déclaré]` (Cadrage d'agf-studio ; product owner d'agf-studio, 2026-10-20).
 La configuration de la méthode est portée par l'espace, plus par le poste de chacun `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+L'expérience doit être fluide, claire et soignée, et paraître vraiment moderne, parce que le produit offre une toute nouvelle façon de travailler, sans tomber dans l'apparence basique que l'on voit partout `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`).
+Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `product-knowledge/EXPERIENCE.md`).
 
 ## Utilisateurs
 
@@ -163,6 +165,12 @@ _13 décisions remplacées, voir l'historique._
   - Alternatives écartées : Restaurer l'ancienne feature de lecture et ses stories depuis git : écarté par le product owner.
   - Remplace : prd#d33
   - Décidé par : product owner d'agf-studio
+- **d36** · 2026-10-21 · La section « Ce que le produit fait aujourd'hui » décrit désormais le code d'agf-studio lui-même (agf-studio-back, agf-studio-front, agf-studio-acceptance) ; le code de bmad-ihm n'est plus cité comme celui du produit, seulement comme son origine. [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Le produit a ses trois repositories et sa première feature de lecture est presque construite (ftr-003) : décrire le produit par le code de bmad-ihm ne dit plus ce qu'il fait. Les décisions du PRD ne changent pas.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d37** · 2026-10-21 · La Vision retient l'intention d'expérience du product owner : fluide, claire et soignée, vraiment moderne parce que le produit offre une nouvelle façon de travailler, et sans l'apparence basique vue partout ; le design et l'experience portent le comment. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/intention-ux-agf-studio-2026-10-21.md)
+  - Raison : Déclaration écrite du product owner le 2026-10-21, déposée dans l'inbox. Il ne nomme ni ce qui est « vu partout » ni ce qui ferait la différence : c'est aux artefacts design et experience de le proposer, en hypothèses, et au product owner de trancher.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -178,11 +186,6 @@ _13 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q22** · 2026-10-20 · open · Combien de temps les conversations gardées pour l'analyse (prd#d31) sont-elles conservées, qui peut les lire, et que disent les contraintes de l'entreprise sur les données personnelles et la sécurité pour ce stockage ? La pseudonymisation se lève en rapprochant une conversation des commits de sa branche, qui portent l'identité de l'utilisateur (prd#d30).
   - Posée par : product owner d'agf-studio
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q23** · 2026-10-20 · open · Quelle cible chiffrée et quelle date pour kpi-001 ? La tranche locale vise l'équipe d'agf-studio au complet chaque semaine, la tranche partagée un premier trigramme pilote [hypothèse] ; sans cible ni date, rien ne dit quand le MVP a réussi.
-  - Posée par : coordinateur
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20

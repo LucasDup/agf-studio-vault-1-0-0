@@ -11,6 +11,14 @@ Ce glossaire donne les mots du domaine du produit, tels que le produit et ses ut
 Il ne décrit pas les données que le produit présente à ses utilisateurs : elles relèvent d'une capability du produit.
 Les artefacts utilisent ces termes tels quels, sans synonyme.
 
+### Conversation
+
+Échange d'un utilisateur avec le super agent dans un espace, qui travaille sur sa propre branche du vault.
+Elle se termine par un « OK », qui fusionne ses changements, ou par un abandon, qui ne fusionne rien.
+
+- **À éviter :** chat (mot anglais)
+- **Voir aussi :** OK (ce qui la termine), Super agent (avec qui elle a lieu)
+
 ### Diff en ligne
 
 Présentation d'un changement de texte où les passages ajoutés et retirés se voient dans le texte même de l'artefact, sans syntaxe technique.
@@ -21,11 +29,12 @@ Elle se lit sans connaître git.
 
 ### Espace
 
-Ce sur quoi un utilisateur se connecte dans agf-studio pour travailler un produit.
+Ce que l'utilisateur ouvre dans agf-studio pour travailler un produit.
 Un espace donne accès aux agents de la méthode, aux skills et à leur personnalisation, à la connaissance produit et à la livraison du produit, et aux liens vers ses sources externes.
+Dans la tranche locale, l'espace est déclaré dans la configuration du poste et ne demande aucune connexion ; dans la tranche partagée, on s'y connecte.
 
 - **À éviter :** workspace (mot anglais)
-- **Voir aussi :** Super agent (l'agent d'accueil de l'espace)
+- **Voir aussi :** Super agent (l'agent avec lequel on y discute), Membre de l'espace (qui y entre), Tranche locale (où il est déclaré dans la configuration du poste)
 
 ### Graphe global
 
@@ -42,6 +51,13 @@ Elle répond à « d'où vient cet artefact, et qu'est-ce qui en dépend ? ».
 
 - **Voir aussi :** Graphe global (sa version qui couvre tout le vault)
 
+### Harnais
+
+Outil d'agent existant dans lequel tournent les agents de la méthode.
+agf-studio le réutilise sans le construire : il n'en abstrait que le terminal pour l'utilisateur.
+
+- **Voir aussi :** Super agent (l'agent qui y tourne)
+
 ### Historique d'un artefact
 
 Suite des modifications d'un artefact au fil du temps, avec qui l'a modifié et quand, tirée de l'historique git du vault.
@@ -57,10 +73,38 @@ Elle dit ce qui a été décidé, quand, pourquoi et par quel rôle, et ce que c
 - **À éviter :** journal d'audit (renvoie à la chaîne de preuve de BMAD-IHM, hors périmètre)
 - **Voir aussi :** Historique d'un artefact (autre suite de changements, tirée de git)
 
+### Membre de l'espace
+
+Personne qui entre dans l'espace d'un trigramme : celle qui a l'habilitation « agf-studio » de ce trigramme.
+agf-studio ne tient pas sa propre liste d'utilisateurs.
+
+- **Voir aussi :** Espace (ce qu'elle ouvre), Trigramme (dont elle a l'habilitation)
+
+### OK
+
+Clic unique par lequel l'utilisateur valide les changements qu'un agent propose à l'issue d'une conversation.
+Il déclenche leur fusion dans la branche principale du vault.
+
+- **Voir aussi :** Conversation (ce qu'il termine)
+
 ### Pastille de statut
 
 Étiquette colorée qui montre d'un coup d'œil le statut d'un artefact, par exemple `active` ou `in-progress`.
 Le code couleur est le même pour tous les types d'artefacts.
+
+### Progression de l'espace
+
+Liste des types de la connaissance produit dans l'ordre que la méthode conseille, chacun fait ou à faire, visible des membres de l'espace.
+Elle affiche « Documentation complète » quand chaque type a au moins un artefact ; elle guide et ne bloque ni une conversation ni une feature.
+
+- **Voir aussi :** Espace (dont elle dit l'avancement), Setup guidé (qui mène l'espace jusque-là)
+
+### Pseudonyme
+
+Identifiant stable qui remplace le nom d'un utilisateur dans les données d'usage et dans les conversations gardées pour l'analyse.
+Il peut se rapprocher de l'identité de l'utilisateur par les commits de sa conversation : la pseudonymisation peut donc se lever.
+
+- **Voir aussi :** Conversation (dont il marque les messages)
 
 ### Repository lié
 
@@ -68,11 +112,33 @@ Repository de code que le vault déclare pour le produit et qu'agf-studio montre
 
 - **À éviter :** dépôt lié
 
+### Setup guidé
+
+Mise en route de l'espace pas à pas, comme un tutoriel qui explique chaque point au moment de le faire.
+Le tech lead fait d'abord les connexions (jetons GitLab, repositories liés), puis les membres de l'espace font ensemble le reste.
+
+- **Voir aussi :** Progression de l'espace (qui suit son avancement), Repository lié (choisi pendant les connexions), Tranche partagée (dont il fait partie)
+
 ### Super agent
 
-Agent d'accueil de la méthode, le Supervisor, avec lequel un utilisateur discute dans son espace, y compris à côté d'un artefact, pour agir sur cet artefact.
+Seul agent avec lequel l'utilisateur discute dans son espace, y compris à côté d'un artefact.
+Il prend la voix des autres agents de la méthode selon la demande et écrit les artefacts de l'espace ; ce n'est pas le Supervisor de la méthode, qui n'écrit aucun artefact.
 
 - **À éviter :** assistant, chatbot
+- **Voir aussi :** Conversation (où il agit), Harnais (où il tourne)
+
+### Tranche locale
+
+Première partie livrée du produit : un seul espace, celui d'agf-studio, sur le poste, sans connexion, avec l'équipe pour utilisateurs.
+On y lit le vault et on y fait écrire le super agent, avec relecture et « OK ».
+
+- **Voir aussi :** Tranche partagée (la suite), Espace (celui-ci est déclaré dans la configuration du poste)
+
+### Tranche partagée
+
+Seconde partie du produit, sur serveur : connexion et habilitation, administration des jetons GitLab, chiffrement, mesure d'usage complète, journal des décisions, graphes, setup guidé et invitations.
+
+- **Voir aussi :** Tranche locale (celle qui la précède)
 
 ### Trigramme
 
@@ -86,3 +152,6 @@ Dans agf-studio, un trigramme a un espace, un vault et un tech lead qui ouvre ce
 - **d1** · 2026-10-20 · Les termes de l'ancienne direction (Admin, Approbation, Auditeur, Demande de modification, Export forensique, Journal d'approbations, Lecteur, Projet, Revue de gouvernance, Scénario d'acceptation réglementaire, Séparation des tâches, Statut de validation, Type d'approbation, Validateur, Validation à quatre yeux) sont retirés, et les termes d'agf-studio sont ajoutés.
   - Raison : Réorientation vers agf-studio (prd#d2), décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : le nouveau PRD n'emploie plus aucun de ces termes, et un terme ne reste que si le PRD l'emploie.
   - Décidé par : exécution headless
+- **d2** · 2026-10-21 · Neuf termes sont ajoutés au glossaire : Conversation, Harnais, Membre de l'espace, OK, Progression de l'espace, Pseudonyme, Setup guidé, Tranche locale et Tranche partagée. Deux définitions sont corrigées : Super agent (le seul agent avec lequel l'utilisateur discute, qui prend la voix des autres agents et écrit les artefacts de l'espace, et n'est pas le Supervisor de la méthode, prd#d34) et Espace (dans la tranche locale, il est déclaré dans la configuration du poste et ne demande aucune connexion, prd#d32). [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Les décisions prd#d30, prd#d31, prd#d32, prd#d13, prd#d28, prd#d34 et cap-administration#d4 à d6 emploient ces mots sans que le glossaire les définisse ; un lecteur pourrait les employer à tort ou prendre un synonyme. Chaque définition vient de ces décisions, rien n'est inventé.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
