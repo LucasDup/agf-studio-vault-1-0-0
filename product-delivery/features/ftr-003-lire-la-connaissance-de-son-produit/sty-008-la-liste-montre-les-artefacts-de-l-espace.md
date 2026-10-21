@@ -72,3 +72,8 @@ Un product owner ou un business analyst voit, de l'écran du vault au back end, 
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
+
+- **q3** · 2026-10-21 · open · the cap of 2 quick fixes is reached
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
