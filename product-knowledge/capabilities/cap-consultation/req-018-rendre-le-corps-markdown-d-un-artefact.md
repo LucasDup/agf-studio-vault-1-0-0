@@ -2,7 +2,7 @@
 id: req-018
 type: requirement
 title: Rendre le corps markdown d'un artefact
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -67,3 +67,12 @@ Et le texte « Besoin » s'affiche
 - Le frontmatter, rendu par un autre requirement de `cap-consultation`.
 - Éditer le corps à la main : ce sont les agents qui écrivent les artefacts (voir `cap-super-agent`).
 - Source du besoin : « visualiser ce markdown, mais dans un outil très user friendly » `[déclaré]` (cadrage d'agf-studio, 2026-10-20), la demande de lire le frontmatter et le corps (opp-013).
+
+## Décisions
+
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-41cfd54a) : Réussite : aucun blocker ni major. Le rendu markdown (marked, HTML brut échappé, puis assaini par Angular) couvre req-018#ac1 à ac4, avec des tests et des captures conformes. Un seul minor : l'espacement et le style des intertitres rendus ne suivent pas exactement cp9.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
