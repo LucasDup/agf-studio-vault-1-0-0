@@ -2,7 +2,7 @@
 id: sty-001
 type: story
 title: "Le fichier OpenAPI du back end existe et porte le contrat vaults"
-status: ready
+status: in-progress
 template_version: 3
 requirements: []
 depends_on: []
