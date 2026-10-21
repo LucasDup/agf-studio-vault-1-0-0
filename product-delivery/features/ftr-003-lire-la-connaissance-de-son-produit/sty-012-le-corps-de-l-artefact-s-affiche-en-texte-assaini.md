@@ -59,3 +59,7 @@ Un product owner lit le corps markdown d'un artefact en texte mis en forme, sans
 - **d8** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t122645z-ftr-003-build-sty-012/build-6 · agf-studio-front@4a9a7ec7f914dc1f80afc5393482ba8c521d56f2 · build passed, unit passed, contract skipped, accessibility passed, acceptance passed
