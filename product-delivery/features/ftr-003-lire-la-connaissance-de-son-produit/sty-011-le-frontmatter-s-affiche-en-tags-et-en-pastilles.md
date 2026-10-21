@@ -2,7 +2,7 @@
 id: sty-011
 type: story
 title: "Le frontmatter s'affiche en tags et en pastilles"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-017]
 depends_on: [sty-010, sty-032]
@@ -59,3 +59,9 @@ Un product owner lit le frontmatter d'un artefact en tags et en pastille de stat
 - **d7** · 2026-10-21 · Passage au statut ready confirmé pour les stories de ftr-003 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d8** · 2026-10-21 · Revue du code : passed au tour 3 (run code-reviewer-e8f09d63) : Validé : aucun blocker ni major. Le diff couvre req-017#ac1 à ac6, et les six captures sont conformes à cp1, cp2 et sc4. Il reste 3 minors : le titre d'un frontmatter illisible peut reprendre la valeur YAML cassée, la marque de la pastille neutre utilise une couleur hors jetons, et des noms de classe sont écrits en entier au lieu d'être importés.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d9** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
