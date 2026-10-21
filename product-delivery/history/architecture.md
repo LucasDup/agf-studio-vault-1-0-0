@@ -10,6 +10,11 @@ Origine : architecture · kept
   - Raison : retenu du session log
   - Décidé par : session
 
+Origine : architecture · kept
+- **d2** · 2026-10-21 · conversations.yaml repris : abandon et reprise par PATCH (ftr-002#d11), « OK » asynchrone sur une révision relue par POST merges, nouveau « OK » après conflit résolu (ftr-002#d10), cause typée des erreurs de session (sty-021#c1), schéma Problem partagé (adr-058), aucun verbe dans les chemins (ck:2-architecture#2-3@a02aa42). Questions ftr-002#q8 et #q9, q6 abandonnée.
+  - Raison : retenu du session log
+  - Décidé par : session
+
 ## Questions ouvertes
 
 Origine : architecture · dropped

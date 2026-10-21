@@ -3,91 +3,200 @@ info:
   title: agf-studio · contrats conversations, conversation-stream, conversation-review
   version: 0.1.0
   description: |
-    Contrats de ftr-002 (req-029, req-048 à req-051, req-053). Source de bmad-ihm:contracts/openapi.yaml (adr-036).
+    Contrats de ftr-002 (req-029, req-048 à req-051, req-053, req-056), nouveaux : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Profil local (adr-053) : un seul espace, désigné par son trigramme ; aucune connexion, l'utilisateur est celui du poste.
-    La réponse de l'agent arrive en flux SSE (adr-055) ; les autres routes gardent l'enveloppe { data } et problem+json.
+    La réponse de l'agent arrive en flux SSE (adr-055) ; les autres routes gardent l'enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
+    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (l'interruption et la fusion sont des ressources), 201 + Location à la création, 202 + Location pour un traitement asynchrone, 409 pour un conflit d'état.
+    Cycle d'une conversation (ftr-002#d10, ftr-002#d11) :
+      en-cours → en-attente-ok quand l'agent propose des changements ; en-attente-ok → en-cours quand l'utilisateur écrit de nouveau ;
+      en-attente-ok → fusionnee par une fusion réussie ; en-cours ou en-attente-ok → abandonnee par l'abandon explicite (updateConversation)
+      ou après la durée d'inactivité réglée dans la configuration [hypothèse] ; abandonnee → en-cours par la reprise (updateConversation), tant que keptUntil n'est pas passé ;
+      abandonnee → expiree quand keptUntil est passé (fin de la rétention, jrn-013#q1). fusionnee et expiree sont des états finals.
 paths:
   /api/v1/spaces/{trigramme}/conversations:
     get:
       operationId: listConversations
       summary: Mes conversations de l'espace, avec leur état (req-053#ac1)
-      parameters: [ { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } } ]
+      description: Liste non paginée, la plus récente activité d'abord ; la tranche locale n'a qu'un utilisateur et peu de conversations [hypothèse].
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
       responses:
-        "200": { description: Les conversations de l'utilisateur, la plus récente d'abord., content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/Conversation" } } } } } } }
+        "200":
+          description: Les conversations de l'utilisateur, expirées comprises, pour dire qu'elles ne peuvent plus être reprises (req-053#ac3).
+          content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/Conversation" } } } } } }
+        "404": { description: "Trigramme inconnu de la configuration du poste (`space-not-found`).", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
     post:
       operationId: createConversation
       summary: Ouvrir une conversation avec le super agent, à côté d'un artefact ou en page entière (req-029#ac1, req-048)
-      parameters: [ { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } } ]
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
       requestBody:
         required: true
-        content: { application/json: { schema: { type: object, properties: { artifact: { type: string, description: Clé de l'artefact lu, donné à l'agent comme contexte ; absent en page entière. } } } } }
+        content: { application/json: { schema: { type: object, properties: { artifact: { type: string, description: "Clé de l'artefact lu, donné à l'agent comme contexte ; absent en page entière." } } } } }
       responses:
-        "201": { description: La conversation créée, état `en cours`., content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Conversation" } } } } } }
+        "201":
+          description: "La conversation créée, état `en-cours` ; la session d'agent s'ouvre ensuite, et un échec d'ouverture arrive sur le flux en événement `error` (sty-021)."
+          headers: { Location: { required: true, schema: { type: string }, description: "`/api/v1/conversations/{id}`" } }
+          content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Conversation" } } } } }
+        "404": { description: "Trigramme inconnu (`space-not-found`) ou artefact introuvable dans le vault (`artifact-not-found`).", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+  /api/v1/conversations/{id}:
+    get:
+      operationId: getConversation
+      summary: Une conversation, ses messages et son état, pour l'ouvrir ou la reprendre depuis la liste (req-053#ac2)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "La conversation et ses messages, dans l'ordre.", content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ConversationDetail" } } } } } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+    patch:
+      operationId: updateConversation
+      summary: Abandonner une conversation, ou reprendre une conversation abandonnée (ftr-002#d11, req-053#ac2, req-053#ac3)
+      description: |
+        `abandonnee` : abandon explicite depuis `en-cours` ou `en-attente-ok` ; l'agent est arrêté, rien n'est fusionné, le conteneur de session est détruit après la copie des journaux (adr-046, adr-054) ; la branche vit jusqu'à `keptUntil` (adr-048).
+        `en-cours` : reprise d'une conversation `abandonnee` dont la rétention n'est pas échue ; une nouvelle session s'ouvre sur le worktree de la conversation, et les messages et les changements proposés se relisent par getConversation et getReview (sty-028#c2).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [state], properties: { state: { type: string, enum: [abandonnee, en-cours] } } } } }
+      responses:
+        "200": { description: "La conversation dans son nouvel état.", content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Conversation" } } } } } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409":
+          description: "Rien ne change. `code` : `conversation-merged` (déjà fusionnée), `conversation-expired` (rétention échue : elle ne peut plus être reprise, req-053#ac3), `transition-not-allowed` (abandon d'une conversation déjà abandonnée, reprise d'une conversation qui n'est pas abandonnée)."
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
   /api/v1/conversations/{id}/messages:
     post:
       operationId: sendMessage
       summary: Envoyer un message au super agent (req-029#ac2)
-      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
-      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string, maxLength: 20000 } } } } } }
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string, minLength: 1, maxLength: 20000 } } } } } }
       responses:
-        "202": { description: Message pris en compte ; la réponse arrive sur conversation-stream (req-039). }
-        "409": { description: La conversation est fusionnée ou sa rétention est échue (req-053#ac3), problem+json. }
-  /api/v1/conversations/{id}/interrupt:
+        "202":
+          description: Message pris en compte ; la réponse arrive sur conversation-stream (req-039). Une conversation `en-attente-ok` repasse `en-cours`.
+          headers: { Location: { required: true, schema: { type: string }, description: "`/api/v1/conversations/{id}/stream`" } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409":
+          description: "Message refusé. `code` : `conversation-merged`, `conversation-abandoned` (à reprendre d'abord par updateConversation), `conversation-expired` (req-053#ac3), `agent-busy` (l'agent répond encore : attendre l'événement `end` ou interrompre)."
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  /api/v1/conversations/{id}/interruptions:
     post:
       operationId: interruptAgent
       summary: Interrompre l'agent sans rien fusionner (req-051#ac3)
-      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
-      responses: { "202": { description: L'arrêt est demandé ; l'événement `end` du flux le confirme. } }
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "202":
+          description: "L'arrêt est demandé ; l'événement `end` du flux, avec `interrupted: true`, le confirme. La conversation garde ses changements déjà écrits et son état."
+          headers: { Location: { required: true, schema: { type: string }, description: "`/api/v1/conversations/{id}/stream`" } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "`agent-idle` : l'agent ne répond pas, rien à interrompre.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
   /api/v1/conversations/{id}/stream:
     get:
       operationId: streamConversation
       summary: Les événements de la session, en flux (adr-055)
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
-        - { name: Last-Event-ID, in: header, required: false, schema: { type: string }, description: Reprise après le dernier événement reçu. }
+        - { name: Last-Event-ID, in: header, required: false, schema: { type: string }, description: "Reprise après le dernier événement reçu." }
       responses:
         "200":
-          description: Flux `text/event-stream`, `Cache-Control: no-store` ; chaque événement est une ligne JSON de type `StreamEvent`.
+          description: "Flux `text/event-stream`, `Cache-Control: no-store` ; chaque événement est une ligne JSON de type `StreamEvent`."
           content: { text/event-stream: { schema: { $ref: "#/components/schemas/StreamEvent" } } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
   /api/v1/conversations/{id}/review:
     get:
       operationId: getReview
-      summary: Les changements proposés, un diff en ligne par artefact touché (req-049#ac1)
-      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      summary: Les changements proposés, un diff en ligne par artefact touché, à la révision relue (req-049#ac1)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
-        "200": { description: Les artefacts touchés et leurs segments ; vide tant que l'agent n'a rien écrit., content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/ArtifactChange" } } } } } } }
-  /api/v1/conversations/{id}/ok:
+        "200": { description: "Les changements proposés ; `changes` est vide tant que l'agent n'a rien écrit.", content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Review" } } } } } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+  /api/v1/conversations/{id}/merges:
     post:
       operationId: approveAndMerge
-      summary: « OK » : contrôles puis fusion dans la branche principale, avec l'identité de celui qui clique (req-049#ac2, req-050)
-      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      summary: "« OK » sur la révision relue : contrôles puis fusion dans la branche principale, avec l'identité de celui qui clique (req-049#ac2, req-049#ac3, req-050)"
+      description: |
+        Asynchrone : les fusions d'un espace passent une à la fois (sty-024#c4) et check.py peut dépasser une seconde. Le résultat se lit sur getMerge et arrive sur le flux en événement `merge`.
+        La fusion ne porte que sur la révision envoyée, celle que l'utilisateur a relue (ftr-002#d10). Quand l'agent résout un conflit avec la branche principale (sty-025#c1), la fusion s'arrête `bloquee` avec le code `conflict-resolved` : la révision résolue est proposée en relecture, et seul un nouveau « OK » sur elle la fusionne.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [revision], properties: { revision: { type: string, description: "La `revision` de getReview que l'utilisateur a relue." } } } } }
       responses:
-        "200": { description: Fusionné ; la conversation passe `fusionnée`., content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Conversation" } } } } } }
+        "202":
+          description: La fusion est demandée.
+          headers: { Location: { required: true, schema: { type: string }, description: "`/api/v1/conversations/{id}/merges/{mergeId}`" } }
+          content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Merge" } } } } }
+        "404": { description: "`conversation-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
         "409":
-          description: Rien n'est fusionné ; `detail` dit la cause (conflit non résolu, identifiant en double, autre erreur de check.py) (req-050), problem+json.
-          content: { application/problem+json: { schema: { type: object, required: [detail, cause], properties: { detail: { type: string }, cause: { type: string, enum: [conflict, duplicate-id, check-error] }, findings: { type: array, items: { type: object } } } } } }
+          description: "Rien n'est fusionné. `code` : `review-outdated` (la révision a changé depuis la relecture : relire puis « OK » de nouveau), `nothing-to-merge` (aucun changement proposé), `conversation-merged` (déjà fusionnée), `conversation-abandoned`, `conversation-expired`, `agent-busy` (l'agent écrit encore)."
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  /api/v1/conversations/{id}/merges/{mergeId}:
+    get:
+      operationId: getMerge
+      summary: L'état d'une fusion demandée et, si elle est bloquée, ce qui la bloque (req-050)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: mergeId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "La fusion.", content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Merge" } } } } } }
+        "404": { description: "`conversation-not-found` ou `merge-not-found`.", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
 components:
   schemas:
     Conversation:
       type: object
-      required: [id, trigramme, state, createdAt]
+      required: [id, trigramme, state, createdAt, lastActivityAt]
       properties:
         id: { type: string }
         trigramme: { type: string }
-        artifact: { type: string, description: Clé de l'artefact de départ, si la conversation est ouverte à côté d'un artefact. }
+        artifact: { type: string, description: "Clé de l'artefact de départ, si la conversation est ouverte à côté d'un artefact." }
         subject: { type: string }
         state: { type: string, enum: [en-cours, en-attente-ok, abandonnee, fusionnee, expiree] }
         createdAt: { type: string, format: date-time }
-        keptUntil: { type: string, format: date-time, description: Fin de la rétention d'une conversation abandonnée (jrn-013#q1). }
+        lastActivityAt: { type: string, format: date-time, description: "Dernier message ou dernier événement de l'agent ; sert la durée d'inactivité qui fait passer à `abandonnee` (ftr-002#d11)." }
+        keptUntil: { type: string, format: date-time, description: "Fin de la rétention d'une conversation `abandonnee` (jrn-013#q1) ; absent dans les autres états." }
+    ConversationDetail:
+      allOf:
+        - $ref: "#/components/schemas/Conversation"
+        - type: object
+          required: [messages]
+          properties:
+            messages:
+              type: array
+              items:
+                type: object
+                required: [role, text, at]
+                properties:
+                  role: { type: string, enum: [user, agent] }
+                  voice: { type: string, description: "Voix prise par le super agent pour ce message (`agent`) : pm, analyst, architect, ux (adr-056)." }
+                  text: { type: string }
+                  at: { type: string, format: date-time }
     StreamEvent:
       type: object
       required: [id, type]
       properties:
         id: { type: string }
-        type: { type: string, enum: [start, text, voice, tool, changes, end, error] }
-        text: { type: string, description: Fragment de la réponse (`text`), ou message d'erreur (`error`). }
-        voice: { type: string, description: Voix prise par le super agent (`voice`) : pm, analyst, architect, ux. }
-        tool: { type: string, description: Résumé d'un appel d'outil, sans secret (`tool`). }
+        type: { type: string, enum: [start, text, voice, tool, changes, end, error, state, merge] }
+        text: { type: string, description: "Fragment de la réponse (`text`), ou message d'erreur en français, sans trace technique (`error`)." }
+        voice: { type: string, description: "Voix prise par le super agent (`voice`) : pm, analyst, architect, ux." }
+        tool: { type: string, description: "Résumé d'un appel d'outil, sans secret (`tool`)." }
+        revision: { type: string, description: "Nouvelle révision des changements proposés (`changes`), à relire par getReview." }
+        interrupted: { type: boolean, description: "Vrai quand la réponse s'arrête sur une interruption (`end`, req-051#ac3)." }
+        code:
+          type: string
+          enum: [org-policy, model-refused, cli-missing, session-failed, agent-failed]
+          description: "Cause d'une erreur (`error`) : `org-policy` (politique de l'organisation GitHub), `model-refused` (modèle refusé), `cli-missing` (Copilot CLI absent), `session-failed` (autre échec d'ouverture de session), `agent-failed` (la session s'arrête en cours de réponse) (sty-021#c1, req-056). Aucun conteneur ne reste lancé après une erreur d'ouverture (sty-021#c2)."
+        state: { type: string, enum: [en-cours, en-attente-ok, abandonnee, fusionnee, expiree], description: "Nouvel état de la conversation (`state`)." }
+        merge: { $ref: "#/components/schemas/Merge" }
+    Review:
+      type: object
+      required: [revision, changes]
+      properties:
+        revision: { type: string, description: "Identifiant opaque de l'état relu des changements ; il change à chaque écriture de l'agent, résolution de conflit comprise." }
+        changes: { type: array, items: { $ref: "#/components/schemas/ArtifactChange" } }
     ArtifactChange:
       type: object
       required: [key, title, segments]
@@ -97,3 +206,40 @@ components:
         segments:
           type: array
           items: { type: object, required: [kind, text], properties: { kind: { type: string, enum: [added, removed, kept] }, text: { type: string } } }
+    Merge:
+      type: object
+      required: [id, revision, state]
+      properties:
+        id: { type: string }
+        revision: { type: string, description: "La révision relue sur laquelle « OK » a été donné." }
+        state: { type: string, enum: [en-attente, en-cours, fusionnee, bloquee], description: "`en-attente` tant qu'une autre fusion de l'espace tourne (sty-024#c4)." }
+        code:
+          type: string
+          enum: [conflict, conflict-resolved, duplicate-id, check-error, review-outdated]
+          description: "Cause d'une fusion `bloquee` (req-050) : `conflict` (conflit que l'agent n'a pas résolu), `conflict-resolved` (l'agent a résolu le conflit : relire la nouvelle révision et donner un nouveau « OK », ftr-002#d10), `duplicate-id` (identifiant en double), `check-error` (autre erreur de check.py), `review-outdated` (la révision a changé avant la fusion)."
+        detail: { type: string, description: "Message en français qui dit ce qui bloque, sans trace technique." }
+        findings:
+          type: array
+          description: Les constats de check.py qui bloquent (`duplicate-id`, `check-error`).
+          items: { type: object, required: [message], properties: { path: { type: string }, rule: { type: string }, message: { type: string } } }
+        mergedBy: { type: string, description: "Identité git de celui qui a cliqué « OK », portée par le commit de fusion (`fusionnee`, req-049#ac2)." }
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

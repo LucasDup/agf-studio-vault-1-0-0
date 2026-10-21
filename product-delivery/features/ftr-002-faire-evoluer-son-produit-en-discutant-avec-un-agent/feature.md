@@ -115,7 +115,13 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-05
-- **q6** · 2026-10-21 · open · Le fichier de contrat conversations.yaml des trois évolutions de contrat n'existe pas dans le dossier de la feature (pas de dossier contracts/) : sty-017, sty-018 et sty-019 le supposent écrit avant leur départ. Qui l'écrit (architecture#q33) ?
+- **q8** · 2026-10-21 · open · ftr-002#d11 sort la reprise d'une conversation abandonnée de ftr-002, alors que le contrôle « terminé quand » 5, req-053#ac2 et sty-028#c2 la demandent : faut-il retirer le contrôle 5 et req-053#ac2 de la feature, ou garder la reprise ? Le contrat conversations.yaml porte la reprise (PATCH …/conversations/{id}, état en-cours depuis abandonnee) [hypothèse] ; si elle sort, cette transition reste sans story. ftr-002#d11 fait aussi passer à abandonnee une conversation sans activité « au-delà de la durée de rétention », que req-053 réserve à la fin de la reprise possible : le contrat sépare une durée d'inactivité (vers abandonnee) et la rétention (keptUntil, vers expiree) [hypothèse].
   - Posée par : exécution headless
-  - Responsable : Architect
+  - Responsable : product owner d'agf-studio
   - Bloquante : non
+  - À revoir le : 2026-11-05
+- **q9** · 2026-10-21 · open · Le contrat conversations.yaml a changé à la conception (ftr-002#d10, ftr-002#d11, revue ftr-002#d6) : l'interruption est POST …/interruptions, « OK » est POST …/merges (asynchrone, sur la révision relue) suivi de GET …/merges/{mergeId}, et s'y ajoutent GET et PATCH …/conversations/{id} (abandon, reprise) et les événements state et merge du flux, avec la cause typée d'une erreur. sty-017#c1 (création, liste, message, interruption), sty-018#c1 (sans voice, state ni merge) et sty-019#c1 (« la réponse qui dit ce qui bloque ») sont-ils reformulés pour citer ces routes et ces événements ?
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
+  - À revoir le : 2026-11-05
