@@ -70,6 +70,10 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Posée par : analyste
   - Responsable : architecte
   - Bloquante : non
+- **q2** · 2026-10-21 · open · the cap of 5 build iterations is reached
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
 
 ## Décisions
 
