@@ -87,3 +87,7 @@ Story de mise en place sans requirement propre : elle crée le projet Angular du
 - **d9** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t083056z-ftr-003-build-sty-032/build-3 · agf-studio-front@5d004dc3f4a250108ab4708093dfe5cd2de2bbae · build passed, unit passed, contract skipped, accessibility passed, acceptance passed
