@@ -2,7 +2,7 @@
 id: req-021
 type: requirement
 title: Montrer les liens entrants d'un artefact, calculés à la lecture
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -63,3 +63,12 @@ Et la page ne dit pas qu'aucun artefact ne pointe vers lui
 
 - Écrire un lien entrant dans l'artefact visé : les liens inverses ne sont jamais stockés.
 - Source du comportement : les liens inverses se calculent à la lecture `[document]` (`agf-method/help/artefacts.md`, section Les liens) ; `links.py incoming <id>` expose les artefacts qui pointent vers un ID par un champ de lien `[observé]` (`links.py --help`).
+
+## Décisions
+
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-4dde1e1a) : Passed, round 2: no blocker or major. Two minors: the incoming links process is not really stopped when the service gives up on it, and the loading message is announced twice. The five screenshots match sc5, st9, cp4 and cp13.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
