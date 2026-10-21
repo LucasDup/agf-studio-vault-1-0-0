@@ -1,0 +1,34 @@
+---
+id: sty-013
+type: story
+title: "La page montre les liens sortants"
+status: draft
+template_version: 3
+requirements: [req-020]
+depends_on: [sty-005, sty-010]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-013 · La page montre les liens sortants
+
+## Description
+
+Un product owner voit, à côté de la page d'un artefact, les artefacts vers lesquels pointent ses champs de lien, avec l'ID, le titre et le statut de chacun, et un ID absent du vault marqué introuvable ; cette story crée la route des liens et le panneau latéral, les liens entrants s'y ajoutent ensuite.
+
+## Critères d'acceptation
+
+- `req-020#ac1`
+- `req-020#ac2`
+- `req-020#ac3`
+- `req-020#ac4`
+
+## Limites
+
+- À ne pas modifier : le reste de la page de l'artefact, qui s'affiche même quand les liens sont indisponibles.
+
+## Références
+
+- adr-022 — les liens sortants viennent des champs de lien et des citations du corps
+- contrat artifact-links (`artifact-links.yaml`) — liens sortants
+- `experience#sc5`, `experience#st8`, `experience#st10`, `design#cp4`, `design#cp13`

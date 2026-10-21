@@ -76,6 +76,9 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
 - **d3** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d4** · 2026-10-21 · Découpage en 16 stories : sept stories de contrat en tête (sty-001 crée le fichier OpenAPI et porte vaults, sty-002 à sty-007 ajoutent une route chacune, toutes dans agf-studio-back), puis la tranche traçante sty-008 (liste des artefacts, back et front), l aperçu sty-009, la page sty-010, puis frontmatter sty-011 et corps sty-012 en parallèle, liens sortants sty-013 puis entrants sty-014, historique sty-015 puis diff sty-016. Aucune portée déplacée : les graphes, le journal et la connexion restent hors périmètre. Verdict du contrôle du découpage : couverture complète des critères des 10 requirements, chaque ticket dit comment il se vérifie, dépendances sans cycle.
+  - Raison : Les repositories viennent de config.toml (agf-studio-back, agf-studio-front) [hypothèse], l architecture n en nomme qu un (ftr-003#q3). Au-delà de huit tickets : ftr-003#q2, pas de scission.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
@@ -84,3 +87,11 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
+- **q2** · 2026-10-21 · open · La feature se coupe en 16 tickets (7 stories de contrat, une par ligne des Évolutions de contrat, et 9 stories de lecture), au-delà de huit. Faut-il la scinder en deux features (par exemple la page d'un artefact d'un côté, l'historique de l'autre) ou garder une seule feature ? [hypothèse] : les 7 stories de contrat sont minces et la coupe reste lisible ; aucune scission n'est faite.
+  - Posée par : exécution headless
+  - Responsable : coordinateur
+  - Bloquante : non
+- **q3** · 2026-10-21 · open · L'architecture (section Repositories) nomme un seul repository, bmad-ihm, alors que config.toml déclare agf-studio-back et agf-studio-front. Les stories prennent les repositories déclarés : le back end pour les contrats et la lecture, le front pour les écrans [hypothèse]. L'architecture doit-elle être alignée sur la configuration ?
+  - Posée par : exécution headless
+  - Responsable : architecte
+  - Bloquante : non

@@ -1,0 +1,45 @@
+---
+id: sty-008
+type: story
+title: "La liste montre les artefacts de l'espace"
+status: draft
+template_version: 3
+requirements: [req-015, req-019]
+depends_on: [sty-001, sty-003]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-008 · La liste montre les artefacts de l'espace
+
+## Description
+
+Un product owner ou un business analyst voit, de l'écran du vault au back end, la liste des artefacts classés par type puis par titre, avec leur statut et leur fichier source ; c'est la première tranche, qui traverse le front, l'API et la lecture du vault par les scripts d'agf-method.
+
+## Critères d'acceptation
+
+- `req-015#ac1` — liste de chaque artefact, classée par type puis par titre
+- `req-015#ac2`
+- `req-015#ac3`
+- `req-015#ac4`
+- `req-019#ac1` — chemin du fichier source dans la liste
+
+1. **Un vault absent de la configuration ne renvoie aucun artefact** (`sty-008#c1`)
+   **Étant donné** une clé de vault qui n'est pas dans la configuration du poste
+   **Quand** la liste de ce vault est demandée
+   **Alors** la réponse est une erreur qui nomme le vault
+   **Et** aucun artefact d'un autre vault n'est renvoyé
+
+## Limites
+
+- À ne pas modifier : les fichiers du vault, qui ne se lisent que par les scripts d'agf-method.
+
+## Références
+
+- adr-018 — le vault se lit par les scripts d'agf-method
+- adr-033 — le vault de l'URL est validé contre la configuration avant tout appel
+- adr-035 — le type, le statut et la famille viennent de la méthode
+- contrat vaults (`vaults.yaml`) — liste des vaults configurés, lue pour valider la clé du vault
+- contrat artifact-list (`artifact-list.yaml`) — liste des artefacts d'un vault
+- `experience#sc3`, `experience#st5`, `design#cp3`, `design#cp16`
+- `req-037` — seuils d'ouverture d'une page
