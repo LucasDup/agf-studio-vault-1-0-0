@@ -104,3 +104,7 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 - **d9** · 2026-10-21 · Passage au statut ready confirmé pour les stories de ftr-003 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t080222z-ftr-003-build-sty-031/build-10 · agf-studio-back@6d278c00ee68184265601444685601dc608a08a1 · build passed, unit passed, contract passed, accessibility skipped, acceptance error
