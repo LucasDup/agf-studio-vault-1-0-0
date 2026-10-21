@@ -8,7 +8,8 @@ kind: functional
 provenance: null
 opportunities:
   - opp-020
-features: []
+features:
+  - ftr-005
 replaces: null
 adrs:
   - adr-053
@@ -25,15 +26,7 @@ Si la lecture de la liste des artefacts de l'espace échoue ou dépasse 10 secon
 
 ## Critères d'acceptation
 
-### ac1 · ~~Les vaults configurés sont proposés~~
-
-Critère retiré de la tranche locale, qui n'a qu'un espace déclaré (`prd#d32`) : il revient avec le choix entre plusieurs espaces de la tranche partagée. Son numéro n'est pas réutilisé, les contrats de `ftr-003` citent les critères de ce requirement.
-
-```gherkin
-Étant donné deux vaults configurés, nommés « vault-a » et « vault-b »
-Quand l'utilisateur ouvre l'application
-Alors « vault-a » et « vault-b » sont proposés par leur nom
-```
+**ac1 · retiré.** « Les vaults configurés sont proposés » : Critère retiré de la tranche locale, qui n'a qu'un espace déclaré (`prd#d32`) : il revient avec le choix entre plusieurs espaces de la tranche partagée. Son numéro n'est pas réutilisé, les contrats de `ftr-003` citent les critères de ce requirement.
 
 ### ac2 · L'espace déclaré s'ouvre
 
