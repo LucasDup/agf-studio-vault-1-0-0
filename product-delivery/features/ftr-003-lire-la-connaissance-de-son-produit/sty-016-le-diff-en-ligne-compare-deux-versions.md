@@ -2,7 +2,7 @@
 id: sty-016
 type: story
 title: "Le diff en ligne compare deux versions"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-025]
 depends_on: [sty-007, sty-015, sty-032]
