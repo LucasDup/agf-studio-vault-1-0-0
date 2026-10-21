@@ -113,3 +113,7 @@ _1 décision remplacée, voir l'historique._
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
+- **q5** · 2026-10-21 · open · ftr-003 ne peut pas passer prête : transition.py set ftr-003 ready:
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
