@@ -63,5 +63,6 @@ The statuses:
 - `blocked`: nothing was written, and `reason` says why.
 
 The `intent` says what the run did: `create`, `update`, `validate` (a review recorded as a decision of the reviewed artefact), or `accept` (the Product Manager's acceptance of a feature: the verdict is recorded and changes no status).
+An `accept` also applies to an `in-progress` feature when the request names the accepted tests (`<repository>@<commit>`), after a return to design: it changes no status.
 An `accept` result that is not `blocked` carries `verdict` (`accepted` or `refused`) and, when the request gave the accepted tests, `acceptance_tests` (`<repository>@<commit>`); the model's API does not take the schema's rule that requires `verdict`, so this text states it and `validate_result` checks it.
 The caller sets the statuses with `transition.py`, after reading the verdict in force with `entries.py verdict`.

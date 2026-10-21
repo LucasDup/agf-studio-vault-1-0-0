@@ -38,7 +38,10 @@ SIZE_CAP = {"prd": 300, "architecture": 300, "design": 300, "experience": 300}
 PLACEHOLDERS = {"nnn": r"\d{3,}", "slug": r"[a-z0-9]+(?:-[a-z0-9]+)*", "name": r"[a-z0-9]+(?:-[a-z0-9]+)*"}
 CAPABILITY_FOLDER_RE = re.compile(r"^product-knowledge/capabilities/(cap-[^/]+)/[^/]+\.md$")
 CK_SCRIPT = Path(__file__).with_name("company_knowledge.py")
-PIN_RE = re.compile(r"ck:([a-z0-9][a-z0-9#/-]*)(?:@([0-9a-f]{7}))?`?(?:[ \t]*\|[ \t]*`?([0-9a-f]{7})`?[ \t]*\|)?")
+# `ck:` opens a token (after a line start, a space, a backtick, a parenthesis or a quote): the end of `agf-studio-back:ci/contract` is no pin
+PIN_RE = re.compile(
+    r"(?<![^\s`(\"'])ck:([a-z0-9][a-z0-9#/-]*)(?:@([0-9a-f]{7}))?`?(?:[ \t]*\|[ \t]*`?([0-9a-f]{7})`?[ \t]*\|)?"
+)
 OPEN_TICKET_STATUSES = ("draft", "ready", "in-progress", "blocked")
 AVOID_RE = re.compile(r"^- \*\*À éviter :\*\*\s*(.*)$")
 # the five origin tags of conventions.md; the glossary check does not read them as words

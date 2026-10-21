@@ -188,6 +188,7 @@ Headless mode starts only on the caller's explicit flag, never from the wording 
 **Headless Accept** (result intent `accept`, when the request asks to accept the feature) is verdict-only (D102): it records the verdict and changes no status.
 
 1. Stop as `blocked`, writing nothing, when the feature is not `validated` or `ready`, or when `agf-breakdown` has cut no story for it; give that as the `reason`.
+   A feature `in-progress` is accepted too when the request names the accepted tests (`<repository>@<commit>`), as the return to design does: the verdict is recorded the same way, and only the decisions recorded since the previous verdict are reviewed, the build's scope being frozen.
 2. Read what the interactive Accept reads (the feature, its stories, the decisions recorded since `validated`, the checklists) and render the verdict in the format of `{project-root}/agf-method/findings.md`; the findings of gravité `critique` or `élevée` go to `assumptions`.
 3. Record the verdict with `entries.py decision <id> --input -`: `"verdict": "accepted"` or `"refused"`, `replaces` the verdict in force, and `acceptance_tests` (`"<repository>@<commit>"`) only when the request gives the accepted commit.
 4. Each `[review]` line about contracts is confirmed by the spec reviewer's decision (`agf-review`); when one is missing, list the line in `manual_gates` and end `partial`.
