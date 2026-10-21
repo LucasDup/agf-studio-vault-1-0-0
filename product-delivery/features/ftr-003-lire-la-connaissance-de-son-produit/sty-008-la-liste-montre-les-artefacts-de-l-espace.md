@@ -2,7 +2,7 @@
 id: sty-008
 type: story
 title: "La liste montre les artefacts de l'espace"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-015, req-019]
 depends_on: [sty-001, sty-003, sty-032]
@@ -73,6 +73,12 @@ Un product owner ou un business analyst voit, de l'écran du vault au back end, 
 - **d9** · 2026-10-21 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d10** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-289c4308) : Réussi : aucun blocker ni major ; 1 minor (la clé de vault venue de l'URL est écrite telle quelle dans les journaux). Le front et le back respectent adr-018 (lecture provisoire nommée), adr-021 et adr-033, les critères ont des tests, et les cinq captures sont conformes à sc3, st5, cp3 et cp16.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d11** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 
