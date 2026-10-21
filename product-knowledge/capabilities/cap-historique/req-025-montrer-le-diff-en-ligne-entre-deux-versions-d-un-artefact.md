@@ -2,7 +2,7 @@
 id: req-025
 type: requirement
 title: Montrer le diff en ligne entre deux versions d'un artefact
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -76,3 +76,9 @@ Alors le système dit qu'il s'agit de la première version de l'artefact
 - **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Un changement du frontmatter autre que le statut n'apparaît pas dans le diff de req-025 pour ftr-003 ; il viendra avec un requirement ultérieur. Seul le changement de statut se montre, en deux pastilles (ac4), et le corps se montre en segments ajoutés et retirés (ac1).
   - Raison : Réponse du product owner à ftr-003#q1 : la façon dont un changement de frontmatter autre que le statut s'affiche dans le diff n'est pas décidée, et req-025#ac4 ne couvre que le statut. La question de ftr-003 est répondue par le coordinateur à partir de cette décision.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d2** · 2026-10-22 · Revue du code : passed au tour 2 (run code-reviewer-1c310208) : Réussi. Retours du tour 1 : F1 corrigé, F2 corrigé, F3 non corrigé (il reste mineur). Un seul retour nouveau, mineur : l'historique compare l'arbre entier de chaque commit à celui de son parent pour suivre les renommages, ce qui coûte cher.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d3** · 2026-10-22 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
