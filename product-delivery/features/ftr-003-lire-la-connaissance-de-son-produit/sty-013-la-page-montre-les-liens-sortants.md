@@ -56,3 +56,7 @@ Un product owner voit, à côté de la page d'un artefact, les artefacts vers le
 - **d7** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t122645z-ftr-003-build-sty-013/build-14 · agf-studio-acceptance@fb381c11a466e8a708051bd22b7b608ff7fa4ce0, agf-studio-back@4014f158de6ddfef7956c907babc00f516a05546, agf-studio-front@69f6013f53e054398ec4f172c8c14e1da754f903 · build passed, unit passed, contract passed, accessibility passed, acceptance passed
