@@ -2,7 +2,7 @@
 id: sty-009
 type: story
 title: "L'aperçu compte les artefacts par type et statut"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-030]
 depends_on: [sty-002, sty-008, sty-032]
