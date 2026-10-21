@@ -2,7 +2,7 @@
 id: sty-015
 type: story
 title: "L'historique liste les modifications d'un artefact"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-024]
 depends_on: [sty-006, sty-010, sty-032]
@@ -61,4 +61,7 @@ Un product owner ouvre l'historique d'un artefact et lit ses modifications, de l
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d8** · 2026-10-21 · JGit 6.10 suit le renommage d'un fichier : le scénario TC-sty-015-05 (« L'historique suit le renommage du fichier ») passe dans la CI ci-17 du run sandbox-product-20261021T145038Z, sur la branche fusionnée. La question de l'auteur affiché sous pseudonyme reste portée par architecture#q15.
   - Raison : L'hypothèse de q1 est vérifiée par le build lui-même ; la story est fusionnée dans les trois dépôts (tag ftr-003-accepted-9).
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d9** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
