@@ -2,7 +2,7 @@
 id: sty-013
 type: story
 title: "La page montre les liens sortants"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-020]
 depends_on: [sty-005, sty-010, sty-032]
