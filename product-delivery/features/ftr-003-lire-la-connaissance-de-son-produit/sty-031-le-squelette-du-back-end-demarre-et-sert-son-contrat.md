@@ -2,7 +2,7 @@
 id: sty-031
 type: story
 title: "Le squelette du back end démarre et sert son contrat et sa santé"
-status: ready
+status: in-progress
 template_version: 3
 requirements: []
 depends_on: []
