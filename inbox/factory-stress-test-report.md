@@ -489,3 +489,83 @@ The log gives no per-queue cost for B2 to B6; the figures above are the priced s
 `python3 agf-method/scripts/check.py` in the vault, run after this section was written: 0 errors, 5 warnings, 0 infos, 146 files checked.
 The warnings are two `size` warnings (`ARCHITECTURE.md` 965 lines, `EXPERIENCE.md` 354 lines) and three `glossary-avoid` warnings on the word « assistant » in `jrn-005`.
 The `inbox/` folder is not part of what it checks, so this section is not covered by it; the infos went from 23 to 0 with the `ck:` fix applied in the vault at `f064b99`.
+
+## 10. L'après-midi (2026-10-21, 09:00Z à maintenant)
+
+Écrit à 15:45Z par une session Sonnet (brief 60) d'après le journal du coordinateur (lignes de 09:00:19Z à 15:36:44Z), les rapports 33 à 58 et l'état du vault; rien n'y est une décision.
+Versions du moment : usine v0.1 (ADR 34, étiquette posée à 09:30Z), méthode 0.6.10 (étiquette `v0.6.10`, merge `a307182`).
+État des stories à 15:45Z : 16 sur 18 en `done` (`sty-031`, `sty-032`, `sty-001` à `sty-014`), `sty-015` en revue de code (troisième ronde du builder), `sty-016` suivante.
+Là où le journal est muet, la section le dit.
+
+### 10.1 Ce qui a tourné
+
+| Build | Départ | Stories | Résultat |
+|---|---|---|---|
+| B7 | 09:02Z | `sty-001` | 20 s, aucun agent : la mise à jour de branche bloque sur un conflit de `pom.xml` |
+| B8 | 09:24Z | `sty-001`, `sty-002` | `sty-001` fusionnée (`0c1907c`, `builder-772802d8` 0,25 USD, `code-reviewer-c83d09bb` 0,34 USD) ; `sty-002` bloquée deux fois sur `ci/contract` (`sty-002#q1`) |
+| B9 | 09:44Z | `sty-004` à `sty-007` | `c0cbe05`, `57ae208`, puis `sty-006` et `sty-007` ; `sty-002` et `sty-003` bloquées par conflit avec `main` |
+| B10 | 09:57Z | `sty-002`, `sty-003`, `sty-008` | `sty-002` fusionnée (`7bb4f31`), `sty-003` ensuite ; `sty-008` arrêtée sur la pile (triage `devops`) |
+| B11 à B18 | 10:25Z à 12:26Z | `sty-008` | huit relances, chacune arrêtée par un défaut de l'usine ou du dépôt d'acceptation (10.4) |
+| B19 | 12:26Z | `sty-008` à `sty-015` | `sty-008` fusionnée à 12:38Z (back `9211182`, front `08a694d`), puis `sty-009` à `sty-014` ; `sty-015` en cours |
+
+Hors build : la conception de `ftr-002`, deuxième run (10:56Z à 11:06Z) : `architect-7e54c21c` 1,91 USD, `spec-reviewer-ae9d4ef5` 0,97 USD, `tester-52266cfd` 2,05 USD, trois rondes de juge, `test-judge-28018c26` `failed` au plafond de trois rondes, 9,6 USD.
+La méthode 0.6.10 : briefs 38 et 40, branches `build/release-0-6-10` (`cca16d5`, `056abcf`) et `build/release-close-0-6-10` (`fcf92af`), merge `a307182` puis close `62a8bbf`, G-115 et G-116 fermés.
+
+### 10.2 Ce que l'usine a fait seule
+
+- Quatre stories de contrat de suite, sans main du coordinateur dans B9 : `sty-004` à `sty-007`, une toutes les 3 à 4 minutes pour environ 0,5 USD chacune (journal, 09:53Z).
+- `sty-008` à `sty-014` : builder des deux côtés, CI à cinq étapes avec `acceptance` contre la vraie pile, triage, tours de correction, revue puis merge dans les deux dépôts ; la file a couru 55 minutes seule après la dernière main sur `sty-008` (13:08Z).
+- La mise à jour de la branche de story (`update_story_branches`, brief 31, `490a106`) a fonctionné avec la reprise de branche dès `sty-001`.
+- Le triager a corrigé lui-même des tests : `triager-bea11ed7` (fixture), `triager-a780e65f` (`StudioSteps.java`), `triager-3993e803`, `triager-3b84e6e6`.
+- La revue de code a refusé puis laissé passer : `sty-008` (3 majeurs de `DESIGN.md`), `sty-009`, `sty-010`, `sty-011` (trois rondes, environ 5 USD), `sty-012`, `sty-013` (6 majeurs puis `passed`).
+
+### 10.3 Ce que le coordinateur a fait à la main, et pourquoi
+
+- 09:23Z : l'autorisation du mainteneur (« You can push or merge or do anything on these repos for me ») ; la suppression de la branche `sty-001` refusée par le classifieur de sécurité, donc `main` fusionnée dans la branche en gardant le `pom.xml` du squelette.
+- 09:56Z : même résolution pour `sty-002` et `sty-003` (`35349a1`, `3ccc477`), `main` gardée sur les fichiers en conflit.
+- 09:35Z : file annulée mais `sty-004` a démarré après l'annulation (`builder-9ac80463`) ; workflows et conteneur arrêtés à la main.
+- Étiquettes d'acceptation posées à la main : `ftr-003-accepted-4` (11:20Z, sur `aafc0f8`), `-5` (12:38Z, fusion `9807ff0`), `-6` (15:03Z, fusion de la branche `sty-014`).
+- Briefs 46 et 47 (rôle devops à la main, branche `sty-008` du dépôt d'acceptation : `0f674be`, puis le nom `AGFSTUDIO_VAULTS_0_NAME`) ; briefs 51 et 55 (rôle tester à la main sur `sty-014` : `d68cd17`, `6032a89`) ; fusion de `main` dans `sty-015` (15:26Z).
+- Les causes ont été lues par le coordinateur dans les journaux de pile quand le triager se répétait (12:07Z, trois diagnostics identiques ; 14:39Z).
+- Erreurs du coordinateur, consignées par lui : chaîne de merges avec `;` qui a continué après un conflit dans `tests/test_build_git.py` (11:09Z, brief 41, `a91bbd3`) ; contrôle qualité lancé dans la même chaîne que le push (11:07Z).
+
+### 10.4 Les défauts corrigés (brief, commit de l'orchestrateur)
+
+| Brief | Défaut | Correction | Commit |
+|---|---|---|---|
+| 31 | branche reprise non mise à jour | `update_story_branches` | `490a106` |
+| 34 | `ci/contract` sans le changement convenu (`contract_change_dir`) | dossier de contrats des stories `done` monté | `7658ed7`, `main` `8c8f035` |
+| 35 | devops sans écriture sur le dépôt d'acceptation | triage `stack` accorde le dépôt en `rw` | `c8c0ca2` |
+| 36 | constats `DEVOPS:` du tester sans suite | une étape devops avant le juge | `d8c7236` |
+| 37 | contrôle de gel après un merge devops | merge étiqueté comme prochain commit accepté | rapport 37 (1040 tests), pas de hash au journal |
+| 39 | la CI ne lisait pas la branche d'acceptation | `checkout_story` sur la branche de la story | `a91bbd3` (merge, brief 41) |
+| 42 | gel comparé sur tout le dépôt d'acceptation | portée par feature | `5b2dfd4` |
+| 43 | dossier partagé introuvable par le back | `AGF_STACK_DATA_DIR` et `AGF_STACK_DATA` | `aabffa0` |
+| 44, 45 | compétence tester et pins des recettes | agf-tester `0f2119f`, recettes `ff8aaba` | `0f2119f`, `ff8aaba` |
+| 48 | corrections du triager sur `main` d'acceptation | sur la branche de la story | `80a4727` |
+| 49, 50, 52 | gabarit du vault absent de la pile | `AGF_STACK_DATA_TEMPLATE`, agf-tester `a45039e` | `0d7c6e7`, `5592eaa` |
+| 53, 54, 56 | le gabarit sans `.github/` | `agf-method/` et `.github/`, agf-tester `cc1ee70` | `51b94fb` |
+| 57 | branche d'acceptation non fusionnée si poussée par un autre run | fusion quel que soit le run | `6f94086` |
+| 58 | branche d'acceptation en retard sur `main` avant la CI | rafraîchie avant chaque CI | `9889bd1` |
+
+Le journal ne dit pas quel défaut a causé quelle part du coût de `sty-008` ; il donne environ 9 USD sur neuf runs, « most of it the day's defects » (12:38Z).
+
+### 10.5 Coût, tel que le journal le donne
+
+- Phase de build à 10:13Z : environ 12 USD ; à 10:35Z : environ 15 USD ; le coordinateur arrête la file au-delà d'environ 25 USD.
+- Run de `sty-015` avec retours de conception : 7,1 USD (15:24Z) ; revues de code de 0,3 à 1,2 USD la ronde.
+- Aucun total de la phase après 15:24Z dans le journal.
+
+### 10.6 Ce qui reste ouvert pour le product owner
+
+- `sty-015` : la boucle a fait deux retours en conception pour rien (branche d'acceptation en retard, corrigé par le brief 58) ; la revue 2 a échoué sur des jetons de design, comme `sty-011` ; `sty-016` suit.
+- La dérive du juge (`ftr-003` run 4, `ftr-002` run 2) et celle du réviseur de code sur des jetons de `DESIGN.md` : aucun mécanisme ne les arrête, hors les plafonds de rondes.
+- Le plafond de deux corrections rapides arrête une story avant la CI de sa dernière correction (12:19Z).
+- La conception de `ftr-002` reste bloquée par le juge ; la construction attend le spike `spk-001`.
+- La rotation du jeton et de la clé de signature (section 9.8) ; l'étiquette `v0.6.10` posée avant le commit de close (10:47Z).
+
+### 10.7 Le vérificateur
+
+`python3 agf-method/scripts/check.py` dans le vault, lancé après cette section : 1 erreur, 7 avertissements, 0 info, 146 fichiers vérifiés.
+L'erreur est `status-rule` sur `ftr-002` (la question `q10` est ouverte alors que la feature est `validated`), venue de la conception de `ftr-002` ; les avertissements sont deux `patch` de `ftr-002`, deux `size` et trois `assistant` de `jrn-005`.
+Le dossier `inbox/` n'en fait pas partie.

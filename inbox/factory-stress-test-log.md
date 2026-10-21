@@ -228,3 +228,4 @@ The procedure is in `inbox/factory-stress-test-runbook.md` (sections 4 and 5); t
 2026-10-21T15:29:33Z · sty-015 : CI verte (ci-9) sur la branche rafraîchie d081ec3, scénario retravaillé accepté (d18/d19) ; revue de code en cours
 2026-10-21T15:36:44Z · sty-015 : revue 2 échoue sur de nouveaux majors de jetons (dérive, comme sty-011) ; 3e ronde builder
 2026-10-21T15:42:53Z · run 145038Z terminé : sty-015 revue 3 OK, back/front/acceptance fusionnés par la factory (tag ftr-003-accepted-9, fix 57 vérifié) mais 'set done' refusé : question sty-015#q1 ouverte (hypothèse JGit) ; file arrêtée, sty-016 en attente ; worker redémarré sur 9889bd1
+2026-10-21T15:44:42Z · sty-015 done à la main (q1 répondue d8, confirmations) ; relance exit30 pour sty-016 sur worker 9889bd1 (fixes 57, 58)
