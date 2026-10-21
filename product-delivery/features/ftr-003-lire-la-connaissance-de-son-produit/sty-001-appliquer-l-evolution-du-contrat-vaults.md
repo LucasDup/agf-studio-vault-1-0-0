@@ -35,3 +35,18 @@ Story de livraison sans requirement propre : elle crée le fichier OpenAPI du ba
 
 - adr-036 — la première story copie le contrat de la feature dans le fichier OpenAPI du code
 - contrat vaults (`vaults.yaml`) — liste des vaults configurés
+
+## Décisions
+
+- **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d5) : la ligne tient pour cette story.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de conception de ftr-003 (ftr-003#d5) : la ligne tient pour cette story.
+  - Décidé par : reviewer
+- **d3** · 2026-10-21 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d5) : la ligne tient pour cette story.
+  - Décidé par : reviewer
+- **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d5) : la ligne tient pour cette story.
+  - Décidé par : reviewer
