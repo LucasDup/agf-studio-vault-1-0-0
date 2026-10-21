@@ -37,6 +37,13 @@ Traduction de travail du coordinateur :
 > Et ce doit être notre ambition, rien de moins.
 > Nous écrivons la façon dont le logiciel se fabrique demain.
 
+Précisions du product owner, plus tard dans la soirée (texte original en anglais, résumé fidèle du coordinateur) :
+
+> Spike spk-001: yes, that is the goal. The user connects with their GitHub profile, so we have their token and their credits. Then a dedicated worker, with a full environment of its own, is what actually interacts with the vault. No more "I use VS Code locally", which is not user friendly and prone to configuration errors.
+> The graph (artefacts and code in one Neo4j graph, with a RAG and Cypher queries) and its MCP will come later, as a dedicated service that complements the artefacts for faster and more accurate queries without replacing them. That is why "everything is an MCP" comes a bit after.
+
+Ce que le coordinateur en retient : le thème 3 (graphe du code) et le thème 4 (MCP) sont portés par un service dédié, construit par le product owner hors d'agf-studio, qu'agf-studio consomme plus tard ; `opp-024` et `opp-025` sont à recadrer dans ce sens au prochain passage du PM.
+
 ## 2. Ce que le coordinateur en retient
 
 Sept thèmes, dans l'ordre de la déclaration ; chacun peut devenir une opportunity :
