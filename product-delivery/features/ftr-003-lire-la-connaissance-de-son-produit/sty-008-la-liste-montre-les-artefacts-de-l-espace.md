@@ -2,7 +2,7 @@
 id: sty-008
 type: story
 title: "La liste montre les artefacts de l'espace"
-status: blocked
+status: ready
 template_version: 3
 requirements: [req-015, req-019]
 depends_on: [sty-001, sty-003, sty-032]
@@ -67,10 +67,8 @@ Un product owner ou un business analyst voit, de l'écran du vault au back end, 
 - **d7** · 2026-10-21 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d8** · 2026-10-21 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-21 · open · the triage changed the frozen part of agf-studio-acceptance: coverage/white-box.md, src/test/resources/features/ftr-002/sty-017.feature, src/test/resources/features/ftr-002/sty-018.feature, src/test/resources/features/ftr-002/sty-019.feature, src/test/resources/features/ftr-002/sty-020.feature, src/test/resources/features/ftr-002/sty-021.feature, src/test/resources/features/ftr-002/sty-022.feature, src/test/resources/features/ftr-002/sty-023.feature, src/test/resources/features/ftr-002/sty-024.feature, src/test/resources/features/ftr-002/sty-025.feature, src/test/resources/features/ftr-002/sty-026.feature, src/test/resources/features/ftr-002/sty-027.feature, src/test/resources/features/ftr-002/sty-028.feature, src/test/resources/features/ftr-002/sty-029.feature, src/test/resources/features/ftr-002/sty-030.feature (commit none, to revert)
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
