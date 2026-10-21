@@ -49,3 +49,18 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d3** · 2026-10-21 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer

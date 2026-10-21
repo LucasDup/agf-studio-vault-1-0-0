@@ -48,3 +48,24 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 - adr-056 — le super agent prend la voix des autres agents
 - spk-001 — la politique d'approbation des outils retenue
 - ftr-002#q4 — politique d'approbation automatique des outils
+
+## Décisions
+
+- **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d3** · 2026-10-21 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d5** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
+- **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
+  - Décidé par : reviewer
