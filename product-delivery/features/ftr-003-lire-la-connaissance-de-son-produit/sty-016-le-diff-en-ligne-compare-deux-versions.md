@@ -2,7 +2,7 @@
 id: sty-016
 type: story
 title: "Le diff en ligne compare deux versions"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-025]
 depends_on: [sty-007, sty-015, sty-032]
@@ -63,5 +63,11 @@ Un product owner choisit deux versions dans l'historique d'un artefact et lit le
 - **d9** · 2026-10-21 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d10** · 2026-10-22 · Revue du code : passed au tour 2 (run code-reviewer-1c310208) : Réussi. Retours du tour 1 : F1 corrigé, F2 corrigé, F3 non corrigé (il reste mineur). Un seul retour nouveau, mineur : l'historique compare l'arbre entier de chaque commit à celui de son parent pour suivre les renommages, ce qui coûte cher.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d11** · 2026-10-22 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
