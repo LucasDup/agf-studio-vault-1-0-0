@@ -2,7 +2,7 @@
 id: req-015
 type: requirement
 title: Lister les artefacts d'un vault par type, titre et statut
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -63,3 +63,12 @@ Alors « Archive » précède « Export » dans la liste
 - Le tri choisi par l'utilisateur et la recherche dans la liste : aucune opportunity ne les demande.
 - Le filtre par statut : il appartient à l'aperçu du vault (voir `req-030`).
 - Choisir le vault que l'application ouvre (voir `cap-administration`).
+
+## Décisions
+
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-289c4308) : Réussi : aucun blocker ni major ; 1 minor (la clé de vault venue de l'URL est écrite telle quelle dans les journaux). Le front et le back respectent adr-018 (lecture provisoire nommée), adr-021 et adr-033, les critères ont des tests, et les cinq captures sont conformes à sc3, st5, cp3 et cp16.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
