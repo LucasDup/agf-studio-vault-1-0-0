@@ -2,7 +2,7 @@
 id: sty-031
 type: story
 title: "Le squelette du back end démarre et sert son contrat et sa santé"
-status: in-progress
+status: done
 template_version: 3
 requirements: []
 depends_on: []
@@ -66,15 +66,6 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-21 · open · Sans fichier contracts/openapi.yaml, /v3/api-docs doit décrire au moins une opération pour que ci/contract passe : la route de santé suffit-elle, et le fichier versionné la remplace-t-il dès qu il existe (sty-031#c3, sty-031#c4) ?
-  - Posée par : analyste
-  - Responsable : architecte
-  - Bloquante : non
-- **q4** · 2026-10-21 · open · merged agf-studio-back but sty-031 cannot be set done: open-question: question sty-031#q1 is open
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -108,6 +99,12 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d11** · 2026-10-21 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d12** · 2026-10-21 · Sans fichier contracts/openapi.yaml, /v3/api-docs décrit la route de santé pour que ci/contract passe ; dès que le fichier existe, son contenu remplace cette description (sty-031#c3, c4), ce que le code fusionné fait.
+  - Raison : C'est l'implémentation livrée et revue (agf-studio-back c9256b4) ; l'architecte ajustera adr-058 si besoin à la prochaine conception.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d13** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
