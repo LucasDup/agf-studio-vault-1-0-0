@@ -336,3 +336,156 @@ Written after the sub-session's draft, from the log's last lines.
 - The umbrella received two commits: `739700e` (`docs(delivery)`, the 35 feedback bullets of section 6 plus the synthesis bullet) and `def6a39` (`chore(repositories)`, `.gitmodules` pointed at `git@github.com:sandbox/<repo>.git` and the four submodule pointers bumped to the maintainer's « first commit » heads); the Haiku session of brief 21 was refused the `.gitmodules` edit by Claude Code's auto-mode classifier, so the coordinator made that change by hand.
 - The maintainer linked the umbrella, the four factory repositories and the vault to GitHub during the session; `AGF_SANDBOX_GIT_TOKEN` and `AGF_GIT_BASE_URL` are still unset, so the next run against GitHub needs those two exports and a personal committer identity.
 - Nothing was pushed by the coordinator: the vault checkout (this log and this report), the umbrella and the mirrors all wait for the maintainer.
+
+## 9. The second part of the day (2026-10-21, 07:00Z to 08:56Z)
+
+Written by a Sonnet sub-session (brief 32) from the log lines timestamped 07:01:49Z to 08:56:59Z, the reports 22 to 30 and the coordinator's bullets of the period; nothing in it is a decision.
+Report 31 (the resumed branch brought up to date with `main`) did not exist when this section was written.
+Where the log is silent, the section says so.
+The bullets of this period are merged into the umbrella's inbox in the commit named in the coordinator's report, not copied here.
+
+### 9.1 The second design of ftr-003 (run A3, 06:58Z to 07:26Z)
+
+Before the run, the maintainer chose route (c) and delegated the rest (log, 06:45:14Z and 06:53:22Z).
+The log records four preparations:
+
+- `ftr-003#q4` and `ftr-002#q7` were dropped with `entries.py drop` (mirror commit `126a4c7`), `check.py` back to 0 errors on the mirror.
+- The acceptance mirror was backed up to `agf-studio-acceptance.git.bak-20261021` and recreated with one empty commit `a1d3d44`, so that `scaffold_acceptance` takes the empty branch.
+- The bank's reference project could not be reached: `curl https://gitlab.laforge.cloud.bpifrance.fr/` answered 403 and no local copy exists. A Maven project of our own (brief 22, Sonnet) plays its role: Cucumber-JVM 8.0.4 on the JUnit Platform, REST Assured 6.2.0, Selenium 4.51.0, Java 25, namespace `fr.bpifrance.xxx`, at `~/dev/agf-acceptance-reference` `1595d21`. Cucumber 8 needed an explicit Jackson for the `json:` and `junit:` plugins (fix `1522847`). It was pushed to `git@github.com:sandbox/agf-acceptance-reference.git` at 06:59:11Z.
+- Decisions of the delegated product owner: `ftr-002#d9` to `#d12` and `ftr-003#d8`, `#d9` (the spike is the maintainer's and outside the factory, and the answers to the open requirement questions and the ticket counts: 15 tickets for `ftr-002`, 16 for `ftr-003`).
+
+The run: `uv run agf-run product sandbox --vault-repo agf-studio-vault --features ftr-003:architect --profile claude-subscription --max-run-usd 5`, started 06:58:47Z on the file mirrors with `AGF_REFERENCE_REPOSITORY=file://~/dev/agf-acceptance-reference`.
+
+| Step | Run id | Model, tier | Result | USD | Output |
+|---|---|---|---|---|---|
+| architect | `architect-5398fbd9` | opus, deep | `partial` | 2.10 | vault `9674f36`, acceptance `9df1477` |
+| devops | `devops-0a310b9e` | sonnet, standard | `complete` | 0.69 | acceptance `c3dd533` |
+| spec review | `spec-reviewer-60b02cfd` | opus, deep | `partial` | 1.21 | vault `631e433` |
+| tester | `tester-60d4d6c5` | sonnet, standard | `complete` | 1.18 | acceptance `a8597c5` |
+| judge, round 1 | `test-judge-93fa86a9` | opus, deep | `failed` | 0.91 | |
+| tester, round 2 | `tester-b30c3651` | sonnet, standard | `complete` | 0.20 | acceptance `8052e18` |
+| judge, round 2 | `test-judge-4354ae6c` | opus, deep | `passed` | 0.81 | |
+| product manager | `product-manager-cc9d67db` | opus, deep | `partial` | 0.77 | `ftr-003#d12`, verdict accepted |
+
+What the log says of each step:
+
+- Route c works: the scaffold took the emptied acceptance mirror and wrote 14 files of the reference project in `fr.bpifrance.sandbox`.
+- The architect applied `ftr-003#d9`: it named the three declared repositories in the Repositories section, wrote `adr-058` (replaces `adr-036`, contract path `agf-studio-back:contracts/openapi.yaml`), rewrote `artifact-diff.yaml` with `state`, `statusChange` and the error responses of `req-025`, added `422` and `503` with `Retry-After` to the read contracts, and posed `architecture#q34` (bmad-ihm paths left in the Paradigme, Conventions and Pile sections). The role is `partial` because `ftr-003#q1` (frontmatter in the diff) stays open.
+- Devops wrote `.agf/runner.Dockerfile` (JDK 25, Maven 3.9.9, Chromium), `ci/dry-run`, `ci/acceptance`, `compose.yaml` (mongo:8, WireMock) and seven contract stubs; it could not run Docker or shellcheck (download refused by the proxy).
+- The spec review gave the verdict « passable » (`ftr-003#d10` replaces `#d5`) with 1 high, 3 medium and 4 low findings, none corrected. The high one is `sty-013` and `sty-014` still citing `adr-022`, replaced by `adr-031`, which report 17 already found and which no step triages.
+- The tester wrote 42 scenarios (`sty-008` to `sty-016`) and `coverage/white-box.md` for `sty-001` to `sty-007`. The first orchestrator dry run, the gate run 1 died on, passed: « Tests run: 42, Failures: 0, Errors: 0 », BUILD SUCCESS in 23 s, `egress-refused.log` empty.
+- Judge round 1 mapped 56 criteria, 14 white-box, two at partial depth (`req-020#ac4`, `req-021#ac4`: the 10-second timeout). Round 2 added `TC-sty-013-05` and `TC-sty-014-05` (44 tests, 0 failures) and passed at full depth.
+- The run ended `blocked` at 07:26:28Z, queue exit 1. The product manager accepted the feature, but `transition.py set ftr-003 ready --confirm` left the gate « every decision recorded since validated is reviewed in the acceptance verdict » unconfirmed, because only a reviewer decision can cite it and the spec reviewer runs before the verdict exists. `vaultflow.set_feature_ready` then reported an empty reason and the workflow wrote the blocking `ftr-003#q5` with no text.
+- Hand steps by the coordinator as delegated product owner: `q5` dropped, the feature and its 16 stories confirmed `ready` (`check.py` 0 errors), tag `ftr-003-accepted-1` on acceptance `8052e18`.
+
+Cost: the log gives 6.09 USD at 07:18:35Z (after judge round 1) and « design cost 7.6 USD » at the end.
+The eight rows above add up to 7.87 USD; the log does not explain the 0.27 USD between the two figures, and the second devops run it names (`devops-65182ea8`) has no priced line.
+
+### 9.2 The first build and its block (07:27Z to 07:34Z)
+
+Command: `uv run agf-run product sandbox --vault-repo agf-studio-vault --features ftr-003 --skip-design --build --profile claude-subscription --max-run-usd 5`, workflow `sandbox-product-20261021T072714Z`, 4 min 58 s, build cost 0.89 USD.
+
+- `sty-001` (builder `builder-b8b7e6f8`, 0.26 USD): `contracts/openapi.yaml` copied byte for byte, a minimal `pom.xml`, `OpenApiContractTest`, `ci/unit` green, branch `sty-001` at `f5eb66c`.
+- `ci/contract` failed because the jar has no main class; devops `devops-c0feb3ba` (0.23 USD, branch at `ce27489`) made the script fall back to the versioned file, flagged as provisional.
+- CI run 4: `build`, `unit` and `contract` passed, `acceptance` in `error`, because the stage builds the whole stack and `agf-studio-front:ci/build` exits 2 (« package.json absent »). Devops on the back (`devops-0a6b177e`, 0.21 USD) changed nothing, the front being out of its write scope; a third round followed.
+- The story ended `blocked` after three devops rounds, vault mirror `81739e6` (`ftr-003` in-progress, `sty-001#q1` carries the devops summary). The queue result said `build: complete` with 15 stories in `build_waiting`.
+- The cause: the breakdown put no set-up story on the empty back and front repositories.
+
+The log prices three of the build records (0.26, 0.23, 0.21 USD, 0.70 USD) and the build at 0.89 USD; the difference is not itemised.
+
+### 9.3 The set-up stories and design run 4 (07:35Z to 08:02Z)
+
+- Decision `ftr-003#d14` (delegated product owner) asks two set-up stories at the head and answers `sty-001#q1`.
+- Two attempts to re-run the analyst failed on the factory's own limits: `--features ftr-003:business-analyst` was refused (« unknown flag business-analyst (use ux, architect, devops, devops-only) »), and the relaunch without a flag (`sandbox-product-20261021T073604Z`) skipped the analyst because the feature already has stories (`design_workflow.py:367`); it was cancelled with `temporal workflow cancel` after 42 s. The step's containers were still up about a minute after the cancel and gone at 07:38Z.
+- Brief 23 (Sonnet, clone `scratchpad/vault-mirror` at `fb6f92e`) played the analyst with `agf-breakdown` and `agf-ticket`: commit `11a575d`, `sty-031` (Spring Boot skeleton) and `sty-032` (Angular 20.3 skeleton), both `draft`, delivery-only, 13 story-only criteria, `depends_on` set on `sty-001` and the nine front stories, `check.py` 0 errors. Decision `ftr-003#d15` counts them apart (18 tickets). `sty-031#q1` (non-blocking, architect) asks whether `ci/contract` should accept an empty `paths`.
+- Design run 4 started at 07:42:53Z (`--features ftr-003`, the analyst skipped):
+
+| Step | Run id | Model, tier | Result | USD |
+|---|---|---|---|---|
+| spec review | `spec-reviewer-6133e080` | opus, deep | `partial`, « passable » (`ftr-003#d16` replaces `#d10`) | 1.10 |
+| tester | `tester-a36d5980` | sonnet, standard | `complete`, 50 tests | 0.37 |
+| judge, round 1 | `test-judge-780afffb` | opus, deep | `failed`, 69 criteria, 10 partial | 0.99 |
+| analyst (clarify) | `business-analyst-d38130f9` | haiku, light | reworded `sty-031#c3` | 0.02 |
+| analyst (clarify) | `business-analyst-52ba5042` | haiku, light | reworded `sty-031#c4` | 0.02 |
+| tester, round 2 | `tester-6d313e78` | sonnet, standard | `complete`, 58 tests | 0.54 |
+| judge, round 2 | `test-judge-c70b1207` | opus, deep | `failed`, one duplicate scenario | 1.09 |
+| tester, round 3 | `tester-46feeced` | sonnet, standard | `complete`, 57 tests | 0.16 |
+| judge, round 3 | `test-judge-146e8723` | opus, deep | `failed`, cap of 3 rounds | 1.49 |
+
+- The spec reviewer wrote `sty-031#d1` to `#d6` and `sty-032#d1` to `#d6` confirming each `[review]` gate line, so the stories could pass `ready`. Three findings were left to the caller: `sty-013` and `sty-014` still cite `adr-022` (third time), `sty-031#c7` (image on 8080) against `adr-053` (local profile on 127.0.0.1), and `sty-031#c1` pinning Spring Boot 3.5.3 while `architecture#q32` asks about Spring Boot 4.
+- The judge's first round asked one `@api` scenario per contract route read from `/v3/api-docs`, since `ftr-003#d14` made the white-box declaration of `sty-001` to `sty-007` unjustified. The log calls it the consequence of a scope decision taken after the first acceptance, which a redesign loop should handle.
+- The clarify route (the judge marks a criterion « to-clarify », a Haiku analyst rewords it through `agf-ticket`) cost 0.02 USD per rewording.
+- Round 3 raised a new blocking item on `TC-sty-016-04` (`req-025#ac4`, the step checks the words « draft » and « active » in the diff text, not two status pills), a scenario unchanged since run A3 and not blocked by rounds 1 and 2 of this run. The cap blocked the feature without a product-manager step (`bddae10`).
+- Hand steps by the coordinator: question dropped, a decision recording the acceptance of the tests of `sty-031` and `sty-032` with the oracle fix as a return to design before `sty-016`, both stories `ready`, tag `ftr-003-accepted-2` on the acceptance head.
+- Cost: the log gives 5.3 USD at 07:59:08Z and 5.8 USD for the run; the nine rows add up to 5.78 USD.
+
+### 9.4 The switch to GitHub (08:22Z to 08:24Z)
+
+- Pushes over SSH from the mirrors, authorised by the maintainer: vault `3f90645..15af2d4` (revert of the mirror remotes on top), back `6362430..a72f025` with the branches `sty-001` and `sty-031`, front `f11378b..572755b`.
+- The acceptance repository was replaced (a force push) at `ec07d1c`, with the tags `ftr-003-accepted-1` and `-2`.
+- The vault checkout was rebased and pushed (`c44be79`).
+- The worker was restarted on agf-orchestrator `3dafc2a` with `AGF_GIT_BASE_URL=https://github.com`, the token read from the macOS keychain (service `AGF_SANDBOX_GIT_TOKEN`, stored at 07:01:49Z through a silent `read -s`, no file, no echo) and the identity « Lucas DUPENLOUP », confirmed. The token reads `main` of the four product repositories and of the reference project (`3f90645`, `6362430`, `f11378b`, `ee1d634`, `1595d21`).
+- The factory's first push over HTTPS (08:24:13Z) landed on the vault: `afc9a0a` « chore(sty-031): set in-progress », author « AGF Reviewer <lucas.dupenloup@bpifrance.fr> », SSH-signed, trailers `AGF-Agent`, `AGF-Story`, `AGF-Run`. This proves the token's write right. GitHub shows the signature as verified only if the signing key's public half is registered on the account; the local check needs `gpg.ssh.allowedSignersFile` (the log does not say whether it was registered).
+- The coordinator echoed the signing key's content by passing `$AGF_GIT_SIGNING_KEY` to `ssh-keygen -lf`; rotation is asked.
+- Perimeter read at 08:23:46Z: the umbrella, agf-method, agf-builder, agf-tester, agf-orchestrator, the vault and the reference project all have `origin` on `git@github.com:sandbox/…`; `.gitmodules` and the four pointers match the heads; the mirrors under `~/agf-git` are now a backup.
+
+### 9.5 The factory fixes merged the same day
+
+Each fix was built by a Sonnet session on a `build/<slug>` branch, with the repository's quality command, then reviewed and merged with `--no-ff` by the coordinator; nothing was pushed.
+The maintainer said « Go » to factory fixes at 07:59:01Z.
+
+| Brief | Repository, merge commit | What changed | What it unblocked |
+|---|---|---|---|
+| 24 | agf-orchestrator `c09aab1` (branch commit `a57d416`) | `set <ftr> ready` confirms as `reviewer`, then as `product` when lines remain; the remaining lines are named; an empty question text is refused | the design sets a feature `ready` without a hand step |
+| 25 | agf-orchestrator `a3ae69e` (with 24; commits `2de70b8`, `c2aafcc`) | `step_reason` (reason, else summary and findings) shared by both workflows; a feature with waiting stories ends `blocked` | a blocked devops or tester gives a reason; the queue no longer reports `complete` over 15 waiting stories |
+| 26 | agf-method `3063066` (branch commit `411e193`) | `PIN_RE` anchored on a token start | 22 false `pin-not-found` infos gone, nothing else changed; the product vault got it later |
+| 27 | agf-orchestrator `3dafc2a` (branch commit `6689f2e`, 1001 tests) | an untouched app whose `ci/build` exits 2 is marked absent and replaced by the stub image `agf-app-stub:1` (nginx answering 200 on 80 and 8080) | the acceptance stage of a story when another repository of the stack has nothing to build yet |
+| 28 | agf-orchestrator `0d5e5c1` (branch commit `b4ad38c`, 1007 tests) | `unchanged` artefacts dropped from a blocked result before validation; a blocked or failed PM in a return blocks the story only | the return to design no longer ends the whole feature build |
+| 29 | agf-method `9efcb9e` | the headless Accept records a verdict on an `in-progress` feature when the request names accepted tests | the return to design can record its verdict |
+| 30 | agf-orchestrator `a503722` (branch commit `457ebde`, 1006 tests) | new activity `story_branches`: a repository whose `origin/<story>` is ahead of `origin/main` is merged whatever run made the commits, every non-merge commit ahead must carry `AGF-Story: <story>` or the story is blocked | the merge of a story resumed from its branch |
+
+Other facts from the log:
+
+- The session of brief 27 could not build the stub image (the Docker credential helper is off a session's PATH); the coordinator checked it before merging.
+- A merge under a running worker broke it once, so merges of 28 to 30 waited for the queue to exit.
+- At 08:42:46Z `setup.py setup --apply` from the method package replaced `agf-method/headless.md`, `agf-method/scripts/check.py` and `.github/skills/agf-feature/SKILL.md` in the vault (`f064b99`, `check.py` infos 23 to 0), pushed.
+- The worker was restarted on agf-orchestrator `a503722` (umbrella `6d8de77`) at 08:44:04Z.
+- Brief 31 (a resumed branch brought up to date with `main`) was in progress at the last log line; the log gives no result for it.
+
+### 9.6 The stories built end to end (08:02Z to 08:55Z)
+
+| Build | Start | Story | What the log says |
+|---|---|---|---|
+| B2 | 08:02:21Z | `sty-031` | builder `builder-a04d467f` (0.33 USD, branch at `6d278c0`, `partial` since `c7` needs Docker); CI `build`, `unit`, `contract` passed, `acceptance` in `error` (front without `package.json`); devops `devops-b8afa575` (0.21 USD) changed nothing |
+| B3 | 08:22Z, on GitHub | `sty-031` | `acceptance` ran with the stub and failed on `@sty-031-c3`, which expects the seven contract paths of `sty-001` to `sty-007`; triager `triager-61c764e0` (sonnet, 0.20 USD) route `wrong-scenario`; the story went back to design by the factory itself: tester `tester-611b246e` (0.13 USD, acceptance `10739da`, `sty-031#c3` declared unobservable), judge `test-judge-25136a47` (1.13 USD, `passed`, 69 criteria), then `product-manager-0ba28c66` (opus, failed, 0.35 USD) refused by the schema (`artefacts [{ftr-003, action unchanged}]`); feature build `error`, 17 stories waiting; tag `ftr-003-accepted-3` by hand |
+| B4 | 08:30:55Z | `sty-031` then `sty-032` | `sty-031`: CI all stages passed, `code-reviewer-daa6ffc3` (0.41 USD) `passed` with two minor findings, then the merge step answered « no run of the story left a commit in any of its repositories » (`sty-031#q3`); the log first called it merged and corrected itself at 08:35:17Z. `sty-032`: builder `builder-867aae78` (0.31 USD), five CI stages passed (`accessibility` included), `code-reviewer-4c214300` (0.37 USD) `passed` with two minor findings, **merged** on the front's `main` (`02ca8c1`), 1.0 USD in all |
+| B5 | 08:44:04Z | `sty-031` | `builder-26fe146f` (0.22 USD) then `code-reviewer-3e9a8e9f` (0.55 USD) `failed` with 1 major (OpenAPI 3.0 mapper on 3.1 contracts); fix round `builder-e17bf82d` (0.17 USD); `code-reviewer-0085e3ea` (0.37 USD) `passed` with 1 minor; the three commits of the branch **merged** on the back's `main` (`c9256b4`); then `done` was refused by the open non-blocking `sty-031#q1`, `sty-031#q4` written, feature build `merge_failed` |
+| B6 | 08:51:26Z | `sty-001` | after the hand fix (q4 dropped, q1 answered by `sty-031#d12`, `sty-031` set `done`, vault `b32a5c4`): `builder-67620dac` (0.18 USD) resumed on a branch cut from `main` without the skeleton; CI `build`, `unit`, `contract` passed, `acceptance` in `error` (no `Main-Class`); `devops-8f347ba4` blocked (0.25 USD); 15 stories waiting |
+
+Net result at the last log line: `sty-032` merged, `sty-031` merged and `done`, `sty-001` blocked on the resumed-branch gap, 15 stories waiting behind it.
+The log gives no per-queue cost for B2 to B6; the figures above are the priced step lines only.
+
+### 9.7 Cost, as the log gives it
+
+- Design run A3: 7.6 USD (log), 7.87 USD from the eight priced steps.
+- Build 1: 0.89 USD (log).
+- Design run 4: 5.8 USD (log), 5.78 USD from the nine priced steps.
+- Priced step lines of builds B2 to B6: no total in the log.
+- Sub-sessions (briefs 22 to 32, Sonnet): about 20 minutes each for reports 24 to 26; no cost in the log.
+- The 5 USD cap is per step (log, 07:18:35Z); the coordinator stops a build past about 25 USD for the phase, and no phase came near it.
+
+### 9.8 What remains open for the maintainer
+
+- Rotate the GitHub token (the maintainer said they would, at 07:01:49Z) and the signing key whose content was echoed into the coordinator's transcript (08:24:13Z); register the signing key's public half on the account if GitHub should show the commits as verified.
+- Push the umbrella `main` (4 commits at 08:23:46Z, more since), agf-method `main` (2), agf-orchestrator `main` (7) and the vault checkout, by the standing rule; the pointers of the umbrella were bumped by the coordinator after the merges.
+- Decide the proposed ADR on the stub (an untouched app whose `ci/build` exits 2 is absent and replaced by `agf-app-stub:1`), and whether the CI contract needs a distinct code for « no project yet ».
+- The analyst flag: a scope change after a build block has no path through the factory (`design_workflow.py:367`, no `analyst` flag).
+- The judge's drift: round 3 of run 4 blocked on a scenario passed twice before; the code reviewer's verdict also changed on the same code (`caf333a`).
+- The open gaps named in the inbox bullets: the resumed branch not brought up to date with `main` (brief 31, in progress), `done` refused by a non-blocking question after a merge, the spec reviewer's findings with no caller (`adr-022` cited three times), no set-up story in the breakdown, the devops fix round without write access to the failing repository, the accepted-ADR placeholders that keep `architecture` in `draft`, the `AGF-Story` marker for a person's commit, and `ready` stories depending on `draft` ones.
+- Run `sty-001` again once brief 31 is merged; the 15 stories behind it wait.
+
+### 9.9 The checker
+
+`python3 agf-method/scripts/check.py` in the vault, run after this section was written: 0 errors, 5 warnings, 0 infos, 146 files checked.
+The warnings are two `size` warnings (`ARCHITECTURE.md` 965 lines, `EXPERIENCE.md` 354 lines) and three `glossary-avoid` warnings on the word « assistant » in `jrn-005`.
+The `inbox/` folder is not part of what it checks, so this section is not covered by it; the infos went from 23 to 0 with the `ck:` fix applied in the vault at `f064b99`.
