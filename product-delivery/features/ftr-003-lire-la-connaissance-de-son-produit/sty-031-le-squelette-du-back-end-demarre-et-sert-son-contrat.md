@@ -70,3 +70,24 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Posée par : analyste
   - Responsable : architecte
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : la ligne tient pour cette story.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : la description dit « story de mise en place sans requirement propre », la ligne tient.
+  - Décidé par : reviewer
+- **d3** · 2026-10-21 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : sept vérifications propres à la story en Gherkin français, la ligne tient.
+  - Décidé par : reviewer
+- **d4** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : un squelette sans route de lecture, chaque critère se vérifie par un code de sortie, une réponse HTTP ou un fichier ; l'écoute du profil local en conteneur (sty-031#c7, adr-053) reste à préciser par l'architecte, la ligne tient.
+  - Décidé par : reviewer
+- **d5** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : aucune [hypothèse], sty-031#q1 non bloquante, adr-032, adr-043, adr-053, adr-058 et architecture#q34 se résolvent, la ligne tient.
+  - Décidé par : reviewer
+- **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; restent deux constats faibles, des Limites qui nomment des fichiers et la portée d'adr-032 qui nomme bmad-ihm, la ligne tient.
+  - Décidé par : reviewer

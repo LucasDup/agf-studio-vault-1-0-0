@@ -57,3 +57,24 @@ Story de mise en place sans requirement propre : elle crée le projet Angular du
 - adr-032 — Angular 20.3
 - adr-043 — le même conteneur en local et sur EKS, le front servi avec l'appel `/api` vers le back end
 - architecture#q34 — les dossiers du front ne sont pas encore fixés ; cette story n'en choisit aucun au-delà de ce que ses critères demandent
+
+## Décisions
+
+- **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : la ligne tient pour cette story.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : la description dit « story de mise en place sans requirement propre », la ligne tient.
+  - Décidé par : reviewer
+- **d3** · 2026-10-21 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : six vérifications propres à la story en Gherkin français, la ligne tient.
+  - Décidé par : reviewer
+- **d4** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : une page vide et un test, chaque critère se vérifie par un code de sortie, une réponse HTTP ou la page servie, la ligne tient.
+  - Décidé par : reviewer
+- **d5** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : aucune [hypothèse], aucune question, adr-032, adr-043 et architecture#q34 se résolvent, la ligne tient.
+  - Décidé par : reviewer
+- **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; reste un constat faible, des Limites qui nomment des fichiers, la ligne tient.
+  - Décidé par : reviewer
