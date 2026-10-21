@@ -30,7 +30,7 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 3. **Le contrat versionné est servi tel quel** (`sty-031#c3`)
    **Étant donné** un fichier `contracts/openapi.yaml` dans le dépôt au moment du build
    **Quand** l'application lancée avec le profil `local` reçoit une requête sur `/v3/api-docs`
-   **Alors** elle répond un document OpenAPI 3 qui décrit les mêmes chemins et les mêmes schémas que le fichier
+   **Alors** elle répond un document OpenAPI 3 dont l'ensemble des chemins et l'ensemble des schémas sont exactement ceux du fichier, sans chemin ni schéma en plus ni en moins
 4. **Sans fichier de contrat, la route de santé est décrite** (`sty-031#c4`)
    **Étant donné** aucun fichier `contracts/openapi.yaml` dans le dépôt au moment du build
    **Quand** l'application lancée avec le profil `local` reçoit une requête sur `/v3/api-docs`
@@ -91,3 +91,6 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 - **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; restent deux constats faibles, des Limites qui nomment des fichiers et la portée d'adr-032 qui nomme bmad-ihm, la ligne tient.
   - Décidé par : reviewer
+- **d7** · 2026-10-21 · [déclaré] Le critère sty-031#c3 est reformulé : son scénario compare l'ensemble des chemins et l'ensemble des schémas servis par /v3/api-docs à ceux du fichier contracts/openapi.yaml, au lieu de vérifier seulement qu'ils existent.
+  - Raison : sty-031#c3 : to-clarify, la question ouverte sty-031#q1 (le fichier versionné remplace-t-il la description de la route de santé) fixe ce que /v3/api-docs doit contenir ; une fois tranchée, le scénario doit comparer les chemins et schémas servis à ceux du contrat au lieu de vérifier seulement qu'il en existe
+  - Décidé par : analyst
