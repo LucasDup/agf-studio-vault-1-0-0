@@ -3,9 +3,9 @@ info:
   title: agf-studio · contrat repositories
   version: 0.1.0
   description: |
-    Contrat `repositories` : la liste des repositories liés d'un vault, avec le rôle que l'architecture donne à chacun (req-027#ac1, ac2, ac3, ac4). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Contrat `repositories` : la liste des repositories liés d'un vault, avec le rôle que l'architecture donne à chacun (req-027#ac1, ac2, ac3, ac4, ac5, ac6). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Le vault déclare les repositories (`uv run agf-method/scripts/resolve.py --config`, clé `repositories[]`) ; agf-studio les lit et n'en déclare, n'en modifie et n'en supprime aucun (req-027, hors périmètre).
-    Le rôle vient de la section « Repositories » de l'architecture du vault, jamais de la configuration d'agf-method ; il vaut `null` quand l'architecture ne décrit pas le repository (req-027#ac1).
+    Le rôle vient de la section « Repositories » de l'architecture du vault, jamais de la configuration d'agf-method ; il vaut `null` quand l'architecture ne décrit pas le repository ou n'a pas de section « Repositories » lisible (req-027#ac5, req-027#ac6, ftr-005#d4).
 paths:
   /api/v1/vaults/{vault}/repositories:
     get:

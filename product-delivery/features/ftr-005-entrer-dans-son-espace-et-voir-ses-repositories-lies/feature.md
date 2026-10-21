@@ -2,7 +2,7 @@
 id: ftr-005
 type: feature
 title: Entrer dans son espace et voir ses repositories liés
-status: draft
+status: validated
 template_version: 4
 kpis: []
 depends_on: []
@@ -40,6 +40,7 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 - Le vault se lit par les scripts d'agf-method, `resolve.py --config` pour les repositories qu'il déclare (`prd#d5`, `adr-018`).
 - Le remote est montré sans le credential qu'il contient (`req-027#ac4`).
 - Accessibilité de l'écran : `req-038`.
+- Le rôle d'un repository se lit dans la table « Repositories » de l'architecture, qu'aucun script d'agf-method ne renvoie : cette lecture est provisoire au sens d'`adr-018`, nommée telle dans le code, et la lacune est remontée à agf-method (`ftr-005#d3`).
 
 ## Évolutions de contrat
 
@@ -71,6 +72,18 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 - **d2** · 2026-10-21 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-027 et req-028 : verdict passable. Dimensions : valeur et résultat attendu correcte ; périmètre et hors périmètre solide ; terminé quand correcte (six contrôles, chacun cite son critère) ; contrats correcte (une route nouvelle, compatible) ; décisions et questions correcte. Constats. Élevée : la section Contrats et les conventions de l'architecture citent req-028#ac4 pour la lecture en échec ou trop lente, qui est req-028#ac5 (les critères gardent leurs numéros, le premier est retiré) ; le fichier repositories.yaml citait ac2, ac3 et ac4 pour l'introuvable, le pas un vault et la lecture en échec, il est corrigé en ac3, ac4 et ac5 comme les contrats de ftr-003 (ftr-005#q8). Moyenne : aucun critère ne dit ce qui s'ouvre quand la configuration du poste ne déclare aucun espace ou en déclare plusieurs (ftr-005#q5) ; l'architecture sans section Repositories ou illisible n'est pas traitée, seul un repository non décrit l'est (req-027#ac6, ftr-005#q6) ; req-027#ac4 ne couvre que l'identifiant et le mot de passe d'un remote https, pas un jeton seul ni un remote qui n'est pas une URL (ftr-005#q7). Faible : jrn-010 (étapes s1 et s2) décrit encore le choix entre plusieurs vaults, critère que req-028 a retiré ; la feature ne cible aucun KPI, ce qui est permis. Aucun constat critique, aucune question bloquante.
   - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated. Revue faite par exécution headless, sans correction du fond des requirements : les constats moyens sont des questions ouvertes non bloquantes ; le constat élevé relève de l'architecte (section Contrats) et de l'UX designer (jrn-010) pour la correction des artefacts qu'ils possèdent.
   - Décidé par : exécution headless
+- **d3** · 2026-10-21 · Revue de l'architecte sur ftr-005 (exécution headless, 2026-10-21) : verdict passable, la feature respecte les décisions en vigueur (adr-018, adr-033, adr-053, adr-058) et le contrat repositories.yaml est cohérent avec la section Contrats ; aucun constat critique ni élevé ; trois constats moyens (la lecture du rôle dans la table Repositories de l'architecture par le back end est provisoire au sens d'adr-018 et doit être nommée telle dans la story, faute de script ; la clé de l'espace déclaré vient de la route vaults, à préciser avec ftr-005#q5 ; le cas « section Repositories absente » n'a pas de champ dans le contrat) et deux faibles (citations req-027#ac5 et ac6 à compléter dans le contrat ; la sortie de resolve.py --config, qui peut porter un credential, ne doit pas être journalisée).
+  - Raison : Ligne de porte « l'architecte l'a aussi relue si elle touche l'architecture » : la feature ajoute la route repositories ; revue consignée dans le rapport 04b de la coordination.
+  - Décidé par : exécution headless
+- **d4** · 2026-10-21 · Quand l'architecture n'a pas de section « Repositories » ou qu'elle ne se lit pas, chaque repository est renvoyé avec role null et traité comme non décrit (req-027#ac6) ; le contrat repositories n'ajoute aucun champ pour ce cas [déclaré] (product owner d'agf-studio, 2026-10-21, par délégation).
+  - Raison : Réponse à ftr-005#q6 : garder le contrat tel quel coûte moins qu'un champ pour un cas rare, et la ligne du repository dit déjà que le rôle n'est pas décrit.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d5** · 2026-10-21 · Les citations de req-028 dans la prose de l'architecture sont alignées sur les critères (404 ac3, 422 ac4, 503 ac5) le 2026-10-21 ; adr-033 citait déjà ac5.
+  - Raison : Réponse à ftr-005#q8, correction faite par le passage architecte 04b.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d6** · 2026-10-21 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -78,15 +91,11 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
   - Posée par : exécution headless
   - Responsable : business analyst
   - Bloquante : non
-- **q6** · 2026-10-21 · open · Que montre l'affichage des repositories quand l'architecture du vault n'a pas de section « Repositories », ou n'est pas lisible ? req-027#ac6 ne couvre qu'un repository que la section ne mentionne pas ; faut-il lister tous les repositories sans rôle, ou dire que la lecture des rôles échoue ?
-  - Posée par : exécution headless
-  - Responsable : architect
-  - Bloquante : non
 - **q7** · 2026-10-21 · open · Quelles parties d'un remote faut-il retirer ? req-027#ac4 ne couvre que l'identifiant et le mot de passe d'une URL https ; un jeton seul placé avant l'hôte, un jeton en paramètre d'adresse, et un remote qui ne se lit pas comme une URL (chemin local) ne sont pas décrits, et le contrat repositories laisse la forme d'un remote illisible « à préciser ».
   - Posée par : exécution headless
   - Responsable : business analyst
   - Bloquante : non
-- **q8** · 2026-10-21 · open · Les citations de req-028 dans la section « Contrats » et les conventions de l'architecture sont-elles à corriger ? Les critères de req-028 gardent leurs numéros (ac1 retiré, ac3 introuvable, ac4 pas un vault, ac5 lecture en échec ou trop lente), et les contrats de ftr-003 citent ac3, ac4 et ac5 ; la section Contrats de l'architecture cite req-028#ac4 pour la lecture en échec ou trop lente, qui est ac5. Le fichier repositories.yaml de cette feature a été aligné sur ac3, ac4 et ac5.
+- **q9** · 2026-10-21 · open · La sortie de resolve.py --config peut porter un remote avec credential (req-027#ac4) : faut-il une règle d'architecture qui interdit de la journaliser, adr-033 bornant les appels sans rien dire des journaux et req-032 ne visant que les jetons ? [hypothèse] : oui, une phrase dans les Conventions (journalisation), à écrire par l'architecte avant la story de la route repositories.
   - Posée par : exécution headless
-  - Responsable : architect
+  - Responsable : Architect
   - Bloquante : non
