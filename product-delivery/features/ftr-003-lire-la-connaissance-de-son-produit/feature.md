@@ -111,6 +111,9 @@ _1 décision remplacée, voir l'historique._
 - **d14** · 2026-10-21 · Deux stories de mise en place sont ajoutées en tête de ftr-003, parce que agf-studio-back et agf-studio-front sont vides et que l'étape d'acceptation de la CI construit toute la pile : une story « squelette du back end » (application Spring Boot démarrable avec le profil local sans service externe, qui sert contracts/openapi.yaml sur /v3/api-docs, ci/build, ci/unit et ci/contract verts sans repli) et une story « squelette du front end » (projet Angular avec package.json et angular.json, une page vide, ci/build, ci/unit et ci/accessibility verts). sty-001 dépend de la story du back ; toute story qui touche agf-studio-front dépend de la story du front. Le périmètre fonctionnel ne change pas.
   - Raison : sty-001 est bloquée : l'étape d'acceptation échoue sur agf-studio-front, sans package.json, qu'aucune story ne met en place (sty-001#q1) ; le découpage permet les stories de mise en place (agf-breakdown, rôle et repositories d'une story).
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d15** · 2026-10-21 · Les deux stories de mise en place sty-031 et sty-032 sont comptées à part du plafond de 8, comme les sept copies de contrat : ftr-003 garde 18 tickets, dont 9 comptés, et reste entière.
+  - Raison : Une story de mise en place ne porte pas de valeur fonctionnelle ; la scinder dans une autre feature ajouterait une feature sans valeur propre (même raison que ftr-003#d8).
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
