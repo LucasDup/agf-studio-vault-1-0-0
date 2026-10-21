@@ -4,7 +4,7 @@ type: repository
 title: "agf-studio-back"
 status: active
 template_version: 1
-kind: "back end" # [hypothèse] Rôle lu : « back end »
+kind: "back end"
 ---
 
 # agf-studio-back · agf-studio-back

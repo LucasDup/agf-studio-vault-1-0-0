@@ -22,7 +22,7 @@ Sous l'aperçu de sc-002 `[hypothèse]`
 
 | ID | État | Traitement |
 |---|---|---|
-| st1 | Chargement | Message d'état « Chargement… » à la place du contenu `[hypothèse]` (écrans d'origine : sc-003, sc-005, sc-006, sc-007, sc-008, sc-009) [hypothèse] |
+| st1 | Chargement | Message d'état « Chargement… » à la place du contenu `[hypothèse]` (vaut aussi pour les écrans sc-005 à sc-009) |
 
 ## Éléments et identifiants de test
 
@@ -35,3 +35,9 @@ Sous l'aperçu de sc-002 `[hypothèse]`
 | Pastille de statut d'une ligne | `artifact-list-row-status` |
 | Chemin du fichier source d'une ligne | `artifact-list-row-source-path` |
 | Message d'un vault sans artefact | `artifact-list-empty-message` |
+
+## Décisions
+
+- **d1** · 2026-10-21 · L'état sc-003#st1 (chargement) reste sur sc-003 et vaut aussi pour les écrans sc-005 à sc-009 ; le tag [hypothèse] de la migration est retiré.
+  - Raison : Il vient d'un état qui nommait sc-003 et sc-005 à sc-009 `[observé]` (experience d'avant la migration, commit 66f9d50), avec la même phrase « Chargement… » à la place du contenu. sc-003 est le premier de ces écrans et sa liste est le contenu attendu le plus long à charger : l'état se lit juste ici, et la ligne cite les autres écrans. sc-001, sc-002 et sc-004 gardent leur propre chargement.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

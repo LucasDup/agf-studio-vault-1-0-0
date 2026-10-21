@@ -4,7 +4,7 @@ type: repository
 title: "agf-studio-acceptance"
 status: active
 template_version: 1
-kind: acceptance # [hypothèse] lu du nom : « agf-studio-acceptance »
+kind: acceptance
 ---
 
 # agf-studio-acceptance · agf-studio-acceptance

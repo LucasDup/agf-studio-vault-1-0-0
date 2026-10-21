@@ -25,7 +25,7 @@ L'ouverture de l'application (tranche locale) ; la connexion (sc-011) (tranche p
 | st1 | Chargement de l'espace déclaré | Message d'état « Chargement… » à la place de l'aperçu `[hypothèse]` |
 | st2 | Aucun espace déclaré | Message d'état « Aucun espace n'est déclaré. » `[hypothèse]` ; aucun requirement ne le décrit (`experience#q15`) |
 | st3 | L'espace déclaré ne s'ouvre pas | Message d'état qui nomme l'espace et dit pourquoi : dossier introuvable, dossier qui n'est pas un vault, ou liste des artefacts illisible ou plus longue que 10 s (délai que le requirement marque `[hypothèse]`) ; aucun artefact d'un autre espace, et la page n'est pas vide (`req-028#ac3`, `req-028#ac4`, `req-028#ac5`) `[document]`. Dans la tranche partagée, les autres espaces restent proposés |
-| st4 | Lecture en échec, hors cas ci-dessus | Non décrit par les sources (`experience#q15`) (écrans d'origine : sc-001, sc-002, sc-003, sc-004, sc-005, sc-006, sc-007, sc-008, sc-009) [hypothèse] |
+| st4 | Lecture en échec, hors cas ci-dessus | Non décrit par les sources (`experience#q15`) (vaut pour les écrans sc-001 à sc-009) |
 | st5 | Aucune habilitation | Message d'état qui dit que l'utilisateur n'a accès à aucun espace et qu'il faut demander l'habilitation agf-studio de son trigramme (`prd#d28`) `[hypothèse]` pour la phrase |
 
 ## Éléments et identifiants de test
@@ -38,3 +38,9 @@ L'ouverture de l'application (tranche locale) ; la connexion (sc-011) (tranche p
 | Liste des espaces (tranche partagée) | `space-picker-list` |
 | Un espace de la liste (tranche partagée) | `space-picker-item` |
 | Message sans habilitation (tranche partagée) | `space-picker-no-access-message` |
+
+## Décisions
+
+- **d1** · 2026-10-21 · L'état sc-001#st4 (lecture en échec hors des cas décrits) reste sur sc-001 et vaut pour les écrans sc-001 à sc-009 ; le tag [hypothèse] de la migration est retiré.
+  - Raison : Il vient d'un état qui nommait les écrans 1 à 9 `[observé]` (experience d'avant la migration, commit 66f9d50). sc-001 est l'écran par lequel la lecture commence, et experience#q15 reste la question qui dit que ce comportement n'est décrit par aucune source : l'état se lit juste à cet endroit, et la ligne dit à quels écrans il s'applique. Le déplacer sur un autre écran n'aurait rien précisé.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

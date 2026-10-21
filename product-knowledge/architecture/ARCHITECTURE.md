@@ -290,3 +290,9 @@ Un emplacement lu dans le code est `[observé]` ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+
+## Décisions
+
+- **d3** · 2026-10-21 · Les trois repositories d'agf-studio gardent le rôle (`kind`) que la migration a lu : agf-studio-back est « back end », agf-studio-front est « front end », agf-studio-acceptance est `acceptance`. Les trois commentaires [hypothèse] de la migration sont retirés.
+  - Raison : `kind` est du texte libre, et `acceptance` est la seule valeur que les scripts lisent : la migration l'a tirée du nom du repository agf-studio-acceptance, qui est bien le repository des tests d'acceptation `[observé]` (nom et contenu du fichier du repository). « back end » et « front end » reprennent le rôle déjà écrit dans l'architecture `[observé]`. Confirmation par le coordinateur, délégué du product owner.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
