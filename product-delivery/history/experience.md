@@ -151,3 +151,51 @@ Origine : experience · answered
   - Bloquante : non
   - Réponse : experience#d3
   - Texte de la réponse : L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
+
+Origine : experience · answered
+- **q25** · 2026-10-20 · answered · Quels navigateurs et quelle largeur minimale d'écran agf-studio prend-il en charge, et que voit-on en dessous ? Aucune source d'agf-studio ne le dit : « poste de travail » vient du brief de cette réécriture et de l'ancienne direction [hypothèse], et les contraintes d'entreprise ne le couvrent pas (non documenté).
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : experience#d6
+  - Texte de la réponse : agf-studio prend en charge les versions courantes de Chrome, d'Edge et de Firefox sur un poste de travail, avec une largeur d'écran minimale de 1280 px ; en dessous, la mise en page n'est pas garantie et rien ne s'adapte `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+
+Origine : experience · answered
+- **q20** · 2026-10-20 · answered · Quel format de date l'interface affiche-t-elle : JJ/MM/AAAA, que le design system donne pour les tables et les champs, ou AAAA-MM-JJ, celui des artefacts et du glossaire de la méthode ? L'experience écrit JJ/MM/AAAA dans ses exemples [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d7
+  - Texte de la réponse : L'interface affiche les dates en JJ/MM/AAAA, le format que le design system donne pour les tables et les champs ; les artefacts gardent AAAA-MM-JJ dans leurs fichiers `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+
+Origine : experience · answered
+- **q16** · 2026-10-20 · answered · Comment la liste des artefacts se regroupe-t-elle (par type, par statut, ou l'un dans l'autre), dans quel ordre, et avec ou sans recherche ? Le cadrage et le brief parlent d'une liste par type et par statut, req-015 la laisse sans tri, filtre ni recherche, et le design system trie ses lignes de feuille de route du bloqué au reste ; le design system n'a pas d'arbre.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d9
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : la liste des artefacts est plate, une ligne par artefact avec son type, son titre, son ID, sa pastille de statut et le chemin de son fichier source, dans l'ordre que le back end donne, type puis titre ; elle n'est ni regroupée ni triable, et n'a pas de recherche ; elle ne se restreint à un statut que par le choix fait dans l'aperçu `[observé]` (agf-studio-front:src/app/artifacts/artifact-list.component.html ; agf-studio-front:src/app/artifacts/artifact-list.service.ts ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
+
+Origine : experience · answered
+- **q26** · 2026-10-20 · answered · Un ID d'un champ de lien ouvre-t-il l'artefact visé, qu'il soit sur une ligne de la liste des liens ou dans un tag ? req-017#ac2 ne rend plus les champs de lien en tags, req-020 liste les liens sortants et req-021 les liens entrants sans dire que la ligne s'ouvre ; seul le graphe ouvre un voisin (req-022#ac2). Cette question reprend jrn-007#q1 pour l'experience [hypothèse : la ligne ne s'ouvre pas].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d10
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : un ID d'une ligne de lien (sc5) et le tag de type de la page d'un artefact (sc4) ne s'ouvrent pas, ce sont du texte sans lien ni action ; seul le titre d'une ligne de la liste (sc3) ouvre la page de l'artefact `[observé]` (agf-studio-front:src/app/artifacts/artifact-links.component.html ; agf-studio-front:src/app/artifacts/artifact-page.component.html ; agf-studio-front:src/app/artifacts/artifact-list.component.html)
+
+Origine : experience · answered
+- **q27** · 2026-10-20 · answered · Comment l'utilisateur choisit-il un statut dans l'aperçu du vault pour en lister les artefacts (req-030#ac2) : un clic sur le compte d'un statut, une liste de choix, ou autre ? req-030 dit qu'il choisit un statut sans le geste ; le design system n'a ni liste de choix ni filtre (design#q15), et cp15 ne fixe pas l'état du contrôle [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d11
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : dans l'aperçu du vault, le statut se choisit par une rangée de boutons, un par statut présent dans le vault, dans l'ordre d'apparition ; le bouton choisi est marqué comme pressé, un nouveau clic sur lui lève le choix, et la liste des artefacts du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (agf-studio-front:src/app/artifacts/vault-overview.component.html, groupe « Lister les artefacts d'un statut » ; agf-studio-front:src/app/artifacts/vault-overview.component.ts, `toggle` ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
+
+Origine : experience · answered
+- **q22** · 2026-10-20 · answered · Comment nomme-t-on dans l'interface les notions de git et du vault qu'une règle d'interface écarte : le remote et la branch d'un repository lié (req-027), l'auteur d'une modification, les valeurs de statut en anglais (in-progress) ? Le brouillon du kit antérieur demande aucun mot de git ni de markdown dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : experience#d12
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc9 n'est pas construit (`experience#q29`)

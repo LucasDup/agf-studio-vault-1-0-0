@@ -38,19 +38,16 @@ Au départ, la demande n'existe que dans les notes du product owner.
 
 - **s5 · Le product owner veut corriger avant de valider** : il le dit à l'agent dans la conversation, l'agent propose de nouveaux changements, et la relecture recommence. Requirements : cap-super-agent.
 - **s5 · Conflit que l'agent ne sait pas résoudre** : rien n'est fusionné, l'agent le dit dans la conversation (`prd#d30`). Requirements : cap-super-agent.
-- **s3 à s5 · Conversation abandonnée sans « OK »** : rien n'est fusionné ; la branche de la conversation est gardée un temps, et le product owner peut y revenir pour la terminer (`jrn-013#q1`). Requirements : cap-super-agent.
+- **s3 à s5 · Conversation abandonnée sans « OK »** : rien n'est fusionné ; la branche de la conversation est gardée 7 jours, une valeur de configuration de la plateforme, et le product owner peut y revenir pour la terminer ; passé ce délai, la branche est supprimée et la conversation ne peut plus être reprise (`jrn-013#d2`). Requirements : cap-super-agent.
 - **s4 · Information que le product owner n'a pas** : l'agent l'écrit en question ouverte dans l'artefact, et la demande est quand même notée. Requirements : cap-super-agent.
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-20 · open · Combien de temps garde-t-on la branche d'une conversation abandonnée sans « OK », pour que l'utilisateur puisse y revenir, et que devient-elle ensuite ?
-  - Posée par : product owner d'agf-studio
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 
 ## Décisions
 
 - **d1** · 2026-10-20 · À l'étape s3, le super agent prend la voix de l'agent qui note les demandes du métier au lieu d'orienter vers lui.
   - Raison : prd#d34 : un seul agent dans agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20).
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-21 · Une conversation abandonnée sans « OK » garde sa branche 7 jours, une valeur de configuration de la plateforme ; passé ce délai, la branche est supprimée et la conversation ne peut plus être reprise `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+  - Raison : Réponse à jrn-013#q1 : la durée de conservation de la branche d'une conversation abandonnée et son sort ensuite n'étaient pas fixés
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

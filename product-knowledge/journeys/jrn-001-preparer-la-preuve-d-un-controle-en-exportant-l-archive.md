@@ -48,15 +48,6 @@ s6 : l'Auditeur obtient en quelques secondes une preuve signée qu'un tiers peut
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Quelle commande l'Auditeur utilise-t-il pour vérifier l'archive signée hors du produit, et selon quel format est-elle signée ? Le PRD de planification cite un fichier PKIX détaché vérifié avec openssl ; ce format n'a pas été relu dans le code.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-- **q2** · 2026-10-20 · open · Que fait l'Auditeur quand l'indicateur d'état de chaîne affiche « Rupture détectée » ou « Anomalie » avant l'export ? Les sources décrivent seulement le cas où la chaîne est intègre.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.

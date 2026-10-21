@@ -61,3 +61,35 @@ Origine : design · corrected
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
+
+Origine : design · answered
+- **q7** · 2026-10-20 · answered · Quelle date de revue pour l'exception au design system de l'entreprise (design#d1) ? La convention de la méthode veut une date « À revoir le » sur une exception ; le cadrage acte l'exception sans date de revue [déclaré], et aucune source n'en donne.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : design#d3
+  - Texte de la réponse : L'exception au design system de l'entreprise (design#d1) est revue le 2027-01-31 `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+
+Origine : design · answered
+- **q8** · 2026-10-20 · answered · Un tag de frontmatter a-t-il un coin de 4 px (radius-sm) ou en pilule (radius-full) ? Le design system donne radius-sm aux badges dans son tableau de rayons et radius-full aux badges de statut dans son code ; cp2 retient radius-sm [hypothèse] pour distinguer le tag de la pastille de statut.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : design#d4
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : le tag de frontmatter a un coin de 4 px (`radius-sm`) et la pastille de statut un coin en pilule (`radius-full`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-page.component.css, `.tag` ; agf-studio-front:src/app/artifacts/status-badge.component.css, `.badge`)
+
+Origine : design · answered
+- **q9** · 2026-10-20 · answered · Que dit le texte d'une pastille de statut : la valeur du statut telle que la méthode l'écrit (in-progress), ou un mot français (En cours) ? Le product owner parle de « actif, encore en cours » [déclaré], le product glossary donne active et in-progress en exemple [document], le glossaire de la méthode garde les statuts en anglais [document] et le design system veut un mot français toujours écrit [document] ; cp1 retient la valeur de la méthode [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : design#d5
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : le texte d'une pastille de statut est la valeur du statut telle que la méthode l'écrit (`in-progress`, `active`), mise en capitales par le style et non dans le texte, et le nom accessible de la pastille dit « Statut : » suivi de cette valeur `[observé]` (agf-studio-front:src/app/artifacts/status-badge.component.ts ; agf-studio-front:src/app/artifacts/status-badge.component.css, `text-transform: uppercase` ; agf-studio-front:src/app/artifacts/artifact-list.component.html, même valeur dans la liste)
+
+Origine : design · answered
+- **q14** · 2026-10-20 · answered · Comment se rendent les éléments du markdown que le design system ne style pas : titres de niveau 3 et 4, citations, police des tables (sans small ou mono, que le design system dit des deux façons), blocs de code clairs, mesure de lecture du corps (content-max-w de 1200 px est trop large pour lire) ? cp9 rend ce que le design system couvre et laisse le reste sans style [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : design#d6
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : le corps d'un artefact se rend ainsi `[observé]` — le `h1` de la page est le titre de l'artefact, donc `#` du corps devient `h2`, `##` devient `h3`, jusqu'à `h6` (agf-studio-front:src/app/artifacts/markdown.ts) ; la mesure de lecture est de 72 caractères, `h2` a une marge haute de 24 px, un bloc de code est sur `surface` avec un filet `line` et `radius-md`, le code en ligne est en 14 px sur `surface`, une table a ses bordures `line` et un remplissage de 4 px sur 8 px, un lien est en `navy` (agf-studio-front:src/app/artifacts/artifact-page.component.css, `.body`) ; les titres de niveau 3 à 6, les citations et les listes gardent le style par défaut du navigateur, et le HTML brut du corps s'affiche comme du texte (agf-studio-front:src/app/artifacts/markdown.ts)

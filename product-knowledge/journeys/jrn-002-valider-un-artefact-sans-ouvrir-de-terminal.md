@@ -52,11 +52,6 @@ s6 : le Validateur a fait son travail de validation dans le produit, et sa déci
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Qu'est-ce que le Validateur voit à l'écran quand la première approbation est enregistrée mais que le seuil de la validation à quatre yeux n'est pas atteint (statut agrégé partially-approved) ? Les sources n'en donnent que le nom.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.

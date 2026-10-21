@@ -47,11 +47,6 @@ s2 : le Validateur comprend, par l'explication affichée, que ce refus est un co
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Comment l'auteur d'un artefact arrive-t-il à la fenêtre de refus et à l'envoi à un autre Validateur, puisque le code grise « Approuver » avant tout clic quand l'auteur est connu ? Le refus du serveur ne semble atteint que si l'interface ne connaît pas l'auteur.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.

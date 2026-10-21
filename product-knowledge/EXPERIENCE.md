@@ -9,7 +9,7 @@ template_version: 4
 
 ## Fondations
 
-- **Support :** application web `[document]` (`product-knowledge/PRD.md`, Finalité), lue sur le navigateur d'un poste de travail `[hypothèse]` (`experience#q25`) ; interface en français, langue de page `fr` `[document]` (`inbox/design-system-agentic-factory.md`, section Locale ; `cap-nfr`).
+- **Support :** application web `[document]` (`product-knowledge/PRD.md`, Finalité), lue sur un poste de travail, avec les versions courantes de Chrome, d'Edge et de Firefox, sur une largeur d'écran d'au moins 1280 px ; en dessous, la mise en page n'est pas garantie et rien ne s'adapte `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d6`) ; interface en français, langue de page `fr` `[document]` (`inbox/design-system-agentic-factory.md`, section Locale ; `cap-nfr`).
 - **Socle :** voir `design` (Marque et style).
 
 | Standard | Version | S'applique à |
@@ -38,11 +38,12 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 | sc13 | Administration de l'espace | La navigation de l'espace ; l'étape des connexions de sc12 | Saisir, remplacer et suivre l'expiration des deux jetons GitLab, choisir les repositories de code à lier (`cap-administration`) | jrn-011 |
 | sc14 | Relecture des changements | La conversation (sc10), quand l'agent propose des changements | Relire très simplement les changements proposés, puis cliquer sur « OK » (`cap-super-agent#d4`) | jrn-013, jrn-014 |
 | sc15 | Progression de l'espace | L'accueil de l'espace (sc2) et la navigation, sur tous les écrans | Voir les types d'artefacts de la connaissance produit faits et à faire, dans l'ordre de la méthode, jusqu'à « documentation complète » (`jrn-012#d1`), et ouvrir le type suivant | jrn-012, jrn-014 |
-| sc16 | Mes conversations | La conversation en page entière (sc10) | Lister ses conversations en cours et abandonnées sans « OK », et en reprendre une (`jrn-013#q1`) | jrn-013 |
+| sc16 | Mes conversations | La conversation en page entière (sc10) | Lister ses conversations en cours et abandonnées sans « OK », et en reprendre une tant que sa branche est gardée, 7 jours (`jrn-013#d2`) | jrn-013 |
 
 - Le vault s'ouvre sur sc2 ; la navigation du vault, présente sur tous ses écrans, mène à sc2, sc7, sc8 et sc9 (`experience#q14`).
 - sc5 et sc10 en panneau se posent à côté de sc4 et ne la remplacent pas (`req-022`, `req-029#ac1`) ; sc6 la remplace, avec un retour à l'artefact.
 - sc10 suit le modèle hybride courant : un panneau à côté de l'artefact pour l'aide en contexte, qui s'agrandit en page entière pour les sessions longues (setup, documentation) et donne alors accès à sc16 ; la conversation reste la même d'un mode à l'autre `[document]` (pratiques courantes : composite.com, design.visa.com) ; choix confirmé par le product owner d'agf-studio [déclaré] (2026-10-20).
+- Pour le premier écran de conversation (`sty-020`), sc10 est une page entière provisoire, et le panneau à côté de l'artefact arrive avec `sty-027` `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d8`).
 - Aucun écran n'édite un artefact à la main : toute écriture passe par un agent dans sc10, puis par sc14 et « OK » (`prd#d12`, `adr-042`).
 - La connexion (sc11) précède tout écran ; sc12 s'ouvre tant que le setup de l'espace n'est pas fini, et peut être sauté.
 
@@ -50,8 +51,10 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 
 Voix du design system : simple, factuelle, sûre d'elle ; phrase en minuscules sauf le premier mot ; pas d'émoji ni de formule d'enthousiasme `[document]` (`inbox/design-system-agentic-factory.md`, section Content fundamentals).
 Aucun mot de git ni de markdown dans l'interface ; un résumé avant le détail ; chaque élément montre sa source `[document]` (`inbox/prd-suggestion.md`, section 7, brouillon d'un autre kit).
+Les dates que l'interface affiche s'écrivent JJ/MM/AAAA, le format du design system pour les tables et les champs ; les artefacts gardent AAAA-MM-JJ dans leurs fichiers `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d7`).
 Cette règle vaut pour le texte que l'interface affiche, non pour les descriptions de ce document, écrites avec les mots de la méthode.
-Trois textes de l'interface restent hors de la règle tant que leurs questions sont ouvertes : le remote et la branch d'un repository (`experience#q22`), l'auteur d'une modification (`cap-historique#q2`) et les valeurs de statut en anglais comme `in-progress` (`design#q9`, `experience#q22`).
+Deux textes de l'interface restent hors de la règle tant que leurs questions sont ouvertes : le remote et la branch d'un repository (`experience#q29`) et l'auteur d'une modification, que l'interface montre tel que git l'enregistre (`experience#d12`) jusqu'à la réponse à `cap-historique#q2`.
+Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la méthode les écrit (`experience#d12`, `design#d5`).
 
 | À écrire | À ne pas écrire |
 |---|---|
@@ -69,7 +72,7 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | « Le journal des décisions est vide. » (`req-026#ac4`) | Le terme de la chaîne de preuve que le product glossary donne à éviter pour le journal des décisions |
 | « Aucun repository n'est lié à ce vault. » (`req-027#ac2`) | Une liste vide sans phrase |
 | « Fichier source : » suivi du chemin en `code` (`req-019`) | Un chemin sans libellé, ou aucun chemin |
-| « Changements entre le 08/10/2026 et le 15/10/2026 » `[hypothèse]` | Un mot ou un signe de git, dont `@@`, `+++` et `---` (`req-025#ac2`) |
+| « Changements entre le 08/10/2026 et le 15/10/2026 » (date en JJ/MM/AAAA, `experience#d7`) | Un mot ou un signe de git, dont `@@`, `+++` et `---` (`req-025#ac2`), ou une date en AAAA-MM-JJ |
 | « Super agent » | Un des synonymes que le product glossary donne à éviter pour le super agent |
 | « Espace », « trigramme » | Le mot anglais que le product glossary donne à éviter pour l'espace, ou « projet » |
 | « Ce jeton donne un droit d'écriture sur le code. Utilisez un jeton en lecture seule. » `[hypothèse]` (`jrn-011#s4`) | « Erreur 403 », « scope invalide » |
@@ -84,10 +87,10 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | Composant | Où | Règles de comportement |
 |---|---|---|
 | Pastille de statut | sc2, sc3, sc4, sc5 | Lecture seule ; le mot du statut est toujours écrit ; son nom accessible dit « Statut : » suivi du mot ; le même statut a la même pastille quel que soit le type (`req-017#ac3`) |
-| Tag de frontmatter | sc4 | Un tag pour le type (`req-017#ac1`) ; les champs de lien ne sont pas des tags, ils sont dans la liste des liens de sc5 (`req-017#ac2`) ; un tag ne s'ouvre pas tant que `experience#q26` est ouvert `[hypothèse]` ; aucune ligne `clé: valeur` ni `---` n'est visible |
-| Ligne d'artefact | sc3 | Un clic ou Entrée ouvre la page de l'artefact (`req-016#ac1`) ; les lignes sont classées par type puis par titre (`req-015`) ; elle montre le chemin du fichier source sous le titre (`req-019#ac1`) |
+| Tag de frontmatter | sc4 | Un tag pour le type (`req-017#ac1`) ; les champs de lien ne sont pas des tags, ils sont dans la liste des liens de sc5 (`req-017#ac2`) ; un tag ne s'ouvre pas `[observé]` (`experience#d10`) ; aucune ligne `clé: valeur` ni `---` n'est visible |
+| Ligne d'artefact | sc3 | Un clic ou Entrée ouvre la page de l'artefact (`req-016#ac1`) ; la liste est plate, sans regroupement, tri ni recherche, classée par type puis par titre (`req-015`, `experience#d9`) ; elle montre le chemin du fichier source sous le titre (`req-019#ac1`) |
 | Tuile d'indicateur | sc2 | Lecture seule ; une tuile par groupe, en cours, prévu et en vigueur, avec son compte (`req-030#ac4`, groupes à confirmer, `experience#d2`) |
-| Aperçu du vault | sc2 | Montre le nombre d'artefacts par type et par statut sous les trois tuiles, puis laisse choisir un statut pour en lister les artefacts, avec le type, le titre et le statut de chacun (`req-030#ac1`, `req-030#ac2`) ; le geste du choix n'est pas fixé (`experience#q27`) |
+| Aperçu du vault | sc2 | Montre le nombre d'artefacts par type et par statut sous les trois tuiles, puis laisse choisir un statut pour en lister les artefacts, avec le type, le titre et le statut de chacun (`req-030#ac1`, `req-030#ac2`) ; le choix se fait par une rangée de boutons, un par statut présent dans le vault ; le bouton choisi est marqué pressé, un nouveau clic lève le choix, et la liste du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (`experience#d11`) |
 | Chemin du fichier source | sc3, sc4 | Lecture seule ; introduit par « Fichier source : » (`req-019#ac1`, `req-019#ac2`) |
 | Sélecteur d'espace | sc1 | Propose les espaces des trigrammes de l'utilisateur par leur trigramme et leur nom (`prd#d28`) ; un clic ou Entrée ouvre l'espace ; un espace qui ne s'ouvre pas est nommé dans un message d'état au-dessus de la liste (`req-028#ac3`) |
 | Navigation de l'espace | sc2 à sc10, sc12 à sc16 | Présente sur chaque écran d'un espace ouvert ; mène à sc2, sc7, sc8, sc9, sc13 et sc16, et ouvre sc10 ; montre la progression de l'espace (sc15) ; marque l'écran courant (`experience#q14`) |
@@ -100,16 +103,16 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | Inviter un membre | sc10 | Propose les membres de l'espace ; un membre invité voit toute la conversation et peut écrire (`jrn-014`) ; tranche partagée seulement (`prd#d32`) |
 | Relecture des changements | sc14 | Montre chaque artefact touché avec ses passages ajoutés et retirés, en diff en ligne, sans mot de git ; un seul bouton principal, « OK », que **n'importe quel participant** de la conversation peut cliquer ; « OK » lance les contrôles puis la fusion ; une correction se demande à l'agent dans la conversation (`cap-super-agent#d4`, `adr-049`) |
 | Progression | sc2, sc15, navigation | Liste les types d'artefacts de la connaissance produit dans l'ordre de la méthode (PRD, capabilities, journeys, architecture…), chacun fait ou à faire ; un type à faire ouvre une conversation avec le super agent ; l'ensemble fait affiche « Documentation complète » ; elle ne bloque ni une conversation ni une feature (`jrn-012#d1`, `cap-administration#d6`) |
-| Ligne de conversation | sc16 | Montre le sujet, l'artefact de départ, les participants et l'état (en cours, en attente de « OK », abandonnée) ; un clic ou Entrée reprend la conversation (`jrn-013#q1`) |
-| Ligne de lien | sc5 | Montre l'ID, le titre et la pastille de statut de l'artefact lié (`req-020#ac1`, `req-021#ac1`) ; un ID absent du vault est suivi de « introuvable » (`req-020#ac3`) ; la ligne ne s'ouvre pas tant que `experience#q26` est ouvert `[hypothèse]` |
+| Ligne de conversation | sc16 | Montre le sujet, l'artefact de départ, les participants et l'état (en cours, en attente de « OK », abandonnée) ; un clic ou Entrée reprend la conversation, sauf si sa branche est supprimée après 7 jours (`jrn-013#d2`) |
+| Ligne de lien | sc5 | Montre l'ID, le titre et la pastille de statut de l'artefact lié (`req-020#ac1`, `req-021#ac1`) ; un ID absent du vault est suivi de « introuvable » (`req-020#ac3`) ; la ligne ne s'ouvre pas `[observé]` (`experience#d10`) |
 | Choix de deux versions | sc6 | Désigne deux entrées de la frise de l'historique (`req-025`) ; le geste et la paire par défaut ne sont pas fixés (`experience#q18`) |
 | Panneau latéral | sc4, sc5 | À côté de l'artefact, sans le masquer ; il porte la liste des liens sortants, celle des liens entrants et le graphe local (`req-020`, `req-021`, `req-022`) ; les listes précèdent le graphe |
 | Nœud et lien du graphe | sc5, sc8 | Un clic ou Entrée sur un nœud ouvre la page de l'artefact (`req-022#ac2`, `req-023#ac3`) ; un nœud se focalise au clavier ; le graphe local montre l'artefact et ses voisins directs, dans le sens des liens (`req-022#ac1`) ; un lien vers un ID absent est un point marqué « introuvable » (`req-022#ac4`, `req-023#ac4`) `[hypothèse]` ; deux champs qui lient la même paire ne donnent qu'un trait (`req-022#ac5`, `req-023#ac5`) |
-| Diff en ligne | sc6 | Lecture seule ; se déduit de deux versions choisies dans l'historique (`req-025`, `experience#q18`) ; chaque passage ajouté ou retiré est annoncé comme tel au lecteur d'écran |
+| Diff en ligne | sc6 | Lecture seule ; se déduit de deux versions choisies dans l'historique (`req-025`, `experience#q18`) ; chaque passage ajouté ou retiré est annoncé comme tel au lecteur d'écran ; un changement du champ `status` entre les deux versions s'affiche en deux pastilles de statut, l'ancienne puis la nouvelle, au-dessus des passages du corps (`req-025#ac4`) ; tout autre changement du frontmatter n'est pas montré dans le diff, car il sort de `ftr-003` |
 | Frise des modifications et des décisions | sc6, sc7 | La plus récente d'abord (`req-024#ac1`, `req-026#ac2`) ; une entrée remplacée montre celle qui la remplace (`req-026#ac1`) ; chaque entrée du journal montre l'artefact dont elle vient dans un tag (`req-026`), et une question montre son état, `answered`, `dropped` ou `moved` (`req-026#ac3`, `req-026#ac6`) |
 | Message d'état | sc1 à sc9 | Dit ce qui se passe en une phrase, avec une sortie : retour à la liste ou choix d'un autre vault ; il sert aussi au chargement, par la phrase « Chargement… » ; annoncé poliment au lecteur d'écran `[hypothèse]` |
 | Rendu du markdown | sc4 | Rend le corps de l'artefact ; assainit le contenu avant affichage (`ck:7-securite#7-5-securite-frontend-typescript`) ; l'artefact affiché montre le chemin de son fichier source (`req-019`) |
-| Ligne de repository lié | sc9 | Lecture seule : nom, remote et branch (`req-027#ac1`) ; relue à chaque ouverture (`req-027#ac3`) |
+| Ligne de repository lié | sc9 | Lecture seule : nom, remote et branch, dont le nom dans l'interface reste ouvert (`req-027#ac1`, `experience#q29`) ; relue à chaque ouverture (`req-027#ac3`) |
 
 ## États
 
@@ -152,7 +155,7 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | st35 | sc14 | Conflit que l'agent ne sait pas résoudre | Message d'état du conflit ; rien n'est fusionné ; la conversation reste ouverte (`prd#d30`) |
 | st36 | sc14 | Contrôle en échec avant la fusion, ID en double compris | Message d'état qui dit ce qui bloque ; rien n'est fusionné ; l'agent corrige avant un nouvel « OK » (`adr-049`) |
 | st37 | sc16 | Aucune conversation | La phrase « Aucune conversation pour l'instant. » `[hypothèse]` |
-| st38 | sc16 | Conversation abandonnée | La ligne montre l'état « abandonnée » et la date jusqu'à laquelle elle est gardée (`jrn-013#q1`) |
+| st38 | sc16 | Conversation abandonnée | La ligne montre l'état « abandonnée » et la date jusqu'à laquelle elle est gardée, 7 jours après son abandon ; passé cette date, la conversation ne peut plus être reprise (`jrn-013#d2`) |
 | st39 | sc12 | Setup sauté | L'espace s'ouvre sur sc2 ; la progression reste visible et le setup peut reprendre (`jrn-012`) |
 | st40 | sc15 | Documentation complète | « Documentation complète » ; rien d'autre ne change, la progression ne bloque rien (`cap-administration#d6`) |
 
@@ -206,6 +209,8 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 | sc6 | Diff en ligne | `artifact-history-diff` |
 | sc6 | Passage ajouté | `artifact-history-diff-added` |
 | sc6 | Passage retiré | `artifact-history-diff-removed` |
+| sc6 | Changement de statut (groupe des deux pastilles) | `artifact-history-diff-status` |
+| sc6 | Pastille d'un changement de statut | `artifact-history-diff-status-badge` |
 | sc6 | Message d'absence de différence | `artifact-history-no-difference-message` |
 | sc7 | Liste du journal des décisions | `decision-log-list` |
 | sc7 | Une entrée du journal | `decision-log-entry` |
@@ -299,6 +304,30 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
 - **d4** · 2026-10-20 · sc10 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; « Inviter un membre », st40 et la progression suivent prd#d34, prd#d32 et cap-administration#d6 ; les écrans sc11 à sc13, sc16 pour plusieurs membres et les graphes sont de la tranche partagée.
   - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-055.
   - Décidé par : product owner d'agf-studio
+- **d5** · 2026-10-21 · Le diff en ligne (sc6) montre un changement de statut en deux pastilles, l'ancienne puis la nouvelle, avec les identifiants de test `artifact-history-diff-status` pour le groupe et `artifact-history-diff-status-badge` pour chaque pastille, afin que req-025#ac4 soit testable `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+  - Raison : Question bloquante sty-016#q1 et ftr-003#q7 : l'expérience ne donnait aucun identifiant de test aux pastilles de changement de statut, et le testeur n'en crée pas
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d6** · 2026-10-21 · agf-studio prend en charge les versions courantes de Chrome, d'Edge et de Firefox sur un poste de travail, avec une largeur d'écran minimale de 1280 px ; en dessous, la mise en page n'est pas garantie et rien ne s'adapte `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+  - Raison : Réponse à experience#q25 : aucune source ne fixait les navigateurs ni la largeur minimale, et les contraintes d'entreprise ne les couvrent pas (non documenté)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d7** · 2026-10-21 · L'interface affiche les dates en JJ/MM/AAAA, le format que le design system donne pour les tables et les champs ; les artefacts gardent AAAA-MM-JJ dans leurs fichiers `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+  - Raison : Réponse à experience#q20 : l'experience écrivait JJ/MM/AAAA dans ses exemples par hypothèse, alors que les artefacts et le glossaire de la méthode écrivent AAAA-MM-JJ
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d8** · 2026-10-21 · Pour le premier écran de conversation (sty-020), sc10 est une page entière provisoire (sc10 en mode page entière) ; le panneau à côté de l'artefact arrive avec sty-027 `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+  - Raison : Réponse à la question sty-020#q1 adressée à l'UX Designer : le premier écran de conversation est-il une page entière provisoire ou le panneau ?
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d9** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : la liste des artefacts est plate, une ligne par artefact avec son type, son titre, son ID, sa pastille de statut et le chemin de son fichier source, dans l'ordre que le back end donne, type puis titre ; elle n'est ni regroupée ni triable, et n'a pas de recherche ; elle ne se restreint à un statut que par le choix fait dans l'aperçu `[observé]` (agf-studio-front:src/app/artifacts/artifact-list.component.html ; agf-studio-front:src/app/artifacts/artifact-list.service.ts ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
+  - Raison : Réponse à experience#q16 : req-015 classe par type puis par titre sans tri, filtre ni recherche, et le cadrage parlait d'une liste par type et par statut ; le build a livré une liste plate
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d10** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : un ID d'une ligne de lien (sc5) et le tag de type de la page d'un artefact (sc4) ne s'ouvrent pas, ce sont du texte sans lien ni action ; seul le titre d'une ligne de la liste (sc3) ouvre la page de l'artefact `[observé]` (agf-studio-front:src/app/artifacts/artifact-links.component.html ; agf-studio-front:src/app/artifacts/artifact-page.component.html ; agf-studio-front:src/app/artifacts/artifact-list.component.html)
+  - Raison : Réponse à experience#q26 (qui reprend jrn-007#q1) : req-020 et req-021 listent les liens sans dire que la ligne s'ouvre, et l'experience posait par hypothèse qu'elle ne s'ouvre pas ; le build a livré cette hypothèse
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d11** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : dans l'aperçu du vault, le statut se choisit par une rangée de boutons, un par statut présent dans le vault, dans l'ordre d'apparition ; le bouton choisi est marqué comme pressé, un nouveau clic sur lui lève le choix, et la liste des artefacts du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (agf-studio-front:src/app/artifacts/vault-overview.component.html, groupe « Lister les artefacts d'un statut » ; agf-studio-front:src/app/artifacts/vault-overview.component.ts, `toggle` ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
+  - Raison : Réponse à experience#q27 : req-030#ac2 dit que l'utilisateur choisit un statut sans dire le geste ; le build a livré des boutons à bascule
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d12** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc9 n'est pas construit (`experience#q29`)
+  - Raison : Réponse à experience#q22 pour l'auteur et les statuts : le brouillon du kit antérieur demande aucun mot de git dans l'interface, le glossaire de la méthode garde les statuts en anglais ; le build a livré l'auteur de git et le statut en anglais
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -310,10 +339,6 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
   - Posée par : exécution headless
   - Responsable : business analyst
   - Bloquante : non
-- **q16** · 2026-10-20 · open · Comment la liste des artefacts se regroupe-t-elle (par type, par statut, ou l'un dans l'autre), dans quel ordre, et avec ou sans recherche ? Le cadrage et le brief parlent d'une liste par type et par statut, req-015 la laisse sans tri, filtre ni recherche, et le design system trie ses lignes de feuille de route du bloqué au reste ; le design system n'a pas d'arbre.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
 - **q18** · 2026-10-20 · open · Par quel geste l'utilisateur choisit-il deux versions dans l'historique d'un artefact, et quelles versions sont comparées par défaut ? req-025 dit « choisit deux versions » sans geste ni valeur par défaut (par exemple la version courante et la précédente).
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -322,27 +347,7 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
-- **q20** · 2026-10-20 · open · Quel format de date l'interface affiche-t-elle : JJ/MM/AAAA, que le design system donne pour les tables et les champs, ou AAAA-MM-JJ, celui des artefacts et du glossaire de la méthode ? L'experience écrit JJ/MM/AAAA dans ses exemples [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q22** · 2026-10-20 · open · Comment nomme-t-on dans l'interface les notions de git et du vault qu'une règle d'interface écarte : le remote et la branch d'un repository lié (req-027), l'auteur d'une modification, les valeurs de statut en anglais (in-progress) ? Le brouillon du kit antérieur demande aucun mot de git ni de markdown dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
 - **q23** · 2026-10-20 · open · Quelle alternative en texte pour les graphes local et global (liste des voisins, résumé lu par le lecteur d'écran, navigation au clavier de nœud en nœud) ? L'experience pose les listes de liens de sc5 comme version en texte du graphe local [hypothèse] ; le graphe global, de plus de cent nœuds, n'a pas de version en texte, hors la liste des artefacts de sc3.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q25** · 2026-10-20 · open · Quels navigateurs et quelle largeur minimale d'écran agf-studio prend-il en charge, et que voit-on en dessous ? Aucune source d'agf-studio ne le dit : « poste de travail » vient du brief de cette réécriture et de l'ancienne direction [hypothèse], et les contraintes d'entreprise ne le couvrent pas (non documenté).
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q26** · 2026-10-20 · open · Un ID d'un champ de lien ouvre-t-il l'artefact visé, qu'il soit sur une ligne de la liste des liens ou dans un tag ? req-017#ac2 ne rend plus les champs de lien en tags, req-020 liste les liens sortants et req-021 les liens entrants sans dire que la ligne s'ouvre ; seul le graphe ouvre un voisin (req-022#ac2). Cette question reprend jrn-007#q1 pour l'experience [hypothèse : la ligne ne s'ouvre pas].
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q27** · 2026-10-20 · open · Comment l'utilisateur choisit-il un statut dans l'aperçu du vault pour en lister les artefacts (req-030#ac2) : un clic sur le compte d'un statut, une liste de choix, ou autre ? req-030 dit qu'il choisit un statut sans le geste ; le design system n'a ni liste de choix ni filtre (design#q15), et cp15 ne fixe pas l'état du contrôle [hypothèse].
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
@@ -351,3 +356,7 @@ Trois textes de l'interface restent hors de la règle tant que leurs questions s
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q29** · 2026-10-21 · open · Comment nomme-t-on dans l'interface le remote et la branch d'un repository lié (req-027#ac1, sc9) ? Le brouillon du kit antérieur demande aucun mot de git dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais. Cette part de experience#q22 reste ouverte tant que sc9 n'est pas construit.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non

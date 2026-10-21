@@ -50,11 +50,6 @@ s6 : l'archive prouve les validations d'un projet alors que sa source n'existe p
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Le produit doit-il distinguer un dépôt Git supprimé d'un dépôt injoignable ? La planification parle d'un projet marqué « repo deleted » et d'une date de suppression dans l'avertissement de l'archive ; le code n'a que l'état injoignable et un avertissement sans date.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.

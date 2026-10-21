@@ -52,15 +52,6 @@ s4 : la demande existe immédiatement dans le produit, liée à l'artefact d'ori
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Où l'action « Voir » du message de création doit-elle mener : la page de l'artefact de la demande de modification dans son projet, ou la liste « Changements en cours » ? L'adresse actuelle ne correspond à aucune route de l'application.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-- **q2** · 2026-10-20 · open · Que devient l'artefact d'origine quand la demande de modification est rejetée ? La liste des changements connaît le statut rejected, et la synchronisation parent-enfant ne traite que le passage en revue et l'achèvement.
-  - Posée par : exécution headless
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
