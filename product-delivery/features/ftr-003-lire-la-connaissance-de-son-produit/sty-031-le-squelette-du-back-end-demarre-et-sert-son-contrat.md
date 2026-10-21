@@ -34,7 +34,7 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 4. **Sans fichier de contrat, la route de santé est décrite** (`sty-031#c4`)
    **Étant donné** aucun fichier `contracts/openapi.yaml` dans le dépôt au moment du build
    **Quand** l'application lancée avec le profil `local` reçoit une requête sur `/v3/api-docs`
-   **Alors** elle répond un document OpenAPI 3 qui décrit au moins une opération
+   **Alors** la réponse est un document OpenAPI 3 dont la liste des chemins contient au moins une opération
 5. **Le jar est exécutable et seul** (`sty-031#c5`)
    **Étant donné** le dépôt après `ci/build`
    **Quand** les jars du dossier `target` sont listés
@@ -93,4 +93,7 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Décidé par : reviewer
 - **d7** · 2026-10-21 · [déclaré] Le critère sty-031#c3 est reformulé : son scénario compare l'ensemble des chemins et l'ensemble des schémas servis par /v3/api-docs à ceux du fichier contracts/openapi.yaml, au lieu de vérifier seulement qu'ils existent.
   - Raison : sty-031#c3 : to-clarify, la question ouverte sty-031#q1 (le fichier versionné remplace-t-il la description de la route de santé) fixe ce que /v3/api-docs doit contenir ; une fois tranchée, le scénario doit comparer les chemins et schémas servis à ceux du contrat au lieu de vérifier seulement qu'il en existe
+  - Décidé par : analyst
+- **d8** · 2026-10-21 · [déclaré] Le critère sty-031#c4 est reformulé : son scénario compte les opérations de la liste des chemins de la réponse de /v3/api-docs, au lieu de décrire un document « qui décrit » une opération, de sorte qu'il ne dépend plus de la réponse à la question ouverte sty-031#q1.
+  - Raison : sty-031#c4 : to-clarify, la question ouverte sty-031#q1 porte sur ce critère ; garder la déclaration de boîte blanche en attente de la réponse, puis la confirmer ou écrire un scénario
   - Décidé par : analyst
