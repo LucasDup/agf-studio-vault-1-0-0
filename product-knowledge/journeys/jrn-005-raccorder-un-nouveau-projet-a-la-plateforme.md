@@ -25,7 +25,7 @@ La journey se termine quand le projet est onboardé, ses artefacts sont indexés
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
 | s1 | Ouvre l'écran « Provisioning » de l'administration. | Les projets déjà onboardés s'affichent avec leur état de synchronisation, et deux actions : « Onboarder un nouveau projet » et « Journal système ». `[observé]` (`bmad-ihm:frontend/src/app/features/admin/provisioning/provisioning.component.html`) | cap-acces, cap-administration |
-| s2 | Clique sur « Onboarder un nouveau projet ». | Un assistant en quatre étapes s'ouvre : « Identité projet », « Source Git & credentials Vault », « Mapping rôles ↔ groupes Ping Identity », « Récapitulatif & validation ». `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/onboarding-wizard.component.html`) | cap-administration |
+| s2 | Clique sur « Onboarder un nouveau projet ». | Un formulaire en quatre étapes s'ouvre : « Identité projet », « Source Git & credentials Vault », « Mapping rôles ↔ groupes Ping Identity », « Récapitulatif & validation ». `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/onboarding-wizard.component.html`) | cap-administration |
 | s3 | Renseigne le nom du projet, sa description d'au moins 20 caractères et le sponsor banque. | Le nom est vérifié et refusé s'il est déjà pris par un autre projet. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/project-identity-step/project-identity-step.component.html`) | cap-administration |
 | s4 | Saisit l'adresse du dépôt Git, choisit le secret du coffre dans la liste et clique sur « Tester la connexion ». | Le fournisseur Git est reconnu à l'adresse, le secret n'est jamais affiché en clair et le message « Connexion au dépôt vérifiée avec succès » apparaît. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/git-vault-step/git-vault-step.component.html`) | cap-administration |
 | s5 | Associe à chaque rôle (Lecteur, Validateur, Auditeur, Admin) les groupes de l'annuaire, puis clique sur « Vérifier les groupes ». | Le message « Tous les groupes ont été vérifiés » apparaît. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/role-mapping-step/role-mapping-step.component.html`) | cap-administration, cap-acces |
@@ -48,7 +48,7 @@ s6 : le projet est indexé et ses rôles sont rattachés à l'annuaire, sans que
 
 ## Points de friction
 
-- La planification dit que les Lecteurs sont par défaut tous les employés ; l'assistant demande des groupes pour chacun des quatre rôles, Lecteur compris `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/role-mapping-step/role-mapping-step.component.html`).
+- La planification dit que les Lecteurs sont par défaut tous les employés ; le formulaire demande des groupes pour chacun des quatre rôles, Lecteur compris `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/role-mapping-step/role-mapping-step.component.html`).
 
 ## Questions ouvertes
 
