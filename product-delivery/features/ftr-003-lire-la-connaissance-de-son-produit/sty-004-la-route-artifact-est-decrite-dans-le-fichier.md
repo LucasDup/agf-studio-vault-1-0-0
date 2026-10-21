@@ -2,7 +2,7 @@
 id: sty-004
 type: story
 title: "La route artifact est décrite dans le fichier OpenAPI"
-status: in-progress
+status: done
 template_version: 3
 requirements: []
 depends_on: [sty-001]
@@ -58,3 +58,9 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - **d6** · 2026-10-21 · Passage au statut ready confirmé pour les stories de ftr-003 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d7** · 2026-10-21 · Revue du code : passed au tour 1 (run code-reviewer-0f50841b) : Réussite : aucun retour. La route getArtifact et les schémas Artifact et Field ajoutés à contracts/openapi.yaml reprennent à l'identique le fichier de contrat artifact.yaml de la feature, la route des vaults n'a pas changé, et les tests sty-004#c1 et sty-004#c2 couvrent les deux critères. Le customizer sert désormais aussi les étiquettes du contrat versionné, ce qui va dans le sens de sa règle, et un test le vérifie.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d8** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
