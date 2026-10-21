@@ -27,6 +27,16 @@ Traduction de travail du coordinateur :
 > La cerise : toute l'équipe l'adore, et on peut aussi aller voir les autres membres de l'équipe… les agents ! Ils démarrent génériques, soigneusement conçus, puis se personnalisent : nouvelle connaissance, instructions propres, façon de travailler de l'équipe…
 > Donc les agents font partie de l'équipe : on leur confie une tâche, un workflow. Le PM vient de finir de parler au super agent d'une nouvelle feature, elle est découpée ; il demande à un agent de la prendre pour l'exécuter, comme un développeur prend un ticket.
 
+Ajout du product owner, quelques minutes plus tard (texte original en anglais) :
+
+> And that should be our ambition, nothing less.
+> We are writing how software engineering is made tomorrow.
+
+Traduction de travail du coordinateur :
+
+> Et ce doit être notre ambition, rien de moins.
+> Nous écrivons la façon dont le logiciel se fabrique demain.
+
 ## 2. Ce que le coordinateur en retient
 
 Sept thèmes, dans l'ordre de la déclaration ; chacun peut devenir une opportunity :
