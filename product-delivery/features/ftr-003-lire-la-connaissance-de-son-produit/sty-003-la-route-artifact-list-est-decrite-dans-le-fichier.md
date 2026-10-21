@@ -2,7 +2,7 @@
 id: sty-003
 type: story
 title: "La route artifact-list est décrite dans le fichier OpenAPI"
-status: ready
+status: in-progress
 template_version: 3
 requirements: []
 depends_on: [sty-001]
