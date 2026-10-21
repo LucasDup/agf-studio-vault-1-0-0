@@ -71,3 +71,7 @@ Un product owner choisit deux versions dans l'historique d'un artefact et lit le
   - Décidé par : reviewer
 
 ## Questions ouvertes
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t220645z-ftr-003-build-sty-016/build-10 · agf-studio-acceptance@01bfdba61433ae9f8e0bf943b866619b8d3c370f, agf-studio-back@4df2164883f85df7f08b4800c40879ff1d92b6f9, agf-studio-front@ca9d97cdb588dbd7a9ef5e6014502146501986bd · build passed, unit passed, contract passed, accessibility passed, acceptance passed
