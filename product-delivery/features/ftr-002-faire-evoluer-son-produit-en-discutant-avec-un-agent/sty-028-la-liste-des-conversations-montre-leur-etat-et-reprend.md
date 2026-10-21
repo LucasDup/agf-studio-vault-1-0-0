@@ -45,11 +45,6 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-21 · open · Quelle est la durée de rétention d'une conversation abandonnée (jrn-013#q1) ? [hypothèse] : une valeur de configuration, sans valeur par défaut fixée par cette story ; les tests la règlent.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.

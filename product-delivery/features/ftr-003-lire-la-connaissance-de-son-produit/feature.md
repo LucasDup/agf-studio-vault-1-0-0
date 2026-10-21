@@ -120,13 +120,3 @@ _4 décisions remplacées, voir l'historique._
   - Tests d'acceptation : agf-studio-acceptance@fbffdbd1cac6332cd3cd79808996e1bef2447a88
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-20 · open · Le diff en ligne de req-025 ne dit pas comment s'affiche un changement du frontmatter autre que le statut (une liste `features` qui gagne un ID, un `adrs` qui change, un titre renommé) : req-025#ac4 ne couvre que le statut, et req-017#ac1 interdit le YAML brut. Faut-il montrer ces changements en tags ajoutés et retirés, comme les pastilles de statut, ou les laisser hors du diff ?
-  - Posée par : coordinateur
-  - Responsable : business analyst
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-- **q7** · 2026-10-21 · open · l'étape devops est bloquée : Je n'ai rien changé. La demande n'en est pas une pour la pile de test : il manque deux test IDs dans l'expérience du vault, et ce n'est pas un fichier devops. Je n'ai pas non plus audité compose.yaml, ci/ ni stack/. | Dans l'écran sc6 de l'expérience, aucun test ID n'existe pour le groupe de pastilles d'un changement de statut dans le diff, ni pour chaque pastille. Un grep de `artifact-history-diff-status` ne trouve rien, ni dans /agf/work/vault ni dans agf-studio-acceptance. | À faire en conception : ajouter ces deux test IDs à sc6. Noms suggérés : `artifact-history-diff-status-change` pour le groupe et `artifact-history-diff-status-pill` pour chaque pastille. La conception décide des noms définitifs. | À faire ensuite par le builder : placer ces IDs dans l'application une fois la conception faite. | Aucun fichier de la pile (compose.yaml, ci/, stack/, stubs/contracts/) n'est en cause, et les scénarios du testeur n'ont pas été touchés. Le testeur doit signaler le test ID manquant, pas le contourner. ; constat du testeur : DEVOPS: ce n'est pas une demande de stack (compose, ci, stubs) : le test ID manque dans l'expérience du vault. Il faut ajouter à l'écran sc6 de l'expérience un test ID pour le groupe de pastilles d'un changement de statut dans le diff (par ex. artifact-history-diff-status-change) et un pour chaque pastille (par ex. artifact-history-diff-status-pill), puis que le builder place ces IDs dans l'application. La conception décide des noms.
-  - Posée par : exécution headless
-  - Responsable : devops
-  - Bloquante : non

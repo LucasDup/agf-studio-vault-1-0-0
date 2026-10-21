@@ -56,11 +56,6 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-21 · open · Le premier écran de conversation est-il le panneau de sc10 sans la mise en page à côté de l'artefact, ou une page entière provisoire ? [hypothèse] : une page entière provisoire, la mise en page à côté de l'artefact venant avec sty-027.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.

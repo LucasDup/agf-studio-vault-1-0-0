@@ -59,8 +59,3 @@ Un product owner choisit deux versions dans l'historique d'un artefact et lit le
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-21 · open · Le scénario TC-sty-016-04 (req-025#ac4, un changement de statut affiché en deux pastilles) ne peut pas être automatisé : l'expérience (sc6) ne définit aucun test ID pour les pastilles de changement de statut, et le tester ne crée pas de test ID. Faut-il ajouter à sc6 un test ID pour le bloc des pastilles et un par pastille (le builder les posera ensuite), ou prouver req-025#ac4 autrement ?
-  - Posée par : coordinateur (délégation du product owner, 2026-10-21)
-  - Responsable : ux
-  - Bloquante : oui

@@ -36,11 +36,6 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-21 · open · La page d'un artefact (sc4) est livrée par ftr-003 : cette story suppose qu'elle existe pour y poser le panneau. [hypothèse] : la page est livrée avant ; sinon le panneau s'ouvre en page entière seulement.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -61,3 +56,6 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 - **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d7** · 2026-10-21 · La page d'un artefact (sc4) est livrée par ftr-003 avant le panneau (sty-010 est done) ; le panneau de conversation se construit sur cette page [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Répond à sty-027#q1.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

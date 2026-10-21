@@ -96,39 +96,23 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - **d10** · 2026-10-21 · Après une résolution de conflit par l'agent, l'utilisateur relit le résultat et donne un nouveau « OK » avant la fusion : aucune fusion sans « OK » sur le contenu final.
   - Raison : Fusionner un contenu non relu contredit req-050 ; le coût d'une relecture de plus est faible.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-- **d11** · 2026-10-21 · Une conversation se termine par le « OK » de l'utilisateur (fusionnée) ou par son abandon explicite, porté par une route d'abandon du contrat conversations ; une conversation sans activité au-delà de la durée de rétention configurée passe à abandonnee ; la reprise d'une conversation abandonnée n'est pas dans ftr-002.
-  - Raison : Le contrat a l'état abandonnee sans route qui le pose ; l'architecte ajoute la route à la prochaine conception (sty-028, sty-030).
-  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d12** · 2026-10-21 · La feature reste entière avec ses 15 tickets : les trois stories de contrat sont des copies de YAML comptées à part du plafond de 8 ; pas de scission.
   - Raison : Scinder ajouterait une feature sans valeur propre.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d13** · 2026-10-21 · Seconde revue de spécification (lentille critique, angles Développeur, UX Designer, Product Manager, Architecte) de la feature, du contrat conversations.yaml révisé à la conception et des stories sty-017 à sty-030 : verdict passable. Le contrat corrige les constats de contrat de ftr-002#d6 (route d'abandon et de reprise, cause typée des erreurs du flux, causes 409 nothing-to-merge et conversation-merged, fusion sur la révision relue et arrêt conflict-resolved suivant ftr-002#d10). Trois constats élevés : sty-025#c1 n'a pas été réécrite après ftr-002#d10, aucun critère ne prouve qu'une résolution de conflit par l'agent s'arrête sans fusion avant un nouveau « OK » ; aucune story ne livre l'abandon explicite ni le passage à abandonnee après inactivité (ftr-002#d11, updateConversation state abandonnee), alors que sty-028#c2 et sty-030#c1 partent d'une conversation abandonnée ; le périmètre de la reprise se contredit (ftr-002#d11 la sort, le contrôle « terminé quand » 5, req-053#ac2, sty-028 et le contrat la gardent, ftr-002#q8 ouverte). Deux moyens : sty-017#c1, sty-018#c1 et sty-019#c1 nomment des routes et des événements qui ne couvrent plus le contrat (getConversation, updateConversation, getMerge, événements voice, state et merge ; ftr-002#q9 ouverte) ; sty-020 garde la page entière provisoire (sty-020#q1). Deux faibles : sty-024 et sty-025 citent encore ftr-002#q1, répondue par ftr-002#d10 ; le schéma Problem du contrat renvoie aux contrats de ftr-003 et donne l'exemple vault-not-found. Aucune correction appliquée : constats rendus à l'appelant. Lignes de gate de ftr-002 : découpage et absence d'évolution cassante restent confirmés (ftr-002#d7, ftr-002#d8) ; la confirmation du contrat par les quatre rôles n'est pas confirmée tant que ftr-002#q8 et ftr-002#q9 sont ouvertes ; la revue des décisions dans le verdict d'acceptation revient au product manager. Aucune ligne de gate de story nouvellement confirmée, les stories n'ayant pas changé depuis ftr-002#d6.
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-21, après l'étape architecte (contrat conversations.yaml révisé, ftr-002#d9 à ftr-002#d12) ; check.py sans erreur sur le dossier de la feature (deux avertissements du glossaire) ; couverture des critères vérifiée par transition.py.
   - Décidé par : reviewer
+- **d14** · 2026-10-21 · Une conversation se termine par le « OK » de l'utilisateur (fusionnée) ou par son abandon explicite, porté par la route d'abandon du contrat conversations ; une conversation sans activité au-delà de la rétention passe à abandonnee ; la reprise d'une conversation abandonnée dont la rétention n'est pas finie reste dans ftr-002 (contrôle « terminé quand » 5, req-053#ac2, sty-028) ; la rétention est de 7 jours, une valeur de configuration de la plateforme (jrn-013#d2) [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Le product owner a déclaré la reprise le 2026-10-20 (cap-super-agent#d4), la story sty-028 et le contrat la portent déjà ; ftr-002#d11 l'avait sortie sans sa décision. Répond à ftr-002#q8.
+  - Remplace : ftr-002#d11
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+_1 décision remplacée, voir l'historique._
+
+- **d15** · 2026-10-21 · La politique d'approbation des outils d'une session Copilot est celle d'adr-059 : la liste de la méthode étendue des outils que le spike spk-001 observe, jamais de demande à l'utilisateur, l'isolation du conteneur comme filet [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Répond à ftr-002#q4 : l'ADR adr-059 de l'architecture porte la décision, et l'architecture ne peut pas être citée comme réponse par entries.py.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d16** · 2026-10-21 · Les trois stories de contrat sont reformulées pour citer les routes et les événements du contrat conversations révisé : sty-017#c1 (sty-017#d7), sty-018#c1 (sty-018#d6) et sty-019#c1 (sty-019#d6) [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Raison : Répond à ftr-002#q9 : le business analyst a reformulé les trois critères sans changer ce qu'ils prouvent.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-20 · open · req-049#ac2 prouve l'identité du commit avec un participant invité (« dev-b »), alors que l'invitation (req-052) est hors de cette feature et que la tranche locale n'a qu'un utilisateur, celui du poste : le critère est-il réécrit pour un seul participant, ou prouvé seulement dans la tranche partagée ?
-  - Posée par : coordinateur
-  - Responsable : business analyst
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-- **q4** · 2026-10-20 · open · Quelle politique d'approbation automatique des outils la session Copilot applique-t-elle (req-056, point 3) : la liste conseillée par la méthode (shell(uv:*) et write, agf-method/help/copilot.md), ou tout autoriser en comptant sur l'isolation du conteneur (req-031) ? À décider en ADR avant le spike.
-  - Posée par : coordinateur
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-- **q8** · 2026-10-21 · open · ftr-002#d11 sort la reprise d'une conversation abandonnée de ftr-002, alors que le contrôle « terminé quand » 5, req-053#ac2 et sty-028#c2 la demandent : faut-il retirer le contrôle 5 et req-053#ac2 de la feature, ou garder la reprise ? Le contrat conversations.yaml porte la reprise (PATCH …/conversations/{id}, état en-cours depuis abandonnee) [hypothèse] ; si elle sort, cette transition reste sans story. ftr-002#d11 fait aussi passer à abandonnee une conversation sans activité « au-delà de la durée de rétention », que req-053 réserve à la fin de la reprise possible : le contrat sépare une durée d'inactivité (vers abandonnee) et la rétention (keptUntil, vers expiree) [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-- **q9** · 2026-10-21 · open · Le contrat conversations.yaml a changé à la conception (ftr-002#d10, ftr-002#d11, revue ftr-002#d6) : l'interruption est POST …/interruptions, « OK » est POST …/merges (asynchrone, sur la révision relue) suivi de GET …/merges/{mergeId}, et s'y ajoutent GET et PATCH …/conversations/{id} (abandon, reprise) et les événements state et merge du flux, avec la cause typée d'une erreur. sty-017#c1 (création, liste, message, interruption), sty-018#c1 (sans voice, state ni merge) et sty-019#c1 (« la réponse qui dit ce qui bloque ») sont-ils reformulés pour citer ces routes et ces événements ?
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-- **q10** · 2026-10-21 · open · le juge des tests a rejeté les tests après 3 tours : req-054#ac1 : partial depth. The criterion counts one user who sends messages in two different spaces (« ABC » on Monday, « XYZ » on Thursday of the same calendar week) once, but TC-sty-029-01 only sends messages in two conversations of the single space « ABC », so a per-space count is never caught. Add a scenario under its Rule in sty-029.feature where the same user sends a message in conversations of two distinct spaces during the same calendar week, then check that kpi-001 is 1 for that week. The business analyst who logs in without sending a message stays out of scope, because the local slice only counts conversations (cap-mesure-usage#d2).
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : oui
