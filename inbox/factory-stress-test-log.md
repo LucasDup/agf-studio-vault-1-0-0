@@ -229,3 +229,7 @@ The procedure is in `inbox/factory-stress-test-runbook.md` (sections 4 and 5); t
 2026-10-21T15:36:44Z · sty-015 : revue 2 échoue sur de nouveaux majors de jetons (dérive, comme sty-011) ; 3e ronde builder
 2026-10-21T15:42:53Z · run 145038Z terminé : sty-015 revue 3 OK, back/front/acceptance fusionnés par la factory (tag ftr-003-accepted-9, fix 57 vérifié) mais 'set done' refusé : question sty-015#q1 ouverte (hypothèse JGit) ; file arrêtée, sty-016 en attente ; worker redémarré sur 9889bd1
 2026-10-21T15:44:42Z · sty-015 done à la main (q1 répondue d8, confirmations) ; relance exit30 pour sty-016 sur worker 9889bd1 (fixes 57, 58)
+2026-10-21T16:30:06Z · sty-016 : retour en conception 1 bloqué depuis ~16:10Z : AttributeError devops_asked dans ReturnToDesignWorkflow (fix 36 n'a initialisé l'attribut que dans DesignWorkflow) ; brief 70, puis redémarrage du worker pour que le workflow rejoue
+2026-10-21T16:42:35Z · worker redémarré sur d34ab43 (fixes 61, 62, 66, 69, 70) ; le retour sty-016 doit rejouer
+2026-10-21T16:47:35Z · retour sty-016 repris sur worker d34ab43 (étape devops du retour lancée) : fix 70 vérifié en direct
+2026-10-21T16:52:11Z · sty-016 : le retour 1 n'a rien changé (test ID manquant dans l'expérience, hors périmètre du tester), PM accepte fbffdbd inchangé (accepted-10) ; CI ci-7 en cours, échec attendu ; le coordinateur arrêtera le run et posera la question bloquante au ux
