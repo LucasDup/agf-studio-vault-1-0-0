@@ -40,6 +40,10 @@ Un product owner ouvre l'historique d'un artefact et lit ses modifications, de l
   - Posée par : exécution headless
   - Responsable : architecte
   - Bloquante : non
+- **q2** · 2026-10-21 · open · merged agf-studio-back, agf-studio-front, agf-studio-acceptance but sty-015 cannot be set done: open-question: question sty-015#q1 is open
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
 
 ## Décisions
 
