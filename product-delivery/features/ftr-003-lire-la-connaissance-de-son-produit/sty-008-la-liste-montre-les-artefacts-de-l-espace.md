@@ -2,7 +2,7 @@
 id: sty-008
 type: story
 title: "La liste montre les artefacts de l'espace"
-status: in-progress
+status: blocked
 template_version: 3
 requirements: [req-015, req-019]
 depends_on: [sty-001, sty-003, sty-032]
