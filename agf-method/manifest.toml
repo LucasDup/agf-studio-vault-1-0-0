@@ -1,5 +1,5 @@
 # Version du paquet et skills livrés (un nom par ligne, triés).
-version = "0.6.9"
+version = "0.6.10"
 
 skills = [
   "agf-architecture",
