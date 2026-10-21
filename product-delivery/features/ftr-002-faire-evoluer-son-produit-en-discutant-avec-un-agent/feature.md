@@ -128,3 +128,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
+- **q10** · 2026-10-21 · open · le juge des tests a rejeté les tests après 3 tours : req-054#ac1 : partial depth. The criterion counts one user who sends messages in two different spaces (« ABC » on Monday, « XYZ » on Thursday of the same calendar week) once, but TC-sty-029-01 only sends messages in two conversations of the single space « ABC », so a per-space count is never caught. Add a scenario under its Rule in sty-029.feature where the same user sends a message in conversations of two distinct spaces during the same calendar week, then check that kpi-001 is 1 for that week. The business analyst who logs in without sending a message stays out of scope, because the local slice only counts conversations (cap-mesure-usage#d2).
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
