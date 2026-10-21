@@ -2,7 +2,7 @@
 id: sty-032
 type: story
 title: "Le squelette du front end se construit et sert une page vide"
-status: ready
+status: in-progress
 template_version: 3
 requirements: []
 depends_on: []
