@@ -2,7 +2,7 @@
 id: sty-006
 type: story
 title: "La route artifact-history est décrite dans le fichier OpenAPI"
-status: in-progress
+status: done
 template_version: 3
 requirements: []
 depends_on: [sty-001]
@@ -58,3 +58,9 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - **d6** · 2026-10-21 · Passage au statut ready confirmé pour les stories de ftr-003 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d7** · 2026-10-21 · Revue du code : passed au tour 1 (run code-reviewer-0cb2737f) : Validé : la route de l'historique et le schéma Commit ajoutés à contracts/openapi.yaml reprennent mot pour mot le fichier de contrat artifact-history de ftr-003, et les autres routes ne changent pas. Un seul minor : le test de sty-006#c1 vérifie les codes de réponse avec containsKeys au lieu de containsOnlyKeys.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d8** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
