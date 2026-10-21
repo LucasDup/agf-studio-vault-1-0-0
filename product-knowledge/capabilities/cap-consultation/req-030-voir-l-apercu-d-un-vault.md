@@ -2,7 +2,7 @@
 id: req-030
 type: requirement
 title: Voir l'aperçu d'un vault
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -65,3 +65,12 @@ Et l'artefact au statut active est compté dans « en vigueur »
 - Le regroupement des statuts est une `[hypothèse]` à confirmer par le product owner (`experience#q17`) : en cours = `in-progress`, `exploring`, `ready`, `validated` ; prévu = `draft`, `proposed`, `new` ; en vigueur = `active`, `done`. Les autres statuts (`blocked`, `parked`, `not-measurable`, `dropped`, `retired`) sont comptés par statut et n'entrent dans aucun regroupement.
 - Le tri choisi par l'utilisateur, la recherche et le filtre par type : aucune opportunity ne les demande.
 - Source du besoin : « voir la connaissance du produit, ce qui est en cours, ce qui est prévu » `[déclaré]` (opp-020, cadrage d'agf-studio) ; `links.py overview` donne déjà des comptes par type et par statut `[observé]` (`links.py --help`).
+
+## Décisions
+
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-c4e408e0) : Validé : aucun blocker ni major. Un seul minor : le statut choisi n'est pas remis à zéro quand on passe d'un vault à un autre. Le back et le front couvrent req-030#ac1 à ac4, avec des tests, et les captures sont conformes à sc2, st5 et cp15.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
