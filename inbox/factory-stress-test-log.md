@@ -266,3 +266,23 @@ The procedure is in `inbox/factory-stress-test-runbook.md` (sections 4 and 5); t
 2026-10-21T20:03:19Z agf-method 0.8.0 merged 796fd33, tagged v0.8.0, pushed (report 87)
 2026-10-21T20:03:25Z umbrella pointer bump to agf-method 0.8.0 pushed; brief 88 (inbox batch 82-87) sent to p9
 2026-10-21T20:04:50Z umbrella inbox batch pushed (report 88); session closing report
+2026-10-21T20:09:27Z triage briefs 89a (method, p6) 89b (factory, p7) 89c (tooling, p1) 89d (herdr, pB) sent; 691 bullets
+2026-10-21T20:11:51Z brief 90 (versioning on all repositories, D35) sent to p9
+2026-10-21T20:19:19Z four triage reports in (89a-d); consolidation brief 91 sent to p6
+2026-10-21T20:20:50Z versioning: agf-orchestrator/tester/builder v0.1.0 tagged, umbrella 0.2.0 released and tagged v0.2.0 (D35 proposed, report 90)
+2026-10-21T20:23:00Z the user accepted the 35 triage decisions (T1-T35, with the coordinator's two changes on T30 and T34); apply brief 92 prepared, waits for the consolidation 91
+2026-10-21T20:24:50Z orchestrator efficiency briefs 93a (p7) 93b (p1) 93c (pB) sent
+2026-10-21T20:25:25Z the user's inbox-evidence rule recorded as T36 in brief 92 (sources/ folder, inbox.py promote, evidence-in-inbox check)
+2026-10-21T20:36:10Z consolidation 91 in (107 gaps, 70 rules, 214 drops, 35 decisions, 1 unrouted); apply brief 92 (+T36 sources, T37 conversion, T38 vscode preconfig) sent to p9
+2026-10-21T20:38:40Z the user's git-identity hang recorded as T39 (brief 92b, sent after 92)
+2026-10-21T20:43:08Z agf-orchestrator guards 93a+93b merged 3974bd3, quality green, pushed
+2026-10-21T20:44:10Z the user's testing goal (lean test sets, a pass before agf-studio) recorded as brief 92c, queued after 92b
+2026-10-21T20:48:42Z triage applied (report 92): agf-method, agf-tester, agf-builder, umbrella pushed; orchestrator triage branch waits for the quality run
+2026-10-21T20:52:10Z orchestrator guards + triage pushed 594958b; umbrella pointers bumped
+2026-10-21T20:52:10Z test-set pass briefs 95a (method, p8) 95b (orchestrator, p7) 95c (builder, pB) 95d (tester, p1) sent
+2026-10-21T20:52:30Z G-198 (stdin) merged on agf-method, G-020 (test pass) on umbrella f6a64ca; pointers pushed; test-pass briefs 95a-d running
+2026-10-21T20:53:52Z the user's run-summary idea (T40) and the minor-releases instruction: brief 96 (release planning) sent to p9
+2026-10-21T20:56:32Z correction to brief 96: agf-method releases 0.8.1, 0.8.2, 0.8.3, 0.9.0 (breaking gaps in 0.9.0)
+- 2026-10-21T20:59:57Z agf-tester test-set pass (95d): no own tests; markdown scan was red on main since two 'first commit' lines; merged 984e31a, pushed; 4 checks green here, 3.8 s.
+- 2026-10-21T21:05:44Z reports 95a (agf-method pass: no dead test, 20/20 mutants killed, helpers shared), 95c (builder: 2 tests folded, 2 weak upstream tests found), 96 (releases: method 0.8.1/0.8.2/0.8.3/0.9.0, orchestrator 0.2.0/0.3.0/0.4.0, builder & tester 0.2.0, umbrella 0.3.0, G-056 run summary); agf-method releases merged and pushed; review brief 97 (p6) and sty-016 brief 98 (pA) sent.
+- 2026-10-21T21:10:39Z test-pass branches merged after review 97: agf-method a54b302 + b896a05 (type-count guard, inner loop 35 s; note: commit 60df2c4's subject names the guard but holds only the AGENTS.md figure), agf-builder bd51753 (35 template tests pass with the agf-method venv); release planning pushed on all four repos (method 4b55dec, orchestrator 2ac05f6, tester 82d0ead, builder 725302e); orchestrator 95b still measuring (mutations in the main checkout, restores itself); sty-016 redo brief 98b sent (set --confirm -).
