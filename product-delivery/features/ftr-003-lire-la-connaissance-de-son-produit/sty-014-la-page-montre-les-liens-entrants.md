@@ -2,7 +2,7 @@
 id: sty-014
 type: story
 title: "La page montre les liens entrants"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-021]
 depends_on: [sty-013, sty-032]
