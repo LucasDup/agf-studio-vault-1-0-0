@@ -3,9 +3,10 @@
 The architecture's pre-handoff review.
 It runs at Finalize (after distilling and input reconciliation) and it *is* the Validate intent.
 The difference is the ending: at Finalize you apply the clear fixes yourself; under Validate you report and do not change the architecture.
+It runs per adr: each `proposed` adr is reviewed on its own, with the architecture document and the `accepted` adrs as context, and its verdict is recorded before it is accepted.
 Forked from `bmad-architecture/references/reviewer-gate.md`, without the HTML report and the review files: results are given inline in the format of `{project-root}/agf-method/findings.md`, and no report file is written.
 
-Cheap deterministic pass first: `uv run {skill-root}/scripts/lint_architecture.py product-knowledge/ARCHITECTURE.md` settles the mechanical misses (duplicate or non-ascending `adr-<nnn>` IDs, missing fields of a decision, dates, `Remplace`, unversioned stack rows, an empty Mermaid diagram), so reviewers spend judgment on the semantic half.
+Cheap deterministic pass first: `uv run {skill-root}/scripts/lint_architecture.py product-knowledge/architecture/ARCHITECTURE.md` settles the mechanical misses of the document (unversioned stack rows, an empty or misplaced Mermaid diagram) and `uv run {skill-root}/scripts/lint_adr.py <adr file>` those of one decision (its kind, missing sections, dates, `supersedes`), so reviewers spend judgment on the semantic half.
 Placeholders and size belong to `transition.py`.
 
 ## Assemble the menu
@@ -35,5 +36,5 @@ Without subagents, run them one after the other and log each result in the sessi
 Give a one-sentence verdict, then the critical and high findings one by one; medium and low roll into one tail line (« et N autres »).
 For each finding the user chooses: fix, discuss, defer (« Reporté » or an open question of the architecture) or ignore.
 **At Finalize this is your own gate**: apply the clear fixes rather than handing over a list, and surface only what genuinely needs the user.
-A hole found by the adversarial lens is closed with a new decision (`entries.py adr`), never by editing an existing one.
-Record the verdict with `entries.py decision architecture --input -`.
+A hole found by the adversarial lens is closed with a new adr (`ids.py next adr`, then the adr template), never by editing an `accepted` or `superseded` one; a `proposed` adr under review is fixed in place.
+Record the verdict with `entries.py decision architecture --input -`, one decision per adr, whose text names the `adr-<nnn>` and says accepted or refused: in a factory vault `transition.py set adr-<nnn> accepted` reads the reviewer's verdict there.

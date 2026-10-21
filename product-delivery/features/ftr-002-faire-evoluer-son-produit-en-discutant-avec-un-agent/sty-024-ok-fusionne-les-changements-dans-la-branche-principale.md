@@ -51,7 +51,7 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
 - adr-049 — la branche principale est ramenée avant chaque fusion
 - adr-053 — fusion dans le clone du poste, sans push
 - contrat conversation-review (`conversations.yaml`) — route de « OK »
-- `experience#sc14`
+- `sc-014`
 - ftr-002#q2 — preuve de l'identité avec un participant invité
 - ftr-002#q1 — fusion après résolution d'un conflit par l'agent
 

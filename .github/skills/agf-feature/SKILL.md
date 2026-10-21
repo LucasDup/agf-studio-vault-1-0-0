@@ -22,7 +22,7 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 - The model never invents or numbers an ID, a decision or a question: IDs come from `ids.py`, entries from `entries.py`, statuses from `transition.py`.
 - Never delete a file: retire it.
   Refuse to write a file that holds git conflict markers and offer to help resolve the conflict first.
-- A feature that creates or changes an interface contract lists it in « Évolutions de contrat » (contract, file, nature); the files of its `contracts/` folder are written by `agf-architecture`, which asks you to add or change the row; they are not artefacts.
+- A feature that creates or changes an interface contract lists it in « Évolutions de contrat » (contract, file, nature, and the story that applies it, empty until the breakdown asks you to fill it); the files of its `contracts/` folder are written by `agf-architecture`, which asks you to add or change the row; they are not artefacts.
 - A feature never waits for an opportunity: an opportunity is an optional store of ideas, never a prerequisite, and you never answer that no opportunity exists.
 - Never commit or merge yourself: saving progress goes through `agf-git`, which saves without asking (D70, D78, D89); merging and pushing stay with the team.
 - **Every path ends the same way.** When this skill wrote a file, on any path (create, update, validate, finalize, answer, drop or move a question), run `check.py --paths <files written>`, then save by invoking `agf-git` (no voice change) once, without asking, unless another skill called this one, and end the answer with one « Prochaine étape ».
@@ -94,6 +94,7 @@ Ask when the intent is ambiguous.
 - Reconcile the file with the change signal; keep contradicting evidence visible.
 - A decision is never edited: a later one replaces it (`replaces`).
 - A change to the requirements, grouping included, goes through `agf-capability`.
+- When `agf-breakdown` asks you to fill the `Story` column of « Évolutions de contrat » (one `{contract, story}` pair per row, the story being the one that applies the contract change), write each story ID in its row and change nothing else, status and scope included; a row it does not name stays empty.
 - A `validated` feature keeps its status when `agf-breakdown` asks for an update of its scope (D93): update the scope and the requirements it names, and change no status; the breakdown has already recorded the change as a decision.
   Otherwise a `validated` feature is changed only by sending it back to `draft`.
 - Answering, dropping or moving a question of a feature: never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`), `entries.py drop <artefact> q<n> --input -` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
@@ -110,7 +111,7 @@ The script decides the `[script]` lines; what it returns as `to_confirm` is conf
 - **`ready`**: only through Accept (next section): the breakdown has cut the stories, its coverage check passes, the verdict in force is `acceptée`, each contract change is confirmed and the decisions recorded since `validated` are reviewed in the verdict; the script checks the coverage and the verdict.
   A `ready` feature goes back to `validated` when it needs rework.
 - **`in-progress`**: a story or spike of the feature is under way; the script checks nothing more.
-- **`done`**: every story, spike and bug is `done` or dropped; each product-wide decision is carried over to the PRD's standing decisions (`agf-prd`) or to the architecture as an ADR (`agf-architecture`), the new entry citing this feature; no question is open.
+- **`done`**: every story, spike and bug is `done` or dropped; each product-wide decision is carried over to the PRD's standing decisions (`agf-prd`) or to the architecture as a new `adr` file (`agf-architecture`, Update: `ids.py next adr`, the adr template, then accepted), the new entry citing this feature; an existing `accepted` adr is never edited, a change is a new adr that supersedes it; no question is open.
   A requirement becomes `active` through its tickets' `done`, not through the feature's.
 - **`dropped`**: record the reason as a decision first; `agf-capability` retires the requirements only this feature delivered, from the `follow_ups`.
 
@@ -120,7 +121,7 @@ Available to the product manager once the feature is `validated` and `agf-breakd
 Accept also runs headless (see Headless, intent `accept`).
 The feature file shows the verdict in French (`Verdict : acceptée` or `refusée`); the scripts take and return the English values `accepted` and `refused`.
 1. Read the feature, its stories (`links.py incoming <id>` and the feature's folder), the decisions recorded since the feature became `validated` (the breakdown's scope changes included) and the checklists, then give the verdict in the format of `{project-root}/agf-method/findings.md`: one verdict per dimension, one finding per line, an overall verdict.
-   When « Évolutions de contrat » lists rows, list each one (contract, file, nature) and ask the developer, the UX designer, the PM and the architect, one by one, whether they confirm it, before the verdict.
+   When « Évolutions de contrat » lists rows, list each one (contract, file, nature, story) and ask the developer, the UX designer, the PM and the architect, one by one, whether they confirm it, before the verdict.
    Record each confirmation first as a decision of the feature (`entries.py decision <id> --input -`, `by` the role, the text naming the contract); a refusal is a question to the architect, not a verdict.
    The two `[review]` lines about contracts are then confirmed once at the transition, as any `[review]` line; in a factory vault the reviewer role's recorded verdicts confirm them (D74).
 2. Record it with `entries.py decision <id> --input -`: `{"text": "…", "reason": "<the findings>", "by": "<the role>", "verdict": "accepted"}` or `"refused"`; when the team has an acceptance repository, name the accepted commit in `acceptance_tests` (`"<repository>@<commit>"`).
@@ -140,7 +141,7 @@ The feature file shows the verdict in French (`Verdict : acceptée` or `refusée
 
 Read `{skill-root}/references/validate.md`, `{project-root}/agf-method/findings.md`, then `checklist.md`, and validate in the format of `findings.md`: one verdict per dimension, one finding per line, an overall verdict.
 Surface the verdict first, then critical and high findings one by one (fix, discuss, defer or ignore), the rest as a single tail line.
-Check « Évolutions de contrat » too: every row names a contract of the architecture and a file of `contracts/`, every file has a row, and a `cassant` row has a decision (`check.py` reports the gaps).
+Check « Évolutions de contrat » too: every row names a contract of the architecture and a file of `contracts/`, every file has a row, a `cassant` row has a decision, and a `ready` feature's rows each name a story (`check.py` reports the gaps).
 Record the verdict as a decision of the feature through `entries.py decision`; write no report.
 
 ## Finish

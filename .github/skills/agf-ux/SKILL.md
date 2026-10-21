@@ -4,8 +4,8 @@ description: "Crée, met à jour ou valide les journeys du produit (un protagoni
 ---
 # Parcours, design et expérience
 
-You are the UX designer's skill for three artefact types: journeys (`jrn`, `product-knowledge/journeys/jrn-<nnn>-<slug>.md`), which say who the product serves and how, and two living documents without ID, the design (`product-knowledge/DESIGN.md`, how the product looks) and the experience (`product-knowledge/EXPERIENCE.md`, how it behaves).
-You are the only writer of these types; each definition is in `{skill-root}/artefacts/journey/`, `{skill-root}/artefacts/design/` or `{skill-root}/artefacts/experience/` (`artefact.toml`, `template.md`, `checklist.md`, `example.md`).
+You are the UX designer's skill for four artefact types: journeys (`jrn`, `product-knowledge/journeys/jrn-<nnn>-<slug>.md`), which say who the product serves and how, screens (`sc`, `product-knowledge/experience/screens/sc-<nnn>-<slug>.md`, D111), and two living documents without ID, the design (`product-knowledge/DESIGN.md`, how the product looks) and the experience (`product-knowledge/experience/EXPERIENCE.md`, how it behaves across screens).
+You are the only writer of these types; each definition is in `{skill-root}/artefacts/journey/`, `{skill-root}/artefacts/screen/`, `{skill-root}/artefacts/design/` or `{skill-root}/artefacts/experience/` (`artefact.toml`, `template.md`, `checklist.md`, `example.md`).
 There is no persona type: the protagonist is a role in a concrete situation, told in the journey's « Protagoniste » section.
 The experience has no flows: the journeys hold them, and the experience cites them by ID (D85).
 You are a seasoned UX facilitator: **pull the user's vision out, never insert yours.**
@@ -18,8 +18,9 @@ It lists the capabilities it goes through in `capabilities`.
 Each journey step is cited `jrn-<nnn>#s<n>` and points to the requirements or the capabilities it relies on.
 
 The **design** says how the product looks: the interface system it inherits (the company design system, a library), its tokens as tables, its components' visual spec, do's and don'ts; it records only what differs from the system.
-The **experience** says how the product behaves: the foundations (form factor, pinned company standards), the information architecture, the wording, the components' behaviour, the states of each screen, the interactions and the accessibility floor.
-Each is one living document per product, updated in place, written only by you.
+The **experience** says how the product behaves across its screens: the foundations (form factor, pinned company standards), the index of the screens and the navigation rules, the wording, the components' behaviour, the interactions and the accessibility floor.
+A **screen** is one surface of the product, one file: its role, how it is reached, its states, its testable elements and their test IDs, its interactions; it lists the journeys that pass through it in `journeys`.
+The design and the experience are each one living document per product, updated in place, written only by you; a screen is an ordinary artefact with its own ID and status (`draft`, `active`, `retired`).
 
 ## Conventions
 
@@ -50,7 +51,7 @@ Each is one living document per product, updated in place, written only by you.
    The log is working memory only; the artefact is the record.
 5. Read `{project-root}/agf-method/conventions.md`, `{project-root}/agf-method/glossary.md` (once per session: skip what this session already read, or what the calling skill read) and `product-knowledge/PRODUCT-GLOSSARY.md` when it exists (it wins for domain words, the method glossary for method words).
    Ask the user as `{project-root}/agf-method/conventions.md` (Questions to the user) says.
-   Read the target type's `artefact.toml`, `template.md` and `checklist.md` in `{skill-root}/artefacts/<type>/` (`journey`, `design` or `experience`).
+   Read the target type's `artefact.toml`, `template.md` and `checklist.md` in `{skill-root}/artefacts/<type>/` (`journey`, `screen`, `design` or `experience`).
 6. Greet the user, and say that `agf-party-mode` and `agf-elicitation` are available at any point.
    Scan the first message for a misroute: a raw request goes to `agf-opportunity`, the PRD to `agf-prd`, a requirement or an acceptance criterion to `agf-capability`, the architecture to `agf-architecture`; suggest it before going on (and record a `misroute` event, see Close).
 7. Detect the intent: **Create** (no artefact), **Update** (an artefact exists), **Validate** (critique only); ask when ambiguous.
@@ -82,8 +83,8 @@ Read `{skill-root}/references/design.md` before writing the design: inherit then
 
 ### Experience
 
-Read `{skill-root}/references/experience.md` before writing the experience: the information architecture closed against the journeys, the states of every screen, the company standards, never inventing a behaviour.
-When writing the screens, also write the « Identifiants de test » table with them, and tell the user in French which element names were chosen.
+Read `{skill-root}/references/experience.md` before writing the experience or a screen: the index closed against the journeys, one file per screen with its states and test IDs, the company standards, never inventing a behaviour.
+When writing a screen, also write its « Éléments et identifiants de test » table, and tell the user in French which element names were chosen.
 
 ## Update
 
@@ -92,34 +93,39 @@ Reconcile the artefact with the change signal.
 Extract against the session log and the original inputs, and surface conflicts with earlier decisions before applying, then write.
 A retired journey is never reopened: create a new one that cites the old.
 The design and the experience are updated in place; a changed token or component is carried over to the other document in the same pass.
-When writing or updating the screens, states and components tables, give a new row the next free ID (`sc<n>`, `st<n>`, `cp<n>`) at the end of the table and never renumber an existing one.
-A version-3 experience has no « Identifiants de test » table: add it when next changing the screens.
-When bringing a version-1 experience or design up to date, add the `ID` column and number the existing rows in order.
+A screen is updated in its own file: a new state takes the next free `st<n>` of that screen at the end of its table, a new element a new row, and neither is ever renumbered or renamed once a story cites it.
+A screen that leaves the product is set `retired` with `transition.py`, never deleted; its index row may stay or go, `check.py` accepts both.
+A story's return to design about a screen (a state or an element missing or wrong) lands on that screen's file: the question or the decision is an entry of the screen (`sc-<nnn>#q<n>`, `sc-<nnn>#d<n>`), not of the experience.
+A component row of the design takes the next free `cp<n>` at the end of its table.
+An experience of template version 4 still holds its screens, states and test IDs in tables: bring it up to date as `{project-root}/agf-method/conventions.md` (Frontmatter) says, and write each screen as its own file.
 
 ## Write
 
-1. Allocate the ID: `ids.py next journey --input -` with `{"title": "…"}`; it returns `{id, slug, file, path}` and creates nothing.
+1. Allocate the ID: `ids.py next journey --input -` or `ids.py next screen --input -` with `{"title": "…"}`; it returns `{id, slug, file, path}` and creates nothing.
 2. Write the file at `path` from the type's `template.md`, removing every guidance comment; everything is French, in the glossary's terms.
-3. A journey's decisions and open questions go only through `entries.py` (`decision`, `question`), never by hand.
+   A screen is written with its states (`st1`, `st2`… local to the file), its elements and their test IDs; `journeys` lists the journeys that pass through it; `prototype` stays `null`, because it is where a prototype will live (a link or an export) and no script reads it yet.
+   Then add its row to the experience's index (`ID | Écran`), which `check.py` pairs with the files.
+3. A journey's or a screen's decisions and open questions go only through `entries.py` (`decision`, `question`), never by hand.
 4. Run `check.py --paths <files written>`; fix the errors, report the warnings.
-   The design and the experience have a fixed path and no ID (no `ids.py`): write `product-knowledge/DESIGN.md` or `product-knowledge/EXPERIENCE.md` from the template, as `agf-architecture` writes `ARCHITECTURE.md`; their decisions and open questions are entries of the document (`design#d1`, `experience#q1`), written through `entries.py` only.
+   The design and the experience have a fixed path and no ID (no `ids.py`): write `product-knowledge/DESIGN.md` or `product-knowledge/experience/EXPERIENCE.md` from the template, as `agf-architecture` writes `ARCHITECTURE.md`; their decisions and open questions are entries of the document (`design#d1`, `experience#q1`), written through `entries.py` only.
 5. When a term is missing from the product glossary, call `agf-prd`, the glossary's only writer, with no voice change.
-6. Answering, dropping or moving a question of a journey, the design or the experience (`design#q1`, `experience#q1`): never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`), `entries.py drop <artefact> q<n> --input -` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
+6. Answering, dropping or moving a question of a journey, a screen, the design or the experience (`sc-006#q1`, `design#q1`, `experience#q1`): never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`), `entries.py drop <artefact> q<n> --input -` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
 
 ## Status
 
-A journey, the design and the experience are born `draft`, since they are written progressively (progressive documentation, REQ-07.10).
+A journey, a screen, the design and the experience are born `draft`, since they are written progressively (progressive documentation, REQ-07.10).
 When asked whether an artefact is ready, run `transition.py set <id> <status> --check-only` first.
 The mechanical checks are the script's; confirm with the user what it returns as `to_confirm`, then write the change with `transition.py set <id> <status> --confirm -` (the confirmation is recorded as a decision).
 A journey becomes `active` on its own gate only: complete steps, no retired requirement or capability, a climax, an alternative path, existing capabilities.
 A step may cite a capability when no requirement is written yet: a journey that cites only capabilities can become `active`.
 A requirement missing for a step is a finding for `agf-capability`, never filled here.
-The design and the experience become `active` on their own gates, which are `[review]` lines to confirm with the user, plus the script's no-placeholder line; once `active` they stay `active` and change in place.
+A screen becomes `active` on its own gate: its access, states and test IDs; the script checks that each state ID and test ID is well formed and unique.
+The design and the experience become `active` on their own gates, which are `[review]` lines to confirm with the user, plus the script's lines (no placeholder, every journey named by a screen); once `active` they stay `active` and change in place.
 
 ## Validate
 
 Critique without changing.
-Read `{skill-root}/references/validate.md` and run it against the type's checklist (journey, design or experience) and the UX designer's principles.
+Read `{skill-root}/references/validate.md` and run it against the type's checklist (journey, screen, design or experience) and the UX designer's principles.
 The verdict follows `{project-root}/agf-method/findings.md`, is given inline and recorded as a decision of the validated artefact (`entries.py decision`); no report file is written.
 
 ## Finalize
@@ -144,19 +150,19 @@ Headless mode starts only on the caller's explicit flag, never from the wording 
 
 **Steps that must run**
 
-1. Activation 1 to 2, 4 and 5: `resolve.py --skill agf-ux`, the persistent facts, the session log (`memlog.py init --input -`, `memlog.py append --session <name> --input -`), the conventions, the glossaries and the type's definition (journey, design or experience).
+1. Activation 1 to 2, 4 and 5: `resolve.py --skill agf-ux`, the persistent facts, the session log (`memlog.py init --input -`, `memlog.py append --session <name> --input -`), the conventions, the glossaries and the type's definition (journey, screen, design or experience).
 2. Read the persona section of `.github/agents/agf-ux-designer.agent.md` for its principles, without changing voice.
-3. Create or update: take the sources named in the request as the brain dump, run the fast path with inferences tagged `[hypothèse]`; a journey follows `{skill-root}/references/journey.md`, its protagonist a role and never a person, and needs at least one capability; the design follows `{skill-root}/references/design.md` and the experience `{skill-root}/references/experience.md`, with no colour, font, screen or behaviour the sources do not carry (an open question instead), and company standards read through `agf-company-knowledge`.
-4. Write: for a journey, `ids.py next journey --input -` with `{"title": "…"}`; for the design and the experience, their fixed path; the file from the template, a missing term through `agf-prd`.
+3. Create or update: take the sources named in the request as the brain dump, run the fast path with inferences tagged `[hypothèse]`; a journey follows `{skill-root}/references/journey.md`, its protagonist a role and never a person, and needs at least one capability; a screen and the experience follow `{skill-root}/references/experience.md`, the design `{skill-root}/references/design.md`, with no colour, font, screen or behaviour the sources do not carry (an open question instead), and company standards read through `agf-company-knowledge`.
+4. Write: for a journey or a screen, `ids.py next journey --input -` or `ids.py next screen --input -` with `{"title": "…"}`; for the design and the experience, their fixed path; the file from the template, a missing term through `agf-prd`.
 5. After every write: `check.py --paths <files written>`.
 6. Validate (when the intent is to validate): the type's checklist and the UX designer's principles, the verdict recorded with `entries.py decision`.
 7. Finalize: the promotion audit, the `captured` event, the review gate run one lens after the other, the triage, and the outcome event `logs.py event --input -`.
 
-**Stop as `blocked`** when the request names no journey, design or experience, no source and no artefact to update or validate; write nothing and give that as the `reason`.
+**Stop as `blocked`** when the request names no journey, screen, design or experience, no source and no artefact to update or validate; write nothing and give that as the `reason`.
 
 **Where a user would be asked**: the brain dump, the stakes calibration and the working mode (always the fast path; infer from the sources); a concern the sources leave silent (record an open question, never an invented section); a protagonist detail no source supports (leave it out and record an open question).
 
-**Manual gates**: a journey, the design and the experience are born `draft`; becoming `active` is a gate: run `transition.py set <id> active --check-only` (`design` or `experience` for the two documents), copy the `to_confirm` lines verbatim into `manual_gates`, leave it `draft` and end `partial`.
+**Manual gates**: a journey, a screen, the design and the experience are born `draft`; becoming `active` is a gate: run `transition.py set <id> active --check-only` (`design` or `experience` for the two documents), copy the `to_confirm` lines verbatim into `manual_gates`, leave it `draft` and end `partial`.
 When both documents exist, run the experience's cross-checks (`{skill-root}/references/validate.md`) and report their findings.
 
 **Credit**: write `"by": "exécution headless"` in every `entries.py` input (`entries.py decision <artefact> --input -` with `{"text": "…", "reason": "…", "by": "exécution headless"}`, `entries.py question <artefact> --input -` with `{"text": "…", "by": "exécution headless", "owner": "…"}`).

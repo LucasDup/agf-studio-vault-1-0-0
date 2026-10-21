@@ -1,5 +1,5 @@
 # Version du paquet et skills livrés (un nom par ligne, triés).
-version = "0.6.10"
+version = "0.8.0"
 
 skills = [
   "agf-architecture",
@@ -24,4 +24,13 @@ skills = [
   "agf-setup",
   "agf-ticket",
   "agf-ux",
+]
+
+# Top-level paths the installation holds, written by setup.py (an installation fact, not in the package).
+paths = [
+  ".github/agents/agf-*.agent.md",
+  ".github/copilot-instructions.md",
+  ".github/hooks/agf-usage.json",
+  ".github/skills/agf-*",
+  "agf-method",
 ]

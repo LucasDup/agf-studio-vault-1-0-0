@@ -66,7 +66,7 @@ Et la page ne dit pas qu'aucun artefact ne pointe vers lui
 
 ## Décisions
 
-- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-4dde1e1a) : Passed, round 2: no blocker or major. Two minors: the incoming links process is not really stopped when the service gives up on it, and the loading message is announced twice. The five screenshots match sc5, st9, cp4 and cp13.
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-4dde1e1a) : Passed, round 2: no blocker or major. Two minors: the incoming links process is not really stopped when the service gives up on it, and the loading message is announced twice. The five screenshots match sc-005, st9, cp4 and cp13.
   - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
   - Décidé par : reviewer
 - **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.

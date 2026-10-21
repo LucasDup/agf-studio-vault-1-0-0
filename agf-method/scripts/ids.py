@@ -7,6 +7,8 @@
 Commandes :
   next <type> --input -      {"title": "…"} donne {id, slug, file, path} ; ne crée rien, l'artefact est écrit juste après
   next capability --input -  {"name": "…"} donne un cap-<nom> libre (cap-nfr est réservé) ; {"nfr": true} donne cap-nfr, refusé s'il existe déjà
+  next <adr|screen> --input -   {"title": "…"} donne adr-<nnn> ou sc-<nnn>, comme pour les autres types numérotés (D111)
+  next repository --input -  {"name": "…"} : l'identifiant d'un repository est son nom déclaré dans agf-method/config.toml, sans numéro ; refusé s'il n'est pas déclaré ou s'il existe déjà
   next <story|spike|bug> [--feature ftr-<nnn>] --input -   dans le dossier de la feature, sinon dans product-delivery/backlog/
   next requirement --capability cap-<nom> --input -   le requirement se range dans le dossier de sa capability
   renumber <fichier> [--base main] [--apply]   après une collision, l'artefact entrant (absent de la branch de base) prend le numéro libre suivant
@@ -64,6 +66,22 @@ def next_capability(vault: vl.Vault, data: dict[str, Any]) -> dict[str, str]:
     kind = vault.types["capability"]
     path = kind.render_path(name=ident[4:])
     return {"id": ident, "slug": ident[4:], "file": Path(path).name, "path": path}
+
+
+def next_repository(vault: vl.Vault, kind: vl.ArtefactType, data: dict[str, Any]) -> dict[str, str]:
+    """A repository takes its declared name: no number, the file is `<name>.md` (D111)."""
+    name = vl.text_field(data, "name", required=True)
+    if not vl.REPOSITORY_NAME_RE.match(name):
+        raise vl.VaultError(f"name {name!r} is not a valid repository name (lowercase letters, digits and dashes)")
+    declared = [r["name"] for r in vault.declared_repositories()]
+    if declared and name not in declared:
+        raise vl.VaultError(
+            f"{name} is not declared in agf-method/config.toml (declared: {', '.join(declared)}): declare it first"
+        )
+    path = kind.render_path(name=name)
+    if vault.by_id(name) or (vault.root / path).exists():
+        raise vl.VaultError(f"{name} already exists")
+    return {"id": name, "slug": name, "file": Path(path).name, "path": path}
 
 
 def next_numbered(
@@ -182,7 +200,7 @@ def renumber(root: Path, vault: vl.Vault, given: str, base: str, apply: bool) ->
         or not art.id.startswith(f"{kind.trigram}-")
     ):
         raise vl.VaultError(
-            f"{art.rel}: only a numbered artefact can be renumbered (not a living document or a capability)"
+            f"{art.rel}: only a numbered artefact can be renumbered (not a living document, a capability or a repository)"
         )
     on_base = set(git(root, "ls-tree", "-r", "--name-only", base, "--", ".").split("\n"))
     if art.rel in on_base:
@@ -271,6 +289,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     data = vl.read_json_input()
     if kind.name == "capability":
         return next_capability(vault, data)
+    if kind.declared_name:
+        return next_repository(vault, kind, data)
     return next_numbered(vault, kind, data, args.capability, args.feature)
 
 

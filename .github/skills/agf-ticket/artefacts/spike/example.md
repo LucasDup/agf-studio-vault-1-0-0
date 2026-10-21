@@ -14,7 +14,7 @@ depends_on: []
 
 Peut-on confier l'envoi des relances à un service d'e-mails tiers, derrière une file de messages (adr-003), en respectant le volume, la délivrabilité et les contraintes du RGPD ?
 L'architecture retient ce principe sans avoir choisi de service, et `sty-005` (envoyer une relance 7 jours après l'échéance, `req-014`) ne peut pas être affinée tant que le service, ses limites et son format de message ne sont pas connus.
-La réponse nourrit la mise à jour de `adr-003` et protège `kpi-003`, car des relances mal délivrées ou en double alimenteraient les plaintes.
+La réponse nourrit la décision qui remplacera `adr-003` et protège `kpi-003`, car des relances mal délivrées ou en double alimenteraient les plaintes.
 
 ## Approche
 
@@ -34,7 +34,7 @@ Réponse suffisante : un service est retenu, 98 % des relances de test sont dél
 2. **Le prototype envoie les 500 relances de test et traite les adresses invalides et le doublon**
    Vérification : la trace d'exécution du prototype, avec taux de délivrance et délai, est jointe à ce spike
 3. **La réponse et ses conséquences sont consignées là où les tickets en attente la trouveront**
-   Vérification : `adr-003` est mise à jour dans l'architecture, et `ftr-002` en cite la décision
+   Vérification : une nouvelle décision qui remplace `adr-003` est acceptée, et `ftr-002` la cite
 4. **Les personnes qui doivent l'accepter l'ont fait**
    Vérification : le responsable technique et le responsable produit sont cités par rôle dans la décision de `ftr-002`, avec la date
 

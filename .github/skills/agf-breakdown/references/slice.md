@@ -12,12 +12,20 @@ A story is an implementation slice sequenced to reach the feature's "done when" 
 
 1. Start from the feature and its requirements (`links.py requirements --feature <ftr-nnn>`; open a requirement's file only to read its criteria in full): why, expected outcome, scope, "done when" checks, and each requirement's acceptance criteria.
    Read the personas and journeys the requirements rely on when the work is user-facing.
-2. Read the architecture (`ARCHITECTURE.md` and its `adr-<nnn>`), then the code: greenfield or brownfield, one repository or several, team, service and screen boundaries, vocabulary.
+2. Read the architecture: `ARCHITECTURE.md`, the decisions folder (`product-knowledge/architecture/decisions/`, where only the `accepted` decisions bind and a `superseded` one is history), and the repositories with `links.py repositories` (name, remote, `kind`, stack, contracts, CI and test commands, so a set-up story reads them instead of guessing); then the code: greenfield or brownfield, one repository or several, team, service and screen boundaries, vocabulary.
    Read the areas the slices will touch, enough to draw slices that do not collide.
 3. Read the code of every declared repository with Copilot's search and read tools, and cite what you found as `<repo>:<path>`.
    Work that reads a lot and returns a little (learning a repository, a long document) runs in a subagent that returns a compact summary; when subagents are unavailable, say so and continue inline.
-4. Tell the user what you read and what you concluded; ask what is wrong or missing and whether there are other references.
+4. Tell the user what you read and what you concluded, including which repositories are empty (see "Empty repositories"); ask what is wrong or missing and whether there are other references.
 5. Where a requirement contradicts the code or the architecture, say which one and what each says, and offer to write it as an open question of the feature (`entries.py question`); never settle it silently.
+
+## Empty repositories
+
+For each declared repository that is not `readonly` and that the feature changes, decide whether it holds code to extend.
+Look at its clone in the vault's `repositories/<name>` (external mode; in embedded mode the application repository is the vault root) and at its entry in `{project-root}/agf-method/config.toml`.
+A repository is empty when its clone holds no source beyond the version-control files, a README or a licence, or only a bare starter without the stack the architecture's « Pile technique » names.
+When the clone is absent, do not guess: put an open question on the first story of that repository (the clone is missing, so its state is unknown) and go on.
+An empty repository gets one set-up story first, before the tracer bullet; every behaviour story of that repository lists it in `depends_on`.
 
 ## Ask the questions that decide the split
 
@@ -38,16 +46,23 @@ Draft one set, in build order, before any ticket is written.
   A ticket cites a criterion as `req-<nnn>#ac<n>`, never restates it, and says in plain text which part it delivers when it delivers only part.
   A check the requirements do not state (migration, flag, roll-out, a failure path) is a story-only criterion `c<n>`.
 - **Prerequisites.** Each ticket lists in `depends_on` the tickets that must be done before it can start (`sty-`, `spk-`, `bug-<nnn>`): only a real dependency, not the build order.
-- **Contract changes.** For each row of the feature's « Évolutions de contrat », the first ticket of the feature is a story « appliquer l'évolution du contrat <nom> », in the repository that owns the contract (the owner column of its row in `## Contrats`).
+- **Contract changes.** For each row of the feature's « Évolutions de contrat », the first ticket of the feature, after any set-up story, is a story « appliquer l'évolution du contrat <nom> », in the repository that owns the contract (the owner column of its row in `## Contrats`).
   Every story that provides or consumes that contract lists it in `depends_on`.
   The stories cite the change in « Références » as « contrat <nom> (`<fichier>`) — <opération ou topic> », the file name only, never a path.
   A feature with « Aucune. » has no such story.
+- **Set-up slice.** A recognised kind of story: `role: devops`, `repositories: [<that one repository>]`, a delivery-only story that says so in its description and cites no requirement criterion.
+  Its criteria are the stack's observable start as the architecture's « Pile technique » names it, for instance a Spring Boot skeleton that serves `/v3/api-docs`, or an Angular skeleton with its `package.json` and a passing `ng build` (examples only: use the stack of the architecture).
+  Done when the repository builds and starts as that stack says, with nothing of the feature in it; behaviour comes in the stories that depend on it.
+  It counts apart from the cap of eight behaviour stories.
 - **Verification.** Each ticket says how it will be checked: the criteria it cites, its own criteria, or one `Vérifier :` line for a draft.
 - **Unknowns.** An unknown that must be settled before building is put to the user: answer it now, record it as an open question of the tickets it affects (blocking when it gates the start), or cut a spike when they ask for one.
   A spike is written only when the question gates work and a person must settle it; an unknown that touches several features is a decision for the architecture or the PRD, not a spike.
+- **Spike owner.** The factory builds stories only, so a spike needs a named owner at the cut.
+  A spike has no `role` field today, so the owner is an open blocking question on the spike (`entries.py question`), with a person's role as `Responsable` (« product owner », « architect ») and a text that says what must be settled.
+  A story of a validated feature depends on a spike only when that owner is named; otherwise the story carries the open question itself, or the spike is not cut.
 - **Bugs.** A bug is cut only for a known defect the feature must fix on the way; it cites the requirement it breaks.
 - **Delivery-only ticket.** A migration, flag or set-up with no requirement says so and why in its description.
-- **Size.** Past about eight tickets, offer to split the feature first; a split is a new feature through `agf-feature`, with the requirements moved, never a hidden second set.
+- **Size.** Past eight behaviour stories, offer to split the feature first; contract stories (one per row of « Évolutions de contrat ») and set-up stories count apart from that cap and are listed apart in the draft, and no feature decision needs to restate the exception; a split is a new feature through `agf-feature`, with the requirements moved, never a hidden second set.
 
 Present the draft with, for each ticket, the type and title, the criteria it cites, its prerequisites, what exists when it is done and how it is verified.
 Name the tracer bullet, the parallel work and the deferred scope.

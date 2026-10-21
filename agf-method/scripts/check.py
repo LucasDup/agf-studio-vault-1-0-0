@@ -9,11 +9,13 @@ Commande :
 
 Erreurs : liens qui ne mènent à rien ou vers le mauvais type (entrées comprises), identifiants en double, nom ou dossier qui ne
 correspond pas au type, frontmatter manquant, type ou statut inconnu, requirement hors d'un dossier de capability, marqueurs de conflit,
-entrées mal formées ou à identifiant local en double, statuts incohérents.
-Avertissements : mots que le product glossary donne à éviter (sauf les mots de la méthode, `METHOD_TERMS` : ticket, story, spike, bug, feature, PRD, KPI, opportunity, capability, requirement, journey, architecture… ; un terme composé s'admet par sa propre entrée du glossaire), taille dépassée, ticket ouvert qui cite un requirement remplacé, feature `ready` sans story dans son dossier ou dont la décision en vigueur ne porte pas `Verdict : acceptée`.
-Champs d'une story : erreur `story-role` (`role` autre que `builder` ou `devops`), erreur `story-repositories` (`repositories` qui n'est pas une liste de noms, un nom que `agf-method/config.toml` ne déclare pas, ou déclaré `readonly = true`) et l'avertissement `story-repositories` (le dépôt d'acceptation, dont le nom finit par `-acceptance`, listé par une story, D106) ; les deux champs sont facultatifs, mais l'avertissement `story-fields-missing` signale une story ni `done` ni `dropped` à laquelle il en manque un (agf-ticket les ajoute).
-Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contrat », sans jamais lire le contenu d'un fichier) : erreur `contract-file` (une ligne dont le fichier n'est pas dans `contracts/`), erreur `contract-unknown` (un contrat qui n'est pas une ligne de `## Contrats` de l'architecture, ou une architecture absente ou illisible), avertissement `contract-unlisted` (un fichier de `contracts/` qu'aucune ligne ne nomme), erreur `contract-breaking` (une ligne `cassant` sans décision en vigueur de la feature qui nomme le contrat).
-Informations : un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
+entrées mal formées ou à identifiant local en double, statuts incohérents, ticket `ready`, `in-progress` ou `blocked` qui cite un ADR `superseded` (un ticket `done` ou `dropped` est de l'historique) (`ticket-cites-replaced-adr`, G-120).
+Avertissements : mots que le product glossary donne à éviter (sauf les mots de la méthode, `METHOD_TERMS` : ticket, story, spike, bug, feature, PRD, KPI, opportunity, capability, requirement, journey, architecture… ; un terme composé s'admet par sa propre entrée du glossaire), taille dépassée, ticket ouvert qui cite un requirement remplacé, ticket `draft` qui cite un ADR `superseded` (`ticket-cites-replaced-adr`, G-120), feature `ready` sans story dans son dossier ou dont la décision en vigueur ne porte pas `Verdict : acceptée`.
+Dépendance d'une story : l'avertissement `story-depends-on-draft` (G-126), une story `ready` ou `in-progress` dont `depends_on` nomme un ticket `draft`.
+Champs d'une story : erreur `story-role` (`role` autre que `builder` ou `devops`), erreur `story-repositories` (`repositories` qui n'est pas une liste de noms, un nom que `agf-method/config.toml` ne déclare pas, ou déclaré `readonly = true`) et l'avertissement `story-repositories` (le dépôt d'acceptation, celui dont le fichier porte `kind: acceptance`, ou à défaut le nom qui finit par `-acceptance`, listé par une story, D106) ; les deux champs sont facultatifs, mais l'avertissement `story-fields-missing` signale une story ni `done` ni `dropped` à laquelle il en manque un (agf-ticket les ajoute).
+Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contrat », sans jamais lire le contenu d'un fichier) : erreur `contract-file` (une ligne dont le fichier n'est pas dans `contracts/`), erreur `contract-unknown` (un contrat qui n'est pas une ligne de `## Contrats` de l'architecture, ou une architecture absente ou illisible), avertissement `contract-unlisted` (un fichier de `contracts/` qu'aucune ligne ne nomme), avertissement `contract-without-story` (une ligne d'une feature `ready` dont la colonne `Story` est vide), erreur `contract-breaking` (une ligne `cassant` sans décision en vigueur de la feature qui nomme le contrat).
+Dossiers d'architecture et d'expérience (D111) : avertissements `repository-file-missing` (un dépôt déclaré sans fichier `active` dans `architecture/repositories/`), `repository-undeclared` (un fichier `active` que la configuration ne déclare pas, quand elle déclare des dépôts), `screen-index` (une ligne de l'index de l'experience sans fichier d'écran, ou un écran non `retired` sans ligne), `testid-invalid` (un état ou un identifiant de test mal formé ou en double dans un écran), `testid-duplicate` (un identifiant de test que deux écrans portent), `journey-without-screen` (une journey non `retired` qu'aucun écran ne nomme) et `citation-outdated` (`experience#sc<n>` ou `experience#st<n>`, devenus `sc-<nnn>` et `sc-<nnn>#st<n>`).
+Informations : `repository-kind-fallback` (le dépôt d'acceptation reconnu à son seul suffixe, un fichier doit porter `kind: acceptance`), un placeholder resté dans un bloc d'ADR d'une architecture en un fichier (`adr-placeholder`, G-121 ; un fichier d'ADR a sa propre barrière dans `transition.py`), un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
 Imprime un objet JSON {findings, counts, checked} ; code de sortie 0, 1 (au moins une erreur ou entrée invalide) ou 2 (usage).
 """
@@ -165,6 +167,9 @@ def check_location(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> 
                 )
             ]
     patterns = [kind.path] + ([kind.definition["standalone_path"]] if kind.definition.get("standalone_path") else [])
+    # until the 0.8.0 migration moves them (D111), a document of template version 4 is still at the root of product-knowledge/
+    if kind.name in ("architecture", "experience") and (art.frontmatter.get("template_version") or 5) < 5:
+        patterns.append(f"product-knowledge/{kind.name.upper()}.md")
     if not any(path_regex(p).match(rel) for p in patterns):
         return [
             finding(
@@ -178,6 +183,19 @@ def check_location(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> 
         ]
     if kind.living:
         return []
+    if kind.declared_name:
+        if Path(rel).stem == ident:
+            return []
+        return [
+            finding(
+                "file-name",
+                "error",
+                rel,
+                key_line(art, "id"),
+                f"le nom du fichier n'est pas l'identifiant `{ident}` du {kind.name}",
+                "renommer le fichier d'après son identifiant, le nom déclaré",
+            )
+        ]
     if not vl.ID_RE.match(ident) or not ident.startswith(f"{kind.trigram}-"):
         return [
             finding(
@@ -230,6 +248,14 @@ def check_duplicates(vault: vl.Vault) -> list[dict[str, Any]]:
     return found
 
 
+def outdated_experience(vault: vl.Vault) -> bool:
+    """Do the screens live in their own files (an experience of template version 5, or a screen file)? Until then `experience#sc<n>` still resolves in the one-file experience."""
+    experience = vault.find("experience")
+    return bool(vault.of_type("screen")) or (
+        experience is not None and (experience.frontmatter.get("template_version") or 5) >= 5
+    )
+
+
 def check_links(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
     found: list[dict[str, Any]] = []
     seen: set[tuple[str, int | None]] = set()
@@ -255,25 +281,46 @@ def check_links(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> lis
                 )
                 continue
             ident = vl.parse_ref(value)[0]
-            owner = vault.find("architecture") if ident.startswith("adr-") else vault.find(ident)
-            if owner is not None and owner.type not in targets:
+            owner_type = vault.target_type(ident)
+            if owner_type is not None and owner_type not in targets:
                 add(
                     "link-type",
                     value,
                     line,
-                    f"{field} : {value} est un(e) {owner.type}, attendu : {' ou '.join(targets)}",
+                    f"{field} : {value} est un(e) {owner_type}, attendu : {' ou '.join(targets)}",
                     "pointer vers un artefact du bon type",
                 )
     first_body_line = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
     for link in vl.find_links(art.body, first_body_line):
-        if not vault.resolve(link.ref):
-            add(
-                "link-unresolved",
-                link.ref,
-                link.line,
-                f"{link.ref} ne mène à rien",
-                "corriger l'identifiant ou créer l'artefact visé",
+        if vault.resolve(link.ref):
+            continue
+        if (
+            link.id == "experience"
+            and link.entry
+            and link.entry[:2] in ("sc", "st")
+            and outdated_experience(vault)
+            and (link.ref, link.line) not in seen
+        ):
+            # the screens and their states left the experience for the screen files (D111): outdated, not broken
+            seen.add((link.ref, link.line))
+            found.append(
+                finding(
+                    "citation-outdated",
+                    "warning",
+                    art.rel,
+                    link.line,
+                    f"{link.ref} : les écrans et leurs états ne sont plus dans l'experience",
+                    "citer l'écran, `sc-<nnn>`, ou l'un de ses états, `sc-<nnn>#st<n>`",
+                )
             )
+            continue
+        add(
+            "link-unresolved",
+            link.ref,
+            link.line,
+            f"{link.ref} ne mène à rien",
+            "corriger l'identifiant ou créer l'artefact visé",
+        )
     return found
 
 
@@ -400,6 +447,82 @@ def check_history(vault: vl.Vault, names: list[str]) -> list[dict[str, Any]]:
     return found
 
 
+def adr_replacements(vault: vl.Vault) -> dict[str, str]:
+    """Each replaced adr mapped to its successor: the adr files first (`superseded` and the `supersedes` link), the blocks of a one-file architecture only when the vault has no adr file."""
+    if vault.of_type("adr"):
+        succession = vault.adr_supersessions()
+        return {old: new for old, new in succession.items() if (a := vault.find(old)) and a.status == "superseded"}
+    architecture = vault.find("architecture")
+    return vl.adr_replacements(architecture.text) if architecture and not architecture.error else {}
+
+
+def check_replaced_adr_citations(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
+    """`ticket-cites-replaced-adr` (G-120): an error on a `ready`, `in-progress` or `blocked` ticket, a warning on a `draft` one, nothing on a `done` or `dropped` one (history), for each ADR a later ADR replaces."""
+    if art.status not in OPEN_TICKET_STATUSES:
+        return []
+    replaced = adr_replacements(vault)
+    severity = "warning" if art.status == "draft" else "error"
+    found: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for link in vl.all_links(art, kind):
+        if link.id not in replaced or link.id in seen:
+            continue
+        seen.add(link.id)
+        found.append(
+            finding(
+                "ticket-cites-replaced-adr",
+                severity,
+                art.rel,
+                link.line,
+                f"ticket `{art.status}` qui cite {link.id} (ligne {link.line or 'frontmatter'}), remplacé par {replaced[link.id]}",
+                f"relire le ticket et citer {replaced[link.id]}, ou ce qui le remplace à son tour",
+            )
+        )
+    return found
+
+
+def check_adr_placeholders(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
+    """`adr-placeholder` (G-121) for a one-file architecture only: a placeholder left in an ADR block, an info when a later ADR replaces it and a warning otherwise.
+
+    An adr file has its own placeholder gate in `transition.py`; this rule goes with the one-file layout (0.8.0 migration).
+    """
+    replaced = vl.adr_replacements(art.text)
+    found: list[dict[str, Any]] = []
+    for adr, number, message in vl.adr_placeholders(art.text)[0]:
+        successor = replaced.get(adr.id)
+        found.append(
+            finding(
+                "adr-placeholder",
+                "info" if successor else "warning",
+                art.rel,
+                number,
+                f"{adr.id} (ligne {number}) : {message}" + (f" ; remplacé par {successor}" if successor else ""),
+                "écrire une décision qui remplace cet ADR, ou le laisser tel quel s'il est remplacé : l'architecte ne le réécrit pas",
+            )
+        )
+    return found
+
+
+def check_depends_on_draft(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
+    """`story-depends-on-draft` (G-126): a warning for each `draft` ticket a `ready` or `in-progress` story depends on."""
+    found: list[dict[str, Any]] = []
+    for ref in dict.fromkeys(str(r) for r in art.frontmatter.get("depends_on") or []):
+        dep = vault.find(vl.parse_ref(ref)[0])
+        if dep is None or dep.type not in ("story", "spike", "bug") or dep.status != "draft":
+            continue
+        found.append(
+            finding(
+                "story-depends-on-draft",
+                "warning",
+                art.rel,
+                key_line(art, "depends_on"),
+                f"story `{art.status}` qui dépend de {dep.id}, `draft` : `tickets.py next` la retient",
+                f"passer {dep.id} à `ready`, ou retirer {dep.id} de `depends_on`",
+            )
+        )
+    return found
+
+
 def check_status(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
     found: list[dict[str, Any]] = []
     rel, line = art.rel, key_line(art, "status")
@@ -441,6 +564,10 @@ def check_status(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> li
         found += check_contracts(vault, art)
     if kind.name in ("story", "spike", "bug") and art.status in OPEN_TICKET_STATUSES:
         found += check_replaced_citations(vault, art, kind, line)
+    if kind.name in ("story", "spike", "bug"):
+        found += check_replaced_adr_citations(vault, art, kind)
+    if kind.name == "story" and art.status in ("ready", "in-progress"):
+        found += check_depends_on_draft(vault, art)
     if kind.name == "journey" and art.status == "active":
         first_body_line = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
         cited = [(str(v), key_line(art, "capabilities")) for v in art.frontmatter.get("capabilities") or []]
@@ -508,32 +635,14 @@ def check_feature_ready(vault: vl.Vault, art: vl.Artefact, line: int | None) -> 
     return found
 
 
-def table_rows(text: str, heading: str) -> list[tuple[int, list[str]]]:
-    """(1-based line, cells) of each data row of the first table in the `## heading` section."""
-    lines = vl.mask(text).split("\n")
-    section = vl.find_section(lines, heading)
-    if section is None:
-        return []
-    rows = []
-    for i in range(section[0] + 1, section[1]):
-        line = lines[i].strip()
-        if not line.startswith("|"):
-            continue
-        cells = [c.strip().strip("`").strip() for c in line.strip("|").split("|")]
-        if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
-            continue
-        rows.append((i + 1, cells))
-    return rows[1:]  # the first row is the header
-
-
 def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
     """A feature's « Évolutions de contrat » table against its `contracts/` folder and the architecture's `## Contrats`."""
-    rows = [(n, c) for n, c in table_rows(art.text, "Évolutions de contrat") if len(c) >= 3]
+    rows = [(n, c) for n, c in vl.table_rows(art.text, "Évolutions de contrat") if len(c) >= 3]
     folder = art.path.parent / "contracts"
     found: list[dict[str, Any]] = []
     architectures = vault.of_type("architecture")
     known = (
-        {c[0] for _, c in table_rows(architectures[0].text, "Contrats") if c}
+        {c[0] for _, c in vl.table_rows(architectures[0].text, "Contrats") if c}
         if architectures and not architectures[0].error
         else None
     )
@@ -549,7 +658,7 @@ def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
             )
         )
     decisions = [" ".join([e.text, *e.fields.values()]).lower() for e in vl.decisions_of(art.text)]
-    for line, (contract, file, nature, *_) in rows:
+    for line, (contract, file, nature, *rest) in rows:
         if not (folder / file).is_file():
             found.append(
                 finding(
@@ -570,6 +679,17 @@ def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
                     line,
                     f"le contrat « {contract} » n'est pas une ligne de `## Contrats` de l'architecture",
                     "reprendre le nom exact du contrat, ou l'ajouter à l'architecture par agf-architecture",
+                )
+            )
+        if art.status == "ready" and not (rest[0] if rest else ""):
+            found.append(
+                finding(
+                    "contract-without-story",
+                    "warning",
+                    art.rel,
+                    line,
+                    f"le contrat « {contract} » d'une feature `ready` n'a pas de story dans la colonne `Story`",
+                    "faire remplir la colonne par agf-feature, appelé par agf-breakdown",
                 )
             )
         if nature == "cassant" and not any(contract.lower() in d for d in decisions):
@@ -601,7 +721,7 @@ def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
 
 
 def check_testids(art: vl.Artefact) -> list[dict[str, Any]]:
-    """A warning for each problem of the experience's « Identifiants de test » table (unknown screen, malformed or duplicate ID)."""
+    """A warning for each problem of a one-file experience's « Identifiants de test » table (until the 0.8.0 migration moves it to the screens)."""
     return [
         finding(
             "testid-invalid",
@@ -613,6 +733,153 @@ def check_testids(art: vl.Artefact) -> list[dict[str, Any]]:
         )
         for problem in vl.testids_of(art.text)[1]
     ]
+
+
+def check_screen(art: vl.Artefact) -> list[dict[str, Any]]:
+    """A warning for each state or test ID of one screen that is malformed or used twice in the screen (`testid-invalid`)."""
+    return [
+        finding(
+            "testid-invalid",
+            "warning",
+            art.rel,
+            None,
+            f"écran : {problem}",
+            "corriger l'écran par agf-ux (états `st<n>` uniques, identifiants de test en minuscules séparés par des tirets et uniques)",
+        )
+        for problem in vl.screen_problems(art)
+    ]
+
+
+def check_testid_duplicates(vault: vl.Vault, names: set[str]) -> list[dict[str, Any]]:
+    """`testid-duplicate`: a test ID that two screens both hold, reported on each of them."""
+    owners: dict[str, list[vl.Artefact]] = defaultdict(list)
+    for screen in vault.of_type("screen"):
+        if screen.error:
+            continue
+        for testid in dict.fromkeys(r["testid"] for r in vl.screen_testids(screen)):
+            owners[testid].append(screen)
+    found = []
+    for testid, screens in sorted(owners.items()):
+        if len(screens) < 2:
+            continue
+        for screen in screens:
+            if screen.rel in names:
+                others = ", ".join(s.id or "" for s in screens if s is not screen)
+                found.append(
+                    finding(
+                        "testid-duplicate",
+                        "warning",
+                        screen.rel,
+                        None,
+                        f"l'identifiant de test `{testid}` est aussi dans {others}",
+                        "donner à l'élément un identifiant propre à son écran",
+                    )
+                )
+    return found
+
+
+def check_pairing(vault: vl.Vault, names: set[str] | None) -> list[dict[str, Any]]:
+    """The declared repositories and their files, the experience's index and the screens, the journeys and the screens (D111).
+
+    `names` limits the report to those files; the config file is reported only on a whole-vault check.
+    """
+    found: list[dict[str, Any]] = []
+    config = "agf-method/config.toml"
+    declared = {r["name"]: r for r in vault.declared_repositories()}
+    files = {a.id: a for a in vault.of_type("repository") if not a.error}
+    active = {i: a for i, a in files.items() if a.status == "active"}
+    architecture = vault.find("architecture")
+    # a one-file architecture (template version 4) has no repository file yet: the 0.8.0 migration creates them
+    unmigrated = not files and architecture is not None and (architecture.frontmatter.get("template_version") or 5) < 5
+    if names is None and not unmigrated:
+        for name in sorted(declared):
+            if name not in active:
+                found.append(
+                    finding(
+                        "repository-file-missing",
+                        "warning",
+                        config,
+                        None,
+                        f"le dépôt déclaré `{name}` n'a pas de fichier `active` dans product-knowledge/architecture/repositories/",
+                        "le décrire par agf-architecture, ou le retirer de la configuration",
+                    )
+                )
+        if not any(a.status == "active" and a.frontmatter.get("kind") == "acceptance" for a in files.values()):
+            fallback = sorted(n for n in declared if n.endswith("-acceptance"))
+            if fallback:
+                found.append(
+                    finding(
+                        "repository-kind-fallback",
+                        "info",
+                        config,
+                        None,
+                        f"le dépôt d'acceptation `{fallback[0]}` n'est reconnu qu'à son suffixe : aucun fichier de dépôt ne porte `kind: acceptance`",
+                        "écrire `kind: acceptance` dans le fichier de ce dépôt : le suffixe ne sera plus lu à la version suivante",
+                    )
+                )
+    for ident, art in sorted(active.items()):
+        if declared and ident not in declared and (names is None or art.rel in names):
+            found.append(
+                finding(
+                    "repository-undeclared",
+                    "warning",
+                    art.rel,
+                    key_line(art, "id"),
+                    f"le dépôt `{ident}` a un fichier `active` mais n'est pas déclaré dans agf-method/config.toml",
+                    "le déclarer par agf-setup, ou passer le fichier à `retired`",
+                )
+            )
+    experience = vault.find("experience")
+    screens = [a for a in vault.of_type("screen") if not a.error]
+    if experience is not None and not experience.error and (experience.frontmatter.get("template_version") or 5) >= 5:
+        indexed = {
+            cells[0]: line
+            for line, cells in vl.table_rows(experience.text, "Architecture de l'information")
+            if cells and cells[0].startswith("sc-")
+        }
+        by_id = {a.id: a for a in screens}
+        if names is None or experience.rel in names:
+            for ident, line in indexed.items():
+                if ident not in by_id:
+                    found.append(
+                        finding(
+                            "screen-index",
+                            "warning",
+                            experience.rel,
+                            line,
+                            f"la ligne `{ident}` de l'index n'a pas de fichier d'écran",
+                            "créer l'écran par agf-ux, ou retirer la ligne",
+                        )
+                    )
+        for ident, art in sorted(by_id.items()):
+            if art.status != "retired" and ident not in indexed and (names is None or art.rel in names):
+                found.append(
+                    finding(
+                        "screen-index",
+                        "warning",
+                        art.rel,
+                        key_line(art, "id"),
+                        f"l'écran {ident} n'a pas de ligne dans l'index de l'experience",
+                        "ajouter la ligne `ID | Écran` à « Architecture de l'information » par agf-ux",
+                    )
+                )
+    if screens or (experience is not None and (experience.frontmatter.get("template_version") or 5) >= 5):
+        named = {str(j) for s in screens for j in (s.frontmatter.get("journeys") or [])}
+        for journey in vault.of_type("journey"):
+            if journey.error or journey.status == "retired" or journey.id in named:
+                continue
+            if names is None or journey.rel in names:
+                found.append(
+                    finding(
+                        "journey-without-screen",
+                        "warning",
+                        journey.rel,
+                        key_line(journey, "status"),
+                        f"la journey {journey.id} n'est nommée par aucun écran",
+                        "créer l'écran qui la porte par agf-ux, ou retirer la journey",
+                    )
+                )
+    return found
 
 
 def check_size_and_info(art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
@@ -668,7 +935,15 @@ def declared_repositories(root: Path) -> dict[str, bool]:
     }
 
 
-def check_story_fields(art: vl.Artefact, declared: dict[str, bool]) -> list[dict[str, Any]]:
+def acceptance_repositories(vault: vl.Vault, declared: dict[str, bool]) -> set[str]:
+    """The acceptance repositories: those whose active file has `kind: acceptance`; with no such file, the declared names ending with `-acceptance` (D106, one version of fallback)."""
+    marked = {
+        a.id for a in vault.of_type("repository") if a.status == "active" and a.frontmatter.get("kind") == "acceptance"
+    }
+    return {i for i in marked if i} or {n for n in declared if n.endswith("-acceptance")}
+
+
+def check_story_fields(art: vl.Artefact, declared: dict[str, bool], acceptance: set[str]) -> list[dict[str, Any]]:
     found: list[dict[str, Any]] = []
     role, repositories = art.frontmatter.get("role"), art.frontmatter.get("repositories")
     missing = [k for k in ("role", "repositories") if k not in art.frontmatter]
@@ -732,7 +1007,7 @@ def check_story_fields(art: vl.Artefact, declared: dict[str, bool]) -> list[dict
                     "retirer ce dépôt de `repositories`",
                 )
             )
-        elif name.endswith("-acceptance"):
+        elif name in acceptance:
             found.append(
                 finding(
                     "story-repositories",
@@ -902,21 +1177,28 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
             )
         )
     declared = declared_repositories(root)
+    acceptance = acceptance_repositories(vault, declared)
     for art in targets:
         kind, found = check_identity(vault, art)
         findings += found
         if kind is not None:
             findings += check_links(vault, art, kind) + check_status(vault, art, kind) + check_size_and_info(art, kind)
-        if kind is not None and kind.name == "experience" and not art.error:
+        if kind is not None and kind.name == "experience" and not art.error and not vault.of_type("screen"):
             findings += check_testids(art)
+        if kind is not None and kind.name == "screen" and not art.error:
+            findings += check_screen(art)
         if kind is not None and kind.name == "story":
-            findings += check_story_fields(art, declared)
+            findings += check_story_fields(art, declared, acceptance)
         if not art.error:
             findings += check_entries(art)
+        if kind is not None and kind.name == "architecture" and not art.error and not vault.of_type("adr"):
+            findings += check_adr_placeholders(vault, art)
     ids = {a.id for a in targets} | {hit.stem for _given, hit in skipped if vl.in_history(root, hit)}
     findings += check_history(vault, [n for n in vl.history_names(root) if not args.paths or n in ids])
     names = {a.rel for a in targets}
     findings += [f for f in check_duplicates(vault) if f["file"] in names]
+    findings += check_testid_duplicates(vault, names)
+    findings += check_pairing(vault, None if not args.paths else names)
     findings += check_glossary(vault, targets)
     findings += check_pins([a for a in targets if not a.error])
     order = {"error": 0, "warning": 1, "info": 2}

@@ -64,7 +64,7 @@ Réponse suffisante : <ce qu'on doit pouvoir affirmer pour considérer la questi
 
 ## Questions ouvertes
 
-<!-- Optional: omit when empty. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An unconfirmed choice made while drafting is a question offered to the user; one that gates the start is blocking, and a blocking open question keeps the spike `draft`: it cannot become `ready` until the question is answered, dropped or moved. Never settle a question by guessing. -->
+<!-- Optional: omit when empty. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An unconfirmed choice made while drafting is a question offered to the user; one that gates the start is blocking, and any open question keeps the spike `draft`: it cannot become `ready` until the question is answered, dropped or moved; a hypothesis the analyst keeps is a decision tagged `[hypothèse]`, not an open question, and `ready` refuses any open question. Never settle a question by guessing. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question>
   - Posée par : <rôle>

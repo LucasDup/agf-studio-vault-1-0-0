@@ -3,7 +3,7 @@ id: ftr-002
 type: feature
 title: Relances automatiques des factures impayées
 status: validated
-template_version: 4
+template_version: 5
 kpis: [kpi-001, kpi-003]
 depends_on: []
 ---
@@ -45,9 +45,9 @@ Le gestionnaire n'a plus à relancer lui-même : un rappel part seul après l'é
 
 ## Évolutions de contrat
 
-| Contrat | Fichier | Nature |
-|---|---|---|
-| Message `email.a-envoyer` | email-a-envoyer.json | compatible |
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| Message `email.a-envoyer` | email-a-envoyer.json | compatible | sty-004 |
 
 ## Terminé quand
 

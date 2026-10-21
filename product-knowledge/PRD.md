@@ -36,7 +36,7 @@ C'est l'origine seulement : ces documents ne disent pas la direction du produit,
 Pour un product owner ou un business analyst, agf-studio est le seul endroit où travailler son produit avec la méthode, avec une utilisation fluide et la plus agréable possible `[déclaré]` (Cadrage d'agf-studio ; product owner d'agf-studio, 2026-10-20).
 La configuration de la méthode est portée par l'espace, plus par le poste de chacun `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 L'expérience doit être fluide, claire et soignée, et paraître vraiment moderne, parce que le produit offre une toute nouvelle façon de travailler, sans tomber dans l'apparence basique que l'on voit partout `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`).
-Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `product-knowledge/EXPERIENCE.md`).
+Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `product-knowledge/experience/EXPERIENCE.md`).
 
 **Où l'on va.**
 Le product owner d'agf-studio dit l'état final qu'il vise : « L'objectif final est bien plus ambitieux : je veux que ce soit L'outil que tout le monde utilise. » `[déclaré]` (product owner d'agf-studio, 2026-10-21, traduction de travail du coordinateur, `inbox/vision-cible-agf-studio-2026-10-21.md`).

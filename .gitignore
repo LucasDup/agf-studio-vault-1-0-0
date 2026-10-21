@@ -3,7 +3,7 @@ agf-method/cache/
 agf-method/.env
 agf-method/logs/
 __pycache__/
-repositories/
+/repositories/
 inbox/**
 !inbox/**/
 !inbox/**/*.md

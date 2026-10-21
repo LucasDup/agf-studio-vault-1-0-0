@@ -2,7 +2,7 @@
 type: experience
 title: Experience de Factura
 status: active
-template_version: 4
+template_version: 5
 ---
 
 # Experience de Factura
@@ -19,12 +19,12 @@ template_version: 4
 
 ## Architecture de l'information
 
-| ID | Écran | Accès depuis | Rôle | Journeys |
-|---|---|---|---|---|
-| sc1 | Factures | Menu principal, écran d'accueil | Voir les factures et filtrer celles en retard | jrn-001 |
-| sc2 | Détail de facture | Une ligne de la liste Factures | Voir l'échéance, le retard et l'historique des relances | jrn-001 |
-| sc3 | Devis | Menu principal | Établir un devis et le transformer en facture | — |
-| sc4 | Export comptable | Menu principal | Exporter les écritures pour l'expert-comptable | — |
+| ID | Écran |
+|---|---|
+| sc-001 | Factures |
+| sc-002 | Détail de facture |
+| sc-003 | Devis |
+| sc-004 | Export comptable |
 
 - Le détail de facture s'ouvre en pleine page ; le bouton « Retour » revient à la liste avec le filtre en cours.
 - Une boîte de dialogue ne s'ouvre jamais au-dessus d'une autre.
@@ -41,30 +41,8 @@ template_version: 4
 
 | Composant | Où | Règles de comportement |
 |---|---|---|
-| Badge de retard | Factures, Détail de facture | Affiché dès le lendemain de l'échéance ; jamais cliquable (req-009) |
-| Ligne d'historique de relance | Détail de facture | Ajoutée par le système à chaque relance, la plus récente en haut ; jamais modifiable (req-014) |
-
-## États
-
-| ID | Écran | État | Traitement |
-|---|---|---|---|
-| st1 | Factures | Aucune facture en retard (filtre « En retard ») | Le message « Aucune facture en retard. » remplace la liste (req-009) |
-| st2 | Factures | Premier chargement | Lignes vides à l'emplacement des factures, remplacées à l'arrivée des données |
-| st3 | Détail de facture | Aucune relance encore | L'historique affiche « Aucune relance pour l'instant. » |
-| st4 | Détail de facture | Relance non délivrée | La ligne « Relance non délivrée » s'affiche avec la couleur d'erreur du socle et invite à contacter le client autrement (req-014) |
-| st5 | Tous | Session expirée | Retour à la page de connexion, puis à l'écran quitté |
-
-## Identifiants de test
-
-| Écran | Élément | data-testid |
-|---|---|---|
-| sc1 | Filtre « En retard » | `invoices-late-filter` |
-| sc1 | Liste des factures | `invoices-list` |
-| sc1 | Message « Aucune facture en retard. » | `invoices-late-empty-message` |
-| sc2 | Badge de retard | `invoice-detail-late-badge` |
-| sc2 | Historique des relances | `invoice-detail-reminder-history` |
-| sc2 | Message « Aucune relance pour l'instant. » | `invoice-detail-reminder-empty-message` |
-| sc2 | Ligne « Relance non délivrée » | `invoice-detail-reminder-failed-message` |
+| Badge de retard | `sc-001`, `sc-002` | Affiché dès le lendemain de l'échéance ; jamais cliquable (req-009) |
+| Ligne d'historique de relance | `sc-002` | Ajoutée par le système à chaque relance, la plus récente en haut ; jamais modifiable (req-014) |
 
 ## Interactions
 

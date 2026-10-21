@@ -22,7 +22,7 @@ FRONTMATTER GUIDANCE (remove this comment block when writing the artefact).
 - opportunities: IDs of the opportunities this requirement answers (`opp-<nnn>`), when it comes from one. Stored here, on the side that depends: an opportunity is promoted while a requirement that is not `retired` lists it.
 - features: IDs of the features that group it for delivery (`ftr-<nnn>`). Empty until the requirement is grouped; a `proposed` requirement needs none. Stored here, on the side that depends. The feature's own requirement list is generated, never written.
 - replaces: ID of the one active requirement this one changes or supersedes. It becomes `retired` when this one becomes `active`. `null` if none.
-- adrs: IDs of architecture decisions (`adr-<nnn>`) that constrain how it is met. Never restate the decision here.
+- adrs: IDs of architecture decisions (`adr-<nnn>`, `adr` artefacts) that constrain how it is met. Never restate the decision here.
 - provenance: only for a requirement written from existing behaviour. Otherwise `null`. Shape:
     provenance:
       origin: direct-observation | document | stakeholder-claim | measurement | inference   # see conventions.md

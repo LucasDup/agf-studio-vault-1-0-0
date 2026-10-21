@@ -10,6 +10,7 @@ Model-facing: written in English; everything a user reads in an artefact is Fren
 - Model guidance sits in English `<!-- -->` comments and is removed when the artefact is written.
 - The first heading of an artefact with an ID is `# <id> · <titre>` (`# ftr-002 · Relances automatiques des factures impayées`).
   Living documents (PRD, product glossary, architecture, design, experience) have no ID: their first heading is `# <titre>`.
+  An `adr`, a `screen` and a `repository` have one: their first heading is `# <id> · <titre>` (`# adr-004 · Exception : l'export comptable lit la table des factures`, `# factura-api · factura-api`).
 - An optional section that does not apply is omitted, or says in one line why it does not apply; never "N/A".
 
 ## Frontmatter
@@ -17,7 +18,7 @@ Model-facing: written in English; everything a user reads in an artefact is Fren
 - Keys in this order: `id` (absent for living documents), `type` (the artefact type, e.g. `requirement`), `title`, `status`, `template_version`, then the type's own fields, then its link fields.
 - Keys are English, lowercase, snake_case; status and other machine values are English.
 - Every link field of the type is present, empty when unused (`[]` or `null`), so scripts and the model always find it.
-- No dates and no authors: git has them.
+- No dates and no authors: git has them; a view shows the role from the log, never a git author field.
 - Before an artefact skill changes an artefact whose `template_version` is lower than its type's, it brings the artefact up to the current template first: every field and section of the template present, a status or field that no longer exists mapped to its successor or removed with a decision recording it, `template_version` raised.
   Then it makes its change; `check.py` reports the artefacts still outdated.
 
@@ -51,16 +52,17 @@ The artefact holds only what is in force: an answered, dropped, moved or replace
 
 | Section | Types |
 |---|---|
-| `## Décisions` | every type (feature, PRD, capability, requirement, KPI, opportunity, journey, design, experience, product glossary, story, spike, bug) except the architecture, whose decisions are its `adr-<nnn>` entries |
-| `## Questions ouvertes` | feature, PRD, architecture, design, experience, capability, KPI, journey, story, spike, bug |
+| `## Décisions` | every type (feature, PRD, capability, requirement, KPI, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture, the `adr` and the `repository`, which hold none (an architecture decision is itself an artefact) |
+| `## Questions ouvertes` | feature, PRD, architecture, design, experience, screen, capability, KPI, journey, story, spike, bug |
 
 **IDs and citations**
 
 - Local IDs `d1`, `d2`… and `q1`, `q2`…: the highest in the artefact and its history plus one, never reused or renumbered.
-- Cited as `<artefact id>#d3`, `<artefact id>#q1` (`ftr-002#d3`); in living documents, `prd#d3`, `architecture#q1`, `design#d1`, `experience#q2`.
-- Architecture decisions keep their own IDs, `adr-<nnn>`.
-- Rows of a table carry an ID in their first column and are cited the same way: a journey's steps `jrn-001#s3`, the experience's screens `experience#sc2` and states `experience#st4`, the design's components `design#cp1`.
+- Cited as `<artefact id>#d3`, `<artefact id>#q1` (`ftr-002#d3`, `sc-006#d1`); in living documents, `prd#d3`, `architecture#q1`, `design#d1`, `experience#q2`.
+- An architecture decision is an artefact with its own ID, `adr-<nnn>`; a screen is `sc-<nnn>`; a repository is its declared name, which is not a link pattern: it is found in a story's `repositories` field and in `<repo>:<path>` references.
+- Rows of a table carry an ID in their first column and are cited the same way: a journey's steps `jrn-001#s3`, a screen's states `sc-006#st4` (local to the screen), the design's components `design#cp1`.
   Number in order, add new rows at the end with the next free number, never renumber: a ticket may cite the ID.
+  A full rewrite of the design or the experience does not restart the `cp`, `sc` and `st` numbering: new items continue.
 - Test tag of a criterion: its ID with `#` replaced by `-` (`#` starts a comment in Gherkin), prefixed with `@`: `req-014#ac2` gives `@req-014-ac2`, `sty-005#c1` gives `@sty-005-c1`, a requirement cited whole `@req-020`, a story `@sty-005`.
   An acceptance scenario carries its criterion's tag and its story's tag, under one Gherkin `Rule:` per criterion.
   The tests live in the acceptance repository, never in the vault (D86); `links.py criteria <sty-id>` gives a story's criteria with their tags.

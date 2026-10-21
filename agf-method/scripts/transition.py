@@ -13,7 +13,7 @@ Commande :
       confirmées pour l'ensemble et nomme la feature (G-076)
 
 Contrôles tirés de artefact.toml : transition permise, frontmatter requis, cardinalité et résolution des liens,
-état des `depends_on`, aucune question bloquante ouverte pour `validated`, `ready` et `active`, aucune question ouverte pour `done`,
+état des `depends_on`, aucune question bloquante ouverte pour `validated` et `active`, aucune question ouverte pour `ready` d'un ticket (une hypothèse gardée est une décision étiquetée `[hypothèse]`, D110) ni pour `done`,
 une question ouverte et bloquante pour qu'un ticket passe `blocked` (D108).
 Contrôles communs : marqueurs de conflit, texte à remplir (<…>, TBD, TODO), commentaires de template, taille (avertissement).
 Les validateurs `script:<chemin>` du type (relatifs à son skill) sont lancés avec le fichier en argument : succès = code 0.
@@ -23,6 +23,11 @@ sont rendus dans `validator_review` (information, rien à confirmer).
 `--confirm -` lit en JSON {confirmed: [<ligne>...], by: <rôle>} : quand chaque ligne `review` est confirmée, le statut est écrit et
 chaque confirmation est inscrite comme décision (entries.py). Dans un vault `factory = true`, `by: "reviewer"` n'est accepté
 que si l'artefact porte déjà une décision du rôle reviewer qui cite la ligne ; une personne confirme dans tous les vaults.
+Contrôles des types dossier (D111) : un adr ne devient `accepted` que si son `kind`, ses sections et ses dates sont valides et si `supersedes` est vide ou nomme un adr `accepted` ;
+dans le même appel, l'adr nommé par `supersedes` passe `superseded` (seule sa ligne `status` est écrite, jamais le reste du fichier) ; un adr ne devient `superseded` que si un adr `accepted` le nomme ;
+une architecture ne devient `active` que si un adr `accepted` existe ; un repository ne devient `retired` que si son nom n'est plus déclaré dans `agf-method/config.toml` ;
+un écran ne devient `active` que si ses états ont un identifiant `st<n>` unique dans le fichier et ses éléments testables un `data-testid` unique dans tous les écrans ;
+une experience ne devient `active` que si chaque journey qui n'est pas `retired` est nommée par un écran.
 Contrôles ajoutés : une feature ne devient `validated` que si un requirement la nomme, et `ready` que si sa couverture est complète et que sa décision en vigueur porte `Verdict : acceptée` ; un requirement ne devient `active` que si chacun de ses critères est cité par un ticket `done` (hors `cap-nfr`) ;
 un ticket ne devient `ready` que si les requirements qu'il cite n'ont pas une provenance non vérifiée ;
 une story d'une feature ne devient `ready` que si la feature est `ready` ou `in-progress` et que sa décision en vigueur porte `Verdict : acceptée` (D76, D88).
@@ -48,8 +53,6 @@ import vault as vl  # pyright: ignore[reportMissingImports]
 sys.dont_write_bytecode = True
 
 SIZE_CAP = {"prd": 300, "architecture": 300, "design": 300, "experience": 300}
-PLACEHOLDER_RE = re.compile(r"<[A-Za-zÀ-ÿ…][^<>\n]{0,80}>|<…>")
-TODO_RE = re.compile(r"\b(?:TBD|TODO)\b")
 CARDINALITY_RE = re.compile(r"^(\d+)\.\.(\d+|n)$")
 VALIDATOR_TIMEOUT = 120
 FEATURE_FOLDER_RE = re.compile(r"^product-delivery/features/(ftr-\d+)-[^/]+/")
@@ -66,6 +69,15 @@ SCRIPT_GATES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r"^The feature's decision in force carries"), ("feature-not-accepted",)),
     (re.compile(r"^No (?:blocking )?question is open\.$"), ("open-question",)),
     (re.compile(r"^No placeholder or template comment is left\.$"), ("placeholder", "template-comment")),
+    (re.compile(r"^At least one `accepted` adr exists\.$"), ("no-accepted-adr",)),
+    (re.compile(r"^`kind` is `decision` or `exception`, and `supersedes`"), ("adr-kind", "supersedes")),
+    (re.compile(r"^Porte sur, Empêche, Règle, Pourquoi, Depuis and Décidé par are present"), ("adr-fields",)),
+    (re.compile(r"^An `accepted` adr names this one in `supersedes`\.$"), ("superseded-by",)),
+    # no transition enters a repository's `active` (it starts there): check.py decides this line
+    (re.compile(r"^`id` is the file name and a `\[\[repositories\]\]` name"), ("repository-name",)),
+    (re.compile(r"^The name is no longer declared in"), ("repository-declared",)),
+    (re.compile(r"^Each state has an ID `st<n>` unique in the file"), ("screen-ids",)),
+    (re.compile(r"^Every journey that is not `retired` is named by a screen\.$"), ("journey-without-screen",)),
     (re.compile(r"every ticket in `depends_on` is"), ("depends-on",)),
     (re.compile(r"^Coverage: "), ("coverage",)),
     (re.compile(r"^At least one requirement names this feature"), ("no-requirement",)),
@@ -90,14 +102,10 @@ def shared_checks(art: vl.Artefact, kind: vl.ArtefactType, target: str) -> list[
     for line in art.conflict_lines:
         found.append(finding("conflict-marker", "git conflict marker: resolve the conflict first", line=line))
     if target not in ("retired", "dropped"):
-        text = vl.mask(art.text, comments=False, inline_code=True)
-        for number, line in enumerate(text.split("\n"), 1):
-            if "<!--" in line:
-                found.append(finding("template-comment", "a template comment is left: remove it", line=number))
-            for match in PLACEHOLDER_RE.finditer(re.sub(r"<!--.*?-->|<!--.*$|^.*-->", "", line)):
-                found.append(finding("placeholder", f"placeholder left: {match.group(0)}", line=number))
-            if TODO_RE.search(line):
-                found.append(finding("placeholder", "TBD or TODO left", line=number))
+        # inside an ADR block a placeholder is a finding on that ADR (check.py `adr-placeholder`), not a gate (G-121)
+        leftovers = vl.adr_placeholders(art.text)[1] if kind.name == "architecture" else vl.placeholders_of(art.text)
+        for number, rule, message in leftovers:
+            found.append(finding(rule, message, line=number))
     cap = SIZE_CAP.get(kind.name)
     lines = art.text.count("\n") + 1
     if cap and lines > cap:
@@ -140,10 +148,10 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
             if not vault.resolve(value):
                 found.append(finding("link-unresolved", f"{field}: {value} points to nothing"))
                 continue
-            owner = vault.find("architecture") if ident.startswith("adr-") else vault.find(ident)
-            if owner is not None and owner.type not in targets:
+            owner_type = vault.target_type(ident)
+            if owner_type is not None and owner_type not in targets:
                 found.append(
-                    finding("link-type", f"{field}: {value} is a {owner.type}, expected {' or '.join(targets)}")
+                    finding("link-type", f"{field}: {value} is a {owner_type}, expected {' or '.join(targets)}")
                 )
     if target in ("in-progress", "done"):
         for ref in art.frontmatter.get("depends_on") or []:
@@ -163,6 +171,7 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
         found += feature_tickets_findings(vault, art, target)
     if art.type == "requirement" and target == "active":
         found += activation_findings(vault, art)
+    found += folder_type_findings(vault, art, target)
     if art.type in TICKET_TYPES and target == "ready":
         found += unverified_findings(vault, art)
         found += acceptance_findings(vault, art)
@@ -170,7 +179,16 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
     leaves_blocked = art.type in TICKET_TYPES and target == "in-progress" and art.status == "blocked"
     if target in ("ready", "active") or leaves_blocked or (art.type == "feature" and target == "validated"):
         for q in questions:
-            if q.open and q.blocking:
+            if art.type in TICKET_TYPES and target == "ready" and q.open:
+                found.append(
+                    finding(
+                        "open-question",
+                        f"question {art.id}#{q.id} is open: answer or drop it before `ready`; "
+                        "a hypothesis the analyst keeps is a decision tagged `[hypothèse]`, not a question (D110)",
+                        line=q.line,
+                    )
+                )
+            elif q.open and q.blocking:
                 found.append(finding("open-question", f"blocking question {art.id}#{q.id} is open", line=q.line))
     if art.type in TICKET_TYPES and target == "blocked" and not any(q.open and q.blocking for q in questions):
         found.append(
@@ -182,6 +200,51 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
         for q in questions:
             if q.open:
                 found.append(finding("open-question", f"question {art.id}#{q.id} is open", line=q.line))
+    return found
+
+
+def folder_type_findings(vault: vl.Vault, art: vl.Artefact, target: str) -> list[dict[str, Any]]:
+    """The `[script]` gate lines of the types that came with the architecture and experience folders (D111)."""
+    found: list[dict[str, Any]] = []
+    if art.type == "adr" and target == "accepted":
+        problems = vl.adr_problems(art)
+        found += [finding("adr-kind", p) for p in problems if p.startswith("kind ")]
+        found += [finding("adr-fields", p) for p in problems if not p.startswith("kind ")]
+        old = art.frontmatter.get("supersedes")
+        if isinstance(old, str) and old:
+            target_adr = vault.find(old)
+            if target_adr is not None and (target_adr.type != "adr" or target_adr.status != "accepted"):
+                found.append(
+                    finding("supersedes", f"supersedes: {old} is {target_adr.status}, it must be an `accepted` adr")
+                )
+    if art.type == "adr" and target == "superseded" and art.id not in vault.adr_supersessions(accepted_only=True):
+        found.append(
+            finding("superseded-by", f"no adr names {art.id} in `supersedes`: accept the adr that replaces it")
+        )
+    if art.type == "architecture" and target == "active":
+        accepted = [a for a in vault.of_type("adr") if a.status == "accepted"]
+        if not accepted and not vault.legacy_adrs():
+            found.append(finding("no-accepted-adr", "no adr is `accepted`: write one and accept it"))
+    if art.type == "repository" and target == "retired":
+        if art.id in {r["name"] for r in vault.declared_repositories()}:
+            found.append(
+                finding("repository-declared", f"{art.id} is still declared in agf-method/config.toml: remove it first")
+            )
+    if art.type == "screen" and target == "active":
+        problems = vl.screen_problems(art)
+        problems += [p for p in vault.testids()[1] if art.id and art.id in p and p not in problems]
+        found += [finding("screen-ids", p) for p in problems]
+    if art.type == "experience" and target == "active" and (art.frontmatter.get("template_version") or 5) >= 5:
+        named = {
+            j
+            for screen in vault.of_type("screen")
+            for j in dict(vl.link_fields(vault.types["screen"], screen.frontmatter)).get("journeys", [])
+        }
+        found += [
+            finding("journey-without-screen", f"{j.id} is named by no screen: write the screen it lands on")
+            for j in sorted(vault.of_type("journey"), key=lambda a: a.id or "")
+            if j.status != "retired" and j.id not in named
+        ]
     return found
 
 
@@ -416,6 +479,18 @@ def reviewer_cited(art: vl.Artefact, line: str, french: str = "") -> bool:
     )
 
 
+def reviewer_verdict(architecture: vl.Artefact, adr: str) -> bool:
+    """True when the architecture holds a decision by the reviewer role that names the adr and accepts it (a text with « accept », never « refus »)."""
+    named = re.compile(rf"(?<![\w-]){re.escape(adr)}(?!\w)")
+    return any(
+        e.fields.get("Décidé par") == "reviewer"
+        and named.search(e.text)
+        and "accept" in e.text.lower()
+        and "refus" not in e.text.lower()
+        for e in vl.decisions_of(architecture.text)
+    )
+
+
 def confirmed_lines(
     art: vl.Artefact,
     to_confirm: list[str],
@@ -433,30 +508,42 @@ def confirmed_lines(
     if unknown:
         raise vl.VaultError(f"not a line to confirm: {unknown[0]}")
     if factory and by == "reviewer":
-        kind = vl.Vault(root).types.get(art.type or "") if root else None
-        given = [x for x in given if reviewer_cited(art, x, kind.gate_text_fr(status, x) if kind else "")]
+        vault = vl.Vault(root) if root else None
+        if art.type == "adr":
+            # an adr holds no decision: the reviewer's verdict on it is a decision of the architecture (D111)
+            architecture = vault.find("architecture") if vault else None
+            given = given if architecture is not None and reviewer_verdict(architecture, art.id or "") else []
+        else:
+            kind = vault.types.get(art.type or "") if vault else None
+            given = [x for x in given if reviewer_cited(art, x, kind.gate_text_fr(status, x) if kind else "")]
     return given, by
 
 
 def record_confirmations(root: Path, art_id: str, status: str, lines: list[str], by: str, feature: str = "") -> None:
-    """One French decision per transition listing the confirmed lines, through entries.py. The architecture keeps ADRs there, so it records none."""
+    """One French decision per transition listing the confirmed lines, through entries.py.
+
+    An adr holds no decision, so its decision is recorded on the architecture and names the adr; a repository has none, and records none.
+    """
     vault = vl.Vault(root)
     art = vault.find(art_id)
-    if not lines or art is None or art.type == "architecture":
+    if not lines or art is None or art.type == "repository":
         return
     kind = vault.types.get(art.type or "")
+    holder = vault.find("architecture") if art.type == "adr" else art
+    if holder is None:
+        return
     order = [text for _tag, text in kind.tagged_gates().get(status, [])] if kind else []
     ordered = sorted(lines, key=lambda x: order.index(x) if x in order else len(order))
     texts = [kind.gate_text_fr(status, x) if kind else x for x in ordered]
     data = {
-        "text": f"Passage au statut {status} confirmé"
+        "text": f"Passage {'de ' + art_id + ' ' if art.type == 'adr' else ''}au statut {status} confirmé"
         + (f" pour les stories de {feature}" if feature else "")
         + " : "
         + " ; ".join(texts),
         "reason": f"confirmé par {by}",
         "by": by,
     }
-    entries.add_decision(vault, art, data)
+    entries.add_decision(vault, holder, data)
 
 
 def follow_ups(vault: vl.Vault, art: vl.Artefact, target: str) -> list[dict[str, str]]:
@@ -477,6 +564,10 @@ def follow_ups(vault: vl.Vault, art: vl.Artefact, target: str) -> list[dict[str,
                     {"id": req.id or "", "set": "active", "why": "every acceptance criterion is cited by a done ticket"}
                 )
                 ups += replaced_follow_ups(vault, req)
+    if art.type == "adr" and target == "accepted":
+        old = art.frontmatter.get("supersedes")
+        if isinstance(old, str) and old:
+            ups += replaced_ups(vault, old, art.id or "")
     if art.type == "requirement" and target == "active":
         ups += replaced_follow_ups(vault, art)
     if art.type == "requirement" and target == "retired":
@@ -572,7 +663,19 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         current = vl.Vault(root).find(art.id or "") or art
         vl.write_text(art.path, set_status(current.text, args.status))
         result["written"] = True
+        if art.type == "adr" and args.status == "accepted":
+            result["superseded"] = supersede(vault, art)
     return result, 1 if errors else 0
+
+
+def supersede(vault: vl.Vault, new: vl.Artefact) -> list[str]:
+    """Accepting an adr sets the one it supersedes `superseded`, in the same call: only its `status` line is written (D111)."""
+    old = new.frontmatter.get("supersedes")
+    target = vault.find(old) if isinstance(old, str) and old else None
+    if target is None:
+        return []
+    vl.write_text(target.path, set_status(target.text, "superseded"))
+    return [target.id or ""]
 
 
 def run_stories(args: argparse.Namespace) -> tuple[dict[str, Any], int]:

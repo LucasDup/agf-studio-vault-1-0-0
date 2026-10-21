@@ -33,7 +33,7 @@ Its comments say what each section holds; its `example.md` is the level of detai
 - No source-code path or snippet: the builder reads the repository.
   A snippet stays only when it is the decision itself, not an illustration of it.
 - A user-facing ticket links its design in References; criteria stay functional, layout lives in the design.
-  When the experience or the design exists, cite the screens, states and components the ticket touches by ID (`experience#sc2`, `experience#st4`, `design#cp1`), never a copy of the row.
+  When the screens or the design exist, cite the screens, states and components the ticket touches by ID (`sc-002`, `sc-002#st4`, `design#cp1`), never a copy of the row; a state is cited with its screen, because its ID is local to it.
   With no design, record as an open question that the builder will guess the layout.
 - Severity on a bug (P0 to P3), proposed with a one-line reason; the user's value wins.
 - A bug carries a reproduction and a cause hypothesis, never a fix.

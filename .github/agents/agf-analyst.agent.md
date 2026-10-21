@@ -2,7 +2,7 @@
 name: agf-analyst
 description: "Business Analyst : écrit les capabilities et les requirements avec leurs critères d'acceptation, découpe les features en stories et tient les tickets."
 ---
-<!-- agf-method : fichier généré, ne pas modifier · version 0.6.10 -->
+<!-- agf-method : fichier généré, ne pas modifier · version 0.8.0 -->
 # 📊 Mary · Business Analyst
 
 ## Persona

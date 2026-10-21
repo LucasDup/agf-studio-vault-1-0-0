@@ -31,7 +31,7 @@ Un product owner lit le corps markdown d'un artefact en texte mis en forme, sans
 
 - contrat artifact (`artifact.yaml`) — corps markdown
 - `ck:7-securite#7-5-securite-frontend-typescript` (`43cd2ce`) — rendu d'un corps markdown sans HTML actif
-- `experience#sc4`, `design#cp9`
+- `sc-004`, `design#cp9`
 
 ## Décisions
 

@@ -1,0 +1,14 @@
+---
+id: agf-studio-back
+type: repository
+title: "agf-studio-back"
+status: active
+template_version: 1
+kind: "back end" # [hypothèse] Rôle lu : « back end »
+---
+
+# agf-studio-back · agf-studio-back
+
+## Contenu
+
+Le back end Spring Boot qui lit le vault et sert l'API HTTP décrite par `contracts/openapi.yaml` (`adr-058`) `[déclaré]` ; il a déjà ses routes de lecture des artefacts `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/`, `agf-studio-back:contracts/openapi.yaml`). Remote `https://github.com/sandbox/agf-studio-back.git`, branche `main` (`agf-method/config.toml`).

@@ -12,6 +12,8 @@ Commandes :
   next   [--feature <id> | --backlog]   les tickets `ready` dont chaque `depends_on` est `done` ou `in-progress` (jamais un ticket `blocked`, qui ne compte pas non plus comme démarré)
   status [--feature <id> | --backlog]   chaque ticket avec son statut, ce qu'il bloque, les comptes par statut et la plus longue chaîne
 
+`next` rend aussi `waiting_on_spikes` : chaque spike pas encore démarré (`draft`, `ready` ou `blocked`) dont dépend directement une story retenue, `{id, status, owner, blocks}` (`owner` est le `role` du spike, sinon le responsable de sa question bloquante ouverte, sinon `null` ; `blocks` liste les stories retenues), `[]` sans spike en attente.
+Chaque ticket rend `open_questions` : ses questions ouvertes, bloquantes ou non, `{id, blocking, owner, by}` (`by` est l'auteur de la question, `null` quand le champ manque), `[]` sans question ouverte.
 Une story rend aussi `role` et `repositories` tels qu'écrits, `null` quand le champ manque (le workflow s'arrête et demande), jamais un spike ni un bug.
 Sans option, les deux commandes portent sur tout le vault, backlog compris.
 Les tickets sont classés par dépendances, puis par identifiant.
@@ -84,7 +86,19 @@ def load_tickets(vault: vl.Vault) -> list[dict[str, Any]]:
             "feature": container,
             "file": art.rel,
             "after": [vl.parse_ref(str(d))[0] for d in depends],
+            "open_questions": [
+                {
+                    "id": q.id,
+                    "blocking": q.blocking,
+                    "owner": q.fields.get("Responsable", ""),
+                    "by": q.fields.get("Posée par") or None,
+                }
+                for q in vl.questions_of(art.text)
+                if q.open
+            ],
         }
+        if art.type == "spike":
+            row["role"] = art.frontmatter.get("role")
         if art.type == "story":
             role, repositories = art.frontmatter.get("role"), art.frontmatter.get("repositories")
             row["role"], row["repositories"] = role, repositories
@@ -219,6 +233,7 @@ def longest_remaining_chain(tree: dict[str, Any]) -> list[str]:
 def public(t: dict[str, Any], blocks: dict[str, list[str]] | None = None) -> dict[str, Any]:
     row = {k: t[k] for k in ("id", "type", "title", "status", "feature", "file")}
     row["depends_on"] = t["after"]
+    row["open_questions"] = t["open_questions"]
     if t["type"] == "story":
         row["role"], row["repositories"] = t["role"], t["repositories"]
     if blocks is not None:
@@ -235,10 +250,33 @@ def scoped_problems(tree: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def spikes_waited_on(tree: dict[str, Any], held_back: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The spikes not yet started (neither `in-progress` nor `done`, nor `dropped`) that a held-back story depends on,
+    each with its owner: the spike's `role`, else the owner of its open blocking question, else `null`."""
+    by_id = tree["by_id"]
+    waiting: dict[str, list[str]] = {}
+    for t in held_back:
+        if t["type"] != "story":
+            continue
+        for b in t["after"]:
+            if b in by_id and by_id[b]["type"] == "spike" and by_id[b]["status"] in ("draft", "ready", "blocked"):
+                waiting.setdefault(b, []).append(t["id"])
+    rows = []
+    for ident in sorted(waiting):
+        spike = by_id[ident]
+        owner = spike.get("role") or next(
+            (q["owner"] for q in spike["open_questions"] if q["blocking"] and q["owner"]), None
+        )
+        rows.append({"id": ident, "status": spike["status"], "owner": owner, "blocks": sorted(waiting[ident])})
+    return rows
+
+
 def cmd_next(tree: dict[str, Any]) -> dict[str, Any]:
+    groups = classify(tree)
     return {
         "scope": tree["scope"] or "vault",
-        **{k: [public(t) for t in v] for k, v in classify(tree).items()},
+        **{k: [public(t) for t in v] for k, v in groups.items()},
+        "waiting_on_spikes": spikes_waited_on(tree, groups["blocked"]),
         "problems": scoped_problems(tree),
     }
 

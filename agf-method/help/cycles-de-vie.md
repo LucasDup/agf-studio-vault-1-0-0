@@ -245,8 +245,8 @@ Aucune gate.
 ### Experience : active
 
 - Le format d'écran et le système d'interface sont énoncés, et chaque standard d'entreprise qui contraint le front est épinglé par `ck:<id>` et sa version, ou noté « non documenté ». (confirmée)
-- Chaque écran de l'architecture de l'information est atteint depuis quelque part, et chaque journey qui n'est pas `retired` aboutit à des écrans qu'elle liste. (confirmée)
-- Chaque écran liste les états qu'il peut afficher (vide, chargement, erreur, sans accès, et les autres qui s'appliquent), chacun avec son traitement. (confirmée)
+- Chaque écran de l'index est atteint depuis quelque part. (confirmée)
+- Chaque journey qui n'est pas `retired` est nommée par un écran. (script)
 - Chaque composant nommé a une règle de comportement ici et une description visuelle dans le design, ou est repris tel quel du système d'interface. (confirmée)
 - Le socle d'accessibilité nomme son niveau cible et les comportements qui l'atteignent. (confirmée)
 - Aucun texte à remplacer ni commentaire de template ne subsiste. (script)
@@ -270,11 +270,90 @@ Aucune gate.
 ### Architecture : active
 
 - Le paradigme est nommé et ses couches sont reliées à des emplacements dans le code (`<repository>:<chemin>`). (confirmée)
-- Il existe au moins une décision `adr-<nnn>`, et chacune porte `Binds`, `Prevents`, `Rule`, `Why` et `Since` (une exception porte aussi `Scope`, `Risk` et `Review by`). (confirmée)
+- Au moins un adr `accepted` existe. (script)
 - Chaque dimension structurelle dont l'architecture est responsable est décidée, reportée ou posée comme question ouverte, y compris l'enveloppe opérationnelle (déploiement et environnements, stratégie d'infrastructure ou de fournisseur, exploitation). (confirmée)
 - Chaque technologie nommée a une version vérifiée au moment de la rédaction. (confirmée)
 - Aucun texte à remplacer ni commentaire de template ne subsiste. (script)
-- La revue du reviewer a eu lieu : le contrôle mécanique, la grille de bonne architecture, l'angle de vérification (versions et adéquation contrôlées, non affirmées) et l'angle adversaire (deux unités respectant toutes les décisions qui se construisent pourtant de façon incompatible), avec le verdict donné en ligne. (confirmée)
+- La revue du reviewer a eu lieu : le contrôle mécanique, la grille de bonne architecture, l'angle de vérification (versions et adéquation contrôlées, non affirmées) et l'angle adversaire (deux unités respectant tous les adr `accepted` qui se construisent pourtant de façon incompatible), avec le verdict donné en ligne. (confirmée)
+
+## ADR
+
+Statuts : proposed, accepted, superseded.
+Statut initial : proposed.
+
+Passages permis :
+
+- proposed → accepted
+- accepted → superseded
+
+Gates par statut :
+
+### ADR : proposed
+
+Aucune gate.
+
+### ADR : accepted
+
+- `kind` vaut `decision` ou `exception`, et `supersedes` est vide ou nomme un adr `accepted`. (script)
+- Porte sur, Empêche, Règle, Pourquoi, Depuis et Décidé par sont présents et non vides ; une exception porte aussi Portée de l'exception, Risque et parades et À revoir avant le ; les dates sont au format `AAAA-MM-JJ`. (script)
+- Aucun texte à remplacer ni commentaire de template ne subsiste. (script)
+- La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. (confirmée)
+- La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne. (confirmée)
+
+### ADR : superseded
+
+- Un adr `accepted` nomme celui-ci dans `supersedes`. (script)
+
+## Repository
+
+Statuts : active, retired.
+Statut initial : active.
+
+Passages permis :
+
+- active → retired
+
+Gates par statut :
+
+### Repository : active
+
+- `id` est le nom du fichier et un nom `[[repositories]]` de `agf-method/config.toml`. (script)
+- Aucun texte à remplacer ni commentaire de template ne subsiste. (script)
+- Contenu dit en une ligne ce que le repository contient ; chaque chemin de contrat est de la forme `<repository>:<chemin>` et a été vérifié dans le repository quand il est accessible. (confirmée)
+
+### Repository : retired
+
+- Le nom n'est plus déclaré dans `agf-method/config.toml`. (script)
+- Aucune story qui n'est pas `done` ou `dropped` ne le liste. (confirmée)
+
+## Screen
+
+Statuts : draft, active, retired.
+Statut initial : draft.
+
+Passages permis :
+
+- draft → active
+- draft → retired
+- active → retired
+
+Gates par statut :
+
+### Screen : draft
+
+Aucune gate.
+
+### Screen : active
+
+- L'écran dit comment l'utilisateur y arrive (Accès depuis). (confirmée)
+- Chaque état que l'écran peut afficher (vide, chargement, erreur, sans accès, et les autres qui s'appliquent) est listé avec son traitement. (confirmée)
+- Chaque état a un identifiant `st<n>` unique dans le fichier, et chaque élément testable un `data-testid` en mots minuscules séparés par des tirets, unique dans tous les écrans. (script)
+- Aucun texte à remplacer ni commentaire de template ne subsiste. (script)
+- Aucune question ouverte bloquante ne subsiste. (confirmée)
+
+### Screen : retired
+
+- Aucune story qui n'est pas `done` ou `dropped` ne cite l'écran ni l'un de ses états. (confirmée)
 
 ## Feature
 
@@ -368,7 +447,7 @@ Aucune gate.
 - Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). (confirmée)
 - Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. (confirmée)
 - La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. (confirmée)
-- Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. (confirmée)
+- Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]` ; aucune question n'est ouverte ; chaque référence se résout. (confirmée)
 - La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`. (confirmée)
 
 ### Story : in-progress
@@ -477,7 +556,7 @@ Aucune gate.
 - La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. (confirmée)
 - Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. (confirmée)
 - Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire. (confirmée)
-- Aucune question bloquante n'est ouverte. (script)
+- Aucune question n'est ouverte. (script)
 
 ### Bug : in-progress
 

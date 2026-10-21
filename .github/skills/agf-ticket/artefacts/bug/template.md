@@ -62,7 +62,7 @@ Remove these comments when the bug is written.
 
 ## Questions ouvertes
 
-<!-- Optional: omit when empty. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An unconfirmed choice made while drafting is a question offered to the user; one that gates the start is blocking. Never settle a question by guessing. -->
+<!-- Optional: omit when empty. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An unconfirmed choice made while drafting is a question offered to the user; one that gates the start is blocking; a hypothesis the analyst keeps is a decision tagged `[hypothèse]`, not an open question, and `ready` refuses any open question. Never settle a question by guessing. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question>
   - Posée par : <rôle>

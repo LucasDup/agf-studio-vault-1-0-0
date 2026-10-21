@@ -45,7 +45,7 @@ when = "the requirement changes or supersedes an existing active requirement"
 
 [[artefact.links]]
 field = "adrs"
-targets = ["architecture"]                   # adr-<nnn> entries inside ARCHITECTURE.md
+targets = ["adr"]                            # an `adr` artefact (D111), one file per decision
 cardinality = "0..n"
 when = "an architecture decision (adr-<nnn>) constrains or explains how the requirement is met"
 

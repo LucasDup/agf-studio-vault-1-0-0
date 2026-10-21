@@ -56,10 +56,11 @@ After each step, append an entry to the session log.
 
 ### 2. Learn the architecture and the code
 
-Follow `{skill-root}/references/slice.md`, section "Learn the product first": read the architecture, then the code of every declared repository with Copilot's search and read tools, citing code as `<repo>:<path>`.
+Follow `{skill-root}/references/slice.md`, section "Learn the product first": read the architecture (the document, the `accepted` decisions of its `decisions/` folder, and the repositories through `links.py repositories`), then the code of every declared repository with Copilot's search and read tools, citing code as `<repo>:<path>`.
 Company standards that apply are read only through `agf-company-knowledge`, never from memory.
 Tell the user what you read and concluded and ask what is wrong or missing.
 Where the requirements contradict the code or the architecture, say so and offer to record it as an open question; never settle it silently.
+Read the state of each declared, non-readonly repository the feature changes, as `{skill-root}/references/slice.md` says ("Empty repositories"): a repository with no code to extend gets one set-up story first, `role: devops`, and every behaviour story of that repository depends on it.
 
 ### 3. Ask what decides the split
 
@@ -73,11 +74,15 @@ Follow `{skill-root}/references/slice.md`, section "Cut the feature".
 Draft the whole set, in build order, before writing any ticket.
 Then run the set check of `{skill-root}/references/validate.md` and the dependency rules of `{skill-root}/references/tree-rules.md` on the draft, fix what they find and present the draft with what the check changed and what it confirmed.
 Run them again whenever the user's changes add, remove, merge or reorder items.
-For each story, also give its role and the repositories it changes, read from the code of step 2 and the declared repositories (when exactly one non-readonly repository is declared and the user does not say otherwise, it is that one); never the acceptance repository, the one whose name ends with `-acceptance` (D106).
+For each story, also give its role and the repositories it changes, read from the code of step 2 and the declared repositories (when exactly one non-readonly repository is declared and the user does not say otherwise, it is that one); never the acceptance repository, the one `links.py repositories` returns with `kind: acceptance` (a declared name ending with `-acceptance` stands in for one version when no file says it, D106, D111).
 For each ticket, present its type and title, the requirements and criteria it cites, its prerequisites, what exists when it is done and how it will be verified.
 Name the tracer bullet, what can run in parallel and any deferred scope.
-Contract changes: read the feature's « Évolutions de contrat » table; for each row cut one story « appliquer l'évolution du contrat <nom> » in the repository that owns the contract (the owner column of its row in `## Contrats`), first in the feature and before the tracer bullet, and list it in the `depends_on` of every story that provides or consumes that contract; it cites the contract change as `{skill-root}/references/slice.md` says.
-Adjust with the user until they approve the set; past 8 tickets, offer to split the feature first.
+Spikes: give each spike an owner at the cut, as `{skill-root}/references/slice.md` says ("Spike owner"); a story of a validated feature may depend on a spike only when the spike's owner is named, and you tell the user which spikes block which stories and who owns each.
+Contract changes: read the feature's « Évolutions de contrat » table; for each row cut one story « appliquer l'évolution du contrat <nom> » in the repository that owns the contract (the owner column of its row in `## Contrats`), first in the feature after any set-up story and before the tracer bullet, and list it in the `depends_on` of every story that provides or consumes that contract; it cites the contract change as `{skill-root}/references/slice.md` says.
+Contract stories (one per row) and set-up stories (step 2) count apart from the cap of 8, which applies to behaviour stories; list them as such in the set shown to the user, in their own groups.
+The table has a `Story` column: once the stories are written (step 5), fill it with the story that applies each row, in one call to `agf-feature` (no voice change), which owns the table (the architect writes the rows through it, the breakdown adds the story id the same way); never edit the feature file by hand.
+A feature that is `ready` is never edited afterwards, so the column is filled at the cut, while the feature is `validated`.
+Adjust with the user until they approve the set; past 8 behaviour stories, offer to split the feature first.
 Scope change (D93): when the cut moves something into or out of the feature's scope, the feature stays `validated` and is never sent back to `draft`.
 Once the user approves it, record the change as one decision of the feature with `entries.py decision ftr-<nnn> --input -` (`{"text": "…", "reason": "…", "by": "analyste"}`, the text saying what moved in or out of scope and why), then invoke `agf-feature` to update the scope and the requirements it names, changing no status (no voice change).
 The acceptance verdict reviews this decision.
@@ -93,6 +98,7 @@ On approval, invoke the `agf-ticket` skill once per ticket, in build order, tell
 - not to ask the end-of-workflow question (step 7 asks it once).
 
 Record the cut as one decision of the feature (tracer bullet, sequencing, deferred scope) with `entries.py decision ftr-<nnn> --input -` and `{"text": "…", "reason": "…", "by": "analyste"}`.
+Then fill the `Story` column of « Évolutions de contrat » with the ids just written, as step 4 says.
 After writing, run `check.py --paths <files written>`; fix the errors and report the warnings.
 
 ### 6. Coverage check
@@ -123,15 +129,15 @@ Headless mode starts only on the caller's explicit flag, never from the wording 
 1. Activation 1 to 4: `resolve.py --skill agf-breakdown`, the session log (`memlog.py init --session <ftr-nnn> --input -` with `{"fields": {"topic": "Découpage"}}`, `memlog.py append --session <name> --input -`), the conventions and glossary, and `config.toml`.
 2. Read the persona section of `.github/agents/agf-analyst.agent.md` for its principles, without changing voice.
 3. Step 1: resolve the feature with `links.py resolve <ftr-nnn>`, read it and its requirements with `links.py requirements --feature <ftr-nnn>` (a requirement's file is opened only to read its criteria in full), and the tickets already in its folder (refine them, never duplicate).
-4. Step 2: learn the architecture and the code, as `{skill-root}/references/slice.md` says, with company standards only through `agf-company-knowledge`.
-5. Step 3 and 4: take the answers that decide the split from the requirements and the code (tag `[hypothèse]`), draft the whole set in build order, and run the set check of `references/validate.md` and the rules of `references/tree-rules.md` on it until they pass.
-6. Step 5: invoke `agf-ticket` once per ticket in build order, prerequisites first, giving each story its `role` and `repositories` (never the acceptance repository; inferred from the feature's scope, the code and the declared repositories, a guess tagged `[hypothèse]`, and an open question on the story when a slice's repository cannot be inferred), with the instruction to leave a story `draft` (Accept sets it `ready`) and to set a spike or a bug `ready` once its checklist passes (a ticket citing an unverified requirement stays `draft`) and not to ask the feedback question; record the cut as one decision with `entries.py decision ftr-<nnn> --input -` and `{"text": "…", "reason": "…", "by": "exécution headless"}`; then `check.py --paths <files written>`.
+4. Step 2: learn the architecture and the code, as `{skill-root}/references/slice.md` says, with company standards only through `agf-company-knowledge`; cut the set-up story of each empty repository first, and when the clone is absent put an open question on the first story of that repository instead of guessing.
+5. Step 3 and 4: take the answers that decide the split from the requirements and the code (tag `[hypothèse]`), draft the whole set in build order, and run the set check of `references/validate.md` and the rules of `references/tree-rules.md` on it until they pass; give each spike an owner (the blocking question's `Responsable`), and record in the cut decision which stories depend on which spike and who owns it, a story depending on a spike with no named owner being left without that dependency and an open question.
+6. Step 5: invoke `agf-ticket` once per ticket in build order, prerequisites first, giving each story its `role` and `repositories` (never the acceptance repository; inferred from the feature's scope, the code and the declared repositories, a guess tagged `[hypothèse]`, and an open question on the story when a slice's repository cannot be inferred), with the instruction to leave a story `draft` (Accept sets it `ready`) and to set a spike or a bug `ready` once its checklist passes (a ticket citing an unverified requirement stays `draft`) and not to ask the feedback question; record the cut as one decision with `entries.py decision ftr-<nnn> --input -` and `{"text": "…", "reason": "…", "by": "exécution headless"}`; then fill the `Story` column of « Évolutions de contrat » through `agf-feature` with the ids written, then `check.py --paths <files written>`.
 7. Step 6: the coverage check `transition.py set <ftr-nnn> ready --check-only`, ignoring `feature-not-accepted`; for each uncovered criterion cut or cite a story through `agf-ticket` and run it again; a gap that cannot be closed is recorded as a decision with its reason.
 8. Step 7: the promotion audit, the `captured` event, `tickets.py status --feature <ftr-nnn>` for the result, and the outcome event `logs.py event --input -`; skip the end-of-workflow feedback question.
 
 **Stop as `blocked`** when the request names no feature, or the feature is not `validated`: a feature that is not `validated` is cut into nothing, so write nothing and give the feature and its status as the `reason`.
 
-**Where a user would be asked**: every question of step 3 (answer from the feature, the requirements and the code, tag `[hypothèse]`; an unknown that must be settled before building becomes an open question on the tickets it affects, or a spike when the sources call for one); the approval of the set (the check passing is the approval); past 8 tickets (do not split the feature, record an open question and go on).
+**Where a user would be asked**: every question of step 3 (answer from the feature, the requirements and the code, tag `[hypothèse]`; an unknown that must be settled before building becomes an open question on the tickets it affects, or a spike when the sources call for one); the approval of the set (the check passing is the approval); past 8 behaviour stories, contract and set-up stories not counted (do not split the feature, record an open question and go on).
 
 **Manual gates**: none; the run never changes the feature's status (the workflow's `transition.py` calls do, after the headless Accept of `agf-feature` has recorded its verdict); a coverage gap left open goes to `blockers`.
 

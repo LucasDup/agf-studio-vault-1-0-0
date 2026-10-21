@@ -1,0 +1,52 @@
+[artefact]
+type = "screen"
+trigram = "sc"
+owner = "ux-designer"
+skill = "agf-ux"
+path = "product-knowledge/experience/screens/sc-<nnn>-<slug>.md"
+template_version = 1
+statuses = ["draft", "active", "retired"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["active", "retired"]
+active = ["retired"]
+retired = []
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "journeys", "prototype"]
+
+[artefact.fields.prototype]
+shape = "null, or a string: a URL, or `<repo>:<path>` of an export"
+description = "Where the prototype of the screen lives (a Lovable link or export, later). No script reads it in 0.8.0; the field exists so adding it later needs no template change."
+
+# The screens store `journeys`, the one stored link of the experience side (D111, D85 revisited): the experience and the design stay linked to and never link out.
+[[artefact.links]]
+field = "journeys"
+targets = ["journey"]
+cardinality = "0..n"
+when = "the journeys that pass through this screen; a screen no journey reaches is reported, not refused"
+
+[artefact.gates]
+active = [
+  "[review] The screen says how the user gets to it (Accès depuis).",
+  "[review] Every state the screen can show (empty, loading, error, no access, and the others that apply) is listed with its treatment.",
+  "[script] Each state has an ID `st<n>` unique in the file, and each testable element a `data-testid` in lowercase words separated by dashes, unique in all the screens.",
+  "[script] No placeholder or template comment is left.",
+  "[review] No blocking open question remains.",
+]
+retired = [
+  "[review] No story that is not `done` or `dropped` cites the screen or one of its states.",
+]
+
+[artefact.gates_fr]
+active = [
+  "L'écran dit comment l'utilisateur y arrive (Accès depuis).",
+  "Chaque état que l'écran peut afficher (vide, chargement, erreur, sans accès, et les autres qui s'appliquent) est listé avec son traitement.",
+  "Chaque état a un identifiant `st<n>` unique dans le fichier, et chaque élément testable un `data-testid` en mots minuscules séparés par des tirets, unique dans tous les écrans.",
+  "Aucun texte à remplacer ni commentaire de template ne subsiste.",
+  "Aucune question ouverte bloquante ne subsiste.",
+]
+retired = [
+  "Aucune story qui n'est pas `done` ou `dropped` ne cite l'écran ni l'un de ses états.",
+]

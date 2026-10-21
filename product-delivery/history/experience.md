@@ -37,7 +37,7 @@ Origine : experience · dropped
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
-  - Raison : Les écrans Mes projets, Détail d'un projet en administration, Journal système et Guide du rôle sont ceux des rôles de l'ancienne direction ; ils ne font plus partie d'agf-studio (prd#d2) et les journeys jrn-001 à jrn-006 sont retired. Les quatre journeys d'agf-studio (jrn-007 à jrn-010) atteignent les écrans sc1 à sc9.
+  - Raison : Les écrans Mes projets, Détail d'un projet en administration, Journal système et Guide du rôle sont ceux des rôles de l'ancienne direction ; ils ne font plus partie d'agf-studio (prd#d2) et les journeys jrn-001 à jrn-006 sont retired. Les quatre journeys d'agf-studio (jrn-007 à jrn-010) atteignent les écrans sc-001 à sc-009.
 
 Origine : experience · dropped
 - **q3** · 2026-10-20 · dropped · L'équipe confirme-t-elle WCAG 2.1 niveau AA et RGAA 4 comme niveau d'accessibilité visé ? Seule la spécification UX (2026-05-10) le pose ; les contraintes d'entreprise ne disent rien de l'accessibilité (non documenté) et aucun audit par un tiers n'a eu lieu. Une fois confirmé, ce niveau est à enregistrer comme décision.
@@ -79,7 +79,7 @@ Origine : experience · dropped
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
-  - Raison : La table des matières et la disposition en trois zones venaient de la spécification UX de BMAD-IHM et du shell de l'artefact du code hérité ; la page d'un artefact d'agf-studio se compose de sc4 et de son panneau latéral sc5, sans table des matières demandée par une source.
+  - Raison : La table des matières et la disposition en trois zones venaient de la spécification UX de BMAD-IHM et du shell de l'artefact du code hérité ; la page d'un artefact d'agf-studio se compose de sc-004 et de son panneau latéral sc-005, sans table des matières demandée par une source.
 
 Origine : experience · dropped
 - **q9** · 2026-10-20 · dropped · Le bloc « Changements appliqués » du Cockpit forensique affiche « Aucun changement à afficher pour le moment (Epic 5) » : ce texte provisoire, qui cite un epic du suivi de livraison, est visible de l'Auditeur alors que le suivi de livraison marque l'epic terminé (bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.html). Le bloc doit-il lister les demandes de modification terminées, comme la spécification UX le prévoit, ou être retiré ?
@@ -93,7 +93,7 @@ Origine : experience · dropped
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
-  - Raison : La seule balise data-testid du code hérité, export-forensic-button, est celle de l'export forensique, retiré d'agf-studio ; les identifiants de test d'agf-studio sont écrits dans le tableau « Identifiants de test » pour ses écrans sc1 à sc9.
+  - Raison : La seule balise data-testid du code hérité, export-forensic-button, est celle de l'export forensique, retiré d'agf-studio ; les identifiants de test d'agf-studio sont écrits dans le tableau « Identifiants de test » pour ses écrans sc-001 à sc-009.
 
 Origine : experience · dropped
 - **q11** · 2026-10-20 · dropped · Plusieurs libellés de l'interface s'écartent du product glossary ou de la spécification UX : « Administrateur » (pastille de rôle) pour Admin, « Ségrégation des Devoirs » pour séparation des tâches, « four-eyes » pour validation à quatre yeux, « Changements en cours » et le titre anglais d'une demande de modification pour demande de modification, et des boutons « OK », « Confirmer » et « Soumettre » que la spécification proscrit au profit de l'action précise. Le message de succès de l'approbation n'a pas non plus la forme de la spécification (« entrée tracée journal » au lieu de « dans le journal »). Quels libellés l'équipe veut-elle retenir ?
@@ -131,18 +131,18 @@ Origine : experience · answered
   - Texte de la réponse : Les statuts de l'aperçu du vault sont regroupés comme dans req-030 : en cours = in-progress, exploring, ready, validated ; prévu = draft, proposed, new ; en vigueur = active, done. C'est une [hypothèse] que le product owner confirme ; les autres statuts sont comptés par statut sans groupe.
 
 Origine : experience · corrected
-- **q23** · 2026-10-20 · open · Quelle alternative en texte pour les graphes local et global (liste des voisins, résumé lu par le lecteur d'écran, parcours au clavier de nœud en nœud) ? L'experience pose les listes de liens de sc5 comme version en texte du graphe local [hypothèse] ; le graphe global, de plus de cent nœuds, n'a pas de version en texte, hors la liste des artefacts de sc3.
+- **q23** · 2026-10-20 · open · Quelle alternative en texte pour les graphes local et global (liste des voisins, résumé lu par le lecteur d'écran, parcours au clavier de nœud en nœud) ? L'experience pose les listes de liens de sc-005 comme version en texte du graphe local [hypothèse] ; le graphe global, de plus de cent nœuds, n'a pas de version en texte, hors la liste des artefacts de sc-003.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
 
 Origine : experience · answered
-- **q24** · 2026-10-20 · answered · Où et comment s'ouvre la discussion avec le super agent (panneau à côté de l'artefact, ouverture et fermeture, conversation gardée d'un artefact à l'autre) ? req-029 la pose à côté de l'artefact sans plus ; elle est pour plus tard et aucune journey ne l'atteint, si bien que sc10 n'a ni état ni identifiant de test.
+- **q24** · 2026-10-20 · answered · Où et comment s'ouvre la discussion avec le super agent (panneau à côté de l'artefact, ouverture et fermeture, conversation gardée d'un artefact à l'autre) ? req-029 la pose à côté de l'artefact sans plus ; elle est pour plus tard et aucune journey ne l'atteint, si bien que sc-010 n'a ni état ni identifiant de test.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
   - Réponse : experience#d3
-  - Texte de la réponse : L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
+  - Texte de la réponse : L'experience passe à la plateforme : sc-001 devient le choix de l'espace, sc-009 montre les seuls repositories liés avec leur rôle, sc-010 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc-011), setup guidé (sc-012), administration de l'espace (sc-013), relecture des changements (sc-014), progression (sc-015, sur l'accueil et dans la navigation), mes conversations (sc-016) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
 
 Origine : experience · answered
 - **q21** · 2026-10-20 · answered · Un écran d'agf-studio a-t-il une action principale, donc un bouton principal en sun ? Le design system veut un seul bouton principal par vue et agf-studio est une vue en lecture : aucun écran décrit ici n'en porte, et les ouvertures de page passent par des lignes et des liens.
@@ -150,7 +150,7 @@ Origine : experience · answered
   - Responsable : UX Designer
   - Bloquante : non
   - Réponse : experience#d3
-  - Texte de la réponse : L'experience passe à la plateforme : sc1 devient le choix de l'espace, sc9 montre les seuls repositories liés avec leur rôle, sc10 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc11), setup guidé (sc12), administration de l'espace (sc13), relecture des changements (sc14), progression (sc15, sur l'accueil et dans la navigation), mes conversations (sc16) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
+  - Texte de la réponse : L'experience passe à la plateforme : sc-001 devient le choix de l'espace, sc-009 montre les seuls repositories liés avec leur rôle, sc-010 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc-011), setup guidé (sc-012), administration de l'espace (sc-013), relecture des changements (sc-014), progression (sc-015, sur l'accueil et dans la navigation), mes conversations (sc-016) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
 
 Origine : experience · answered
 - **q25** · 2026-10-20 · answered · Quels navigateurs et quelle largeur minimale d'écran agf-studio prend-il en charge, et que voit-on en dessous ? Aucune source d'agf-studio ne le dit : « poste de travail » vient du brief de cette réécriture et de l'ancienne direction [hypothèse], et les contraintes d'entreprise ne le couvrent pas (non documenté).
@@ -182,7 +182,7 @@ Origine : experience · answered
   - Responsable : UX Designer
   - Bloquante : non
   - Réponse : experience#d10
-  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : un ID d'une ligne de lien (sc5) et le tag de type de la page d'un artefact (sc4) ne s'ouvrent pas, ce sont du texte sans lien ni action ; seul le titre d'une ligne de la liste (sc3) ouvre la page de l'artefact `[observé]` (agf-studio-front:src/app/artifacts/artifact-links.component.html ; agf-studio-front:src/app/artifacts/artifact-page.component.html ; agf-studio-front:src/app/artifacts/artifact-list.component.html)
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : un ID d'une ligne de lien (sc-005) et le tag de type de la page d'un artefact (sc-004) ne s'ouvrent pas, ce sont du texte sans lien ni action ; seul le titre d'une ligne de la liste (sc-003) ouvre la page de l'artefact `[observé]` (agf-studio-front:src/app/artifacts/artifact-links.component.html ; agf-studio-front:src/app/artifacts/artifact-page.component.html ; agf-studio-front:src/app/artifacts/artifact-list.component.html)
 
 Origine : experience · answered
 - **q27** · 2026-10-20 · answered · Comment l'utilisateur choisit-il un statut dans l'aperçu du vault pour en lister les artefacts (req-030#ac2) : un clic sur le compte d'un statut, une liste de choix, ou autre ? req-030 dit qu'il choisit un statut sans le geste ; le design system n'a ni liste de choix ni filtre (design#q15), et cp15 ne fixe pas l'état du contrôle [hypothèse].
@@ -198,4 +198,4 @@ Origine : experience · answered
   - Responsable : UX Designer
   - Bloquante : non
   - Réponse : experience#d12
-  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc9 n'est pas construit (`experience#q29`)
+  - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc-009 n'est pas construit (`experience#q29`)

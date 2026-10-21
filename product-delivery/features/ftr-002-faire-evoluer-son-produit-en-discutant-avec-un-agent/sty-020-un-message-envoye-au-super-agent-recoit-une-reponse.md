@@ -51,7 +51,7 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - adr-053 — le profil local, sans connexion
 - contrat conversations (`conversations.yaml`) — création d'une conversation et envoi d'un message
 - contrat conversation-stream (`conversations.yaml`) — flux des événements
-- `experience#sc10`
+- `sc-010`
 - spk-001 — le harnais prouvé
 
 ## Questions ouvertes

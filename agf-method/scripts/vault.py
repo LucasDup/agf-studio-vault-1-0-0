@@ -27,12 +27,15 @@ sys.dont_write_bytecode = True
 VAULT_FOLDERS = ("product-knowledge", "product-delivery")
 HISTORY_FOLDER = "product-delivery/history"
 INBOX_FOLDER = "inbox"
+ARCHITECTURE_DOCUMENTS = (
+    "product-knowledge/architecture/documents"  # free documents: not artefacts, no ID, no frontmatter (D111)
+)
 DECISIONS_HEADING = "Décisions"
 QUESTIONS_HEADING = "Questions ouvertes"
 QUESTION_STATES = ("open", "answered", "dropped", "moved")
 SLUG_AROUND = 50
 
-NUMBERED = r"(?:opp|kpi|req|jrn|ftr|sty|spk|bug|adr)-\d{3,}"
+NUMBERED = r"(?:opp|kpi|req|jrn|ftr|sty|spk|bug|adr|sc)-\d{3,}"
 CAPABILITY = r"cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 ENTRY = r"(?:d|q|ac|sc|st|cp|s)\d+"
 LINK_RE = re.compile(
@@ -329,6 +332,44 @@ def find_section(lines: list[str], heading: str) -> tuple[int, int] | None:
     return (start, len(lines)) if start is not None else None
 
 
+def table_cell(cell: str) -> str:
+    """A table cell without its spaces and without one pair of backticks wrapping all of it."""
+    cell = cell.strip()
+    if len(cell) >= 2 and cell[0] == cell[-1] == "`":
+        cell = cell[1:-1].strip()
+    return cell
+
+
+def table_rows(text: str, heading: str) -> list[tuple[int, list[str]]]:
+    """(1-based line, cells) of each data row of the first table in the `## heading` section."""
+    lines = mask(text).split("\n")
+    section = find_section(lines, heading)
+    if section is None:
+        return []
+    rows = []
+    for i in range(section[0] + 1, section[1]):
+        line = lines[i].strip()
+        if not line.startswith("|"):
+            continue
+        cells = [table_cell(c) for c in line.strip("|").split("|")]
+        if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+            continue
+        rows.append((i + 1, cells))
+    return rows[1:]  # the first row is the header
+
+
+def contracts_of(text: str) -> list[dict[str, Any]]:
+    """The rows of a feature's « Évolutions de contrat » table, in order: `{line, contract, file, nature, story}`.
+
+    `story` is empty for a row with no `Story` cell (a table written before the column existed) or an empty one.
+    """
+    return [
+        {"line": line, "contract": c[0], "file": c[1], "nature": c[2], "story": c[3] if len(c) > 3 else ""}
+        for line, c in table_rows(text, "Évolutions de contrat")
+        if len(c) >= 3
+    ]
+
+
 TESTID_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 
@@ -427,6 +468,7 @@ class Adr:
     title: str
     fields: dict[str, str]
     line: int  # 1-based line of the heading
+    end: int = 0  # 1-based line after the block's last line
 
 
 def adrs_of(text: str) -> list[Adr]:
@@ -437,13 +479,151 @@ def adrs_of(text: str) -> list[Adr]:
     found: list[Adr] = []
     for i in range(section[0] + 1, section[1]):
         heading = ADR_HEADING_RE.match(lines[i])
+        if heading or lines[i].startswith("### "):
+            if found and not found[-1].end:
+                found[-1].end = i + 1
         if heading:
             found.append(Adr(heading.group(1), heading.group(2).strip(), {}, i + 1))
-        elif found:
+        elif found and not found[-1].end:
             sub = ADR_FIELD_RE.match(lines[i])
             if sub:
                 found[-1].fields[sub.group(1)] = sub.group(2).strip()
+    if found and not found[-1].end:
+        found[-1].end = section[1] + 1
     return found
+
+
+def adr_replacements(text: str) -> dict[str, str]:
+    """Each replaced ADR of an architecture, mapped to the ADR that replaces it: read from the `Remplace` lines, never stored."""
+    replaced: dict[str, str] = {}
+    for adr in adrs_of(text):
+        for old in re.findall(r"adr-\d{3,}", adr.fields.get("Remplace", "")):
+            replaced.setdefault(old, adr.id)
+    return replaced
+
+
+PLACEHOLDER_RE = re.compile(r"<[A-Za-zÀ-ÿ…][^<>\n]{0,80}>|<…>")
+TODO_RE = re.compile(r"\b(?:TBD|TODO)\b")
+
+
+def placeholders_of(text: str) -> list[tuple[int, str, str]]:
+    """Each template leftover of a document as (1-based line, rule, message): `placeholder` (`<x>`, TBD, TODO) or `template-comment`.
+
+    The one reading of « No placeholder or template comment is left »: `transition.py` gates on it, `check.py` reports the leftovers inside ADR blocks.
+    """
+    found: list[tuple[int, str, str]] = []
+    for number, line in enumerate(mask(text, comments=False, inline_code=True).split("\n"), 1):
+        if "<!--" in line:
+            found.append((number, "template-comment", "a template comment is left: remove it"))
+        for match in PLACEHOLDER_RE.finditer(re.sub(r"<!--.*?-->|<!--.*$|^.*-->", "", line)):
+            found.append((number, "placeholder", f"placeholder left: {match.group(0)}"))
+        if TODO_RE.search(line):
+            found.append((number, "placeholder", "TBD or TODO left"))
+    return found
+
+
+def adr_placeholders(text: str) -> tuple[list[tuple[Adr, int, str]], list[tuple[int, str, str]]]:
+    """The placeholders of an architecture, split in two: those inside an ADR block as (ADR, line, message), and the others as `placeholders_of` gives them (template comments stay with the others, wherever they are)."""
+    blocks = adrs_of(text)
+    inside: list[tuple[Adr, int, str]] = []
+    outside: list[tuple[int, str, str]] = []
+    for number, rule, message in placeholders_of(text):
+        adr = next((a for a in blocks if a.line <= number < a.end), None)
+        if adr is not None and rule == "placeholder":
+            inside.append((adr, number, message))
+        else:
+            outside.append((number, rule, message))
+    return inside, outside
+
+
+# --- The three folder types: adr, screen, repository (D111) -------------------------------------------------------------
+# An adr, a screen and a repository are artefacts like the others. The readers above (`adrs_of`, `adr_replacements`,
+# `adr_placeholders`, `testids_of`) read the one-file layout of template version 4 and are kept only until check.py,
+# links.py and the migration stop needing them (brief 83, brief 84).
+
+ADR_SECTIONS = ("Porte sur", "Empêche", "Règle", "Pourquoi", "Depuis", "Décidé par")
+ADR_EXCEPTION_SECTIONS = ("Portée de l'exception", "Risque et parades", "À revoir avant le")
+ADR_DATE_SECTIONS = ("Depuis", "À revoir avant le")
+ADR_KINDS = ("decision", "exception")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+STATE_ID_RE = re.compile(r"^st\d+$")
+REPOSITORY_NAME_RE = re.compile(r"^[a-z0-9]+(?:[-_.][a-z0-9]+)*$")
+
+
+def sections_of(body: str) -> dict[str, str]:
+    """The `## heading` sections of a body, each as its text with comments and fenced code removed, blank lines dropped."""
+    found: dict[str, list[str]] = {}
+    current: list[str] | None = None
+    for line in mask(body).split("\n"):
+        if line.startswith("## "):
+            current = found.setdefault(line[3:].strip(), [])
+        elif current is not None and line.strip():
+            current.append(line.strip())
+    return {name: "\n".join(lines) for name, lines in found.items()}
+
+
+def adr_problems(art: Artefact) -> list[str]:
+    """What stops an adr from being `accepted`, besides placeholders: its kind, the sections its kind needs and the dates in them."""
+    problems: list[str] = []
+    kind = art.frontmatter.get("kind")
+    if kind not in ADR_KINDS:
+        problems.append(f"kind is {kind!r}: it must be `decision` or `exception`")
+    sections = sections_of(art.body)
+    for name in ADR_SECTIONS + (ADR_EXCEPTION_SECTIONS if kind == "exception" else ()):
+        if not sections.get(name):
+            problems.append(f"section « {name} » is missing or empty")
+    for name in ADR_DATE_SECTIONS:
+        value = sections.get(name)
+        if value and not DATE_RE.match(value):
+            problems.append(f"section « {name} » is not a date AAAA-MM-JJ: {value}")
+    return problems
+
+
+def _table(art: Artefact, heading: str) -> list[list[str]]:
+    return [cells for _line, cells in table_rows(art.body, heading)]
+
+
+def screen_states(art: Artefact) -> list[dict[str, str]]:
+    """The rows of a screen's `## États` table, in order: `{id, state, treatment}`."""
+    return [{"id": c[0], "state": c[1], "treatment": c[2]} for c in _table(art, "États") if len(c) >= 3]
+
+
+def screen_testids(art: Artefact) -> list[dict[str, str]]:
+    """The rows of a screen's `## Éléments et identifiants de test` table, in order: `{screen, element, testid}`."""
+    return [
+        {"screen": art.id or "", "element": c[0], "testid": c[1]}
+        for c in _table(art, "Éléments et identifiants de test")
+        if len(c) >= 2
+    ]
+
+
+def screen_problems(art: Artefact) -> list[str]:
+    """What is wrong in one screen file: a state ID that is not `st<n>` or is used twice, a test ID that is not lowercase words and dashes or is used twice."""
+    problems: list[str] = []
+    seen: set[str] = set()
+    for row in screen_states(art):
+        if not STATE_ID_RE.match(row["id"]):
+            problems.append(f"{art.id}: state ID {row['id']!r} is not `st<n>`")
+        if row["id"] in seen:
+            problems.append(f"{art.id}: state ID {row['id']} is used twice")
+        seen.add(row["id"])
+    seen = set()
+    for row in screen_testids(art):
+        if not TESTID_RE.fullmatch(row["testid"]):
+            problems.append(f"{row['testid']}: not lowercase words separated by dashes")
+        if row["testid"] in seen:
+            problems.append(f"{row['testid']}: used twice in {art.id}")
+        seen.add(row["testid"])
+    return problems
+
+
+def declared_repositories(root: Path) -> list[dict[str, Any]]:
+    """The `[[repositories]]` of `agf-method/config.toml` as they are written, `[]` when the file or the key is missing."""
+    try:
+        config = tomllib.loads((root / "agf-method" / "config.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return []
+    return [r for r in config.get("repositories", []) if isinstance(r, dict) and isinstance(r.get("name"), str)]
 
 
 # --- Artefact types and artefacts -------------------------------------------------------------------------------------
@@ -464,8 +644,17 @@ class ArtefactType:
         return self.folder.parent.parent
 
     @property
+    def id_rule(self) -> str:
+        """`numbered` (`<trigram>-<nnn>`), `declared-name` (a repository: the ID is its declared name) or `living` (no ID)."""
+        return str(self.definition.get("id_rule") or ("numbered" if self.trigram else "living"))
+
+    @property
     def living(self) -> bool:
-        return not self.trigram
+        return self.id_rule == "living"
+
+    @property
+    def declared_name(self) -> bool:
+        return self.id_rule == "declared-name"
 
     @property
     def statuses(self) -> list[str]:
@@ -621,6 +810,11 @@ def in_inbox(root: Path, path: Path) -> bool:
     return (root / INBOX_FOLDER) in path.parents
 
 
+def in_documents(root: Path, path: Path) -> bool:
+    """The free documents of the architecture are not artefacts: no ID, no frontmatter, no check reads them (D111)."""
+    return (root / ARCHITECTURE_DOCUMENTS) in path.parents
+
+
 def history_path(root: Path, name: str) -> Path:
     return root / HISTORY_FOLDER / f"{name}.md"
 
@@ -679,7 +873,12 @@ def artefact_files(vault: Path) -> list[Path]:
         if base.is_dir():
             files.extend(
                 sorted(
-                    p for p in base.rglob("*.md") if p.is_file() and not in_history(vault, p) and not in_inbox(vault, p)
+                    p
+                    for p in base.rglob("*.md")
+                    if p.is_file()
+                    and not in_history(vault, p)
+                    and not in_inbox(vault, p)
+                    and not in_documents(vault, p)
                 )
             )
     return files
@@ -708,7 +907,54 @@ class Vault:
         for kind in self.types.values():
             if kind.trigram == trigram or (kind.living and kind.name == ident):
                 return kind
-        return None
+        found = self.find(ident)  # a repository, whose ID is its declared name
+        return self.types.get(found.type or "") if found else None
+
+    def target_type(self, ident: str) -> str | None:
+        """The type name of what an ID points to: the artefact's own, or `adr` for a block of a one-file architecture."""
+        found = self.find(ident)
+        if found is not None:
+            return found.type
+        return "adr" if self.legacy_adr(ident) else None
+
+    def legacy_adr(self, ident: str) -> bool:
+        """An `adr-<nnn>` that lives as a block of a one-file ARCHITECTURE.md (template version 4): read until the migration moves it to its own file."""
+        return ident.startswith("adr-") and any(a.id == ident for a in self.legacy_adrs())
+
+    def legacy_adrs(self) -> list[Adr]:
+        """The `### adr-<nnn>` blocks of a one-file ARCHITECTURE.md (template version 4); empty once the migration has given each its own file."""
+        architecture = self.find("architecture")
+        return adrs_of(architecture.text) if architecture else []
+
+    def adr_supersessions(self, *, accepted_only: bool = False) -> dict[str, str]:
+        """Each adr that another adr supersedes, mapped to the one that supersedes it: read from the `supersedes` field, never stored on the old one."""
+        found: dict[str, str] = {}
+        for art in self.of_type("adr"):
+            if accepted_only and art.status != "accepted":
+                continue
+            old = art.frontmatter.get("supersedes")
+            if art.id and isinstance(old, str) and old:
+                found.setdefault(old, art.id)
+        return found
+
+    def testids(self) -> tuple[list[dict[str, str]], list[str]]:
+        """Every test ID of every screen, in screen order, and the problems found in them (one screen's, or an ID used by two screens)."""
+        items: list[dict[str, str]] = []
+        problems: list[str] = []
+        owner: dict[str, str] = {}
+        for screen in sorted(self.of_type("screen"), key=lambda a: a.id or ""):
+            if screen.error:
+                continue
+            problems += screen_problems(screen)
+            for row in screen_testids(screen):
+                items.append(row)
+                first = owner.setdefault(row["testid"], row["screen"])
+                if first != row["screen"]:
+                    problems.append(f"{row['testid']}: used by {first} and {row['screen']}")
+        return items, problems
+
+    def declared_repositories(self) -> list[dict[str, Any]]:
+        return declared_repositories(self.root)
 
     def highest(self, type_name: str) -> int:
         """The highest number issued for a type: files are never deleted, so it is the highest ever issued."""
@@ -738,12 +984,9 @@ class Vault:
     def resolve(self, ref: str) -> bool:
         """Does a link (`req-014`, `ftr-002#d3`, `req-014#ac2`, `adr-003`, `prd#d1`) point to something?"""
         ident, entry = parse_ref(ref)
-        if ident.startswith("adr-"):
-            architecture = self.find("architecture")
-            return bool(architecture and any(a.id == ident for a in adrs_of(architecture.text)) and entry is None)
         target = self.find(ident)
         if target is None:
-            return False
+            return entry is None and self.legacy_adr(ident)
         if entry is None:
             return True
         if entry[0] in "dq":

@@ -39,6 +39,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agents as agents_script
+import migrate
 from config_utils import ConfigError, check_config, load_toml
 from resolve import check_all, find_vault_root
 
@@ -111,7 +112,7 @@ FRENCH_VALUES = {
 LIVING_DOCUMENTS = ("prd", "product-glossary", "architecture", "design", "experience")
 QUESTION_LINE_RE = re.compile(r"^(- \*\*q\d+\*\* · [^·\r\n]+ · )(ouverte|répondue|abandonnée|déplacée)( · )", re.M)
 ORIGIN_LINE_RE = re.compile(r"^(Origine : \S+ · )(" + "|".join(FRENCH_VALUES) + r")(?=\r?$)", re.M)
-IGNORE_EXTERNAL = "repositories/"
+IGNORE_EXTERNAL = "/repositories/"  # anchored: a `repositories/` folder of the architecture is the vault's (D111)
 
 # What the folder holds besides the method (G-047, D82): top-level names that are the method's own, never counted.
 METHOD_ENTRIES = (
@@ -251,8 +252,10 @@ def missing_ignore_entries(text: str | None, mode: str | None) -> list[str]:
     wanted = ignore_entries(mode)
     if any(entry not in lines for entry in IGNORE_INBOX):
         # The inbox lines are one unit: when one is missing, all three are added again, in order.
-        return [entry for entry in wanted if entry not in IGNORE_INBOX and entry not in lines] + list(IGNORE_INBOX)
-    return [entry for entry in wanted if entry not in lines]
+        return [entry for entry in wanted if entry not in IGNORE_INBOX and entry.lstrip("/") not in lines] + list(
+            IGNORE_INBOX
+        )
+    return [entry for entry in wanted if entry.lstrip("/") not in lines]
 
 
 def expected_instructions_block(package: Path) -> str | None:
@@ -457,6 +460,36 @@ def installation_paths(vault: Path) -> list[str]:
     return [*paths, *VAULT_FOLDERS, INBOX_FOLDER]
 
 
+MANIFEST_FILE = "agf-method/manifest.toml"
+PATHS_COMMENT = (
+    "# Top-level paths the installation holds, written by setup.py (an installation fact, not in the package)."
+)
+PATHS_BLOCK = re.compile(re.escape(PATHS_COMMENT) + r'\npaths = \[\n(?:  "[^"\n]*",\n)*\]\n?')
+
+
+def method_paths(embedded: bool) -> list[str]:
+    """The method's top-level paths, as the manifest lists them: `installation_paths` without the vault's own files.
+
+    The shipped skills and agents are two globs, since only `agf-*` names are the package's; the team's vault folders,
+    the README and the `.gitignore` and `.gitattributes` lines are the vault's, so a copy of the method leaves them out.
+    """
+    paths = ["agf-method", ".github/skills/agf-*", ".github/agents/agf-*.agent.md", HOOK_FILE]
+    if not embedded:
+        paths.append(INSTRUCTIONS_FILE)
+    return sorted(paths)
+
+
+def strip_paths(text: str) -> str:
+    """The manifest text without the `paths` block setup appended, that is the text the package ships."""
+    return PATHS_BLOCK.sub("", text).rstrip("\n") + "\n"
+
+
+def with_paths(text: str | None, paths: list[str]) -> str:
+    """The manifest text with its `paths` block written (or replaced) at the end."""
+    items = "".join(f'  "{path}",\n' for path in paths)
+    return f"{strip_paths(lf(text or ''))}\n{PATHS_COMMENT}\npaths = [\n{items}]\n"
+
+
 def status(vault: Path, package: Path) -> dict[str, Any]:
     installed_manifest = manifest_of(vault)
     installed = installed_manifest.get("version")
@@ -511,6 +544,11 @@ def status(vault: Path, package: Path) -> dict[str, Any]:
         "misplaced": str(misplaced) if misplaced else None,
         "content": folder_content(vault),
         "installation": installation_paths(vault),
+        "info": [
+            {"what": "manifest.toml lists no installed paths", "fix": "run `setup.py setup`, then again with --apply"}
+        ]
+        if is_installed and "paths" not in installed_manifest
+        else [],
         "complete": not errors and not misplaced,
     }
     output["next"] = next_step(output)
@@ -579,6 +617,15 @@ def mirror_ops(source: Path, target: Path, base: Path) -> list[dict[str, str]]:
     return ops
 
 
+def same_file(source: Path, target: Path) -> bool:
+    """True when the target holds the source's bytes; the manifest's `paths` block is the vault's and is not compared."""
+    if source.name == "manifest.toml":
+        return strip_paths(lf(source.read_text(encoding="utf-8"))) == strip_paths(
+            lf(target.read_text(encoding="utf-8"))
+        )
+    return source.read_bytes() == target.read_bytes()
+
+
 def copy_ops(vault: Path, package: Path) -> list[dict[str, str]]:
     """The files the package ships: the method's folders, the manifest's skills, the hook file, the retired skills."""
     ops = []
@@ -587,9 +634,8 @@ def copy_ops(vault: Path, package: Path) -> list[dict[str, str]]:
             continue
         if entry.is_dir():
             ops += mirror_ops(entry, vault / "agf-method" / entry.name, vault)
-        elif (
-            not (vault / "agf-method" / entry.name).is_file()
-            or entry.read_bytes() != (vault / "agf-method" / entry.name).read_bytes()
+        elif not (vault / "agf-method" / entry.name).is_file() or not same_file(
+            entry, vault / "agf-method" / entry.name
         ):
             kind = "replace" if (vault / "agf-method" / entry.name).is_file() else "add"
             ops.append({"op": kind, "path": f"agf-method/{entry.name}", "source": str(entry)})
@@ -823,13 +869,44 @@ def rename_file(vault: Path, source: str, destination: str) -> None:
     temporary.rename(target)
 
 
+def migration_ops(vault: Path, package: Path, renames: list[tuple[str, str]]) -> list[dict[str, Any]]:
+    """One plan item per operation of every migration between the installed version and the package's, in order.
+
+    Each item says what the operation would do, read from a run on a copy of the vault's folders (`migrate.simulate`),
+    so the dry run shows the files each one creates; the real run reads the operations again from the package.
+    """
+    try:
+        chosen = migrate.pending(package, manifest_of(vault).get("version"), manifest_of(package).get("version"))
+        results = migrate.simulate(vault, chosen, renames) if chosen else []
+    except migrate.MigrationError as error:
+        raise SetupError(f"the package's migrations cannot be run: {error}; nothing was changed") from error
+    items = []
+    for migration, outcome in zip(chosen, results, strict=True):
+        for number, result in enumerate(outcome):
+            items.append(
+                {
+                    "op": "migrate",
+                    "migration": migration["version"],
+                    "index": number,
+                    "kind": result.kind,
+                    "path": result.path,
+                    "changes": result.changes,
+                    "creates": result.created,
+                    "edits": result.changed,
+                    "hypotheses": len(result.hypotheses),
+                    "notes": result.notes,
+                }
+            )
+    return items
+
+
 def build_plan(
     vault: Path, package: Path, answers: dict[str, Any] | None, readme_name: str = "README.md"
 ) -> dict[str, Any]:
     """Everything setup would do, in the order it does it. Nothing is written."""
     plan: list[dict[str, Any]] = []
     copies = copy_ops(vault, package)
-    plan += copies
+    plan += [op for op in copies if op["path"] != MANIFEST_FILE]  # the manifest holds the version: it moves last
     readme = readme_op(vault, package, readme_name)
     if readme:
         plan.append(readme)
@@ -843,8 +920,10 @@ def build_plan(
             plan.append({"op": "write-config", "path": "agf-method/config.toml", "adds": update[1]})
     needed = [k for k in ("mode", "repositories") if k not in existing and k not in (answers or {})]
     mode = existing.get("mode") or (answers or {}).get("mode")
-    for agent in agents_to_generate(vault, package, copies):
-        plan.append({"op": "generate-agent", "path": f".github/agents/{agent}.agent.md", "agent": agent})
+    generated = [  # after the manifest copy: an agent is generated from the manifest's skills
+        {"op": "generate-agent", "path": f".github/agents/{agent}.agent.md", "agent": agent}
+        for agent in agents_to_generate(vault, package, copies)
+    ]
     wanted = expected_instructions_block(package)
     if wanted is None:
         wanted = read_raw(vault / BLOCK_FILE) and lf(read_raw(vault / BLOCK_FILE) or "").strip("\n")
@@ -864,7 +943,8 @@ def build_plan(
         plan.append({"op": "mkdir", "path": INBOX_FOLDER})
     for name in french_state_files(vault):  # before the renames: the paths are those of the vault as it is today
         plan.append({"op": "rewrite-question-states", "path": name})
-    plan += living_document_ops(vault)
+    living = living_document_ops(vault)
+    plan += living
     if block_state(read_raw(vault / ATTRIBUTES_FILE), ATTRIBUTES_START, ATTRIBUTES_END, ATTRIBUTES_BLOCK) != "current":
         plan.append({"op": "write-block", "path": ATTRIBUTES_FILE})
     if mode == "external":
@@ -874,6 +954,13 @@ def build_plan(
                 plan.append(
                     {"op": "clone", "path": f"repositories/{name}", "remote": repo["remote"], "branch": repo["branch"]}
                 )
+    renames = [(op["from"], op["path"]) for op in living if op["op"] == "rename"]
+    plan += migration_ops(vault, package, renames)
+    plan += [op for op in copies if op["path"] == MANIFEST_FILE]
+    plan += generated
+    paths = method_paths(mode == "embedded")
+    if any(op["path"] == MANIFEST_FILE for op in copies) or manifest_of(vault).get("paths") != paths:
+        plan.append({"op": "write-paths", "path": MANIFEST_FILE, "paths": paths})
     return {
         "plan": plan,
         "answers_needed": needed,
@@ -900,16 +987,37 @@ def move_folder(vault: Path, source: str, destination: str) -> None:
         origin.rename(target)
 
 
+def run_migration_op(
+    vault: Path, package: Path, item: dict[str, Any], context: migrate.Context, shipped: dict[str, dict[str, Any]]
+) -> migrate.OpResult:
+    """One operation of a migration, read again from the package, run on the vault; a tracked file moves with git."""
+    context.mover = lambda source, destination: rename_file(vault, source, destination)
+    if item["migration"] not in shipped:
+        shipped.update({m["version"]: m for m in migrate.load_migrations(package)})
+    return migrate.run_op(context, shipped[item["migration"]]["ops"][item["index"]])
+
+
 def apply_plan(
-    vault: Path, package: Path, answers: dict[str, Any] | None, plan: list[dict[str, Any]]
+    vault: Path,
+    package: Path,
+    answers: dict[str, Any] | None,
+    plan: list[dict[str, Any]],
+    migrated: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
-    """Run the operations in order; a failure is reported and does not stop the others. Returns the errors."""
+    """Run the operations in order; a failure is reported and does not stop the others, except a migration's, which
+    stops the plan there, so the manifest copy that follows is never made and the installed version stays the old one.
+    Returns the errors; the results of the migration operations are added to `migrated`."""
     errors = []
     wanted = expected_instructions_block(package)
+    context, shipped = migrate.Context(vault), {}
     for item in plan:
         target = vault / item["path"]
         try:
-            if item["op"] in ("add", "replace"):
+            if item["op"] == "migrate":
+                result = run_migration_op(vault, package, item, context, shipped)
+                if migrated is not None:
+                    migrated.append({"migration": item["migration"], **migrate_json(result)})
+            elif item["op"] in ("add", "replace"):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(item["source"], target)
             elif item["op"] == "remove":
@@ -928,6 +1036,8 @@ def apply_plan(
                 write_raw(target, with_block(read_raw(target), INSTRUCTIONS_START, INSTRUCTIONS_END, wanted or ""))
             elif item["op"] == "write-block":
                 write_raw(target, with_block(read_raw(target), ATTRIBUTES_START, ATTRIBUTES_END, ATTRIBUTES_BLOCK))
+            elif item["op"] == "write-paths":
+                write_raw(target, with_paths(read_raw(target), item["paths"]))
             elif item["op"] == "add-lines":
                 write_raw(target, with_lines(read_raw(target), item["lines"]))
             elif item["op"] == "mkdir":
@@ -949,9 +1059,45 @@ def apply_plan(
                 )
                 if code != 0:
                     errors.append({"path": item["path"], "error": output or "git clone failed"})
+        except migrate.MigrationError as error:
+            errors.append({"path": item["path"], "error": f"migration {item['migration']}, {item['kind']}: {error}"})
+            break
         except (OSError, agents_script.AgentError) as error:
             errors.append({"path": item["path"], "error": str(error)})
     return errors
+
+
+def migrate_json(result: migrate.OpResult) -> dict[str, Any]:
+    return {
+        "kind": result.kind,
+        "path": result.path,
+        "changes": result.changes,
+        "created": result.created,
+        "edited": result.changed,
+        "hypotheses": result.hypotheses,
+        "notes": result.notes,
+    }
+
+
+def migrated_report(plan: list[dict[str, Any]], done: list[dict[str, Any]], package: Path) -> list[dict[str, Any]]:
+    """The `migrated` output: per migration its summary, the operations that changed something, the files created and
+    the lines tagged `[hypothèse]`."""
+    shipped = {m["version"]: m for m in migrate.load_migrations(package)}
+    report = []
+    for version in dict.fromkeys(item["migration"] for item in plan if item["op"] == "migrate"):
+        mine = [d for d in done if d["migration"] == version]
+        report.append(
+            {
+                "version": version,
+                "summary": shipped[version]["summary"],
+                "operations": [{"kind": d["kind"], "path": d["path"]} for d in mine if d["changes"]],
+                "files_created": [path for d in mine for path in d["created"]],
+                "files_edited": sorted({path for d in mine for path in d["edited"]}),
+                "hypotheses": [h for d in mine for h in d["hypotheses"]],
+                "notes": [n for d in mine for n in d["notes"]],
+            }
+        )
+    return report
 
 
 def setup(
@@ -1003,8 +1149,11 @@ def setup(
             "or run the vault's own agf-method/scripts/setup.py to clone the code repositories"
         )
         return 1, output
-    errors = apply_plan(vault, package, answers, planned["plan"])
+    done: list[dict[str, Any]] = []
+    errors = apply_plan(vault, package, answers, planned["plan"], done)
     output["errors"] = errors
+    if done or any(item["op"] == "migrate" for item in planned["plan"]):
+        output["migrated"] = migrated_report(planned["plan"], done, package)
     failed = {error["path"] for error in errors}
     output["removed"] = [
         item["path"] for item in planned["plan"] if item["op"] == "remove" and item["path"] not in failed

@@ -13,13 +13,13 @@ depends_on: []
 
 ## Description
 
-Dans l'historique d'un artefact (sc6), chaque version porte une date écrite en AAAA-MM-JJ, par exemple 2026-10-21, alors que l'expérience demande JJ/MM/AAAA, soit 21/10/2026, partout où l'interface montre une date `[document]` (`experience#d7`).
+Dans l'historique d'un artefact (sc-006), chaque version porte une date écrite en AAAA-MM-JJ, par exemple 2026-10-21, alors que l'expérience demande JJ/MM/AAAA, soit 21/10/2026, partout où l'interface montre une date `[document]` (`experience#d7`).
 Un lecteur français lit la date à l'envers et la compare mal à celles du reste de l'interface.
 Sévérité P3 `[hypothèse]` : l'information est juste, seul le format est faux, et le contournement est de lire la date telle qu'elle est écrite.
 
 ## Reproduction
 
-1. Ouvrir l'application sur l'espace déclaré, puis l'historique d'un artefact qui a plusieurs versions (sc6) `[observé]`.
+1. Ouvrir l'application sur l'espace déclaré, puis l'historique d'un artefact qui a plusieurs versions (sc-006) `[observé]`.
 2. Lire la date de chaque version dans la ligne du temps.
 3. Obtenu : « 2026-10-21 ». Attendu : « 21/10/2026 ».
 4. Le même format est attendu partout où l'interface montre une date, pas seulement dans l'historique.

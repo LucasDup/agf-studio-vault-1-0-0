@@ -3,8 +3,8 @@ type = "experience"
 trigram = ""                          # living document: no ID, fixed name
 owner = "ux-designer"
 skill = "agf-ux"
-path = "product-knowledge/EXPERIENCE.md"
-template_version = 4
+path = "product-knowledge/experience/EXPERIENCE.md"
+template_version = 5
 statuses = ["draft", "active"]
 initial_status = "draft"
 
@@ -16,13 +16,14 @@ active = []        # the experience stays active and is updated in place
 required = ["type", "title", "status", "template_version"]
 
 # No link fields: the experience is linked to, never links out (D85).
-# It has no flows: the journeys hold them, and the information architecture names them by ID as a reading aid, not a stored link.
+# It has no flows: the journeys hold them.
+# Its screens are `screen` artefacts (`screens/`), which store the `journeys` that pass through them (D111): the index below pairs with those files.
 
 [artefact.gates]
 active = [
   "[review] The form factor and the interface system are stated, and every company standard that binds the front end is pinned as `ck:<id>` and its version, or recorded as « non documenté ».",
-  "[review] Every screen of the information architecture is reached from somewhere, and every journey that is not `retired` lands on screens it lists.",
-  "[review] Every screen lists the states it can show (empty, loading, error, no access, and the others that apply), each with its treatment.",
+  "[review] Every screen of the index is reached from somewhere.",
+  "[script] Every journey that is not `retired` is named by a screen.",
   "[review] Every component named has a behaviour rule here and a visual spec in the design, or is taken from the interface system unchanged.",
   "[review] The accessibility floor names its target level and the behaviours that meet it.",
   "[script] No placeholder or template comment is left.",
@@ -32,8 +33,8 @@ active = [
 [artefact.gates_fr]
 active = [
   "Le format d'écran et le système d'interface sont énoncés, et chaque standard d'entreprise qui contraint le front est épinglé par `ck:<id>` et sa version, ou noté « non documenté ».",
-  "Chaque écran de l'architecture de l'information est atteint depuis quelque part, et chaque journey qui n'est pas `retired` aboutit à des écrans qu'elle liste.",
-  "Chaque écran liste les états qu'il peut afficher (vide, chargement, erreur, sans accès, et les autres qui s'appliquent), chacun avec son traitement.",
+  "Chaque écran de l'index est atteint depuis quelque part.",
+  "Chaque journey qui n'est pas `retired` est nommée par un écran.",
   "Chaque composant nommé a une règle de comportement ici et une description visuelle dans le design, ou est repris tel quel du système d'interface.",
   "Le socle d'accessibilité nomme son niveau cible et les comportements qui l'atteignent.",
   "Aucun texte à remplacer ni commentaire de template ne subsiste.",

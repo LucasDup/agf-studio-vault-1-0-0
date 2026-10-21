@@ -13,7 +13,7 @@ repositories: []
 <!--
 Model guidance, removed when the artefact is written. Written only by the ticket skill, in French.
 Frontmatter: `requirements` lists the requirement IDs this story delivers toward (several stories can cover one requirement). `depends_on` lists the tickets (`sty-`, `spk-`, `bug-<nnn>`) that must be done before this one can start, stored on the waiting side.
-`role` is `builder` or `devops`, written by the analyst at the breakdown: `devops` only when the slice is infrastructure (CI scripts, images, runner or stack set-up), `builder` otherwise. `repositories` lists the repositories declared in `agf-method/config.toml` that the slice changes, never a repository declared `readonly = true` and never the acceptance repository, the declared repository whose name ends with `-acceptance` (it is written in design and frozen in build); `[]` when the slice touches no code repository (documentation or vault only); when the vault declares exactly one non-readonly repository and the request does not say otherwise, write it. Both fields are optional in the file, but a story that lacks one reads as `null` (the workflow stops and asks) and `check.py` warns about it; an older story gets both fields from the ticket skill when the user asks for it (« ajoute le rôle et les repositories aux stories de ftr-001 »).
+`role` is `builder` or `devops`, written by the analyst at the breakdown: `devops` only when the slice is infrastructure (CI scripts, images, runner or stack set-up), `builder` otherwise. `repositories` lists the repositories declared in `agf-method/config.toml` that the slice changes, never a repository declared `readonly = true` and never the acceptance repository, the declared repository whose file has `kind: acceptance` (`links.py repositories`; the name ending with `-acceptance` stands in for one version when no file says it; it is written in design and frozen in build); `[]` when the slice touches no code repository (documentation or vault only); when the vault declares exactly one non-readonly repository and the request does not say otherwise, write it. Both fields are optional in the file, but a story that lacks one reads as `null` (the workflow stops and asks) and `check.py` warns about it; an older story gets both fields from the ticket skill when the user asks for it (« ajoute le rôle et les repositories aux stories de ftr-001 »).
 The `## Trace` section, one line per build run, is written by the workflow through `entries.py trace`, never by hand and never by this skill.
 The feature is given by the folder, never by a field. No estimate, assignee or tracker key in v0: status is the only tracking field, changed on request.
 A story is one slice of a feature: small enough that one working session, starting from the story, its feature and its requirements, plans and finishes it. It need not be user-visible on its own, the feature is the unit of value.
@@ -57,13 +57,13 @@ When there is no criterion to cite and none to write yet (a draft), a single `V�
 
 ## Références
 
-<!-- The nearest document, not the documents behind it. Cite artefacts by ID (adr-003, jrn-001#s3), never by path. A user-facing story links its design here, criteria stay functional: cite the screen, the state or the component it touches by ID (`experience#sc2`, `experience#st4`, `design#cp1`), the nearest document, never a copy of the row. If there is no design and the story is user-facing, record as an open question that the builder will guess the layout. -->
+<!-- The nearest document, not the documents behind it. Cite artefacts by ID (adr-003, jrn-001#s3), never by path. A user-facing story links its design here, criteria stay functional: cite the screen, the state or the component it touches by ID (`sc-002`, `sc-002#st4`, `design#cp1`), the nearest document, never a copy of the row. If there is no design and the story is user-facing, record as an open question that the builder will guess the layout. -->
 
-- <ID d'artefact, écran, état ou composant (`experience#sc2`, `design#cp1`), document ou maquette — section>
+- <ID d'artefact, écran, état ou composant (`sc-002`, `sc-002#st4`, `design#cp1`), document ou maquette — section>
 
 ## Questions ouvertes
 
-<!-- Optional: omit when empty. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An unconfirmed choice made while drafting is a question offered to the user; one that gates the start is blocking. Never settle a question by guessing. -->
+<!-- Optional: omit when empty. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An unconfirmed choice made while drafting is a question offered to the user; one that gates the start is blocking; a hypothesis the analyst keeps is a decision tagged `[hypothèse]`, not an open question, and `ready` refuses any open question. Never settle a question by guessing. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question>
   - Posée par : <rôle>

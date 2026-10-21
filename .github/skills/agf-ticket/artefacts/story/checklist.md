@@ -17,7 +17,7 @@ The owner's (analyst) principles add to this list at creation and validation.
 ## 2. Content (judgment)
 
 - [ ] Slice: one slice a single working session can plan and finish; split, never shrink ("pour l'instant", "provisoire", "branché plus tard" is a second story).
-- [ ] Set size: a feature is cut into 8 tickets at most; past 8, the breakdown offers to split the feature first (`agf-breakdown`, D20).
+- [ ] Set size: a feature has 8 behaviour stories at most, contract and set-up stories counting apart; past 8, the breakdown offers to split the feature first (`agf-breakdown`, D20).
 - [ ] The title says what exists or works when done, from the user's or the system's side, not an activity.
 - [ ] Description: one sentence, says what this delivers toward which requirements; does not restate the criteria.
 - [ ] Each fact lives in one place: no criterion of a requirement is copied (cited only), no feature why repeated.

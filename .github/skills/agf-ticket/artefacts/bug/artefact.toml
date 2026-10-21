@@ -44,7 +44,7 @@ ready = [
   "[review] `severity` is set, with a one-line reason in the body.",
   "[review] `requirements` lists the requirement(s) the bug breaks, or the description says the broken behaviour is not documented yet.",
   "[review] The acceptance criteria are runnable and include the tests-cover-the-fix criterion and the no-change-needed criterion.",
-  "[script] No blocking question is open.",
+  "[script] No question is open.",
 ]
 in-progress = ["[script] The bug was `ready`, and every ticket in `depends_on` is `done` or `in-progress`."]
 blocked = ["[script] The ticket has an open blocking question: it names what blocks it, and its owner is who can unblock it."]
@@ -64,7 +64,7 @@ ready = [
   "La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps.",
   "Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté.",
   "Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.",
-  "Aucune question bloquante n'est ouverte.",
+  "Aucune question n'est ouverte.",
 ]
 in-progress = [
   "Le bug était `ready`, et chaque ticket de `depends_on` est `done` ou `in-progress`.",

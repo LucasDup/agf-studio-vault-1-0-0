@@ -11,12 +11,14 @@ Commandes :
   overview                   l'état du vault : comptes par type et statut, opportunities promues (calculé), questions bloquantes ouvertes, features `validated` (en attente de découpage ou d'acceptation) et `ready`, tickets qui peuvent démarrer (`tickets.py next`)
   requirements (--capability <cap-name> | --feature <ftr-id> | --status <statut>)
                              les requirements d'une capability, d'une feature ou d'un statut en un appel : id, titre, statut, nature, capability, énoncé, critères non barrés, features, opportunities ; un requirement `retired` n'est listé que par --status retired
-  testids [--screen <scN>]   les identifiants de test (`data-testid`) de l'experience, dans l'ordre de ses lignes : `{"testids": [{screen, element, testid}], "problems": [...]}` ; `problems` liste sans échouer un écran inconnu, un identifiant mal formé et un identifiant en double
-  index                      l'aperçu des capabilities en Markdown sur la sortie standard, sans rien écrire dans le vault : par capability sa couverture (décrite ou non, requirements, journey), puis le total du vault
+  testids [--screen <sc-nnn>]  les identifiants de test (`data-testid`) des écrans, dans l'ordre des écrans puis de leurs lignes : `{"testids": [{screen, element, testid}], "problems": [...]}` ; `problems` liste sans échouer un identifiant mal formé, en double dans un écran ou porté par deux écrans (une experience en un seul fichier, version 4, est lue tant que le vault n'a aucun fichier d'écran)
+  repositories [--name <nom>]  les dépôts déclarés dans `agf-method/config.toml` joints à leur fichier de `architecture/repositories/` : `{"repositories": [{name, remote, branch, readonly, kind, status, file, contenu, stack, contracts, ci, tests}], "problems": [...]}` ; ce qui manque est `null`, un dépôt déclaré sans fichier `active` ou un fichier `active` non déclaré est dans `problems`
+  contracts <id>             les évolutions de contrat d'une feature (les lignes de son tableau) ou d'une story (les lignes dont la colonne `Story` est cette story), chacune `{contract, file, nature, story}`, plus `problems` : une ligne dont la story n'existe pas ou n'est pas de la feature
+  index                      l'aperçu des capabilities en Markdown sur la sortie standard, sans rien écrire dans le vault : par capability sa couverture (décrite ou non, requirements, journey), puis, quand le vault a des fichiers d'ADR, de dépôt ou d'écran, leur total par statut
 
 Les liens ne sont stockés que du côté qui dépend ; les liens inverses ne le sont jamais.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
-`incoming`, `resolve`, `criteria`, `overview`, `requirements` et `testids` impriment un objet JSON ; `index` imprime du Markdown, identique pour un même vault.
+`incoming`, `resolve`, `criteria`, `overview`, `requirements`, `testids`, `contracts` et `repositories` impriment un objet JSON ; `index` imprime du Markdown, identique pour un même vault.
 Code de sortie 0, 1 (identifiant introuvable ou entrée invalide) ou 2 (usage).
 """
 
@@ -68,7 +70,7 @@ def incoming(vault: vl.Vault, ident: str) -> dict[str, Any]:
 
 
 def entry_line(vault: vl.Vault, art: vl.Artefact, ident: str, entry: str) -> int | None:
-    if ident.startswith("adr-"):
+    if not entry:  # a block of a one-file architecture (template version 4), the only `adr-` that is not a file
         return next((a.line for a in vl.adrs_of(art.text) if a.id == ident), None)
     if entry[0] == "d":
         return next((e.line for e in vl.decisions_of(art.text) if e.id == entry), None)
@@ -83,7 +85,7 @@ def entry_line(vault: vl.Vault, art: vl.Artefact, ident: str, entry: str) -> int
 
 def resolve(vault: vl.Vault, ref: str) -> dict[str, Any]:
     ident, entry = vl.parse_ref(ref)
-    owners = vault.by_id("architecture") if ident.startswith("adr-") else vault.by_id(ident)
+    owners = vault.by_id(ident) or (vault.by_id("architecture") if vault.legacy_adr(ident) else [])
     if len(owners) > 1:
         raise vl.VaultError(f"{ident} is used by several files: {', '.join(a.rel for a in owners)}")
     if not owners or not vault.resolve(ref):
@@ -96,7 +98,7 @@ def resolve(vault: vl.Vault, ref: str) -> dict[str, Any]:
     if moved and entry_line(vault, owners[0], ident, entry or "") is None:
         out.update({"file": moved.file, "line": moved.entry.line, "history": True})
         return out
-    if entry or ident.startswith("adr-"):
+    if entry or owners[0].id != ident:
         out["line"] = entry_line(vault, owners[0], ident, entry or "")
     return out
 
@@ -249,7 +251,26 @@ def index(vault: vl.Vault) -> str:
             kind = str(req.frontmatter.get("kind") or "")
             lines.append(f"| {cell(req.id)} | {cell(req.title)} | {kind} | {req.status or ''} | {cell(features)} |")
         lines.append("")
+    lines += folders_section(vault)
     return "\n".join(lines).rstrip("\n") + "\n"
+
+
+FOLDER_TYPES = (("adr", "ADR"), ("repository", "Repositories"), ("screen", "Écrans"))
+
+
+def folders_section(vault: vl.Vault) -> list[str]:
+    """The adrs, repositories and screens by status, only when the vault has such files (D111): a one-file vault prints nothing more."""
+    rows = []
+    for name, label in FOLDER_TYPES:
+        arts = [a for a in vault.of_type(name) if not a.error]
+        if arts:
+            by_status: dict[str, int] = {}
+            for art in arts:
+                by_status[art.status or ""] = by_status.get(art.status or "", 0) + 1
+            rows.append(f"| {label} | {len(arts)} | {', '.join(f'{n} {s}' for s, n in sorted(by_status.items()))} |")
+    return (
+        ["## Architecture et experience", "", "| Type | Total | Statuts |", "|---|---|---|", *rows, ""] if rows else []
+    )
 
 
 CRITERION_RE = re.compile(r"^### (ac\d+) ·")
@@ -292,14 +313,94 @@ def requirements(vault: vl.Vault, capability: str | None, feature: str | None, s
 
 
 def testids(vault: vl.Vault, screen: str | None) -> dict[str, Any]:
-    """The experience's test IDs, in the order of its rows, and the problems found in them; none when there is no table."""
-    experiences = [e for e in vault.of_type("experience") if not e.error]
-    if not experiences:
-        return {"testids": [], "problems": []}
-    items, problems = vl.testids_of(experiences[0].text)
+    """The test IDs of the screens, in screen order then row order, and the problems found in them; the one-file experience's table only while the vault has no screen file."""
+    if vault.of_type("screen"):
+        items, problems = vault.testids()
+    else:
+        experiences = [e for e in vault.of_type("experience") if not e.error]
+        if not experiences:
+            return {"testids": [], "problems": []}
+        items, problems = vl.testids_of(experiences[0].text)
     if screen is not None:
         items = [i for i in items if i["screen"] == screen]
     return {"testids": items, "problems": problems}
+
+
+def section_items(sections: dict[str, str], name: str) -> list[str]:
+    """The bullets of a section, or its lines when it has no bullet."""
+    lines = sections.get(name, "").split("\n") if sections.get(name) else []
+    bullets = [line[2:].strip() for line in lines if line.startswith("- ")]
+    return bullets or lines
+
+
+def repositories(vault: vl.Vault, name: str | None) -> dict[str, Any]:
+    """The declared repositories joined with their files: the connection from `config.toml`, the rest from `architecture/repositories/<name>.md`.
+
+    A repository that is declared with no file, or that has an `active` file but no declaration (when any is declared), is listed with `null` for what it lacks and named in `problems`.
+    """
+    declared = {r["name"]: r for r in vault.declared_repositories()}
+    files = {a.id: a for a in vault.of_type("repository") if not a.error and a.id}
+    names = sorted(declared.keys() | files.keys())
+    if name is not None and name not in names:
+        raise vl.VaultError(f"{name} is neither declared in agf-method/config.toml nor a repository file")
+    items: list[dict[str, Any]] = []
+    problems: list[str] = []
+    for each in names if name is None else [name]:
+        conn, art = declared.get(each), files.get(each)
+        sections = vl.sections_of(art.body) if art else {}
+        items.append(
+            {
+                "name": each,
+                "remote": conn.get("remote") if conn else None,
+                "branch": conn.get("branch") if conn else None,
+                "readonly": conn.get("readonly") is True if conn else None,
+                "kind": art.frontmatter.get("kind") if art else None,
+                "status": art.status if art else None,
+                "file": art.rel if art else None,
+                "contenu": " ".join(section_items(sections, "Contenu")),
+                "stack": section_items(sections, "Pile"),
+                "contracts": section_items(sections, "Contrats"),
+                "ci": section_items(sections, "Intégration continue"),
+                "tests": section_items(sections, "Tests"),
+            }
+        )
+        if conn is not None and (art is None or art.status != "active"):
+            problems.append(f"{each}: declared in agf-method/config.toml with no `active` repository file")
+        if conn is None and declared and art is not None and art.status == "active":
+            problems.append(f"{each}: an `active` repository file that agf-method/config.toml does not declare")
+    return {"repositories": items, "problems": problems}
+
+
+def contracts(vault: vl.Vault, ident: str) -> dict[str, Any]:
+    """The contract changes of a feature (all its rows) or of a story (the rows naming it), and the problems of the table.
+
+    A problem is a row whose story is not a ticket of the vault or not a ticket of this feature's folder; the table is the story's feature's.
+    """
+    owners = vault.by_id(ident)
+    if len(owners) != 1 or owners[0].type not in ("feature", "story"):
+        raise vl.VaultError(f"{ident} is not a feature or a story of the vault")
+    owner = owners[0]
+    feature_id = owner.id if owner.type == "feature" else tickets.container_of(owner.rel)
+    feature = vault.find(feature_id) if feature_id.startswith("ftr-") else None
+    if feature is None:
+        return {"id": ident, "contracts": [], "problems": []}
+    rows = vl.contracts_of(feature.text)
+    problems = []
+    for row in rows:
+        story = row["story"]
+        if not story:
+            continue
+        found = vault.by_id(story)
+        if len(found) != 1 or found[0].type not in tickets.TICKET_TYPES:
+            problems.append(f"{row['contract']}: story {story!r} is not a ticket of the vault")
+        elif tickets.container_of(found[0].rel) != feature.id:
+            problems.append(f"{row['contract']}: story {story!r} is not a ticket of {feature.id}")
+    items = [
+        {k: row[k] for k in ("contract", "file", "nature", "story")}
+        for row in rows
+        if owner.type == "feature" or row["story"] == ident
+    ]
+    return {"id": ident, "contracts": items, "problems": problems}
 
 
 def run(args: argparse.Namespace) -> tuple[Any, int]:
@@ -319,6 +420,10 @@ def run(args: argparse.Namespace) -> tuple[Any, int]:
         return requirements(vault, args.capability, args.feature, args.status), 0
     if args.command == "testids":
         return testids(vault, args.screen), 0
+    if args.command == "contracts":
+        return contracts(vault, args.id), 0
+    if args.command == "repositories":
+        return repositories(vault, args.name), 0
     return index(vault), 0
 
 
@@ -335,6 +440,8 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument("--feature")
     listing.add_argument("--status")
     sub.add_parser("testids").add_argument("--screen")
+    sub.add_parser("contracts").add_argument("id")
+    sub.add_parser("repositories").add_argument("--name")
     sub.add_parser("index")
     return parser
 

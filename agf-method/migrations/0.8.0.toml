@@ -1,0 +1,100 @@
+# 0.8.0 (D111): the architecture and the experience become folders of atomic artefacts.
+# Every operation does nothing when its postcondition already holds; see scripts/migrate.py for the kinds.
+
+[migration]
+version = "0.8.0"
+summary = [
+  "L'architecture devient un dossier : une décision par fichier dans decisions/, un repository par fichier dans repositories/.",
+  "L'experience : un écran par fichier dans screens/, avec ses états et ses identifiants de test.",
+  "Les citations experience#sc<n> et experience#st<n> deviennent sc-nnn et sc-nnn#st<n>.",
+]
+
+# The ignore line first: an unanchored `repositories/` would hide the new architecture/repositories/ folder from git.
+[[op]]
+kind = "replace-line"
+path = ".gitignore"
+from = "repositories/"
+to = "/repositories/"
+
+[[op]]
+kind = "move"
+from = "product-knowledge/ARCHITECTURE.md"
+to = "product-knowledge/architecture/ARCHITECTURE.md"
+
+[[op]]
+kind = "move"
+from = "product-knowledge/EXPERIENCE.md"
+to = "product-knowledge/experience/EXPERIENCE.md"
+
+# One file per decision; the dependency diagram goes to Paradigme and the gaps to the Écarts table.
+[[op]]
+kind = "split-blocks"
+source = "product-knowledge/architecture/ARCHITECTURE.md"
+heading = "Décisions"
+block = '^### (?P<id>adr-\d{3,}) · (?P<title>.*)$'
+target = "product-knowledge/architecture/decisions/{id}-{slug}.md"
+type = "adr"
+status = "accepted"
+diagram_to = "Paradigme"
+
+[[op]]
+kind = "split-rows"
+source = "product-knowledge/architecture/ARCHITECTURE.md"
+table = "Repositories"
+target = "product-knowledge/architecture/repositories/{id}.md"
+type = "repository"
+
+[[op]]
+kind = "split-rows"
+source = "product-knowledge/experience/EXPERIENCE.md"
+table = "Architecture de l'information"
+target = "product-knowledge/experience/screens/{id}-{slug}.md"
+type = "screen"
+states = "États"
+testids = "Identifiants de test"
+
+[[op]]
+kind = "rewrite-citations"
+scope = ["product-knowledge", "product-delivery"]
+files = [
+  ["product-knowledge/ARCHITECTURE.md", "product-knowledge/architecture/ARCHITECTURE.md"],
+  ["product-knowledge/EXPERIENCE.md", "product-knowledge/experience/EXPERIENCE.md"],
+]
+
+[[op]]
+kind = "cut-section"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+heading = "Décisions"
+
+[[op]]
+kind = "cut-section"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+heading = "Repositories"
+
+[[op]]
+kind = "narrow-table"
+file = "product-knowledge/experience/EXPERIENCE.md"
+heading = "Architecture de l'information"
+keep = ["ID", "Écran"]
+
+[[op]]
+kind = "cut-section"
+file = "product-knowledge/experience/EXPERIENCE.md"
+heading = "États"
+
+[[op]]
+kind = "cut-section"
+file = "product-knowledge/experience/EXPERIENCE.md"
+heading = "Identifiants de test"
+
+[[op]]
+kind = "add-frontmatter"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+key = "template_version"
+value = 5
+
+[[op]]
+kind = "add-frontmatter"
+file = "product-knowledge/experience/EXPERIENCE.md"
+key = "template_version"
+value = 5

@@ -84,7 +84,7 @@ Et le corps de l'artefact s'affiche, avec l'intertitre « Besoin »
 
 ## Décisions
 
-- **d1** · 2026-10-21 · Revue du code : passed au tour 3 (run code-reviewer-e8f09d63) : Validé : aucun blocker ni major. Le diff couvre req-017#ac1 à ac6, et les six captures sont conformes à cp1, cp2 et sc4. Il reste 3 minors : le titre d'un frontmatter illisible peut reprendre la valeur YAML cassée, la marque de la pastille neutre utilise une couleur hors jetons, et des noms de classe sont écrits en entier au lieu d'être importés.
+- **d1** · 2026-10-21 · Revue du code : passed au tour 3 (run code-reviewer-e8f09d63) : Validé : aucun blocker ni major. Le diff couvre req-017#ac1 à ac6, et les six captures sont conformes à cp1, cp2 et sc-004. Il reste 3 minors : le titre d'un frontmatter illisible peut reprendre la valeur YAML cassée, la marque de la pastille neutre utilise une couleur hors jetons, et des noms de classe sont écrits en entier au lieu d'être importés.
   - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
   - Décidé par : reviewer
 - **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.

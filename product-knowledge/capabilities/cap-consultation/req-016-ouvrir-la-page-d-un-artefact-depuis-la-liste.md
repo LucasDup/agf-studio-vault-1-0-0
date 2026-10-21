@@ -57,7 +57,7 @@ Et elle montre le titre « Produit A » et le type prd
 
 ## Décisions
 
-- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-6bee5ead) : Réussi : aucun blocker ni major ; 2 minors (le cas 503 artifact-unavailable n'a pas de test, et chaque ouverture d'artefact parcourt et relit tout le vault). Les quatre captures correspondent à sc4, st7, cp8 et cp16.
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-6bee5ead) : Réussi : aucun blocker ni major ; 2 minors (le cas 503 artifact-unavailable n'a pas de test, et chaque ouverture d'artefact parcourt et relit tout le vault). Les quatre captures correspondent à sc-004, st7, cp8 et cp16.
   - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
   - Décidé par : reviewer
 - **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.

@@ -37,7 +37,7 @@ L'utilisateur voit une indication de progression et un bouton « Interrompre » 
 
 - adr-055 — le flux porte l'événement d'erreur et la fin
 - contrat conversations (`conversations.yaml`) — route d'interruption
-- `experience#sc10`
+- `sc-010`
 - req-039 — le seuil de temps de réponse, hors de cette story
 
 ## Décisions

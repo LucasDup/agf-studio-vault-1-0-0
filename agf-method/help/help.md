@@ -1,8 +1,8 @@
 # agf-method en bref
 
-Aide de la méthode, version 0.6.10.
+Aide de la méthode, version 0.8.0.
 Le Supervisor lit ce fichier en premier, puis ouvre le sujet dont la question a besoin.
-Il décrit uniquement ce que la version 0.6.10 livre.
+Il décrit uniquement ce que la version 0.8.0 livre.
 
 ## La méthode en quelques lignes
 

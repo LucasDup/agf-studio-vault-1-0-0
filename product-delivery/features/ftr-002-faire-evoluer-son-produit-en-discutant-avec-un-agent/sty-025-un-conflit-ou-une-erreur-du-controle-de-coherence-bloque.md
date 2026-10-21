@@ -41,7 +41,7 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - adr-049 — un identifiant en double ou une erreur du contrôle bloque la fusion
 - adr-048 — la fusion se fait dans le clone de l'espace
 - contrat conversation-review (`conversations.yaml`) — la réponse de « OK » dit ce qui bloque
-- `experience#sc14`
+- `sc-014`
 - ftr-002#q1 — nouveau « OK » après une résolution de conflit par l'agent
 - architecture#q27 — résolution d'un conflit sans casser le frontmatter
 

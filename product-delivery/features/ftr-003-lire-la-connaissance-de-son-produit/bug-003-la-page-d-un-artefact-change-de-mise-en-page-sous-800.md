@@ -13,7 +13,7 @@ depends_on: []
 
 ## Description
 
-Quand la fenêtre fait moins de 800 px de large, la page d'un artefact (sc4) passe ses colonnes en une seule `[observé]`.
+Quand la fenêtre fait moins de 800 px de large, la page d'un artefact (sc-004) passe ses colonnes en une seule `[observé]`.
 L'expérience décide que rien ne s'adapte sous la largeur minimale de 1280 px : la page garde sa mise en page de poste de travail `[document]` (`experience#d6`, « Fondations »).
 Sévérité P3 `[hypothèse]` : l'application est faite pour un poste de travail, et seule une fenêtre très étroite voit la différence.
 Le lien `requirements: [req-016]` (la page d'un artefact) est une `[hypothèse]`.

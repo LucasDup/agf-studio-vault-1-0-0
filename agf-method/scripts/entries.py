@@ -20,8 +20,6 @@ Commandes :
   trace <sty-id> --input -            {run, versions, stages} : ajoute une ligne à la section `## Trace` d'une story (la crée si elle manque) et l'imprime,
                                       avec la date UTC du jour (jamais passée en entrée)
   trace <sty-id>                      lecture seule : {story, lines: [{date, run, versions, stages}]}, du plus ancien au plus récent, `[]` sans section
-  adr --input -                       {title, type?, binds, prevents, rule, why, by, replaces?, not_followed_by?,
-                                       scope?, risk?, review_by?} écrit adr-<nnn> dans ARCHITECTURE.md
 
 `verdict` (`accepted` ou `refused`, le fichier écrit `acceptée` ou `refusée`) n'est admis que sur la décision d'une feature ; le dernier en vigueur fait foi.
 `acceptance_tests` (`<repository>@<commit>`, commit de 7 à 40 caractères hexadécimaux) nomme le commit accepté du repository de tests d'acceptation ; il n'est admis qu'avec `verdict`, et rien ne vérifie que le repository ou le commit existent.
@@ -29,7 +27,9 @@ Une décision écrite avec `replaces` envoie la décision remplacée à l'histor
 L'historique est `product-delivery/history/<artefact>.md` : l'entrée y est écrite avant de quitter l'artefact, donc aucune n'est perdue.
 L'artefact ne garde que ce qui est en vigueur, et « n décision(s) remplacée(s), voir l'historique » sous `## Décisions`.
 
-<artefact> est un identifiant (ftr-002, prd, architecture…).
+<artefact> est un identifiant (ftr-002, sc-006, prd, architecture…).
+Un adr n'a ni décisions ni questions : il est lui-même la décision, écrite depuis son template après `ids.py next adr` puis acceptée par `transition.py` ;
+une question sur lui se pose dans l'architecture (`architecture#q<n>`), et le verdict de la revue sur lui s'y enregistre en décision (`architecture#d<n>`, qui nomme l'adr et le verdict, D111). Un écran (`sc-<nnn>`) prend décisions et questions comme les autres types (D111).
 Refuse un fichier qui contient des marqueurs de conflit, et un « Remplace » ou une « Réponse » qui ne pointe sur rien.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
 Chaque appel imprime un objet JSON ; code de sortie 0, 1 (entrée invalide) ou 2 (usage).
@@ -41,7 +41,6 @@ import argparse
 import json
 import re
 import sys
-import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -53,6 +52,7 @@ sys.dont_write_bytecode = True
 DECISION_TYPES = {
     "feature",
     "prd",
+    "architecture",
     "capability",
     "requirement",
     "kpi",
@@ -60,6 +60,7 @@ DECISION_TYPES = {
     "journey",
     "design",
     "experience",
+    "screen",
     "product-glossary",
     "story",
     "spike",
@@ -71,6 +72,7 @@ QUESTION_TYPES = {
     "architecture",
     "design",
     "experience",
+    "screen",
     "capability",
     "kpi",
     "journey",
@@ -89,17 +91,6 @@ TRACE_RESULTS = ("passed", "failed", "error", "skipped")
 TRACE_RUN_RE = re.compile(r"^[a-z0-9-]+(/[a-z0-9-]+)?$")
 TRACE_COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$")
 TRACE_LINE_RE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) · (\S+) · (.+?) · (.+)$")
-ADR_FIELDS = (
-    ("Type", None),
-    ("Porte sur", "binds"),
-    ("Empêche", "prevents"),
-    ("Règle", "rule"),
-    ("Pourquoi", "why"),
-    ("Depuis", None),
-    ("Décidé par", "by"),
-    ("Remplace", None),
-    ("Pas encore respectée par", None),
-)
 
 
 def today() -> str:
@@ -391,46 +382,6 @@ def correct_entry(vault: vl.Vault, ref: str, data: dict[str, Any]) -> dict[str, 
     return {"artefact": art.id, "entry": entry_id, "ref": ref, "file": art.rel, "line": entry.line}
 
 
-def add_adr(vault: vl.Vault, data: dict[str, Any]) -> dict[str, Any]:
-    arch = vault.find("architecture")
-    if arch is None:
-        raise vl.VaultError("architecture not found in the vault")
-    arch = load(vault, "architecture", {"architecture"}, "decision")
-    kind = one_line(data, "type") or "decision"
-    if kind not in ("decision", "exception"):
-        raise vl.VaultError("type must be decision or exception")
-    title = one_line(data, "title", required=True)
-    values = {key: one_line(data, key, required=True) for _label, key in ADR_FIELDS if key}
-    exception = {key: one_line(data, key, required=kind == "exception") for key in ("scope", "risk", "review_by")}
-    if kind == "decision" and any(exception.values()):
-        raise vl.VaultError("scope, risk and review_by belong to an exception")
-    if exception["review_by"] and not DATE_RE.match(exception["review_by"]):
-        raise vl.VaultError("review_by must be a date AAAA-MM-JJ")
-    replaces = one_line(data, "replaces")
-    if replaces and not (replaces.startswith("adr-") and vault.resolve(replaces)):
-        raise vl.VaultError(f"Remplace {replaces} points to no decision")
-    number = max((int(a.id[4:]) for a in vl.adrs_of(arch.text)), default=0) + 1
-    ident = f"adr-{number:03d}"
-    shown = {
-        "Type": kind,
-        "Depuis": today(),
-        "Remplace": replaces or "aucune",
-        "Pas encore respectée par": one_line(data, "not_followed_by") or "aucun",
-    }
-    block = [f"### {ident} · {title}", ""]
-    for label, key in ADR_FIELDS:
-        block.append(f"- **{label} :** {values[key] if key else shown[label]}")
-    if kind == "exception":
-        block += [
-            f"- **Portée de l'exception :** {exception['scope']}",
-            f"- **Risque et parades :** {exception['risk']}",
-            f"- **À revoir avant le :** {exception['review_by']}",
-        ]
-    new, line = insert_block(arch.text, vl.DECISIONS_HEADING, block, create=False)
-    vl.write_text(arch.path, new)
-    return {"artefact": "architecture", "entry": ident, "ref": ident, "file": arch.rel, "line": line}
-
-
 def verdict_in_force(art: vl.Artefact) -> dict[str, Any]:
     """The latest decision of a feature that carries a `Verdict`; read-only."""
     found = [e for e in vl.decisions_of(art.text) if not e.malformed and "Verdict" in e.fields]
@@ -448,12 +399,7 @@ def verdict_in_force(art: vl.Artefact) -> dict[str, Any]:
 
 def declared_repositories(vault: vl.Vault) -> set[str]:
     """Every `repositories[].name` of the vault's `agf-method/config.toml`, read-only ones included."""
-    path = vault.root / "agf-method" / "config.toml"
-    try:
-        config = tomllib.loads(path.read_text(encoding="utf-8"))
-    except (OSError, tomllib.TOMLDecodeError):
-        return set()
-    return {r["name"] for r in config.get("repositories", []) if isinstance(r, dict) and isinstance(r.get("name"), str)}
+    return {r["name"] for r in vault.declared_repositories()}
 
 
 def trace_object(data: dict[str, Any], key: str) -> dict[str, str]:
@@ -536,14 +482,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     if args.command == "trace":
         art = load(vault, args.artefact, {"story"}, "trace")
         return trace(vault, art, vl.read_json_input() if args.input else None)
-    if args.command == "adr":
-        return add_adr(vault, vl.read_json_input())
     if args.command == "correct":
         return correct_entry(vault, args.ref, vl.read_json_input())
     if args.command == "decision":
-        target = vault.find(args.artefact)
-        if target is not None and target.type == "architecture":
-            raise vl.VaultError("the architecture's decisions are written with the adr command")
         art = load(vault, args.artefact, DECISION_TYPES, "Décisions section")
         return add_decision(vault, art, vl.read_json_input())
     art = load(vault, args.artefact, QUESTION_TYPES, "Questions ouvertes section")
@@ -593,8 +534,6 @@ def build_parser() -> argparse.ArgumentParser:
     trace_cmd = sub.add_parser("trace")
     trace_cmd.add_argument("artefact")
     trace_cmd.add_argument("--input", choices=["-"])
-    adr = sub.add_parser("adr")
-    adr.add_argument("--input", required=True, choices=["-"])
     return parser
 
 

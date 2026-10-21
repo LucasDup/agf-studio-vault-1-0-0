@@ -4,7 +4,7 @@ trigram = "ftr"
 owner = "pm"
 skill = "agf-feature"
 path = "product-delivery/features/ftr-<nnn>-<slug>/feature.md"
-template_version = 4
+template_version = 5
 statuses = ["draft", "validated", "ready", "in-progress", "done", "dropped"]
 initial_status = "draft"
 

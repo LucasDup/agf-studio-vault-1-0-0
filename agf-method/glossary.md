@@ -44,11 +44,12 @@ Gender in the term; the trigram of each type is in `knowledge/vault-layout.md`.
 | `capability` | une capability ; un squelette de capability | capacité, domaine fonctionnel, module, coquille | A squelette holds only its intent and scope. `cap-nfr` is « les non-functional requirements du produit ». |
 | `requirement` | un requirement ; functional requirement, non-functional requirement | exigence, spécification, spec, règle de gestion, règle métier, besoin | A business rule (« règle de gestion ») is written as a requirement. |
 | `journey` | une journey | parcours, parcours utilisateur, use case, cas d'usage | A step is an « étape ». |
-| `architecture` | une architecture | dossier d'architecture, DAT | One living architecture per product. |
-| architecture decision (`adr-<nnn>`) | un ADR | décision d'architecture | The ID stays `adr-<nnn>`. |
+| `architecture` | une architecture | dossier d'architecture, DAT | One living architecture per product, in a folder (`architecture/`) with its decisions, its repositories and its free documents. |
+| `adr` (`adr-<nnn>`) | un ADR | décision d'architecture | One file per decision (D111), `proposed`, `accepted` or `superseded`; never edited once `accepted`, a change is a new adr that supersedes it. |
 | `design` | un design | charte graphique, maquette, UI kit | One living design per product: how it looks. A « maquette » is a mock-up, evidence for the design, not the artefact. |
 | design token | un token ; token de design | jeton, variable de design | A row of the design's tables, cited by name (`couleur-retard`). |
-| `experience` | une experience | expérience, spécifications UX, ergonomie | One living experience per product: how it behaves. Its flows stay in the journeys. |
+| `experience` | une experience | expérience, spécifications UX, ergonomie | One living experience per product: how it behaves across its screens, in a folder (`experience/`). Its flows stay in the journeys. |
+| `screen` (`sc-<nnn>`) | un écran | surface, wireframe | One file per screen (D111): role, access, states (`st<n>`, local to the screen), test IDs. Cited `sc-006` and `sc-006#st4`. |
 | `feature` | une feature | fonctionnalité, epic, spec, évolution | « fonctionnalité » is understood, never written; for the product behaviour itself, name the behaviour. |
 | `story` | une story | US, user story, récit | |
 | `spike` | un spike | étude, POC | |
@@ -67,16 +68,18 @@ Statuses are written as their English values, in files and in sentences (« la s
 | `exploring` | opportunity |
 | `promoted` | opportunity (computed, never written) |
 | `parked` | opportunity |
-| `draft` | prd, kpi, capability, journey, architecture, design, experience, feature, tickets |
+| `draft` | prd, kpi, capability, journey, screen, architecture, design, experience, feature, tickets |
 | `not-measurable` | kpi |
 | `validated` | feature |
 | `ready` | feature, tickets |
 | `in-progress` | feature, tickets |
 | `blocked` | tickets |
 | `done` | feature, tickets |
-| `proposed` | requirement |
-| `active` | prd, kpi, product glossary, capability, requirement, journey, architecture, design, experience |
-| `retired` | kpi, capability, requirement, journey |
+| `proposed` | requirement, adr |
+| `accepted` | adr |
+| `superseded` | adr (set by the script when the adr that supersedes it is accepted) |
+| `active` | prd, kpi, product glossary, capability, requirement, journey, screen, repository, architecture, design, experience |
+| `retired` | kpi, capability, requirement, journey, screen, repository |
 | `dropped` | opportunity, feature, tickets |
 
 Question states (REQ-16.7) are `open`, `answered`, `dropped` and `moved`; the reasons of a history entry add `replaced`, `corrected` and `kept` (G-086).
@@ -130,7 +133,7 @@ The act keeps its French word: « découpage » for a breakdown, « revue » for
 | embedded and external mode | le mode embedded ; le mode external | mode intégré, mode embarqué, mode externe, mode séparé | Embedded: the vault lives in the application repository. External: it is its own repository. |
 | package | le package | paquet, kit | |
 | setup, update | le setup ; une update | upgrade | « installation » and « mise à jour » are understood and not checked: they are ordinary nouns (« la mise à jour d'un artefact »). |
-| repository, declared repository | un repository | dépôt, dépôt de code, repo, référentiel | The teams say « repository », never « dépôt de code ». |
+| repository, declared repository | un repository | dépôt, dépôt de code, repo, référentiel | The teams say « repository », never « dépôt de code ». Its file (`architecture/repositories/<name>.md`, D111) says what it holds; the ID is the declared name, and `kind: acceptance` marks the acceptance repository. |
 | git | branch ; commit ; merge ; merge request ; MR ; push ; git conflict | branche, fusion, demande de fusion, pull request, conflit git, conflit de merge | |
 | logs | usage log ; session log | journal, journal d'usage, journal de session, memlog, télémétrie | |
 | session | la session | session de travail | |

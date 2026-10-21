@@ -41,7 +41,7 @@ ready = [
   "[review] `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).",
   "[review] Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.",
   "[review] The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.",
-  "[review] Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.",
+  "[review] Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.",
   "[review] The checklist passes, and for a story in a feature, the feature is not `dropped`.",
 ]
 in-progress = [
@@ -65,7 +65,7 @@ ready = [
   "Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place).",
   "Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe.",
   "La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code.",
-  "Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout.",
+  "Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]` ; aucune question n'est ouverte ; chaque référence se résout.",
   "La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.",
 ]
 in-progress = [

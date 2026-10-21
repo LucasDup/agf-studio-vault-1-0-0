@@ -24,6 +24,7 @@ Findings are reported in French. Run structure first, then content, then the gat
 - [ ] Options are compared on criteria that decide, not on every possible criterion.
 - [ ] Criteria are load-bearing: each fails today and can only pass through this work; none restates the Approach.
 - [ ] Each `Vérification :` says where the proof lives, concretely enough that someone else can find it.
+- [ ] When tickets wait on it, the spike has an owner: an open blocking question names, as `Responsable`, the role of the person who starts it and says what must be settled; a story of a validated feature depends on a spike only then.
 - [ ] One criterion records the answer where the waiting tickets will find it; one names who must accept it, by role.
 - [ ] Requirement criteria are cited (`req-014#ac2`), never copied.
 - [ ] No source-code paths or snippets, no names of people, no estimates.

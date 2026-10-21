@@ -13,7 +13,7 @@ depends_on: []
 
 ## Description
 
-Quand les propriétés d'un artefact ne peuvent pas être lues, la page de l'artefact (sc4) affiche « Le frontmatter de cet artefact est illisible. » `[observé]`.
+Quand les propriétés d'un artefact ne peuvent pas être lues, la page de l'artefact (sc-004) affiche « Le frontmatter de cet artefact est illisible. » `[observé]`.
 L'expérience veut « Les propriétés de cet artefact sont illisibles. » dans l'état st21, et sa règle de ton interdit le mot « frontmatter » dans l'interface `[document]` (`EXPERIENCE.md`, « Ton et formulations »).
 Sévérité P3 `[hypothèse]` : le message est compris d'un lecteur de la méthode et le corps de l'artefact s'affiche quand même ; seul le mot est faux pour un lecteur du métier.
 

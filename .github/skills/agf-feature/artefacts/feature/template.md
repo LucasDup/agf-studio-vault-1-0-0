@@ -3,7 +3,7 @@ id: ftr-<nnn>
 type: feature
 title: <titre court du résultat visé>
 status: draft
-template_version: 4
+template_version: 5
 kpis: []
 depends_on: []
 ---
@@ -69,12 +69,13 @@ Name the boundary the feature follows (a capability, a journey, a user-facing ar
 <!--
 Written by the architect (agf-architecture, which asks agf-feature to write the table). One row per interface contract (API, event, schema) the feature creates or changes; the vault holds the change, never the contract: the code repository stays the reference, and the feature's files are never updated after the feature is `ready`.
 `Contrat` is the exact name of a row of the architecture's `## Contrats`. `Fichier` is a file of the feature's `contracts/` folder, named `<contract-slug>.<ext>` in lowercase ASCII, in the contract's own format: the whole file for a new contract, only the changed sections for an existing one. `Nature` is `compatible` (the default) or `cassant`; a breaking change is a whole new contract and has a decision saying why a compatible change was not possible, with the impact on the consumers.
+`Story` is the ID of the story that applies the row: it stays empty until the breakdown cuts the stories, which then asks agf-feature to fill it (REQ-16.3 brings an older feature's table up to date at its next change); `links.py contracts` reads it.
 A feature that changes no contract writes « Aucune. » and no table.
 -->
 
-| Contrat | Fichier | Nature |
-|---|---|---|
-| <nom du contrat, tel que dans l'architecture> | <fichier de contracts/> | <compatible ou cassant> |
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| <nom du contrat, tel que dans l'architecture> | <fichier de contracts/> | <compatible ou cassant> | <sty-nnn, vide jusqu'au découpage> |
 
 ## Terminé quand
 
@@ -109,7 +110,7 @@ The feature cannot be `validated` or `ready` with a blocking question open, and 
 <!--
 Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a later decision replaces an earlier one with `Remplace`, and the replaced entry moves to the history.
 Record here: choices the user made (so they are not asked again, a declined suggestion included), the verdict of the `edge-case-hunter` review lens before `validated`, and the choices made while slicing into stories (tracer path, order, deferred scope).
-A product-wide decision is carried over to the PRD's decisions or to the architecture (ADR) before the feature is `done`; the new entry cites this one.
+A product-wide decision is carried over to the PRD's decisions or to the architecture, as a new `adr` file, before the feature is `done`; the new entry cites this one.
 -->
 
 - **d1** · <AAAA-MM-JJ> · <décision en une phrase>

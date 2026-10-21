@@ -70,7 +70,7 @@ Gates say what each status requires.
 ### Entering `done`
 
 - [ ] Every story, spike and bug in the folder is `done` or dropped.
-- [ ] Product-wide decisions are carried over to the PRD's standing decisions or to the architecture, citing this feature.
+- [ ] Product-wide decisions are carried over to the PRD's standing decisions or to the architecture as a new `adr` file, citing this feature.
 - [ ] No question is open.
 
 ### Entering `dropped`

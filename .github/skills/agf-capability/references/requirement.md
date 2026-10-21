@@ -7,7 +7,7 @@ Everything written into the artefact is French and follows the method glossary.
 ## One behaviour, one requirement
 
 - A requirement states one behaviour (or one quality), testable alone: an « et » between two behaviours means two requirements.
-- It says what, never how: technology, data model and algorithm belong to the architecture (field `adrs`) or to the story.
+- It says what, never how: technology, data model and algorithm belong to the architecture (field `adrs`, which lists `adr-<nnn>` decisions) or to the story.
 - Every sentence would change a developer's or a tester's decision if removed; otherwise cut it.
 - Domain nouns are the product glossary's terms, with no synonym.
 - No adjective or adverb without a bound (« rapide », « convivial », « correctement », « gérer », « raisonnable »).
@@ -73,4 +73,4 @@ Before writing the criteria, walk the grid of the company test team's `testing-a
 - When a requirement that replaces another becomes `active`, the replaced one becomes `retired` in the same change.
 - Follow-ups (`follow_ups` of `transition.py`) are applied only when the calling skill asks.
 - An `active` requirement is corrected in place only when no criterion's verdict changes, and the correction is recorded as a decision; otherwise a new requirement `replaces` it.
-- Links (`opportunities`, `features`, `replaces`, `adrs`) are stored on this side only; a feature's requirement list and a capability's are computed when read.
+- Links (`opportunities`, `features`, `replaces`, `adrs`, the last naming `adr` artefacts) are stored on this side only; a feature's requirement list and a capability's are computed when read.

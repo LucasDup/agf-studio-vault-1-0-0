@@ -16,8 +16,11 @@ Les templates sont verrouillés : un artefact garde la même structure d'un prod
 | requirement : un comportement et ses critères d'acceptation | `req-<nnn>` | Business Analyst | `proposed`, `active`, `retired` | dans le dossier de sa capability |
 | journey : les étapes d'un utilisateur, reliées aux capabilities et aux requirements | `jrn-<nnn>` | UX Designer | `draft`, `active`, `retired` | `product-knowledge/journeys/` |
 | design : l'apparence du produit, son socle et ses tokens (document vivant) | aucun | UX Designer | `draft`, `active` | `product-knowledge/DESIGN.md` |
-| experience : les écrans, les formulations, les états, les interactions, l'accessibilité (document vivant) | aucun | UX Designer | `draft`, `active` | `product-knowledge/EXPERIENCE.md` |
-| architecture : paradigme, ADR, pile technique (document vivant) | aucun | Architect | `draft`, `active` | `product-knowledge/ARCHITECTURE.md` |
+| experience : l'index des écrans, les formulations, le comportement des composants, l'accessibilité (document vivant) | aucun | UX Designer | `draft`, `active` | `product-knowledge/experience/EXPERIENCE.md` |
+| screen : un écran, ses états, ses éléments et leurs identifiants de test | `sc-<nnn>` | UX Designer | `draft`, `active`, `retired` | `product-knowledge/experience/screens/` |
+| architecture : paradigme, conventions, contrats, pile technique, écarts (document vivant) | aucun | Architect | `draft`, `active` | `product-knowledge/architecture/ARCHITECTURE.md` |
+| adr : une décision d'architecture | `adr-<nnn>` | Architect | `proposed`, `accepted`, `superseded` | `product-knowledge/architecture/decisions/` |
+| repository : un repository déclaré, son contenu, sa pile, ses contrats | le nom déclaré | Architect | `active`, `retired` | `product-knowledge/architecture/repositories/` |
 | feature : l'unité de changement (en Jira, une epic) | `ftr-<nnn>` | PM | `draft`, `validated`, `ready`, `in-progress`, `done`, `dropped` | `product-delivery/features/ftr-<nnn>-<slug>/feature.md` |
 | story : une tranche de la feature qu'une session peut planifier et finir | `sty-<nnn>` | Business Analyst | `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped` | dans le dossier de sa feature, ou `product-delivery/backlog/` |
 | spike : une étude de faisabilité | `spk-<nnn>` | Business Analyst | mêmes statuts | idem |
@@ -54,7 +57,8 @@ Les non-functional requirements de tout le produit vivent dans `cap-nfr`.
 - Un ID ne change jamais, et un fichier n'est jamais supprimé, seulement retiré.
 - Un fichier s'appelle `<id>-<slug>.md`, le slug étant tiré du titre en ASCII minuscule.
   Les liens utilisent les ID, jamais les chemins : on peut renommer un fichier librement.
-- Dans un fichier : `req-245#ac2` (critère d'acceptation), `jrn-004#s3` (étape), `adr-<nnn>` (décision d'architecture).
+- Dans un fichier : `req-245#ac2` (critère d'acceptation), `jrn-004#s3` (étape), `adr-<nnn>` (décision d'architecture), `sc-006` (écran) et `sc-006#st4` (état d'un écran, dont le numéro est propre à l'écran).
+- Un repository n'a pas de numéro : son ID est le nom déclaré dans `agf-method/config.toml` (`factura-api`).
 
 ## Les liens
 
@@ -66,6 +70,7 @@ Un lien vers du code s'écrit `<repository>:<chemin>` (voir `code.md`).
 
 - **`proposed`** (requirement) : le comportement est voulu mais pas encore livré.
   Un requirement qui décrit le comportement actuel est écrit `active`, avec sa provenance.
+- **`proposed`**, **`accepted`**, **`superseded`** (adr) : une décision proposée est relue puis `accepted` ; elle n'est plus modifiée, et c'est l'adr qui la remplace qui la fait passer `superseded` quand il est `accepted`.
 - **`active`** : en vigueur.
 - **`retired`**, **`dropped`** : états finaux ; pour revenir en arrière, on crée un nouvel artefact qui cite l'ancien.
 - **`blocked`** (ticket) : le ticket attend la levée d'un blocage.
@@ -89,6 +94,9 @@ Le PRD, le product glossary, le design, l'experience et l'architecture n'ont pas
 Ils n'ont pas d'état `proposed` : ce qui est merged est en vigueur.
 Seul le skill du responsable les écrit (PM pour le PRD et le product glossary, UX Designer pour le design et l'experience, Architect pour l'architecture).
 L'experience n'a pas de journeys : elle cite les journeys par leur ID.
+L'architecture et l'experience sont des dossiers : chaque décision (`adr`), chaque repository et chaque écran (`screen`) est un fichier à part, avec son propre cycle de vie, à côté du document vivant.
+Une décision `accepted` n'est jamais modifiée : un changement est un nouvel adr qui remplace l'ancien (`supersedes`), et l'écart entre le code et une décision se note dans le tableau « Écarts » de l'architecture.
+Le design reste un seul fichier à la racine de `product-knowledge/`.
 Une merge request qui les touche est approuvée par une personne qui tient le rôle du responsable ; c'est une convention d'équipe, aucun fichier `CODEOWNERS` n'est écrit.
 Un changement voyage avec la merge request de la feature qui l'a causé, ou dans sa propre petite merge request quand il n'y a pas de feature (voir `git.md`).
 Un terme renommé dans le product glossary garde l'ancien mot dans « synonymes à éviter ».

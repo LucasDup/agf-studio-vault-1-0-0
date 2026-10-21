@@ -68,7 +68,7 @@ Et l'artefact au statut active est compté dans « en vigueur »
 
 ## Décisions
 
-- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-c4e408e0) : Validé : aucun blocker ni major. Un seul minor : le statut choisi n'est pas remis à zéro quand on passe d'un vault à un autre. Le back et le front couvrent req-030#ac1 à ac4, avec des tests, et les captures sont conformes à sc2, st5 et cp15.
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-c4e408e0) : Validé : aucun blocker ni major. Un seul minor : le statut choisi n'est pas remis à zéro quand on passe d'un vault à un autre. Le back et le front couvrent req-030#ac1 à ac4, avec des tests, et les captures sont conformes à sc-002, st5 et cp15.
   - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
   - Décidé par : reviewer
 - **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
