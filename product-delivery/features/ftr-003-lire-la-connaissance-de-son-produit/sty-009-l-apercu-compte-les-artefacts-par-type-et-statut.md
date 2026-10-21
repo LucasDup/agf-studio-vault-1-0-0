@@ -63,3 +63,7 @@ Un product owner ouvre son vault et voit le nombre d'artefacts par type et par s
 - **d9** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-21 · sandbox-product-20261021t122645z-ftr-003-build-sty-009/build-10 · agf-studio-acceptance@d83d51b5b21afd321410aacfe5a1b51a199e6a10, agf-studio-back@3f15bec980e1684f0c784d6a2f14d0afca82cea2, agf-studio-front@6d3ed589e0e6026b6bf5456614960a0a17e6cabe · build passed, unit passed, contract passed, accessibility passed, acceptance passed
