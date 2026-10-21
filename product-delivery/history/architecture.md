@@ -167,3 +167,26 @@ Origine : architecture · dropped
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-041, adr-046, adr-048, adr-050 et adr-052 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
+
+Origine : architecture · dropped
+- **q15** · 2026-10-20 · dropped · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-019 montre le nom de git tel quel en attendant la réponse [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Réglée par adr-060 : l'auteur d'une modification s'affiche tel que git l'enregistre (prd#d30) ; la question ne peut pas être « answered » par le script, qui n'accepte pas un adr comme réponse
+
+Origine : architecture · dropped
+- **q23** · 2026-10-20 · dropped · Le product owner confirme-t-il les décisions que la coordination a proposées ? Sont à confirmer : adr-013 à adr-016, adr-017 à adr-019, adr-023 à adr-031, adr-033 à adr-035 et l'exception adr-032 ; chacune porte « Décidé par : exécution headless » tant qu'il ne les a pas confirmées, ce qui est une porte avant le statut active.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+  - Raison : Confirmation par délégation du product owner d'agf-studio (2026-10-21) des décisions adr-013 à adr-016, adr-017 à adr-019, adr-023 à adr-031, adr-033 à adr-035 et de l'exception adr-032 ; la mention « exécution headless » reste, la méthode n'offrant pas d'entrée de confirmation
+
+Origine : architecture · dropped
+- **q34** · 2026-10-21 · dropped · Les emplacements du Paradigme, des Conventions, de la Pile technique et de la Carte capabilities → architecture nomment encore bmad-ihm (backend/src/main/java/tech/bank/bmadihm/…, frontend/src/app/) alors que les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9), qui n'ont encore aucun code [observé]. Quels paquets et quels dossiers le back end et le front gardent-ils, et les conventions [ADOPTÉ] lues dans bmad-ihm valent-elles encore ? La décision adr-058 corrige le seul chemin du fichier OpenAPI.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - Raison : Réglée le 2026-10-21 : les sections Paradigme, Conventions, Pile technique et Carte capabilities → architecture nomment agf-studio-back et agf-studio-front [observé] ; le script n'accepte pas une réponse sans décision d<n>

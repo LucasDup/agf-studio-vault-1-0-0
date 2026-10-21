@@ -9,19 +9,22 @@ template_version: 4
 
 ## Paradigme
 
-Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` pour le découpage en couches, `[hypothèse]` pour les adapters du vault, qui n'existent pas encore.
+Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` : `agf-studio-back` a déjà ses adapters de lecture du vault (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/`), pas encore ceux de la plateforme (agents, MongoDB, espaces git).
 Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner le super agent de la méthode par le Copilot SDK, une session par conversation dans son propre conteneur (`adr-046`, `adr-056`) et n'écrit dans le vault que par les skills d'agf-method que cet agent exécute (`adr-042`) ; le vault reste la seule source des artefacts. Le même back end tourne sous un profil local, sans connexion, et un profil partagé (`adr-053`).
 Les accès externes nouveaux passent par cinq ports : runtime d'agents, espace git, secrets, identité, mesure d'usage (`adr-037`).
 Deux parties construites séparément (back end, front end) ne se rencontrent que par l'API HTTP du back end (voir « Contrats »).
-Seule la règle « le domaine n'importe ni Spring, ni JPA, ni servlet » est vérifiée par un test d'architecture (`bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java`, `architecture#q1`).
+Aucun test d'architecture ne garde les sens de dépendance dans `agf-studio-back` : ni ArchUnit ni test de paquet n'y existent `[observé]` (`agf-studio-back:pom.xml`, `agf-studio-back:src/test/java/`), alors qu'`adr-013` le demande (`architecture#q1`).
 
 | Couche | Emplacement |
 |---|---|
-| Domaine et ports (entrants, sortants) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/` |
-| Services d'application | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/` |
-| Adapters entrants (web) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` |
-| Adapters sortants (scripts du vault, git, fichiers) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/` |
-| Interface web (Angular) | `bmad-ihm:frontend/src/app/` |
+| Domaine : modèle, exceptions et ports (entrants, sortants) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/` |
+| Services d'application (un cas d'usage par service) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/` |
+| Adapters entrants (web) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` |
+| Adapters sortants (scripts du vault, git, fichiers) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/` |
+| Configuration Spring | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/config/` |
+| Interface web (Angular) | `agf-studio-front:src/app/` (aujourd'hui `artifacts/` : composants, services et modèles de la lecture des artefacts, et `app.routes.ts`) |
+
+La couche externe du back end s'appelle `infrastructure` (`infrastructure/in`, `infrastructure/out`) dans `agf-studio-back`, comme la contrainte `ck:2-architecture#2-1-architecture-hexagonale-java@4853a77` la nomme ; les anciens `adapter/in` et `adapter/out` de bmad-ihm ne sont pas repris.
 
 ## Standards hérités
 
@@ -763,17 +766,41 @@ flowchart LR
 - **Remplace :** adr-036
 - **Pas encore respectée par :** agf-studio-back:contracts/openapi.yaml n'existe pas ; sty-001 de ftr-003 le crée à partir des fichiers de contracts/ de la feature.
 
+### adr-059 · Une session d'agent ne demande jamais d'approuver un outil : la liste d'autorisations de la méthode, étendue par le spike, et l'isolation du conteneur comme filet
+
+- **Type :** decision
+- **Porte sur :** cap-super-agent, cap-nfr
+- **Empêche :** Une session d'agent bloquée sur une demande d'approbation d'outil qu'aucun écran d'agf-studio ne porte, ou un Copilot CLI lancé avec tous les outils autorisés en comptant sur la seule isolation.
+- **Règle :** Le Copilot CLI d'une session démarre avec la liste d'autorisations que la méthode conseille (shell(uv:*) et write, agf-method/help/copilot.md), étendue des seuls outils que le spike spk-001 observe appelés par les skills de la méthode, listés dans cet ADR quand le spike est fait ; la session ne demande jamais à l'utilisateur d'approuver un outil, aucun écran d'agf-studio ne portant cette approbation ; l'isolation du conteneur de session (req-031, adr-046) est le filet de sécurité, pas la politique ; --allow-all-tools et --allow-all sont exclus.
+- **Pourquoi :** [déclaré] (product owner d'agf-studio, 2026-10-21) : réponse à ftr-002#q4, qui opposait la liste conseillée par la méthode à l'autorisation de tout sous l'isolation du conteneur. La liste de la méthode est [document] (agf-method/help/copilot.md, section « Copilot CLI : éviter une validation par commande ») ; elle précise que shell(uv:*) laisse uv lancer n'importe quel script Python, risque que l'isolation du conteneur borne (req-031, adr-046). Écarté : tout autoriser (--allow-all-tools), qui ne laisse aucune règle d'interdiction à une session dont le shell est ouvert ; demander l'approbation à l'utilisateur, impossible sans écran. Les outils ajoutés par le spike sont [hypothèse] tant que spk-001 n'est pas fait. À revoir avant le 2026-11-20, après le spike (le script n'accepte une date de revue que pour une exception).
+- **Depuis :** 2026-10-21
+- **Décidé par :** coordinateur (délégation du product owner, 2026-10-21)
+- **Remplace :** aucune
+- **Pas encore respectée par :** aucun
+
+### adr-060 · L'historique git et le diff se lisent par JGit ; l'auteur s'affiche tel que git l'enregistre, l'identité du commit étant celle de l'utilisateur qui a demandé
+
+- **Type :** decision
+- **Porte sur :** cap-historique
+- **Empêche :** Un historique tiré d'instantanés du produit ou d'un appel à l'API d'un fournisseur, qui ne dit pas ce que git enregistre, ou un nom d'auteur pseudonymisé ou remplacé par un rôle qui ne dit plus qui a demandé la modification.
+- **Règle :** Le back end lit avec JGit, sans jamais écrire, les commits qui touchent le fichier d'un artefact en suivant les renommages (le nom de fichier porte le slug), le contenu du fichier à deux commits, et envoie au front le diff mot à mot du texte markdown ; il montre le nom de l'auteur et la date de git tels que git les enregistre, sans pseudonyme ni rôle de remplacement, puisque les commits d'un espace portent l'identité de l'utilisateur qui a demandé (adr-048) ; un vault qui n'est pas un repository git n'a aucun historique, et l'artefact reste lisible.
+- **Pourquoi :** [déclaré] (product owner d'agf-studio, 2026-10-21) : réponse à architecture#q15, l'auteur s'affiche tel que git l'enregistre, car les commits d'un espace portent l'identité de l'utilisateur qui a demandé (prd#d30). Reprend la règle d'adr-019 (décision 3 du cadrage [déclaré], qui modifié et quand) en levant la question de l'auteur. [observé] JGit 6.10.1 est dans le code (agf-studio-back:pom.xml) et l'adapter de lecture existe (agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java) ; le suivi des renommages par FollowFilter reste non vérifié pour 6.10 ; le diff mot à mot est à écrire, JGit donne des lignes. Remplace adr-019.
+- **Depuis :** 2026-10-21
+- **Décidé par :** coordinateur (délégation du product owner, 2026-10-21)
+- **Remplace :** adr-019
+- **Pas encore respectée par :** Aucun adapter de diff dans agf-studio-back : seul l'historique est lu (agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java) ; la route de diff est au contrat sans controller.
+
 ## Conventions
 
 | Sujet | Convention |
 |---|---|
-| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/domain/port/`). Un artefact s'adresse par son ID (`req-014`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-043`, `architecture#q19`). Une branche de conversation s'appelle `agf-studio/conv-<id>` (`adr-048`) ; un espace se désigne par son trigramme (`adr-050`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
-| Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` `[ADOPTÉ]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[hypothèse]` d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-036`). La date d'une entrée reste `AAAA-MM-JJ` comme la méthode l'écrit ; celle de git garde le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
-| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Le vault ne change que par les skills d'agf-method exécutés par les agents, puis par les commits et la fusion du back end sur « OK », après `check.py` (`adr-042`, `adr-048`, `adr-049`) ; l'état de la plateforme ne change que dans ses trois agrégats MongoDB, chacun avec un seul écrivain (`adr-038`, `adr-050`). Un script d'agf-method échoue ou dépasse son délai : l'API le dit pour la partie concernée, jamais les artefacts d'un autre vault (`req-028#ac5`, `adr-043`). Aucun secret dans la configuration commitée ; jetons GitLab et conversations chiffrés, jamais renvoyés ni journalisés (`adr-051`, `adr-052`) ; jeton GitHub en mémoire de session (`adr-041`). Toute réponse HTTP porte les en-têtes de sécurité obligatoires (CSP `default-src 'self'`, `nosniff`, `X-Frame-Options: DENY`, HSTS, `Cache-Control: no-store` pour les données sensibles) `[document]` (`ck:7-securite#7-4-securite-backend-java/securite-http-en-tetes-obligatoires@265a822`). |
+| Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/port/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/`) ; un cas d'usage entrant s'appelle `...UseCase` et son service `...Service` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/`). Un artefact s'adresse par son ID (`req-014`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-043`, `architecture#q19`). Une branche de conversation s'appelle `agf-studio/conv-<id>` (`adr-048`) ; un espace se désigne par son trigramme (`adr-050`). La clé `{vault}` est le nom que la configuration donne au dossier de chaque vault, unique dans la configuration. |
+| Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs HTTP en `application/problem+json` avec `code` et `reference` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ApiExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DataResponse.java`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/VaultListController.java`), d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-058`). La date d'une entrée reste `AAAA-MM-JJ` comme la méthode l'écrit ; celle de git garde le fuseau que git enregistre ; le format affiché est une question du design (`experience#q20`). |
+| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Le vault ne change que par les skills d'agf-method exécutés par les agents, puis par les commits et la fusion du back end sur « OK », après `check.py` (`adr-042`, `adr-048`, `adr-049`) ; l'état de la plateforme ne change que dans ses trois agrégats MongoDB, chacun avec un seul écrivain (`adr-038`, `adr-050`). Un script d'agf-method échoue ou dépasse son délai : l'API le dit pour la partie concernée, jamais les artefacts d'un autre vault (`req-028#ac4`, `adr-043`). Aucun secret dans la configuration commitée ; jetons GitLab et conversations chiffrés, jamais renvoyés ni journalisés (`adr-051`, `adr-052`) ; jeton GitHub en mémoire de session (`adr-041`). Toute réponse HTTP porte les en-têtes de sécurité obligatoires (CSP `default-src 'self'`, `nosniff`, `X-Frame-Options: DENY`, HSTS, `Cache-Control: no-store` pour les données sensibles) `[document]` (`ck:7-securite#7-4-securite-backend-java/securite-http-en-tetes-obligatoires@265a822`). |
 
 ## Contrats
 
-Le contrat HTTP est le fichier OpenAPI `agf-studio-back:contracts/openapi.yaml`, chemin que le contrôle de contrat attend et qui n'existe pas encore `[observé]` (`agf-studio-back:ci/contract`) ; tant qu'il manque, la source est le dossier `contracts/` de la feature qui crée la route, un fichier par contrat, complet, et le schéma d'erreur `Problem` identique dans chacun (`adr-058`).
+Le contrat HTTP est le fichier OpenAPI `agf-studio-back:contracts/openapi.yaml`, chemin que le contrôle de contrat attend `[observé]` (`agf-studio-back:ci/contract`) ; il existe et décrit aujourd'hui les routes de lecture `listVaults`, `listArtifacts`, `getArtifact`, `getArtifactLinks`, `getArtifactHistory`, `getArtifactDiff` et `getVaultOverview` `[observé]` ; pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/` de la feature qui la crée, un fichier par contrat, complet, et le schéma d'erreur `Problem` identique dans chacun (`adr-058`).
 Une ligne par route, nommée court ; la route et les requirements qu'elle sert sont ci-dessous.
 
 | Contrat | Type | Propriétaire | Emplacement |
@@ -795,36 +822,37 @@ Une ligne par route, nommée court ; la route et les requirements qu'elle sert s
 | `conversation-review` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
 
-- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` ou `422` (`req-028`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche (`req-027`).
+- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` ou `422` (`req-028`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche et rôle du repository, lu dans la section « Repositories » de cette architecture, `null` quand elle ne le décrit pas (`req-027`).
 - `artifact-list` : `GET …/vaults/{vault}/artifacts`, avec `?type=` et `?status=` ; clé, type, titre, statut, famille, fichier source (`req-015`, `req-019`, `req-030`). `vault-overview` : `GET …/vaults/{vault}/overview`, les comptes par type et par statut et les trois groupes de `req-030` (`[hypothèse]`, `experience#q17`).
 - `artifact` : `GET …/artifacts/{key}`, frontmatter typé, corps markdown, statut, famille et fichier source (`req-016` à `req-019`). `artifact-links` : `…/links`, liens sortants et entrants (`req-020`, `req-021`).
 - `artifact-graph` : `…/artifacts/{key}/graph`, et `vault-graph` : `GET …/vaults/{vault}/graph` ; nœuds (clé, type, statut, titre) et liens (source, cible, champ), nœud introuvable compris (`req-022`, `req-023`).
 - `artifact-history` : `…/history`, des commits (identifiant, date, auteur, objet) ; `artifact-diff` : `…/diff?from=&to=` où `from` et `to` sont des identifiants de commit, `from` absent pour la version précédente ; un état (`changed`, `identical`, `first-version`), le changement de statut en deux pastilles et les segments du corps de genre `added`, `removed` ou `kept` avec leur texte : le front ne lit jamais le YAML (`req-024`, `req-025`, `adr-018`).
-- Une route de lecture dont le script ou la lecture git échoue ou dépasse le délai répond `503` avec `Retry-After` et un code `<contrat>-unavailable`, sauf les liens, qui le disent par sens dans une réponse `200` (`req-028#ac5`, `ck:2-architecture#2-3-conception-d-api-rest@a02aa42`).
+- Une route de lecture dont le script ou la lecture git échoue ou dépasse le délai répond `503` avec `Retry-After` et un code `<contrat>-unavailable`, sauf les liens, qui le disent par sens dans une réponse `200` (`req-028#ac4`, `ck:2-architecture#2-3-conception-d-api-rest@a02aa42`).
 - `decision-log` : `GET …/vaults/{vault}/decisions`, des entrées (artefact d'origine, genre, ID, date, état ou raison, texte, rôle, décision remplacée ; `req-026`). `refresh` : `POST …/vaults/{vault}/refresh` (`architecture#q22`).
 - `conversations` : `GET`, `POST …/spaces/{trigramme}/conversations`, `GET`, `PATCH …/conversations/{id}` (abandon et reprise, `ftr-002#d11`), `POST …/conversations/{id}/messages`, `POST …/conversations/{id}/interruptions` ; une conversation porte son espace, l'artefact de départ, son état et la fin de sa rétention (`req-048`, `req-051`, `req-053`). `conversation-stream` : `GET …/conversations/{id}/stream`, les événements de la session en `text/event-stream`, la cause d'un échec de session typée (`adr-055`, `req-056`). `conversation-review` : `GET …/conversations/{id}/review`, les changements proposés en segments par artefact touché, à une révision ; `POST …/conversations/{id}/merges`, « OK » sur la révision relue, asynchrone, puis `GET …/merges/{mergeId}`, qui dit ce qui bloque ; une résolution de conflit par l'agent demande un nouveau « OK » (`req-049`, `req-050`, `adr-049`, `ftr-002#d10`). Aucun verbe dans les chemins, `202` et `Location` pour un traitement asynchrone `[document]` (`ck:2-architecture#2-3-conception-d-api-rest@a02aa42`). Les contrats des espaces, de la connexion, des jetons et de la progression restent à écrire (`architecture#q33`).
 - Le back end appelle `check.py` avant chaque fusion (`adr-049`) ; il n'appelle ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py`, qui ne servent pas la lecture ; `adr-018` reste.
 
 ## Pile technique
 
-Versions lues dans les fichiers de build du code (`bmad-ihm:backend/pom.xml`, `bmad-ihm:frontend/package.json`, `bmad-ihm:frontend/Dockerfile`, `bmad-ihm:backend/Dockerfile`) ; le code en reste propriétaire. Retirés par `adr-027` : PostgreSQL 16, Flyway, Spring Vault 3.1.3, AWS SDK S3 2.25.33, Bouncy Castle 1.78.1, Resilience4j 2.3.0, Bucket4j 8.14.0, HashiCorp Vault, Terraform.
+Versions lues dans les fichiers de build du code `[observé]` (`agf-studio-back:pom.xml`, `agf-studio-front:package.json`, `agf-studio-back:.agf/app.Dockerfile`, `agf-studio-front:.agf/app.Dockerfile`) ; le code en reste propriétaire. Retirés par `adr-027` : PostgreSQL 16, Flyway, Spring Vault 3.1.3, AWS SDK S3 2.25.33, Bouncy Castle 1.78.1, Resilience4j 2.3.0, Bucket4j 8.14.0, HashiCorp Vault, Terraform.
 
 | Nom | Version |
 |---|---|
 | Java | 21 (exception `adr-032`) |
 | Spring Boot | 3.5.3 (exception `adr-032`) |
-| JGit | 6.10.0 ; suivi des renommages : non vérifié, à vérifier dans le jar à la première story de l'historique (le jar n'est pas dans le cache Maven local) |
-| Bibliothèque de diff mot à mot | `io.github.java-diff-utils:java-diff-utils`, version à vérifier `[hypothèse]` |
-| Caffeine | version gérée par Spring Boot 3.5.3 ; à revoir, le cache d'`adr-027` étant remplacé par `adr-038` `[hypothèse]` |
+| JGit | 6.10.1 `[observé]` (`agf-studio-back:pom.xml`) ; suivi des renommages : non vérifié |
+| springdoc-openapi, swagger-parser (tests de contrat) | 2.8.9, 2.1.31 `[observé]` (`agf-studio-back:pom.xml`) |
+| Bibliothèque de diff mot à mot | absente du code `[observé]` ; `io.github.java-diff-utils:java-diff-utils`, version à vérifier `[hypothèse]` |
+| Caffeine | absente du code `[observé]` ; aucun cache n'existe encore |
 | Copilot SDK Java | disponibilité générale du SDK depuis le 2026-06-02 (Maven, Gradle) ; la documentation du SDK Java dit encore « Public Preview » `[document]` ; version à fixer au spike (`adr-046`, `architecture#q30`) |
 | MongoDB, Spring Data MongoDB | versions à fixer avec l'équipe ABD et après la revue de Spring Boot (`adr-038`, `architecture#q29`, `architecture#q32`) |
-| ArchUnit | 1.4.1 |
-| Maven (image de build) | 3.9 |
-| Angular, Angular CDK | 20.3, 20.2 (exception `adr-032`) ; Angular Material 20.2 jusqu'à son retrait (`adr-025`) |
-| TypeScript | 5.9 |
-| marked (rendu du markdown) | 15.0 |
-| Node.js (image de build) | 22 |
-| Python, uv (hôte et image du back end) | 3.12 et 0.13 `[hypothèse]` à vérifier dans l'image (`adr-033`) ; les scripts exigent Python 3.11 ou plus (`agf-method/scripts/links.py`) |
+| ArchUnit | absent du code `[observé]` (`architecture#q1`) |
+| Maven (image de build) | wrapper du dépôt `[observé]` (`agf-studio-back:.mvn/wrapper/maven-wrapper.properties`) |
+| Angular | 20.3 `[observé]` (exception `adr-032`) ; ni Angular CDK ni Angular Material ne sont dans `agf-studio-front:package.json`, le retrait d'`adr-025` est donc acquis pour le front actuel |
+| TypeScript | 5.9 `[observé]` |
+| marked (rendu du markdown) | 15.0 `[observé]` |
+| Image d'exécution du back end, du front | `eclipse-temurin:21-jre`, `nginx:1.27-alpine` `[observé]` (`agf-studio-back:.agf/app.Dockerfile`, `agf-studio-front:.agf/app.Dockerfile`) ; la version de Node de l'image de build n'est pas fixée dans le code |
+| Python, uv (hôte et image du back end) | Python 3 de la distribution de l'image, uv non épinglé `[observé]` (`agf-studio-back:.agf/app.Dockerfile`) ; `adr-033` vise 3.12 et 0.13 `[hypothèse]`, à épingler ; les scripts exigent Python 3.11 ou plus (`agf-method/scripts/links.py`) |
 
 La bibliothèque de graphe est une question datée (`architecture#q21`).
 
@@ -832,9 +860,9 @@ La bibliothèque de graphe est une question datée (`architecture#q21`).
 
 | Repository | Rôle | Contenu |
 |---|---|---|
-| `agf-studio-back` | back end | Le back end Spring Boot et le fichier OpenAPI prévu (`adr-058`) ; aujourd'hui ses seuls scripts de CI et ses Dockerfiles `[observé]` (`agf-studio-back:ci/contract`, `agf-studio-back:.agf/app.Dockerfile`) (`ftr-003#d9`). |
-| `agf-studio-front` | front end | Le front Angular ; aujourd'hui sa configuration de CI seulement `[observé]` (`agf-studio-front:karma.ci.conf.js`) (`ftr-003#d9`). |
-| `agf-studio-acceptance` | tests d'acceptation `[hypothèse]` | À préciser : déclaré dans la configuration du vault, sans rôle donné par `ftr-003#d9`. |
+| `agf-studio-back` | back end | Le back end Spring Boot qui lit le vault et sert l'API HTTP décrite par `contracts/openapi.yaml` (`adr-058`) `[déclaré]` ; il a déjà ses routes de lecture des artefacts `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/`, `agf-studio-back:contracts/openapi.yaml`). Remote `https://github.com/sandbox/agf-studio-back.git`, branche `main` (`agf-method/config.toml`). |
+| `agf-studio-front` | front end | Le front Angular, l'interface web qui appelle l'API du back end et affiche les artefacts du vault `[déclaré]` ; il a déjà l'affichage de la liste, de la page, des liens et de l'historique d'un artefact `[observé]` (`agf-studio-front:src/app/artifacts/`). Remote `https://github.com/sandbox/agf-studio-front.git`, branche `main` (`agf-method/config.toml`). |
+| `agf-studio-acceptance` | tests d'acceptation | Le repository de tests d'acceptation, celui du tester : les scénarios Gherkin des requirements et leurs page objects, lus par la CI de la factory `[déclaré]` ; il ne porte encore qu'un `README.md` `[observé]` (`agf-studio-acceptance:README.md`). Remote `https://github.com/sandbox/agf-studio-acceptance.git`, branche `main` (`agf-method/config.toml`). |
 
 ## Structure et déploiement
 
@@ -852,23 +880,23 @@ flowchart TB
 ```
 
 Le même conteneur de back end tourne en local et sur EKS (`adr-043`) ; chaque session d'agent a son propre conteneur, sans clé ni jeton GitLab (`adr-046`) ; au MVP, un seul trigramme sur le serveur (`adr-047`).
-L'image d'exécution héritée est `cgr.dev/chainguard/jre:openjdk-21-dev`, qui a un shell busybox et `wget` et pas de Python `[observé]` (`bmad-ihm:backend/Dockerfile`) : `adr-018` impose Python et `uv` au back end, et `adr-046` une image de session avec Copilot CLI, Python et `uv`.
+L'image d'exécution du back end est `eclipse-temurin:21-jre` avec Python 3 (paquet de la distribution), `git` et `uv` installé par pip sans version épinglée `[observé]` (`agf-studio-back:.agf/app.Dockerfile`) : elle sert `adr-018` ; `adr-046` demande en plus une image de session avec Copilot CLI, Python et `uv`, qui n'existe pas encore.
 Les pratiques EKS et CloudFront de l'entreprise sont à obtenir (`architecture#q28`) ; un déploiement partagé attend la revue de l'exception `adr-032`.
 
 ## Carte capabilities → architecture
 
 Les capabilities `retired` (validation, demandes de modification, journal, audit, données personnelles) ne sont pas reprises ici.
-Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
+Un emplacement lu dans le code est `[observé]` ; un emplacement à créer est `[hypothèse]` et dit « à créer ».
 
 | Capability ou zone | Vit dans | Régie par |
 |---|---|---|
-| `cap-acces` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/` et un adapter d'IdentityPort | `adr-041`, `adr-043`, `adr-053` |
-| `cap-administration` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/` (agrégat espace) | `adr-038`, `adr-050`, `adr-052`, `adr-048`, `adr-047`, `adr-018` |
-| `cap-consultation` (liste, page, aperçu) | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-035`, `adr-025`, `adr-036` |
-| `cap-navigation` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/` | `adr-018`, `adr-031`, `adr-025` |
-| `cap-historique` | `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/out/git/` | `adr-019`, `adr-034` |
-| `cap-super-agent` | un adapter d'AgentRuntimePort et de SpaceRepositoryGitPort (agrégat conversation) | `adr-046`, `adr-042`, `adr-048`, `adr-049`, `adr-051`, `adr-053`, `adr-055`, `adr-056`, `adr-057` |
-| `cap-mesure-usage` | un adapter d'UsageEventPort et la collection des journaux de session | `adr-038`, `adr-050`, `adr-051`, `adr-054` |
+| `cap-acces` | à créer : un adapter d'IdentityPort sous `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/` ; aucune connexion n'existe `[observé]` | `adr-041`, `adr-043`, `adr-053` |
+| `cap-administration` | à créer : l'agrégat espace sous `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/` ; aujourd'hui le catalogue des vaults configurés `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/ConfiguredVaultCatalogAdapter.java`) | `adr-038`, `adr-050`, `adr-052`, `adr-048`, `adr-047`, `adr-018` |
+| `cap-consultation` (liste, page, aperçu) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/` (`ListArtifactsService`, `GetArtifactService`, `GetVaultOverviewService`) `[observé]` et `agf-studio-front:src/app/artifacts/` | `adr-018`, `adr-035`, `adr-025`, `adr-058` |
+| `cap-navigation` | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetArtifactLinksService.java` `[observé]` ; le graphe est à créer | `adr-018`, `adr-031`, `adr-025` |
+| `cap-historique` | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java` `[observé]` ; le diff est à créer | `adr-060`, `adr-034` |
+| `cap-super-agent` | à créer : un adapter d'AgentRuntimePort et de SpaceRepositoryGitPort (agrégat conversation) | `adr-046`, `adr-042`, `adr-048`, `adr-049`, `adr-051`, `adr-053`, `adr-055`, `adr-056`, `adr-057`, `adr-059` |
+| `cap-mesure-usage` | à créer : un adapter d'UsageEventPort et la collection des journaux de session | `adr-038`, `adr-050`, `adr-051`, `adr-054` |
 | `cap-nfr` | transverse | conventions, `adr-013`, `adr-032`, `adr-037`, `adr-043` |
 
 ## Reporté
@@ -886,11 +914,6 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 - **q1** · 2026-10-20 · open · Le test d'architecture doit-il garder plus que la règle du domaine, et quels noms de paquets garder ? Aujourd'hui le seul test de dépendance ne garde que le domaine (bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java), des services d'application importent des classes d'adapter, et le planning et la contrainte ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 nomment la couche externe infrastructure là où le code a adapter/in et adapter/out. La question du JDBC direct tombe avec la base (adr-014).
   - Posée par : exécution headless
   - Responsable : sponsor
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q15** · 2026-10-20 · open · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-019 montre le nom de git tel quel en attendant la réponse [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q19** · 2026-10-20 · open · Les artefacts s'adressent-ils par leur ID dans les URI de l'API, malgré la contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 qui veut des identifiants techniques (UUID) et jamais d'identifiant fonctionnel ? Le vault n'a pas d'UUID : l'identité d'un artefact est son ID (req-014, opp-013) et les cinq documents vivants n'ont que leur nom de type. Les conventions de l'API (enveloppe data, format d'erreur, pagination, documentation OpenAPI) sont une [hypothèse] tant que cette question et celle des conventions ne sont pas tranchées.
@@ -911,11 +934,6 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
 - **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-027 la garde comme recalcul forcé du cache, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
   - Posée par : exécution headless
   - Responsable : UX Designer
-  - Bloquante : non
-  - À revoir le : 2026-11-15
-- **q23** · 2026-10-20 · open · Le product owner confirme-t-il les décisions que la coordination a proposées ? Sont à confirmer : adr-013 à adr-016, adr-017 à adr-019, adr-023 à adr-031, adr-033 à adr-035 et l'exception adr-032 ; chacune porte « Décidé par : exécution headless » tant qu'il ne les a pas confirmées, ce qui est une porte avant le statut active.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-15
 - **q26** · 2026-10-20 · open · Comment agf-studio lit-il l'appartenance d'un utilisateur au groupe de l'annuaire d'un trigramme (prd#d26), alors que la connexion passe par GitHub (prd#d24) ? Piste [hypothèse] : avec les comptes GitHub gérés, les groupes du fournisseur d'identité peuvent être reliés à des équipes GitHub, qu'agf-studio lirait avec le jeton de l'utilisateur ; sinon, un accès en lecture à l'annuaire de l'entreprise. À vérifier avec l'équipe qui administre l'entreprise GitHub et l'annuaire.
@@ -958,7 +976,3 @@ Les emplacements des capabilities non retirées sont à créer `[hypothèse]`.
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q34** · 2026-10-21 · open · Les emplacements du Paradigme, des Conventions, de la Pile technique et de la Carte capabilities → architecture nomment encore bmad-ihm (backend/src/main/java/tech/bank/bmadihm/…, frontend/src/app/) alors que les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9), qui n'ont encore aucun code [observé]. Quels paquets et quels dossiers le back end et le front gardent-ils, et les conventions [ADOPTÉ] lues dans bmad-ihm valent-elles encore ? La décision adr-058 corrige le seul chemin du fichier OpenAPI.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
