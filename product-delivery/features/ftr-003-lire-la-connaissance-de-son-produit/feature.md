@@ -122,3 +122,7 @@ _2 décisions remplacées, voir l'historique._
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
+- **q6** · 2026-10-21 · open · le juge des tests a rejeté les tests après 3 tours : req-025#ac4 : profondeur none, son seul scénario n'est pas valide car il ne vérifie pas l'affichage en deux pastilles de statut ; corriger l'oracle de son scénario sous sa Règle; TC-sty-016-04 (sty-016.feature, « Un changement de statut s'affiche en deux pastilles ») : to-change, le step vérifie seulement que « draft » puis « active » figurent dans le texte du diff ; vérifier deux éléments distincts rendus comme des pastilles de statut, de texte exact « draft » puis « active »
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
