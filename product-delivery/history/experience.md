@@ -5,6 +5,11 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Décisions
 
+Origine : experience · replaced
+- **d1** · 2026-10-20 · L'experience est réécrite pour agf-studio le 2026-10-20 : elle décrit une application de lecture d'un vault agf-method (dix écrans dont la discussion, plus tard), à la place des écrans, des états et de l'accessibilité de BMAD-IHM. Décision de la demande de réécriture, [déclaré].
+  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2, et exception au design system de l'entreprise design#d1. Ce qu'on abandonne : les écrans par rôle, la validation, l'export forensique, les demandes de modification et l'onboarding. Les lignes sc-001 à sc-017, st1 à st42 et les identifiants de test de l'ancienne direction ne sont pas repris ; la numérotation sc-001…, st1… recommence pour les écrans d'agf-studio, qu'aucun ticket ne cite encore.
+  - Décidé par : exécution headless
+
 ## Questions ouvertes
 
 Origine : experience · corrected
