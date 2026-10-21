@@ -51,7 +51,7 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 ## Décisions
 
 `adr-001` à `adr-012` décrivent la chaîne de preuve de BMAD-IHM et ne sont pas réécrites ; le script n'envoie pas un adr remplacé à l'historique et le gabarit n'a pas de marque sur le bloc : la décision qui remplace dit `Remplace`, et la liste ci-dessous fait foi.
-Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-026` par `adr-036` ; `adr-017` par `adr-042` ; `adr-024` par `adr-041` ; `adr-027` par `adr-038` ; `adr-030` par `adr-044`, elle-même remplacée par `adr-048` ; `adr-033` par `adr-043` ; `adr-039` par `adr-046` ; `adr-040` par `adr-052` ; `adr-045` par `adr-047` ; `adr-061` par `adr-062` (renvois de questions corrigés) ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
+Remplacées : `adr-001` par `adr-014`, elle-même remplacée par `adr-027` ; `adr-002` par `adr-015` ; `adr-003` par `adr-016` ; `adr-005` par `adr-028` ; `adr-006` par `adr-030` ; `adr-008` par `adr-029` ; `adr-009` par `adr-017` ; `adr-010` par `adr-024` ; `adr-011` par `adr-023` ; `adr-012` par `adr-021`, elle-même remplacée par `adr-035` ; `adr-020` par `adr-034` ; `adr-022` par `adr-031` ; `adr-026` par `adr-036` ; `adr-017` par `adr-042` ; `adr-024` par `adr-041` ; `adr-027` par `adr-038` ; `adr-030` par `adr-044`, elle-même remplacée par `adr-048` ; `adr-033` par `adr-043` ; `adr-039` par `adr-046` ; `adr-040` par `adr-052` ; `adr-059` par `adr-063` ; `adr-045` par `adr-047` ; `adr-061` par `adr-062` (renvois de questions corrigés) ; `adr-004` et `adr-007` l'étaient déjà par `adr-005` et `adr-008`.
 `adr-037` à `adr-052` installent la plateforme agentique (`prd#d12`) ; `adr-046` à `adr-052` viennent de la revue de l'architecture du 2026-10-20 ; `adr-053` à `adr-057` viennent de la revue du MVP du 2026-10-20 (deux tranches, `prd#d32`).
 `adr-032` est une exception au standard d'entreprise, `adr-057` une exception à la règle de l'umbrella sur les mécanismes en double ; `adr-033` complète `adr-018` et `adr-024` sans les remplacer ; `adr-053` fait d'`adr-024` le profil local et d'`adr-041` le profil partagé.
 
@@ -814,6 +814,18 @@ flowchart LR
 - **Remplace :** adr-061
 - **Pas encore respectée par :** aucun
 
+### adr-063 · Une session d'agent ne demande jamais d'approuver un outil : le gestionnaire de permissions approuve la lecture, l'écriture et les commandes uv, refuse le reste avec une raison lisible, et l'isolation du conteneur reste le filet
+
+- **Type :** decision
+- **Porte sur :** cap-super-agent, cap-nfr
+- **Empêche :** Une session d'agent bloquée sur une demande d'approbation d'outil qu'aucun écran d'agf-studio ne porte, un Copilot CLI lancé avec tous les outils autorisés, ou une session qui s'arrête parce que ses lectures ne sont pas approuvées.
+- **Règle :** Le gestionnaire de permissions que le back end donne à la session du Copilot SDK Java approuve trois familles de demandes et refuse tout le reste : (1) `read`, soit les lectures de fichiers que le CLI fait lui-même, y compris `glob` et la liste d'un dossier, dans le worktree de la conversation ; (2) `write` ; (3) `shell` dont la commande commence par `uv ` (shell(uv:*), la liste de agf-method/help/copilot.md). Toute autre demande est refusée avec une raison en français que l'agent peut lire et qui lui suffit pour changer de voie. La session ne demande jamais à l'utilisateur d'approuver un outil, aucun écran d'agf-studio ne portant cette approbation ; --allow-all-tools et --allow-all sont exclus. Le filtre « commence par uv » borne le programme lancé, pas ses entrées : une commande `uv run … <<< '…'` ou `uv run … << 'EOF'` passe avec un texte arbitraire, et c'est conforme à l'intention ; l'isolation du conteneur de session (req-031, adr-046) reste le filet de sécurité, pas la politique. Revue du 2026-10-21, après le spike spk-001.
+- **Pourquoi :** [observé] (inbox/spike-spk-001/rapport-2026-10-21.md, §4 ; inbox/spike-spk-001/java/src/main/java/spike/Main.java ; inbox/spike-spk-001/stage-c-java-sdk.log) : sous Copilot CLI 1.0.102 piloté par le Copilot SDK Java 1.0.25, le CLI n'approuve seul que ses lectures en mode `-p` ; sous le SDK, elles sont des demandes à part, et le premier essai s'arrêtait faute de les approuver. Le log de l'étape C montre 8 lectures et 10 commandes `uv` approuvées, et deux commandes refusées puis contournées par l'agent : `find … | head` (remplacée par `glob`) et `echo '…' | uv run …` (remplacée par une forme `uv run`). Que le here-string passe le filtre est une affirmation du rapport : le log réduit tronque les commandes et n'en montre pas le texte [hypothèse]. La règle de départ est [déclaré] (product owner d'agf-studio, 2026-10-21) dans adr-059, dont ce texte reprend le principe et le complète des observations du spike ; la liste de la méthode est [document] (agf-method/help/copilot.md). Le prototype a tourné avec un modèle seul (claude-haiku-4.5) et une seule demande (agf-opportunity) : les skills qui appellent d'autres outils que ces trois familles restent à observer au fil des stories [hypothèse]. Remplace adr-059.
+- **Depuis :** 2026-10-21
+- **Décidé par :** exécution headless
+- **Remplace :** adr-059
+- **Pas encore respectée par :** aucun
+
 ## Conventions
 
 | Sujet | Convention |
@@ -870,7 +882,9 @@ Versions lues dans les fichiers de build du code `[observé]` (`agf-studio-back:
 | springdoc-openapi, swagger-parser (tests de contrat) | 2.8.9, 2.1.31 `[observé]` (`agf-studio-back:pom.xml`) |
 | Bibliothèque de diff mot à mot | absente du code `[observé]` ; `io.github.java-diff-utils:java-diff-utils`, version à vérifier `[hypothèse]` |
 | Caffeine | absente du code `[observé]` ; aucun cache n'existe encore |
-| Copilot SDK Java | disponibilité générale du SDK depuis le 2026-06-02 (Maven, Gradle) ; la documentation du SDK Java dit encore « Public Preview » `[document]` ; version à fixer au spike (`adr-046`, `architecture#q30`) |
+| Copilot SDK Java | 1.0.25 (`com.github:copilot-sdk-java`) `[observé]` (`inbox/spike-spk-001/java/`, spike `spk-001`, 2026-10-21) ; disponibilité générale du SDK depuis le 2026-06-02 (Maven, Gradle) ; la documentation du SDK Java dit encore « Public Preview » `[document]` |
+| Copilot CLI (image de session) | 1.0.102 `[observé]` (`inbox/spike-spk-001/container/Dockerfile`, `npm install -g @github/copilot@1.0.102`) ; la version 0.0.354 n'a ni mode serveur ni chargement des agents par `--add-dir`, elle est exclue ; à épingler dans l'image de session (`adr-046`) |
+| Java du pilote du spike | 21 `[observé]` (`inbox/spike-spk-001/java/`), comme le back end |
 | MongoDB, Spring Data MongoDB | versions à fixer avec l'équipe ABD et après la revue de Spring Boot (`adr-038`, `architecture#q29`, `architecture#q32`) |
 | ArchUnit | absent du code `[observé]` (`architecture#q1`) |
 | Maven (image de build) | wrapper du dépôt `[observé]` (`agf-studio-back:.mvn/wrapper/maven-wrapper.properties`) |
@@ -879,6 +893,8 @@ Versions lues dans les fichiers de build du code `[observé]` (`agf-studio-back:
 | marked (rendu du markdown) | 15.0 `[observé]` |
 | Image d'exécution du back end, du front | `eclipse-temurin:21-jre`, `nginx:1.27-alpine` `[observé]` (`agf-studio-back:.agf/app.Dockerfile`, `agf-studio-front:.agf/app.Dockerfile`) ; la version de Node de l'image de build n'est pas fixée dans le code |
 | Python, uv (hôte et image du back end) | Python 3 de la distribution de l'image, uv non épinglé `[observé]` (`agf-studio-back:.agf/app.Dockerfile`) ; `adr-033` vise 3.12 et 0.13 `[hypothèse]`, à épingler ; les scripts exigent Python 3.11 ou plus (`agf-method/scripts/links.py`) |
+
+Le SDK Java peut soit lancer le CLI lui-même (connexion stdio, `setCliPath`), seul cas exercé par le spike, soit se connecter à un CLI lancé en serveur dans un autre conteneur (`setCliUrl(host:port)`), cas que `adr-046` exige (le SDK dans le pod du back end, le CLI dans le conteneur de session) : l'API existe `[observé]` mais n'a pas été exercée, et la story traceur `sty-020` doit l'exercer en premier.
 
 La bibliothèque de graphe est une question datée (`architecture#q21`).
 
@@ -980,11 +996,6 @@ Un emplacement lu dans le code est `[observé]` ; un emplacement à créer est `
 - **q29** · 2026-10-20 · open · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-038) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
   - Posée par : Architect
   - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q30** · 2026-10-20 · open · Que reste-t-il à prouver pour le Copilot SDK comme harnais (prd#d13, adr-046) ? (1) Copilot CLI charge les agents d'agf-method (.github/agents), en plus des skills de .github/skills, déjà confirmé ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, avec les restrictions d'IP, depuis le poste puis depuis EKS ; (3) un Copilot CLI tourne dans un conteneur de session piloté à distance par le SDK Java ; (4) les conditions d'utilisation permettent ce mode d'usage. Les points 1 à 3 se prouvent par un spike.
-  - Posée par : Architect
-  - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q31** · 2026-10-20 · open · La connexion par GitHub OAuth (adr-041) respecte-t-elle ck:7-securite#7-6-oidc-oauth2@6630f5f (Authorization Code avec PKCE, validation d'un jeton OIDC signé, durées de vie de la doctrine) ? GitHub OAuth n'est pas un fournisseur OIDC : si la conformité ne se prouve pas, il faut demander une dérogation à la sécurité de l'entreprise, enregistrée en décision de type exception, avant tout déploiement partagé.

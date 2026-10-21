@@ -114,5 +114,13 @@ _1 décision remplacée, voir l'historique._
 - **d16** · 2026-10-21 · Les trois stories de contrat sont reformulées pour citer les routes et les événements du contrat conversations révisé : sty-017#c1 (sty-017#d7), sty-018#c1 (sty-018#d6) et sty-019#c1 (sty-019#d6) [déclaré] (product owner d'agf-studio, 2026-10-21)
   - Raison : Répond à ftr-002#q9 : le business analyst a reformulé les trois critères sans changer ce qu'ils prouvent.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d17** · 2026-10-21 · Le spike spk-001 est répondu le 2026-10-21 et sa réponse est acceptée par l'Architect (verdict acceptée, avec réserves) : le Copilot SDK Java est le harnais de la feature. Points de req-056 : (1) le CLI charge les agents et les skills du vault, tenu ; (2) les politiques de l'organisation GitHub, tenu depuis le poste avec le jeton de l'utilisateur et le modèle claude-haiku-4.5, non prouvé depuis EKS (architecture#q28) ; (3) un CLI en conteneur piloté par le SDK, tenu en deux moitiés (le SDK pilote un CLI qu'il lance ; un CLI tourne en conteneur non root avec le seul jeton de l'utilisateur), la jonction à distance par setCliUrl n'ayant pas été exercée ; (4) les conditions d'utilisation, au product owner (ftr-002#q11). Conséquences : sty-020 exerce d'abord setCliUrl vers un CLI serveur en conteneur et porte la règle headless en instruction de session, pas seulement dans le message ; la politique d'approbation est adr-063 (read, write, shell(uv:*)) ; les versions épinglées sont Copilot CLI 1.0.102 et SDK Java 1.0.25 ; la story traceur vérifie le contenu du fichier écrit et check.py, pas les seuls appels de scripts. Rapport et prototype : inbox/spike-spk-001/ [déclaré] (product owner d'agf-studio, par délégation, 2026-10-21).
+  - Raison : Critère 4 de spk-001 et ftr-002#d2 : la réponse du spike est consignée en décision de la feature après acceptation par l'Architect (rapport 11 de la coordination, revue headless du 2026-10-21). Le statut de spk-001 reste draft : la méthode n'offre pas de passage draft → done à un spike conduit hors de la factory avant que la feature soit ready ; feedback envoyé à agf-method.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
+
+- **q11** · 2026-10-21 · open · Les conditions d'utilisation de GitHub Copilot permettent-elles le mode d'usage d'agf-studio : un Copilot CLI lancé en serveur dans un conteneur de session, piloté par le SDK Java du back end, avec le jeton et la licence Copilot de l'utilisateur qui demande (prd#d30, adr-046) ? Point 4 de req-056 et de spk-001, que le spike ne peut pas trancher.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non

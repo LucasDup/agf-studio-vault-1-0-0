@@ -190,3 +190,18 @@ Origine : architecture · dropped
   - Responsable : Architect
   - Bloquante : non
   - Raison : Réglée le 2026-10-21 : les sections Paradigme, Conventions, Pile technique et Carte capabilities → architecture nomment agf-studio-back et agf-studio-front [observé] ; le script n'accepte pas une réponse sans décision d<n>
+
+Origine : architecture · corrected
+- **q33** · 2026-10-20 · open · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage), et quelle feature les écrit dans son dossier contracts/ (adr-036) ? La section Contrats ne liste encore que les routes de lecture du vault.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+
+Origine : architecture · dropped
+- **q30** · 2026-10-20 · dropped · Que reste-t-il à prouver pour le Copilot SDK comme harnais (prd#d13, adr-046) ? (1) Copilot CLI charge les agents d'agf-method (.github/agents), en plus des skills de .github/skills, déjà confirmé ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, avec les restrictions d'IP, depuis le poste puis depuis EKS ; (3) un Copilot CLI tourne dans un conteneur de session piloté à distance par le SDK Java ; (4) les conditions d'utilisation permettent ce mode d'usage. Les points 1 à 3 se prouvent par un spike.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Spike spk-001 du 2026-10-21 : points 1 et 2 tenus depuis le poste, point 3 tenu en deux moitiés (jonction setCliUrl à exercer par sty-020), point 2 depuis EKS porté par q28, point 4 au product owner ; rapport inbox/spike-spk-001/rapport-2026-10-21.md

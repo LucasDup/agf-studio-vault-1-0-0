@@ -46,3 +46,9 @@ Réponse suffisante : on peut affirmer, pour chacun des points (1) à (4) du seu
 - adr-042 — le code d'agf-studio n'écrit aucun artefact
 - architecture#q30 — ce qui reste à prouver du Copilot SDK
 - ftr-002#q4 — politique d'approbation des outils
+
+## Décisions
+
+- **d1** · 2026-10-21 · Réponse du spike, 2026-10-21 : le Copilot SDK Java pilote un Copilot CLI qui charge le super agent et les skills d'agf-method du vault et écrit un artefact sans approbation à la main, avec la liste d'autorisations read, write et shell(uv:*) ; un CLI tourne en conteneur non root avec le seul jeton de l'utilisateur ; la jonction SDK → CLI serveur dans un autre conteneur (setCliUrl) reste à exercer par sty-020. Réponse acceptée par l'Architect ; consignée dans ftr-002 (décision citant ce spike) ; rapport, code et journaux dans inbox/spike-spk-001/.
+  - Raison : Critères 1 à 4 du spike : prototype (étapes A, B, C) et rapport joints, points de architecture#q30 réglés ou nommés, décision de la feature écrite. Le statut reste draft : la méthode refuse draft → done et ready attend la feature ready.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
