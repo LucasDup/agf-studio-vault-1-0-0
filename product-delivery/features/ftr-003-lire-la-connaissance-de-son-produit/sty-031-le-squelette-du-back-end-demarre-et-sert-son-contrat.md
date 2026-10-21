@@ -70,6 +70,10 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Posée par : analyste
   - Responsable : architecte
   - Bloquante : non
+- **q4** · 2026-10-21 · open · merged agf-studio-back but sty-031 cannot be set done: open-question: question sty-031#q1 is open
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
 
 ## Décisions
 
