@@ -70,3 +70,9 @@ Alors le système dit qu'il s'agit de la première version de l'artefact
 - La marque visuelle exacte de l'ajout et du retrait : le design la choisit (`design#q13`).
 - Restaurer une version : agf-studio est une vue en lecture.
 - Pour la première version, le système dit que c'est la première version ; afficher tout le texte comme ajouté est l'autre choix, que le design ou l'experience peut préférer `[hypothèse]`.
+
+## Décisions
+
+- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Un changement du frontmatter autre que le statut n'apparaît pas dans le diff de req-025 pour ftr-003 ; il viendra avec un requirement ultérieur. Seul le changement de statut se montre, en deux pastilles (ac4), et le corps se montre en segments ajoutés et retirés (ac1).
+  - Raison : Réponse du product owner à ftr-003#q1 : la façon dont un changement de frontmatter autre que le statut s'affiche dans le diff n'est pas décidée, et req-025#ac4 ne couvre que le statut. La question de ftr-003 est répondue par le coordinateur à partir de cette décision.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

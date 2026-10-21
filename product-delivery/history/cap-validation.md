@@ -14,3 +14,10 @@ Origine : cap-validation · dropped
   - Bloquante : non
   - Justification : Séparées parce que la preuve évolue à un autre rythme (chaîne de hash, WORM, rétention) et porte ses propres scénarios d'acceptation.
   - Raison : Doublon de q2, écrite à la main par la session puis réenregistrée par le script.
+
+Origine : cap-validation · dropped
+- **q2** · 2026-10-20 · dropped · cap-validation et cap-journal-preuve restent-elles deux capabilities distinctes, ou une seule « gouvernance » ? Séparées parce que la preuve évolue à un autre rythme (chaîne de hash, WORM, rétention) et porte ses propres scénarios d'acceptation.
+  - Posée par : exécution headless
+  - Responsable : analyste
+  - Bloquante : non
+  - Raison : Capability retirée par la réorientation vers agf-studio (prd#d19) ; la question n'a plus d'objet

@@ -53,14 +53,11 @@ template_version: 3
 - **d2** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
   - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.
   - Décidé par : coordinateur
+- **d3** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Le code couleur des pastilles de statut est celui que DESIGN.md donne, par ses familles de badges (composant cp2) ; ce n'est plus une question de cette capability.
+  - Raison : Le code couleur relève du design d'agf-studio avec le design system « Agentic Factory » (prd#d6) ; req-017#ac3 et req-017#ac4 fixent seulement que la couleur est la même pour tous les types et qu'elle diffère selon le statut. Répond à cap-consultation#q3.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d4** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Les champs du frontmatter montrés en tags sont ceux que req-017 liste (le type, avec le statut en pastille) ; les champs de lien sont montrés en listes de liens (req-020, req-021), pas en tags.
+  - Raison : req-017#ac1 pose le type en tag et le statut en pastille, et req-017#ac2 exclut les champs de lien des tags au profit des liens sortants (req-020) et entrants (req-021). Répond à cap-consultation#q4.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
-
-- **q3** · 2026-10-20 · open · Quel code couleur donne-t-on aux statuts des artefacts (active, in-progress, draft, retired, dropped…), tous types confondus ? Le cadrage ne cite que « actif » et « encore en cours » [déclaré] ; les couleurs relèvent du design d'agf-studio, avec le design system « Agentic Factory » (prd#d6).
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q4** · 2026-10-20 · open · Quels champs du frontmatter s'affichent en tags, lesquels se masquent, et comment se présente un champ de lien ? Le cadrage dit « des petits tags, des pastilles » [déclaré] sans lister de champs ; req-017 pose le type et chaque ID d'un champ de lien en tags [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non

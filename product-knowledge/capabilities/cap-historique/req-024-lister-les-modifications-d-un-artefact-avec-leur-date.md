@@ -2,7 +2,7 @@
 id: req-024
 type: requirement
 title: Lister les modifications d'un artefact avec leur date et leur auteur
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -71,3 +71,9 @@ Alors la liste contient deux lignes, celle du 2026-10-08 et celle du 2026-10-01
 - La façon de désigner l'auteur de la modification, nom enregistré par git ou rôle : voir `cap-historique#q2`.
 - Source du comportement : `vault_git.py --help` ne liste que `status`, `save` et `init` `[observé]` ; aucune commande ne lit l'historique d'un fichier, voir `cap-historique#q1`.
 - Le suivi d'un fichier renommé (ac5) suppose que la lecture de l'historique suive les renommages `[hypothèse]`.
+
+## Décisions
+
+- **d1** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

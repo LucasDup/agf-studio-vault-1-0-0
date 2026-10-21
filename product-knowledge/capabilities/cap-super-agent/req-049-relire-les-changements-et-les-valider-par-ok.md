@@ -31,14 +31,15 @@ Alors un diff en ligne est affiché pour « Export » et un autre pour « Consul
 Et la branche principale du vault est inchangée
 ```
 
-### ac2 · « OK » fusionne avec l'identité de celui qui clique
+### ac2 · « OK » fusionne avec l'identité de l'utilisateur du poste
 
 ```gherkin
-Étant donné une conversation de l'espace « ABC » avec deux participants, « dev-a » qui l'a ouverte et « dev-b » invité
+Étant donné une conversation de l'espace « ABC » ouverte par l'utilisateur du poste, dont la configuration git du poste donne l'identité « dev-a »
 Et des changements proposés par l'agent
-Quand « dev-b » clique « OK »
+Quand l'utilisateur clique « OK »
 Alors les changements sont fusionnés dans la branche principale du vault
-Et l'historique de chaque artefact touché indique « dev-b » comme auteur du changement
+Et le commit de fusion sur la branche principale porte l'identité « dev-a »
+Et l'historique de chaque artefact touché indique « dev-a » comme auteur du changement
 ```
 
 ### ac3 · Rien n'est fusionné sans « OK »
@@ -52,3 +53,12 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
 ## Hors périmètre
 
 - Le refus de fusion en cas de conflit ou d'erreur de contrôle (voir req-050).
+- Un participant invité qui clique « OK » : tranche partagée, voir `req-052#ac3`.
+- Dans la tranche locale, l'identité du commit est celle de la configuration git du poste (`adr-053`, `prd#d32`).
+
+## Décisions
+
+- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) ac2 est réécrit pour l'utilisateur unique du poste : celui qui a ouvert la conversation clique « OK », et le commit sur la branche principale porte son identité, lue dans la configuration git du poste (adr-053). Le cas du participant invité passe à req-052#ac3. Répond à ftr-002#q2.
+  - Raison : ac2 prouvait l'identité du commit avec un participant invité, ce qui relève de la tranche partagée : l'invitation (req-052) est hors de ftr-002 et la tranche locale n'a qu'un utilisateur (prd#d32, ftr-002#q2).
+  - Alternatives écartées : Prouver req-049#ac2 seulement dans la tranche partagée : écarté, la tranche locale doit prouver l'identité du commit.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

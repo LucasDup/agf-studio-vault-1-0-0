@@ -26,8 +26,8 @@ Le système doit calculer kpi-001 pour chaque semaine calendaire à partir des c
 ### ac1 · Un utilisateur compte une fois par semaine
 
 ```gherkin
-Étant donné un product owner qui envoie un message à un agent dans l'espace « ABC » le lundi et dans l'espace « XYZ » le jeudi de la même semaine calendaire
-Et un business analyst qui se connecte cette semaine-là sans envoyer de message à un agent
+Étant donné un product owner qui envoie un message à un agent dans deux conversations de l'espace « ABC », l'une le lundi et l'autre le jeudi de la même semaine calendaire
+Et un business analyst qui ouvre l'application cette semaine-là sans envoyer de message à un agent
 Quand kpi-001 est calculé pour cette semaine
 Alors kpi-001 vaut 1 pour cette semaine
 ```
@@ -48,3 +48,21 @@ Et ni « dev-a » ni aucune autre identité n'apparaît dans les données d'usag
 Quand kpi-001 est consulté pour cette semaine
 Alors la semaine est signalée comme manquante et n'est pas comptée à zéro
 ```
+
+### ac4 · Un utilisateur présent dans deux espaces compte une fois
+
+```gherkin
+Étant donné un product owner qui envoie un message à un agent dans l'espace « ABC » le lundi et dans l'espace « XYZ » le jeudi de la même semaine calendaire
+Et un business analyst qui se connecte cette semaine-là sans envoyer de message à un agent
+Quand kpi-001 est calculé pour cette semaine
+Alors kpi-001 vaut 1 pour cette semaine
+```
+
+Tranche partagée (`prd#d32`) : ce critère n'est couvert par aucune story de la tranche locale.
+
+## Décisions
+
+- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) ac1 est réécrit pour l'espace unique de la tranche locale : un product owner qui envoie un message à un agent dans deux conversations de l'espace « ABC », le lundi et le jeudi de la même semaine calendaire, et un business analyste qui ouvre l'application sans envoyer de message donnent kpi-001 = 1. Le scénario entre deux espaces devient ac4, de la tranche partagée (prd#d32), couvert par aucune story de la tranche locale.
+  - Raison : Le juge des tests de ftr-002 a demandé un scénario entre deux espaces (ftr-002#q10), que la tranche locale ne peut pas avoir : un seul espace est déclaré sur le poste (prd#d32, adr-053). Le critère ac1 d'origine exigeait deux espaces ; il est gardé en ac4 plutôt que perdu. sty-029 ne cite que req-054#ac1 à req-054#ac3 (vérifié).
+  - Alternatives écartées : Ajouter un second espace au profil local pour couvrir l'ancien ac1 : écarté, le profil local n'a qu'un espace (adr-053).
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

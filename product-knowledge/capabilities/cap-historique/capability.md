@@ -43,17 +43,14 @@ template_version: 3
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-20 · open · Quel script d'agf-method donne l'historique git d'un artefact et le diff entre deux versions ? `vault_git.py --help` ne liste que status, save et init [observé] : aucune commande ne lit l'historique d'un fichier. Selon la décision 6 du cadrage [déclaré], la lacune est remontée comme feedback à agf-method et comme gap dans l'inbox de l'umbrella, pas comblée dans agf-studio.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-- **q2** · 2026-10-20 · open · Comment l'application désigne-t-elle qui a modifié un artefact : l'auteur du commit tel que git l'enregistre, ou un rôle ? Les artefacts de la méthode désignent les personnes par leur rôle, jamais par leur nom [document] (agf-method/conventions.md), alors que git enregistre le nom de l'auteur [hypothèse] ; le cadrage demande « qui a modifié » [déclaré].
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut active confirmé : la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71). ; L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier. ; Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Aucun script d'agf-method ne lit l'historique git d'un fichier ni un diff entre deux versions ; agf-studio les lit lui-même avec JGit sur le clone du vault (adr-019), par exception à prd#d5. La lacune est remontée à agf-method en feedback.
+  - Raison : vault_git.py ne liste que status, save et init [observé] (cap-historique#q1) ; prd#d5 veut qu'une lacune des scripts soit remontée et non comblée, mais le produit ne peut pas montrer l'historique sans lire git : l'exception est actée par le product owner et tracée par adr-019. Répond à cap-historique#q1.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d3** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) L'auteur d'une modification est montré tel que git l'enregistre, puisque les commits d'un espace portent l'identité de l'utilisateur qui a demandé le changement (prd#d30) ; le nommage par rôle de la méthode vaut pour le texte des artefacts, pas pour l'écran d'historique.
+  - Raison : Le cadrage demande « qui a modifié » [déclaré] et adr-019 montre l'auteur tel que git l'enregistre ; la règle de la méthode qui désigne les personnes par leur rôle porte sur le texte des artefacts (agf-method/conventions.md). Répond à cap-historique#q2.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

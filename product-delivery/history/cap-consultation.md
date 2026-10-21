@@ -20,3 +20,19 @@ Origine : cap-consultation · dropped
   - Responsable : sponsor
   - Bloquante : non
   - Raison : Question sur req-013, retiré par la réorientation en agf-studio (prd#d2) : le téléchargement de l'archive forensique n'existe plus dans la direction du produit.
+
+Origine : cap-consultation · answered
+- **q3** · 2026-10-20 · answered · Quel code couleur donne-t-on aux statuts des artefacts (active, in-progress, draft, retired, dropped…), tous types confondus ? Le cadrage ne cite que « actif » et « encore en cours » [déclaré] ; les couleurs relèvent du design d'agf-studio, avec le design system « Agentic Factory » (prd#d6).
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : cap-consultation#d3
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, 2026-10-21) Le code couleur des pastilles de statut est celui que DESIGN.md donne, par ses familles de badges (composant cp2) ; ce n'est plus une question de cette capability.
+
+Origine : cap-consultation · answered
+- **q4** · 2026-10-20 · answered · Quels champs du frontmatter s'affichent en tags, lesquels se masquent, et comment se présente un champ de lien ? Le cadrage dit « des petits tags, des pastilles » [déclaré] sans lister de champs ; req-017 pose le type et chaque ID d'un champ de lien en tags [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse : cap-consultation#d4
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, 2026-10-21) Les champs du frontmatter montrés en tags sont ceux que req-017 liste (le type, avec le statut en pastille) ; les champs de lien sont montrés en listes de liens (req-020, req-021), pas en tags.

@@ -40,6 +40,24 @@ Alors « dev-c » n'est pas proposé
 Et « dev-c » n'a pas accès à la conversation
 ```
 
+### ac3 · Un invité qui clique « OK » fusionne avec sa propre identité
+
+```gherkin
+Étant donné une conversation de l'espace « ABC » avec deux participants, « dev-a » qui l'a ouverte et « dev-b » invité
+Et des changements proposés par l'agent
+Quand « dev-b » clique « OK »
+Alors les changements sont fusionnés dans la branche principale du vault
+Et l'historique de chaque artefact touché indique « dev-b » comme auteur du changement
+```
+
+Tranche partagée (`prd#d32`) : ce critère reprend le cas invité de l'ancien `req-049#ac2`.
+
 ## Hors périmètre
 
 - Qui est membre d'un espace (voir req-042).
+
+## Décisions
+
+- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) ac3 est ajouté : un participant invité qui clique « OK » fusionne avec sa propre identité. C'est le cas invité de l'ancien req-049#ac2, de la tranche partagée (prd#d32).
+  - Raison : req-049#ac2 est réécrit pour l'utilisateur unique du poste (req-049#d1, ftr-002#q2) ; le cas invité va avec l'invitation, qui est ce requirement.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

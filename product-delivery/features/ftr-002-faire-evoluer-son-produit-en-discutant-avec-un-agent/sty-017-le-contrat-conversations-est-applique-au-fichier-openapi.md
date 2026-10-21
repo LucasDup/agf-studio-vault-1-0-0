@@ -21,7 +21,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 1. **Le fichier OpenAPI décrit les routes du contrat conversations** (`sty-017#c1`)
    **Étant donné** le fichier de contrat `conversations` de la feature, évolution compatible
    **Quand** le fichier OpenAPI du back end est ouvert
-   **Alors** il décrit les routes de création, de liste, d'envoi de message et d'interruption d'une conversation, avec les paramètres, la forme de la réponse et la forme de l'erreur du fichier de contrat
+   **Alors** il décrit les routes du contrat : création (`createConversation`, `POST …/spaces/{trigramme}/conversations`) et liste (`listConversations`, `GET`) des conversations d'un espace, lecture (`getConversation`, `GET …/conversations/{id}`) et changement d'état, abandon ou reprise (`updateConversation`, `PATCH …/conversations/{id}`), envoi d'un message (`sendMessage`, `POST …/messages`) et interruption de l'agent (`interruptAgent`, `POST …/interruptions`), avec les paramètres, la forme de la réponse et la forme de l'erreur du fichier de contrat
 2. **Le fichier OpenAPI reste valide** (`sty-017#c2`)
    **Étant donné** le fichier OpenAPI du back end avec les routes de conversation
    **Quand** un outil de validation OpenAPI le lit
@@ -55,3 +55,8 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 - **d5** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d7** · 2026-10-21 · [déclaré] Le critère sty-017#c1 est reformulé : le contrat conversations a changé à la conception (ftr-002#q9) et le critère ne nommait ni la lecture, ni le changement d'état, ni la route d'interruption telle que le contrat la nomme.
+  - Raison : ftr-002#q9 : l'interruption est POST …/interruptions, et la lecture, l'abandon et la reprise d'une conversation passent par la route …/conversations/{id} ; le critère cite maintenant ces routes, sans changer ce qu'il prouve (le fichier OpenAPI décrit les routes du contrat). Remplace la formulation de sty-017#d6, dont la raison employait un mot à éviter du glossaire.
+  - Remplace : sty-017#d6
+  - Décidé par : analyst
+_1 décision remplacée, voir l'historique._

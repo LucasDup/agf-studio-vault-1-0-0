@@ -47,11 +47,6 @@ template_version: 3
 
 ## Questions ouvertes
 
-- **q2** · 2026-10-20 · open · cap-validation et cap-journal-preuve restent-elles deux capabilities distinctes, ou une seule « gouvernance » ? Séparées parce que la preuve évolue à un autre rythme (chaîne de hash, WORM, rétention) et porte ses propres scénarios d'acceptation.
-  - Posée par : exécution headless
-  - Responsable : analyste
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun requirement du dossier n'est `proposed` ou `active`. ; Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. ; Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. ; `cap-nfr` ne peut jamais être retirée.

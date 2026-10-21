@@ -1,7 +1,7 @@
 ---
 id: req-027
 type: requirement
-title: Lister les repositories liés d'un vault
+title: Lister les repositories liés de l'espace
 status: proposed
 template_version: 3
 kind: functional
@@ -14,11 +14,12 @@ replaces: null
 adrs: []
 ---
 
-# req-027 · Lister les repositories liés d'un vault
+# req-027 · Lister les repositories liés de l'espace
 
 ## Requirement
 
-Quand l'utilisateur ouvre l'affichage des repositories d'un vault ouvert, le système doit lister chaque repository que le vault déclare, avec son nom, son remote et sa branche, le remote étant montré sans le credential qu'il peut contenir.
+Quand l'utilisateur ouvre l'affichage des repositories de l'espace ouvert, le système doit lister chaque repository que le vault de l'espace déclare, avec son nom, son remote, sa branche et son rôle, le remote étant montré sans le credential qu'il peut contenir, et le rôle étant celui que la section `## Repositories` de l'architecture décrit.
+Si l'architecture ne décrit pas un repository déclaré, alors le système doit le lister sans rôle et le dire sur sa ligne.
 
 ## Critères d'acceptation
 
@@ -58,9 +59,38 @@ Alors la ligne de « api » montre le remote `https://example.org/produit/api.gi
 Et ni « utilisateur-a » ni « secret-a » ne s'affiche
 ```
 
+### ac5 · Chaque repository montre son rôle
+
+```gherkin
+Étant donné un vault qui déclare deux repositories, « api » et « web »
+Et une section `## Repositories` de l'architecture qui décrit « api » avec le rôle « back end » et « web » avec le rôle « front end »
+Quand l'utilisateur ouvre l'affichage des repositories
+Alors la ligne de « api » montre le rôle « back end »
+Et la ligne de « web » montre le rôle « front end »
+```
+
+### ac6 · Un repository que l'architecture ne décrit pas
+
+```gherkin
+Étant donné un vault qui déclare deux repositories, « api » et « batch »
+Et une section `## Repositories` de l'architecture qui décrit « api » avec le rôle « back end » mais ne mentionne pas « batch »
+Quand l'utilisateur ouvre l'affichage des repositories
+Alors la liste contient les deux lignes
+Et la ligne de « batch » ne montre aucun rôle
+Et elle dit que l'architecture ne décrit pas ce repository
+```
+
 ## Hors périmètre
 
 - Déclarer, modifier ou supprimer un repository lié : le vault le déclare, agf-studio le lit.
 - Lire le contenu d'un repository lié `[hypothèse]`.
 - Source du comportement : `uv run agf-method/scripts/resolve.py --config` donne les repositories que le vault déclare, sous la clé `repositories[]` avec `name`, `remote` et `branch` `[observé]`.
+- Le rôle d'un repository vient de la section `## Repositories` de l'architecture du vault, qui doit décrire chaque repository (contrainte de `cap-administration`) `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+- Choisir quels repositories lier à l'espace : voir `req-044`.
 - Le masquage d'un credential n'est demandé par aucune source : c'est un choix de prudence `[hypothèse]` du coordinateur.
+
+## Décisions
+
+- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Le requirement parle de l'espace et non d'un « vault ouvert » ; les quatre critères sont gardés. Chaque repository montre aussi son rôle, tel que la section « Repositories » de l'architecture le décrit (contrainte de cap-administration) : ac5 le prouve, et ac6 couvre un repository que l'architecture ne décrit pas, listé sans rôle avec une ligne qui le dit. Le titre devient « Lister les repositories liés de l'espace ».
+  - Raison : La tranche locale n'a qu'un espace (prd#d32, adr-053), et le rôle de chaque repository est la contrainte de cap-administration pour que le tech lead choisisse en connaissance de cause (cap-administration, Contraintes). Les critères ac1 à ac4 ne sont pas modifiés ; ac5 et ac6 sont ajoutés.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

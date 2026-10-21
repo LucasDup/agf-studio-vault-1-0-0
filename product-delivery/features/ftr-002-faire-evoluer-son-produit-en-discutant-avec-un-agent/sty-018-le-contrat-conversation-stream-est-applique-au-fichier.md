@@ -21,7 +21,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 1. **Le fichier OpenAPI décrit la route en flux** (`sty-018#c1`)
    **Étant donné** le fichier de contrat `conversations` de la feature, évolution compatible du contrat conversation-stream
    **Quand** le fichier OpenAPI du back end est ouvert
-   **Alors** il décrit la route du flux d'une conversation, ses événements (début, fragment de texte, appel d'outil résumé, changements proposés, fin, erreur) et la forme de l'erreur du fichier de contrat
+   **Alors** il décrit la route du flux d'une conversation (`streamConversation`, `GET …/conversations/{id}/stream`), ses événements (début `start`, fragment de texte `text`, voix prise par le super agent `voice`, appel d'outil résumé `tool`, changements proposés `changes`, fin `end`, erreur `error` avec sa cause typée, nouvel état de la conversation `state`, état d'une fusion `merge`) et la forme de l'erreur du fichier de contrat
 2. **Le fichier OpenAPI reste valide** (`sty-018#c2`)
    **Étant donné** le fichier OpenAPI du back end avec la route en flux
    **Quand** un outil de validation OpenAPI le lit
@@ -55,3 +55,6 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 - **d5** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d6** · 2026-10-21 · [déclaré] Le critère sty-018#c1 est reformulé : il omettait les événements voice, state et merge du flux et la cause typée de l'événement error (ftr-002#q9, ftr-002#d6).
+  - Raison : ftr-002#q9 : le contrat conversations a gagné les événements state et merge et la cause typée d'une erreur ; le critère cite maintenant tous les événements du flux, sans changer ce qu'il prouve (le fichier OpenAPI décrit la route en flux et ses événements).
+  - Décidé par : analyst

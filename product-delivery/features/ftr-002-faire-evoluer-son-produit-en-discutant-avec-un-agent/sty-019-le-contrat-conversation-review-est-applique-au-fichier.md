@@ -21,7 +21,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 1. **Le fichier OpenAPI décrit les routes de relecture et de « OK »** (`sty-019#c1`)
    **Étant donné** le fichier de contrat `conversations` de la feature, évolution compatible du contrat conversation-review
    **Quand** le fichier OpenAPI du back end est ouvert
-   **Alors** il décrit la route de lecture des changements proposés, par artefact touché, et la route de « OK » avec la forme de la réponse qui dit ce qui bloque
+   **Alors** il décrit la route de lecture des changements proposés, par artefact touché et à une révision (`getReview`, `GET …/review`), la route de « OK » sur la révision relue (`approveAndMerge`, `POST …/merges`) et la route de lecture d'une fusion demandée (`getMerge`, `GET …/merges/{mergeId}`), avec la forme de la réponse qui dit ce qui bloque, c'est-à-dire la cause typée d'une fusion bloquée et celle d'un refus
 2. **Le fichier OpenAPI reste valide** (`sty-019#c2`)
    **Étant donné** le fichier OpenAPI du back end avec les routes de relecture
    **Quand** un outil de validation OpenAPI le lit
@@ -55,3 +55,6 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 - **d5** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d6** · 2026-10-21 · [déclaré] Le critère sty-019#c1 est reformulé : « OK » est POST …/merges suivi de GET …/merges/{mergeId}, et la réponse qui dit ce qui bloque est la cause typée de la fusion ou du refus (ftr-002#q9).
+  - Raison : ftr-002#q9 : le contrat conversations fait de « OK » une fusion asynchrone sur la révision relue, lue par getMerge ; le critère cite maintenant ces routes, sans changer ce qu'il prouve (le fichier OpenAPI décrit les routes de relecture et de « OK »).
+  - Décidé par : analyst
