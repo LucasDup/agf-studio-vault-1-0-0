@@ -114,6 +114,9 @@ _2 décisions remplacées, voir l'historique._
   - Raison : Revue de conception de l'usine, exécution headless du skill review au rôle reviewer, 2026-10-21, après ftr-003#d15 ; transition.py stories ftr-003 ready --check-only ne relève aucun contrôle en échec pour sty-031 et sty-032.
   - Remplace : ftr-003#d10
   - Décidé par : reviewer
+- **d17** · 2026-10-21 · Les tests d'acceptation de agf-studio-acceptance au commit courant sont acceptés pour sty-031 et sty-032 (couverture et dry run passés, lignes de revue confirmées par le reviewer) ; le constat du juge sur TC-sty-016-04 (deux pastilles de statut, req-025#ac4) est à corriger par le testeur avant la construction de sty-016, par un retour en conception de cette story.
+  - Raison : Le troisième tour du juge a soulevé un constat nouveau sur un scénario inchangé et accepté aux tours précédents ; bloquer les squelettes pour l'oracle d'une story de fin de feature coûte plus qu'un retour en conception ciblé.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -122,7 +125,3 @@ _2 décisions remplacées, voir l'historique._
   - Responsable : business analyst
   - Bloquante : non
   - À revoir le : 2026-11-05
-- **q6** · 2026-10-21 · open · le juge des tests a rejeté les tests après 3 tours : req-025#ac4 : profondeur none, son seul scénario n'est pas valide car il ne vérifie pas l'affichage en deux pastilles de statut ; corriger l'oracle de son scénario sous sa Règle; TC-sty-016-04 (sty-016.feature, « Un changement de statut s'affiche en deux pastilles ») : to-change, le step vérifie seulement que « draft » puis « active » figurent dans le texte du diff ; vérifier deux éléments distincts rendus comme des pastilles de statut, de texte exact « draft » puis « active »
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : oui

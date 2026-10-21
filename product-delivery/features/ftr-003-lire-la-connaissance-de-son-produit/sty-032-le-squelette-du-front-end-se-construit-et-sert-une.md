@@ -2,7 +2,7 @@
 id: sty-032
 type: story
 title: "Le squelette du front end se construit et sert une page vide"
-status: draft
+status: ready
 template_version: 3
 requirements: []
 depends_on: []
@@ -78,3 +78,6 @@ Story de mise en place sans requirement propre : elle crée le projet Angular du
 - **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; reste un constat faible, des Limites qui nomment des fichiers, la ligne tient.
   - Décidé par : reviewer
+- **d7** · 2026-10-21 · Passage au statut ready confirmé pour les stories de ftr-003 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

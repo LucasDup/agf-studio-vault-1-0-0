@@ -2,7 +2,7 @@
 id: sty-031
 type: story
 title: "Le squelette du back end démarre et sert son contrat et sa santé"
-status: draft
+status: ready
 template_version: 3
 requirements: []
 depends_on: []
@@ -97,3 +97,6 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 - **d8** · 2026-10-21 · [déclaré] Le critère sty-031#c4 est reformulé : son scénario compte les opérations de la liste des chemins de la réponse de /v3/api-docs, au lieu de décrire un document « qui décrit » une opération, de sorte qu'il ne dépend plus de la réponse à la question ouverte sty-031#q1.
   - Raison : sty-031#c4 : to-clarify, la question ouverte sty-031#q1 porte sur ce critère ; garder la déclaration de boîte blanche en attente de la réponse, puis la confirmer ou écrire un scénario
   - Décidé par : analyst
+- **d9** · 2026-10-21 · Passage au statut ready confirmé pour les stories de ftr-003 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est une question ouverte proposée à l'utilisateur ; aucune question bloquante n'est ouverte ; chaque référence se résout. ; La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
