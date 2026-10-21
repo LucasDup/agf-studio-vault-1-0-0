@@ -78,6 +78,9 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - **d4** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d5** · 2026-10-21 · Découpage en 15 tickets : le spike spk-001 (harnais, premier ticket, conditionne tous les autres), trois stories de contrat en chaîne (sty-017 conversations, sty-018 conversation-stream, sty-019 conversation-review, même fichier de contrat), puis la tranche traceur sty-020 (message, réponse en flux, conteneur de session) ; après elle, en parallèle : sty-021 (échec d'ouverture), sty-022 (écriture par un skill), sty-027 (panneau et page entière), sty-029 (kpi-001), puis sty-023 (diff), sty-024 (« OK »), sty-025 (blocages), sty-026 (interruption), sty-028 (liste et reprise), sty-030 (journaux). Dépôts [hypothèse] : agf-studio-back et agf-studio-front, aucun clone lu. Périmètre différé : req-049#ac2 prouvé avec un seul participant (ftr-002#q2) ; invitation (req-052) et événements d'usage autres que les conversations hors feature. Contrôle de couverture : tous les critères sont cités, ensemble vérifié sans problème de prérequis.
+  - Raison : Découpage headless de ftr-002 : la tranche traceur traverse le front, l'API, le flux et le conteneur ; le spike gate tout (ftr-002#d2) ; les stories de contrat précèdent celles qui les utilisent.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
@@ -101,3 +104,11 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-05
+- **q5** · 2026-10-21 · open · Le découpage compte 15 tickets, au-delà de 8 : la feature n'est pas scindée (exécution headless). [hypothèse] : garder une seule feature, les tickets de contrat et le spike étant courts ; le product owner dit s'il faut scinder, par exemple la mesure (req-054, req-055) dans une feature à part.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q6** · 2026-10-21 · open · Le fichier de contrat conversations.yaml des trois évolutions de contrat n'existe pas dans le dossier de la feature (pas de dossier contracts/) : sty-017, sty-018 et sty-019 le supposent écrit avant leur départ. Qui l'écrit (architecture#q33) ?
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non

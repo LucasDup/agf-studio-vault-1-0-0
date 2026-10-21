@@ -1,0 +1,62 @@
+---
+id: sty-020
+type: story
+title: "Un message envoyé au super agent reçoit une réponse d'un Copilot CLI lancé dans un conteneur de session"
+status: draft
+template_version: 3
+requirements: [req-029, req-056]
+depends_on: [sty-017, sty-018]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-020 · Un message envoyé au super agent reçoit une réponse d'un Copilot CLI lancé dans un conteneur de session
+
+## Description
+
+Un product owner ou un business analyst ouvre une conversation, envoie un message et voit la réponse du super agent arriver au fil de l'eau ; c'est la tranche traceur, qui traverse l'écran de conversation, l'API, le flux et le conteneur de session piloté par le Copilot SDK, vers `req-029` et `req-056`.
+
+## Critères d'acceptation
+
+- `req-029#ac2` — un message simple reçoit une réponse ; l'écran peut rester minimal, la mise en page à côté de l'artefact est livrée par sty-027
+- `req-056` — les points (1), (2) et (4) du seuil ; le point (3), l'écriture par un skill, est livré par sty-022, et l'échec d'ouverture de session par sty-021
+
+1. **Chaque conversation a son propre conteneur, avec son seul worktree** (`sty-020#c1`)
+   **Étant donné** deux conversations ouvertes dans l'espace
+   **Quand** les deux sessions tournent
+   **Alors** chaque session est un Copilot CLI dans un conteneur distinct
+   **Et** chaque conteneur ne monte que le worktree de sa conversation
+2. **Le conteneur ne reçoit aucun secret du back end** (`sty-020#c2`)
+   **Étant donné** une session ouverte
+   **Quand** l'environnement du conteneur est lu
+   **Alors** il ne contient ni la clé de chiffrement du back end ni un jeton GitLab
+3. **La session démarre sur le super agent du vault** (`sty-020#c3`)
+   **Étant donné** un vault de test qui contient les agents et les skills d'agf-method
+   **Quand** une conversation s'ouvre
+   **Alors** la session est ouverte avec le seul agent super agent, sans sélecteur d'agent dans l'écran
+4. **La réponse s'affiche au fil de l'eau** (`sty-020#c4`)
+   **Étant donné** une conversation ouverte
+   **Quand** le super agent répond
+   **Alors** les fragments de la réponse apparaissent dans la conversation avant la fin de la réponse
+
+## Limites
+
+- À ne pas modifier : les fichiers du vault, que le code d'agf-studio n'écrit jamais.
+
+## Références
+
+- adr-046 — un conteneur par session d'agent
+- adr-055 — la réponse arrive en flux
+- adr-056 — la session démarre sur le super agent
+- adr-053 — le profil local, sans connexion
+- contrat conversations (`conversations.yaml`) — création d'une conversation et envoi d'un message
+- contrat conversation-stream (`conversations.yaml`) — flux des événements
+- `experience#sc10`
+- spk-001 — le harnais prouvé
+
+## Questions ouvertes
+
+- **q1** · 2026-10-21 · open · Le premier écran de conversation est-il le panneau de sc10 sans la mise en page à côté de l'artefact, ou une page entière provisoire ? [hypothèse] : une page entière provisoire, la mise en page à côté de l'artefact venant avec sty-027.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non

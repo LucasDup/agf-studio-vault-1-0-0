@@ -1,0 +1,50 @@
+---
+id: sty-022
+type: story
+title: "Le super agent écrit l'artefact demandé par le skill d'agf-method dans le worktree de la conversation"
+status: draft
+template_version: 3
+requirements: [req-048, req-056]
+depends_on: [sty-020]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-022 · Le super agent écrit l'artefact demandé par le skill d'agf-method dans le worktree de la conversation
+
+## Description
+
+Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent concerné et exécute le skill d'agf-method qui couvre ce type, sans approbation d'outil à la main, dans le worktree de la conversation, vers `req-048#ac1` et les points (3) et (4) du seuil de `req-056`.
+
+## Critères d'acceptation
+
+- `req-048#ac1`
+- `req-056` — les points (3) et (4) du seuil : l'écriture par le skill sans approbation à la main, et aucun fichier du vault écrit par le code d'agf-studio
+
+1. **Le worktree de la conversation est créé sur sa propre branche** (`sty-022#c1`)
+   **Étant donné** une nouvelle conversation de l'espace
+   **Quand** sa session s'ouvre
+   **Alors** un worktree du vault existe pour cette conversation, sur une branche qui lui est propre
+   **Et** la branche principale du vault est inchangée
+2. **L'agent ne commit pas, le back end commit à la fin du tour** (`sty-022#c2`)
+   **Étant donné** un tour de l'agent qui a écrit un artefact dans le worktree
+   **Quand** le tour se termine
+   **Alors** le back end commit les fichiers écrits sur la branche de la conversation, avec l'identité de la configuration git du poste
+   **Et** l'agent n'a fait aucun commit lui-même
+3. **Aucun appel d'outil n'attend une approbation à la main** (`sty-022#c3`)
+   **Étant donné** une demande d'écriture d'artefact
+   **Quand** l'agent exécute le skill et ses commandes `uv run agf-method/scripts/…`
+   **Alors** aucun appel d'outil de la session n'attend l'approbation d'une personne
+
+## Limites
+
+- À ne pas modifier : la branche principale du vault, que seule la fusion après « OK » change (sty-024).
+
+## Références
+
+- adr-042 — le code d'agf-studio n'écrit jamais un artefact
+- adr-048 — le back end fait les commits
+- adr-053 — l'identité des commits en profil local
+- adr-056 — le super agent prend la voix des autres agents
+- spk-001 — la politique d'approbation des outils retenue
+- ftr-002#q4 — politique d'approbation automatique des outils
