@@ -73,3 +73,16 @@ template_version: 3
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
+
+- **q5** · 2026-10-21 · open · À propos de opp-021 : « ce qu'est l'outil de documentation rétro et où il se trouve ». Est-ce un produit de l'entreprise, un fichier ou un service, où se trouve-t-il, et qui l'utilise ?
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q6** · 2026-10-21 · open · À propos de opp-021 : « où le statut s'affiche dans agf-studio ». Le statut de synchronisation se montre-t-il sur l'écran des repositories liés, sur l'aperçu de l'espace ou sur la page de l'artefact ?
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q7** · 2026-10-21 · open · À propos de opp-021 : « ce que couvre la « synchronisation » : dans quel sens, et pour quels artefacts ». Dans quel sens va-t-elle (du vault vers l'outil, de l'outil vers le vault, ou les deux), pour quels artefacts, et qu'est-ce qui compte comme « synchronisé » ?
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non

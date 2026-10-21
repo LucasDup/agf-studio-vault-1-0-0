@@ -24,8 +24,8 @@ La journey réussit quand le product owner a lu la feature et en a ouvert un art
 
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
-| s1 | Ouvre l'application | Les vaults configurés sont proposés par leur nom | cap-acces, req-028#ac1 |
-| s2 | Choisit le vault de son produit | Le vault s'ouvre sur son aperçu, et la liste des artefacts s'affiche dessous, chaque ligne montrant le type, le titre, la pastille de statut et le chemin du fichier source | req-028#ac2, req-030#ac1, req-015#ac1, req-019#ac1 |
+| s1 | Ouvre l'application | L'aperçu de l'espace déclaré dans la configuration s'affiche (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 |
+| s2 | Parcourt son vault | Le vault s'ouvre sur son aperçu, et la liste des artefacts s'affiche dessous, chaque ligne montrant le type, le titre, la pastille de statut et le chemin du fichier source | req-028#ac2, req-030#ac1, req-015#ac1, req-019#ac1 |
 | s3 | Repère une feature dans la liste et la choisit | La page de la feature s'affiche avec son titre et son type | req-016#ac1 |
 | s4 | Lit le haut de la page | Le statut est une pastille, le type et les ID liés sont des tags, et aucun YAML n'est visible | req-017#ac1, req-017#ac2 |
 | s5 | Lit le corps de la feature | Le texte de la feature est rendu, et le chemin de son fichier source est indiqué | req-018, req-019 |

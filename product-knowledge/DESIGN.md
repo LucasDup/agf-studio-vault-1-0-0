@@ -19,6 +19,24 @@ Il n'est ni un tableau de bord de santé de projet, ni un éditeur : aucune past
 Le design est celui du design system, sans son vocabulaire de feuille de route : les statuts de la méthode sont des états de cycle de vie, pas une santé (voir « Composants », cp1).
 Le design ne reprend plus les tokens du code hérité : le code n'est plus sa source.
 
+**Intention du product owner** `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`, traduction de travail ; `design#d7`) :
+« Je veux la meilleure expérience utilisateur possible : tout doit être fluide, clair et soigné.
+Le produit doit paraître moderne, vraiment moderne, parce qu'il offre une toute nouvelle façon de travailler.
+Mais je ne veux pas tomber dans l'apparence basique, vue partout. »
+Il nomme quatre qualités et un refus, ni les moyens ni ce qu'il juge « vu partout » : ce qui suit est une proposition `[hypothèse]` qu'il confirme ou corrige (`design#q22`).
+
+**Ce que le design system donne déjà dans ce sens** `[document]` (même copie, sections Principles et Illustration) : des filets et des panneaux plutôt que des ombres, une seule chose en valeur par vue (`sun` ou le photon), un photon qui ne s'anime jamais, trois familles typographiques aux rôles séparés (Bricolage Grotesque pour les titres, Hanken Grotesk pour la lecture, JetBrains Mono pour les ID et les libellés), et une illustration d'agent dessinée, au plus une par vue, dont l'œil est le photon.
+
+**Principes de design** `[hypothèse]` (`design#q22`), chacun vérifiable sur un écran :
+- **Le texte de l'artefact est l'interface :** la lecture passe avant le cadre ; le corps tient dans sa colonne de 72 caractères (cp9), sans encadré autour, et les contrôles sont en `ink-muted` ou en filets tant qu'on ne les cherche pas.
+- **Un seul élément fort par écran, le reste calme :** un seul fond `sun` ou `sun-tint` par vue (« OK », l'artefact lu, l'étape courante) ; tout le reste est en taupe et en gris ; un second élément fort est un défaut.
+- **Le mouvement explique, il ne décore :** un changement arrive de l'endroit d'où il vient (la proposition de l'agent dans le texte lu, un panneau depuis son bord) ; aucune animation sans cause, aucune du photon (durées et réduction du mouvement : `design#q23`).
+- **L'agent est présent sans bruit :** le photon et l'illustration d'agent du design system le montrent (cp20), la réponse s'allonge dans le texte (cp19) ; ni bulle colorée, ni avatar rond, ni pastille « en train d'écrire » d'une messagerie.
+- **Les mots du vault :** types, statuts, ID et chemins de la méthode, écrits tels quels en `label` et `code` (cp1, cp3) ; jamais le vocabulaire d'une console d'administration (tableau de bord, utilisateurs, paramètres).
+- **Le geste neuf se voit :** demander, relire dans le texte, puis « OK » est ce qui rend le produit moderne ; ce geste a le plus de place et le seul bouton `sun` (cp17, cp26), et aucun décor ne le concurrence.
+
+Les signatures qui rendent le produit reconnaissable (`design#q24`) et la liberté prise sur les composants du design system (`design#q25`) restent à trancher ; le mode sombre reste dans `design#q17`.
+
 ## Couleurs
 
 Tous les tokens sont hérités du design system `[document]` (même copie, section Tokens, Color) ; la valeur est donnée pour la lecture.
@@ -125,7 +143,7 @@ La bibliothèque de composants du front est une décision de l'Architect (`desig
 | cp8 | Message d'état | Panneau `surface`, `radius-md`, remplissage `space-md`, titre en `h2` (`ink`), phrase en `body` (`ink`), sortie en lien `navy`, icône de 20 px en `ink-muted`, écart `space-sm` ; sans illustration (`design#q17`) `[hypothèse]` | Un seul état par message : chargement (icône et phrase « Chargement… » en `ink-muted`, sans animation définie), vide, introuvable, erreur |
 | cp9 | Rendu du markdown | Colonne de lecture de 72 caractères ; le `h1` de la page est le titre de l'artefact, donc `#` du corps se rend en `h2`, `##` en `h3`, jusqu'à `h6` ; `h2` avec une marge haute de 24 px ; paragraphes et listes en `body` (`ink`), code en ligne et ID en `code` sur `surface`, bloc de code en `code` sur `surface` avec `hairline` `line` et `radius-md`, table avec des bordures `line` et un remplissage de 4 px sur 8 px, liens en `navy` ; titres de niveau 3 à 6, citations et listes sans style propre, au défaut du navigateur ; le HTML brut du corps s'affiche comme du texte `[observé]` (`design#d6`) | Normal ; lien : survol et focus avec l'anneau `focus` |
 | cp10 | Ligne de repository lié | Ligne séparée par un filet `line`, remplissage vertical `space-sm` et horizontal `space-md` : nom en `body-strong` (`ink`), remote en `code` (`ink`), branch en `label` (`ink-muted`), écart `space-md` | Normale ; lecture seule, sans action |
-| cp11 | Sélecteur d'espace | Liste de lignes séparées par un filet `line`, titre de l'écran en `h1` ; chaque élément : trigramme en `code` (`ink`) puis nom de l'espace en `body-strong` (`ink`), remplissage `space-sm` et `space-md` ; s'appelait « Sélecteur de vault » | Élément normal ; survol et focus : fond `surface` et anneau `focus` ; élément d'un vault qui ne s'ouvre pas : phrase en cp8 au-dessus de la liste, l'élément reste dans la liste |
+| cp11 | Sélecteur d'espace (tranche partagée : la tranche locale n'a qu'un espace déclaré) | Liste de lignes séparées par un filet `line`, titre de l'écran en `h1` ; chaque élément : trigramme en `code` (`ink`) puis nom de l'espace en `body-strong` (`ink`), remplissage `space-sm` et `space-md` ; s'appelait « Sélecteur de vault » | Élément normal ; survol et focus : fond `surface` et anneau `focus` ; élément d'un vault qui ne s'ouvre pas : phrase en cp8 au-dessus de la liste, l'élément reste dans la liste |
 | cp12 | Navigation de l'espace | Bande de liens en `body-strong` (`navy`) au-dessus du contenu, séparée du contenu par un filet `line`, écart `space-md` entre liens ; trigramme de l'espace en `label` (`ink-muted`) ; la progression en version courte (cp24, barre seule et compte en `code`) à droite `[hypothèse]` ; sa forme (en-tête ou barre latérale) n'est pas fixée (`experience#q14`) `[hypothèse]` | Lien normal ; lien de l'écran courant : `ink` et soulignement ; focus : anneau `focus` |
 | cp13 | Ligne de lien | Ligne séparée par un filet `line`, remplissage vertical `space-sm` : ID en `code` (`ink`), titre en `body` (`ink`), pastille cp1 à droite, écart `space-sm` | Normale ; lien introuvable : l'ID en `code` dans un anneau en pointillé `line-strong` suivi du mot « introuvable » en `ink-muted` `[hypothèse]` ; la ligne ne s'ouvre pas, donc ni survol ni focus (`experience#d10`) |
 | cp14 | Choix de deux versions | Dans la frise cp7, un contrôle par entrée pour la désigner comme version à comparer ; son geste n'est pas fixé (`experience#q18`) ; l'entrée choisie porte un contour `ink` de `hairline` | Non choisie ; choisie ; deux choisies : le diff cp6 s'affiche sous la frise `[hypothèse]` |
@@ -176,6 +194,15 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
 | Des icônes en traits de 1,5 px | Une icône pleine, un émoji, un dessin en trois dimensions |
 | Les nombres, ID et libellés en `mono`, les titres en `display`, le reste en `sans` | Mélanger les trois familles dans une même phrase |
 | Écrire un format français : virgule décimale, milliers groupés par une espace insécable (`12 480`), espace insécable avant `:`, `;`, `?`, `!` et dans les « guillemets » ; les dates s'écrivent JJ/MM/AAAA (`experience#d7`) | Une espace fine U+202F, absente de Hanken Grotesk et de JetBrains Mono `[document]` (Locale) |
+| **« Vu partout » : à confirmer (`design#q22`) `[hypothèse]`** | |
+| Le texte de l'artefact en vue principale, avec ses liens et son histoire à côté (cp9, cp4) | Un tableau dense de lignes et de colonnes comme vue principale |
+| Un panneau `surface` avec un filet `hairline` `line` (cp4, cp18) | Une carte avec une ombre portée |
+| Une navigation en bande de liens écrits au-dessus du contenu (cp12) | Une barre latérale d'icônes sans libellé |
+| Le bouton principal `sun` avec un verbe, un seul par vue (cp17) | Le bouton principal bleu par défaut d'une bibliothèque de composants |
+| Un message d'état en place, dans le panneau ou la ligne concernés (cp8) | Une pile de notifications qui s'empilent dans un coin |
+| Le message d'un agent en texte, sans fond, sous son auteur (cp19) | Une bulle de messagerie colorée avec un avatar rond |
+| Le contenu attendu annoncé en place par une phrase `ink-muted`, à l'emplacement du contenu (cp8) ; l'absence de squelette défini est une question ouverte (`design#q15`) | Une roue qui tourne au milieu de la page vide |
+| Lire un artefact dans sa page, ou en panneau à côté de l'artefact lu (cp4, cp18) | Une fenêtre modale pour lire un artefact ou un changement |
 
 ## Questions ouvertes
 
@@ -225,6 +252,22 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
   - Responsable : UX Designer
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q22** · 2026-10-21 · open · Le product owner confirme-t-il les principes de design et la liste « vu partout » écrits le 2026-10-21 d'après son intention (design#d7) ? Les principes sont : le texte de l'artefact est l'interface, un seul élément fort par écran, un mouvement qui explique, une présence de l'agent visible et discrète, les mots du vault, un geste neuf qui porte la nouveauté ; la liste « vu partout » (tableaux denses en vue principale, cartes à ombre, barre latérale d'icônes, bouton principal bleu par défaut, pile de notifications, bulles de messagerie, roue de chargement au centre, fenêtre modale pour lire) vient de l'analyse de la coordination, pas du product owner, qui n'a nommé ni ce qu'il juge « vu partout » ni ce qui ferait la différence. Proposition : tout confirmer tel quel, et retirer ou ajouter ce que le product owner nomme [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q23** · 2026-10-21 · open · Le produit emploie-t-il des transitions, de quelle durée, et respecte-t-il `prefers-reduced-motion` ? Le design system ne définit aucun mouvement et interdit d'animer le photon [document] ; « fluide » ne dit pas ce qui bouge. Proposition : des transitions courtes, de 150 ms pour un survol ou un focus et de 200 ms au plus pour l'arrivée d'un panneau ou d'un changement proposé, sans rebond ni effet de décor ; aucune animation du photon ; la préférence `prefers-reduced-motion` coupe toute transition, le contenu apparaît alors sans mouvement ; le texte d'une réponse de l'agent s'allonge sans autre animation [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q24** · 2026-10-21 · open · Quels éléments font la signature d'agf-studio, ce qui le rend reconnaissable et le distingue de l'apparence basique : le graphe, le photon sur l'agent, le diff en ligne lu comme de la prose, ou un autre ? Le product owner refuse l'apparence « vue partout » sans nommer ce qui fait la différence. Proposition : deux signatures, le diff en ligne dans le texte même de l'artefact, sans signe de code (cp6, req-025#ac2), et l'agent représenté par le photon et l'illustration d'agent du design system (cp20), jamais par une bulle de messagerie ; le graphe reste un outil de lecture calme, sans effet [hypothèse]. À rapprocher de design#q17 (illustrations, lockup) et de design#q11 (marque des types).
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q25** · 2026-10-21 · open · Jusqu'où agf-studio peut-il s'écarter des composants du design system « Agentic Factory », pensés pour des décks et un site de feuille de route (ligne de flux, tuile d'indicateur, nœud d'architecture), pour devenir une application ? Aujourd'hui le design compose ce qui manque (cp17 à cp28) à partir des tokens et le marque [hypothèse]. Proposition : garder tous les tokens et les quatre principes du design system, composer les composants d'application à partir d'eux et les consigner par design#q15, design#q20 et design#q21 ; tout écart à un token ou à un principe (une ombre, une couleur, un état) devient une exception enregistrée en décision avec une date « À revoir le », comme design#d1 et design#d3 [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
 
 ## Décisions
 
@@ -247,4 +290,7 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d6** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : le corps d'un artefact se rend ainsi `[observé]` — le `h1` de la page est le titre de l'artefact, donc `#` du corps devient `h2`, `##` devient `h3`, jusqu'à `h6` (agf-studio-front:src/app/artifacts/markdown.ts) ; la mesure de lecture est de 72 caractères, `h2` a une marge haute de 24 px, un bloc de code est sur `surface` avec un filet `line` et `radius-md`, le code en ligne est en 14 px sur `surface`, une table a ses bordures `line` et un remplissage de 4 px sur 8 px, un lien est en `navy` (agf-studio-front:src/app/artifacts/artifact-page.component.css, `.body`) ; les titres de niveau 3 à 6, les citations et les listes gardent le style par défaut du navigateur, et le HTML brut du corps s'affiche comme du texte (agf-studio-front:src/app/artifacts/markdown.ts)
   - Raison : Réponse à design#q14 : cp9 rendait ce que le design system couvre et laissait le reste sans style ; le build a livré ce rendu, avec le décalage des niveaux de titre que cp9 ne disait pas
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d7** · 2026-10-21 · Le design d'agf-studio porte l'intention du product owner : « tout doit être fluide, clair et soigné », un produit qui paraît « moderne, vraiment moderne » parce qu'il offre une nouvelle façon de travailler, et qui ne tombe pas dans « l'apparence basique, vue partout » `[déclaré]` (product owner d'agf-studio, 2026-10-21, inbox/intention-ux-agf-studio-2026-10-21.md) ; les principes de design et la liste « vu partout » écrits dans « Marque et style » et « À faire, à éviter » sont des propositions `[hypothèse]` en attente de la confirmation du product owner (design#q22), avec le mouvement (design#q23), la signature (design#q24) et l'écart au design system (design#q25) ; le mode sombre reste dans design#q17
+  - Raison : Le product owner a nommé quatre qualités et un refus, pas les moyens : les principes et la liste « vu partout » sont l'analyse de la coordination et de l'UX Designer, à confirmer ; rien n'est tranché au-delà de l'intention elle-même
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)

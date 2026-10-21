@@ -23,12 +23,12 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 
 | ID | Écran | Accès depuis | Rôle | Journeys |
 |---|---|---|---|---|
-| sc1 | Choix de l'espace | La connexion (sc11) | Choisir l'espace à ouvrir parmi ceux des trigrammes pour lesquels l'utilisateur a l'habilitation agf-studio (`prd#d28`) ; l'écran s'appelait « Choix du vault » | jrn-011, jrn-012 |
-| sc2 | Accueil du vault | Un vault choisi dans sc1 ; la navigation du vault `[hypothèse]` | Lire l'aperçu : le nombre d'artefacts par type et par statut, regroupés en cours, prévu et en vigueur, et lister les artefacts d'un statut (`req-030`) | jrn-007, jrn-009, jrn-010 |
+| sc1 | Ouverture de l'espace | L'ouverture de l'application (tranche locale) ; la connexion (sc11) (tranche partagée) | Tranche locale : ouvrir l'espace déclaré dans la configuration du poste et montrer son aperçu (sc2), ou dire quel espace ne s'ouvre pas, sans afficher un artefact d'un autre espace (`req-028#ac2` à `req-028#ac5`) `[document]`. Tranche partagée : choisir l'espace à ouvrir parmi ceux des trigrammes pour lesquels l'utilisateur a l'habilitation agf-studio (`prd#d28`) ; ce choix entre plusieurs espaces n'existe pas dans la tranche locale (`prd#d32`) | jrn-011, jrn-012 |
+| sc2 | Accueil du vault | L'espace ouvert par sc1 ; la navigation du vault `[hypothèse]` | Lire l'aperçu : le nombre d'artefacts par type et par statut, regroupés en cours, prévu et en vigueur, et lister les artefacts d'un statut (`req-030`) | jrn-007, jrn-009, jrn-010 |
 | sc3 | Liste des artefacts | Sous l'aperçu de sc2 `[hypothèse]` | Parcourir les artefacts par type, titre et statut, chacun avec le chemin de son fichier source, et en ouvrir un (`req-015`, `req-019#ac1`) | jrn-007, jrn-008, jrn-009 |
 | sc4 | Page d'un artefact | Une ligne de sc3, un point de sc5 ou de sc8, ou son adresse | Lire le frontmatter en tags et en pastille de statut, le corps rendu et le chemin du fichier source | jrn-007, jrn-008, jrn-009 |
 | sc5 | Panneau latéral d'un artefact | À côté de la page d'un artefact (sc4) | Voir les liens sortants et entrants et le graphe local | jrn-007, jrn-008 |
-| sc6 | Historique d'un artefact | La page d'un artefact (sc4) | Lire les modifications avec leur date et leur auteur, et le diff en ligne entre deux versions | jrn-008 |
+| sc6 | Historique d'un artefact | La page d'un artefact (sc4) | Lire les modifications avec leur date, leur auteur et leur résumé, et le diff en ligne entre deux versions ; la construction affiche le sujet du commit `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html), qui reste `[hypothèse]` (`experience#q33`) | jrn-008 |
 | sc7 | Journal des décisions | La navigation du vault `[hypothèse]` | Lire les décisions et les questions du vault, du plus récent au plus ancien, chacune avec l'artefact dont elle vient (`req-026`) | jrn-008 |
 | sc8 | Graphe global | La navigation du vault `[hypothèse]` | Parcourir tous les artefacts du vault et en ouvrir un | jrn-009 |
 | sc9 | Repositories liés | La navigation du vault ; le setup guidé (sc12) | Lire les seuls repositories liés à l'espace, avec le rôle de chacun (`cap-administration`) | jrn-012 |
@@ -40,7 +40,7 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 | sc15 | Progression de l'espace | L'accueil de l'espace (sc2) et la navigation, sur tous les écrans | Voir les types d'artefacts de la connaissance produit faits et à faire, dans l'ordre de la méthode, jusqu'à « documentation complète » (`jrn-012#d1`), et ouvrir le type suivant | jrn-012, jrn-014 |
 | sc16 | Mes conversations | La conversation en page entière (sc10) | Lister ses conversations en cours et abandonnées sans « OK », et en reprendre une tant que sa branche est gardée, 7 jours (`jrn-013#d2`) | jrn-013 |
 
-- Le vault s'ouvre sur sc2 ; la navigation du vault, présente sur tous ses écrans, mène à sc2, sc7, sc8 et sc9 (`experience#q14`).
+- Dans la tranche locale, l'application ouvre l'espace déclaré directement sur sc2, sans écran de choix (`req-028#ac2`) ; la navigation du vault, présente sur tous ses écrans, mène à sc2, sc7, sc8 et sc9 (`experience#q14`).
 - sc5 et sc10 en panneau se posent à côté de sc4 et ne la remplacent pas (`req-022`, `req-029#ac1`) ; sc6 la remplace, avec un retour à l'artefact.
 - sc10 suit le modèle hybride courant : un panneau à côté de l'artefact pour l'aide en contexte, qui s'agrandit en page entière pour les sessions longues (setup, documentation) et donne alors accès à sc16 ; la conversation reste la même d'un mode à l'autre `[document]` (pratiques courantes : composite.com, design.visa.com) ; choix confirmé par le product owner d'agf-studio [déclaré] (2026-10-20).
 - Pour le premier écran de conversation (`sty-020`), sc10 est une page entière provisoire, et le panneau à côté de l'artefact arrive avec `sty-027` `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d8`).
@@ -58,10 +58,10 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 
 | À écrire | À ne pas écrire |
 |---|---|
-| « Le vault « vault-c » ne s'ouvre pas. » `[hypothèse]` (`req-028#ac3`) | « Erreur », un code, ou les artefacts d'un autre vault à la place |
+| « L'espace « ABC » ne s'ouvre pas. » (`req-028#ac3`), suivi si on le sait de « parce que son dossier n'est pas un vault » (`req-028#ac4`) ou de « faute de pouvoir lire sa liste d'artefacts » (`req-028#ac5`) `[document]` | « Erreur », un code, ou les artefacts d'un autre espace à la place |
 | « Ce vault ne contient aucun artefact. » (`req-015#ac3`) | Une liste vide sans phrase |
 | « Aucun artefact ne correspond à » suivi du titre choisi (`req-016#ac2`) | « 404 » ou une page vide |
-| « Aucun vault n'est configuré. » `[hypothèse]` | Un écran vide sans phrase |
+| « Aucun espace n'est déclaré. » `[hypothèse]` (aucun requirement ne décrit ce cas, `experience#q15`) | Un écran vide sans phrase |
 | « Les propriétés de cet artefact sont illisibles. » `[hypothèse]` (`req-017#ac6`, qui dit « frontmatter », mot de la méthode) | Le mot « frontmatter » ou « YAML » |
 | L'ID du lien suivi du mot « introuvable » (`req-020#ac3`) | Masquer le lien, l'afficher comme s'il se résolvait, ou le marquer en rouge |
 | « Cet artefact n'a aucun lien sortant. » (`req-020#ac2`) ; « Aucun artefact ne pointe vers celui-ci. » (`req-021#ac3`) | « Aucun résultat » |
@@ -92,7 +92,7 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | Tuile d'indicateur | sc2 | Lecture seule ; une tuile par groupe, en cours, prévu et en vigueur, avec son compte (`req-030#ac4`, groupes à confirmer, `experience#d2`) |
 | Aperçu du vault | sc2 | Montre le nombre d'artefacts par type et par statut sous les trois tuiles, puis laisse choisir un statut pour en lister les artefacts, avec le type, le titre et le statut de chacun (`req-030#ac1`, `req-030#ac2`) ; le choix se fait par une rangée de boutons, un par statut présent dans le vault ; le bouton choisi est marqué pressé, un nouveau clic lève le choix, et la liste du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (`experience#d11`) |
 | Chemin du fichier source | sc3, sc4 | Lecture seule ; introduit par « Fichier source : » (`req-019#ac1`, `req-019#ac2`) |
-| Sélecteur d'espace | sc1 | Propose les espaces des trigrammes de l'utilisateur par leur trigramme et leur nom (`prd#d28`) ; un clic ou Entrée ouvre l'espace ; un espace qui ne s'ouvre pas est nommé dans un message d'état au-dessus de la liste (`req-028#ac3`) |
+| Sélecteur d'espace | sc1 | Tranche partagée seulement : propose les espaces des trigrammes de l'utilisateur par leur trigramme et leur nom (`prd#d28`) ; un clic ou Entrée ouvre l'espace ; un espace qui ne s'ouvre pas est nommé dans un message d'état au-dessus de la liste. Tranche locale : aucun sélecteur, l'espace déclaré s'ouvre seul, et s'il ne s'ouvre pas le message d'état le nomme à la place de l'aperçu (`req-028#ac2` à `req-028#ac5`) |
 | Navigation de l'espace | sc2 à sc10, sc12 à sc16 | Présente sur chaque écran d'un espace ouvert ; mène à sc2, sc7, sc8, sc9, sc13 et sc16, et ouvre sc10 ; montre la progression de l'espace (sc15) ; marque l'écran courant (`experience#q14`) |
 | Bouton de connexion | sc11 | Un seul bouton, « Se connecter avec GitHub », qui mène au SSO de l'entreprise ; un compte hors de l'organisation de l'entreprise est refusé par un message d'état (`adr-041`) |
 | Étape du setup | sc12 | Une étape par point (connexions, repositories liés, inbox, configuration, démarrage), dans l'ordre ; chacune explique ce qu'elle fait avant de le faire ; une étape faite est marquée comme telle pour tous les membres ; le setup se reprend là où l'équipe l'a laissé, et peut être sauté (`cap-administration#d5`, `jrn-012`) |
@@ -109,8 +109,8 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | Panneau latéral | sc4, sc5 | À côté de l'artefact, sans le masquer ; il porte la liste des liens sortants, celle des liens entrants et le graphe local (`req-020`, `req-021`, `req-022`) ; les listes précèdent le graphe |
 | Nœud et lien du graphe | sc5, sc8 | Un clic ou Entrée sur un nœud ouvre la page de l'artefact (`req-022#ac2`, `req-023#ac3`) ; un nœud se focalise au clavier ; le graphe local montre l'artefact et ses voisins directs, dans le sens des liens (`req-022#ac1`) ; un lien vers un ID absent est un point marqué « introuvable » (`req-022#ac4`, `req-023#ac4`) `[hypothèse]` ; deux champs qui lient la même paire ne donnent qu'un trait (`req-022#ac5`, `req-023#ac5`) |
 | Diff en ligne | sc6 | Lecture seule ; se déduit de deux versions choisies dans l'historique (`req-025`, `experience#q18`) ; chaque passage ajouté ou retiré est annoncé comme tel au lecteur d'écran ; un changement du champ `status` entre les deux versions s'affiche en deux pastilles de statut, l'ancienne puis la nouvelle, au-dessus des passages du corps (`req-025#ac4`) ; tout autre changement du frontmatter n'est pas montré dans le diff, car il sort de `ftr-003` |
-| Frise des modifications et des décisions | sc6, sc7 | La plus récente d'abord (`req-024#ac1`, `req-026#ac2`) ; une entrée remplacée montre celle qui la remplace (`req-026#ac1`) ; chaque entrée du journal montre l'artefact dont elle vient dans un tag (`req-026`), et une question montre son état, `answered`, `dropped` ou `moved` (`req-026#ac3`, `req-026#ac6`) |
-| Message d'état | sc1 à sc9 | Dit ce qui se passe en une phrase, avec une sortie : retour à la liste ou choix d'un autre vault ; il sert aussi au chargement, par la phrase « Chargement… » ; annoncé poliment au lecteur d'écran `[hypothèse]` |
+| Frise des modifications et des décisions | sc6, sc7 | La plus récente d'abord (`req-024#ac1`, `req-026#ac2`) ; une modification de sc6 montre sa date, son résumé et son auteur (`experience#q33`) ; une entrée remplacée montre celle qui la remplace (`req-026#ac1`) ; chaque entrée du journal montre l'artefact dont elle vient dans un tag (`req-026`), et une question montre son état, `answered`, `dropped` ou `moved` (`req-026#ac3`, `req-026#ac6`) |
+| Message d'état | sc1 à sc9 | Dit ce qui se passe en une phrase, avec une sortie : retour à la liste ou, dans la tranche partagée, choix d'un autre espace ; il sert aussi au chargement, par la phrase « Chargement… » ; annoncé poliment au lecteur d'écran `[hypothèse]` |
 | Rendu du markdown | sc4 | Rend le corps de l'artefact ; assainit le contenu avant affichage (`ck:7-securite#7-5-securite-frontend-typescript`) ; l'artefact affiché montre le chemin de son fichier source (`req-019`) |
 | Ligne de repository lié | sc9 | Lecture seule : nom, remote et branch, dont le nom dans l'interface reste ouvert (`req-027#ac1`, `experience#q29`) ; relue à chaque ouverture (`req-027#ac3`) |
 
@@ -118,9 +118,9 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 
 | ID | Écran | État | Traitement |
 |---|---|---|---|
-| st1 | sc1 | Chargement des vaults | Message d'état « Chargement… » à la place de la liste `[hypothèse]` |
-| st2 | sc1 | Aucun vault configuré | Message d'état « Aucun vault n'est configuré. » `[hypothèse]` ; aucun requirement ne le décrit (`experience#q15`) |
-| st3 | sc1 | Un vault choisi ne s'ouvre pas | Message d'état qui nomme le vault et dit s'il est introuvable ou n'est pas un vault, sans artefact d'un autre vault ; les autres vaults restent proposés (`req-028#ac3`, `req-028#ac4`) |
+| st1 | sc1 | Chargement de l'espace déclaré | Message d'état « Chargement… » à la place de l'aperçu `[hypothèse]` |
+| st2 | sc1 | Aucun espace déclaré | Message d'état « Aucun espace n'est déclaré. » `[hypothèse]` ; aucun requirement ne le décrit (`experience#q15`) |
+| st3 | sc1 | L'espace déclaré ne s'ouvre pas | Message d'état qui nomme l'espace et dit pourquoi : dossier introuvable, dossier qui n'est pas un vault, ou liste des artefacts illisible ou plus longue que 10 s (délai que le requirement marque `[hypothèse]`) ; aucun artefact d'un autre espace, et la page n'est pas vide (`req-028#ac3`, `req-028#ac4`, `req-028#ac5`) `[document]`. Dans la tranche partagée, les autres espaces restent proposés |
 | st4 | sc2 | Chargement | Message d'état « Chargement… » à la place de l'aperçu `[hypothèse]` |
 | st5 | sc2, sc3 | Vault sans artefact | Message d'état « Ce vault ne contient aucun artefact. » ; aucun compte, et la liste n'a rien à montrer (`req-015#ac3`, `req-030#ac3`) |
 | st6 | sc4 | Chargement | Message d'état « Chargement… » à la place du corps `[hypothèse]` |
@@ -163,9 +163,9 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 
 | Écran | Élément | data-testid |
 |---|---|---|
-| sc1 | Liste des vaults configurés | `vault-picker-list` |
-| sc1 | Un vault de la liste | `vault-picker-item` |
-| sc1 | Message d'un vault qui ne s'ouvre pas | `vault-picker-error-message` |
+| sc1 | Liste des vaults configurés (tranche partagée) | `vault-picker-list` |
+| sc1 | Un vault de la liste (tranche partagée) | `vault-picker-item` |
+| sc1 | Message d'un vault qui ne s'ouvre pas (tranche partagée) | `vault-picker-error-message` |
 | sc2 | Aperçu du vault | `vault-home-overview` |
 | sc2 | Tuile d'indicateur d'un groupe de statuts | `vault-home-count-tile` |
 | sc2 | Compte d'un type pour un statut | `vault-home-type-status-count` |
@@ -231,9 +231,9 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | sc9 | Branch d'un repository lié | `linked-repositories-row-branch` |
 | sc9 | Message d'absence de repository | `linked-repositories-empty-message` |
 | sc9 | Rôle d'un repository lié | `linked-repositories-row-role` |
-| sc1 | Liste des espaces | `space-picker-list` |
-| sc1 | Un espace de la liste | `space-picker-item` |
-| sc1 | Message sans habilitation | `space-picker-no-access-message` |
+| sc1 | Liste des espaces (tranche partagée) | `space-picker-list` |
+| sc1 | Un espace de la liste (tranche partagée) | `space-picker-item` |
+| sc1 | Message sans habilitation (tranche partagée) | `space-picker-no-access-message` |
 | sc10 | Panneau de conversation | `conversation-panel` |
 | sc10 | Bouton panneau ou page entière | `conversation-expand-toggle` |
 | sc10 | Champ de message | `conversation-input` |
@@ -277,6 +277,31 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 
 **Interdit partout :** l'édition à la main d'un artefact `[document]` (`product-knowledge/PRD.md`, Hors périmètre), un jeton ou un secret affiché (`req-032`), une information portée par la seule couleur, un émoji `[document]` (`inbox/design-system-agentic-factory.md`, sections Color et Iconography), un écran vide sans message (`req-016#ac2`).
 
+### Règles d'expérience : fluide, clair, soigné
+
+Elles traduisent l'intention du product owner `[déclaré]` (2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`, `experience#d13`) en contrôles qu'un relecteur applique à un écran.
+Chaque règle est une `[hypothèse]` en attente de confirmation (`experience#q30`) ; la colonne de droite dit la source qu'elle prolonge.
+
+| Règle | Un écran échoue si | Prolonge |
+|---|---|---|
+| **Pas de rechargement dans un espace :** passer d'un écran à un autre garde la navigation et le contexte de l'artefact lu | la page se recharge, la navigation disparaît ou se redessine, ou l'artefact lu est perdu en changeant d'écran | `req-037` (Interaction to Next Paint, Cumulative Layout Shift) ; le front est une application à routes, sans rechargement `[observé]` (agf-studio-front:src/app/app.routes.ts), mais sans navigation d'espace à ce jour (`experience#q14`) |
+| **Un changement demandé apparaît là où l'utilisateur regarde :** la proposition de l'agent se montre dans le texte de l'artefact lu, et la réponse dans le panneau de conversation, sans déplacer le défilement | l'utilisateur doit changer d'écran ou chercher la proposition, ou le texte qu'il lisait saute | `prd#d12`, `cap-super-agent#d4`, `req-037` (Cumulative Layout Shift de 0,1 au plus) |
+| **Une attente montre ce qui charge, à sa place :** le contenu attendu est annoncé aux dimensions qu'il aura (un squelette, à dessiner : `design#q15`), pas une roue au centre de la page ; pour l'agent, un retour en 1 s au plus, le début de la réponse en 10 s au plus, puis une phrase de progression et « Interrompre » | une roue ou une page vide seule, un contenu qui se décale à son arrivée, ou un agent muet au-delà de 1 s | `req-039`, `req-037` ; aujourd'hui la phrase « Chargement… » à la place du contenu (st1, st4, st6, st20) reste en vigueur tant que le squelette n'est pas défini |
+| **Un état vide dit ce que l'écran montrera et comment y arriver :** une phrase de ce qui manque, puis ce que l'utilisateur peut faire (demander à l'agent, ouvrir un autre écran) quand il peut agir | un écran vide, un « Aucun résultat », ou une phrase sans sortie là où une sortie existe ; une phrase qu'un requirement fixe n'est pas modifiée, la sortie s'ajoute après elle | message d'état (cp8) : une phrase avec une sortie ; `req-016#ac2`, `req-015#ac3` |
+| **Une action principale au plus par écran, nommée par un verbe :** « OK » sur sc14, « Se connecter avec GitHub » sur sc11, un verbe de la méthode ailleurs | deux boutons `sun` sur un écran, ou un bouton principal dont le libellé n'est pas un verbe (« OK » est l'exception fixée par `experience#d3`) | `design` (cp17), design system, section Buttons `[document]` |
+| **Le clavier mène partout :** chaque liste (artefacts, liens, frise, conversations) et le graphe se parcourent au clavier, dans l'ordre de lecture, avec un focus toujours visible | une action qu'on ne peut faire qu'à la souris, un focus invisible ou un ordre de tabulation qui saute | `req-038`, « Accessibilité » ci-dessous ; la navigation du graphe est ouverte (`experience#q23`) |
+| **Aucun mot technique :** ni mot de git, ni mot de markdown, ni code d'erreur, ni terme d'administration | un écran montre « commit », « diff », « frontmatter », « 404 », « erreur 403 » ou « paramètres » | « Ton et formulations » ; restent ouverts le remote et la branch (`experience#q29`), le sujet des modifications (`experience#q33`) et l'auteur (`experience#d12`) |
+
+### La conversation (sc10, sc14) : l'impression recherchée
+
+Ces lignes décrivent la sensation que l'intention du product owner implique, avec les composants que le design a déjà (cp17 à cp20, cp26) ; tout élément qu'ils ne couvrent pas va dans `design#q15` et `design#q20`, et rien ne s'invente ici `[hypothèse]` (`experience#q30`).
+
+- La réponse de l'agent s'écrit au fil de l'eau (`adr-055`), mot après mot, dans le panneau, sous son auteur ; le texte s'allonge sans autre mouvement.
+- Les changements proposés sont le texte de l'artefact avec ses passages ajoutés et retirés en place (cp6, cp26), jamais un diff de code ; aucun mot de git (`req-025#ac2`).
+- « OK » est un seul geste calme : un seul bouton principal sous la relecture, sans fenêtre de confirmation, et une phrase dit le résultat (la demande est enregistrée, ou ce qui bloque) ; l'agent « happy » (cp20) peut s'afficher, sans autre fête.
+- Une fois « OK » cliqué, le texte fusionné prend la place de la proposition, là où elle se lisait, sans changer d'écran `[hypothèse]` ; la section « Interactions » dit seulement que la page montre la version fusionnée à son ouverture suivante (`adr-048`).
+- Un conflit ou un contrôle en échec se dit en une phrase au-dessus du bouton, avec l'agent « oops » (cp26, st35, st36) : la conversation reste ouverte et rien n'est perdu.
+
 ## Accessibilité
 
 - **Niveau visé :** WCAG 2.2 niveau AA (`req-038`), standard du marché, les contraintes d'entreprise n'en disant rien.
@@ -287,6 +312,7 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 - Les liens sortants et entrants de sc5 sont la version en texte du graphe local, qui les précède dans l'ordre de lecture `[hypothèse]` (`experience#q23`).
 - Les passages ajoutés et retirés du diff en ligne sont annoncés comme tels, car la couleur ne suffit pas (`design#cp6`) `[hypothèse]`.
 - La langue de la page est le français.
+- Le soin inclut l'accessibilité : un écran qui respecte les règles d'expérience ci-dessus mais échoue au clavier ou au lecteur d'écran n'est pas fini (`req-038`, `experience#d13`).
 
 ## Décisions
 
@@ -328,6 +354,9 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 - **d12** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc9 n'est pas construit (`experience#q29`)
   - Raison : Réponse à experience#q22 pour l'auteur et les statuts : le brouillon du kit antérieur demande aucun mot de git dans l'interface, le glossaire de la méthode garde les statuts en anglais ; le build a livré l'auteur de git et le statut en anglais
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d13** · 2026-10-21 · L'experience d'agf-studio porte l'intention du product owner : « tout doit être fluide, clair et soigné », un produit qui paraît « moderne, vraiment moderne » parce qu'il offre une nouvelle façon de travailler, et qui ne tombe pas dans « l'apparence basique, vue partout » `[déclaré]` (product owner d'agf-studio, 2026-10-21, inbox/intention-ux-agf-studio-2026-10-21.md) ; les règles d'expérience et la sensation de la conversation écrites le 2026-10-21 sont des propositions `[hypothèse]` en attente de la confirmation du product owner (experience#q30), avec l'accueil de l'espace (experience#q31), la place de la conversation (experience#q32) et le sujet des modifications dans l'historique (experience#q33)
+  - Raison : Le product owner a nommé quatre qualités et un refus, pas les moyens : les règles prolongent req-037, req-038, req-039 et le design system pour les rendre vérifiables, et restent des hypothèses ; rien n'est tranché au-delà de l'intention elle-même
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
@@ -359,4 +388,20 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 - **q29** · 2026-10-21 · open · Comment nomme-t-on dans l'interface le remote et la branch d'un repository lié (req-027#ac1, sc9) ? Le brouillon du kit antérieur demande aucun mot de git dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais. Cette part de experience#q22 reste ouverte tant que sc9 n'est pas construit.
   - Posée par : exécution headless
   - Responsable : UX Designer
+  - Bloquante : non
+- **q30** · 2026-10-21 · open · Le product owner confirme-t-il les règles d'expérience écrites le 2026-10-21 d'après son intention « fluide, clair, soigné » (experience#d13) : pas de rechargement entre les écrans d'un espace, un changement demandé qui apparaît là où l'utilisateur regarde, une attente qui montre ce qui charge à sa place, un état vide qui dit ce que l'écran montrera, une action principale par écran nommée par un verbe de la méthode, le clavier partout, aucun mot technique ? Elles prolongent des sources (req-037, req-038, req-039, design system) mais le product owner a nommé les qualités, pas les moyens. Proposition : les confirmer telles quelles, en commençant par la règle de l'attente (un squelette du contenu, jamais une roue au centre de la page) [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q31** · 2026-10-21 · open · Que voit l'utilisateur en premier à l'ouverture de son espace : l'aperçu du produit (les comptes par type et par statut, sc2), la progression de l'espace (sc15), ses dernières conversations (sc16), ou la conversation avec le super agent ? Les journeys jrn-013 et jrn-014 commencent par l'aperçu (jrn-013#s1), le cadrage veut « se retrouver sans effort dans les artefacts » (prd, Utilisateurs). Proposition : l'accueil reste l'aperçu de sc2, avec en haut la reprise de la dernière conversation en cours quand il y en a une, et la progression en version courte dans la navigation (cp12) ; rien d'autre n'est ajouté à l'accueil [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q32** · 2026-10-21 · open · La conversation avec le super agent est-elle l'entrée principale du produit, ou un panneau à côté de l'artefact parmi d'autres entrées ? experience#d8 fixe seulement que le premier écran de conversation est une page entière provisoire et que le panneau arrive avec sty-027 ; le product owner dit que le produit offre « une toute nouvelle façon de travailler », ce qui peut vouloir dire que la demande à l'agent passe avant la navigation. Proposition : la lecture reste l'entrée de l'utilisateur, et la conversation est toujours à portée : un champ de message ou un bouton dans la navigation de l'espace, présent sur chaque écran, qui ouvre le panneau à côté de l'artefact lu (sc10) ; la page entière sert aux sessions longues (setup, documentation) [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q33** · 2026-10-21 · open · Une ligne de l'historique d'un artefact (sc6) garde-t-elle le sujet du commit à côté de la date et de l'auteur ? La construction de ftr-003 l'affiche [observé] (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.subject`), sc6 ne le décrit pas, et le sujet d'un commit est une notion de git, alors que l'interface n'emploie aucun mot de git. Les messages de commit de la méthode sont des phrases d'une ligne en français qui se lisent comme un résumé du changement. Proposition : il reste, présenté comme le résumé de la modification, sans le mot « commit » ni identifiant technique ; un sujet vide ou illisible n'est pas affiché [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
   - Bloquante : non

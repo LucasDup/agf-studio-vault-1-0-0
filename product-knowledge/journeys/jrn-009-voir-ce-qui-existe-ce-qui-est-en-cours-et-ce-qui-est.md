@@ -23,7 +23,7 @@ La journey réussit quand le product owner a une idée de l'état du produit et 
 
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
-| s1 | Ouvre l'application et choisit le vault de son produit | Le vault s'ouvre sur son aperçu, avec la liste de ses artefacts dessous | cap-acces, req-028#ac1, req-028#ac2 |
+| s1 | Ouvre l'application | L'espace déclaré dans la configuration s'ouvre sur son aperçu, avec la liste de ses artefacts dessous (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 |
 | **s2** | **Lit l'aperçu du vault** | **Les artefacts sont comptés par type et par statut, regroupés en cours, prévu et en vigueur : ce qui existe, ce qui est en cours, ce qui est prévu** | **req-030#ac1, req-030#ac4** |
 | s3 | Parcourt la liste des artefacts | Chaque ligne montre son type, son titre et sa pastille de statut, et deux statuts différents ont deux couleurs différentes | req-015#ac1, req-017#ac3, req-017#ac4 |
 | s4 | Demande le graphe global | Un point par artefact et un trait par lien s'affichent | req-023#ac1 |
