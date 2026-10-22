@@ -1,0 +1,162 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat space-setup
+  version: 0.1.0
+  description: |
+    Contrat `space-setup` de ftr-004 (req-046#ac1, ac2, ac3), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    L'état du setup appartient à l'agrégat espace de MongoDB, commun à tous les membres de l'espace, et seul le service de l'espace l'écrit (adr-038, adr-050) [hypothèse] ; le setup n'écrit aucun artefact : une étape qui en écrit un passe par une conversation et « OK » (adr-042).
+    Profil local (adr-053) : un seul espace, désigné par son trigramme ; aucune connexion, l'utilisateur est celui du poste.
+    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (le saut et la reprise sont un changement de l'état du setup), 200 pour un PATCH avec corps, 422 pour une demande valide mais refusée par le métier, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
+    Les cinq étapes, dans l'ordre (req-046#ac1) : connexions (proposée au tech lead), repositories-lies, inbox, configuration, demarrage.
+    Ce qui rend une étape faite [hypothèse], en attendant ftr-004#q3 : connexions et repositories-lies se déduisent de l'agrégat espace (jetons et repositories liés, ftr-001, ftr-005), demarrage d'un PRD fusionné dans la branche principale du vault (sty-046) ; inbox et configuration sont déclarées faites par un membre (updateSpaceSetup), inbox comprise quand il n'a aucun document à déposer (ftr-004#d2).
+    Une étape faite reste faite (sty-044#c3, req-046#ac3) ; qu'elle redevienne à faire quand sa cause disparaît reste ouvert (ftr-004#q3).
+    Cycle du setup : en-cours → sautee par le saut ; sautee → en-cours par la reprise (sty-045#c1) ; en-cours → terminee quand les cinq étapes sont faites. Ce que montre l'espace quand le setup est terminé reste ouvert (ftr-004#q3).
+paths:
+  /api/v1/spaces/{trigramme}/setup:
+    get:
+      operationId: getSpaceSetup
+      summary: L'état du setup de l'espace, le même pour tous ses membres (req-046#ac1, ac2)
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+      responses:
+        "200":
+          description: Les cinq étapes dans l'ordre, chacune faite ou à faire, et l'étape à laquelle le setup reprend.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/SpaceSetup"
+        "404":
+          description: Trigramme inconnu (`space-not-found`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: La lecture de l'agrégat espace ou du vault, qui dit si l'étape demarrage est faite, échoue ou dépasse le délai (`space-setup-unavailable`, délai de 10 secondes [hypothèse], adr-033). Aucune étape n'est alors montrée à faire à tort.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    patch:
+      operationId: updateSpaceSetup
+      summary: Sauter ou reprendre le setup, ou déclarer faites les étapes inbox et configuration (req-046#ac2, ac3)
+      description: |
+        Idempotent : déclarer faite une étape déjà faite renvoie le même état, sans erreur ; deux membres qui déclarent la même étape en même temps la rendent faite une seule fois, à la date du premier (sty-044#c1, ftr-004#d2).
+        Le saut ne défait aucune étape (req-046#ac3) ; qui peut sauter, et pour qui, reste ouvert (ftr-004#q2) : au MVP un seul droit dans l'espace (prd#d29), tout membre peut sauter [hypothèse].
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SpaceSetupChange"
+      responses:
+        "200":
+          description: L'état du setup après le changement.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/SpaceSetup"
+        "400":
+          description: Corps illisible, ou ni `skipped` ni `doneSteps` (`setup-change-invalid`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Trigramme inconnu (`space-not-found`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "422":
+          description: Une étape de `doneSteps` se déduit de ses faits et ne se déclare pas (connexions, repositories-lies, demarrage ; `setup-step-derived`) [hypothèse].
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: L'écriture de l'agrégat espace échoue ou dépasse le délai (`space-setup-unavailable`) ; rien n'est changé.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+components:
+  schemas:
+    SpaceSetup:
+      type: object
+      required: [trigramme, state, steps, currentStep]
+      properties:
+        trigramme: { type: string }
+        state:
+          type: string
+          enum: [en-cours, sautee, terminee]
+          description: "`sautee` : l'espace s'ouvre sans le tutoriel, la progression reste visible et le setup peut reprendre (req-046#ac3, sty-045)."
+        currentStep:
+          type:
+            - string
+            - "null"
+          enum: [connexions, repositories-lies, inbox, configuration, demarrage, null]
+          description: La première étape non faite dans l'ordre, où le setup reprend, même quand une étape suivante est faite (req-046#ac2, sty-044#c3) ; `null` quand les cinq sont faites.
+        steps:
+          type: array
+          description: Toujours les cinq étapes, dans l'ordre de req-046#ac1.
+          minItems: 5
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/SetupStep"
+    SetupStep:
+      type: object
+      required: [name, audience, state, declarable]
+      properties:
+        name:
+          type: string
+          enum: [connexions, repositories-lies, inbox, configuration, demarrage]
+        audience:
+          type: string
+          enum: [tech-lead, equipe]
+          description: "`tech-lead` pour connexions, proposée au tech lead (req-046#ac1) ; `equipe` pour les quatre étapes collectives. Une indication pour le front, pas un droit : un seul niveau d'accès au MVP (prd#d29) [hypothèse]."
+        state:
+          type: string
+          enum: [faite, a-faire]
+        doneAt:
+          type: string
+          format: date-time
+          description: Date à laquelle l'étape est devenue faite pour tout l'espace ; absente quand elle est à faire. Aucun auteur n'est renvoyé.
+        declarable:
+          type: boolean
+          description: "`true` pour inbox et configuration, qu'un membre déclare faites par updateSpaceSetup ; `false` pour les étapes déduites de leurs faits [hypothèse]."
+    SpaceSetupChange:
+      type: object
+      minProperties: 1
+      properties:
+        skipped:
+          type: boolean
+          description: "`true` saute le setup, `false` le reprend ; sans effet quand le setup est `terminee`."
+        doneSteps:
+          type: array
+          description: Étapes à déclarer faites ; seules inbox et configuration sont acceptées.
+          items:
+            type: string
+            enum: [inbox, configuration]
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

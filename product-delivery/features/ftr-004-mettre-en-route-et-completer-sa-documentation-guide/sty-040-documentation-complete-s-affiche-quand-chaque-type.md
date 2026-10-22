@@ -1,0 +1,48 @@
+---
+id: sty-040
+type: story
+title: "« Documentation complète » s'affiche quand chaque type a au moins un artefact"
+status: draft
+template_version: 3
+requirements: [req-047]
+depends_on: [sty-039]
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-040 · « Documentation complète » s'affiche quand chaque type a au moins un artefact
+
+## Description
+
+Un membre de l'espace voit la mention « Documentation complète » dès que les dix types sont faits (`req-047`).
+
+## Critères d'acceptation
+
+- `req-047#ac2` — l'affichage de « Documentation complète » ; l'ouverture d'une conversation avec le super agent est celle de `ftr-002`, que cette tranche ne change pas
+
+## Limites
+
+- À ne pas modifier : la liste des dix types et leurs marques (`sty-039`).
+
+## Références
+
+- `sc-015`, `sc-015#st1`
+- jrn-014 — compléter la documentation de notre produit
+
+## Décisions
+
+- **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
+  - Décidé par : reviewer
+- **d2** · 2026-10-22 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
+  - Décidé par : reviewer
+- **d3** · 2026-10-22 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
+  - Décidé par : reviewer
+- **d4** · 2026-10-22 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
+  - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
+  - Décidé par : reviewer
+- **d5** · 2026-10-22 · Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.
+  - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
+  - Décidé par : reviewer
