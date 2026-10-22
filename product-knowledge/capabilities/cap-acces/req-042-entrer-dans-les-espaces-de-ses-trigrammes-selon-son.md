@@ -55,7 +55,7 @@ Et un message dit qu'il faut demander l'habilitation agf-studio pour un trigramm
 ### ac4 · Le login se compare sans tenir compte de la casse
 
 ```gherkin
-Étant donné un utilisateur connecté sous le login GitHub « dev-a », habilité pour « ABC » sous la forme « Dev-A »
+Étant donné un utilisateur connecté sous le login GitHub « dev-a », dont l'habilitation pour « ABC » porte le login sous la forme « Dev-A »
 Quand il affiche la liste de ses espaces
 Alors l'espace « ABC » est listé et s'ouvre
 ```
@@ -63,7 +63,7 @@ Alors l'espace « ABC » est listé et s'ouvre
 ### ac5 · Une habilitation retirée prend effet à la requête suivante
 
 ```gherkin
-Étant donné un utilisateur connecté, dans l'espace « ABC », dont l'habilitation pour « ABC » vient d'être retirée
+Étant donné un utilisateur connecté, dans l'espace « ABC », dont l'habilitation pour « ABC » vient d'être retirée, par le groupe de l'annuaire sur le serveur ou par la liste de logins de la configuration sur le poste
 Quand il fait l'action suivante dans l'espace « ABC »
 Alors un message dit qu'il faut demander l'habilitation agf-studio pour ce trigramme
 Et aucun contenu de l'espace « ABC » n'est plus affiché
@@ -72,7 +72,7 @@ Et aucun contenu de l'espace « ABC » n'est plus affiché
 ### ac6 · Un vault sans espace est fermé
 
 ```gherkin
-Étant donné un vault déclaré qu'aucun trigramme n'utilise, la connexion étant active
+Étant donné un vault déclaré qu'aucun trigramme n'utilise, sur le serveur ou sur le poste avec la connexion allumée
 Quand un utilisateur connecté tente de l'ouvrir par son adresse
 Alors le vault ne s'ouvre pas
 Et aucun contenu du vault n'est affiché
@@ -80,4 +80,6 @@ Et aucun contenu du vault n'est affiché
 
 ## Hors périmètre
 
-- La connexion elle-même (voir req-041).
+- La connexion elle-même : par le SSO de l'entreprise sur le serveur (voir req-041), par un jeton GitHub collé sur le poste (voir req-058).
+- L'habilitation agf-studio d'un trigramme est, sur le serveur, l'appartenance au groupe de l'annuaire de ce trigramme (`prd#d28`, `adr-041`) et, sur le poste avec la connexion allumée, la présence du login dans la liste de la configuration du poste pour le seul trigramme démo (`prd#d41`, `adr-065`) ; les critères valent dans les deux tranches.
+- Sur le poste avec la connexion éteinte, il n'y a ni connexion ni habilitation : l'espace déclaré s'ouvre directement (voir req-028, `adr-065`).

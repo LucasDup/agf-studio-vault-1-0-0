@@ -84,9 +84,18 @@ Alors le guide ne s'affiche plus
 Et la progression de l'espace s'affiche à sa place
 ```
 
+### ac8 · Les connexions avec la connexion éteinte
+
+```gherkin
+Étant donné le poste avec la connexion éteinte, dont la configuration donne le jeton GitHub et les deux jetons GitLab, valides
+Quand l'utilisateur ouvre son guide
+Alors l'étape des connexions est montrée faite, sans saisie
+Et si un jeton manque, l'étape est à faire et dit quelle variable de la configuration le donne
+```
+
 ## Hors périmètre
 
 - Le contenu des étapes de connexion et de choix des repositories (voir req-043 et req-044).
-- Les faits qui rendent chaque étape faite sont fixés par `ftr-004#d16` `[hypothèse]` pour la liste exacte.
+- Les faits qui rendent chaque étape faite sont ceux de `ftr-004#d16` `[déclaré]` (product owner d'agf-studio, 2026-10-22).
 - L'étape « lier un espace Neurones », qui attend sa propre feature (`ftr-004#d15`).
 - La progression de la documentation (voir req-047).

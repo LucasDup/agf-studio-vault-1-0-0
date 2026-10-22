@@ -65,3 +65,6 @@ Aucune. Les issues de « OK » passent par les contrats `conversation-review` et
 - **d2** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d3** · 2026-10-22 · req-059 gagne ac12 : connexion éteinte, avec un jeton du vault configuré sur le poste, « OK » pousse comme connexion allumée (adr-070, prd#d44).
+  - Raison : Réponse du product owner le 2026-10-22.
+  - Décidé par : product owner d'agf-studio

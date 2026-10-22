@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat artifact-history
   version: 0.1.0
   description: |
-    Contrat `artifact-history` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-024). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
+    Contrat `artifact-history` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-024). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
     L'historique est lu dans git par JGit, en lecture seule (adr-019, adr-030).
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}/history:
@@ -16,14 +16,14 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé avant tout processus (adr-033).
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-043).
         - name: key
           in: path
           required: true
           schema:
             type: string
             pattern: "^([a-z]{3}-[0-9]{3,}|prd|architecture|design|experience|product-glossary)$"
-          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-033).
+          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-043).
       responses:
         "200":
           description: |
@@ -67,7 +67,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de l'historique échoue ou dépasse le délai (`artifact-history-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033) ; la page de l'artefact reste affichée.
+          description: La lecture de l'historique échoue ou dépasse le délai (`artifact-history-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043) ; la page de l'artefact reste affichée.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).

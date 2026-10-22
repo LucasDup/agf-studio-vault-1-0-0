@@ -10,43 +10,44 @@ opportunities: []
 features:
   - ftr-004
 replaces: null
-adrs: []
+adrs:
+  - adr-043
 ---
 
 # req-047 · Voir la progression de l'espace jusqu'à une documentation complète
 
 ## Requirement
 
-Le système doit afficher la progression de l'espace comme la liste des types de la connaissance produit dans l'ordre de la méthode (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity), chacun avec le compte de ses artefacts faits sur le total de ses artefacts qui ne sont ni retired ni dropped, lu sur les statuts à chaque lecture, puis, quand chaque type est au vert, afficher « Documentation complète » ; la progression ne doit empêcher ni une conversation ni la création d'une feature.
-Si le vault ne se lit pas, alors le système doit dire que la progression est indisponible, sans marquer aucun type à faire.
+Le système doit afficher la progression de l'espace comme la liste des types de la connaissance produit dans l'ordre de la méthode (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity), lue sur les statuts à chaque lecture : la ligne d'un document vivant (PRD, glossaire du produit, design, experience, architecture) dit « complet » ou « à faire », la ligne d'un type compté (KPI, capability, requirement, journey, opportunity) dit « faits/total », le nombre de ses artefacts faits sur le total de ceux qui ne sont ni retired ni dropped, ou « à faire » quand ce total est nul ; quand chaque ligne est au vert, c'est-à-dire chaque document vivant complet et chaque type compté avec autant de faits que de total, le système doit afficher « Documentation complète » ; la progression ne doit empêcher ni une conversation ni la création d'une feature.
+Si le vault ne se lit pas en 10 s, alors le système doit dire que la progression est indisponible, sans marquer aucun type à faire.
 
 ## Critères d'acceptation
 
 ### ac1 · Un compte par type
 
 ```gherkin
-Étant donné l'espace « ABC » dont le vault a un PRD active, 6 capabilities dont aucune active, et 50 requirements dont 30 prêts
+Étant donné l'espace « ABC » dont le vault a un PRD active, 6 capabilities dont aucune active, et 50 requirements dont 30 faits
 Quand un membre de l'espace affiche la progression
 Alors les dix types sont listés dans l'ordre PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity
-Et la ligne PRD dit « PRD complet », la ligne capability « 0/6 » et la ligne requirement « 30/50 »
+Et la ligne PRD dit « complet », la ligne capability « 0/6 » et la ligne requirement « 30/50 »
 Et « Documentation complète » n'est pas affiché
 ```
 
 ### ac2 · Documentation complète
 
 ```gherkin
-Étant donné l'espace « ABC » dont chacun des dix types a tous ses artefacts faits et au moins un artefact
+Étant donné l'espace « ABC » dont chaque document vivant est complet, et chaque type compté a au moins un artefact, tous faits
 Quand un membre de l'espace affiche la progression
-Alors chaque type est au vert
+Alors chaque ligne est au vert
 Et « Documentation complète » est affiché
 ```
 
 ### ac3 · Un seul type manquant
 
 ```gherkin
-Étant donné l'espace « ABC » dont chaque type est au vert sauf opportunity, qui n'a aucun artefact
+Étant donné l'espace « ABC » dont chaque ligne est au vert sauf opportunity, qui n'a aucun artefact
 Quand un membre de l'espace affiche la progression
-Alors opportunity est marqué à faire
+Alors la ligne opportunity dit « à faire »
 Et « Documentation complète » n'est pas affiché
 ```
 
@@ -65,13 +66,13 @@ Et la feature est créée
 Étant donné l'espace « ABC » dont une capability est retired, une opportunity dropped, et le design est un document vivant créé vide
 Quand un membre de l'espace affiche la progression
 Alors la capability retired et l'opportunity dropped ne sont comptées ni dans les faits ni dans le total
-Et le design est compté à faire
+Et la ligne design dit « à faire »
 ```
 
 ### ac6 · Une progression indisponible
 
 ```gherkin
-Étant donné un vault dont la lecture échoue ou dépasse le délai
+Étant donné un vault dont la lecture échoue ou dépasse 10 s
 Quand un membre de l'espace affiche la progression
 Alors le système dit que la progression est indisponible
 Mais aucun type n'est marqué à faire
@@ -85,7 +86,25 @@ Quand la fusion est faite
 Alors la ligne capability de la progression du membre compte cette capability
 ```
 
+### ac8 · Un type dont tous les artefacts sont exclus
+
+```gherkin
+Étant donné l'espace « ABC » dont les deux seules opportunities sont dropped
+Quand un membre de l'espace affiche la progression
+Alors la ligne opportunity dit « à faire »
+Et « Documentation complète » n'est pas affiché
+```
+
+### ac9 · Une opportunity faite est promoted
+
+```gherkin
+Étant donné l'espace « ABC » dont une opportunity est promoted et une autre new
+Quand un membre de l'espace affiche la progression
+Alors la ligne opportunity dit « 1/2 »
+```
+
 ## Hors périmètre
 
-- Ce qui rend un artefact fait suit son statut de fin de documentation : active pour PRD, KPI, glossaire, capability, journey, design, experience et architecture ; pour un requirement, active ou rangé dans une feature validated, ready ou in-progress ; pour une opportunity, promue ou dropped `[hypothèse]` (`ftr-004#d18`).
+- Ce qui rend un artefact fait suit son statut de fin de documentation : active pour PRD, KPI, glossaire, capability, journey, design, experience et architecture ; pour un requirement, active ou rangé dans une feature validated, ready ou in-progress ; pour une opportunity, promoted `[hypothèse]` (`ftr-004#d18`) ; une opportunity dropped n'est comptée ni dans les faits ni dans le total (ac5).
+- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-043`).
 - Le guide de premier usage (voir req-046).

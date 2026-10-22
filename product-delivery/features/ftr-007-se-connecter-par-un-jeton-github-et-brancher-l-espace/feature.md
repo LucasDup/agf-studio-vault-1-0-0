@@ -99,3 +99,6 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - **d8** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d9** · 2026-10-22 · Correction de lecture de ftr-007#d3 : req-058 a gagné ac7 à ac13, non ac7 à ac14 ; la limite de requêtes de GitHub est dans ac4, et aucun critère de req-058 ne porte le jeton non autorisé pour le SSO de l'organisation.
+  - Raison : req-058 s'arrête à ac13 [observé] ; ftr-007 est validated, ftr-007#d3 ne se corrige donc pas (entries.py correct le refuse) ; le cas du jeton non autorisé pour le SSO est signalé à agf-capability.
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)

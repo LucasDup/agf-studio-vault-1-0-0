@@ -31,6 +31,8 @@ L'adresse d'agf-studio, sans session ; la commande de déconnexion de la navigat
 | st7 | Session de plus de 8 heures | Comme st8, la session a expiré (`req-058#ac7`) |
 | st8 | Session expirée | Message d'état « Votre session a expiré. Collez de nouveau votre jeton. » au-dessus du champ vide (`req-058#ac8`, `req-058#ac11`) `[hypothèse]` pour la phrase |
 | st9 | Champ vide | Message d'état qui demande un jeton, sans appel à GitHub (`req-058#ac9`) |
+| st10 | Connexion éteinte | L'écran de connexion ne s'affiche pas : l'espace déclaré s'ouvre directement (sc-001), comme avant la connexion ; ni la commande de déconnexion ni la saisie des jetons GitLab de sc-013 ne sont proposées (`req-058#ac12`, `adr-065`) |
+| st11 | GitHub injoignable à une revérification | Sur l'écran où l'action a été faite, l'action échoue avec un message d'état « GitHub ne répond pas. Réessayez dans quelques instants. » `[hypothèse]` pour la phrase, qui ne dit pas que la session a expiré ; la session reste ouverte (`req-058#ac13`, `adr-064`) |
 
 ## Éléments et identifiants de test
 
@@ -45,3 +47,4 @@ L'adresse d'agf-studio, sans session ; la commande de déconnexion de la navigat
 | Message d'aucun espace autorisé | `login-no-space-message` |
 | Commande de déconnexion | `logout-button` |
 | Message de session expirée | `login-session-expired-message` |
+| Message de GitHub injoignable à une revérification, sur l'écran de l'action | `session-github-unavailable-message` |

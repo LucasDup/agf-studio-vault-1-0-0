@@ -5,6 +5,17 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Décisions
 
+Origine : cap-administration · replaced
+- **d6** · 2026-10-20 · La progression de l'espace est simplifiée : la liste des types de la connaissance produit dans l'ordre de la méthode, fait ou à faire, qui affiche « Documentation complète » quand chaque type a un artefact ; elle guide et ne bloque rien, ni une conversation ni une feature ; l'état « en attente de nouvelles opportunités » et la question automatique du super agent sont retirés. Dans la tranche locale, l'espace est déclaré dans la configuration du poste, sans jeton ni connexion.
+  - Raison : Revue du MVP par le coordinateur : la méthode dit de ne pas tout documenter avant de commencer et laisse une capability longtemps sans requirement (agf-method/help/progressive-documentation.md) ; le product owner d'agf-studio garde la progression parce que ses utilisateurs ont besoin d'être guidés, et accepte de la simplifier [déclaré] (2026-10-20) ; tranches : prd#d32.
+  - Alternatives écartées : Retirer la progression : écarté par le product owner. Garder la question automatique à la fin : écartée, elle fait de la progression une porte.
+  - Décidé par : product owner d'agf-studio
+
+Origine : cap-administration · replaced
+- **d5** · 2026-10-20 · Le setup guidé de l'espace se fait en deux temps : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace.
+  - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : « ce n'est pas qu'au TL de le faire, le TL doit setup les connexions puis c'est un travail collectif ». Complète cap-administration#d4 sans la remplacer.
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : cap-administration · dropped

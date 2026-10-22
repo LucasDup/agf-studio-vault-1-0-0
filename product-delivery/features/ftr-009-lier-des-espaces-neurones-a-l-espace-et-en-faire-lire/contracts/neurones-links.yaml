@@ -1,0 +1,106 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat neurones-links
+  version: 0.1.0
+  description: |
+    Contrat `neurones-links` de ftr-009 (req-060) : la liste des pages racines Neurones liées d'un espace, lue dans la configuration d'agf-method du vault par ses scripts (adr-018, adr-066). Lier, délier et importer ne sont pas des routes : ce sont des demandes au super agent, par le contrat `conversations` de ftr-002 (adr-042, adr-066). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Tant que le script d'agf-method qui liste les pages liées n'existe pas, la liste se lit dans la configuration du vault par `uv run agf-method/scripts/resolve.py --config` [hypothèse] ; le script la remplacera (adr-066, changements d'agf-method 1 et 2).
+    La lisibilité de chaque page se vérifie à chaque lecture avec le token du membre qui consulte, un appel par page avec un délai de 10 secondes [hypothèse], et se classe selon adr-066 ; elle ne se stocke pas.
+    Connexion éteinte : 404 `login-disabled` (adr-065).
+paths:
+  /api/v1/spaces/{trigramme}/neurones-links:
+    parameters:
+      - name: trigramme
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Trigramme de l'espace, ramené en minuscules ; un compte hors de sa liste reçoit 403 (`space-forbidden`, req-042#ac2).
+    get:
+      operationId: listNeuronesLinks
+      summary: Les pages racines liées, avec leur lisibilité pour le membre connecté
+      responses:
+        "200":
+          description: Une entrée par page racine déclarée (req-060#ac1) ; la lisibilité est vérifiée avec le token du membre qui consulte (req-060#ac7) ; une liste vide quand aucune page n'est liée.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Link"
+        "401":
+          description: Aucune session valide (`session-required`, `session-expired`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "403":
+          description: Le compte n'est pas dans la liste de l'espace (`space-forbidden`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: La lecture de la configuration du vault échoue ou dépasse le délai (`neurones-links-unavailable`, adr-043).
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Link:
+      type: object
+      required: [pageId, title, url, readable]
+      properties:
+        pageId:
+          type: string
+          description: Identifiant de la page racine dans Neurones.
+        title:
+          type: string
+          description: Titre déclaré dans la configuration au moment du lien.
+        url:
+          type: string
+          format: uri
+          description: Adresse de la page dans Neurones.
+        readable:
+          type: string
+          enum: [readable, no-token, token-rejected, forbidden, not-found, neurones-unavailable]
+          description: "Lisibilité pour le membre connecté, classée selon adr-066 : `no-token` sans token (req-061#ac5) ; `token-rejected` quand Neurones répond 401 ; `forbidden` quand il répond 403 (req-060#ac7) ; `not-found` quand il répond 404, page supprimée ou cachée à ce membre [hypothèse] ; `neurones-unavailable` sans réponse dans le délai, en erreur réseau ou sur toute autre réponse, jamais montré comme un refus de droit (req-060#ac6)."
+        importedAt:
+          type: [string, "null"]
+          format: date
+          description: Date du dernier import dans `inbox/neurones-cache/<pageId>/`, telle que la sortie du script d'import d'agf-method la donne ; provisoirement lue dans l'en-tête des fichiers importés de la branche principale, selon adr-018 (adr-066) ; nulle si la page n'a jamais été importée (req-063#ac1, ac3).
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

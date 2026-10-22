@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat artifact-graph
   version: 0.1.0
   description: |
-    Contrat `artifact-graph` de ftr-006 (req-022) : le graphe local d'un artefact, lui et ses voisins directs dans les deux sens. Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Contrat `artifact-graph` de ftr-006 (req-022) : le graphe local d'un artefact, lui et ses voisins directs dans les deux sens. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Un lien est un champ de lien typé du frontmatter ; une mention d'ID dans le corps n'en est pas un (adr-031, cap-navigation#d1). Les liens se lisent par links.py (adr-018), comme ceux de artifact-links.
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}/graph:
@@ -16,14 +16,14 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé avant tout processus (adr-033).
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-043).
         - name: key
           in: path
           required: true
           schema:
             type: string
             pattern: "^([a-z]{2,3}-[0-9]{3,}|cap-[a-z0-9-]+|prd|architecture|design|experience|product-glossary)$"
-          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris), ou nom de type d'un document vivant ; validé avant tout processus (adr-033).
+          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris), ou nom de type d'un document vivant ; validé avant tout processus (adr-043).
       responses:
         "200":
           description: |
@@ -55,7 +55,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture des liens échoue ou dépasse le délai (`artifact-graph-unavailable`, délai de 10 secondes [hypothèse], adr-033) ; le front dit que les liens sont indisponibles, jamais un graphe à un seul nœud, et garde le corps de la page (req-022#ac6).
+          description: La lecture des liens échoue ou dépasse le délai (`artifact-graph-unavailable`, délai de 10 secondes [hypothèse], adr-043) ; le front dit que les liens sont indisponibles, jamais un graphe à un seul nœud, et garde le corps de la page (req-022#ac6).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -125,7 +125,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string

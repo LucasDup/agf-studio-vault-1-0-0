@@ -12,7 +12,7 @@ depends_on: [ftr-003]
 
 ## Pourquoi
 
-Le product owner d'agf-studio a avancé le graphe local et le journal des décisions dans la tranche locale le 2026-10-22 (`prd#d39`) `[déclaré]` : les deux ne font que lire le vault, sans connexion ni serveur, et la factory a besoin de travail prêt pendant que la tranche partagée attend ses décisions.
+Le product owner d'agf-studio a avancé le graphe local et le journal des décisions dans la tranche locale le 2026-10-22 (`prd#d41`, `ftr-006#d5`) `[déclaré]` : les deux ne font que lire le vault, sans connexion ni serveur, et la factory a besoin de travail prêt pendant que la tranche partagée attend ses décisions.
 Les product owners et les business analysts de l'équipe d'agf-studio sont concernés : ils lisent aujourd'hui les liens d'un artefact en deux listes (`ftr-003`) et ne retrouvent une décision remplacée qu'en ouvrant les fichiers de `product-delivery/history/` à la main `[observé]` (`jrn-008`).
 La feature prolonge ce que `ftr-003` a construit (page d'un artefact, liens sortants et entrants, historique), d'où sa dépendance.
 
@@ -31,7 +31,7 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
 
 **Hors périmètre**
 
-- Le graphe global de tous les artefacts (`req-023`, `sc-008`) : il reste dans la tranche partagée (`prd#d39`).
+- Le graphe global de tous les artefacts (`req-023`, `sc-008`) : il reste dans la tranche partagée (`prd#d41`).
 - Le graphe du code relié à celui de la connaissance (`opp-024`).
 - Les voisins des voisins dans le graphe local (`req-022`, hors périmètre).
 - Le filtre et la recherche dans le journal des décisions : le journal liste toutes les entrées `[hypothèse]`.
@@ -54,8 +54,8 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
 
 1. Sur la page d'un artefact relié dans les deux sens, le graphe local montre l'artefact et ses voisins directs, chaque trait dans le sens du lien, un seul trait par paire et par sens, deux traits opposés quand deux artefacts se citent, et choisir un voisin à la souris ou au clavier ouvre sa page (`req-022#ac1`, `req-022#ac2`, `req-022#ac5`, `req-022#ac7`, `req-022#ac8`).
 2. Un artefact sans lien montre un seul point, un lien vers soi-même n'ajoute rien, un lien vers un ID absent du vault montre un point « introuvable » qui ne quitte pas la page, et une lecture des liens qui échoue est dite indisponible au lieu d'un graphe à un seul point (`req-022#ac3`, `req-022#ac4`, `req-022#ac6`, `req-022#ac9`, `req-022#ac10`).
-3. Le journal des décisions du vault d'agf-studio liste ses entrées de la plus récente à la plus ancienne, dates en JJ/MM/AAAA ; la ligne de `prd#d39`, encore dans le PRD, dit qu'elle remplace `prd#d32`, et la ligne de `prd#d32` montre la raison `replaced` (`req-026#ac1`, `req-026#ac2`, `req-026#ac5`, `req-026#ac12`).
-4. Une question `answered`, `dropped` ou `moved` montre son état, une question `moved` sa destination ; une entrée sans date ou sans rôle s'affiche « inconnue » en fin de liste ; un vault sans entrée dit que le journal est vide, et une lecture qui échoue est dite indisponible, jamais vide (`req-026#ac3`, `req-026#ac4`, `req-026#ac6`, `req-026#ac8`, `req-026#ac9`, `req-026#ac10`).
+3. Le journal des décisions du vault d'agf-studio liste ses entrées de la plus récente à la plus ancienne, dates en JJ/MM/AAAA ; la ligne de `prd#d41`, encore dans le PRD, dit qu'elle remplace `prd#d40`, et la ligne de `prd#d40` montre la raison `replaced` (`req-026#ac1`, `req-026#ac2`, `req-026#ac5`, `req-026#ac12`).
+4. Une question `answered`, `dropped` ou `moved` montre son état, une question `moved` sa destination ; une entrée sans date montre une date « inconnue » et se range après les entrées datées, une entrée sans rôle montre un rôle « inconnu » ; un vault sans entrée dit que le journal est vide, et une lecture qui échoue est dite indisponible, jamais vide (`req-026#ac3`, `req-026#ac4`, `req-026#ac6`, `req-026#ac8`, `req-026#ac9`, `req-026#ac10`).
 5. Depuis une entrée du journal, choisir son artefact d'origine ouvre sa page, et une origine qui n'existe plus est marquée introuvable, sans lien (`req-026#ac7`, `req-026#ac11`).
 
 ## Hypothèses
@@ -69,16 +69,18 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
   - Raison : Le graphe local réutilise la lecture des liens de ftr-003 ; le lien d’un graphe porte la liste de ses champs (req-022#ac5), ce qui précise « champ » de la section « Contrats » sans la contredire ; aucun script d’agf-method ne liste les entrées d’un vault, la lacune est à remonter à agf-method (req-026, hors périmètre).
   - Alternatives écartées : Rendre l’indisponibilité du graphe par une réponse 200, comme artifact-links : écarté, la page garde son corps puisque le graphe est une route à part, et la règle commune des routes de lecture (503 avec Retry-After) suffit. Paginer le journal : reporté, la tranche locale n’a qu’un vault [hypothèse].
   - Décidé par : Architect (agf-architecture, séance du product owner d’agf-studio)
-- **d2** · 2026-10-22 · La feature groupe le graphe local (req-022) et le journal des décisions (req-026), et seulement eux.
-  - Raison : Choix du product owner le 2026-10-22 (prd#d39) : commencer par le graphe local, puis améliorer la capability ; le journal suit dans la même feature.
-  - Alternatives écartées : Ajouter le graphe global (req-023) : écarté, il reste dans la tranche partagée. Le graphe du code (opp-024) : reporté.
-  - Décidé par : product owner d'agf-studio
 - **d3** · 2026-10-22 · Revue cas limites (edge-case-hunter) de ftr-006, req-022 et req-026 : mince avant correction, correcte après. 12 constats, dont 2 élevés, tous corrigés sauf un reporté : req-022 gagne ac8 (citation réciproque), ac9 (lien vers soi-même) et ac10 (point introuvable choisi) ; req-026 gagne ac9 (destination d’une question moved), ac10 (entrée sans date ou sans rôle), ac11 (origine disparue) et ac12 (même ID sur plusieurs lignes), et ac5 passe en JJ/MM/AAAA ; le contrat decision-log reprend toutes les raisons d’historique de la méthode, ajoute movedTo et originMissing et départage les dates égales ; le contrat artifact-graph accepte les clés d’écran et de capability (sc-005, cap-navigation) ; « Terminé quand » 1 à 5 suivent. Reporté : la page d’un écran ou d’une capability, que le contrat artifact de ftr-003 refuse (ftr-006#q1).
   - Raison : Revue faite par un relecteur en contexte neuf ; les corrections restent dans le périmètre de la feature.
   - Décidé par : PM (agf-feature, séance du product owner d’agf-studio)
 - **d4** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d5** · 2026-10-22 · La feature groupe le graphe local (req-022) et le journal des décisions (req-026), et seulement eux ; ils sont de la tranche locale de prd#d41, qui remplace prd#d39 par prd#d40.
+  - Raison : Reprend ftr-006#d2 sur la décision de tranche en vigueur : prd#d39 a été remplacée le jour même par prd#d40 puis prd#d41, qui gardent le graphe local et le journal dans la tranche locale et le graphe global (req-023) dans la tranche partagée. Choix d'origine du product owner [déclaré] (2026-10-22) : commencer par le graphe local, puis améliorer la capability.
+  - Alternatives écartées : Ajouter le graphe global (req-023) : écarté, il reste dans la tranche partagée. Le graphe du code (opp-024) : reporté.
+  - Remplace : ftr-006#d2
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+_1 décision remplacée, voir l'historique._
 
 ## Questions ouvertes
 

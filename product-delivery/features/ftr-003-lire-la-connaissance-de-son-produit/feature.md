@@ -3,7 +3,7 @@ id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
 status: in-progress
-template_version: 4
+template_version: 5
 kpis: []
 depends_on: []
 ---
@@ -40,15 +40,15 @@ Un product owner retrouve un artefact de son espace et le lit avec son frontmatt
 
 ## Évolutions de contrat
 
-| Contrat | Fichier | Nature |
-|---|---|---|
-| `vaults` | `vaults.yaml` | compatible |
-| `artifact-list` | `artifact-list.yaml` | compatible |
-| `artifact` | `artifact.yaml` | compatible |
-| `artifact-links` | `artifact-links.yaml` | compatible |
-| `artifact-history` | `artifact-history.yaml` | compatible |
-| `artifact-diff` | `artifact-diff.yaml` | compatible |
-| `vault-overview` | `vault-overview.yaml` | compatible |
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| `vaults` | `vaults.yaml` | compatible | |
+| `artifact-list` | `artifact-list.yaml` | compatible | |
+| `artifact` | `artifact.yaml` | compatible | |
+| `artifact-links` | `artifact-links.yaml` | compatible | |
+| `artifact-history` | `artifact-history.yaml` | compatible | |
+| `artifact-diff` | `artifact-diff.yaml` | compatible | |
+| `vault-overview` | `vault-overview.yaml` | compatible | |
 
 Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lecture, supprimée (`prd#d35`) ; `vault-overview` (`req-030`) et `artifact-diff` (`req-025`) sont écrits pour cette feature, sur la route que l'architecture leur donne (« Contrats »).
 
@@ -118,5 +118,11 @@ _4 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@fbffdbd1cac6332cd3cd79808996e1bef2447a88
+- **d20** · 2026-10-22 · Les éléments hors périmètre de ftr-003 ont maintenant leur feature : le graphe local d'un artefact (req-022) et le journal des décisions (req-026) sont dans ftr-006, de la tranche locale (prd#d41) ; la connexion est dans ftr-007 ; le graphe global (req-023) reste à la tranche partagée. Le périmètre construit de ftr-003 ne change pas ; ses citations de prd#d32 se lisent prd#d41.
+  - Raison : prd#d41, décision du product owner d'agf-studio [déclaré] (2026-10-22), remplace prd#d32 (par prd#d39 et prd#d40) : le graphe local, le journal des décisions et la connexion par jeton entrent dans la tranche locale. La feature est in-progress : son périmètre de build est figé.
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d21** · 2026-10-22 · Pour la factory, les stories de ftr-003 citent des ADR remplacés et doivent citer leur successeur, sans changer ce qu'elles prouvent : sty-006, sty-007 et sty-015 citent adr-060 au lieu d'adr-019 ; sty-013 et sty-014 citent adr-031 au lieu d'adr-022 ; sty-008 cite adr-035 au lieu d'adr-021. agf-ticket fait ces corrections ; le PM ne touche pas aux stories.
+  - Raison : adr-019, adr-022 et adr-021 sont superseded par adr-060, adr-031 et adr-035, accepted ; constat repris de ftr-003#d16 et ftr-003#d19 pour sty-013 et sty-014.
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
 
 ## Questions ouvertes

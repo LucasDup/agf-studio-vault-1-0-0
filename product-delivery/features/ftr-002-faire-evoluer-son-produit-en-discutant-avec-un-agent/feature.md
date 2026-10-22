@@ -3,7 +3,7 @@ id: ftr-002
 type: feature
 title: Faire évoluer son produit en discutant avec un agent
 status: validated
-template_version: 4
+template_version: 5
 kpis: [kpi-001]
 depends_on: []
 ---
@@ -21,7 +21,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 | KPI | Valeur de départ | Cible | Date cible | Garde-fou |
 |---|---|---|---|---|
-| kpi-001 | référence de kpi-001 (0 par semaine) | toute l'équipe d'agf-studio active avec le super agent chaque semaine `[hypothèse]` (`prd#q23`) | à préciser (`prd#q23`) | taux de bonnes réponses des agents et rétention à 4 semaines, nommés dans kpi-001 |
+| kpi-001 | référence de kpi-001 (0 par semaine) | chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine, pendant quatre semaines consécutives `[déclaré]` (`kpi-001#d1`, réponse à `prd#q23`) | les quatre semaines consécutives comptées à partir de la première semaine entière qui suit le passage de ftr-002 à `done` (`kpi-001#d1`) | taux de bonnes réponses des agents et rétention à 4 semaines, nommés dans kpi-001 |
 
 ## Périmètre
 
@@ -49,11 +49,11 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 ## Évolutions de contrat
 
-| Contrat | Fichier | Nature |
-|---|---|---|
-| `conversations` | `conversations.yaml` | compatible |
-| `conversation-stream` | `conversations.yaml` | compatible |
-| `conversation-review` | `conversations.yaml` | compatible |
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| `conversations` | `conversations.yaml` | compatible | |
+| `conversation-stream` | `conversations.yaml` | compatible | |
+| `conversation-review` | `conversations.yaml` | compatible | |
 
 ## Terminé quand
 
@@ -66,9 +66,6 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 ## Décisions
 
-- **d1** · 2026-10-20 · La feature est la première de la tranche locale : aucune dépendance à ftr-001, un seul espace déclaré sur le poste, sans connexion ; le super agent est le seul agent ; elle inclut la mesure de kpi-001 et la conservation des journaux d'agf-method ; l'invitation d'un membre (req-052) en sort.
-  - Raison : Revue du MVP du 2026-10-20 et décisions du product owner d'agf-studio [déclaré] : prd#d32 (tranches), prd#d33 (la livraison reprend), prd#d34 (un seul agent), cap-mesure-usage#d2, adr-053 à adr-057.
-  - Décidé par : product owner d'agf-studio
 - **d2** · 2026-10-20 · La feature exige la preuve du Copilot SDK comme harnais (req-056) : le spike est son premier ticket, et aucune story ne démarre avant son résultat, consigné ici en décision ; un échec bloque la feature et renvoie le choix du harnais à l'Architect.
   - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : au moins une feature doit demander activement ce SDK, dont le chargement des agents et des skills d'agf-method, le CLI en conteneur piloté par le SDK Java et l'approbation automatique des outils restent à prouver (architecture#q30, adr-046, adr-057).
   - Décidé par : product owner d'agf-studio
@@ -106,17 +103,29 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
   - Raison : Le product owner a déclaré la reprise le 2026-10-20 (cap-super-agent#d4), la story sty-028 et le contrat la portent déjà ; ftr-002#d11 l'avait sortie sans sa décision. Répond à ftr-002#q8.
   - Remplace : ftr-002#d11
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-_1 décision remplacée, voir l'historique._
+_3 décisions remplacées, voir l'historique._
 
-- **d15** · 2026-10-21 · La politique d'approbation des outils d'une session Copilot est celle d'adr-059 : la liste de la méthode étendue des outils que le spike spk-001 observe, jamais de demande à l'utilisateur, l'isolation du conteneur comme filet [déclaré] (product owner d'agf-studio, 2026-10-21)
-  - Raison : Répond à ftr-002#q4 : l'ADR adr-059 de l'architecture porte la décision, et l'architecture ne peut pas être citée comme réponse par entries.py.
-  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d16** · 2026-10-21 · Les trois stories de contrat sont reformulées pour citer les routes et les événements du contrat conversations révisé : sty-017#c1 (sty-017#d7), sty-018#c1 (sty-018#d6) et sty-019#c1 (sty-019#d6) [déclaré] (product owner d'agf-studio, 2026-10-21)
   - Raison : Répond à ftr-002#q9 : le business analyst a reformulé les trois critères sans changer ce qu'ils prouvent.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d17** · 2026-10-21 · Le spike spk-001 est répondu le 2026-10-21 et sa réponse est acceptée par l'Architect (verdict acceptée, avec réserves) : le Copilot SDK Java est le harnais de la feature. Points de req-056 : (1) le CLI charge les agents et les skills du vault, tenu ; (2) les politiques de l'organisation GitHub, tenu depuis le poste avec le jeton de l'utilisateur et le modèle claude-haiku-4.5, non prouvé depuis EKS (architecture#q28) ; (3) un CLI en conteneur piloté par le SDK, tenu en deux moitiés (le SDK pilote un CLI qu'il lance ; un CLI tourne en conteneur non root avec le seul jeton de l'utilisateur), la jonction à distance par setCliUrl n'ayant pas été exercée ; (4) les conditions d'utilisation, au product owner (ftr-002#q11). Conséquences : sty-020 exerce d'abord setCliUrl vers un CLI serveur en conteneur et porte la règle headless en instruction de session, pas seulement dans le message ; la politique d'approbation est adr-063 (read, write, shell(uv:*)) ; les versions épinglées sont Copilot CLI 1.0.102 et SDK Java 1.0.25 ; la story traceur vérifie le contenu du fichier écrit et check.py, pas les seuls appels de scripts. Rapport et prototype : inbox/spike-spk-001/ [déclaré] (product owner d'agf-studio, par délégation, 2026-10-21).
   - Raison : Critère 4 de spk-001 et ftr-002#d2 : la réponse du spike est consignée en décision de la feature après acceptation par l'Architect (rapport 11 de la coordination, revue headless du 2026-10-21). Le statut de spk-001 reste draft : la méthode n'offre pas de passage draft → done à un spike conduit hors de la factory avant que la feature soit ready ; feedback envoyé à agf-method.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d18** · 2026-10-22 · Les deux règles d'adr-065 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit d'une conversation. Pour la factory, avant leur construction : sty-020 fait passer le jeton Copilot, lu dans la variable COPILOT_GITHUB_TOKEN du back end, au conteneur de session par son entrée standard (adr-064), jamais par un montage du dossier de gh ni par une variable du conteneur, avec un critère qui le prouve ; sty-022 dit que, connexion éteinte, l'identité des commits est celle de la configuration git du poste ; sty-024 contrôle le diff contre le jeton de la session et les motifs de secrets d'adr-051 avant chaque commit, refuse un diff qui en contient un et le dit dans la conversation, et ne garde « aucun push » que pour la connexion éteinte (avec la connexion allumée, le push du vault est livré par ftr-007) ; les trois stories citent adr-065 au lieu d'adr-053. agf-ticket fait ces changements ; le PM ne touche pas aux stories.
+  - Raison : Réponse à architecture#q37 (2026-10-22) : adr-065, accepted, remplace adr-053 et étend ces deux règles à la connexion éteinte ; livrer ces règles dans ftr-007 seulement laisserait la tranche locale par défaut sans contrôle de secrets.
+  - Alternatives écartées : Livrer les deux règles dans ftr-007 seulement : écarté par la réponse à architecture#q37.
+  - Décidé par : product owner d'agf-studio
+- **d19** · 2026-10-22 · La feature est la première de la tranche locale (prd#d41) : aucune dépendance à ftr-001, un seul espace déclaré sur le poste, connexion éteinte, réglage par défaut du profil local d'adr-065 ; le super agent est le seul agent ; elle inclut la mesure de kpi-001 et la conservation des journaux d'agf-method ; l'invitation d'un membre (req-052) en sort. Les citations de prd#d32, prd#d33 et adr-053 dans la feature se lisent prd#d41, prd#d35 et adr-065.
+  - Raison : Reprend ftr-002#d1 avec les décisions en vigueur : prd#d41 remplace prd#d32 (par prd#d39 et prd#d40), prd#d35 remplace prd#d33, adr-065 remplace adr-053 ; adr-065 garde la connexion éteinte comme réglage de ftr-002. Décisions du product owner d'agf-studio [déclaré] (2026-10-20 et 2026-10-22) : prd#d34, cap-mesure-usage#d2, adr-054 à adr-057.
+  - Remplace : ftr-002#d1
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d20** · 2026-10-22 · La politique d'approbation des outils d'une session Copilot est celle d'adr-063 (read, write, shell(uv:*)), qui remplace adr-059 : jamais de demande d'approbation à l'utilisateur, l'isolation du conteneur comme filet.
+  - Raison : adr-063, accepted, remplace adr-059 après le spike spk-001 (ftr-002#d17) ; ftr-002#d15 cite encore adr-059. Réponse d'origine à ftr-002#q4 [déclaré] (product owner d'agf-studio, 2026-10-21).
+  - Remplace : ftr-002#d15
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d21** · 2026-10-22 · Connexion éteinte, quand la configuration du poste donne un jeton du vault, « OK » relit la branche distante et pousse (adr-070, prd#d44, req-059#ac12) ; sty-024#c2 « aucun push » ne vaut que sans jeton du vault : la factory l'ajuste avec les changements de ftr-002#d18.
+  - Raison : Réponse du product owner le 2026-10-22 : connexion éteinte avec les jetons du poste, toutes les fonctionnalités.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 

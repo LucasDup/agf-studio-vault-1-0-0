@@ -210,3 +210,36 @@ Origine : architecture · dropped
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Spike spk-001 du 2026-10-21 : points 1 et 2 tenus depuis le poste, point 3 tenu en deux moitiés (jonction setCliUrl à exercer par sty-020), point 2 depuis EKS porté par q28, point 4 au product owner ; rapport inbox/spike-spk-001/rapport-2026-10-21.md
+
+Origine : architecture · answered
+- **q37** · 2026-10-22 · answered · adr-065 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-053. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?
+  - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
+  - Responsable : Architect
+  - Bloquante : non
+  - Réponse : architecture#d10
+  - Texte de la réponse : Les deux règles d'adr-065 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard (adr-064), et le diff d'une conversation est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation ; elles se livrent dans ftr-002, pas seulement dans ftr-007. Le contrat conversations de ftr-002 cite adr-065 au lieu d'adr-053, et les stories sty-020, sty-022 et sty-024 sont à reprendre sur ces deux règles avant leur construction.
+
+Origine : architecture · answered
+- **q33** · 2026-10-20 · answered · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage, runs de la factory), et quelle feature les écrit dans son dossier contracts/ (adr-036) ? La section Contrats ne liste encore que les routes de lecture du vault, celles des conversations et le contrat `runs` à écrire (adr-062).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d11
+  - Texte de la réponse : Les contrats de la plateforme sont nommés dans la section Contrats de l'architecture, chacun avec la feature qui l'écrit dans son dossier contracts/ (adr-058) : conversations, conversation-stream et conversation-review par ftr-002 ; space-setup et space-progress par ftr-004 ; repositories par ftr-005 ; session, spaces et space-gitlab-tokens par ftr-007 ; neurones-token et neurones-links par ftr-009 ; vault-graph, refresh et runs restent à écrire par la feature qui les porte.
+
+Origine : architecture · dropped
+- **q26** · 2026-10-20 · dropped · Comment agf-studio lit-il l'appartenance d'un utilisateur au groupe de l'annuaire d'un trigramme (prd#d26), alors que la connexion passe par GitHub (prd#d24) ? Piste [hypothèse] : avec les comptes GitHub gérés, les groupes du fournisseur d'identité peuvent être reliés à des équipes GitHub, qu'agf-studio lirait avec le jeton de l'utilisateur ; sinon, un accès en lecture à l'annuaire de l'entreprise. À vérifier avec l'équipe qui administre l'entreprise GitHub et l'annuaire.
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Ses prémisses sont remplacées : prd#d24 et prd#d26 sont remplacées par prd#d30 et prd#d28, et sur le poste la liste de logins de la configuration tient lieu d'habilitation (prd#d41, adr-064). La question reste pour la tranche partagée et est reposée sur ces décisions.
+
+Origine : architecture · dropped
+- **q35** · 2026-10-21 · dropped · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état (adr-061) ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (profil local), puis une API de l'orchestrateur ou un appel du client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Sa prémisse adr-061 est remplacée par adr-062 ; la question est reposée sur adr-062 et prd#d41 en architecture#q39.

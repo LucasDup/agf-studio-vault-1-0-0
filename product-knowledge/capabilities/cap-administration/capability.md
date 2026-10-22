@@ -64,13 +64,16 @@ template_version: 3
   - Raison : Demande du product owner d'agf-studio [déclaré] (2026-10-20) : une prise en main ultra facile de l'espace. Piste [hypothèse] : le tutoriel peut s'appuyer sur les skills de setup et de démarrage d'un produit qu'agf-method fournit déjà, menés par le super agent.
   - Alternatives écartées : Une capability à part pour la prise en main : non retenue tant que le guide ne couvre que le setup de l'espace.
   - Décidé par : product owner d'agf-studio
-- **d5** · 2026-10-20 · Le setup guidé de l'espace se fait en deux temps : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace.
-  - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : « ce n'est pas qu'au TL de le faire, le TL doit setup les connexions puis c'est un travail collectif ». Complète cap-administration#d4 sans la remplacer.
-  - Décidé par : product owner d'agf-studio
-- **d6** · 2026-10-20 · La progression de l'espace est simplifiée : la liste des types de la connaissance produit dans l'ordre de la méthode, fait ou à faire, qui affiche « Documentation complète » quand chaque type a un artefact ; elle guide et ne bloque rien, ni une conversation ni une feature ; l'état « en attente de nouvelles opportunités » et la question automatique du super agent sont retirés. Dans la tranche locale, l'espace est déclaré dans la configuration du poste, sans jeton ni connexion.
-  - Raison : Revue du MVP par le coordinateur : la méthode dit de ne pas tout documenter avant de commencer et laisse une capability longtemps sans requirement (agf-method/help/progressive-documentation.md) ; le product owner d'agf-studio garde la progression parce que ses utilisateurs ont besoin d'être guidés, et accepte de la simplifier [déclaré] (2026-10-20) ; tranches : prd#d32.
-  - Alternatives écartées : Retirer la progression : écarté par le product owner. Garder la question automatique à la fin : écartée, elle fait de la progression une porte.
-  - Décidé par : product owner d'agf-studio
+- **d7** · 2026-10-22 · La progression de l'espace guide et ne bloque rien, ni une conversation ni une feature ; elle montre, pour chaque type de la connaissance produit dans l'ordre de la méthode, « complet » ou « à faire » pour un document vivant, et « faits/total » pour un type compté, lus sur les statuts à chaque lecture, puis « Documentation complète » quand chaque ligne est au vert (ftr-004#d18, ftr-004#d19, req-047). Dans la tranche locale, l'espace démo est déclaré dans la configuration du poste ; connexion allumée, ses membres y saisissent les deux jetons GitLab, chiffrés et suivis jusqu'à leur expiration, avec un avertissement 14 jours avant l'échéance, et le vault est poussé au « OK » (prd#d41, adr-065, req-043, req-045) ; connexion éteinte, le réglage par défaut, il n'y a ni connexion ni jeton GitLab. Les lignes de la frontière qui disent la tranche locale « sans jeton GitLab ni connexion » et un type fait dès qu'il a un artefact ne valent plus ; la capability étant active, son texte reste tel quel et cette décision porte le changement.
+  - Raison : Décisions du product owner d'agf-studio du 2026-10-22 [déclaré] : prd#d41 (tranches), ftr-004#d14 à ftr-004#d19 (progression), délai d'avertissement de 14 jours (hypothèse de ftr-007 acceptée) ; adr-065 acceptée, adr-053 remplacée.
+  - Remplace : cap-administration#d6
+  - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
+_2 décisions remplacées, voir l'historique._
+
+- **d8** · 2026-10-22 · Tout membre de l'espace choisit les repositories de code liés et saisit, renouvelle ou supprime les jetons GitLab de l'espace, un seul droit au MVP (prd#d29) ; le setup guidé est un guide de premier usage propre à chaque membre, qui en fait les étapes dans l'ordre qu'il veut, connexions comprises (ftr-004#d15, ftr-004#d17, req-046). Les mentions du tech lead comme seul à choisir les repositories et à saisir les jetons GitLab, dans l'intention, les utilisateurs servis et la frontière, ne valent plus ; la capability étant active, son texte reste tel quel et cette décision porte le changement.
+  - Raison : Choix du product owner d'agf-studio du 2026-10-22 [déclaré] : tout membre choisit les repositories et saisit les jetons GitLab (prd#d29) ; réponses ftr-004#d15 et ftr-004#d17.
+  - Remplace : cap-administration#d5
+  - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
 
 ## Questions ouvertes
 

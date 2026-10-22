@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat artifact
   version: 0.1.0
   description: |
-    Contrat `artifact` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-016, req-017, req-018, req-019#ac2). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
+    Contrat `artifact` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-016, req-017, req-018, req-019#ac2). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
     Le corps est renvoyé en markdown brut : le front le rend et l'assainit avant affichage (adr-018, EXPERIENCE.md, req-018#ac4).
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}:
@@ -16,14 +16,14 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
         - name: key
           in: path
           required: true
           schema:
             type: string
             pattern: "^([a-z]{3}-[0-9]{3,}|prd|architecture|design|experience|product-glossary)$"
-          description: ID de l'artefact ou nom de type d'un document vivant ; validé avant tout processus, aucune valeur ne devient une option (adr-033).
+          description: ID de l'artefact ou nom de type d'un document vivant ; validé avant tout processus, aucune valeur ne devient une option (adr-043).
       responses:
         "200":
           description: L'artefact. Un frontmatter illisible n'empêche pas la réponse (req-017#ac6).
@@ -54,7 +54,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: Le script d'agf-method qui lit l'artefact échoue ou dépasse le délai (`artifact-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033) ; aucun artefact d'un autre vault n'est renvoyé.
+          description: Le script d'agf-method qui lit l'artefact échoue ou dépasse le délai (`artifact-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043) ; aucun artefact d'un autre vault n'est renvoyé.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).

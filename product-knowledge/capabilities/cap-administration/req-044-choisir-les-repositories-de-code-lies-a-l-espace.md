@@ -6,7 +6,8 @@ status: proposed
 template_version: 3
 kind: functional
 provenance: null
-opportunities: []
+opportunities:
+  - opp-018
 features:
   - ftr-001
 replaces: null
@@ -18,7 +19,7 @@ adrs:
 
 ## Requirement
 
-Quand le tech lead choisit les repositories de code de l'espace, le système doit lui proposer les repositories que le vault déclare, chacun avec son rôle lu dans l'architecture, et ne lier à l'espace que ceux qu'il a choisis.
+Quand un membre de l'espace choisit les repositories de code de l'espace, le système doit lui proposer les repositories que le vault déclare, chacun avec son rôle lu dans l'architecture, et ne lier à l'espace que ceux qu'il a choisis.
 
 ## Critères d'acceptation
 
@@ -26,7 +27,7 @@ Quand le tech lead choisit les repositories de code de l'espace, le système doi
 
 ```gherkin
 Étant donné un vault qui déclare les repositories « front » et « api », dont l'architecture donne les rôles « interface » et « services »
-Quand le tech lead ouvre le choix des repositories de l'espace
+Quand un membre de l'espace ouvre le choix des repositories de l'espace
 Alors « front » est proposé avec le rôle « interface »
 Et « api » est proposé avec le rôle « services »
 ```
@@ -35,7 +36,7 @@ Et « api » est proposé avec le rôle « services »
 
 ```gherkin
 Étant donné un vault qui déclare les repositories « front » et « api »
-Quand le tech lead choisit seulement « api » et valide
+Quand un membre de l'espace choisit seulement « api » et valide
 Alors « api » est un repository lié de l'espace
 Et « front » n'est pas un repository lié de l'espace
 ```

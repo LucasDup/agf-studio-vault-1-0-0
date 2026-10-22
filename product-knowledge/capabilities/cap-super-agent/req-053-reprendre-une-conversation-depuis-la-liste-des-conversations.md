@@ -18,7 +18,8 @@ adrs:
 
 ## Requirement
 
-Le système doit lister à l'utilisateur ses conversations de l'espace avec l'état de chacune (en cours, en attente de « OK », abandonnée) et lui laisser reprendre une conversation abandonnée sans « OK » tant que sa rétention n'est pas échue (durée non fixée : jrn-013#q1).
+Le système doit lister à l'utilisateur ses conversations de l'espace avec l'état de chacune (en cours, en attente de « OK », abandonnée) et lui laisser reprendre une conversation abandonnée sans « OK » tant que sa rétention de 7 jours, une valeur de configuration de la plateforme, n'est pas échue (`ftr-002#d14`, `jrn-013#d2`).
+Quand l'utilisateur abandonne explicitement une conversation, le système doit la marquer abandonnée sans rien fusionner.
 Si la rétention d'une conversation abandonnée est échue, alors le système doit indiquer qu'elle ne peut plus être reprise.
 
 ## Critères d'acceptation
@@ -48,4 +49,14 @@ Et l'utilisateur peut y écrire ou cliquer « OK »
 Quand l'utilisateur tente de la reprendre
 Alors le système indique qu'elle ne peut plus être reprise
 Et aucun de ses changements n'est fusionné
+```
+
+### ac4 · Abandonner explicitement une conversation
+
+```gherkin
+Étant donné une conversation en attente de « OK », avec des changements proposés
+Quand l'utilisateur l'abandonne explicitement
+Alors la conversation est listée abandonnée
+Et aucun de ses changements n'est fusionné dans la branche principale du vault
+Et l'utilisateur peut la reprendre tant que sa rétention de 7 jours n'est pas échue
 ```

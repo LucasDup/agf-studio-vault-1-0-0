@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat vault-overview
   version: 0.1.0
   description: |
-    Contrat `vault-overview` de ftr-003 (req-030). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
+    Contrat `vault-overview` de ftr-003 (req-030). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
     Les comptes viennent de `links.py overview` d'agf-method (adr-018) ; les trois groupes « en cours », « prévu », « en vigueur » sont calculés par le back end d'après req-030 (hors périmètre, [hypothèse], experience#q17).
     La liste des artefacts d'un statut choisi (req-030#ac2) passe par artifact-list avec `?status=`.
 paths:
@@ -17,7 +17,7 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
       responses:
         "200":
           description: |
@@ -43,7 +43,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture des comptes échoue ou dépasse le délai (`vault-overview-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033).
+          description: La lecture des comptes échoue ou dépasse le délai (`vault-overview-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).

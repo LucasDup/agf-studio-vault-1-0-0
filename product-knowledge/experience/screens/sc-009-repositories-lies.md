@@ -4,7 +4,7 @@ type: screen
 title: "Repositories liés"
 status: draft
 template_version: 1
-journeys: [jrn-012]
+journeys: [jrn-010, jrn-012]
 prototype: null
 ---
 
@@ -23,6 +23,7 @@ La navigation du vault ; le setup guidé (sc-012)
 | ID | État | Traitement |
 |---|---|---|
 | st1 | Aucun repository lié | Message d'état « Aucun repository n'est lié à ce vault. » (`req-027#ac2`) |
+| st2 | Repository que l'architecture ne décrit pas | La ligne du repository est listée sans rôle, avec la phrase « L'architecture ne décrit pas ce repository. » `[hypothèse]` pour la phrase ; les autres lignes montrent leur rôle (`req-027#ac6`) |
 
 ## Éléments et identifiants de test
 
@@ -35,3 +36,4 @@ La navigation du vault ; le setup guidé (sc-012)
 | Branch d'un repository lié | `linked-repositories-row-branch` |
 | Message d'absence de repository | `linked-repositories-empty-message` |
 | Rôle d'un repository lié | `linked-repositories-row-role` |
+| Mention d'un repository que l'architecture ne décrit pas | `linked-repositories-row-role-missing` |

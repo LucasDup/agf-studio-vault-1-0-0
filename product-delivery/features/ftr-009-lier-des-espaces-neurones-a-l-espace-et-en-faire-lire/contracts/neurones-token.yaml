@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat neurones-token
+  version: 0.1.0
+  description: |
+    Contrat `neurones-token` de ftr-009 (req-061) : le token Neurones du membre connecté. La valeur entre et ne ressort jamais (req-032) ; elle est chiffrée selon adr-052 (adr-066). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Le token est rangé dans le document du membre, clé par l'identifiant GitHub de la session, écrit par le seul service du membre, et supprimé quand le login quitte la liste de tous les espaces (adr-068).
+    Il se vérifie par `GET /rest/api/user/current` de Neurones [hypothèse], avec un délai de 10 secondes [hypothèse], et la réponse se classe selon adr-066 : 401 ou 403 refusent le token ; pas de réponse, une erreur réseau ou toute autre réponse que 200 disent Neurones injoignable.
+    Un token enregistré, remplacé ou retiré arrête les conteneurs de session de ce membre ; sa conversation suivante en relance un avec le token en vigueur (adr-066, adr-067).
+    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : enveloppe { data }, 503 + Retry-After, problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
+    Connexion éteinte : 404 `login-disabled` (adr-065). Sans session valide : 401 `session-required` ou `session-expired`.
+paths:
+  /api/v1/me/neurones-token:
+    get:
+      operationId: getNeuronesToken
+      summary: L'état du token Neurones du membre, sans sa valeur
+      responses:
+        "200":
+          description: L'état du token (req-061#ac1, req-061#ac6).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/TokenState"
+        "401":
+          description: Aucune session valide (`session-required`, `session-expired`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`, adr-065).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      operationId: putNeuronesToken
+      summary: Saisir ou remplacer son token Neurones
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              additionalProperties: false
+              properties:
+                token:
+                  type: string
+                  writeOnly: true
+                  description: Les espaces autour sont retirés avant tout appel (req-061#ac3).
+      responses:
+        "200":
+          description: Le token est vérifié auprès de Neurones, puis enregistré pour ce seul membre, chiffré selon adr-052 ; l'ancien est effacé et les conteneurs de session du membre sont arrêtés (req-061#ac1, req-061#ac4, adr-066).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/TokenState"
+        "400":
+          description: Token vide après le retrait des espaces (`token-empty`, req-061#ac3) ; Neurones n'est pas appelé.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          description: Aucune session valide (`session-required`, `session-expired`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`, adr-065).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: Neurones refuse le token, en 401 ou 403 (`neurones-token-rejected`, req-061#ac2, adr-066) ; rien n'est enregistré.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: Neurones ne répond pas dans le délai de 10 secondes [hypothèse], en erreur réseau ou par une autre réponse que 200, 401 ou 403 (`neurones-unavailable`, req-061#ac7, adr-066) ; rien n'est enregistré.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      operationId: deleteNeuronesToken
+      summary: Retirer son token Neurones
+      responses:
+        "204":
+          description: Le token du membre est effacé, et ses conteneurs de session sont arrêtés (req-061#ac4, adr-066) ; sans token, la réponse est la même.
+        "401":
+          description: Aucune session valide (`session-required`, `session-expired`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`, adr-065).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    TokenState:
+      type: object
+      required: [state]
+      properties:
+        state:
+          type: string
+          enum: [absent, present, undecryptable]
+          description: "`undecryptable` quand le chiffré ne se déchiffre pas avec la clé du poste ; le front demande une nouvelle saisie (req-061#ac6)."
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

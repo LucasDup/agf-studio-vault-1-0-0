@@ -3,7 +3,7 @@ id: ftr-005
 type: feature
 title: Entrer dans son espace et voir ses repositories liés
 status: validated
-template_version: 4
+template_version: 5
 kpis: []
 depends_on: []
 ---
@@ -13,7 +13,7 @@ depends_on: []
 ## Pourquoi
 
 Le cadrage du 2026-10-20 appelle l'affichage des repositories liés un point « très important » `[déclaré]` (product owner d'agf-studio, `inbox/cadrage-agf-studio-2026-10-20.md`, transcription), et le product owner le veut dans la tranche locale maintenant `[déclaré]` (product owner d'agf-studio, 2026-10-21).
-La tranche locale n'a qu'un espace, déclaré dans la configuration du poste (`prd#d32`, `adr-053`) ; aujourd'hui l'utilisateur arrive sur un écran « Choix du vault » qui liste les vaults configurés, et aucun écran ne montre un repository `[observé]` (`agf-studio-front:src/app/artifacts/vault-picker.component.ts`, `agf-studio-front:src/app/app.routes.ts`).
+Sur le poste, connexion éteinte, l'espace est le seul déclaré dans la configuration du poste (`prd#d41`, `adr-065`) ; aujourd'hui l'utilisateur arrive sur un écran « Choix du vault » qui liste les vaults configurés, et aucun écran ne montre un repository `[observé]` (`agf-studio-front:src/app/artifacts/vault-picker.component.ts`, `agf-studio-front:src/app/app.routes.ts`).
 Les product owners et les business analysts de l'équipe d'agf-studio sont concernés : ils ne devraient ni choisir un vault ni ouvrir `agf-method/config.toml` pour savoir où est le code de leur produit (`jrn-010`).
 La feature vient après `ftr-003`, dont elle prolonge la lecture du vault, et avant que `ftr-002` ait besoin de l'espace ouvert dès l'arrivée `[hypothèse]` ; elle ne dépend d'aucune des deux.
 Elle sert `kpi-001` indirectement, en rendant l'espace lisible, sans le déplacer elle-même.
@@ -31,7 +31,8 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 
 **Hors périmètre**
 
-- Plusieurs espaces et le choix entre eux, la connexion, le choix des repositories par le tech lead (`req-044`) et les jetons GitLab : tranche partagée (`ftr-001`, `prd#d32`).
+- La connexion par un jeton GitHub collé et les jetons GitLab : `ftr-007`, connexion allumée du profil local (`prd#d41`, `adr-065`).
+- Plusieurs espaces sur le serveur et le choix des repositories liés par un membre (`req-044`) : `ftr-001`, tranche partagée (`prd#d41`).
 - Déclarer, modifier ou supprimer un repository lié, et écrire dans un repository : le vault déclare, agf-studio lit (`req-027`).
 - Le statut de synchronisation de la documentation avec l'outil de documentation rétro (`opp-021`).
 
@@ -40,13 +41,13 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 - Le vault se lit par les scripts d'agf-method, `resolve.py --config` pour les repositories qu'il déclare (`prd#d5`, `adr-018`).
 - Le remote est montré sans le credential qu'il contient (`req-027#ac4`).
 - Accessibilité de l'écran : `req-038`.
-- Le rôle d'un repository se lit dans la table « Repositories » de l'architecture, qu'aucun script d'agf-method ne renvoie : cette lecture est provisoire au sens d'`adr-018`, nommée telle dans le code, et la lacune est remontée à agf-method (`ftr-005#d3`).
+- Le rôle d'un repository est le champ `kind` de son artefact repository (`product-knowledge/architecture/repositories/<nom>.md`, dont l'identifiant est le nom déclaré), lu par les scripts d'agf-method comme le dit le contrat `repositories`, jamais dans une section de l'architecture (`req-027#d2`, `architecture#d3`, `ftr-005#d16`).
 
 ## Évolutions de contrat
 
-| Contrat | Fichier | Nature |
-|---|---|---|
-| `repositories` | `repositories.yaml` | compatible |
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| `repositories` | `repositories.yaml` | compatible | |
 
 `repositories` est la nouvelle route `GET …/vaults/{vault}/repositories` de la section « Contrats » de l'architecture.
 `vaults` est déjà écrit pour `ftr-003` (`vaults.yaml`) ; `req-028` en réduit l'usage à l'espace déclaré sans en changer la forme, et cette feature n'en écrit donc aucun fichier.
@@ -58,7 +59,7 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 3. L'affichage des repositories liste chaque repository que le vault déclare avec son nom, son remote et sa branche, et dit qu'aucun repository n'est lié quand le vault n'en déclare aucun (`req-027#ac1`, `req-027#ac2`).
 4. Un repository que le vault déclare ensuite apparaît quand l'utilisateur ouvre de nouveau l'affichage (`req-027#ac3`).
 5. Un remote qui contient un identifiant et un mot de passe s'affiche sans eux (`req-027#ac4`).
-6. Chaque repository montre le rôle que la section « Repositories » de l'architecture lui donne, et un repository que l'architecture ne décrit pas est listé sans rôle, avec une mention qui le dit (`req-027#ac5`, `req-027#ac6`).
+6. Chaque repository montre comme rôle le champ `kind` de son artefact repository, et un repository qu'aucun artefact repository ne décrit est listé sans rôle, avec une mention qui le dit (`req-027#ac5`, `req-027#ac6`).
 
 ## Hypothèses
 
@@ -66,18 +67,12 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 
 ## Décisions
 
-- **d1** · 2026-10-21 · La feature groupe req-028 (ouvrir l'espace déclaré dans la configuration) et req-027 (lister les repositories liés avec leur rôle) pour la tranche locale ; l'affichage des repositories liés quitte ftr-001 pour elle, et le choix des repositories par le tech lead (req-044) reste dans ftr-001. [déclaré] (product owner d'agf-studio, 2026-10-21)
-  - Raison : Le cadrage du 2026-10-20 appelle l'affichage des repositories liés « très important », et le product owner le veut dans la tranche locale maintenant, où l'espace est déclaré dans la configuration du poste (prd#d32, adr-053). La feature ne dépend ni de ftr-003 ni de ftr-002 ; elle ne déplace aucun KPI directement (kpis vide) et sert kpi-001 en rendant l'espace lisible.
-  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d2** · 2026-10-21 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-027 et req-028 : verdict passable. Dimensions : valeur et résultat attendu correcte ; périmètre et hors périmètre solide ; terminé quand correcte (six contrôles, chacun cite son critère) ; contrats correcte (une route nouvelle, compatible) ; décisions et questions correcte. Constats. Élevée : la section Contrats et les conventions de l'architecture citent req-028#ac4 pour la lecture en échec ou trop lente, qui est req-028#ac5 (les critères gardent leurs numéros, le premier est retiré) ; le fichier repositories.yaml citait ac2, ac3 et ac4 pour l'introuvable, le pas un vault et la lecture en échec, il est corrigé en ac3, ac4 et ac5 comme les contrats de ftr-003 (ftr-005#q8). Moyenne : aucun critère ne dit ce qui s'ouvre quand la configuration du poste ne déclare aucun espace ou en déclare plusieurs (ftr-005#q5) ; l'architecture sans section Repositories ou illisible n'est pas traitée, seul un repository non décrit l'est (req-027#ac6, ftr-005#q6) ; req-027#ac4 ne couvre que l'identifiant et le mot de passe d'un remote https, pas un jeton seul ni un remote qui n'est pas une URL (ftr-005#q7). Faible : jrn-010 (étapes s1 et s2) décrit encore le choix entre plusieurs vaults, critère que req-028 a retiré ; la feature ne cible aucun KPI, ce qui est permis. Aucun constat critique, aucune question bloquante.
   - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated. Revue faite par exécution headless, sans correction du fond des requirements : les constats moyens sont des questions ouvertes non bloquantes ; le constat élevé relève de l'architecte (section Contrats) et de l'UX designer (jrn-010) pour la correction des artefacts qu'ils possèdent.
   - Décidé par : exécution headless
 - **d3** · 2026-10-21 · Revue de l'architecte sur ftr-005 (exécution headless, 2026-10-21) : verdict passable, la feature respecte les décisions en vigueur (adr-018, adr-033, adr-053, adr-058) et le contrat repositories.yaml est cohérent avec la section Contrats ; aucun constat critique ni élevé ; trois constats moyens (la lecture du rôle dans la table Repositories de l'architecture par le back end est provisoire au sens d'adr-018 et doit être nommée telle dans la story, faute de script ; la clé de l'espace déclaré vient de la route vaults, à préciser avec ftr-005#q5 ; le cas « section Repositories absente » n'a pas de champ dans le contrat) et deux faibles (citations req-027#ac5 et ac6 à compléter dans le contrat ; la sortie de resolve.py --config, qui peut porter un credential, ne doit pas être journalisée).
   - Raison : Ligne de porte « l'architecte l'a aussi relue si elle touche l'architecture » : la feature ajoute la route repositories ; revue consignée dans le rapport 04b de la coordination.
   - Décidé par : exécution headless
-- **d4** · 2026-10-21 · Quand l'architecture n'a pas de section « Repositories » ou qu'elle ne se lit pas, chaque repository est renvoyé avec role null et traité comme non décrit (req-027#ac6) ; le contrat repositories n'ajoute aucun champ pour ce cas [déclaré] (product owner d'agf-studio, 2026-10-21, par délégation).
-  - Raison : Réponse à ftr-005#q6 : garder le contrat tel quel coûte moins qu'un champ pour un cas rare, et la ligne du repository dit déjà que le rôle n'est pas décrit.
-  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d5** · 2026-10-21 · Les citations de req-028 dans la prose de l'architecture sont alignées sur les critères (404 ac3, 422 ac4, 503 ac5) le 2026-10-21 ; adr-033 citait déjà ac5.
   - Raison : Réponse à ftr-005#q8, correction faite par le passage architecte 04b.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
@@ -93,7 +88,7 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 - **d11** · 2026-10-22 · Each breaking change has a decision saying why a compatible change was not possible, with the architect's analysis of the impact on the consumers.
   - Raison : Revue ftr-005#d8 : la seule évolution de contrat, repositories, est compatible ; aucun changement cassant.
   - Décidé par : reviewer
-_4 décisions remplacées, voir l'historique._
+_6 décisions remplacées, voir l'historique._
 
 - **d13** · 2026-10-22 · La confirmation de l'évolution du contrat repositories sous les quatre angles (ftr-005#d10) est retirée : l'angle architecte ne la confirme plus, car le champ role du contrat est lu dans une section « Repositories » de l'architecture qui n'existe pas, le rôle d'un repository étant le kind de son artefact repository (ftr-005#d12).
   - Raison : Revue de conception ftr-005#d12, constat critique sur le contrat repositories : la confirmation de d10 reposait sur ftr-005#d8, que d12 remplace.
@@ -103,6 +98,17 @@ _4 décisions remplacées, voir l'historique._
   - Raison : Revue de conception de la factory avant l'Accept, troisième passe ; aucune correction appliquée par le relecteur, les constats sont à reprendre par les skills des artefacts concernés (agf-architecture pour le contrat et la section Contrats, agf-feature pour la feature et d4, agf-ux pour sc-009, agf-ticket pour les stories). La ligne de porte sur la confirmation de l'évolution de contrat sous les quatre angles reste non confirmée (ftr-005#d13) : l'angle architecte ne la confirme pas tant que le contrat lit une section absente.
   - Remplace : ftr-005#d14
   - Décidé par : reviewer
+- **d16** · 2026-10-22 · Le rôle d'un repository est le champ kind de son artefact repository de product-knowledge/architecture/repositories/, dont l'identifiant est le nom déclaré, lu par les scripts d'agf-method ; quand aucun artefact repository ne porte ce nom, ou que son kind est absent ou vide, le repository est renvoyé avec role null et traité comme non décrit (req-027#ac6) ; le contrat repositories n'ajoute aucun champ pour ce cas.
+  - Raison : req-027#d2 et architecture#d3 : il n'y a pas de section « Repositories » dans l'architecture, ftr-005#d4 en parlait encore (constat élevé de ftr-005#d15) ; l'Architect a repris le contrat repositories.yaml sur le champ kind (links.py repositories, clé kind). Garder le contrat sans champ pour ce cas reprend la réponse à ftr-005#q6 [déclaré] (product owner d'agf-studio, 2026-10-21, par délégation).
+  - Remplace : ftr-005#d4
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d17** · 2026-10-22 · Le contrat repositories.yaml, repris par l'Architect, lit le rôle dans le champ kind de l'artefact repository (req-027#d2, ftr-005#d16) : sty-033 recopie donc une règle juste dans le fichier OpenAPI du back end, et le contrat reste la source à ne pas modifier. Pour la factory, agf-ticket reprend sty-033 avant sa construction : c1 gagne un « Et » qui vérifie que la description du champ role suit le champ kind et vaut null sans artefact ou sans kind, la Description redevient une phrase, et le chemin s'écrit product-knowledge/architecture/repositories/ (constats de sty-033#d5).
+  - Raison : Répond à ftr-005#q10 : la correction demandée (« faire reprendre le contrat par agf-architecture avant sty-033 ») est faite dans contracts/repositories.yaml, qui ne cite plus de section « Repositories ».
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d18** · 2026-10-22 · La feature groupe req-028 (ouvrir l'espace déclaré dans la configuration) et req-027 (lister les repositories liés avec leur rôle) pour la tranche locale (prd#d41), sur le profil local, connexion éteinte, d'adr-065 ; l'affichage des repositories liés quitte ftr-001 pour elle, le choix des repositories liés (req-044), par tout membre, reste dans ftr-001, et la connexion par jeton et les jetons GitLab sont dans ftr-007. Pour la factory : sty-033 recopie le contrat repositories repris (ftr-005#d17) ; sty-037 cite adr-065 au lieu d'adr-053 pour l'espace déclaré dans la configuration du poste. [déclaré] (product owner d'agf-studio, 2026-10-21 et 2026-10-22)
+  - Raison : Reprend ftr-005#d1 avec les décisions en vigueur : prd#d41 remplace prd#d32, adr-065 remplace adr-053 ; tout membre choisit les repositories liés (réponse du product owner du 2026-10-22). La feature ne dépend ni de ftr-003 ni de ftr-002 et ne déplace aucun KPI directement.
+  - Remplace : ftr-005#d1
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
 
 ## Questions ouvertes
 
@@ -118,7 +124,3 @@ _4 décisions remplacées, voir l'historique._
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
-- **q10** · 2026-10-22 · open · la revue du design garde un constat élevé après un tour de correction : La Description lit le rôle dans le champ kind, mais c1 et les Limites font recopier repositories.yaml (non modifiable), qui lit encore la section « Repositories » (sty-033 Description, c1, Limites) — le builder recopiera la règle fausse dans le fichier OpenAPI du back end. Correction : faire reprendre le contrat par agf-architecture avant sty-033, ou dire dans c1 que la description du champ role suit le champ kind.
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : oui

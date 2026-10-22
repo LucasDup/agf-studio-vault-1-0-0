@@ -1,26 +1,38 @@
 openapi: 3.1.0
 info:
   title: agf-studio · contrat space-setup
-  version: 0.1.0
+  version: 0.2.0
   description: |
-    Contrat `space-setup` de ftr-004 (req-046#ac1, ac2, ac3), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    L'état du setup appartient à l'agrégat espace de MongoDB, commun à tous les membres de l'espace, et seul le service de l'espace l'écrit (adr-038, adr-050) [hypothèse] ; le setup n'écrit aucun artefact : une étape qui en écrit un passe par une conversation et « OK » (adr-042).
-    Profil local (adr-053) : un seul espace, désigné par son trigramme ; aucune connexion, l'utilisateur est celui du poste.
-    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (le saut et la reprise sont un changement de l'état du setup), 200 pour un PATCH avec corps, 422 pour une demande valide mais refusée par le métier, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
-    Les cinq étapes, dans l'ordre (req-046#ac1) : connexions (proposée au tech lead), repositories-lies, inbox, configuration, demarrage.
-    Ce qui rend une étape faite [hypothèse], en attendant ftr-004#q3 : connexions et repositories-lies se déduisent de l'agrégat espace (jetons et repositories liés, ftr-001, ftr-005), demarrage d'un PRD fusionné dans la branche principale du vault (sty-046) ; inbox et configuration sont déclarées faites par un membre (updateSpaceSetup), inbox comprise quand il n'a aucun document à déposer (ftr-004#d2).
-    Une étape faite reste faite (sty-044#c3, req-046#ac3) ; qu'elle redevienne à faire quand sa cause disparaît reste ouvert (ftr-004#q3).
-    Cycle du setup : en-cours → sautee par le saut ; sautee → en-cours par la reprise (sty-045#c1) ; en-cours → terminee quand les cinq étapes sont faites. Ce que montre l'espace quand le setup est terminé reste ouvert (ftr-004#q3).
+    Contrat `space-setup` de ftr-004 (req-046#ac1 à ac7), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Le guide de premier usage est propre à chaque membre (ftr-004#d15) : la route renvoie le guide du membre qui la lit, jamais celui d'un autre.
+    Tout membre voit et peut faire chaque étape, connexions comprises, dans l'ordre qu'il veut (ftr-004#d17, prd#d29) ; le guide ouvre d'abord la première étape non faite.
+    L'état de chaque étape se calcule à chaque lecture sur l'état actuel de l'espace, et n'est stocké nulle part (ftr-004#d16) : une étape faite par un collègue est faite pour tous (req-046#ac2), et une étape redevient à faire quand sa cause disparaît (req-046#ac5).
+    Faits de chaque étape (ftr-004#d16) : connexions quand les deux jetons GitLab de l'espace sont valides (agrégat espace, adr-038, adr-052) ; repositories-lies quand au moins un repository est lié (agrégat espace, adr-050) ; inbox quand au moins un document est déposé dans `inbox/` du vault (`uv run agf-method/scripts/inbox.py list`) ; configuration quand le setup d'agf-method est enregistré (`uv run agf-method/scripts/setup.py status`) ; demarrage quand un PRD est fusionné dans la branche principale du vault (`uv run agf-method/scripts/links.py overview`). Le vault se lit par ces scripts (adr-018), avec les règles d'appel d'adr-043 ; le choix exact de la sortie de chaque script qui rend l'étape faite est [hypothèse].
+    Seul le saut est enregistré, par membre : un drapeau dans l'agrégat espace, écrit par le seul service de l'espace (adr-038, adr-050) [hypothèse]. Connexion allumée (adr-065), il est clé par l'identifiant GitHub du login de la session ; connexion éteinte, il n'y a qu'un guide, celui de l'utilisateur du poste [hypothèse].
+    Connexion éteinte, l'espace n'a aucun jeton GitLab (adr-065) : l'étape connexions est `sans-objet`, ne compte pas parmi les étapes à faire, et le guide n'y ouvre jamais [hypothèse].
+    Le setup n'écrit aucun artefact : une étape qui en écrit un passe par une conversation et « OK » (adr-042).
+    Fraîcheur : le back end relit le HEAD du vault selon adr-023 et après chaque fusion qu'il fait (adr-048, adr-049) ; la réponse porte la révision lue (`ETag`), et le front relit le guide à son ouverture et après chaque fusion qu'il voit (`space-progress`).
+    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (sauter et reprendre sont un changement du guide), 200 pour un PATCH avec corps, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
 paths:
   /api/v1/spaces/{trigramme}/setup:
     get:
       operationId: getSpaceSetup
-      summary: L'état du setup de l'espace, le même pour tous ses membres (req-046#ac1, ac2)
+      summary: Le guide de premier usage du membre qui le lit, ses cinq étapes calculées sur l'état actuel de l'espace (req-046#ac1, ac2, ac5, ac6, ac7)
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+          description: La révision d'une lecture précédente ; égale à la révision actuelle, la réponse est 304.
       responses:
         "200":
-          description: Les cinq étapes dans l'ordre, chacune faite ou à faire, et l'étape à laquelle le setup reprend.
+          description: Les cinq étapes, chacune faite, à faire ou sans objet, la première étape non faite, et l'état du guide de ce membre.
+          headers:
+            ETag:
+              description: La révision de la branche principale du vault et de l'agrégat espace lue ; un `If-None-Match` égal reçoit 304.
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -28,12 +40,14 @@ paths:
                 required: [data]
                 properties:
                   data:
-                    $ref: "#/components/schemas/SpaceSetup"
+                    $ref: "#/components/schemas/MemberGuide"
+        "304":
+          description: Rien n'a changé depuis la révision envoyée dans `If-None-Match`.
         "404":
           description: Trigramme inconnu (`space-not-found`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
-          description: La lecture de l'agrégat espace ou du vault, qui dit si l'étape demarrage est faite, échoue ou dépasse le délai (`space-setup-unavailable`, délai de 10 secondes [hypothèse], adr-033). Aucune étape n'est alors montrée à faire à tort.
+          description: La lecture de l'agrégat espace ou d'un script du vault échoue ou dépasse le délai (`space-setup-unavailable`, délai de 10 secondes [hypothèse], adr-043). Aucune étape n'est alors montrée à faire à tort.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -42,10 +56,12 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     patch:
       operationId: updateSpaceSetup
-      summary: Sauter ou reprendre le setup, ou déclarer faites les étapes inbox et configuration (req-046#ac2, ac3)
+      summary: Sauter son guide ou le reprendre, pour soi seul (req-046#ac3, ac4)
       description: |
-        Idempotent : déclarer faite une étape déjà faite renvoie le même état, sans erreur ; deux membres qui déclarent la même étape en même temps la rendent faite une seule fois, à la date du premier (sty-044#c1, ftr-004#d2).
-        Le saut ne défait aucune étape (req-046#ac3) ; qui peut sauter, et pour qui, reste ouvert (ftr-004#q2) : au MVP un seul droit dans l'espace (prd#d29), tout membre peut sauter [hypothèse].
+        Idempotent : sauter un guide déjà sauté, ou reprendre un guide en cours, renvoie le même état, sans erreur.
+        Le saut ne vaut que pour le membre qui le demande : le guide des autres membres ne change pas, et aucune étape ne change d'état (req-046#ac3).
+        La reprise se fait depuis la navigation et ouvre la première étape non faite (req-046#ac4).
+        Aucune étape ne se déclare faite : chacune se calcule sur ses faits (ftr-004#d16).
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
       requestBody:
@@ -53,10 +69,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SpaceSetupChange"
+              $ref: "#/components/schemas/MemberGuideChange"
       responses:
         "200":
-          description: L'état du setup après le changement.
+          description: Le guide du membre après le changement.
           content:
             application/json:
               schema:
@@ -64,15 +80,12 @@ paths:
                 required: [data]
                 properties:
                   data:
-                    $ref: "#/components/schemas/SpaceSetup"
+                    $ref: "#/components/schemas/MemberGuide"
         "400":
-          description: Corps illisible, ou ni `skipped` ni `doneSteps` (`setup-change-invalid`).
+          description: Corps illisible, ou sans `skipped` booléen (`setup-change-invalid`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "404":
           description: Trigramme inconnu (`space-not-found`).
-          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
-        "422":
-          description: Une étape de `doneSteps` se déduit de ses faits et ne se déclare pas (connexions, repositories-lies, demarrage ; `setup-step-derived`) [hypothèse].
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
           description: L'écriture de l'agrégat espace échoue ou dépasse le délai (`space-setup-unavailable`) ; rien n'est changé.
@@ -84,62 +97,48 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
 components:
   schemas:
-    SpaceSetup:
+    MemberGuide:
       type: object
       required: [trigramme, state, steps, currentStep]
       properties:
         trigramme: { type: string }
         state:
           type: string
-          enum: [en-cours, sautee, terminee]
-          description: "`sautee` : l'espace s'ouvre sans le tutoriel, la progression reste visible et le setup peut reprendre (req-046#ac3, sty-045)."
+          enum: [en-cours, saute, termine]
+          description: |
+            Calculé à chaque lecture, dans cet ordre : `termine` quand aucune étape n'est à faire, et le front montre alors la progression à la place du guide (req-046#ac7) ; sinon `saute` quand ce membre a sauté son guide, et l'espace s'ouvre pour lui sans le guide (req-046#ac3) ; sinon `en-cours`.
+            Un guide `termine` dont une étape redevient à faire revient à `en-cours`, ou à `saute` pour un membre qui l'avait sauté (req-046#ac5) [hypothèse].
         currentStep:
           type:
             - string
             - "null"
           enum: [connexions, repositories-lies, inbox, configuration, demarrage, null]
-          description: La première étape non faite dans l'ordre, où le setup reprend, même quand une étape suivante est faite (req-046#ac2, sty-044#c3) ; `null` quand les cinq sont faites.
+          description: La première étape à faire dans l'ordre des étapes, que le guide ouvre, même quand une étape suivante est faite (req-046#ac1, ac6) ; `null` quand aucune n'est à faire.
         steps:
           type: array
-          description: Toujours les cinq étapes, dans l'ordre de req-046#ac1.
+          description: Toujours les cinq étapes, dans l'ordre connexions, repositories-lies, inbox, configuration, demarrage (req-046) ; un ordre d'affichage, jamais un ordre imposé (ftr-004#d17).
           minItems: 5
           maxItems: 5
           items:
-            $ref: "#/components/schemas/SetupStep"
-    SetupStep:
+            $ref: "#/components/schemas/GuideStep"
+    GuideStep:
       type: object
-      required: [name, audience, state, declarable]
+      required: [name, state]
       properties:
         name:
           type: string
           enum: [connexions, repositories-lies, inbox, configuration, demarrage]
-        audience:
-          type: string
-          enum: [tech-lead, equipe]
-          description: "`tech-lead` pour connexions, proposée au tech lead (req-046#ac1) ; `equipe` pour les quatre étapes collectives. Une indication pour le front, pas un droit : un seul niveau d'accès au MVP (prd#d29) [hypothèse]."
         state:
           type: string
-          enum: [faite, a-faire]
-        doneAt:
-          type: string
-          format: date-time
-          description: Date à laquelle l'étape est devenue faite pour tout l'espace ; absente quand elle est à faire. Aucun auteur n'est renvoyé.
-        declarable:
-          type: boolean
-          description: "`true` pour inbox et configuration, qu'un membre déclare faites par updateSpaceSetup ; `false` pour les étapes déduites de leurs faits [hypothèse]."
-    SpaceSetupChange:
+          enum: [faite, a-faire, sans-objet]
+          description: "`faite` quand le fait de l'étape tient à cette lecture (ftr-004#d16) ; `a-faire` sinon, y compris quand sa cause a disparu (jeton expiré, repository délié, req-046#ac5) ; `sans-objet` pour connexions, connexion éteinte [hypothèse]. Aucune date ni aucun auteur n'est renvoyé."
+    MemberGuideChange:
       type: object
-      minProperties: 1
+      required: [skipped]
       properties:
         skipped:
           type: boolean
-          description: "`true` saute le setup, `false` le reprend ; sans effet quand le setup est `terminee`."
-        doneSteps:
-          type: array
-          description: Étapes à déclarer faites ; seules inbox et configuration sont acceptées.
-          items:
-            type: string
-            enum: [inbox, configuration]
+          description: "`true` saute le guide pour ce membre, `false` le reprend ; sans effet sur un guide `termine`."
     Problem:
       type: object
       required: [title, status, code]

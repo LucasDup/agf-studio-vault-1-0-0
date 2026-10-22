@@ -11,7 +11,8 @@ opportunities:
 features:
   - ftr-002
 replaces: null
-adrs: []
+adrs:
+  - adr-046
 ---
 
 # req-029 · Discuter avec le super agent à côté d'un artefact
@@ -53,6 +54,5 @@ Et la page de l'artefact reste lisible
 
 ## Hors périmètre
 
-- Ce requirement est pour plus tard : la discussion est dans le périmètre du PRD, mais hors de la première feature `[déclaré]` (`prd#d7`).
-- Le runtime du super agent, qui revient à l'Architect (voir `prd#q10`).
-- Ce que la discussion peut faire sur l'artefact, lire ou modifier : voir `cap-super-agent#q1`.
+- Le runtime du super agent : voir `req-056` et `adr-046`.
+- Ce que la discussion fait sur l'artefact : les agents lisent et écrivent les artefacts de l'espace (`cap-super-agent#d3`), voir `req-048` pour l'écriture et `req-049` pour la relecture et « OK ».

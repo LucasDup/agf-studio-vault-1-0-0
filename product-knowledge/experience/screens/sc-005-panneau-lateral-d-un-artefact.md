@@ -26,6 +26,8 @@ Voir les liens sortants et entrants et le graphe local
 | st2 | Aucun lien entrant | La phrase « Aucun artefact ne pointe vers celui-ci. » (`req-021#ac3`) |
 | st3 | Lien vers un ID absent du vault | L'ID s'affiche marqué « introuvable », à côté des liens qui se résolvent (`req-020#ac3`), et le graphe local montre un point « introuvable » relié à l'artefact (`req-022#ac4`) `[hypothèse]` |
 | st4 | Artefact sans lien | Le graphe local montre un seul point, l'artefact lui-même (`req-022#ac3`) |
+| st5 | Liens indisponibles | Quand la lecture des liens échoue ou dépasse le délai, le graphe local dit « Les liens de cet artefact sont indisponibles pour le moment. » `[hypothèse]` pour la phrase, sans montrer un graphe réduit au seul point de l'artefact ; le corps de la page de l'artefact reste affiché (`req-022#ac6`) |
+| st6 | Point introuvable choisi | La page de l'artefact reste affichée, et un message dit « L'artefact <ID> est introuvable dans le vault. », avec l'ID du point choisi `[hypothèse]` pour la phrase (`req-022#ac10`) |
 
 ## Éléments et identifiants de test
 
@@ -42,3 +44,5 @@ Voir les liens sortants et entrants et le graphe local
 | Message d'absence de lien entrant | `artifact-links-incoming-empty-message` |
 | Graphe local | `artifact-local-graph` |
 | Nœud du graphe local | `artifact-local-graph-node` |
+| Message de liens indisponibles du graphe local | `artifact-local-graph-unavailable-message` |
+| Message d'un point introuvable choisi | `artifact-local-graph-missing-message` |

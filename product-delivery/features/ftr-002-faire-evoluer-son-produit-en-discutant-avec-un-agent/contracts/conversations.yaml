@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contrats de ftr-002 (req-029, req-048 à req-051, req-053, req-056), nouveaux : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Profil local (adr-053) : un seul espace, désigné par son trigramme ; aucune connexion, l'utilisateur est celui du poste.
+    Profil local, connexion éteinte (adr-065) : un seul espace, désigné par son trigramme ; aucune connexion, l'utilisateur est celui du poste. Le jeton Copilot passe au conteneur de session par son entrée standard (adr-064), et le diff est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation (adr-065, architecture#d10).
     La réponse de l'agent arrive en flux SSE (adr-055) ; les autres routes gardent l'enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
     Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (l'interruption et la fusion sont des ressources), 201 + Location à la création, 202 + Location pour un traitement asynchrone, 409 pour un conflit d'état.
     Cycle d'une conversation (ftr-002#d10, ftr-002#d11) :

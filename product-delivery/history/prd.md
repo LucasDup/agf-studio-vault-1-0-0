@@ -117,6 +117,18 @@ Origine : prd · replaced
   - Remplace : prd#d39
   - Décidé par : product owner d'agf-studio
 
+Origine : prd · replaced
+- **d38** · 2026-10-21 · La vision de l'état final d'agf-studio est consignée dans le PRD : être l'outil que tout le monde utilise, en sept thèmes (l'onglet toujours ouvert des gens du produit, le poste de travail du business analyst, la vue des techniques, un serveur MCP et un front, les agents membres visibles de l'équipe, des agents personnalisables, des agents à qui l'on confie du travail), avec l'ambition « Nous écrivons la façon dont le logiciel se fabrique demain ». Elle ne change ni les tranches (prd#d32) ni les premiers utilisateurs (prd#d14) ; les sept thèmes deviennent les opportunities opp-022 à opp-028. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/vision-cible-agf-studio-2026-10-21.md)
+  - Raison : Déclaration écrite du product owner le 2026-10-21, transmise par le coordinateur. Le septième thème (confier une feature découpée à un agent) ferait d'agf-studio le point d'entrée de la factory : il croise prd#d13 et la frontière de l'orchestrateur (ADR 04 de l'umbrella) et appelle une décision d'architecture avant toute feature [hypothèse]. Les thèmes ne sont pas dans le périmètre : ce sont des opportunities.
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+
+Origine : prd · replaced
+- **d41** · 2026-10-22 · Le produit se livre en deux tranches : d'abord la tranche locale, sur le poste, l'équipe pour utilisateurs, où l'on lit le vault, y compris le graphe local à côté d'un artefact (req-022) et le journal des décisions (req-026), où l'on fait écrire le super agent avec relecture et « OK », où l'on se connecte par un jeton GitHub personnel pour entrer dans l'espace d'un trigramme « démo » dont la configuration du poste donne la liste des comptes autorisés, et où l'on saisit les jetons GitLab de cet espace, chiffrés et suivis jusqu'à leur expiration ; puis la tranche partagée sur serveur : connexion GitHub par le SSO de l'entreprise et habilitation par l'annuaire (prd#d28), mesure d'usage complète, graphe global, setup guidé, invitations. Les décisions prd#d21, prd#d25, prd#d28 à prd#d31 et les capabilities restent ; chacune dit à quelle tranche elle appartient.
+  - Raison : Le product owner veut sur le poste tout le branchement de l'espace sauf le SSO, qui est la partie difficile ; la saisie des jetons GitLab est simple et entre dans la tranche locale [déclaré] (product owner d'agf-studio, 2026-10-22). La liste de comptes de la configuration tient lieu d'habilitation pour le seul trigramme démo ; prd#d28 reste la règle de la tranche partagée. Un spike de ftr-001 essaie la connexion GitHub par le SSO pour savoir s'il faut demander l'ouverture à l'équipe de l'entreprise.
+  - Alternatives écartées : prd#d40, connexion légère sans les jetons GitLab : remplacée le jour même, le product owner veut les jetons. Attendre ftr-001 : écarté.
+  - Remplace : prd#d40
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected

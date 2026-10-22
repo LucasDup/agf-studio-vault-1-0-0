@@ -40,12 +40,12 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 | sc-015 | Progression de l'espace |
 | sc-016 | Mes conversations |
 
-- Dans la tranche locale, l'application ouvre l'espace déclaré directement sur sc-002, sans écran de choix (`req-028#ac2`) ; la navigation du vault, présente sur tous ses écrans, mène à sc-002, sc-007, sc-008 et sc-009 (`experience#q14`).
+- Dans la tranche locale (`prd#d41`), l'application ouvre l'espace déclaré directement sur sc-002, sans écran de choix (`req-028#ac2`) : connexion éteinte, dès l'ouverture (`req-058#ac12`) ; connexion allumée, après la connexion par un jeton GitHub collé (sc-011#st6), dans l'espace du trigramme démo (`adr-064`, `adr-065`) ; la navigation du vault, présente sur tous ses écrans, mène à sc-002, sc-007, sc-008 et sc-009 (`experience#q14`).
 - sc-005 et sc-010 en panneau se posent à côté de sc-004 et ne la remplacent pas (`req-022`, `req-029#ac1`) ; sc-006 la remplace, avec un retour à l'artefact.
 - sc-010 suit le modèle hybride courant : un panneau à côté de l'artefact pour l'aide en contexte, qui s'agrandit en page entière pour les sessions longues (setup, documentation) et donne alors accès à sc-016 ; la conversation reste la même d'un mode à l'autre `[document]` (pratiques courantes : composite.com, design.visa.com) ; choix confirmé par le product owner d'agf-studio [déclaré] (2026-10-20).
 - Pour le premier écran de conversation (`sty-020`), sc-010 est une page entière provisoire, et le panneau à côté de l'artefact arrive avec `sty-027` `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d8`).
 - Aucun écran n'édite un artefact à la main : toute écriture passe par un agent dans sc-010, puis par sc-014 et « OK » (`prd#d12`, `adr-042`).
-- La connexion (sc-011) précède tout écran ; sc-012 s'ouvre tant que le setup de l'espace n'est pas fini, et peut être sauté.
+- Connexion allumée ou dans la tranche partagée, la connexion (sc-011) précède tout écran (`prd#d41`) ; sc-012, le guide de premier usage propre à chaque membre, s'ouvre tant qu'une de ses étapes est à faire et que le membre ne l'a pas sauté ; la navigation le reprend, et la progression (sc-015) prend sa place quand toutes ses étapes sont faites (`req-046#ac3`, `req-046#ac4`, `req-046#ac7`, `ftr-004#d15`).
 
 ## Ton et formulations
 
@@ -80,7 +80,8 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | « Ces changements entrent en conflit avec le travail d'un collègue. Rien n'a été enregistré. » `[hypothèse]` (`prd#d30`) | « Merge conflict », « rebase » |
 | « Deux artefacts portent le même identifiant. L'agent va le corriger avant un nouvel OK. » `[hypothèse]` (`adr-049`) | « check.py a échoué » |
 | « L'agent travaille encore… » avec un bouton « Interrompre » `[hypothèse]` (`req-039`) | Un indicateur qui tourne sans fin et sans sortie |
-| « Documentation complète » (`jrn-012#d1`) | « 100 % », « terminé » |
+| « Documentation complète » (`req-047#ac2`, `jrn-012#d2`) | « 100 % », « terminé » |
+| « 30/50 » à côté du type, et « PRD complet » pour le PRD (`req-047#ac1`) | Un pourcentage seul, ou « à faire » quand la progression est indisponible (`req-047#ac6`) |
 
 ## Comportement des composants
 
@@ -93,16 +94,16 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | Aperçu du vault | sc-002 | Montre le nombre d'artefacts par type et par statut sous les trois tuiles, puis laisse choisir un statut pour en lister les artefacts, avec le type, le titre et le statut de chacun (`req-030#ac1`, `req-030#ac2`) ; le choix se fait par une rangée de boutons, un par statut présent dans le vault ; le bouton choisi est marqué pressé, un nouveau clic lève le choix, et la liste du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (`experience#d11`) |
 | Chemin du fichier source | sc-003, sc-004 | Lecture seule ; introduit par « Fichier source : » (`req-019#ac1`, `req-019#ac2`) |
 | Sélecteur d'espace | sc-001 | Tranche partagée seulement : propose les espaces des trigrammes de l'utilisateur par leur trigramme et leur nom (`prd#d28`) ; un clic ou Entrée ouvre l'espace ; un espace qui ne s'ouvre pas est nommé dans un message d'état au-dessus de la liste. Tranche locale : aucun sélecteur, l'espace déclaré s'ouvre seul, et s'il ne s'ouvre pas le message d'état le nomme à la place de l'aperçu (`req-028#ac2` à `req-028#ac5`) |
-| Navigation de l'espace | sc-002 à sc-010, sc-012 à sc-016 | Présente sur chaque écran d'un espace ouvert ; mène à sc-002, sc-007, sc-008, sc-009, sc-013 et sc-016, et ouvre sc-010 ; montre la progression de l'espace (sc-015) ; marque l'écran courant (`experience#q14`) |
-| Bouton de connexion | sc-011 | Un seul bouton, « Se connecter avec GitHub », qui mène au SSO de l'entreprise ; un compte hors de l'organisation de l'entreprise est refusé par un message d'état (`adr-041`) |
-| Étape du setup | sc-012 | Une étape par point (connexions, repositories liés, inbox, configuration, démarrage), dans l'ordre ; chacune explique ce qu'elle fait avant de le faire ; une étape faite est marquée comme telle pour tous les membres ; le setup se reprend là où l'équipe l'a laissé, et peut être sauté (`cap-administration#d5`, `jrn-012`) |
-| Champ de jeton | sc-013 | Saisie masquée ; le jeton n'est jamais réaffiché après l'enregistrement, seule sa date d'expiration l'est ; le jeton des repositories de code est refusé s'il donne un droit d'écriture ; un jeton refusé par GitLab est nommé dans un message d'état (`jrn-011#s4`, `adr-052`) |
-| Choix des repositories | sc-013 | Liste les repositories que le vault déclare, avec le rôle de chacun lu dans l'architecture ; le tech lead coche ceux à lier, pas forcément tous (`cap-administration`, `adr-050`) |
+| Navigation de l'espace | sc-002 à sc-010, sc-012 à sc-016 | Présente sur chaque écran d'un espace ouvert ; mène à sc-002, sc-007, sc-008, sc-009, sc-013 et sc-016, et ouvre sc-010 ; montre la progression de l'espace (sc-015) ; reprend le guide de premier usage d'un membre qui l'a sauté (`req-046#ac4`) ; marque l'écran courant (`experience#q14`) |
+| Bouton de connexion | sc-011 | Tranche partagée : un seul bouton, « Se connecter avec GitHub », qui mène au SSO de l'entreprise ; un compte hors de l'organisation de l'entreprise est refusé par un message d'état (`adr-041`). Tranche locale, connexion allumée : le champ du jeton GitHub, masqué, et le bouton « Se connecter » remplacent ce bouton ; le champ se vide après la connexion et le jeton n'est plus affiché nulle part ; un jeton refusé, classique ou vide, et GitHub injoignable sont dits chacun par un message d'état (`sc-011#st6`, `req-058`, `adr-064`) |
+| Étape du setup | sc-012 | Une étape par point (connexions, repositories liés, inbox, configuration, démarrage), dans le guide de premier usage propre à chaque membre ; chacune explique ce qu'elle fait avant de le faire et fait découvrir une fonctionnalité ; tout membre fait n'importe quelle étape, dans l'ordre qu'il veut, et le guide ouvre la première étape non faite ; l'état d'une étape se calcule à la lecture sur l'état de l'espace (connexions : les deux jetons GitLab valides ; repositories : au moins un lié ; inbox : au moins un document déposé ; configuration : le setup d'agf-method enregistré ; démarrage : un premier PRD fusionné), est le même pour tous les membres et redevient à faire quand sa cause disparaît ; chaque membre saute son guide pour lui seul et le reprend depuis la navigation ; l'étape « lier un espace Neurones » s'ajoute une fois `ftr-009` livrée (`req-046`, `ftr-004#d15`, `ftr-004#d16`, `ftr-004#d17`) |
+| Champ de jeton | sc-013 | Saisie masquée ; le jeton n'est jamais réaffiché après l'enregistrement, seule sa date d'expiration l'est ; le jeton des repositories de code est refusé s'il donne un droit d'écriture ; un jeton refusé par GitLab est nommé dans un message d'état (`jrn-011#s4`, `adr-052`) ; le token Neurones est propre à chaque membre, saisi, remplacé ou retiré par lui seul, et montré seulement comme enregistré ou à saisir de nouveau (`req-061`) |
+| Choix des repositories | sc-013 | Liste les repositories que le vault déclare, avec le rôle de chacun lu dans l'architecture ; un membre de l'espace coche ceux à lier, pas forcément tous (`req-044`, `adr-050`) |
 | Panneau de conversation | sc-010 | À côté de l'artefact sans le masquer, ou en page entière ; un bouton passe de l'un à l'autre sans perdre la conversation ; les messages ont une largeur limitée pour rester lisibles `[document]` (design.visa.com, Toyota design system) ; l'artefact lu est donné à l'agent comme contexte |
 | Message d'agent | sc-010 | Un retour visible en 1 s au plus après l'envoi, puis le début de la réponse ; au-delà de 10 s, une phrase de progression et un bouton « Interrompre » (`req-039`) ; chaque message montre qui l'a écrit, membre ou agent |
-| Inviter un membre | sc-010 | Propose les membres de l'espace ; un membre invité voit toute la conversation et peut écrire (`jrn-014`) ; tranche partagée seulement (`prd#d32`) |
+| Inviter un membre | sc-010 | Propose les membres de l'espace ; un membre invité voit toute la conversation et peut écrire (`jrn-014`) ; tranche partagée seulement (`prd#d41`) |
 | Relecture des changements | sc-014 | Montre chaque artefact touché avec ses passages ajoutés et retirés, en diff en ligne, sans mot de git ; un seul bouton principal, « OK », que **n'importe quel participant** de la conversation peut cliquer ; « OK » lance les contrôles puis la fusion ; une correction se demande à l'agent dans la conversation (`cap-super-agent#d4`, `adr-049`) |
-| Progression | sc-002, sc-015, navigation | Liste les types d'artefacts de la connaissance produit dans l'ordre de la méthode (PRD, capabilities, journeys, architecture…), chacun fait ou à faire ; un type à faire ouvre une conversation avec le super agent ; l'ensemble fait affiche « Documentation complète » ; elle ne bloque ni une conversation ni une feature (`jrn-012#d1`, `cap-administration#d6`) |
+| Progression | sc-002, sc-015, navigation | Liste les dix types de la connaissance produit dans l'ordre de la méthode, chacun avec son compte « faits / total » lu sur les statuts par les scripts d'agf-method (« PRD complet », « 0/6 », « 30/50 ») ; un artefact retired ou dropped ne compte pas, un document vivant créé vide est à faire ; un type à faire ouvre une conversation avec le super agent ; tous les types au vert affichent « Documentation complète » ; elle se met à jour après chaque fusion dans l'espace et à la réouverture de la page ; quand le vault ne se lit pas, elle dit qu'elle est indisponible, jamais « à faire » ; elle ne bloque ni une conversation ni une feature (`req-047`, `ftr-004#d14`, `ftr-004#d18`, `ftr-004#d19`, `jrn-012#d2`) |
 | Ligne de conversation | sc-016 | Montre le sujet, l'artefact de départ, les participants et l'état (en cours, en attente de « OK », abandonnée) ; un clic ou Entrée reprend la conversation, sauf si sa branche est supprimée après 7 jours (`jrn-013#d2`) |
 | Ligne de lien | sc-005 | Montre l'ID, le titre et la pastille de statut de l'artefact lié (`req-020#ac1`, `req-021#ac1`) ; un ID absent du vault est suivi de « introuvable » (`req-020#ac3`) ; la ligne ne s'ouvre pas `[observé]` (`experience#d10`) |
 | Choix de deux versions | sc-006 | Désigne deux entrées de la frise de l'historique (`req-025`) ; le geste et la paire par défaut ne sont pas fixés (`experience#q18`) |
@@ -171,9 +172,6 @@ Ces lignes décrivent la sensation que l'intention du product owner implique, av
   - Raison : Réorientation en plateforme (prd#d12) et réponses du product owner d'agf-studio [déclaré] (2026-10-20) : modèle hybride recommandé d'après les pratiques courantes [document] (composite.com, design.visa.com), progression aux deux endroits, conversations reprises depuis une liste, interaction avec les membres de l'espace, « OK » ouvert à tout participant ; journeys jrn-011 à jrn-014, NFR req-037 à req-039.
   - Alternatives écartées : Conversation en panneau seulement, ou en page seulement : écartées ; « OK » réservé à celui qui a ouvert la conversation : écarté par le product owner.
   - Décidé par : product owner d'agf-studio
-- **d4** · 2026-10-20 · sc-010 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; « Inviter un membre », `sc-015#st1` et la progression suivent prd#d34, prd#d32 et cap-administration#d6 ; les écrans sc-011 à sc-013, sc-016 pour plusieurs membres et les graphes sont de la tranche partagée.
-  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-055.
-  - Décidé par : product owner d'agf-studio
 - **d5** · 2026-10-21 · Le diff en ligne (sc-006) montre un changement de statut en deux pastilles, l'ancienne puis la nouvelle, avec les identifiants de test `artifact-history-diff-status` pour le groupe et `artifact-history-diff-status-badge` pour chaque pastille, afin que req-025#ac4 soit testable `[déclaré]` (product owner d'agf-studio, 2026-10-21)
   - Raison : Question bloquante sty-016#q1 et ftr-003#q7 : l'expérience ne donnait aucun identifiant de test aux pastilles de changement de statut, et le testeur n'en crée pas
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
@@ -205,11 +203,18 @@ Ces lignes décrivent la sensation que l'intention du product owner implique, av
   - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2, et exception au design system de l'entreprise design#d1. Ce qu'on abandonne : les écrans par rôle, la validation, l'export forensique, les demandes de modification et l'onboarding. Les écrans, les états et les identifiants de test de l'ancienne direction (BMAD-IHM, 17 écrans et 42 états dans son ancienne numérotation) ne sont pas repris ; la numérotation sc-001…, st1… recommence pour les écrans d'agf-studio, qu'aucun ticket ne cite encore. Reprise de experience#d1 sans la plage d'identifiants de l'ancienne direction, qui se lisait comme une plage de l'experience actuelle et pointait sur un écran absent : le vault a 16 écrans, de sc-001 à sc-016.
   - Remplace : experience#d1
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d15** · 2026-10-21 · Les dix mentions d'un état en identifiant nu dans le texte de l'experience reprennent la numérotation de l'ancienne experience en un seul fichier ; elles citent maintenant l'état dans son écran : le chargement « Chargement… » est sc-001#st1, sc-002#st1, sc-003#st1 et sc-004#st1 (règle « Une attente montre ce qui charge ») ; le conflit et le contrôle en échec de l'agent « oops » sont sc-014#st1 et sc-014#st2 ; la « Documentation complète » de d4 est sc-015#st1 ; les trois états que q15 dit non décrits sont sc-001#st2 (aucun espace déclaré), sc-006#st3 (historique illisible) et sc-001#st4 (lecture en échec) `[observé]`.
   - Raison : Chaque correspondance est lue dans la table « États » de l'écran, dont la ligne reprend le titre et le texte de l'ancien état, et dans l'experience d'avant la migration (product-knowledge/EXPERIENCE.md au commit 66f9d50), où les anciens états 1, 4, 6 et 20 sont les quatre chargements, 35 et 36 le conflit et le contrôle en échec, 40 la documentation complète, 2, 14 et 19 les trois états de q15 : `[observé]`, aucune n'est une conjecture. Quatre mentions viennent de la règle sur l'attente, deux de la ligne sur « oops », une de d4 et trois de q15, soit dix mentions, là où la consigne de la reprise en annonçait sept. La plage « st1 à st42 » de l'ancienne décision d1 n'est pas une mention d'état de l'experience actuelle : elle est reprise par experience#d14.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d16** · 2026-10-22 · sc-010 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; les tranches suivent prd#d41 : la tranche locale a, connexion allumée, la connexion par un jeton GitHub collé (sc-011#st6) dans l'espace du trigramme démo et les jetons GitLab de sc-013, avec le graphe local (sc-005) et le journal des décisions (sc-007) ; le guide de premier usage (sc-012), la progression (sc-015), « Inviter un membre », sc-016 pour plusieurs membres, le graphe global (sc-008) et le SSO de l'entreprise sont de la tranche partagée.
+  - Raison : prd#d41 (product owner d'agf-studio, 2026-10-22) remplace prd#d40, lui-même venu après prd#d32 ; adr-064 et adr-065 acceptés ; ftr-004#d1 garde le guide et la progression dans la tranche partagée. Le reste de experience#d4 (un seul agent, prd#d34 ; affichage au fil de l'eau, adr-055) ne change pas.
+  - Remplace : experience#d4
+  - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
+- **d17** · 2026-10-22 · Un jeton GitLab prévient les membres de l'espace dès que son échéance est à 14 jours ou moins, à l'ouverture de l'espace et dans l'administration de l'espace (sc-013#st3, sc-013#st16), avec un accès direct à son remplacement.
+  - Raison : req-045 et req-045#ac2, ac6, ac7 : délai de 14 jours choisi par le product owner d'agf-studio le 2026-10-22 [déclaré], qui confirme l'hypothèse de ftr-007 ; l'avertissement à l'ouverture de l'espace vient de req-045#ac2.
+  - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
 
 ## Questions ouvertes
 
@@ -233,11 +238,6 @@ _1 décision remplacée, voir l'historique._
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
-- **q28** · 2026-10-20 · open · Combien de temps avant l'expiration d'un jeton GitLab l'espace prévient-il ses membres, et où (navigation, administration de l'espace, les deux) ? adr-052 demande l'alerte sans en fixer le délai.
-  - Posée par : UX Designer
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 - **q29** · 2026-10-21 · open · Comment nomme-t-on dans l'interface le remote et la branch d'un repository lié (req-027#ac1, sc-009) ? Le brouillon du kit antérieur demande aucun mot de git dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais. Cette part de experience#q22 reste ouverte tant que sc-009 n'est pas construit.
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -256,5 +256,9 @@ _1 décision remplacée, voir l'historique._
   - Bloquante : non
 - **q33** · 2026-10-21 · open · Une ligne de l'historique d'un artefact (sc-006) garde-t-elle le sujet du commit à côté de la date et de l'auteur ? La construction de ftr-003 l'affiche [observé] (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.subject`), sc-006 ne le décrit pas, et le sujet d'un commit est une notion de git, alors que l'interface n'emploie aucun mot de git. Les messages de commit de la méthode sont des phrases d'une ligne en français qui se lisent comme un résumé du changement. Proposition : il reste, présenté comme le résumé de la modification, sans le mot « commit » ni identifiant technique ; un sujet vide ou illisible n'est pas affiché [hypothèse].
   - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q34** · 2026-10-22 · open · Quelle journey suit un membre qui lie une page Neurones à l'espace, saisit son token Neurones, fait lire la page par le super agent puis l'importe dans l'inbox (ftr-009, req-060 à req-063) ? Les requirements disent chaque comportement, aucune source ne raconte une session vécue (qui, dans quelle situation, dans quel ordre) ; sc-010 et sc-013 portent les états, et aucune journey n'est écrite tant que la session n'est pas racontée.
+  - Posée par : UX designer (agf-ux, séance du product owner d'agf-studio)
   - Responsable : product owner d'agf-studio
   - Bloquante : non

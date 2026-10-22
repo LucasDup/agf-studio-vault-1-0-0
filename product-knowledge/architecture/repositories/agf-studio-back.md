@@ -15,4 +15,4 @@ Le back end Spring Boot qui lit le vault et sert l'API HTTP décrite par `contra
 
 ## Contrats
 
-- `agf-studio-back:contracts/openapi.yaml` : `vaults`, `vault-overview`, `artifact-list`, `artifact`, `artifact-links`, `artifact-history`, `artifact-diff`, `vault-graph`, `artifact-graph`, `decision-log`, `repositories`, `refresh`, `conversations`, `conversation-stream`, `conversation-review`, `space-setup`, `space-progress`
+- `agf-studio-back:contracts/openapi.yaml` : `vaults`, `vault-overview`, `artifact-list`, `artifact`, `artifact-links`, `artifact-history`, `artifact-diff`, `vault-graph`, `artifact-graph`, `decision-log`, `repositories`, `refresh`, `conversations`, `conversation-stream`, `conversation-review`, `space-setup`, `space-progress`, `session`, `spaces`, `space-gitlab-tokens`, `neurones-token`, `neurones-links` ; `vault-graph`, `refresh`, `runs`, `neurones-token` et `neurones-links` restent à écrire (architecture, « Contrats »)

@@ -20,6 +20,7 @@ adrs:
 ## Requirement
 
 Si, après « OK », l'agent ne sait pas résoudre un conflit avec la branche principale du vault ou le contrôle de cohérence trouve une erreur, identifiant en double compris, alors le système doit ne rien fusionner et dire dans la conversation la cause du blocage.
+Quand l'agent a résolu un conflit après « OK », le système doit montrer de nouveau les changements résolus en diff à relire et ne les fusionner qu'après un nouveau « OK » sur ce contenu.
 
 ## Critères d'acceptation
 
@@ -52,6 +53,18 @@ Alors aucun changement de la conversation n'est fusionné
 Et la conversation affiche l'erreur trouvée par le contrôle
 ```
 
+### ac4 · Un conflit résolu demande un nouveau « OK »
+
+```gherkin
+Étant donné une conversation qui modifie le requirement « Export »
+Et une autre modification de « Export » fusionnée entre-temps dans la branche principale, que l'agent concilie
+Quand un participant clique « OK » et que l'agent a résolu le conflit
+Alors aucun changement de la conversation n'est encore fusionné
+Et la conversation montre en diff le contenu résolu de « Export », à relire
+Et les changements ne sont fusionnés qu'après un nouveau « OK » sur ce contenu
+```
+
 ## Hors périmètre
 
 - La fusion nominale après « OK » (voir req-049).
+- Le nouveau « OK » après une résolution de conflit est la décision `ftr-002#d10`.

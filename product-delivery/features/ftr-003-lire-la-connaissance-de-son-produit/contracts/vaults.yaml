@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat vaults
   version: 0.1.0
   description: |
-    Contrat `vaults` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-028#ac1). Source de agf-studio-back:contracts/openapi.yaml (adr-036, ftr-003#d9).
+    Contrat `vaults` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-028#ac1). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
     La liste ne dit pas quels vaults s'ouvrent : l'ouverture d'un vault qui échoue se dit sur les routes du vault choisi, artifact-list et vault-overview (req-028#ac3, ac4, ac5).
 paths:
   /api/v1/vaults:
@@ -37,7 +37,7 @@ components:
       properties:
         name:
           type: string
-          description: Nom que la configuration donne au dossier du vault, unique ; c'est la clé `{vault}` des autres routes (adr-027). Le format du nom et la façon de désigner un vault sont à préciser (cap-administration#q4).
+          description: Nom que la configuration donne au dossier du vault, unique ; c'est la clé `{vault}` des autres routes (conventions de l'architecture). Le format du nom et la façon de désigner un vault sont à préciser (cap-administration#q4).
     Problem:
       type: object
       required: [title, status, code]

@@ -38,7 +38,7 @@ Et cette ligne indique que d2 remplace d1
 ```gherkin
 Étant donné deux entrées, l'une datée du 2026-10-12 et l'autre du 2026-10-18
 Quand l'utilisateur ouvre le journal des décisions
-Alors l'entrée du 2026-10-18 est avant celle du 2026-10-12
+Alors l'entrée datée 18/10/2026 est affichée avant celle datée 12/10/2026
 ```
 
 ### ac3 · Une question qui a reçu une réponse
@@ -105,7 +105,7 @@ Et la question q2 de ftr-004 a sa propre ligne
 ```gherkin
 Étant donné une entrée dont la date ou le rôle manque ou ne se lit pas
 Quand l'utilisateur ouvre le journal des décisions
-Alors l'entrée s'affiche avec une date ou un rôle « inconnu », après toutes les entrées datées
+Alors l'entrée s'affiche avec le rôle « inconnu » quand son rôle manque ou ne se lit pas, et la date « inconnue » quand sa date manque ou ne se lit pas, après toutes les entrées datées
 Et les autres entrées s'affichent normalement
 ```
 

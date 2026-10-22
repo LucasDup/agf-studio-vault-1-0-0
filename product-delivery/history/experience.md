@@ -10,6 +10,11 @@ Origine : experience · replaced
   - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2, et exception au design system de l'entreprise design#d1. Ce qu'on abandonne : les écrans par rôle, la validation, l'export forensique, les demandes de modification et l'onboarding. Les lignes sc-001 à sc-017, st1 à st42 et les identifiants de test de l'ancienne direction ne sont pas repris ; la numérotation sc-001…, st1… recommence pour les écrans d'agf-studio, qu'aucun ticket ne cite encore.
   - Décidé par : exécution headless
 
+Origine : experience · replaced
+- **d4** · 2026-10-20 · sc-010 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; « Inviter un membre », `sc-015#st1` et la progression suivent prd#d34, prd#d32 et cap-administration#d6 ; les écrans sc-011 à sc-013, sc-016 pour plusieurs membres et les graphes sont de la tranche partagée.
+  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-055.
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : experience · corrected
@@ -204,3 +209,12 @@ Origine : experience · answered
   - Bloquante : non
   - Réponse : experience#d12
   - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc-009 n'est pas construit (`experience#q29`)
+
+Origine : experience · answered
+- **q28** · 2026-10-20 · answered · Combien de temps avant l'expiration d'un jeton GitLab l'espace prévient-il ses membres, et où (navigation, administration de l'espace, les deux) ? adr-052 demande l'alerte sans en fixer le délai.
+  - Posée par : UX Designer
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : experience#d17
+  - Texte de la réponse : Un jeton GitLab prévient les membres de l'espace dès que son échéance est à 14 jours ou moins, à l'ouverture de l'espace et dans l'administration de l'espace (sc-013#st3, sc-013#st16), avec un accès direct à son remplacement.

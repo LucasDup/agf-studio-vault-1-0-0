@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat session
   version: 0.1.0
   description: |
-    Contrat `session` de ftr-007 (req-058) : la connexion sur le poste par un jeton GitHub fine-grained du compte, collé (adr-064, adr-065). Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Contrat `session` de ftr-007 (req-058) : la connexion sur le poste par un jeton GitHub fine-grained du compte, collé (adr-064, adr-065). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Connexion éteinte (réglage par défaut, adr-065) : les routes de lecture restent ouvertes comme dans ftr-003 et ftr-005, et les routes `session`, `spaces` et `space-gitlab-tokens` répondent 404 (`login-disabled`, req-058#ac12).
     Connexion allumée : toute route sous `/api/v1/vaults` et `/api/v1/spaces` répond 401 (`session-required` ou `session-expired`) sans session valide et 403 (`space-forbidden`) pour un compte hors de la liste de l'espace, ou pour un vault qu'aucun espace n'utilise (req-042#ac2, req-042#ac6) ; le front ramène tout 401 à sc-011 en retirant le contenu affiché (req-058#ac11).
     Une session dure au plus 8 heures [hypothèse] (req-058#ac7). Toute requête authentifiée dont la dernière vérification date de plus de 15 minutes [hypothèse] relance `GET /user` : GitHub injoignable répond 503 `github-unavailable` et garde la session, toute autre réponse que 200 ferme la session en 401 `session-expired` (req-058#ac8, adr-064).
@@ -47,7 +47,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: GitHub ne répond pas dans le délai de 10 secondes [hypothèse], répond par une erreur 5xx, ou par un 403 ou un 429 qui porte `Retry-After`, `X-RateLimit-Remaining: 0` ou un message de limite secondaire (`github-unavailable`, req-058#ac4). `Retry-After` est repris de GitHub, sinon calculé depuis `X-RateLimit-Reset`, sinon de 60 secondes (adr-064).
+          description: "GitHub ne répond pas dans le délai de 10 secondes [hypothèse], répond par une erreur 5xx, ou par un 403 ou un 429 qui porte `Retry-After`, `X-RateLimit-Remaining: 0` ou un message de limite secondaire (`github-unavailable`, req-058#ac4). `Retry-After` est repris de GitHub, sinon calculé depuis `X-RateLimit-Reset`, sinon de 60 secondes (adr-064)."
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -96,7 +96,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string
@@ -106,9 +106,10 @@ components:
           type: integer
         detail:
           type: string
-          description: Message en français, jamais un jeton, un chemin hors du vault ni une trace d'exécution.
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
         code:
           type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
         reference:
           type: string
           description: Référence de log.

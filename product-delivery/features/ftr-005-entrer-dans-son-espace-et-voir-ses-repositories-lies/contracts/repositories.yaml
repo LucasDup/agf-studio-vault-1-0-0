@@ -3,9 +3,9 @@ info:
   title: agf-studio · contrat repositories
   version: 0.1.0
   description: |
-    Contrat `repositories` : la liste des repositories liés d'un vault, avec le rôle que l'architecture donne à chacun (req-027#ac1, ac2, ac3, ac4, ac5, ac6). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Contrat `repositories` : la liste des repositories liés d'un vault, avec le rôle que l'artefact repository de chacun lui donne (req-027#ac1, ac2, ac3, ac4, ac5, ac6). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Le vault déclare les repositories (`uv run agf-method/scripts/resolve.py --config`, clé `repositories[]`) ; agf-studio les lit et n'en déclare, n'en modifie et n'en supprime aucun (req-027, hors périmètre).
-    Le rôle vient de la section « Repositories » de l'architecture du vault, jamais de la configuration d'agf-method ; il vaut `null` quand l'architecture ne décrit pas le repository ou n'a pas de section « Repositories » lisible (req-027#ac5, req-027#ac6, ftr-005#d4).
+    Le rôle est le champ `kind` de l'artefact repository `product-knowledge/architecture/repositories/<nom>.md`, dont l'identifiant est le nom déclaré (req-027#d2), jamais une section de l'architecture ni la configuration d'agf-method ; `uv run agf-method/scripts/links.py repositories` le joint à chaque repository déclaré (clé `kind`) [observé]. Il vaut `null` quand aucun artefact ne porte ce nom, ou que son `kind` est absent ou vide (req-027#ac5, req-027#ac6 ; `kind` vide : req-027#d3, [hypothèse]).
 paths:
   /api/v1/vaults/{vault}/repositories:
     get:
@@ -17,7 +17,7 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-033).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
       responses:
         "200":
           description: |
@@ -47,7 +47,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de la configuration du vault échoue ou dépasse le délai (`repositories-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-033). Aucun repository d'un autre vault n'est renvoyé.
+          description: La lecture de la configuration du vault échoue ou dépasse le délai (`repositories-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043). Aucun repository d'un autre vault n'est renvoyé.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -80,7 +80,7 @@ components:
             - string
             - "null"
           description: |
-            Rôle du repository en une phrase, lu dans la section « Repositories » de l'architecture du vault (par exemple « back end », « front end », « tests d'acceptation ») ; `null` quand l'architecture ne décrit pas ce repository.
+            Rôle du repository, le texte du champ `kind` de son artefact repository (`product-knowledge/architecture/repositories/<nom>.md`, req-027#d2), par exemple « back end », « front end », `acceptance` ; `null` quand aucun artefact repository ne porte ce nom, ou que son `kind` est absent ou vide : le front dit alors que l'architecture ne décrit pas ce repository (req-027#ac6).
             Le rôle n'est jamais lu dans la configuration d'agf-method (agf-architecture, mode « Record a repository »).
     Problem:
       type: object

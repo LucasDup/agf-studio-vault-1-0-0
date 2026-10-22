@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat spaces
   version: 0.1.0
   description: |
-    Contrat `spaces` de ftr-007 (req-042) : les espaces que le compte connecté peut ouvrir. Sur le poste, un espace est un trigramme déclaré dans la configuration avec son vault et la liste des logins GitHub autorisés ; seul le trigramme démo en a une (prd#d41). Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Contrat `spaces` de ftr-007 (req-042) : les espaces que le compte connecté peut ouvrir. Sur le poste, un espace est un trigramme déclaré dans la configuration avec son vault et la liste des logins GitHub autorisés ; seul le trigramme démo en a une (prd#d41). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
 paths:
   /api/v1/spaces:
     get:
@@ -50,7 +50,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058).
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string
@@ -60,7 +60,10 @@ components:
           type: integer
         detail:
           type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
         code:
           type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
         reference:
           type: string
+          description: Référence de log.

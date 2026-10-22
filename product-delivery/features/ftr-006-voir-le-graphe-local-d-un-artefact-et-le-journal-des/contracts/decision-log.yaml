@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat decision-log
   version: 0.1.0
   description: |
-    Contrat `decision-log` de ftr-006 (req-026) : le journal des décisions d'un vault. Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Contrat `decision-log` de ftr-006 (req-026) : le journal des décisions d'un vault. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Sources, tri et identité d'une entrée : adr-034. La lecture est provisoire tant qu'agf-method n'expose pas la liste des entrées d'un vault (adr-018, ftr-006).
 paths:
   /api/v1/vaults/{vault}/decisions:
@@ -16,7 +16,7 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé avant tout processus (adr-033).
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-043).
       responses:
         "200":
           description: |
@@ -44,7 +44,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture du journal échoue ou dépasse le délai (`decision-log-unavailable`, délai de 10 secondes [hypothèse], adr-033) ; le front dit que le journal est indisponible, jamais qu'il est vide (req-026#ac8).
+          description: La lecture du journal échoue ou dépasse le délai (`decision-log-unavailable`, délai de 10 secondes [hypothèse], adr-043) ; le front dit que le journal est indisponible, jamais qu'il est vide (req-026#ac8).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -101,7 +101,7 @@ components:
         source:
           type: string
           enum: [artifact, history]
-          description: Où l'entrée est lue : encore dans son artefact, ou dans un fichier de product-delivery/history/.
+          description: "Où l'entrée est lue : encore dans son artefact, ou dans un fichier de product-delivery/history/."
         file:
           type: string
           description: Chemin du fichier lu, relatif au vault ; avec `source`, `historyReason` et `position`, il identifie l'entrée (adr-034).
@@ -115,7 +115,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string

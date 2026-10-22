@@ -54,7 +54,8 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
 
 - Le refus de fusion en cas de conflit ou d'erreur de contrôle (voir req-050).
 - Un participant invité qui clique « OK » : tranche partagée, voir `req-052#ac3`.
-- Dans la tranche locale, l'identité du commit est celle de la configuration git du poste (`adr-053`, `prd#d32`).
+- Dans la tranche locale, connexion éteinte, l'identité du commit est celle de la configuration git du poste (`adr-065`, `prd#d32`).
+- Avec la connexion allumée sur le poste, l'identité du commit vient du compte GitHub connecté et le vault est poussé au « OK » : voir `req-059` (`adr-065`).
 
 ## Décisions
 
