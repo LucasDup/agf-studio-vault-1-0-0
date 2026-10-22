@@ -3,7 +3,7 @@ id: sc-003
 type: screen
 title: "Liste des artefacts"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-007, jrn-008, jrn-009]
 prototype: null
 ---
@@ -29,6 +29,10 @@ Sous l'aperçu de sc-002 `[hypothèse]`
 | Élément | data-testid |
 |---|---|
 | Liste des artefacts | `artifact-list-items` |
+| Groupe d'artefacts d'un type | `artifact-list-group` |
+| En-tête repliable d'un groupe | `artifact-list-group-toggle` |
+| Nombre d'artefacts d'un groupe | `artifact-list-group-count` |
+| Nombre d'artefacts listés | `artifact-list-total` |
 | Ligne d'artefact | `artifact-list-row` |
 | Type d'une ligne | `artifact-list-row-type` |
 | Titre d'une ligne | `artifact-list-row-title` |

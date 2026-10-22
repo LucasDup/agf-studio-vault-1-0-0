@@ -17,6 +17,12 @@ Origine : experience · replaced · - · - · r1
   - Décidé par : product owner d'agf-studio
   - Remplacée par : experience#d16
 
+Origine : experience · replaced · 2026-10-23 · UX Designer · r1
+- **d9** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : la liste des artefacts est plate, une ligne par artefact avec son type, son titre, son ID, sa pastille de statut et le chemin de son fichier source, dans l'ordre que le back end donne, type puis titre ; elle n'est ni regroupée ni triable, et n'a pas de recherche ; elle ne se restreint à un statut que par le choix fait dans l'aperçu `[observé]` (agf-studio-front:src/app/artifacts/artifact-list.component.html ; agf-studio-front:src/app/artifacts/artifact-list.service.ts ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
+  - Raison : Réponse à experience#q16 : req-015 classe par type puis par titre sans tri, filtre ni recherche, et le cadrage parlait d'une liste par type et par statut ; le build a livré une liste plate
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+  - Remplacée par : experience#d18
+
 ## Questions ouvertes
 
 Origine : experience · corrected · - · - · r1
