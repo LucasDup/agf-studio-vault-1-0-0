@@ -119,3 +119,7 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
+- **q8** · 2026-10-22 · open · l'étape devops n'a rien changé ; constat du testeur : DEVOPS: confirmer que l'image du back lit `.git/HEAD` du vault monté, avec un délai de lecture borné (10 s [hypothèse], adr-033). Sinon le blocage du tube nommé ne produit pas le 503. Il faudrait alors que la pile offre un autre moyen de ralentir la lecture du vault.
+  - Posée par : exécution headless
+  - Responsable : devops
+  - Bloquante : non
