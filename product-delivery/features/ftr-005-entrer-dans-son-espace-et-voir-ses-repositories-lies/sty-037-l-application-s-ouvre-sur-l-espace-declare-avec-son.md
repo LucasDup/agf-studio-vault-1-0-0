@@ -54,6 +54,11 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
 
 ## Questions ouvertes
 
+- **q2** · 2026-10-23 · open · the cap of 2 quick fixes is reached
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
+
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
