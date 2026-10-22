@@ -40,6 +40,11 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Questions ouvertes
 
+- **q2** · 2026-10-22 · open · the CI step failed twice in a row with the same fingerprint (contract)
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
+
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
