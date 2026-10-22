@@ -38,6 +38,11 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 
 ## Questions ouvertes
 
+- **q3** · 2026-10-23 · open · the triage changed the frozen part of agf-studio-acceptance: stubs/contracts/artifact-graph/getArtifactGraph.json, stubs/contracts/decision-log/getDecisionLog.json (commit 0d60eb9681b361143f76862b403aa4dce70202a3, to revert)
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
+
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
