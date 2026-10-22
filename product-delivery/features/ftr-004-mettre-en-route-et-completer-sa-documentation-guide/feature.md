@@ -2,7 +2,7 @@
 id: ftr-004
 type: feature
 title: Mettre en route et compléter sa documentation, guidé
-status: validated
+status: ready
 template_version: 5
 kpis: [kpi-001]
 depends_on: [ftr-001, ftr-002]
@@ -97,6 +97,9 @@ _2 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@b145904136a5b12f18212806fe90fd1511d8d941
+- **d13** · 2026-10-22 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le développeur, le UX designer, le PM et l'architecte, et chaque confirmation est enregistrée dans les décisions. ; Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'architecte sur l'impact pour les consommateurs. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par product
+  - Décidé par : product
 
 ## Questions ouvertes
 
