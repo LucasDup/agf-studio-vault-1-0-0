@@ -126,6 +126,9 @@ _3 décisions remplacées, voir l'historique._
 - **d21** · 2026-10-22 · Connexion éteinte, quand la configuration du poste donne un jeton du vault, « OK » relit la branche distante et pousse (adr-070, prd#d44, req-059#ac12) ; sty-024#c2 « aucun push » ne vaut que sans jeton du vault : la factory l'ajuste avec les changements de ftr-002#d18.
   - Raison : Réponse du product owner le 2026-10-22 : connexion éteinte avec les jetons du poste, toutes les fonctionnalités.
   - Décidé par : product owner d'agf-studio
+- **d22** · 2026-10-23 · Le fichier de contrat conversations.yaml devient un fichier partiel : il ne garde que `paths` et `components`, sans `openapi` ni `info`, chaque valeur inchangée. Les trois lignes de « Évolutions de contrat » (conversations, conversation-stream, conversation-review) sont compatible et le back end sert un seul contrat, agf-studio-back:contracts/openapi.yaml : un fichier existant ne porte que les sections modifiées.
+  - Raison : Même cause que ftr-005#d27 et ftr-006#d14 : un fichier OpenAPI complet sous une ligne compatible est pris par le script ci/contract pour un nouveau contrat et remplace la base du back end, ce qui a bloqué sty-033, sty-058 et sty-059. Règle de agf-architecture, « Contract changes of a feature », point 2, et adr-058 (« une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées »). Comparaison des clés gardées avec le fichier d'avant : égales.
+  - Décidé par : Architect
 
 ## Questions ouvertes
 
