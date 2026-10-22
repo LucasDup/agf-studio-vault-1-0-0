@@ -2,7 +2,7 @@
 id: sty-033
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat repositories"
-status: in-progress
+status: done
 template_version: 3
 requirements: []
 depends_on: []
@@ -69,6 +69,12 @@ _2 décisions remplacées, voir l'historique._
 - **d10** · 2026-10-22 · La cause de l'échec du stage contract est le fichier de contrat repositories.yaml de ftr-005, qui était un document OpenAPI complet pour une évolution compatible ; il est maintenant un fichier partiel (ftr-005#d27). Le code du builder était juste : on relance le build de la story sans le modifier.
   - Raison : Les deux échecs de la CI avaient la même empreinte contract (« le contrat généré diffère du contrat agréé »), parce que le script ci/contract prenait le fichier complet pour un nouveau contrat et remplaçait la base du back end. Le routes déjà décrites sont inchangées et la route repositories du back end est égale au fichier. Décision prise par le coordinateur par délégation du product owner.
   - Décidé par : coordinateur
+- **d11** · 2026-10-22 · Revue du code : passed au tour 1 (run code-reviewer-13600244) : Validé, sans aucun retour. La route GET /api/v1/vaults/{vault}/repositories et le schéma LinkedRepository ajoutés au fichier OpenAPI 3.1 reprennent exactement le fichier de contrat de ftr-005, dont le schéma Problem partagé, et les routes déjà décrites restent inchangées. Les tests sty-033#c1 et c2 couvrent le paramètre, les réponses, le rôle nullable et la validité du fichier ; l'ancien test sty-007#c2 n'impose plus la liste exacte des routes, et c'est le nouveau test sty-033#c2 qui le fait maintenant.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d12** · 2026-10-22 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Trace
 
