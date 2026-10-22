@@ -1,0 +1,101 @@
+---
+id: ftr-007
+type: feature
+title: "Se connecter par un jeton GitHub et brancher l'espace démo sur le poste"
+status: validated
+template_version: 5
+kpis: []
+depends_on: [ftr-005]
+---
+
+# ftr-007 · Se connecter par un jeton GitHub et brancher l'espace démo sur le poste
+
+## Pourquoi
+
+Le product owner d'agf-studio veut tout le branchement d'un espace sur le poste, sauf le SSO de l'entreprise, qui est la partie difficile (`prd#d41`) `[déclaré]` : se connecter avec un jeton GitHub, entrer dans l'espace d'un trigramme « démo », y saisir les jetons GitLab.
+Les product owners et les business analysts de l'équipe d'agf-studio sont concernés : aujourd'hui l'application s'ouvre sans connexion sur l'espace déclaré (`ftr-005`) et aucun écran ne reçoit un jeton GitLab `[observé]`.
+La feature prend à `ftr-001` tout ce qui ne dépend pas du SSO ; l'usage du jeton et du push par les conversations est dans `ftr-008`, qui vient après `ftr-002` ; `ftr-001` garde la connexion par le SSO, que le spike `spk-002` essaie, et l'habilitation par l'annuaire.
+
+## Résultat attendu
+
+Sur son poste, un membre de l'équipe colle son jeton GitHub, entre dans l'espace démo s'il est sur la liste, y saisit les deux jetons GitLab et voit quand ils expirent, sans SSO ni serveur.
+
+Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `kpi-001` `[hypothèse]`.
+
+## Périmètre
+
+**Dans le périmètre**
+
+- La connexion en collant un jeton GitHub fine-grained de son compte, ses refus, la durée et la revérification de la session, et la déconnexion (`cap-acces`, `req-058`).
+- L'entrée dans l'espace du trigramme démo selon la liste de comptes de la configuration du poste, et le refus des autres comptes (`cap-acces`, `req-042`).
+- La saisie des deux jetons GitLab de l'espace démo, le refus d'un jeton du code qui donne un droit d'écriture, et le suivi de leur expiration (`cap-administration`, `req-043`, `req-045`), dans l'écran d'administration (`sc-013`).
+
+**Hors périmètre**
+
+- La connexion par le SSO de l'entreprise et GitHub OAuth : `ftr-001`, `adr-041`, `spk-002`.
+- L'habilitation par l'annuaire de l'entreprise (`prd#d28`) et les espaces d'autres trigrammes que démo : tranche partagée.
+- Le choix des repositories de code liés (`req-044`) : l'espace montre ceux que le vault déclare (`ftr-005`).
+- Le setup guidé (`ftr-004`).
+- Le contrôle d'appartenance à l'organisation : un jeton du compte ne le permet pas, la liste de logins en tient lieu sur le poste, raccourci supposé pour démarrer (`adr-064`) ; il reste à `ftr-001` (`req-041`).
+- Les conversations avec la connexion allumée : jeton Copilot, commits signés, push du vault au « OK » (`req-059`, `ftr-008`).
+- La conversation avec la connexion éteinte : `ftr-002`, inchangée (`adr-065`).
+
+**Contraintes**
+
+- La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-065` et `adr-064` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
+- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par un tmpfs ; il n'est ni stocké, ni renvoyé, ni journalisé (`adr-064`, `adr-046`, `req-032`).
+- Les jetons GitLab sont chiffrés au repos selon `adr-052` (`req-033`) ; connexion allumée, le back end ne démarre pas sans la clé de chiffrement ni la clé du pseudonyme (`adr-065`, `adr-050`).
+- Un seul droit dans l'espace démo : tout compte de la liste peut saisir les jetons GitLab (`prd#d29`).
+- Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
+
+## Évolutions de contrat
+
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| `session` | `session.yaml` | compatible | |
+| `spaces` | `spaces.yaml` | compatible | |
+| `space-gitlab-tokens` | `space-gitlab-tokens.yaml` | compatible | |
+
+## Terminé quand
+
+1. Sur le poste, un jeton fine-grained valide connecte son compte, et le jeton n'est plus affiché ; la déconnexion, l'arrêt du back end, une nouvelle connexion, 8 heures écoulées ou un jeton révoqué ferment la session et ramènent à la connexion ; sans connexion allumée, l'espace s'ouvre comme avant (`req-058#ac1`, `req-058#ac5` à `req-058#ac8`, `req-058#ac10` à `req-058#ac13`).
+2. Un jeton vide, classique ou refusé, et GitHub injoignable ou à sa limite, sont refusés chacun avec son propre message, sans aucun espace affiché (`req-058#ac2`, `req-058#ac3`, `req-058#ac4`, `req-058#ac9`).
+3. Un compte de la liste du trigramme démo, quelle que soit la casse de son login, voit et ouvre l'espace démo ; un compte hors de la liste ou retiré de la liste ne le voit pas, son accès direct est refusé, il lit qu'il faut demander l'accès, et un vault sans espace reste fermé (`req-042#ac1` à `req-042#ac6`).
+4. Dans l'espace démo, deux jetons GitLab valides sont enregistrés sans être réaffichés ; un jeton vide, un jeton du code à portée d'écriture, un jeton du vault en lecture seule ou sur un autre repository, un jeton refusé par GitLab et une saisie concurrente ne sont pas enregistrés (`req-043#ac1` à `req-043#ac7`, `req-043#ac9`).
+5. Chaque jeton montre sa date d'expiration ou « Sans expiration », l'avertissement à 14 jours de l'échéance et l'état expiré ; un jeton qui ne se déchiffre plus avec la clé du poste est à saisir de nouveau, et une inspection du stockage ne trouve aucun jeton en clair (`req-045#ac1` à `req-045#ac5`, `req-043#ac8`, `req-033`, `req-032`).
+
+## Hypothèses
+
+- Le délai d'avertissement avant l'expiration d'un jeton GitLab est de 14 jours, en attendant la réponse à `experience#q28` [hypothèse].
+- La liste des comptes autorisés du trigramme démo est une liste de logins GitHub dans la configuration du poste [hypothèse].
+- Une session dure au plus 8 heures, et le jeton est revérifié après 15 minutes sans contrôle [hypothèse].
+
+## Décisions
+
+- **d1** · 2026-10-22 · La feature prend à ftr-001 la connexion, l'accès à l'espace et les jetons GitLab, sans le SSO de l'entreprise : connexion par un jeton GitHub collé, trigramme démo à liste de comptes, saisie et suivi des deux jetons GitLab. Le SSO est essayé par spk-002 dans ftr-001.
+  - Raison : Choix du product owner le 2026-10-22 (prd#d41) : la saisie des jetons GitLab est simple, le SSO est la partie difficile, et un spike dit s'il faut demander une ouverture à l'équipe de l'entreprise.
+  - Alternatives écartées : prd#d40, connexion seule sans jetons GitLab : écartée par le product owner. Le choix des repositories liés (req-044) : laissé à ftr-001, l'espace montre ceux que le vault déclare (ftr-005).
+  - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-22 · Revue d'architecture de ftr-007 : conforme sous l'exception adr-064 (proposée). Trois contrats nouveaux et compatibles, ajoutés à la section « Contrats » : session, spaces, space-gitlab-tokens ; la connexion ne s'active que par la configuration du poste, ce qui laisse inchangées les routes de ftr-003 et ftr-005 quand elle est éteinte. Les jetons GitLab sont chiffrés avec une clé donnée par une variable d'environnement, versionnée, et le back end ne démarre pas sans elle quand la connexion est active (adr-064, req-033). Le SSO reste à la tranche partagée (adr-041, architecture#q31), essayé par spk-002.
+  - Raison : Le contrôle d'identité et d'appartenance est celui d'adr-041, seul le moyen d'obtenir le jeton change ; la revue cas limites a fixé les codes d'erreur, la durée de session et le contrôle de concurrence dans les contrats.
+  - Alternatives écartées : Rendre la connexion obligatoire sur le poste : écarté, cela casserait l'ouverture directe de ftr-005 et les contrats de ftr-003. Garder les jetons GitLab en clair sur le poste : écarté, req-033 s'applique à toute tranche.
+  - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d3** · 2026-10-22 · Revue cas limites (edge-case-hunter) de ftr-007 et de ses requirements : mince avant correction, correcte après. 18 constats, dont 4 élevés, tous corrigés : req-058 gagne ac7 à ac14 (jeton non autorisé pour le SSO, durée de session de 8 heures, appartenance revérifiée, limite de requêtes de GitHub, jeton vide, nouvelle connexion, session perdue dans un autre onglet, connexion désactivée) ; req-042 gagne ac4 à ac6 (casse du login, liste relue, vault sans espace fermé) ; req-043 gagne ac4 à ac9 (jeton du vault en lecture seule ou sur un autre repository, jeton du code jugé sur ses portées, saisie concurrente, jeton indéchiffrable, jeton vide) ; req-045 gagne ac4 et ac5 (jeton expiré, sans expiration) ; contrats, adr-064, sc-011 et sc-013 suivent.
+  - Raison : Revue faite par un relecteur en contexte neuf ; les corrections restent dans le périmètre de la feature.
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d4** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+- **d5** · 2026-10-22 · ftr-007 revient en draft : la revue de l'exception adr-064 la refuse, et la revue d'architecture ftr-007#d2 avait manqué deux contradictions. adr-053 (accepted) dit du profil local « aucune connexion, aucun jeton GitLab » ; adr-041 et adr-046 font du jeton GitHub la licence Copilot du conteneur de session, ce que le jeton collé ne tranche pas. À régler avant un nouveau validated : une adr qui remplace adr-053, l'usage du jeton pour Copilot, l'endpoint, le type et la portée du jeton, le point de revérification de l'appartenance, et le contrat session (201 sans corps).
+  - Raison : Revue de l'adr-064 (vérification et adversariale) en contexte neuf, verdict « refuser » ; une feature validated ne se change qu'en revenant en draft, et la factory ne doit pas la découper avant.
+  - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d6** · 2026-10-22 · Troisième revue de ftr-007 (porte des adr-064 et adr-065, cas limites de req-058 et req-059), en contexte neuf : les deux adr à accepter après corrections, req-058 correcte, req-059 mince ; corrections faites : canal du jeton par l'entrée standard du conteneur, conteneurs liés à la session qui les lance et arrêtés à sa fermeture, trigramme démo imposé au démarrage, un trigramme par clone, configuration relue et synchronisée à chaque contrôle, « OK » refusé sans jeton du vault utilisable, clés exigées dans les deux réglages, contrôle des secrets avant commit, req-058#ac13 et req-059#ac8 à ac11. Reporté : l'effet d'adr-065 sur les stories de ftr-002 (architecture#q, non bloquante).
+  - Raison : Revue en contexte neuf ; les corrections restent dans le périmètre de la feature et des deux adr.
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d7** · 2026-10-22 · req-059 (conversations et push du vault, connexion allumée) quitte ftr-007 pour ftr-008, qui dépend de ftr-002 et de ftr-007 ; ftr-007 ne dépend plus que de ftr-005.
+  - Raison : Choix du product owner le 2026-10-22 : la factory découpe la connexion, l'espace démo et les jetons GitLab sans attendre ftr-002.
+  - Alternatives écartées : Garder req-059 dans ftr-007 : écarté, toute la feature aurait attendu ftr-002.
+  - Décidé par : product owner d'agf-studio
+- **d8** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio

@@ -1,0 +1,134 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat decision-log
+  version: 0.1.0
+  description: |
+    Contrat `decision-log` de ftr-006 (req-026) : le journal des décisions d'un vault. Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Sources, tri et identité d'une entrée : adr-034. La lecture est provisoire tant qu'agf-method n'expose pas la liste des entrées d'un vault (adr-018, ftr-006).
+paths:
+  /api/v1/vaults/{vault}/decisions:
+    get:
+      operationId: getDecisionLog
+      summary: Le journal des décisions d'un vault
+      parameters:
+        - name: vault
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-033).
+      responses:
+        "200":
+          description: |
+            Toutes les entrées, sans pagination [hypothèse] (ftr-006), de la plus récente à la plus ancienne par la date écrite dans l'entrée (req-026#ac2, adr-034) ; à date égale, par `file` croissant puis `position` décroissante, pour un ordre déterministe ; les entrées sans date viennent en dernier (req-026#ac10). Une entrée illisible ne fait pas échouer la route. Une liste vide veut dire que le vault n'a aucune entrée (req-026#ac4).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Entry"
+        "404":
+          description: Le vault est introuvable (`vault-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: Le dossier existe mais n'est pas un vault (`not-a-vault`, req-028#ac4).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: La lecture du journal échoue ou dépasse le délai (`decision-log-unavailable`, délai de 10 secondes [hypothèse], adr-033) ; le front dit que le journal est indisponible, jamais qu'il est vide (req-026#ac8).
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Entry:
+      type: object
+      required: [origin, originMissing, kind, id, date, text, role, source, file, position]
+      properties:
+        origin:
+          type: string
+          description: Clé de l'artefact dont vient l'entrée (`prd`, `ftr-002`…) ; le front y mène (req-026#ac7).
+        originTitle:
+          type: [string, "null"]
+          description: Titre de l'artefact d'origine ; nul quand il n'existe plus dans le vault.
+        originMissing:
+          type: boolean
+          description: Vrai quand l'artefact d'origine n'existe plus ; le front marque la clé introuvable, sans lien (req-026#ac11).
+        kind:
+          type: string
+          enum: [decision, question]
+        id:
+          type: string
+          description: ID local de l'entrée (`d2`, `q1`) ; il n'identifie pas l'entrée seul (adr-034).
+        date:
+          type: [string, "null"]
+          format: date
+          description: Date écrite dans l'entrée, AAAA-MM-JJ ; le front l'affiche en JJ/MM/AAAA (experience#d7, req-026#ac1) ; nulle quand elle manque ou ne se lit pas, le front affiche « inconnue » (req-026#ac10).
+        text:
+          type: string
+        role:
+          type: [string, "null"]
+          description: Rôle qui a décidé ou posé la question (« Décidé par » ou « Posée par ») ; nul quand il manque, le front affiche « inconnu » (req-026#ac10).
+        state:
+          type: [string, "null"]
+          enum: [open, answered, dropped, moved, null]
+          description: État d'une question (req-026#ac3, req-026#ac6) ; nul pour une décision.
+        historyReason:
+          type: [string, "null"]
+          enum: [answered, dropped, replaced, moved, corrected, kept, null]
+          description: Raison d'historique d'une entrée de product-delivery/history/, les valeurs de agf-method/conventions.md (req-026#ac1, req-026#ac12) ; nulle si et seulement si `source` vaut `artifact` (req-026#ac5).
+        movedTo:
+          type: [string, "null"]
+          description: Référence de la question de destination (`ftr-004#q2`) d'une question `moved`, telle qu'écrite dans « Déplacée vers » (req-026#ac9) ; nulle sinon.
+        replaces:
+          type: [string, "null"]
+          description: Référence de la décision remplacée (`prd#d32`), telle qu'écrite dans « Remplace » (req-026#ac1) ; quand plusieurs lignes portent cet ID, elle désigne la plus récente (req-026#ac12).
+        source:
+          type: string
+          enum: [artifact, history]
+          description: Où l'entrée est lue : encore dans son artefact, ou dans un fichier de product-delivery/history/.
+        file:
+          type: string
+          description: Chemin du fichier lu, relatif au vault ; avec `source`, `historyReason` et `position`, il identifie l'entrée (adr-034).
+        position:
+          type: integer
+          description: Rang de l'entrée dans son fichier.
+        commitDate:
+          type: [string, "null"]
+          format: date
+          description: Date du commit qui a ajouté l'entrée à l'historique, quand elle est connue (adr-034) ; jamais utilisée pour trier.
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

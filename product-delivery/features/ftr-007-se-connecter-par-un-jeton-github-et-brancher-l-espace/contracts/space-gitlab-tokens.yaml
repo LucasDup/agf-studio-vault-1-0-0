@@ -1,0 +1,181 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat space-gitlab-tokens
+  version: 0.1.0
+  description: |
+    Contrat `space-gitlab-tokens` de ftr-007 (req-043, req-045) : les deux jetons GitLab d'un espace, le jeton du vault (lecture et écriture sur le repository du vault) et le jeton du code (portées de lecture seule). Les valeurs entrent, ne ressortent jamais (req-032) et sont chiffrées au repos avec la version de leur clé (req-033). Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Connexion désactivée : 404 `login-disabled` (req-058#ac12).
+paths:
+  /api/v1/spaces/{trigram}/gitlab-tokens:
+    parameters:
+      - name: trigram
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Trigramme de l'espace, ramené en minuscules avant le contrôle d'accès ; un compte hors de sa liste reçoit 403 (`space-forbidden`, req-042#ac2).
+    get:
+      operationId: getSpaceGitlabTokens
+      summary: L'état des deux jetons, sans leur valeur
+      responses:
+        "200":
+          description: Pour chaque jeton, son état et sa date d'expiration (req-045) ; jamais sa valeur (req-043#ac1). L'en-tête `ETag` identifie la version des jetons enregistrés (req-043#ac7).
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tokens"
+        "401":
+          description: Aucune session valide (`session-required`, `session-expired`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "403":
+          description: Le compte n'est pas dans la liste de l'espace (`space-forbidden`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      operationId: putSpaceGitlabTokens
+      summary: Saisir ou remplacer un ou deux jetons
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          schema:
+            type: string
+          description: L'`ETag` lu à l'ouverture de l'écran (req-043#ac7).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              additionalProperties: false
+              properties:
+                vault:
+                  type: string
+                  writeOnly: true
+                  description: Jeton du vault ; les espaces autour sont retirés (req-043#ac9).
+                code:
+                  type: string
+                  writeOnly: true
+                  description: Jeton du code ; les espaces autour sont retirés (req-043#ac9).
+      responses:
+        "200":
+          description: Les jetons sont vérifiés auprès de GitLab puis enregistrés, chiffrés ; la réponse donne leur état, sans leur valeur, et le nouvel `ETag` (req-043#ac1).
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tokens"
+        "400":
+          description: Un jeton vide après le retrait des espaces (`token-empty`, req-043#ac9) ; GitLab n'est pas appelé.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          description: Aucune session valide (`session-required`, `session-expired`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "403":
+          description: Le compte n'est pas dans la liste de l'espace (`space-forbidden`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "412":
+          description: Les jetons ont changé depuis l'`ETag` envoyé (`tokens-changed`, req-043#ac7) ; rien n'est enregistré.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: |
+            Rien n'est enregistré, et le `detail` nomme le jeton : le jeton du code a une portée d'écriture (`code-token-writable`, jugé sur ses portées, sans repository, req-043#ac2, req-043#ac6) ; le jeton du vault ne permet pas l'écriture (`vault-token-readonly`, req-043#ac4) ; il n'ouvre pas le repository du vault déclaré (`token-wrong-repository`, req-043#ac5) ; GitLab refuse un jeton (`gitlab-token-rejected`, avec la raison donnée par GitLab, req-043#ac3).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: GitLab ne répond pas dans le délai (`gitlab-unavailable`, délai de 10 secondes [hypothèse]) ; rien n'est enregistré.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Tokens:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [vault, code]
+          properties:
+            vault:
+              $ref: "#/components/schemas/TokenState"
+            code:
+              $ref: "#/components/schemas/TokenState"
+    TokenState:
+      type: object
+      required: [state, expiresOn, expiringSoon]
+      properties:
+        state:
+          type: string
+          enum: [absent, present, expired, undecryptable]
+          description: "`expired` quand la date d'expiration est passée (req-045#ac4) ; `undecryptable` quand le chiffré ne se déchiffre pas avec la clé du poste, et le front demande une nouvelle saisie (req-043#ac8)."
+        expiresOn:
+          type: [string, "null"]
+          format: date
+          description: Date d'expiration donnée par GitLab, AAAA-MM-JJ ; le front l'affiche en JJ/MM/AAAA (experience#d7) ; nulle pour un jeton sans expiration, que le front affiche « Sans expiration » (req-045#ac5).
+        expiringSoon:
+          type: boolean
+          description: Vrai quand 0 ≤ (expiresOn − aujourd'hui, au fuseau du poste) ≤ 14 jours [hypothèse], en attendant experience#q28 (req-045#ac2, req-045#ac3) ; faux pour un jeton sans expiration.
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058).
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français, jamais la valeur d'un jeton.
+        code:
+          type: string
+        reference:
+          type: string

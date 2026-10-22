@@ -1,0 +1,144 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat artifact-graph
+  version: 0.1.0
+  description: |
+    Contrat `artifact-graph` de ftr-006 (req-022) : le graphe local d'un artefact, lui et ses voisins directs dans les deux sens. Source de agf-studio-back:contracts/openapi.yaml (adr-036, adr-058).
+    Un lien est un champ de lien typé du frontmatter ; une mention d'ID dans le corps n'en est pas un (adr-031, cap-navigation#d1). Les liens se lisent par links.py (adr-018), comme ceux de artifact-links.
+paths:
+  /api/v1/vaults/{vault}/artifacts/{key}/graph:
+    get:
+      operationId: getArtifactGraph
+      summary: Le graphe local d'un artefact
+      parameters:
+        - name: vault
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-033).
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^([a-z]{2,3}-[0-9]{3,}|cap-[a-z0-9-]+|prd|architecture|design|experience|product-glossary)$"
+          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris), ou nom de type d'un document vivant ; validé avant tout processus (adr-033).
+      responses:
+        "200":
+          description: |
+            Le nœud de l'artefact, ses voisins directs et un lien par paire et par sens (req-022#ac1, req-022#ac5). Un artefact sans lien a un seul nœud et aucun lien (req-022#ac3).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Graph"
+        "400":
+          description: La clé n'a pas la forme d'un ID ni d'un nom de type (`invalid-key`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Aucun artefact ne correspond à la clé (`artifact-not-found`), ou le vault est introuvable (`vault-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: Le dossier existe mais n'est pas un vault (`not-a-vault`, req-028#ac4).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: La lecture des liens échoue ou dépasse le délai (`artifact-graph-unavailable`, délai de 10 secondes [hypothèse], adr-033) ; le front dit que les liens sont indisponibles, jamais un graphe à un seul nœud, et garde le corps de la page (req-022#ac6).
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Graph:
+      type: object
+      required: [center, nodes, edges]
+      properties:
+        center:
+          type: string
+          description: Clé de l'artefact dont c'est le graphe local ; son nœud est dans `nodes`.
+        nodes:
+          type: array
+          description: L'artefact et ses voisins directs, chacun une fois ; pas de voisin de voisin (req-022, hors périmètre).
+          items:
+            $ref: "#/components/schemas/Node"
+        edges:
+          type: array
+          description: Un lien par paire et par sens, quel que soit le nombre de champs qui le portent (req-022#ac5) ; deux artefacts qui se citent l'un l'autre ont deux liens opposés (req-022#ac8) ; un lien d'un artefact vers lui-même est omis, `source` diffère toujours de `target` (req-022#ac9).
+          items:
+            $ref: "#/components/schemas/Edge"
+    Node:
+      type: object
+      required: [key, missing]
+      properties:
+        key:
+          type: string
+          description: ID de l'artefact, ou nom de type d'un document vivant.
+        type:
+          type: [string, "null"]
+          description: Type de l'artefact ; nul quand il est absent du vault.
+        title:
+          type: [string, "null"]
+          description: Nul quand l'artefact est absent du vault.
+        status:
+          type: [string, "null"]
+          description: Nul quand l'artefact est absent du vault.
+        family:
+          type: [string, "null"]
+          description: Famille de la pastille (adr-035) ; nulle quand le statut est absent ou inconnu.
+        missing:
+          type: boolean
+          description: Vrai quand l'ID est absent du vault ; le front marque le nœud introuvable et ne quitte pas la page quand on le choisit (req-022#ac4, req-022#ac10).
+    Edge:
+      type: object
+      required: [source, target, fields]
+      properties:
+        source:
+          type: string
+          description: Clé de l'artefact qui porte le champ de lien.
+        target:
+          type: string
+          description: Clé de l'artefact au bout du lien ; le trait va de `source` vers `target` (req-022#ac1).
+        fields:
+          type: array
+          minItems: 1
+          description: Les champs de lien qui portent ce lien, un ou plusieurs (req-022#ac5).
+          items:
+            type: string
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

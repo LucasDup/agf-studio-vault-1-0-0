@@ -97,6 +97,26 @@ Origine : prd · replaced
   - Remplace : prd#d11
   - Décidé par : product owner d'agf-studio
 
+Origine : prd · replaced
+- **d32** · 2026-10-20 · Le produit se livre en deux tranches : d'abord la tranche locale, un seul espace (celui d'agf-studio, prd#d16) sur le poste, sans connexion, l'équipe pour utilisateurs, où l'on lit le vault et où l'on fait écrire le super agent avec relecture et « OK » ; puis la tranche partagée sur serveur : connexion GitHub et habilitation, administration des jetons GitLab, chiffrement, mesure d'usage complète, journal des décisions, graphes, setup guidé, invitations. Les décisions prd#d21, prd#d25, prd#d28 à prd#d31 et les capabilities restent ; chacune dit à quelle tranche elle appartient.
+  - Raison : Revue du MVP par le coordinateur, acceptée par le product owner d'agf-studio [déclaré] (2026-10-20) : le premier utilisateur de kpi-001 est l'équipe sur son propre vault, et la délégation GitLab par utilisateur attend déjà que l'outil s'ouvre au-delà du premier cercle (prd#d30) ; la connexion, l'habilitation et l'hébergement ne sont donc pas sur le chemin du premier utilisateur.
+  - Alternatives écartées : Livrer la plateforme d'un bloc, connexion et serveur compris : écarté, trop long avant un premier utilisateur et dépendant d'équipes externes (sécurité, ABD, AWS).
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d39** · 2026-10-22 · Le produit se livre en deux tranches : d'abord la tranche locale, un seul espace (celui d'agf-studio, prd#d16) sur le poste, sans connexion, l'équipe pour utilisateurs, où l'on lit le vault, y compris le graphe local à côté d'un artefact (req-022) et le journal des décisions (req-026), et où l'on fait écrire le super agent avec relecture et « OK » ; puis la tranche partagée sur serveur : connexion GitHub et habilitation, administration des jetons GitLab, chiffrement, mesure d'usage complète, graphe global, setup guidé, invitations. Les décisions prd#d21, prd#d25, prd#d28 à prd#d31 et les capabilities restent ; chacune dit à quelle tranche elle appartient.
+  - Raison : Le graphe local et le journal des décisions ne font que lire le vault : ils ne demandent ni connexion ni serveur et prolongent les liens et l'historique que ftr-003 a construits ; la factory a besoin de travail prêt pendant que la tranche partagée attend ses décisions, et la capability sera améliorée ensuite [déclaré] (product owner d'agf-studio, 2026-10-22).
+  - Alternatives écartées : Les garder dans la tranche partagée : écarté, rien de technique ne les retient et la tranche locale n'aurait plus rien à découper après ftr-002 et ftr-005. Avancer aussi le graphe global (req-023) : écarté pour l'instant, le product owner commence par le graphe local.
+  - Remplace : prd#d32
+  - Décidé par : product owner d'agf-studio
+
+Origine : prd · replaced
+- **d40** · 2026-10-22 · Le produit se livre en deux tranches : d'abord la tranche locale, sur le poste, l'équipe pour utilisateurs, où l'on lit le vault, y compris le graphe local à côté d'un artefact (req-022) et le journal des décisions (req-026), où l'on fait écrire le super agent avec relecture et « OK », et où l'on peut se connecter par un jeton GitHub personnel pour entrer dans l'espace d'un trigramme « démo » dont la configuration du poste donne la liste des comptes autorisés ; puis la tranche partagée sur serveur : connexion GitHub par le SSO de l'entreprise et habilitation par l'annuaire (prd#d28), administration des jetons GitLab, chiffrement, mesure d'usage complète, graphe global, setup guidé, invitations. Les décisions prd#d21, prd#d25, prd#d28 à prd#d31 et les capabilities restent ; chacune dit à quelle tranche elle appartient.
+  - Raison : Le product owner veut une connexion légère sur le poste, avec un jeton GitHub et un trigramme de démonstration, avant la tranche partagée [déclaré] (product owner d'agf-studio, 2026-10-22). La liste de comptes de la configuration tient lieu d'habilitation pour le seul trigramme démo ; prd#d28 reste la règle de la tranche partagée.
+  - Alternatives écartées : Attendre ftr-001 et la tranche partagée : écarté, la connexion se montre et s'essaie dès maintenant. La connexion GitHub OAuth d'adr-041 sur le poste : écartée, le jeton collé suffit à une démonstration sans application OAuth à enregistrer.
+  - Remplace : prd#d39
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : prd · corrected

@@ -1,0 +1,88 @@
+---
+id: ftr-006
+type: feature
+title: "Voir le graphe local d'un artefact et le journal des décisions"
+status: validated
+template_version: 5
+kpis: []
+depends_on: [ftr-003]
+---
+
+# ftr-006 · Voir le graphe local d'un artefact et le journal des décisions
+
+## Pourquoi
+
+Le product owner d'agf-studio a avancé le graphe local et le journal des décisions dans la tranche locale le 2026-10-22 (`prd#d39`) `[déclaré]` : les deux ne font que lire le vault, sans connexion ni serveur, et la factory a besoin de travail prêt pendant que la tranche partagée attend ses décisions.
+Les product owners et les business analysts de l'équipe d'agf-studio sont concernés : ils lisent aujourd'hui les liens d'un artefact en deux listes (`ftr-003`) et ne retrouvent une décision remplacée qu'en ouvrant les fichiers de `product-delivery/history/` à la main `[observé]` (`jrn-008`).
+La feature prolonge ce que `ftr-003` a construit (page d'un artefact, liens sortants et entrants, historique), d'où sa dépendance.
+
+## Résultat attendu
+
+Un product owner qui lit un artefact voit d'un coup d'œil à quoi il est relié et y passe en un geste, et il retrouve dans un seul écran pourquoi le produit a pris chacune de ses décisions, y compris celles qui ont été remplacées.
+
+Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi-001`, qui compte les utilisateurs actifs avec un agent `[hypothèse]`.
+
+## Périmètre
+
+**Dans le périmètre**
+
+- Le graphe local à côté de la page d'un artefact, dans le panneau latéral (`sc-005`) : l'artefact, ses voisins directs dans les deux sens, l'accès à un voisin (`cap-navigation`, `req-022`).
+- Le journal des décisions de l'espace (`sc-007`), ouvert depuis la navigation : les décisions et les questions encore dans les artefacts et celles de l'historique, de la plus récente à la plus ancienne, et l'accès à l'artefact d'origine d'une entrée (`cap-historique`, `req-026`).
+
+**Hors périmètre**
+
+- Le graphe global de tous les artefacts (`req-023`, `sc-008`) : il reste dans la tranche partagée (`prd#d39`).
+- Le graphe du code relié à celui de la connaissance (`opp-024`).
+- Les voisins des voisins dans le graphe local (`req-022`, hors périmètre).
+- Le filtre et la recherche dans le journal des décisions : le journal liste toutes les entrées `[hypothèse]`.
+- Écrire, corriger ou répondre à une décision ou à une question depuis le journal : il se lit seulement ; écrire reste aux agents (`ftr-002`).
+
+**Contraintes**
+
+- Le vault se lit par les scripts d'agf-method (`prd#d5`, `adr-018`) : les liens par `links.py`, une entrée par `links.py resolve`. Aucun script ne liste encore toutes les entrées d'un vault : la lecture du journal qui s'en passe est provisoire au sens d'`adr-018`, nommée telle dans le code, et la lacune est remontée à agf-method (`req-026`, hors périmètre ; `adr-034`).
+- Une date s'affiche en JJ/MM/AAAA, comme partout dans l'interface (`experience#d7`).
+- Accessibilité : `req-038` ; le graphe local se parcourt au clavier, et les listes de liens de `sc-005` en restent l'équivalent texte.
+
+## Évolutions de contrat
+
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| `artifact-graph` | `artifact-graph.yaml` | compatible | |
+| `decision-log` | `decision-log.yaml` | compatible | |
+
+## Terminé quand
+
+1. Sur la page d'un artefact relié dans les deux sens, le graphe local montre l'artefact et ses voisins directs, chaque trait dans le sens du lien, un seul trait par paire et par sens, deux traits opposés quand deux artefacts se citent, et choisir un voisin à la souris ou au clavier ouvre sa page (`req-022#ac1`, `req-022#ac2`, `req-022#ac5`, `req-022#ac7`, `req-022#ac8`).
+2. Un artefact sans lien montre un seul point, un lien vers soi-même n'ajoute rien, un lien vers un ID absent du vault montre un point « introuvable » qui ne quitte pas la page, et une lecture des liens qui échoue est dite indisponible au lieu d'un graphe à un seul point (`req-022#ac3`, `req-022#ac4`, `req-022#ac6`, `req-022#ac9`, `req-022#ac10`).
+3. Le journal des décisions du vault d'agf-studio liste ses entrées de la plus récente à la plus ancienne, dates en JJ/MM/AAAA ; la ligne de `prd#d39`, encore dans le PRD, dit qu'elle remplace `prd#d32`, et la ligne de `prd#d32` montre la raison `replaced` (`req-026#ac1`, `req-026#ac2`, `req-026#ac5`, `req-026#ac12`).
+4. Une question `answered`, `dropped` ou `moved` montre son état, une question `moved` sa destination ; une entrée sans date ou sans rôle s'affiche « inconnue » en fin de liste ; un vault sans entrée dit que le journal est vide, et une lecture qui échoue est dite indisponible, jamais vide (`req-026#ac3`, `req-026#ac4`, `req-026#ac6`, `req-026#ac8`, `req-026#ac9`, `req-026#ac10`).
+5. Depuis une entrée du journal, choisir son artefact d'origine ouvre sa page, et une origine qui n'existe plus est marquée introuvable, sans lien (`req-026#ac7`, `req-026#ac11`).
+
+## Hypothèses
+
+- Le graphe local montre tous les voisins directs, sans plafond, même pour un artefact très relié comme le PRD [hypothèse].
+- Le journal des décisions montre toutes les entrées du vault en une liste, sans pagination ni filtre [hypothèse].
+
+## Décisions
+
+- **d1** · 2026-10-22 · Revue d’architecture de ftr-006 : conforme. Les contrats artifact-graph et decision-log sont des routes nouvelles, compatibles, aux noms et emplacements de la section « Contrats » de l’architecture ; la lecture des liens passe par links.py (adr-018, adr-031), le journal suit adr-034, les erreurs le schéma Problem (adr-058) et les délais adr-033. La lecture du journal est provisoire au sens d’adr-018, nommée telle dans le code. architecture#q21 (bibliothèque de graphe) ne bloque pas le découpage : la story du graphe local la tranche, ou un spike si le découpage le juge utile.
+  - Raison : Le graphe local réutilise la lecture des liens de ftr-003 ; le lien d’un graphe porte la liste de ses champs (req-022#ac5), ce qui précise « champ » de la section « Contrats » sans la contredire ; aucun script d’agf-method ne liste les entrées d’un vault, la lacune est à remonter à agf-method (req-026, hors périmètre).
+  - Alternatives écartées : Rendre l’indisponibilité du graphe par une réponse 200, comme artifact-links : écarté, la page garde son corps puisque le graphe est une route à part, et la règle commune des routes de lecture (503 avec Retry-After) suffit. Paginer le journal : reporté, la tranche locale n’a qu’un vault [hypothèse].
+  - Décidé par : Architect (agf-architecture, séance du product owner d’agf-studio)
+- **d2** · 2026-10-22 · La feature groupe le graphe local (req-022) et le journal des décisions (req-026), et seulement eux.
+  - Raison : Choix du product owner le 2026-10-22 (prd#d39) : commencer par le graphe local, puis améliorer la capability ; le journal suit dans la même feature.
+  - Alternatives écartées : Ajouter le graphe global (req-023) : écarté, il reste dans la tranche partagée. Le graphe du code (opp-024) : reporté.
+  - Décidé par : product owner d'agf-studio
+- **d3** · 2026-10-22 · Revue cas limites (edge-case-hunter) de ftr-006, req-022 et req-026 : mince avant correction, correcte après. 12 constats, dont 2 élevés, tous corrigés sauf un reporté : req-022 gagne ac8 (citation réciproque), ac9 (lien vers soi-même) et ac10 (point introuvable choisi) ; req-026 gagne ac9 (destination d’une question moved), ac10 (entrée sans date ou sans rôle), ac11 (origine disparue) et ac12 (même ID sur plusieurs lignes), et ac5 passe en JJ/MM/AAAA ; le contrat decision-log reprend toutes les raisons d’historique de la méthode, ajoute movedTo et originMissing et départage les dates égales ; le contrat artifact-graph accepte les clés d’écran et de capability (sc-005, cap-navigation) ; « Terminé quand » 1 à 5 suivent. Reporté : la page d’un écran ou d’une capability, que le contrat artifact de ftr-003 refuse (ftr-006#q1).
+  - Raison : Revue faite par un relecteur en contexte neuf ; les corrections restent dans le périmètre de la feature.
+  - Décidé par : PM (agf-feature, séance du product owner d’agf-studio)
+- **d4** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+
+## Questions ouvertes
+
+- **q1** · 2026-10-22 · open · Le contrat artifact de ftr-003 n’accepte pas les clés d’écran (sc-005) ni de capability (cap-navigation) : choisir un tel point du graphe local (req-022#ac2) mènerait à une erreur 400. Faut-il élargir ce motif dans ftr-006 (ligne de contrat artifact, compatible) ou ouvrir un bug sur ftr-003 ?
+  - Posée par : revue cas limites (agf-review)
+  - Responsable : Architect
+  - Bloquante : non

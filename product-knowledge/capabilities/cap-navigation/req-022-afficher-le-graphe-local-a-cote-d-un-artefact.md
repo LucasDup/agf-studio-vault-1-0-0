@@ -8,7 +8,8 @@ kind: functional
 provenance: null
 opportunities:
   - opp-014
-features: []
+features:
+  - ftr-006
 replaces: null
 adrs: []
 ---
@@ -18,6 +19,7 @@ adrs: []
 ## Requirement
 
 Quand le système affiche la page d'un artefact, il doit afficher à côté de lui un graphe local qui relie l'artefact aux artefacts auxquels il est relié, dans les deux sens.
+Si la lecture des liens échoue, alors le système doit dire que les liens sont indisponibles, sans montrer un graphe à un seul point.
 
 ## Critères d'acceptation
 
@@ -61,6 +63,50 @@ Et un trait relie A à ce point
 Étant donné un artefact A qui cite un artefact B dans deux champs de lien différents
 Quand la page de A s'affiche
 Alors un seul trait relie A à B
+```
+
+### ac6 · Des liens indisponibles
+
+```gherkin
+Étant donné un artefact A dont la lecture des liens échoue ou dépasse le délai
+Quand la page de A s'affiche
+Alors le graphe local dit que les liens sont indisponibles
+Mais il ne montre pas un graphe réduit au seul point A
+Et le corps de la page de A reste affiché
+```
+
+### ac7 · Aller à un voisin au clavier
+
+```gherkin
+Étant donné le graphe local de la page de A, qui relie A à B
+Quand l'utilisateur atteint le point B au clavier et le choisit
+Alors la page de B s'affiche
+```
+
+### ac8 · Deux artefacts qui se citent l'un l'autre
+
+```gherkin
+Étant donné un artefact A qui cite un artefact B, et B qui cite A
+Quand la page de A s'affiche
+Alors le graphe local contient deux points, A et B
+Et un trait va de A à B et un autre de B à A
+```
+
+### ac9 · Un artefact qui se cite lui-même
+
+```gherkin
+Étant donné un artefact A dont un champ de lien contient son propre ID
+Quand la page de A s'affiche
+Alors ce lien n'ajoute ni point ni trait au graphe local
+```
+
+### ac10 · Choisir un point introuvable
+
+```gherkin
+Étant donné le graphe local de la page de A, avec un point « ftr-901 » marqué introuvable
+Quand l'utilisateur choisit ce point
+Alors la page de A reste affichée
+Et le système dit que l'artefact ftr-901 est introuvable dans le vault
 ```
 
 ## Hors périmètre

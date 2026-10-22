@@ -2,7 +2,7 @@
 id: adr-053
 type: adr
 title: "Deux profils d'un même back end : local sans connexion, un espace déclaré dans la configuration, l'utilisateur du poste ; partagé avec la connexion GitHub et les espaces de MongoDB"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

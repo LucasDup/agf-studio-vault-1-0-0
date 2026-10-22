@@ -88,6 +88,9 @@ Une ligne par route, nommée court ; la route et les requirements qu'elle sert s
 | `conversation-stream` | API (SSE) | back end | `agf-studio-back:contracts/openapi.yaml` |
 | `conversation-review` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | `runs` | API | back end | à écrire par la feature qui le porte (`adr-058`) |
+| `session` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `spaces` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `space-gitlab-tokens` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
 
 - `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` (`req-028#ac3`) ou `422` (`req-028#ac4`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche et rôle du repository, lu dans la section « Repositories » de cette architecture, `null` quand elle ne le décrit pas (`req-027`) ; quand l'architecture n'a pas de section « Repositories » ou ne se lit pas, chaque repository est renvoyé avec `role: null` et la réponse dit que la section manque `[hypothèse]` (`ftr-005#q6`).
@@ -99,6 +102,7 @@ Une ligne par route, nommée court ; la route et les requirements qu'elle sert s
 - `decision-log` : `GET …/vaults/{vault}/decisions`, des entrées (artefact d'origine, genre, ID, date, état ou raison, texte, rôle, décision remplacée ; `req-026`). `refresh` : `POST …/vaults/{vault}/refresh` (`architecture#q22`).
 - `conversations` : `GET`, `POST …/spaces/{trigramme}/conversations`, `GET`, `PATCH …/conversations/{id}` (abandon et reprise, `ftr-002#d11`), `POST …/conversations/{id}/messages`, `POST …/conversations/{id}/interruptions` ; une conversation porte son espace, l'artefact de départ, son état et la fin de sa rétention (`req-048`, `req-051`, `req-053`). `conversation-stream` : `GET …/conversations/{id}/stream`, les événements de la session en `text/event-stream`, la cause d'un échec de session typée (`adr-055`, `req-056`). `conversation-review` : `GET …/conversations/{id}/review`, les changements proposés en segments par artefact touché, à une révision ; `POST …/conversations/{id}/merges`, « OK » sur la révision relue, asynchrone, puis `GET …/merges/{mergeId}`, qui dit ce qui bloque ; une résolution de conflit par l'agent demande un nouveau « OK » (`req-049`, `req-050`, `adr-049`, `ftr-002#d10`). Aucun verbe dans les chemins, `202` et `Location` pour un traitement asynchrone `[document]` (`ck:2-architecture#2-3-conception-d-api-rest@a02aa42`). Les contrats des espaces, de la connexion, des jetons et de la progression restent à écrire (`architecture#q33`).
 - `runs` `[hypothèse]` (`adr-062`) : lancer un run de la factory pour une feature d'un espace (`POST` sur la ressource `runs` de l'espace), lire l'état d'un run (`GET` d'un run) et lister les runs d'un espace (`GET` de la collection) ; la demande porte l'espace, la feature, le profil et le budget, l'identité de l'utilisateur est celle de la session ; aucun détail de route avant la feature qui le porte, à écrire dans son dossier `contracts/` (`adr-058`, `architecture#q35`).
+- `session` : `POST`, `GET`, `DELETE /api/v1/session`, la connexion sur le poste par un jeton GitHub fine-grained du compte, collé (`adr-064`, `adr-065`, `req-058`) ; quand la configuration l'active `[hypothèse]`, toute route sous `/api/v1/vaults` et `/api/v1/spaces` répond `401` (`session-required`) sans session et `403` (`space-forbidden`) hors de la liste de l'espace (`req-042`). `spaces` : `GET /api/v1/spaces`, les espaces du compte connecté (`req-042`, `prd#d41`). `space-gitlab-tokens` : `GET`, `PUT …/spaces/{trigramme}/gitlab-tokens`, l'état des deux jetons GitLab sans leur valeur et leur saisie (`req-043`, `req-045`, `req-033`).
 - Le back end appelle `check.py` avant chaque fusion (`adr-049`) ; il n'appelle ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py`, qui ne servent pas la lecture ; `adr-018` reste.
 
 ## Pile technique
@@ -290,9 +294,22 @@ Un emplacement lu dans le code est `[observé]` ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q37** · 2026-10-22 · open · adr-065 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-053. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?
+  - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
+  - Responsable : Architect
+  - Bloquante : non
 
 ## Décisions
 
 - **d3** · 2026-10-21 · Les trois repositories d'agf-studio gardent le rôle (`kind`) que la migration a lu : agf-studio-back est « back end », agf-studio-front est « front end », agf-studio-acceptance est `acceptance`. Les trois commentaires [hypothèse] de la migration sont retirés.
   - Raison : `kind` est du texte libre, et `acceptance` est la seule valeur que les scripts lisent : la migration l'a tirée du nom du repository agf-studio-acceptance, qui est bien le repository des tests d'acceptation `[observé]` (nom et contenu du fichier du repository). « back end » et « front end » reprennent le rôle déjà écrit dans l'architecture `[observé]`. Confirmation par le coordinateur, délégué du product owner.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d4** · 2026-10-22 · Porte du relecteur sur adr-064 et adr-065 : acceptées après corrections. Trois revues en contexte neuf (vérification et adversariale) ; la première a refusé adr-064 (contradiction avec adr-053, jeton Copilot), la deuxième a refusé un jeton unique de l'organisation, la troisième a demandé le canal par l'entrée standard, le cycle de vie des conteneurs, le trigramme démo imposé, un trigramme par clone, « OK » refusé sans jeton du vault et le contrôle des secrets ; toutes les corrections sont faites (ftr-007#d5, ftr-007#d6).
+  - Raison : Les règles sont vérifiables par un relecteur ; les faits GitHub viennent de la documentation de GitHub ; l'effet sur ftr-002 est la question architecture#q37.
+  - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d5** · 2026-10-22 · Passage de adr-065 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+- **d6** · 2026-10-22 · Passage de adr-064 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio

@@ -9,6 +9,7 @@ provenance: null
 opportunities: []
 features:
   - ftr-001
+  - ftr-007
 replaces: null
 adrs:
   - adr-052
@@ -27,7 +28,7 @@ Le système doit montrer aux membres de l'espace la date d'expiration de chaque 
 ```gherkin
 Étant donné l'espace « ABC » dont le jeton du vault expire le 2027-03-01
 Quand un membre de l'espace consulte les connexions GitLab de l'espace
-Alors la date d'expiration « 2027-03-01 » est affichée pour le jeton du vault
+Alors la date d'expiration « 01/03/2027 » est affichée pour le jeton du vault
 ```
 
 ### ac2 · Un jeton proche de l'échéance déclenche l'avertissement
@@ -45,6 +46,24 @@ Et l'avertissement donne un accès direct au remplacement du jeton du code
 Étant donné l'espace « ABC » dont aucun jeton n'entre dans le délai d'avertissement
 Quand un membre de l'espace ouvre l'espace « ABC »
 Alors aucun avertissement d'expiration n'est affiché
+```
+
+### ac4 · Un jeton expiré
+
+```gherkin
+Étant donné l'espace « ABC » dont le jeton du vault a expiré hier
+Quand un membre de l'espace ouvre l'espace « ABC »
+Alors il est prévenu que le jeton du vault a expiré, avec sa date d'expiration
+Et l'avertissement donne un accès direct au remplacement du jeton du vault
+```
+
+### ac5 · Un jeton sans date d'expiration
+
+```gherkin
+Étant donné l'espace « ABC » dont le jeton du code n'a pas de date d'expiration
+Quand un membre de l'espace consulte les connexions GitLab de l'espace
+Alors « Sans expiration » est affiché pour le jeton du code
+Et aucun avertissement n'est affiché pour ce jeton
 ```
 
 ## Hors périmètre
