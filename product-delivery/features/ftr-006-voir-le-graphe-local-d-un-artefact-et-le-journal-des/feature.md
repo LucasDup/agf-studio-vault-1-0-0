@@ -80,7 +80,7 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
   - Alternatives écartées : Ajouter le graphe global (req-023) : écarté, il reste dans la tranche partagée. Le graphe du code (opp-024) : reporté.
   - Remplace : ftr-006#d2
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d6** · 2026-10-22 · Découpage de ftr-006 en 7 stories : 2 stories de contrat (sty-058 artifact-graph, sty-059 decision-log), puis 5 stories de comportement. Tracer bullet : sty-060 (route du graphe local du back end) avec sty-061 (affichage dans le front). Séquence : sty-060 et sty-061 en parallèle (back et front), puis sty-062, sty-063 (journal, back) et sty-064 (écran du journal, front) ; sty-063 suit sty-062 (même zone). Aucun spike : la bibliothèque de graphe (architecture#q21) est tranchée dans sty-061, critère c2. Portée différée : graphe global, graphe du code, voisins des voisins, filtre du journal, écriture depuis le journal, comme dans la feature. Les repositories de rôle et de dépôt sont déduits de la feature et des repositories déclarés [hypothèse].
   - Raison : Une tranche par repository et par route ou écran permet de travailler en parallèle sans collision ; les stories de contrat passent avant, comme la règle du découpage le demande ; le journal est scindé car plus de 8 critères dépassent une session.
@@ -91,6 +91,12 @@ _1 décision remplacée, voir l'historique._
 - **d8** · 2026-10-22 · The breakdown workflow has cut the feature's stories.
   - Raison : Les stories sty-058 à sty-064 existent, les deux stories de contrat passent avant, et la couverture de req-022 et req-026 est complète (transition.py, ligne script réussie).
   - Décidé par : reviewer
+- **d10** · 2026-10-22 · Acceptation de ftr-006 pour le build. Verdict global : excellent — la feature tient (pourquoi, résultat, périmètre avec exclusions, 5 contrôles « terminé quand » qui citent req-022 et req-026, deux évolutions de contrat compatibles), la couverture des critères par sty-058 à sty-064 passe (transition.py) et les décisions d6 à d8 enregistrées depuis validated sont revues ici. Dimensions : structure solide ; pourquoi et résultat correcte ; périmètre correcte ; contrats correcte ; terminé quand correcte ; découpage correcte. Constats : moyenne, ftr-006#q1 reste ouverte : choisir un voisin écran (sc-) ou capability (cap-) du graphe local mènerait à une erreur du contrat artifact de ftr-003, ce qui laisse « Terminé quand » 1 (req-022#ac2) sans issue pour ces points ; correction : l'architecte tranche q1 (ligne de contrat artifact compatible ou bug sur ftr-003) avant que sty-061 soit faite. Moyenne, sty-058#q1 et sty-061#q1 gardent une hypothèse comme question ouverte et leur verdict de revue est faible (sty-058#d1, sty-061#d1) : ces deux stories restent draft tant que l'analyste n'a pas fermé q1 par une décision [hypothèse] ; la story de contrat sty-058 passant avant, sty-060 et sty-061 en dépendent. Moyenne, aucun critère de sty-064 ne vérifie l'entrée de navigation qui ouvre le journal (sc-007). Faible, sc-007#st5 dit « inconnu » là où req-026#ac10 dit « inconnue ». Faible, la décision d1 cite adr-033, remplacé par adr-043 (check.py) ; le constat de ftr-006#d7 sur adr-043 dans les contrats et les stories est écarté : adr-043 est l'ADR en vigueur. Aucun constat ne touche le périmètre ni le résultat de la feature : ils se corrigent story par story, et la règle des stories garde draft celles qui ne passent pas.
+  - Raison : Remplace ftr-006#d9, dont un constat moyen reprenait à tort la référence adr-033 alors qu'adr-043 la remplace. Lecture de la feature, de ses contrats, des stories sty-058 à sty-064 et de leurs verdicts de revue, des décisions d6 à d8, de la checklist et de transition.py (couverture réussie).
+  - Remplace : ftr-006#d9
+  - Décidé par : product
+  - Verdict : acceptée
+  - Tests d'acceptation : agf-studio-acceptance@a63a78aca27203dfe268576332258348387651e3
 
 ## Questions ouvertes
 
