@@ -11,8 +11,9 @@ An operation whose postcondition already holds does nothing, so a second run cha
 The engine holds no judgement: it never decides what a value means.
 A value it cannot map is written as read and the line is tagged `[hypothèse]`, the origin tag of the conventions.
 
-The kinds: `replace-line`, `mkdir`, `move`, `add-frontmatter`, `split-blocks`, `split-rows`, `narrow-table`,
-`cut-section` and `rewrite-citations` (the parameters of each are in `OPS` and in `migrations/0.8.0.toml`).
+The kinds: `replace-line`, `mkdir`, `move`, `add-frontmatter`, `set-frontmatter-value`, `list-files`, `split-blocks`,
+`split-rows`, `narrow-table`, `cut-section`, `rewrite-citations` and `history-origin` (the parameters of each are in
+`OPS`, in `migrations/0.8.0.toml` and in `migrations/0.9.1.toml`).
 `setup.py` calls it: the plan shows each operation as it would run on a copy of the vault (`simulate`), `--apply` runs
 them on the vault itself, and the manifest, which holds the installed version, is copied last.
 """
@@ -70,6 +71,9 @@ class Context:
     mover: Callable[[str, str], None] | None = None  # `git mv` aware move, given vault-relative paths
     screens: dict[int, str] = field(default_factory=dict)  # old number -> `sc-nnn`
     states: dict[str, str] = field(default_factory=dict)  # old `st4` -> `sc-006#st1`
+    # the package being installed, where `value = "template"` reads a type's current version
+    package: Path | None = None
+    template_versions: dict[str, int] | None = None  # read from the package at the first use
 
 
 # --- Files ---------------------------------------------------------------------------------------------------------
@@ -245,27 +249,92 @@ def op_move(ctx: Context, spec: dict[str, Any]) -> OpResult:
     return result
 
 
-def op_add_frontmatter(ctx: Context, spec: dict[str, Any]) -> OpResult:
-    """`key: value` is in the frontmatter; a number already there is raised, never lowered."""
-    result = OpResult("add-frontmatter", spec["file"])
-    path = ctx.root / spec["file"]
-    text = read(path)
-    if text is None or not text.startswith("---\n"):
-        return result
-    key, value = spec["key"], spec["value"]
-    front, body = vl.split_frontmatter(text)
-    lines = (front or "").split("\n")
-    wanted = f"{key}: {value}"
-    for i, line in enumerate(lines):
-        if re.match(rf"^{re.escape(key)}:", line):
-            current = line.partition(":")[2].strip()
-            if current == str(value) or (isinstance(value, int) and current.isdigit() and int(current) > value):
-                return result
-            lines[i] = wanted
-            break
+def targets(ctx: Context, spec: dict[str, Any]) -> list[str]:
+    """The vault-relative paths an operation reads: its `file`, or every artefact file matching its `glob`, kept when
+    the frontmatter `type` is `when-type` (if given)."""
+    if "file" in spec:
+        found = [spec["file"]]
+    elif "glob" in spec:
+        artefacts = set(vl.artefact_files(ctx.root))
+        found = [rel(ctx, p) for p in sorted(ctx.root.glob(spec["glob"])) if p in artefacts]
     else:
-        lines.append(wanted)
-    write(ctx, path, f"---\n{chr(10).join(lines)}\n---\n{body}", result, created=False)
+        raise MigrationError(f"{spec['kind']}: the parameter 'file' or 'glob' is missing")
+    wanted = spec.get("when-type")
+    if wanted is None:
+        return found
+    return [path for path in found if front_value(read(ctx.root / path) or "", "type") == wanted]
+
+
+def current_template(ctx: Context, kind: str | None) -> int | None:
+    """The `template_version` the package gives the artefact type, None when it ships no such type."""
+    if ctx.package is None:
+        raise MigrationError('value "template" needs the package: the operation was run without it')
+    if ctx.template_versions is None:
+        ctx.template_versions = {
+            name: version
+            for name, artefact in vl.load_types(ctx.package).items()
+            if isinstance(version := artefact.definition.get("template_version"), int)
+        }
+    return ctx.template_versions.get(kind or "")
+
+
+def op_add_frontmatter(ctx: Context, spec: dict[str, Any]) -> OpResult:
+    """`key: value` is in the frontmatter of the `file`, or of every file of the `glob` (of the type `when-type`).
+
+    A number already there is raised, never lowered; `value = "template"` is the package's current template version of
+    the file's type. Any other value is written only when the key is absent, so a list already there is never cut."""
+    result = OpResult("add-frontmatter", spec.get("file") or spec.get("glob", ""))
+    key = spec["key"]
+    for relative in targets(ctx, spec):
+        path = ctx.root / relative
+        text = read(path)
+        if text is None or not text.startswith("---\n"):
+            continue
+        front, body = vl.split_frontmatter(text)
+        value = spec["value"]
+        if value == "template":
+            value = current_template(ctx, front_value(text, "type"))
+            if value is None:
+                continue
+        lines = (front or "").split("\n")
+        wanted = f"{key}: {value}"
+        for i, line in enumerate(lines):
+            if re.match(rf"^{re.escape(key)}:", line):
+                current = line.partition(":")[2].strip()
+                if current == str(value) or not isinstance(value, int):
+                    break
+                if current.isdigit() and int(current) > value:
+                    break
+                lines[i] = wanted
+                write(ctx, path, f"---\n{chr(10).join(lines)}\n---\n{body}", result, created=False)
+                break
+        else:
+            lines.append(wanted)
+            write(ctx, path, f"---\n{chr(10).join(lines)}\n---\n{body}", result, created=False)
+    return result
+
+
+def op_set_frontmatter_value(ctx: Context, spec: dict[str, Any]) -> OpResult:
+    """`key: from` becomes `key: to` in the frontmatter of every file of the `glob` (of the type `when-type`)."""
+    result = OpResult("set-frontmatter-value", spec["glob"])
+    key, old, new = spec["key"], spec["from"], spec["to"]
+    for relative in targets(ctx, spec):
+        path = ctx.root / relative
+        text = read(path)
+        if text is None or front_value(text, key) != old:
+            continue
+        front, body = vl.split_frontmatter(text)
+        lines = [
+            f"{key}: {new}" if re.match(rf"^{re.escape(key)}:", line) else line for line in (front or "").split("\n")
+        ]
+        write(ctx, path, f"---\n{chr(10).join(lines)}\n---\n{body}", result, created=False)
+    return result
+
+
+def op_list_files(ctx: Context, spec: dict[str, Any]) -> OpResult:
+    """Changes nothing: one note per file of the `glob` (of the type `when-type`), « <path> : <note> », for the user to read."""
+    result = OpResult("list-files", spec["glob"])
+    result.notes.extend(f"{path} : {spec['note']}" for path in targets(ctx, spec))
     return result
 
 
@@ -752,6 +821,8 @@ OPS: dict[str, Callable[[Context, dict[str, Any]], OpResult]] = {
     "mkdir": op_mkdir,
     "move": op_move,
     "add-frontmatter": op_add_frontmatter,
+    "set-frontmatter-value": op_set_frontmatter_value,
+    "list-files": op_list_files,
     "split-blocks": op_split_blocks,
     "split-rows": op_split_rows,
     "narrow-table": op_narrow_table,
@@ -807,7 +878,9 @@ def run_op(ctx: Context, spec: dict[str, Any]) -> OpResult:
         raise MigrationError(f"{spec['kind']}: {error}") from error
 
 
-def simulate(vault: Path, migrations: list[dict[str, Any]], renames: list[tuple[str, str]]) -> list[list[OpResult]]:
+def simulate(
+    vault: Path, migrations: list[dict[str, Any]], renames: list[tuple[str, str]], package: Path | None = None
+) -> list[list[OpResult]]:
     """What each operation would do, run on a copy of the vault's two folders and `.gitignore`; the vault is untouched."""
     with tempfile.TemporaryDirectory(prefix="agf-migration-") as scratch:
         copy = Path(scratch)
@@ -820,7 +893,7 @@ def simulate(vault: Path, migrations: list[dict[str, Any]], renames: list[tuple[
         for old, new in renames:
             if (copy / old).is_file():
                 (copy / old).rename(copy / new)
-        ctx = Context(copy)
+        ctx = Context(copy, package=package)
         results = []
         for migration in migrations:
             results.append([run_op(ctx, spec) for spec in migration["ops"]])

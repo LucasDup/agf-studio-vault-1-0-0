@@ -22,6 +22,7 @@ The script never prompts: the setup skill asks the questions and passes the answ
 agents, overrides, repositories, files, env_tracked, logs_tracked, misplaced, content, installation, info, complete, next.
 `version.briefed` is the version the user was last briefed on (`briefed_version` of config.toml; the installed version
 when absent) and `version.pending` the versions of the shipped changelog newer than it, up to the installed one, oldest first.
+`next` names the briefing while `version.pending` is not empty, after the prerequisites and before the config questions.
 An update that finds no `briefed_version` records the version it replaces, so the first update of an existing vault is pending.
 `briefed` records the installed version as briefed (`briefed_version` of config.toml); without --apply it only prints the change.
 Its keys: vault_root, installed, previous, changed, applied.
@@ -631,6 +632,11 @@ def next_step(report: dict[str, Any]) -> str | None:
     broken = [p["name"] for p in report["prerequisites"] if p["level"] == "error"]
     if broken:
         return f"install the missing or outdated prerequisites: {', '.join(broken)}"
+    if report["version"]["pending"]:
+        return (
+            f"présenter les nouveautés depuis la version {report['version']['briefed']} "
+            "(le super-agent, puis setup.py briefed --apply)"
+        )
     if report["env_tracked"]:
         return "stop tracking agf-method/.env: run `git rm --cached agf-method/.env`, and never commit it"
     if report["logs_tracked"]:
@@ -941,7 +947,7 @@ def migration_ops(vault: Path, package: Path, renames: list[tuple[str, str]]) ->
     """
     try:
         chosen = migrate.pending(package, manifest_of(vault).get("version"), manifest_of(package).get("version"))
-        results = migrate.simulate(vault, chosen, renames) if chosen else []
+        results = migrate.simulate(vault, chosen, renames, package) if chosen else []
     except migrate.MigrationError as error:
         raise SetupError(f"the package's migrations cannot be run: {error}; nothing was changed") from error
     items = []
@@ -1082,7 +1088,7 @@ def apply_plan(
     Returns the errors; the results of the migration operations are added to `migrated`."""
     errors = []
     wanted = expected_instructions_block(package)
-    context, shipped = migrate.Context(vault), {}
+    context, shipped = migrate.Context(vault, package=package), {}
     for item in plan:
         target = vault / item["path"]
         try:

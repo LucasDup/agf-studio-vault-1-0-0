@@ -3,6 +3,38 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.9.1] - 2026-10-22
+
+A vault from 0.3.x updates to the current version.
+
+### Added
+
+- **migrate**: add-frontmatter by glob, set a value, list files (G-221)
+- **migrations**: 0.9.1 updates a pre-0.4.0 vault's frontmatter (G-221)
+
+### Fixed
+
+- **release-check**: extractall's filter only where Python has it (G-220)
+- **setup**: status names the briefing while versions pend (G-222)
+- **release-check**: the update matrix leaves out the legacy fixture
+
+### Changed
+
+- **delivery**: G-220, the test set on Linux and its redundant tests
+- **check**: the outside-the-vault path is a sibling, not /tmp (G-220)
+- **vault-git**: skip the case-rename refusal on a case-sensitive fs
+- **script-calls**: drop the shipped-tree run, strict validation does it
+- parametrise the one-literal families (G-220)
+- **headless**: a leaked token value would now fail the test (G-220)
+- **tests**: the headless fixture is prepared once per module (G-220)
+- **release-check**: the old-Python test fails without the guard (G-220)
+- **delivery**: G-220 names its three Linux failures and one fixture
+- **delivery**: plan 0.9.1, a vault from 0.3.x updates (G-221, G-222)
+- **setup**: a 0.3.0 vault updates to the current version (G-221)
+- the update of a 0.3.x vault and the migration notes (G-221)
+- **delivery**: G-220 ships with 0.9.1
+- **delivery**: the 0.9.1 backlog is done
+
 ## [0.9.0] - 2026-10-22
 
 The breaking changes, then brownfield and the rest.

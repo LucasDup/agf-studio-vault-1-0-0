@@ -96,7 +96,7 @@ When `migrated` is in the result (an update that crossed a migration), tell the 
 3. Which artefacts are outdated: run `uv run {project-root}/agf-method/scripts/check.py` and list the artefacts of its `template-outdated` findings; say nothing needs doing now, since the skill of each artefact updates it at its next change.
 4. Two things the migration cannot do, said once, when the 0.8.0 migration is among the entries: a bare mention of a screen number that names no screen (the studio's `sc-017`, for example) is now a checked link, `check.py` reports it, and the owner of the experience (the UX designer) must reword it; and the rows of « Écarts » in the architecture carry the old free text until the architect splits the plan out.
 
-An entry's `notes` are what the engine dropped or left: say them in one French sentence each.
+An entry's `notes` are what the engine dropped or left: say them in one French sentence each; a note that names a file (the personas of a 0.3.x vault, say) is a hand step, so read it to the user as something left for them to do.
 Then delete `{project-root}/agf-method/sessions/setup-answers.json`.
 End with the result's `status` key: say whether the installation is complete and the one thing to do next.
 Setup never commits itself: on a first installation and on an update the installation's files are saved through `agf-git`, without asking (below, D89), and later work is saved through `agf-git` too; the team chooses the rest of its git workflow.

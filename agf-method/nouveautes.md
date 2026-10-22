@@ -3,6 +3,13 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.9.1
+
+Un vault installé avec une très ancienne version de la méthode (0.3.x) se met maintenant à jour d'un seul coup, sans erreur.
+La mise à jour ajoute ce qui manquait dans les requirements et les journeys, et remplace l'ancien statut calculé des opportunities.
+Ce qu'elle ne peut pas décider seule est listé : les personas, un type d'artefact qui n'existe plus, sont à reprendre à la main.
+Quand des versions sont en attente, le statut de l'installation le dit au lieu de répondre qu'il n'y a rien à faire.
+
 ## 0.9.0
 
 Cette version change des choses dans un vault existant, et la mise à jour le dit avant d'écrire.

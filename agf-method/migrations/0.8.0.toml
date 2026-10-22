@@ -91,10 +91,10 @@ heading = "Identifiants de test"
 kind = "add-frontmatter"
 file = "product-knowledge/architecture/ARCHITECTURE.md"
 key = "template_version"
-value = 5
+value = "template"
 
 [[op]]
 kind = "add-frontmatter"
 file = "product-knowledge/experience/EXPERIENCE.md"
 key = "template_version"
-value = 5
+value = "template"

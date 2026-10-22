@@ -1,0 +1,39 @@
+# 0.9.1 (G-221): a vault installed before 0.4.0 gets the frontmatter the check asks for.
+# Every operation does nothing when its postcondition already holds; see scripts/migrate.py for the kinds.
+
+[migration]
+version = "0.9.1"
+summary = [
+  "Un référentiel venu d'avant la 0.4.0 reçoit les clés que le contrôle demande : opportunities sur chaque requirement, capabilities sur chaque journey (listes vides).",
+  "Le statut promoted d'une opportunity, calculé depuis la 0.4.0, devient exploring.",
+  "Les artefacts de type persona, retiré en 0.4.0, sont listés dans les notes : aucun script ne décide de leur sort.",
+]
+
+[[op]]
+kind = "add-frontmatter"
+glob = "product-knowledge/**/*.md"
+when-type = "requirement"
+key = "opportunities"
+value = "[]"
+
+[[op]]
+kind = "add-frontmatter"
+glob = "product-knowledge/**/*.md"
+when-type = "journey"
+key = "capabilities"
+value = "[]"
+
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/**/*.md"
+when-type = "opportunity"
+key = "status"
+from = "promoted"
+to = "exploring"
+
+# One op covers the personas folder and any persona kept elsewhere in the knowledge.
+[[op]]
+kind = "list-files"
+glob = "product-knowledge/**/*.md"
+when-type = "persona"
+note = "type persona retiré en 0.4.0 : à replier dans une journey ou une capability, puis supprimer (aucun script ne le fait)"
