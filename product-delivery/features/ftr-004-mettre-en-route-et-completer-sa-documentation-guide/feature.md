@@ -71,6 +71,9 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - **d5** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d6** · 2026-10-22 · Découpage en huit stories de comportement, sans story de mise en place ni de contrat ni spike, laissées en draft : progression sty-039 (traceur, back end et front end), sty-040, sty-041, sty-042 (front end) ; setup sty-043 (traceur du setup, back end et front end), sty-044, sty-045, sty-046. Deux chaînes en parallèle : la progression (sty-039 puis sty-040, sty-041, sty-042 en parallèle) et le setup (sty-043 puis sty-044 et sty-045 en parallèle, puis sty-046, qui attend aussi sty-039). Rôle builder partout ; repositories inférés des périmètres et de l architecture [hypothèse] (la progression et le setup lisent le vault par le back end et s affichent dans le front end). Portée reportée : les contrats du setup et de la progression (ftr-004#q7), la gestion des états quand le vault est illisible ou que le setup est terminé (ftr-004#q3, ftr-004#q6), les rôles qui peuvent sauter le setup (ftr-004#q2) : aucune story ne les tranche. sty-041 couvre par trois critères propres la partie de req-047 qu aucun critère ne prouve (ftr-004#q1) [hypothèse].
+  - Raison : Découpage demandé en exécution headless par le coordinateur (2026-10-22) ; clones absents, donc état du code inconnu (sty-039#q1, sty-043#q1) ; Évolutions de contrat à définir par l architecte (architecture#q33).
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
@@ -97,4 +100,8 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - **q6** · 2026-10-22 · open · À propos de req-047 et de la feature (lentille cas limites, gravité moyenne) : ni l'exigence ni ses critères ne disent où la progression s'affiche (le périmètre de la feature dit « sur l'accueil et dans la navigation »), ni ce qu'elle montre quand le vault est illisible ou injoignable (tout « à faire » serait faux), ni quand elle se met à jour après la fusion d'un collègue. Que montre la progression quand le vault ne peut pas être lu, et à quel moment un membre voit-il l'artefact qu'un collègue vient de fusionner ?
   - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
   - Responsable : UX designer
+  - Bloquante : non
+- **q7** · 2026-10-22 · open · À propos des contrats (architecture#q33) : aucune ligne d Évolutions de contrat n existe, donc aucune story de contrat n est cutée. Les routes de l état du setup et de la progression (sty-039, sty-043, sty-044, sty-045, sty-046) n ont ni fichier dans le dossier contracts/ de la feature ni ligne dans la section Contrats de l architecture. Quels contrats ces routes ajoutent-elles ? Les stories du back end attendent la réponse de l architecte pour citer le contrat.
+  - Posée par : exécution headless
+  - Responsable : Architect
   - Bloquante : non

@@ -1,0 +1,41 @@
+---
+id: sty-039
+type: story
+title: "La progression de l'espace liste les dix types de la connaissance produit, faits ou à faire"
+status: draft
+template_version: 3
+requirements: [req-047]
+depends_on: []
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-039 · La progression de l'espace liste les dix types de la connaissance produit, faits ou à faire
+
+## Description
+
+Un membre de l'espace voit sur l'accueil les dix types de la connaissance produit dans l'ordre de la méthode, chacun fait ou à faire ; c'est la première tranche, qui traverse le front, l'API et la lecture du vault (`req-047`).
+
+## Critères d'acceptation
+
+- `req-047#ac1` — la liste des dix types dans l'ordre, avec leur marque fait ou à faire
+- `req-047#ac3` — un seul type manquant : il est marqué à faire
+
+## Limites
+
+- À ne pas modifier : les routes de lecture des artefacts et le contrat `vault-overview`.
+- À ne pas modifier : les types de la livraison (feature, story, spike, bug), qui ne comptent pas dans la progression.
+
+## Références
+
+- jrn-012#d1 — seuls les types de la connaissance produit comptent
+- jrn-014 — compléter la documentation de notre produit
+- adr-018 — le vault se lit par les scripts d'agf-method
+- `sc-015`, `sc-015#st2`, `sc-015#st3`
+
+## Questions ouvertes
+
+- **q1** · 2026-10-22 · open · Les clones locaux de agf-studio-back et de agf-studio-front sont absents du vault : leur état est inconnu. [hypothèse] : ils contiennent le code de lecture des artefacts décrit par l architecture, à étendre, sans story de mise en place.
+  - Posée par : exécution headless
+  - Responsable : business analyst
+  - Bloquante : non
