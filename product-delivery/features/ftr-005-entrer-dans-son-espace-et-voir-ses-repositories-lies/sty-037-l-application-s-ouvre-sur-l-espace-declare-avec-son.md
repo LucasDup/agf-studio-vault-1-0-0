@@ -68,3 +68,6 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
 - **d4** · 2026-10-22 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
   - Décidé par : reviewer
+- **d5** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d22 : req-028#ac2 et c1, c2 couvrent l'ouverture sans choix de vault et l'accès aux repositories ; c3 et c4 [hypothèse] suivent ftr-005#d19 et sc-001#st2 pour zéro ou plusieurs espaces déclarés. Aucun constat.
+  - Raison : Revue de conception de la factory avant l'Accept, quatrième passe.
+  - Décidé par : reviewer

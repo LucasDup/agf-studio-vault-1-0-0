@@ -52,3 +52,6 @@ Un product owner ou un business analyst lit quel espace ne s'ouvre pas et pourqu
   - Raison : Le chiffre est une hypothèse de req-028#ac5, répétée par req-020#ac4, req-021#ac4 et adr-043 ; aucune source ne le confirme ni ne propose une autre valeur, et la question propose elle-même 10 secondes. Posée par délégation du coordinateur : le product owner ne l'a pas confirmée. Ce qui renverserait : une valeur du product owner, qui remplace cette décision et change req-028#ac5 par agf-capability.
   - À revoir le : 2026-11-20
   - Décidé par : coordinateur (délégation du product owner, 2026-10-22)
+- **d6** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d22 : req-028#ac3 à ac5 sont cités une fois, avec les réponses 404, 422 et 503 d'adr-043 et l'état sc-001#st3 ; le délai de 10 secondes est tenu en [hypothèse] (sty-038#d5). Faible : la référence sc-001#st4 renvoie à un état « non décrit » qui ne porte sur aucun des trois critères (correction : la retirer).
+  - Raison : Revue de conception de la factory avant l'Accept, quatrième passe.
+  - Décidé par : reviewer

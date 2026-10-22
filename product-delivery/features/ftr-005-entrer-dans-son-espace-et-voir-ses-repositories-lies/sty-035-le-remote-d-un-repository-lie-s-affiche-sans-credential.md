@@ -61,3 +61,6 @@ Un product owner ou un business analyst ne voit jamais l'identifiant ni le mot d
 - **d4** · 2026-10-22 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
   - Décidé par : reviewer
+- **d5** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d22 : req-027#ac4 et les trois critères [hypothèse] suivent ftr-005#d20 (jeton seul et paramètre d'adresse, mot de passe ssh, adresse sans schéma montrée telle quelle), et la journalisation cite ftr-005#d21. Aucun constat propre à la story ; le recouvrement avec sty-034 est porté par sty-034.
+  - Raison : Revue de conception de la factory avant l'Accept, quatrième passe.
+  - Décidé par : reviewer
