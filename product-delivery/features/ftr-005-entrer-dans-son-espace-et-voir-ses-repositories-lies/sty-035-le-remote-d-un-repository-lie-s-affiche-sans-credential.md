@@ -2,7 +2,7 @@
 id: sty-035
 type: story
 title: "Le remote d'un repository lié s'affiche sans credential"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-034]
@@ -68,5 +68,11 @@ Un product owner ou un business analyst ne voit jamais l'identifiant ni le mot d
 _1 décision remplacée, voir l'historique._
 
 - **d7** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d8** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-6bd43f7a) : Validé : aucun retour. Le diff n'ajoute que trois tests unitaires, étiquetés sty-035#c1 à c3, qui vérifient sur LinkedRepository (le retrait des credentials était déjà livré par sty-034) le retrait du jeton seul et du paramètre d'adresse https, du mot de passe ssh, et la conservation telle quelle d'un remote sans schéma. Ils sont conformes à ftr-005#d20 et aucune capture d'écran n'a été fournie.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d9** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
