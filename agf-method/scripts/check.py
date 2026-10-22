@@ -17,7 +17,7 @@ Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contra
 Dossiers d'architecture et d'expérience (D111) : avertissements `repository-file-missing` (un dépôt déclaré sans fichier `active` dans `architecture/repositories/`), `repository-undeclared` (un fichier `active` que la configuration ne déclare pas, quand elle déclare des dépôts), `screen-index` (une ligne de l'index de l'experience sans fichier d'écran, ou un écran non `retired` sans ligne), `testid-invalid` (un état ou un identifiant de test mal formé ou en double dans un écran), `testid-duplicate` (un identifiant de test que deux écrans portent), `journey-without-screen` (une journey non `retired` qu'aucun écran ne nomme) et `citation-outdated` (`experience#sc<n>` ou `experience#st<n>`, devenus `sc-<nnn>` et `sc-<nnn>#st<n>`).
 Informations : `repository-kind-fallback` (le dépôt d'acceptation reconnu à son seul suffixe, un fichier doit porter `kind: acceptance`), un placeholder resté dans un bloc d'ADR d'une architecture en un fichier (`adr-placeholder`, G-121 ; un fichier d'ADR a sa propre barrière dans `transition.py`), un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
-Imprime un objet JSON {findings, counts, checked} ; code de sortie 0, 1 (au moins une erreur ou entrée invalide) ou 2 (usage).
+Imprime un objet JSON {summary, findings, counts, checked} (`summary`, la ligne de comptes du vault ou, avec --paths, des chemins, vient en premier) ; `--errors-only` ne liste que les erreurs, `counts` garde tout (G-189) ; code de sortie 0, 1 (au moins une erreur ou entrée invalide) ou 2 (usage).
 """
 
 from __future__ import annotations
@@ -1204,7 +1204,14 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     order = {"error": 0, "warning": 1, "info": 2}
     findings.sort(key=lambda f: (order[f["severity"]], f["file"], f["line"] or 0, f["rule"]))
     counts = {s: sum(1 for f in findings if f["severity"] == s) for s in order}
-    return {"findings": findings, "counts": counts, "checked": len(targets)}, 1 if counts["error"] else 0
+    summary = f"{'paths' if args.paths else 'vault'}: {count_line(counts)}"
+    shown = [f for f in findings if f["severity"] == "error"] if args.errors_only else findings
+    result = {"summary": summary, "findings": shown, "counts": counts, "checked": len(targets)}
+    return result, 1 if counts["error"] else 0
+
+
+def count_line(counts: dict[str, int]) -> str:
+    return f"{counts['error']} error(s), {counts['warning']} warning(s), {counts['info']} info(s)"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1212,6 +1219,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--vault", help="racine du vault (par défaut : le dossier courant et ses parents)")
     parser.add_argument(
         "--paths", nargs="+", metavar="CHEMIN", help="ne contrôler que ces fichiers, ou les artefacts sous ces dossiers"
+    )
+    parser.add_argument(
+        "--errors-only", action="store_true", help="ne lister que les erreurs ; les avertissements restent comptés"
     )
     return parser
 

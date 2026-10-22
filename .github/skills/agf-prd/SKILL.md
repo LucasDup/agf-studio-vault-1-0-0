@@ -87,6 +87,7 @@ Reconcile the PRD with the change signal.
 Extract against the session log and the original inputs, and surface conflicts with earlier decisions before applying.
 Standing decisions of the PRD are entries (`prd#d<n>`): never edit one; a new decision replaces it (`Remplace`), written through `entries.py decision prd`.
 A feature's product-wide decision is carried over here the same way, naming the feature's decision it comes from.
+To change one point of a broad standing decision, write a new decision that restates the whole text and `replaces` it; never a partial one.
 Before changing an artefact whose `template_version` is lower than its type's, bring it up to date first, as `{project-root}/agf-method/conventions.md` (Frontmatter) says.
 A skill left midway resumes as an Update.
 A change travels in the merge request of the feature that caused it, or its own small one; the owner's role (PM) approves it.
@@ -118,7 +119,7 @@ Tell the user in one sentence that the essential pass is enough to have a usable
 
 **Essential pass**
 
-1. **Checklist and one lens.** Walk the checklist of the type, then run `agf-review` under its `adversarial` lens only, and record the verdict as a decision of the PRD (`entries.py decision`); log it (`memlog.py append`).
+1. **Checklist and one lens.** Walk the checklist of the type, then run `agf-review` under its `adversarial` lens only, and record the verdict as a decision of the PRD (`entries.py decision`; headless follows the review-verdict rule of `{project-root}/agf-method/headless.md`, which says whether a decision is written); log it (`memlog.py append`).
    For a PRD that was never `active`, list only the critical findings, one by one (corriger, discuter, reporter through `entries.py question`, or ignorer), and leave the others for a later pass; otherwise use the tiering of `findings.md`.
 2. **Triage** the open questions and `[hypothèse]` tags and the notes for the owner: resolve the blocking ones one at a time, defer the others as a question with an owner and `À revoir le`.
 3. **Promotion audit**: walk the session log with the user: each entry is captured in an artefact (through its skill), kept in the history (`memlog.py keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside; then `memlog.py append` the event `captured`.

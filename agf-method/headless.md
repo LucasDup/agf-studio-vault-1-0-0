@@ -24,6 +24,7 @@ A caller started this run and reads only your final structured result (`agf-meth
   - otherwise record an open question in the artefact with `entries.py question`, and carry on when it does not block the artefact.
 - Record a decision only when the request itself states the choice, and tag it `[déclaré]`.
   Never record your own inference as a decision, and never write that a role decided something when nobody from that role took part.
+  The one exception is a review verdict: it is the one decision a headless run may write without a stated choice, in the artefact it reviews, and nowhere else.
 - Credit every entry you write (a decision, a verdict, an open question, an answer) to « exécution headless », in the `by` field of `entries.py`.
   Never credit a role, with one exception: in a factory vault (`factory = true`), when the request names the role the run takes (`reviewer` for the spec review, `product` for the Accept, `analyst` for the reword of a story's check), every entry the run writes carries that role in `by`.
 - Headless does not shorten the skill: run every step it lists, including the skills it invokes.

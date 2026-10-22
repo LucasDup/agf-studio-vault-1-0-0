@@ -12,7 +12,7 @@ Commandes :
   next   [--feature <id> | --backlog]   les tickets `ready` dont chaque `depends_on` est `done` ou `in-progress` (jamais un ticket `blocked`, qui ne compte pas non plus comme démarré)
   status [--feature <id> | --backlog]   chaque ticket avec son statut, ce qu'il bloque, les comptes par statut et la plus longue chaîne
 
-`next` rend aussi `waiting_on_spikes` : chaque spike pas encore démarré (`draft`, `ready` ou `blocked`) dont dépend directement une story retenue, `{id, status, owner, blocks}` (`owner` est le `role` du spike, sinon le responsable de sa question bloquante ouverte, sinon `null` ; `blocks` liste les stories retenues), `[]` sans spike en attente.
+`next` rend aussi `waiting_on_spikes` : chaque spike pas encore démarré (`draft`, `ready` ou `blocked`) dont dépend directement une story retenue, `{id, status, owner, blocks}` (`owner` est le `role` du spike, sinon le responsable de sa question bloquante ouverte, sinon `null` ; `blocks` liste les stories retenues ; les stories de `blocks` sont toujours `blocked`), `[]` sans spike en attente.
 Chaque ticket rend `open_questions` : ses questions ouvertes, bloquantes ou non, `{id, blocking, owner, by}` (`by` est l'auteur de la question, `null` quand le champ manque), `[]` sans question ouverte.
 Une story rend aussi `role` et `repositories` tels qu'écrits, `null` quand le champ manque (le workflow s'arrête et demande), jamais un spike ni un bug.
 Sans option, les deux commandes portent sur tout le vault, backlog compris.

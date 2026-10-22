@@ -34,7 +34,7 @@ Forme du fichier :
 
 Le texte entre toujours en JSON sur l'entrée standard (`--input -`), jamais en argument ; le nom de session reste un argument.
 Commandes (la cible est `--session NOM` dans le vault, ou `--path FICHIER`) :
-  init   [--session NOM | --path FICHIER] --input -    {"fields": {"topic": …}, "slug": …} crée le session log (erreur s'il existe) ; sans cible, `slug` donne `<AAAA-MM-JJ>-<slug>` du jour
+  init   [--session NOM | --path FICHIER] --input -    {"fields": {"topic": …}, "slug": …} crée le session log (erreur s'il existe, sauf avec `--new-round` : le nouveau log s'appelle alors `<nom>-<AAAA-MM-JJ>`, puis `-2`, `-3`…, l'ancien reste tel quel et la sortie nomme le fichier, G-171) ; sans cible, `slug` donne `<AAAA-MM-JJ>-<slug>` du jour
   append <cible> --input -                             {"text": …, "type": …, "by": …} ajoute une entrée datée à la fin ; type `event` et texte `captured` ou `abandoned` clôt la session
   set    <cible> --input -                             {"key": …, "value": …} fixe ou remplace un champ de l'en-tête
   keep   --session NOM --entry N                       copie l'entrée n du session log (à partir de 1) dans l'historique partagé `product-delivery/history/<NOM>.md` et ajoute l'événement `kept` (REQ-16.8, D73) ; aucun texte en entrée
@@ -66,6 +66,7 @@ SESSIONS = "agf-method/sessions"
 SUFFIX = ".memlog.md"
 LIVING_NAMES = ("prd", "architecture", "design", "experience", "product-glossary")
 DATED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+ROUND_RE = re.compile(r"^(.+)-\d{4}-\d{2}-\d{2}(?:-\d+)?$")  # `init --new-round`: <name>-<YYYY-MM-DD>[-<n>]
 CLOSING = ("captured", "abandoned")
 STALE_DAYS = 14
 
@@ -76,6 +77,9 @@ def now() -> str:
 
 def session_name(name: str) -> str:
     if name in LIVING_NAMES or vl.ID_RE.match(name) or DATED_RE.match(name):
+        return name
+    new_round = ROUND_RE.match(name)
+    if new_round and (new_round[1] in LIVING_NAMES or vl.ID_RE.match(new_round[1])):
         return name
     raise vl.VaultError(f"session name {name!r}: use an artefact ID (ftr-012, prd) or <YYYY-MM-DD>-<slug>")
 
@@ -231,11 +235,26 @@ def read_log(path: Path) -> tuple[str, dict, str]:
     return raw, meta, body
 
 
+def next_round(path: Path) -> Path:
+    """`<name>-<today>`, or `<name>-<today>-2`, `-3`… when that file exists too; the closed log stays as it is."""
+    stem = path.name.removesuffix(SUFFIX)
+    today = datetime.now().strftime("%Y-%m-%d")
+    candidate = path.with_name(f"{stem}-{today}{SUFFIX}")
+    number = 2
+    while candidate.exists():
+        candidate = path.with_name(f"{stem}-{today}-{number}{SUFFIX}")
+        number += 1
+    return candidate
+
+
 def cmd_init(args: argparse.Namespace) -> dict[str, Any]:
     data = vl.read_json_input()
     path = resolve(args, data)
-    if path.exists():
-        raise vl.VaultError(f"{path} already exists: resume it with append or set")
+    if path.exists() and args.new_round and not args.path:
+        path = next_round(path)
+    elif path.exists():
+        new_round = "--new-round needs --session, not --path" if args.path else "start a new round with --new-round"
+        raise vl.VaultError(f"{path} already exists: resume it with append or set, or {new_round}")
     fields = data.get("fields") or {}
     if not isinstance(fields, dict) or not all(isinstance(v, str) for v in fields.values()):
         raise vl.VaultError("fields must be an object of strings")
@@ -345,6 +364,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     pi = sub.add_parser("init", help="crée le session log")
     add_target(pi, required=False)
+    pi.add_argument(
+        "--new-round",
+        action="store_true",
+        help="si la session existe, crée `<nom>-<AAAA-MM-JJ>` et laisse l'ancien log",
+    )
     pi.set_defaults(func=cmd_init)
 
     pa = sub.add_parser("append", help="ajoute une entrée à la fin")

@@ -61,6 +61,7 @@ Verified claims produce nothing. Add nothing if nothing is falsified.
 
 Read when the content is a feature, a requirement or a story rather than code; the code steps stay as they are.
 The edge classes are: missing roles (an authorised and an unauthorised one), forbidden state transitions, repetitions, concurrent actions and resumptions, rejections and their side effects, boundaries, and empty or absent data.
+Run this lens in a fresh context, never in the session that wrote the artefact, and before every `validated`.
 A criterion cited by a story is a relation, not coverage: report a path that no criterion states, even when a story cites the requirement.
 Findings keep the same four fields; `location` is the entry ID (`req-245#ac2`) or the section.
 

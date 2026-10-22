@@ -9,6 +9,7 @@ This skill saves the work of the product vault into git, without asking the user
 It owns no artefact and writes only through `{project-root}/agf-method/scripts/vault_git.py`, which stages the changed files of `product-knowledge/`, `product-delivery/` and `inbox/` by explicit path and commits them, and, when `agf-setup` hands over after a first installation, the installation's own files (`save --installation`).
 It never pushes, merges, rebases, forces, bypasses a hook, creates a branch or creates a merge request; those stay with the team.
 It always saves on the branch that is checked out, in practice the main branch, and says so in those words: it never names a branch, never talks about branches, merge requests or pushing to the user (D78).
+A product owner's own session that validates features beside a factory-driven vault pushes once its gates pass and no run is live on the vault, after `git pull --rebase`, and says so in its hand-off note; the factory never reads a local-only feature.
 Everything the user reads is French, plain, and shows no git command (the users are functional people); these instructions are English because only the model reads them.
 
 ## Conventions

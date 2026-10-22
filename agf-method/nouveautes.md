@@ -1,0 +1,182 @@
+# Nouveautés d'agf-method
+
+Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
+Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
+
+## 0.8.1
+
+Après une mise à jour de la méthode, le super-agent commence par vous le dire, quelle que soit votre demande : il liste ce que la mise à jour vous laisse à refaire, demande une seule fois s'il peut mettre le vault à jour, puis vous présente en quelques mots ce qui a changé depuis la dernière fois.
+Le contrôle du vault donne maintenant une ligne de synthèse en premier et peut ne montrer que les erreurs, pour que les problèmes ne se perdent plus dans une longue liste.
+Une session close peut redémarrer : son session log s'ouvre sur une nouvelle ronde datée, sans changer de nom.
+Le session log accepte l'événement « capturé », que les skills utilisaient déjà.
+Les exécutions sans personne savent quelle forme de recherche elles peuvent utiliser, et un verdict de review reste la seule décision qu'elles écrivent.
+
+## 0.8.0
+
+L'architecture et l'experience sont désormais des dossiers : chaque décision, chaque repository et chaque écran a son propre fichier et son propre statut.
+La mise à jour range elle-même un vault existant de cette façon, après vous avoir montré ce qu'elle va faire.
+Quand une décision en remplace une autre, l'ancienne passe à `superseded` et reste lisible.
+Le skill setup raconte la mise à jour, et le vault garde la liste des changements.
+
+## 0.7.0
+
+Un ticket qui a une question ouverte ne peut plus passer à `ready` : la question se règle d'abord.
+Le découpage compte à part les stories de contrat et de mise en place, et prévoit une story de mise en place pour chaque repository encore vide.
+Le tableau des changements de contrat d'une feature dit quelle story applique chacun d'eux.
+Chaque question ouverte porte maintenant son auteur, et un spike qui bloque des stories a un responsable.
+Deux contrôles nouveaux signalent une story prête qui dépend d'un ticket encore en brouillon, ou qui s'appuie sur une décision remplacée.
+
+## 0.6.10
+
+Rien de visible pour vous au quotidien : la suite de tests de la méthode est plus petite et plus rapide.
+Le Product Manager peut enregistrer son verdict sur une feature déjà en cours après un retour à la conception.
+La référence à un standard de l'entreprise ne se confond plus avec la référence à un repository.
+
+## 0.6.9
+
+Un ticket bloqué ne repart que lorsque la question qui le bloquait est réglée.
+Le démarrage et la fin d'une feature se décident désormais seuls, sans qu'une personne ait à les confirmer.
+
+## 0.6.8
+
+Rien de visible pour vous : une réponse automatique qui laisse un champ facultatif vide n'est plus prise pour une erreur.
+Les exécutions sans personne ne s'arrêtent plus pour si peu.
+
+## 0.6.7
+
+Rien de visible pour vous : les tests tournent en parallèle, donc plus vite.
+Le contrôle du vocabulaire repère mieux les mots à éviter, sans en voir là où ils n'ont rien à faire.
+Le contrôle du vault accepte les fichiers d'historique et d'inbox qu'un skill vient d'écrire.
+
+## 0.6.6
+
+Un ticket est mis en `blocked` quand une question bloquante est ouverte.
+La sauvegarde du vault gère maintenant un fichier renommé seulement par sa casse.
+
+## 0.6.5
+
+Les agents écrivent et relisent la trace d'une story, et les écrans de l'experience nomment les identifiants de test de leurs éléments.
+Le verdict d'une feature s'écrit `accepted` ou `refused`.
+Un avertissement apparaît quand une story liste le repository des tests d'acceptation.
+Un ticket peut se faire reformuler une vérification de story sur demande.
+
+## 0.6.4
+
+Une story indique maintenant son rôle et ses repositories.
+Le Product Manager peut donner son verdict d'acceptation d'une feature en mode automatique, et le verdict est relu tel quel.
+Un repository de référence peut être déclaré en lecture seule.
+Les revues citent chaque ligne de gate qu'elles confirment.
+
+## 0.6.3
+
+Les noms des types, des skills et des agents s'écrivent en anglais, et les documents vivants ont leur nom de fichier en majuscules.
+La mise à jour réécrit pour vous les états des questions et les noms de fichiers concernés.
+Les stories d'une feature se confirment d'un seul coup, et un changement de périmètre n'oblige plus à revalider la feature.
+Les agents lisent les fichiers communs une seule fois par session, et les échanges sont plus fluides : le changement d'agent se voit par l'icône seule.
+
+## 0.6.2
+
+Les agents sauvegardent le vault sans demander, et terminent chaque réponse par une suite proposée.
+Les résumés de l'inbox partent du contenu de chaque document.
+Une reprise de session montre où vous en étiez, et les caches de Python restent hors de git.
+
+## 0.6.1
+
+L'installation ne vous demande plus d'installer VS Code ou Copilot CLI : un seul des deux suffit, et vous l'installez vous-même quand vous le voulez.
+Le super-agent n'en installe jamais non plus.
+
+## 0.6.0
+
+Une feature est `validated` avant son découpage et `ready` une fois découpée et acceptée.
+Une feature porte les changements de contrat qu'elle crée, que quatre rôles valident ensemble.
+Les tests d'acceptation quittent le vault pour un repository à eux, et les critères suivent la grille de l'équipe de test.
+Chaque type d'artefact a sa page d'aide qui montre son cycle de vie.
+
+## 0.5.6
+
+Rien de très visible : des finitions du build précédent.
+Les confirmations de gate s'écrivent en français, une décision par confirmation.
+Les écrans, états et composants de l'experience ont leur identifiant, que les tickets peuvent citer.
+La clôture d'une version se fait par des outils, avec un seul tableau de suivi des travaux.
+
+## 0.5.5
+
+Deux nouveaux documents vivants : le design et l'experience, c'est-à-dire l'allure et le comportement du produit.
+Ils s'écrivent avec l'UX Designer à partir des standards front-end de l'entreprise, les flux restant dans les journeys.
+
+## 0.5.4
+
+Un seul chemin guidé pour démarrer un produit, neuf ou existant.
+L'installation regarde d'abord ce que contient le dossier avant de poser une question, et propose de se sauvegarder.
+L'inbox passe à la racine du vault et se sauvegarde.
+Le token Neurones est demandé avec un guide pas à pas, et l'architecture décrit le rôle de chaque repository.
+Une feature peut démarrer d'un changement voulu, sans attendre une opportunity.
+
+## 0.5.3
+
+L'installation ne peut plus atterrir dans le mauvais dossier et ne pose plus de question sur les repositories.
+Au démarrage, le Supervisor demande si vous commencez un produit neuf, reprenez un produit existant ou voulez discuter.
+Un dossier où déposer vos fichiers, l'inbox, accueille ce que vous avez déjà, avec des résumés pour un produit existant.
+Les chiffres d'usage restent sur votre machine.
+
+## 0.5.2
+
+Sur macOS, l'installation et la mise à jour sont aussi simples que sur Windows : un double-clic installe git, `uv` et jq, puis prépare le vault.
+Cela vaut pour l'installation comme pour la mise à jour.
+
+## 0.5.1
+
+Le mot « repository » est employé partout, dans l'aide comme dans ce que les agents vous disent.
+L'agent propose de sauvegarder votre travail dans git sur la branch principale, sans jamais nommer de branch ni demander de commit.
+Le README commence par les agents.
+
+## 0.5.0
+
+Une feature est acceptée pour le build avant que ses stories ne passent à `ready`, et ses tests d'acceptation sont des fichiers `.feature` dans son dossier.
+Le PRD, une feature ou une capability se terminent en un passage essentiel puis des passages facultatifs.
+Les agents posent les questions une par une et montrent où l'on en est.
+
+## 0.4.0
+
+Les artefacts sont repensés en partant des requirements, avec un chemin guidé pour documenter un produit existant.
+Chaque ligne de gate dit si elle est décidée par un script ou confirmée par une personne.
+Les décisions et questions résolues vont dans un historique partagé, et le vault prend un snapshot chaque jour.
+Cette version casse les vaults en 0.3.0 : il n'y a pas de migration.
+
+## 0.3.0
+
+Les onze skills du circuit d'une feature peuvent tourner sans personne.
+Les agents sauvegardent l'avancement du vault, avec votre accord.
+
+## 0.2.3
+
+L'installation tient en une étape : elle ne demande que le dossier et se termine sur un message unique.
+Le mode external devient le choix par défaut.
+Chaque vault installé reçoit un README en français, et les agents se passent la main entre eux.
+Un package plus ancien que celui du vault est refusé.
+
+## 0.2.2
+
+Rien de visible si tout allait bien : l'installation ne se bloque plus sur le client de l'éditeur, et VS Code est trouvé même hors du PATH.
+L'installation n'affiche plus que les prérequis sur lesquels vous devez agir.
+
+## 0.2.1
+
+L'installateur Windows existe, y compris pour rejoindre un vault déjà installé.
+Un vault external peut n'avoir aucun repository de code.
+
+## 0.2.0
+
+Le circuit d'une feature arrive : features, tickets, découpage en stories, revue et recherche de la prochaine opportunity.
+Les scripts renumérotent les identifiants, renomment une capability et vérifient les standards de l'entreprise.
+Un nouvel agent Developer et un skill pour créer ses propres skills et agents complètent la liste.
+
+## 0.1.1
+
+Chaque artefact a une section de décisions.
+La capability `cap-nfr`, qui porte les non-functional requirements du produit, se crée par un script.
+
+## 0.1.0
+
+La première version, pour les équipes pilotes.
+Elle apporte les agents, les skills et les templates d'artefacts de la méthode.

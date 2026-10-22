@@ -18,6 +18,7 @@ Chaque message commence par l'icône de l'agent qui parle.
 Les codes de menu sont les mêmes dans tous les menus : `ELC` approfondit avec une méthode de réflexion (elicitation), `ONB` démarre un produit, `BRN` anime un brainstorming, `REV` fait la revue d'un ou plusieurs artefacts.
 On peut aussi ne choisir aucun agent et formuler sa demande : le Supervisor, agent d'accueil pour les questions sur le produit, la méthode ou le vault, l'oriente vers le bon agent.
 Le Supervisor n'écrit aucun artefact.
+Après une update de la méthode, il commence chaque session par l'annoncer, avant de traiter votre demande : il liste ce que l'update a laissé à refaire, demande s'il peut mettre le vault à jour, puis propose une présentation des nouveautés.
 Les questions sur le code restent à Copilot seul.
 
 ## Changer d'agent et revenir

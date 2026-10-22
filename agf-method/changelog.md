@@ -3,6 +3,65 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.8.1] - 2026-10-22
+
+The headless contract and the build gate lose their silent holes, the release tools stop tripping on their own output, and the super-agent briefs on an update.
+
+### Added
+
+- **setup**: record the briefed version, list the pending (G-199)
+- **package**: ship nouveautes.md in plain business terms (G-199)
+- **agents**: the super-agent briefs on an update first (G-199)
+- **quality**: fail on an ignored fixture file (G-132)
+- **release**: print the changelog block for nouveautes.md (G-212)
+- **logs**: accept the captured event type (G-165)
+- **check**: summary line first and --errors-only (G-189)
+- **memlog**: --new-round starts a dated log on a closed name (G-171)
+
+### Fixed
+
+- **tools**: release check and acceptance accept briefed_version (G-199)
+- **package**: nouveautes.md in the glossary's words (G-199)
+- **tickets**: say the stories of blocks are always blocked
+- **tools**: compare status and config by key, not whole (G-218)
+- **release**: write the log last, after the checks pass (G-211)
+- **check**: the --paths summary counts the paths only (G-189)
+- **memlog**: the --path refusal names --session for a new round (G-171)
+
+### Changed
+
+- **delivery**: the global triage of 2026-10-21, gaps G-131 to G-197
+- **build/triage-2026-10-21**: the global triage of 2026-10-21, gaps G-131 to G-197
+- **delivery**: a script reading stdin never waits for ever (G-198)
+- **build/triage-2026-10-21-b**: a script reading stdin never waits for ever (G-198)
+- **setup**: share the quiet_tools fixture and answers_file helper
+- **delivery**: the releases 0.8.1 to 0.9.0 of the triaged gaps
+- **gates**: read gate sentences from artefact.toml, drop the type count
+- **agents**: record the quality wall time and the inner loop
+- **build/releases-2026-10-21**: the releases 0.8.1 to 0.9.0 of the triaged gaps
+- **gates**: keep a lower bound on the shipped types, inner loop at 35 s
+- **build/test-pass**: the test-set pass of agf-method (umbrella G-020)
+- **gates**: keep a lower bound on the shipped artefact types
+- **delivery**: add G-199, the update briefing (G-199)
+- **knowledge**: the session-start briefing in flows, layout (G-199)
+- **package**: nouveautes.md passes the glossary check (G-199)
+- **build/version-briefing**: the super-agent briefs on a method update first, with the gaps and the news in business terms (G-199)
+- **delivery**: triage of 2026-10-22, gaps G-200 to G-219
+- **delivery**: re-cut 0.8.1 to 0.9.0, one theme per patch
+- two build rules from the triage of 2026-10-22
+- **skills**: five rule sentences from the triage of 2026-10-22
+- **agf-git**: name the product owner's session in the push rule
+- Merge build/triage-rules: the triage's rule sentences in five skills and the tickets docstring
+- **skills**: the allowed grep form when no search tool exists (G-131)
+- **headless**: the review verdict is the one allowed decision (G-140)
+- **scripts**: where --vault goes (G-182)
+- **agents**: two build lessons and the loop tests' place (G-192, G-175)
+- Merge build/docs-0-8-1: the grep form, the verdict rule, --vault position, two build lessons (G-131, G-140, G-182, G-192, G-175)
+- Merge build/tools-0-8-1: no hidden fixture, key-wise release comparisons, the log written last, the news block printed (G-132, G-218, G-211, G-212)
+- **check**: assert the exact --paths summary (G-189)
+- Merge build/scripts-0-8-1: the captured event, the check summary and --errors-only, a new round on a closed session (G-165, G-189, G-171)
+- **delivery**: the 0.8.1 backlog is done
+
 ## [0.8.0] - 2026-10-21
 
 The first breaking version: the architecture and the experience become folders of atomic artefacts (adr, repository, screen), and a vault migrates between versions through setup.py.

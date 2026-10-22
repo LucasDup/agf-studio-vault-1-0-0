@@ -158,6 +158,8 @@ Headless mode starts only on the caller's explicit flag, never from the wording 
 6. Validate (when the intent is to validate): the type's checklist and the UX designer's principles, the verdict recorded with `entries.py decision`.
 7. Finalize: the promotion audit, the `captured` event, the review gate run one lens after the other, the triage, and the outcome event `logs.py event --input -`.
 
+Fix the wording of a draft question or decision with `entries.py correct <id>#<q|d><n>` (the earlier text goes to the history), never by hand.
+
 **Stop as `blocked`** when the request names no journey, screen, design or experience, no source and no artefact to update or validate; write nothing and give that as the `reason`.
 
 **Where a user would be asked**: the brain dump, the stakes calibration and the working mode (always the fast path; infer from the sources); a concern the sources leave silent (record an open question, never an invented section); a protagonist detail no source supports (leave it out and record an open question).

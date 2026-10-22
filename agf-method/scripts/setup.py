@@ -7,6 +7,7 @@
     setup.py status [--vault-root <folder>]
     setup.py setup [--answers <file.json>] [--apply] [--vault-root <folder>]
     setup.py move-to-inbox [--apply] [--vault-root <folder>]
+    setup.py briefed [--apply] [--vault-root <folder>]
 
 `status` reads and never writes: it compares the installed version with the package the script runs from, checks the
 prerequisites, the setup answers, the agent files, the overrides, the declared repositories and the files setup adds.
@@ -17,6 +18,13 @@ The answers file is JSON: {"mode": "embedded" | "external", "repositories": [{"n
 `factory` is optional (a factory vault: transition.py accepts the reviewer role's recorded verdict); it is written once, never regenerated.
 `readonly` is optional on a repository (external mode only: a read-only reference repository); it is written with the entry, only when true.
 The script never prompts: the setup skill asks the questions and passes the answers in a file.
+`status` keys: vault_root, installed, version {installed, package, state, briefed, pending}, prerequisites, config,
+agents, overrides, repositories, files, env_tracked, logs_tracked, misplaced, content, installation, info, complete, next.
+`version.briefed` is the version the user was last briefed on (`briefed_version` of config.toml; the installed version
+when absent) and `version.pending` the versions of the shipped changelog newer than it, up to the installed one, oldest first.
+An update that finds no `briefed_version` records the version it replaces, so the first update of an existing vault is pending.
+`briefed` records the installed version as briefed (`briefed_version` of config.toml); without --apply it only prints the change.
+Its keys: vault_root, installed, previous, changed, applied.
 
 Each call prints one JSON object (English keys and messages); exit code 0, 1 (findings or bad input) or 2 (usage).
 """
@@ -44,6 +52,12 @@ from config_utils import ConfigError, check_config, load_toml
 from resolve import check_all, find_vault_root
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+
+
+CONFIG_FILE = "agf-method/config.toml"
+CHANGELOG_FILE = "agf-method/changelog.md"
+CHANGELOG_HEADING_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.M)
+BRIEFED_LINE_RE = re.compile(r"^briefed_version[ \t]*=.*$", re.M)
 
 
 # Minimum versions of knowledge/capability-map.md, REQ-01.12.
@@ -336,6 +350,28 @@ def version_state(installed: str | None, package: str | None) -> str:
     return {None: "unknown", 0: "current", -1: "older", 1: "newer"}[order]
 
 
+def briefing(vault: Path, package: Path, installed: str | None, config: dict[str, Any]) -> dict[str, Any]:
+    """The version the user was last briefed on and the versions of the shipped changelog since: oldest first."""
+    briefed = config.get("briefed_version")
+    if not isinstance(briefed, str) or parse_version(briefed) is None:
+        briefed = installed
+    if installed is None or briefed is None:
+        return {"briefed": briefed, "pending": []}
+    changelog = read_raw(package / CHANGELOG_FILE) or ""
+    versions = [v for v in CHANGELOG_HEADING_RE.findall(changelog) if parse_version(v)]
+    pending = [v for v in versions if compare_versions(v, briefed) == 1 and compare_versions(v, installed) in (-1, 0)]
+    return {"briefed": briefed, "pending": sorted(pending, key=lambda v: parse_version(v) or ())}
+
+
+def with_briefed(text: str | None, version: str) -> str:
+    """The config text with `briefed_version` set: the line replaced in place, or added first (before any table)."""
+    line = f"briefed_version = {toml_string(version)}"
+    text = text or ""
+    if BRIEFED_LINE_RE.search(text):
+        return BRIEFED_LINE_RE.sub(lambda _: line, text, count=1)
+    return line + "\n" + text
+
+
 def config_answers(vault: Path, package: Path) -> dict[str, Any]:
     """The setup answers still missing and the other problems of config.toml, against the package's schema."""
     schema = load_toml(package / "agf-method/schemas/config.toml", required=True)
@@ -532,7 +568,12 @@ def status(vault: Path, package: Path) -> dict[str, Any]:
     output = {
         "vault_root": str(vault),
         "installed": is_installed,
-        "version": {"installed": installed, "package": packaged, "state": version_state(installed, packaged)},
+        "version": {
+            "installed": installed,
+            "package": packaged,
+            "state": version_state(installed, packaged),
+            **briefing(vault, package, installed, config),
+        },
         "prerequisites": prerequisites,
         "config": answers,
         "agents": agents,
@@ -917,7 +958,16 @@ def build_plan(
     if answers is not None:
         update = config_text(read_raw(vault / "agf-method/config.toml"), existing, answers)
         if update:
-            plan.append({"op": "write-config", "path": "agf-method/config.toml", "adds": update[1]})
+            plan.append({"op": "write-config", "path": CONFIG_FILE, "adds": update[1]})
+    installed = manifest_of(vault).get("version")
+    if (
+        installed
+        and "briefed_version" not in existing
+        and (vault / CONFIG_FILE).is_file()
+        and version_state(installed, manifest_of(package).get("version")) == "older"
+    ):
+        # The update is the first one since the user was last briefed: remember the version it replaces.
+        plan.append({"op": "write-briefed", "path": CONFIG_FILE, "version": installed})
     needed = [k for k in ("mode", "repositories") if k not in existing and k not in (answers or {})]
     mode = existing.get("mode") or (answers or {}).get("mode")
     generated = [  # after the manifest copy: an agent is generated from the manifest's skills
@@ -1032,6 +1082,8 @@ def apply_plan(
                 update = config_text(existing, config, answers or {})
                 if update:
                     write_raw(target, update[0])
+            elif item["op"] == "write-briefed":
+                write_raw(target, with_briefed(read_raw(target), item["version"]))
             elif item["op"] == "write-block" and item["path"] == INSTRUCTIONS_FILE:
                 write_raw(target, with_block(read_raw(target), INSTRUCTIONS_START, INSTRUCTIONS_END, wanted or ""))
             elif item["op"] == "write-block":
@@ -1172,6 +1224,28 @@ def setup(
     return (1 if errors else 0), output
 
 
+def briefed(vault: Path, apply: bool) -> dict[str, Any]:
+    """Record the installed version as the one the user was briefed on."""
+    installed = manifest_of(vault).get("version")
+    if not installed:
+        raise SetupError("agf-method is not installed in this vault: run the setup first")
+    path = vault / CONFIG_FILE
+    text = read_raw(path)
+    if text is None:
+        raise SetupError(f"{CONFIG_FILE} is absent: run the setup first")
+    previous = load_config(vault).get("briefed_version")
+    changed = previous != installed
+    if apply and changed:
+        write_raw(path, with_briefed(text, installed))
+    return {
+        "vault_root": str(vault),
+        "installed": installed,
+        "previous": previous,
+        "changed": changed,
+        "applied": apply and changed,
+    }
+
+
 def tracked_under(vault: Path, name: str) -> bool:
     done = subprocess.run(
         ["git", "-C", str(vault), "ls-files", "--", name], capture_output=True, text=True, check=False
@@ -1230,14 +1304,28 @@ def write_json(output: Any) -> None:
     sys.stdout.write(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
 
 
+HELP_KEYS = {
+    "status": (
+        "JSON keys: vault_root, installed, version {installed, package, state, briefed, pending}, prerequisites,\n"
+        "config, agents, overrides, repositories, files, env_tracked, logs_tracked, misplaced, content,\n"
+        "installation, info, complete, next."
+    ),
+    "briefed": "JSON keys: vault_root, installed, previous, changed, applied.",
+}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Install, check, update and repair agf-method in a vault.")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("status", "setup", "move-to-inbox"):
-        sub = commands.add_parser(name)
+    for name in ("status", "setup", "move-to-inbox", "briefed"):
+        sub = commands.add_parser(
+            name, epilog=HELP_KEYS.get(name), formatter_class=argparse.RawDescriptionHelpFormatter
+        )
         sub.add_argument("--vault-root", "-p", help="Vault root (default: nearest folder above here with agf-method/)")
         if name == "move-to-inbox":
             sub.add_argument("--apply", action="store_true", help="Move the items (without it, only print them)")
+        if name == "briefed":
+            sub.add_argument("--apply", action="store_true", help="Write briefed_version (without it, only print it)")
         if name == "setup":
             sub.add_argument("--answers", help="JSON file holding the setup answers")
             sub.add_argument("--readme-name", default="README.md", help="File name for the README (default: README.md)")
@@ -1250,6 +1338,8 @@ def main(argv: list[str] | None = None) -> int:
             code = 0 if report["complete"] else 1
         elif args.command == "move-to-inbox":
             report, code = move_to_inbox(vault, args.apply), 0
+        elif args.command == "briefed":
+            report, code = briefed(vault, args.apply), 0
         else:
             code, report = setup(vault, PACKAGE_ROOT, args.answers, args.apply, args.readme_name)
     except (SetupError, ConfigError, OSError) as error:

@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import vault as vault_reader  # noqa: E402
 
-EVENT_TYPES = ("outcome", "validation", "friction", "misroute", "feedback-asked")
+EVENT_TYPES = ("outcome", "validation", "friction", "misroute", "feedback-asked", "captured")
 # Stored as slugs (knowledge/capability-map.md, REQ-03.5); the spoken form with a space is accepted too.
 UTILE = ("oui", "en-partie", "non")
 TEMPS = ("plus-vite", "pareil", "moins-vite")

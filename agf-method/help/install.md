@@ -76,7 +76,8 @@ L'état signale aussi quand la version installée diffère de celle du package.
 2. Lancer `setup.py setup` depuis ce package : le plan montre le changement de version, les fichiers remplacés, les skills retirés supprimés, les agents régénérés et les nouvelles questions.
 3. Le relancer avec `--apply`.
 4. Dans Copilot, le Supervisor ne pose que les nouvelles questions.
+5. À l'ouverture de la session suivante, le Supervisor commence par annoncer que la méthode a changé, dit ce que l'update a laissé à refaire et propose de le faire, puis raconte en mots simples ce qui est nouveau depuis la dernière fois, même si plusieurs versions ont été sautées.
 
 Une update remplace seulement ce qui vient de la méthode (les skills et agents préfixés `agf-`, les scripts, l'aide).
-Elle ne touche jamais à `config.toml`, à `custom/`, aux logs, aux dossiers du produit, à `repositories/`, ni aux skills et agents de l'équipe.
+Elle ne modifie jamais les réponses du setup dans `config.toml` (elle y note seulement la dernière version dont les nouveautés vous ont été présentées), ni `custom/`, ni les logs, ni les dossiers du produit, ni `repositories/`, ni les skills et agents de l'équipe.
 Une version majeure peut casser des choses : lire le plan avant d'appliquer.

@@ -15,6 +15,11 @@ type = "boolean"
 required = false
 description = "Coffre d'usine : l'orchestrateur y fait passer les statuts, et le verdict enregistré du rôle reviewer confirme une ligne de porte à jugement. Absent ou false : une personne confirme. Écrit par setup quand la réponse `factory` est true."
 
+[attributes.briefed_version]
+type = "string"
+required = false
+description = "Dernière version d'agf-method présentée à l'utilisateur : le super-agent annonce et présente les versions installées depuis. Absent : la version installée, rien à présenter. Écrit par setup lors d'une mise à jour, puis par `setup.py briefed --apply`."
+
 [attributes.repositories]
 type = "array of tables"
 required = true

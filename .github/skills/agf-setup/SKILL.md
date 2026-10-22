@@ -134,6 +134,7 @@ It ends once the repository is cloned and its row recorded; report the result to
 ## Special cases
 
 - **Update.** The installer (or `setup.py` run from the unpacked package in a terminal, see `install.md`) refuses a package older than the installed version; this skill asks only the version's new questions, shows the dry run first (the migrations and the files each would create, then the removals), applies only after the user's « oui », tells what moved from `migrated` and `changelog.md` (step 4), then ends with the status.
+  The presentation of what changed is the super-agent's, offered at the start of the next session from `agf-method/nouveautes.md` and recorded by `setup.py briefed --apply`: this skill never runs `briefed`, since an update that finds no `briefed_version` already records the version it replaces.
 - **A colleague joins.** The vault is cloned with git and the installer only prepares the machine; in external mode the installer's `setup.py --apply` clones the missing repositories; the skill only checks the status and reports any clone still missing, and runs the plan only if one is.
   The mode is never asked.
 - **The Neurones token.** If `agf-method/.env` is tracked by git, tell the user not to save it in git and give the command `git rm --cached agf-method/.env`; never open that file.
