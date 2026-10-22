@@ -38,3 +38,9 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - adr-058 — le contrat d'une feature s'écrit d'abord dans son dossier
 - contrat spaces (`spaces.yaml`) — liste des espaces du compte connecté
 - `agf-studio-back:contracts/openapi.yaml` — le fichier à compléter
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — story de contrat claire, en chaîne après sty-047 sur le même fichier, critères vérifiables contre spaces.yaml.
+  - Raison : Revue de conception du reviewer de ftr-007, contrat spaces relu.
+  - Décidé par : reviewer

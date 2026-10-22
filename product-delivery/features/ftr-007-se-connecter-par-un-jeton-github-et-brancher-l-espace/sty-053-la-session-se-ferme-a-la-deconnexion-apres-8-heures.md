@@ -37,3 +37,9 @@ Un membre connecté voit sa session se fermer et revient à l'écran de connexio
 - contrat session (`session.yaml`) — suppression de la session, codes `session-required` et `session-expired`
 - `sc-011`, `sc-011#st7`, `sc-011#st8`, `sc-011#st11`
 - ftr-007#d6 — le délai de revérification de 15 minutes et la durée de 8 heures sont des hypothèses
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : passable — sept critères de req-058 cités, sc-011#st7, st8 et st11 alignés ; réserve moyenne : la revérification ferme la session sur « toute autre réponse que 200 » (session.yaml), ce qui inclut une limite de GitHub (403 ou 429) que req-058#ac4 classe comme injoignable, à trancher avant le code de req-058#ac13 ; réserve faible : la référence ftr-007#d6 ne porte pas les hypothèses de 15 minutes et de 8 heures, qui sont dans « Hypothèses » de ftr-007.
+  - Raison : Revue de conception du reviewer de ftr-007.
+  - Décidé par : reviewer

@@ -43,6 +43,12 @@ Story de livraison sans requirement propre : elle installe dans les styles globa
 - design#d1 — le design system « Agentic Factory » est le socle
 - `agf-studio-front:src/styles.css` — les styles globaux, sans fichier de tokens ni polices à ce jour (écart d'adr-025 dans l'architecture)
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — story de fondation du front, critères vérifiables (tokens, trois familles de polices servies localement, construction) ; la question sty-050#q1 (clone absent) reste ouverte, non bloquante.
+  - Raison : Revue de conception du reviewer de ftr-007.
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Le clone local de agf-studio-front est absent du vault : ses styles globaux portent-ils déjà les tokens et les polices du design system (écart d'adr-025 : aucun fichier de tokens à ce jour) ? [hypothèse] : non, la story les installe ; si une autre feature les a livrés, la story est sans objet.

@@ -45,6 +45,12 @@ Un membre de l'espace démo saisit le jeton du vault et le jeton du code dans l'
 - `sc-013`, `sc-013#st1`, `sc-013#st2`, `sc-013#st13`, `sc-013#st14`, `sc-013#st15`
 - architecture#q29 — MongoDB n'est pas encore dans le back end, l'accord d'ABD n'est pas obtenu
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : faible — les critères et les états de sc-013 sont justes, mais la story ne peut pas se construire : le document espace qui porte les jetons chiffrés vit dans MongoDB (adr-068, proposed), absent du back end, livré par la première story de ftr-002, dont ftr-007 ne dépend plus (ftr-007#d7) ; la question bloquante sty-055#q1 reste à l'architecte (architecture#q29).
+  - Raison : Revue de conception du reviewer de ftr-007, constat élevé consigné en ftr-007#d11.
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Le document espace qui porte les jetons GitLab chiffrés vit dans MongoDB (adr-068), absent du back end : l'accord d'ABD n'est pas obtenu (architecture#q29) et sa première story est dans ftr-002. Quelle story livre la dépendance MongoDB et l'agrégat espace avant la saisie des jetons ?

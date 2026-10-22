@@ -44,3 +44,9 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
 - contrat session (`session.yaml`) — codes 401 et 403 sous `/api/v1/vaults` et `/api/v1/spaces`
 - `sc-011`, `sc-011#st5`
 - prd#d41 — le trigramme démo est le seul espace du poste
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — req-042#ac1 à ac6 cités, liste relue à chaque contrôle d'accès (adr-072), refus de démarrer pour un autre trigramme que démo vérifiable, codes 401 et 403 du contrat session nommés.
+  - Raison : Revue de conception du reviewer de ftr-007.
+  - Décidé par : reviewer

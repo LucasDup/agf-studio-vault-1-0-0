@@ -39,3 +39,9 @@ Un membre de l'espace démo voit la date d'expiration des deux jetons GitLab, es
 - `sc-013`, `sc-013#st3`, `sc-013#st5`, `sc-013#st6`, `sc-013#st8`, `sc-013#st16`
 - ftr-007 — le délai de 14 jours est confirmé par le product owner `[déclaré]` (req-045)
 - experience#d7 — une date s'affiche en JJ/MM/AAAA
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : passable — req-045#ac1 à ac7 et req-043#ac8 cités, état et expiringSoon du contrat alignés sur les bornes ; réserves faibles : le délai de 14 jours est dit confirmé ici et par req-045, mais reste une hypothèse dans ftr-007 et dans space-gitlab-tokens.yaml ; l'avertissement à l'ouverture de l'espace (req-045#ac2) ne cite que des états de sc-013. La story attend sty-055 et son stockage (ftr-007#d11).
+  - Raison : Revue de conception du reviewer de ftr-007.
+  - Décidé par : reviewer

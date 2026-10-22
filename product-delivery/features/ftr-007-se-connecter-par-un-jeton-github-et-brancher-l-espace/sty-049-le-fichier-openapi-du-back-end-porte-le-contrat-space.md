@@ -39,3 +39,9 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - adr-052 — les jetons GitLab sont chiffrés au repos
 - contrat space-gitlab-tokens (`space-gitlab-tokens.yaml`) — état et saisie des jetons GitLab d'un espace
 - `agf-studio-back:contracts/openapi.yaml` — le fichier à compléter
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — story de contrat claire, ETag et If-Match nommés ; réserve faible : le contrat source n'a pas de réponse pour un If-Match absent (ftr-007#d11), sans effet sur les critères de la story.
+  - Raison : Revue de conception du reviewer de ftr-007, contrat space-gitlab-tokens relu.
+  - Décidé par : reviewer

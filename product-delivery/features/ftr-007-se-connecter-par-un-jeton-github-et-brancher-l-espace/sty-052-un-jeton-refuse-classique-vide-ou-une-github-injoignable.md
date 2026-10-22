@@ -33,3 +33,9 @@ Un membre de l'équipe qui colle un mauvais jeton lit pourquoi la connexion est 
 - adr-064 — le classement des réponses de GitHub
 - contrat session (`session.yaml`) — création de la session : codes 400, 401 et 503
 - `sc-011`, `sc-011#st2`, `sc-011#st3`, `sc-011#st4`, `sc-011#st9`
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — refus de connexion req-058#ac2, ac3, ac4 et ac9, codes 400, 401 et 503 du contrat et états sc-011#st2, st3, st4 et st9 alignés.
+  - Raison : Revue de conception du reviewer de ftr-007.
+  - Décidé par : reviewer

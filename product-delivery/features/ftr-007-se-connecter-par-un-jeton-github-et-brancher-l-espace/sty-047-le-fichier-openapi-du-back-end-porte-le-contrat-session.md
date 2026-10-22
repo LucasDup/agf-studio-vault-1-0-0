@@ -40,6 +40,12 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - contrat session (`session.yaml`) — création, lecture et suppression de la session
 - `agf-studio-back:contracts/openapi.yaml` — le fichier à compléter
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — story de contrat claire, critères vérifiables (OpenAPI conforme à session.yaml, valide, routes existantes inchangées) ; la question sty-047#q1 (clone absent) reste ouverte, non bloquante.
+  - Raison : Revue de conception du reviewer de ftr-007, contrat session relu.
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Le clone local de agf-studio-back est absent du vault : son état et le contenu actuel de contracts/openapi.yaml sont-ils bien ceux que décrit l'architecture ? [hypothèse] : oui, la story ajoute les routes au fichier existant.

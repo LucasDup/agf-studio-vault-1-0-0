@@ -49,3 +49,9 @@ Un membre de l'équipe colle son jeton GitHub sur l'écran de connexion du poste
 - `sc-011`, `sc-011#st6`, `sc-011#st10`
 - `agf-studio-back:src/main/resources/application-local.yaml` — le profil local, à compléter du réglage de la connexion
 - ftr-007#d2 — la connexion ne s'active que par la configuration du poste
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon — balle traçante back et front, req-058#ac1 et ac12 cités, critères propres vérifiables (connexion éteinte par défaut, deux clés exigées, jeton jamais ressorti), sc-011#st6 et st10 cités.
+  - Raison : Revue de conception du reviewer de ftr-007.
+  - Décidé par : reviewer
