@@ -110,3 +110,7 @@ _1 décision remplacée, voir l'historique._
   - Posée par : exécution headless
   - Responsable : devops
   - Bloquante : non
+- **q2** · 2026-10-23 · open · ftr-010 ne peut pas passer prête : transition.py stories ftr-010 ready:
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : non
