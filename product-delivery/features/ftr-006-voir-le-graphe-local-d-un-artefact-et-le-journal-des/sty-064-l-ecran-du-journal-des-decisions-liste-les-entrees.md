@@ -2,7 +2,7 @@
 id: sty-064
 type: story
 title: "L'écran du journal des décisions liste les entrées du vault"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-026]
 depends_on: [sty-059]
@@ -59,3 +59,6 @@ Un écran, ouvert depuis la navigation, affiche le journal des décisions de l'e
 - **d1** · 2026-10-22 · Verdict global : bon. L'écran couvre req-026#ac1, ac4, ac7 à ac11 et la date en JJ/MM/AAAA (c1). Moyenne : aucun critère ne vérifie l'entrée de navigation qui ouvre le journal, ni ne lui donne de data-testid (sc-007, « Accès depuis » [hypothèse]). Faible : sc-007#st5 dit « inconnu » pour la date là où req-026#ac10 dit « inconnue ». Correction : ajouter un critère propre à la story pour l'entrée de navigation, et aligner sc-007#st5.
   - Raison : Revue de conception de ftr-006 (ftr-006#d7).
   - Décidé par : reviewer
+- **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

@@ -2,7 +2,7 @@
 id: sty-060
 type: story
 title: "Le back end sert le graphe local d'un artefact"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -48,3 +48,6 @@ La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans
 - **d1** · 2026-10-22 · Verdict global : bon. La tranche traceur couvre req-022#ac1, ac3, ac4, ac5, ac6, ac8 et ac9 côté réponse, et chaque part livrée est dite. Moyenne : la référence « adr-043 — délais » désigne l'ADR du conteneur ; les délais sont dans adr-033. Correction : remplacer adr-043 par adr-033.
   - Raison : Revue de conception de ftr-006 (ftr-006#d7).
   - Décidé par : reviewer
+- **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur

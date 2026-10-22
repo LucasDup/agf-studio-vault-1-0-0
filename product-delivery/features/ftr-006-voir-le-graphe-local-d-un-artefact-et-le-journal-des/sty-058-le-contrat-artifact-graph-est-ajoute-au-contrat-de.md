@@ -2,7 +2,7 @@
 id: sty-058
 type: story
 title: "Le contrat artifact-graph est ajouté au contrat de l'API"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: []
@@ -46,5 +46,8 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
 - **d2** · 2026-10-22 · [hypothèse] Le contrat de l'API du back end est supposé dans contracts/openapi.yaml de agf-studio-back : le clone est absent du vault, son état n'a pas pu être lu ; la story en vérifie l'existence avant d'y ajouter la route.
   - Raison : Le clone de agf-studio-back n'est pas dans le vault ; l'hypothèse est gardée comme décision plutôt que comme question ouverte (D110).
   - Décidé par : analyst
+- **d3** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
 
 ## Questions ouvertes

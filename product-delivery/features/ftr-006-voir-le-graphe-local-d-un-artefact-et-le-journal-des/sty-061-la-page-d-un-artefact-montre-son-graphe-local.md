@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -67,5 +67,8 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 - **d3** · 2026-10-22 · [hypothèse] Tant que ftr-006#q1 est ouverte, un voisin de type écran ou capability s'affiche dans le graphe comme les autres points, mais le choisir ne mène pas à une erreur : la page de A reste affichée et le système dit que la page de ce point n'est pas encore disponible (sty-061#c3) ; la story ne dépend pas de la réponse de l'architecte.
   - Raison : req-022#ac2 n'a pas d'issue pour ces points tant que le contrat artifact de ftr-003 refuse leurs clés (revue sty-061#d1) ; le comportement est écrit pour que la story soit livrable, et il se remplace quand ftr-006#q1 est tranchée.
   - Décidé par : analyst
+- **d4** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
 
 ## Questions ouvertes

@@ -2,7 +2,7 @@
 id: sty-062
 type: story
 title: "Le back end sert le journal des décisions d'un vault"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-026]
 depends_on: [sty-059]
@@ -55,5 +55,8 @@ La route du journal renvoie les décisions et les questions encore dans les arte
 - **d3** · 2026-10-22 · Verdict global : excellent. Seconde passe après la correction : le critère sty-062#c1 ne demande plus de question ouverte, la lacune est notée dans sty-062#d2 et q1 est close (constat critique de sty-062#d1 corrigé). Critères solide, références correcte. Faible : la référence « adr-043 — délais » mène au délai de 10 s par adr-043 qui reprend adr-033 ; citer adr-033 directement serait plus net (constat moyenne de sty-062#d1 réduit à faible, laissé tel quel).
   - Raison : Revue de conception de ftr-006, seconde passe sur sty-062 seule.
   - Décidé par : reviewer
+- **d4** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
