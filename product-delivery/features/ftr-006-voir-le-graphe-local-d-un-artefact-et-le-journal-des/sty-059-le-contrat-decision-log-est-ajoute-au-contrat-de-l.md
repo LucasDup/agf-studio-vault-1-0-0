@@ -39,3 +39,9 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `dec
 - `adr-034` — lecture du journal
 - `adr-058` — schéma Problem pour les erreurs
 - `agf-studio-back:contracts/openapi.yaml` — le contrat de l'API à compléter
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon. Story de livraison seule justifiée ; c1 et c2 sont vérifiables et la ligne du contrat porte tous les champs de req-026 (date et rôle nullables, movedTo, originMissing). Moyenne : decision-log.yaml cite adr-043 pour la validation et le délai au lieu d'adr-033.
+  - Raison : Revue de conception de ftr-006 (ftr-006#d7).
+  - Décidé par : reviewer

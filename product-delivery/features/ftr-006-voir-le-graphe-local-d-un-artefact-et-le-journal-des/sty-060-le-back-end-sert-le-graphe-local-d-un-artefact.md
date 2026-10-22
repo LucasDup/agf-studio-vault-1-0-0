@@ -42,3 +42,9 @@ La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans
 - `adr-043` — délais
 - `adr-058` — schéma Problem
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` — les routes de lecture existantes
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon. La tranche traceur couvre req-022#ac1, ac3, ac4, ac5, ac6, ac8 et ac9 côté réponse, et chaque part livrée est dite. Moyenne : la référence « adr-043 — délais » désigne l'ADR du conteneur ; les délais sont dans adr-033. Correction : remplacer adr-043 par adr-033.
+  - Raison : Revue de conception de ftr-006 (ftr-006#d7).
+  - Décidé par : reviewer

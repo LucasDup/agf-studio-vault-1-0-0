@@ -38,6 +38,12 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
 - `adr-058` — schéma Problem pour les erreurs
 - `agf-studio-back:contracts/openapi.yaml` — le contrat de l'API à compléter
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : faible. La dimension des hypothèses est cassée : q1 garde l'hypothèse « contracts/openapi.yaml existe » comme question ouverte, ce qui bloque ready (D110). Les critères c1 et c2 sont vérifiables et suivent le contrat artifact-graph. Moyenne : le contrat cite adr-043 pour la validation et le délai au lieu d'adr-033. Correction : garder l'hypothèse comme décision étiquetée [hypothèse] et fermer q1, puis corriger la référence dans artifact-graph.yaml.
+  - Raison : Revue de conception de ftr-006 (ftr-006#d7).
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Le clone de agf-studio-back est absent du vault : son état est inconnu. L'ajout au contrat de l'API suppose que contracts/openapi.yaml existe [hypothèse].

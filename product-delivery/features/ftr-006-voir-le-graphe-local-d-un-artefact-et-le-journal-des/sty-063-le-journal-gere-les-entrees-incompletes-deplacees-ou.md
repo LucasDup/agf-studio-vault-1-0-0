@@ -39,3 +39,9 @@ La route du journal couvre les cas limites : vault sans entrée, entrée sans da
 - `adr-034` — lecture du journal
 - `adr-058` — schéma Problem
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` — les routes de lecture existantes
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : excellent. Les cas limites de req-026 (ac4, ac8, ac9, ac10, ac11) sont couverts côté réponse, chaque part livrée est dite, et la story suit sty-062 sans toucher à son ordre.
+  - Raison : Revue de conception de ftr-006 (ftr-006#d7).
+  - Décidé par : reviewer

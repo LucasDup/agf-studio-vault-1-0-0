@@ -51,6 +51,12 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 - contrat `artifact-graph` (`artifact-graph.yaml`) — route de lecture du graphe d'un artefact
 - `agf-studio-front:src/app/artifacts/` — la page, les liens et l'historique d'un artefact
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : faible. La dimension des hypothèses est cassée : q1 garde l'hypothèse « la page est dans src/app/artifacts/ » comme question ouverte, ce qui bloque ready (D110). Moyenne : req-022#ac2 reste sans issue pour un voisin écran ou capability tant que ftr-006#q1 est ouverte ; la story la cite sans dire ce qu'elle fait d'un tel point. Correction : garder l'hypothèse comme décision [hypothèse] et fermer q1 ; dire dans la story le comportement d'un point sc- ou cap- en attendant ftr-006#q1.
+  - Raison : Revue de conception de ftr-006 (ftr-006#d7).
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Le clone de agf-studio-front est absent du vault : son état est inconnu. La page d'un artefact est supposée dans src/app/artifacts/ [hypothèse].

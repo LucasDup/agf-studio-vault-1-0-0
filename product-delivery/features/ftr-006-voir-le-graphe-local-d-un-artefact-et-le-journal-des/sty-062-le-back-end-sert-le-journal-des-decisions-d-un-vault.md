@@ -45,6 +45,12 @@ La route du journal renvoie les décisions et les questions encore dans les arte
 - `adr-043` — délais
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` — les routes de lecture existantes
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : faible. La dimension des critères est cassée : c1 demande que « la lacune est notée dans une question ouverte de la story », alors qu'aucune question ouverte n'est permise pour ready ni pour done ; la story ne peut pas finir si c1 est tenu, et q1 bloque déjà ready. Moyenne : la référence « adr-043 — délais » doit être adr-033. Correction : retirer la seconde clause de c1 et noter la lacune dans une décision de la story (ou dans la feature, qui la remonte déjà à agf-method), puis fermer q1.
+  - Raison : Revue de conception de ftr-006 (ftr-006#d7).
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Aucun script d'agf-method ne liste toutes les entrées d'un vault : la lecture du journal est provisoire (adr-018). La lacune est à remonter à agf-method.
