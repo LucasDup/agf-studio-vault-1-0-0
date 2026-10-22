@@ -22,8 +22,8 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "^([a-z]{2,3}-[0-9]{3,}|cap-[a-z0-9-]+|prd|architecture|design|experience|product-glossary)$"
-          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris), ou nom de type d'un document vivant ; validé avant tout processus (adr-043).
+            pattern: "^([a-z]{2,3}-[0-9]{3,}|cap-[a-z][a-z0-9]*(-[a-z0-9]+)*|prd|architecture|design|experience|product-glossary)$"
+          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris, motifs de `ids.py patterns`), ou nom de type d'un document vivant ; validé avant tout processus (adr-043).
       responses:
         "200":
           description: |
