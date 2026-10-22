@@ -2,7 +2,7 @@
 id: sty-036
 type: story
 title: "Chaque repository lié montre son rôle ou dit que l'architecture ne le décrit pas"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-034]
