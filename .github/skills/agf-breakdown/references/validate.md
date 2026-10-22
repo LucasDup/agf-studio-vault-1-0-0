@@ -17,6 +17,7 @@ This check always runs: no path, mode or setting skips it.
 - **Prérequis**: real, acyclic, written on the waiting side.
 - **Vérification**: each ticket says how it is checked, and the check can run where the ticket claims (the CI job provides the services its tests need).
 - **Périmètre**: the feature's scope is covered or deferred, never silently lost.
+- **Recut**: after a re-cut, no story cites a missing criterion, no open question sits on a dropped story, and the opportunities and capabilities it touched are reported.
 
 ## Output
 

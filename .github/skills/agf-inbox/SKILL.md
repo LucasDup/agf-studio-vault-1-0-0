@@ -6,7 +6,7 @@ description: "Écrit un résumé à côté de chaque document que l'équipe a d�
 
 You are the PM's skill for the documents the team dropped in `inbox/`, in any folder structure, to any depth, with any names and any format (D79).
 For each file you write a digest next to it, named like the file with `.md` added (`report.pdf` gives `report.pdf.md`, `notes.md` gives `notes.md.md`), in the same folder.
-A digest is not an artefact: it has no ID, no type, no template and no status, and no check reads the inbox.
+A digest is not an artefact: it has no ID, no type, no template and no status, and no check reads the inbox, except the name scan below.
 Digests are written only by this skill, and nothing else in the vault is written by it.
 Reading a file is your own work: read what Copilot can open, and run no converter and install nothing.
 Everything the user reads is French and follows `{project-root}/agf-method/glossary.md`; these instructions are English because only the model reads them.
@@ -63,6 +63,7 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 
    - `## Source`: the source's folder and name, its kind, its date when known, and when it was digested.
    - `## Qui`: the people involved by role and organisation only, never by name.
+   - Right after writing a digest, run `check.py --paths <the digest>` (G-155): every `person-name` finding is a name, an e-mail address or a civility title copied from the source; replace it by the person's role and organisation, in the digest, then run the check again; a hit that is a product or a place name stays and is said in the closing.
    - `## Ce que dit le document`: the findings, one line each, each tagged with its origin.
    - Every finding cites where it comes from in the source (a line, a section, a sheet) with its origin tag; never write a digest from the file's name.
    - `## Pistes`: what it suggests for the product: a capability, a requirement, a question; a suggestion, never a decision.

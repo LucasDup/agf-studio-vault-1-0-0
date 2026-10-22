@@ -114,6 +114,15 @@ After writing, run `check.py --paths <files written>`; fix the errors and report
 3. When no `coverage` finding is left, say so and point to the Accept intent of `agf-feature`: the product manager accepts the feature, which sets it `ready` and its `draft` stories `ready`.
    This workflow never writes the feature's status itself.
 
+### Re-cut
+
+When a feature is cut again (stories dropped, split or re-pointed after a change), nothing stale is left behind (G-168).
+Before the close, re-read, and report to the user in French:
+
+- the stories whose `requirements` cite a criterion that no longer exists or is struck out (`check.py` reports `link-unresolved` and `retired-criterion-cited`);
+- the open questions of a story you dropped, to drop or move to the story that replaces it (`question-on-dropped`), and the open questions of a capability that a requirement now answers (`question-answered-by-requirement`);
+- the opportunities whose `capabilities` still name a capability that no longer holds their requirements, and the capabilities rewritten by the change: their `status` returns to `draft`, because `active` means approved by an analyst; both are changed through `agf-opportunity` and `agf-capability`, never by this workflow.
+
 ### 7. Close
 
 1. Promotion audit (REQ-16.8): walk the session log with the user; each entry is captured in an artefact (through its skill), kept in the history (`memlog.py keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside; then `memlog.py append` the event `captured`.

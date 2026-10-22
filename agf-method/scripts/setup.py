@@ -499,25 +499,6 @@ def is_never_saved(path: str) -> bool:
     return path.startswith(NEVER_SAVED) or "__pycache__" in path.split("/")
 
 
-def installation_paths(vault: Path) -> list[str]:
-    """The paths the package installs in this vault (files or folders, relative to its root; they may not exist yet).
-
-    In embedded mode the files setup only edits inside the application's own files are left out.
-    """
-    embedded = load_config(vault).get("mode") == "embedded"
-    paths = ["agf-method"]
-    paths += [f".github/skills/{name}" for name in manifest_of(vault).get("skills", [])]
-    paths += [
-        f".github/agents/{path.stem}.agent.md" for path in sorted((vault / "agf-method/agents").glob("agf-*.toml"))
-    ]
-    paths.append(HOOK_FILE)
-    if not embedded:
-        paths += [INSTRUCTIONS_FILE, IGNORE_FILE, ATTRIBUTES_FILE]
-    if readme_version(read_raw(vault / "README.md")) is not None:
-        paths.append("README.md")
-    return [*paths, *VAULT_FOLDERS, INBOX_FOLDER]
-
-
 MANIFEST_FILE = "agf-method/manifest.toml"
 PATHS_COMMENT = (
     "# Top-level paths the installation holds, written by setup.py (an installation fact, not in the package)."
@@ -535,6 +516,26 @@ def method_paths(embedded: bool) -> list[str]:
     if not embedded:
         paths.append(INSTRUCTIONS_FILE)
     return sorted(paths)
+
+
+def installation_paths(vault: Path) -> list[str]:
+    """The paths the package installs in this vault (files or folders, relative to its root; they may not exist yet).
+
+    The method's paths are the manifest's `paths` (`method_paths` for a manifest that has none yet), their globs expanded
+    against the vault, so a skill or an agent the package no longer ships is still found; the vault's own files follow.
+    In embedded mode the files setup only edits inside the application's own files are left out.
+    """
+    embedded = load_config(vault).get("mode") == "embedded"
+    patterns = manifest_of(vault).get("paths") or method_paths(embedded)
+    paths = []
+    for pattern in patterns:
+        found = sorted(p.relative_to(vault).as_posix() for p in vault.glob(pattern)) if "*" in pattern else []
+        paths += found or ([] if "*" in pattern else [pattern])
+    if not embedded:
+        paths += [IGNORE_FILE, ATTRIBUTES_FILE]
+    if readme_version(read_raw(vault / "README.md")) is not None:
+        paths.append("README.md")
+    return [*dict.fromkeys(paths), *VAULT_FOLDERS, INBOX_FOLDER]
 
 
 def strip_paths(text: str) -> str:

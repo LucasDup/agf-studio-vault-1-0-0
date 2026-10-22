@@ -1,7 +1,29 @@
 # Changelog
 
-All notable changes to agf-method, generated from the Conventional Commits by `tools/changelog.py`.
+All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
+
+## [0.8.6] - 2026-10-22
+
+Install, update and the second round of checks.
+
+### Added
+
+- **setup**: paths from the manifest, unmapped citations listed (G-179)
+- **check**: read status and role words against the glossary (G-167)
+- **check**: flag stale questions after a recut (G-168)
+- **check**: report real people's names in digests (G-155)
+
+### Changed
+
+- **release**: changelog header, copies and trial log items (G-178)
+- **setup**: the installation paths come from the manifest (G-179)
+- **delivery**: the release recipe names the version lines (G-178)
+- **setup**: wrap the manifest write of the path test
+- **checklists**: status and role words follow the glossary (G-167)
+- **check**: pin the quiet cases of the word, recut, name rules (G-167)
+- **delivery**: G-167 warns and G-168 lives in agf-breakdown
+- **delivery**: the 0.8.6 backlog is done
 
 ## [0.8.5] - 2026-10-22
 

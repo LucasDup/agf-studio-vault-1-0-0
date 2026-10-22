@@ -20,6 +20,9 @@ Références de code : l'avertissement `code-ref-unresolved` (G-133), un `proven
 Tableaux : l'avertissement `table-shape` (G-204), dans l'architecture, l'experience, une feature ou un écran, un tableau sans ligne de séparation sous son en-tête (un tableau coupé en deux par une ligne vide) ou une ligne d'une autre largeur que l'en-tête.
 Dépôts : l'avertissement `repository-placeholder` (G-180), un texte de template resté dans un fichier de dépôt `active` (un dépôt naît `active` : aucune transition n'évalue cette ligne de sa barrière).
 Critères barrés : l'information `retired-criterion-cited` (G-200), une citation `req-nnn#acN` d'un critère que le requirement a barré (`### ac<n> · ~~titre~~`), qui n'est pas un lien cassé.
+Mots de la méthode : l'avertissement `method-word` (G-167), avec la ligne dans `context`, un titre d'agent à éviter ou écrit en minuscules dans une ligne de tableau ou de checklist (« chef de produit », « product manager »), un statut qui n'est pas celui du glossaire de la méthode dans un tableau, une checklist ou une étape Gherkin (« statut actif », « la feature est `active` »).
+Après un recut (G-168) : l'information `question-on-dropped` (une question ouverte sur un artefact `dropped` ou `retired`) et l'information `question-answered-by-requirement` (une question ouverte d'une capability qui reprend le titre de l'un de ses requirements).
+Noms de personnes : l'information `person-name` (G-155), avec la ligne dans `context`, un titre de civilité suivi d'un nom (« M. Durand »), une adresse e-mail, « Persona : <Prénom> » ou un prénom et un nom après un rôle (« sponsor Jean Durand ») dans un artefact ou dans un digest de l'inbox passé par `--paths` ; un nom de produit ou de ville sans ces signes ne compte pas.
 Nombre d'ADR : l'information `adr-count` (G-203), plus d'adrs `accepted` que 8 par feature plus 10, sur le vault entier.
 Informations : `link-pending` (une citation d'une entrée de l'architecture, du design ou de l'experience quand le document n'est pas encore écrit, G-166 ; un lien suivi de `(exemple)` ou `(ancien)` n'est pas un lien cassé), `repository-kind-fallback` (le dépôt d'acceptation reconnu à son seul suffixe, un fichier doit porter `kind: acceptance`), un placeholder resté dans un bloc d'ADR d'une architecture en un fichier (`adr-placeholder`, G-121 ; un fichier d'ADR a sa propre barrière dans `transition.py`), un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
@@ -1304,6 +1307,202 @@ def check_glossary(vault: vl.Vault, targets: list[vl.Artefact]) -> list[dict[str
     return found
 
 
+# the French words for a status (« la story est en cours »): the glossary fixes the English value (G-167)
+FRENCH_STATUSES = (
+    "actif|actifs|active?s|en cours|brouillon|terminée?s?|fini|prête?s?|bloquée?s?|abandonnée?s?|validée?s?|"
+    "accepté|acceptée|retirée?s?|archivée?s?|proposée?s?|nouveau|nouvelle"
+)
+# a status named after « statut » (« le statut en cours »), or a backticked value after a typed subject (« la feature `active` »)
+STATUS_CUE_RE = re.compile(
+    rf"\bstatuts?\s+(?:est\s+|passe\s+à\s+|devient\s+|à\s+)?(?P<word>{FRENCH_STATUSES})\b", re.IGNORECASE
+)
+TYPED_STATUS_RE = re.compile(
+    r"\b(?P<type>story|stories|feature|features|requirements?|capabilit(?:y|ies)|tickets?|spikes?|bugs?|"
+    r"opportunit(?:y|ies)|journeys?|adrs?|kpis?)\s+(?P<verb>est\s+|passe\s+à\s+|devient\s+|soit\s+)?`(?P<value>[a-z][a-z-]*)`"
+)
+STATUS_TYPE_WORDS = {
+    **dict.fromkeys(("story", "stories", "ticket", "tickets", "spike", "spikes", "bug", "bugs"), "tickets"),
+    **{"feature": "feature", "features": "feature", "requirement": "requirement", "requirements": "requirement"},
+    **{"capability": "capability", "capabilities": "capability", "opportunity": "opportunity"},
+    **{"opportunities": "opportunity", "journey": "journey", "journeys": "journey", "adr": "adr", "adrs": "adr"},
+    **{"kpi": "kpi", "kpis": "kpi"},
+}
+# role entries are written the way the team says them (« Posée par : PO »): the glossary's words to avoid do not apply
+ROLE_ENTRY_RE = re.compile(r"Posée par|Responsable|Décidé par|Demandeur|Proposé par", re.IGNORECASE)
+# the lines the method words are read on: table rows and checklist lines for a role, those and Gherkin steps for a status (G-167)
+ROLE_LINE_RE = re.compile(r"^\s*(?:\||[-*]\s+\[[ xX]\])")
+GHERKIN_LINE_RE = re.compile(r"^\s*(?:[-*]\s+)?(?:\*\*)?(?:Étant donné|Quand|Alors|Et|Mais)\b")
+# ordinary words in the « À éviter » column of the Agents table, too common to flag
+GENERIC_AGENT_WORDS = {"assistant", "hub", "dev"}
+
+
+def table_rows(text: str, heading: str) -> list[list[str]]:
+    """The cells of the rows of the first table under `## heading`, header and separator left out."""
+    rows: list[list[str]] = []
+    inside = False
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            inside = line[3:].strip() == heading
+        elif inside and line.startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not set("".join(cells)) <= set("-: "):
+                rows.append(cells)
+    return rows[1:]
+
+
+def method_vocabulary(root: Path) -> tuple[dict[str, set[str]], list[str], list[str]] | None:
+    """The statuses (value to the types that have it), the agent titles and the agent titles to avoid, from `agf-method/glossary.md`."""
+    path = root / "agf-method" / "glossary.md"
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    statuses: dict[str, set[str]] = {}
+    for cells in table_rows(text, "Statuts"):
+        types = {re.sub(r"\(.*?\)", "", t).strip().lower() for t in cells[1].split(",")}
+        statuses[cells[0].strip("`")] = {t for t in types if t}
+    titles: list[str] = []
+    avoided: list[str] = []
+    for cells in table_rows(text, "Agents"):
+        titles += [t.strip() for t in cells[1].split(";") if t.strip()]
+        avoided += [t for t in split_terms(cells[2]) if len(t) > 3 and t.casefold() not in GENERIC_AGENT_WORDS]
+    return statuses, titles, avoided
+
+
+def check_method_words(
+    art: vl.Artefact, vocabulary: tuple[dict[str, set[str]], list[str], list[str]]
+) -> list[dict[str, Any]]:
+    """`method-word` (G-167): a status or an agent title that is not the glossary's (« actif », a feature `active`, « chef de produit », « product manager »)."""
+    statuses, titles, avoided = vocabulary
+    lowercase = [t for t in titles if t != t.lower() and len(t) > 4]
+    found: list[dict[str, Any]] = []
+    first = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
+    original = art.body.split("\n")
+    plain = vl.mask(art.body).split("\n")
+    coded = vl.mask(art.body, inline_code=True).split("\n")
+    for index, (with_code, without_code) in enumerate(zip(plain, coded, strict=True)):
+        number = first + index
+        context = original[index].strip()[:120]
+        on_role_line = bool(ROLE_LINE_RE.match(original[index]))
+        if ROLE_ENTRY_RE.search(original[index]) or not (on_role_line or GHERKIN_LINE_RE.match(original[index])):
+            continue
+        with_code = spared_spans(EVIDENCE_TAG_RE.sub(lambda m: " " * len(m.group()), with_code))
+        without_code = spared_spans(EVIDENCE_TAG_RE.sub(lambda m: " " * len(m.group()), without_code))
+        problems = [
+            f"statut : `{m['word'].lower()}` n'est pas une valeur du glossaire, écrire la valeur anglaise"
+            for m in STATUS_CUE_RE.finditer(with_code)
+        ]
+        for m in TYPED_STATUS_RE.finditer(with_code):
+            kind, value = STATUS_TYPE_WORDS[m["type"]], m["value"]
+            if value in statuses and kind not in statuses[value]:
+                problems.append(f"statut : `{value}` n'existe pas pour une {m['type']}")
+            elif value not in statuses and m["verb"]:
+                problems.append(f"statut : `{value}` n'est pas un statut du glossaire")
+        for title in lowercase if on_role_line else []:
+            if re.search(rf"(?<!\w){re.escape(title.lower())}(?!\w)", without_code):
+                problems.append(f"rôle : écrire {title}")
+        for term in avoided if on_role_line else []:
+            if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", without_code, re.IGNORECASE):
+                problems.append(f"rôle : à éviter : {term}")
+        for message in problems:
+            found.append(
+                {
+                    **finding(
+                        "method-word",
+                        "warning",
+                        art.rel,
+                        number,
+                        message,
+                        "employer le terme du glossaire de la méthode (agf-method/glossary.md)",
+                    ),
+                    "context": context,
+                }
+            )
+    return found
+
+
+def significant_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[\w'-]+", text.casefold()) if len(w) > 3}
+
+
+def check_stale_questions(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
+    """After a recut (G-168): `question-on-dropped` (an open question on a `dropped` or `retired` artefact, nobody will answer it) and `question-answered-by-requirement` (an open question on a capability that carries the title of one of its requirements, which may have answered it)."""
+    found: list[dict[str, Any]] = []
+    own = (
+        [r for r in vault.of_type("requirement") if r.path.parent == art.path.parent]
+        if art.type == "capability"
+        else []
+    )
+    for q in vl.questions_of(art.text):
+        if not q.open:
+            continue
+        if art.status in ("dropped", "retired"):
+            found.append(
+                finding(
+                    "question-on-dropped",
+                    "info",
+                    art.rel,
+                    q.line,
+                    f"la question {q.id} reste ouverte sur un artefact `{art.status}`",
+                    "l'abandonner (`entries.py question … dropped`) ou la reprendre sur l'artefact qui la remplace",
+                )
+            )
+        asked = significant_words(q.text)
+        for req in own:
+            words = significant_words(req.title)
+            if req.status != "retired" and len(words) >= 2 and words <= asked:
+                found.append(
+                    finding(
+                        "question-answered-by-requirement",
+                        "info",
+                        art.rel,
+                        q.line,
+                        f"la question {q.id} ouverte porte sur « {req.title} », que {req.id} décrit déjà",
+                        f"relire {req.id} : si elle y répond, répondre à la question en la citant",
+                    )
+                )
+    return found
+
+
+# people are recorded by role, never by name (conventions.md); this reads the signs of a real person, not every capitalised pair (G-155)
+NAME = r"[A-ZÉÈÀ][a-zéèêëïîôûüç'-]+"
+PERSON_RES = (
+    ("un titre de civilité suivi d'un nom", re.compile(rf"\b(?:M\.|Mme|Mlle|Monsieur|Madame)\s+{NAME}")),
+    ("une adresse e-mail", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+    ("un persona nommé", re.compile(rf"\bPersona\s*:\s*{NAME}")),
+    (
+        "un prénom et un nom après un rôle",
+        re.compile(
+            rf"\b(?i:sponsor|demandeur|demandeuse|interlocuteur|interlocutrice|contact|directeur|directrice|auteur"
+            rf"|validé par|signé par|présenté par|rencontré)\s*:?\s+(?-i:{NAME}\s+(?:{NAME}|[A-ZÉ]{{3,}}))\b"
+        ),
+    ),
+)
+
+
+def check_person_names(rel: str, text: str, first: int = 1) -> list[dict[str, Any]]:
+    """`person-name` (G-155), an info: the sign of a real person's name in a digest or an artefact, to replace by a role and an organisation."""
+    found: list[dict[str, Any]] = []
+    original = text.split("\n")
+    for index, line in enumerate(vl.mask(text, inline_code=True).split("\n")):
+        for what, pattern in PERSON_RES:
+            if pattern.search(line):
+                found.append(
+                    {
+                        **finding(
+                            "person-name",
+                            "info",
+                            rel,
+                            first + index,
+                            f"{what} : une personne se nomme par son rôle et son organisation",
+                            "remplacer le nom par un rôle (« le sponsor, direction financière »)",
+                        ),
+                        "context": original[index].strip()[:120],
+                    }
+                )
+                break
+    return found
+
+
 def pins_of(art: vl.Artefact) -> list[tuple[str, str | None, int]]:
     """The company standards an artefact pins: `ck:<id>@<version>` in the text, or `ck:<id>` then its version in the next table cell."""
     masked = vl.mask(art.text)
@@ -1406,6 +1605,9 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 "Pass the artefacts written, and run check.py with no path to read the whole history.",
             )
         )
+    for _given, hit in skipped:
+        if vl.in_inbox(root, hit):
+            findings += check_person_names(hit.relative_to(root).as_posix(), vl.read_text(hit))
     declared = declared_repositories(root)
     acceptance = acceptance_repositories(vault, declared)
     unchecked: set[str] = set()
@@ -1431,7 +1633,7 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         if kind is not None and kind.name == "requirement" and not art.error:
             findings += check_criterion_form(art)
         if not art.error:
-            findings += check_entries(art)
+            findings += check_entries(art) + check_stale_questions(vault, art)
         if kind is not None and kind.name == "architecture" and not art.error and not vault.of_type("adr"):
             findings += check_adr_placeholders(vault, art)
     ids = {a.id for a in targets} | {hit.stem for _given, hit in skipped if vl.in_history(root, hit)}
@@ -1443,6 +1645,15 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         findings += check_adr_count(vault)
     findings += check_pairing(vault, None if not args.paths else names)
     findings += check_glossary(vault, targets)
+    for art in targets:
+        if not art.error:
+            first = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
+            findings += check_person_names(art.rel, art.body, first)
+    vocabulary = method_vocabulary(root)
+    if vocabulary is not None:
+        for art in targets:
+            if not art.error:
+                findings += check_method_words(art, vocabulary)
     findings += check_pins([a for a in targets if not a.error])
     order = {"error": 0, "warning": 1, "info": 2}
     findings.sort(key=lambda f: (order[f["severity"]], f["file"], f["line"] or 0, f["rule"]))

@@ -38,6 +38,8 @@ HYPOTHESIS = "[hypothèse]"
 NONE_VALUES = {"", "aucun", "aucune", "aucun.", "aucune.", "-", "—", "néant", "sans objet"}
 ADR_ID_RE = re.compile(r"^adr-\d{3,}$")
 SCREEN_RE = re.compile(r"sc-?(\d+)(?:\s+(?:à|a)\s+sc-?(\d+))?")
+RANGE_RE = re.compile(r"(?<![\w-])sc-?\d+\s+(?:à|a)\s+sc-?\d+\b")
+BARE_STATE_RE = re.compile(r"(?<![\w#-])st\d+\b")
 JOURNEY_RE = re.compile(r"jrn-\d{3,}")
 ADR_SECTIONS = ("Porte sur", "Empêche", "Règle", "Pourquoi", "Depuis", "Décidé par")
 EXCEPTION_SECTIONS = ("Portée de l'exception", "Risque et parades", "À revoir avant le")
@@ -654,6 +656,7 @@ def op_rewrite_citations(ctx: Context, spec: dict[str, Any]) -> OpResult:
     """`sc<n>`, `experience#sc<n>`, `experience#st<n>` and the old file names become the new forms, in `scope` only."""
     result = OpResult("rewrite-citations", ", ".join(spec["scope"]))
     unmapped: set[str] = set()
+    left: list[str] = []
 
     def state(match: re.Match[str]) -> str:
         new = ctx.states.get(f"st{match.group(1)}")
@@ -666,6 +669,12 @@ def op_rewrite_citations(ctx: Context, spec: dict[str, Any]) -> OpResult:
             text = read(path)
             if text is None:
                 continue
+            for found in RANGE_RE.finditer(text):
+                left.append(
+                    f"{path.relative_to(ctx.root).as_posix()}: « {found.group(0)} » (a range names only its ends)"
+                )
+            for found in BARE_STATE_RE.finditer(text):
+                left.append(f"{path.relative_to(ctx.root).as_posix()}: « {found.group(0)} » (a bare state number)")
             new = re.sub(r"(?<![\w-])experience#st(\d+)\b", state, text)
             new = re.sub(r"(?<![\w-])experience#sc(\d+)\b", lambda m: screen_name(int(m.group(1))), new)
             for old_name, new_name in spec.get("files", []):
@@ -675,6 +684,10 @@ def op_rewrite_citations(ctx: Context, spec: dict[str, Any]) -> OpResult:
                 write(ctx, path, new, result, created=False)
     if unmapped:
         result.notes.append(f"{len(unmapped)} state citations name no state of the experience, left as they are")
+    if left:
+        result.notes.append(
+            "old numbering the engine could not map, to reword by hand: " + "; ".join(dict.fromkeys(left))
+        )
     return result
 
 

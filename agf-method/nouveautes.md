@@ -3,6 +3,12 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.8.6
+
+Le vault est lu de plus près : les mots de statut et de rôle qui ne sont pas ceux de la méthode sont signalés, de même que les questions déjà tranchées par un requirement, ou posées sur un élément abandonné.
+Le nom d'une vraie personne, dans un artefact ou dans un digest importé, est lui aussi signalé.
+La mise à jour dit maintenant ce qu'elle n'a pas pu reprendre : les citations qu'elle n'a pas su convertir sont listées.
+
 ## 0.8.5
 
 Le vault peut maintenant alimenter un écran ou un tableau de bord : un outil le lit en JSON, avec les artefacts, les liens entre eux et les formes d'identifiants.

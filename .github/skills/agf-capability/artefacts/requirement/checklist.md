@@ -30,6 +30,7 @@ The owner's principles (analyst: precision) add to this list at creation and val
 - [ ] **Glossary.** Domain nouns are the product glossary's terms, used identically; no synonym introduced.
 - [ ] **Criteria cover the behaviour (functional).** At least one nominal criterion, each `Si … alors` case and each real boundary has its own criterion, and no criterion adds behaviour the statement does not state; when the behaviour has them, authorised and unauthorised roles, allowed and forbidden transitions, repetition and rejections that leave no side effect each have a criterion.
 - [ ] **Criteria are decidable (functional).** Exact values where they matter; each `Alors` can be confirmed by a test or a demonstration; no criterion merely rephrases the statement.
+- [ ] **Statuses exist.** Every status named in a criterion exists for that artefact type in the glossary's « Statuts » table, written with its English value.
 - [ ] **Criteria are proportionate.** Each criterion answers a rule or a risk of the statement; no security, GDPR or performance criterion without a source giving a behaviour or a threshold.
 - [ ] **Data is fictitious.** The Gherkin uses minimal, invented data; no real personal data or secret.
 - [ ] **Threshold earns its place (non-functional).** Value, unit, aggregation, operating conditions, window and pass/fail boundary are all present, and product-specific, not boilerplate.
