@@ -40,11 +40,6 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Questions ouvertes
 
-- **q2** · 2026-10-22 · open · the CI step failed twice in a row with the same fingerprint (contract)
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -71,6 +66,9 @@ _2 décisions remplacées, voir l'historique._
 - **d9** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d10** · 2026-10-22 · La cause de l'échec du stage contract est le fichier de contrat repositories.yaml de ftr-005, qui était un document OpenAPI complet pour une évolution compatible ; il est maintenant un fichier partiel (ftr-005#d27). Le code du builder était juste : on relance le build de la story sans le modifier.
+  - Raison : Les deux échecs de la CI avaient la même empreinte contract (« le contrat généré diffère du contrat agréé »), parce que le script ci/contract prenait le fichier complet pour un nouveau contrat et remplaçait la base du back end. Le routes déjà décrites sont inchangées et la route repositories du back end est égale au fichier. Décision prise par le coordinateur par délégation du product owner.
+  - Décidé par : coordinateur
 
 ## Trace
 
