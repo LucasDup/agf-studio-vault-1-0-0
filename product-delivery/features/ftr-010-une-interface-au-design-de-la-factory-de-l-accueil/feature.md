@@ -2,7 +2,7 @@
 id: ftr-010
 type: feature
 title: Une interface au design de la factory, de l'accueil au diff
-status: validated
+status: ready
 template_version: 6
 slice: null
 kpis: []
@@ -100,6 +100,9 @@ _1 décision remplacée, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@693982f274575be76b84c4638b4b46efe35b38a2
+- **d11** · 2026-10-23 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par product
+  - Décidé par : product
 
 ## Questions ouvertes
 
