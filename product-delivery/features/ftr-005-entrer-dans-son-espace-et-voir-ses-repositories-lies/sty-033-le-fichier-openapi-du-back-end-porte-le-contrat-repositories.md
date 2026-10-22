@@ -57,8 +57,9 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - **d6** · 2026-10-22 · Le clone d'agf-studio-back est présent sous repositories/ du vault et son fichier agf-studio-back:contracts/openapi.yaml décrit déjà listVaults, listArtifacts, getArtifact, getArtifactLinks, getArtifactHistory, getArtifactDiff et getVaultOverview, comme le dit la section Contrats de l'architecture : la story y ajoute la route des repositories liés [observé].
   - Raison : Lecture du clone le 2026-10-22 (dernier commit « Merge sty-015 ») : les sept operationId du fichier sont ceux que l'architecture liste, aucune route repositories n'y figure encore. La validité du fichier (c2) reste à prouver par l'outil de validation, que la story demande.
   - Décidé par : business analyst
-- **d7** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d22 : les constats de sty-033#d5 sont corrigés ; c1 vérifie que la description du champ role suit le champ kind et vaut null sans artefact ou sans kind, la Description est une phrase, le chemin est product-knowledge/architecture/repositories/, et le contrat repositories.yaml recopié lit bien le kind (ftr-005#d17). Aucun constat.
-  - Raison : Revue de conception de la factory avant l'Accept, quatrième passe.
-  - Remplace : sty-033#d5
+_2 décisions remplacées, voir l'historique._
+
+- **d8** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d24 : story inchangée depuis sty-033#d7 ; c1 vérifie que la description du champ role suit le champ kind et vaut null sans artefact ou sans kind. Le retard de la description du champ remote du contrat sur ftr-005#d20 relève de agf-architecture (ftr-005#d24), pas de la story, qui recopie le contrat.
+  - Raison : Revue de conception de la factory avant l'Accept, cinquième passe.
+  - Remplace : sty-033#d7
   - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._

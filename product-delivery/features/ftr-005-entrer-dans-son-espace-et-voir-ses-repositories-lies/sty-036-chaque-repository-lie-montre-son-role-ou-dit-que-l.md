@@ -60,8 +60,9 @@ Un product owner ou un business analyst lit le rôle de chaque repository lié, 
 - **d6** · 2026-10-22 · Un repository que l'architecture ne décrit pas est listé sans rôle, avec sur sa ligne la mention « L'architecture ne décrit pas ce repository. » (phrase en [hypothèse]), dans l'élément `linked-repositories-row-role-missing` ; les autres lignes gardent leur rôle dans `linked-repositories-row-role`, comme sc-009#st2 le décrit.
   - Raison : sc-009#st2 (Repository que l'architecture ne décrit pas) donne désormais l'état, la phrase et l'identifiant de test que sty-036#q1 réclamait ; la phrase reste une [hypothèse] de l'écran. Ce qui renverserait la phrase : une autre formulation de l'UX designer dans sc-009.
   - Décidé par : UX designer
-- **d7** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d22 : les constats de sty-036#d5 sont corrigés ; c1 dit « ce repository est listé sans rôle » et les autres gardent leur rôle, les Références citent architecture#d3, req-027#d2 et ftr-005#d16, et le kind est joint par links.py repositories, script d'agf-method (adr-018). La mention suit sc-009#st2 (sty-036#d6). Aucun constat.
-  - Raison : Revue de conception de la factory avant l'Accept, quatrième passe.
-  - Remplace : sty-036#d5
+_2 décisions remplacées, voir l'historique._
+
+- **d8** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d24 : story inchangée depuis sty-036#d7 ; c1 limite l'absence de rôle au repository non décrit, les Références citent architecture#d3, req-027#d2 et ftr-005#d16, la mention suit sc-009#st2. Aucun constat.
+  - Raison : Revue de conception de la factory avant l'Accept, cinquième passe.
+  - Remplace : sty-036#d7
   - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._
