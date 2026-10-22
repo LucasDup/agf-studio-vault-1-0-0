@@ -150,6 +150,9 @@ _5 décisions remplacées, voir l'historique._
   - Raison : Confirmation du product owner le 2026-10-22.
   - Remplace : ftr-004#d24
   - Décidé par : product owner d'agf-studio
+- **d28** · 2026-10-23 · Les fichiers de contrat space-setup.yaml, space-progress.yaml, space-code-repositories.yaml et conversation-attachments.yaml deviennent des fichiers partiels : ils ne gardent que `paths` et `components`, sans `openapi` ni `info`, chaque valeur inchangée. La phrase « écrites en entier dans contracts/ » sous le tableau « Évolutions de contrat » n'est plus vraie : les quatre lignes sont compatible et le back end sert un seul contrat, agf-studio-back:contracts/openapi.yaml.
+  - Raison : Même cause que ftr-005#d27 et ftr-006#d14 : un fichier OpenAPI complet sous une ligne compatible est pris par le script ci/contract pour un nouveau contrat et remplace la base du back end, ce qui a bloqué sty-033, sty-058 et sty-059. Règle de agf-architecture, « Contract changes of a feature », point 2, et adr-058 (« une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées »). La feature est déjà ready : le fichier change sur la demande expresse du coordinateur, par délégation du product owner, avant tout build ; aucune story n'est touchée. Comparaison des clés gardées avec les fichiers d'avant : égales.
+  - Décidé par : Architect
 
 ## Questions ouvertes
 

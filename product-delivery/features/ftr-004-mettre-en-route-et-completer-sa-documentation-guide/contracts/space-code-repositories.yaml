@@ -1,16 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat space-code-repositories
-  version: 0.1.0
-  description: |
-    Contrat `space-code-repositories` de ftr-004 (req-066#ac1 à ac14), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Les repositories de code que le vault déclare (`agf-method/config.toml`, lu par `uv run agf-method/scripts/links.py repositories`, adr-018), chacun lié ou non sur le poste ; lier ajoute le repository à la liste des repositories liés de l'agrégat espace puis le clone en lecture seule, avec le jeton du code, sur la branche déclarée, dans `code/<repository>/` du dossier des données (adr-072) ; délier l'en retire puis supprime le clone (req-066#ac4).
-    La liste des repositories liés de l'agrégat espace fait foi, le clone n'en est que la matérialisation (adr-069, adr-072) : un repository est `lie` quand il est dans la liste et que son clone est complet ; au démarrage et à chaque relecture, le back end reclone un repository de la liste sans clone complet (req-066#ac10) et supprime le clone d'un repository que le vault ne déclare plus (req-066#ac12).
-    Relecture : avec le vault, au moins toutes les 30 secondes et à chaque « actualiser », le back end relit le remote de chaque repository lié et avance son clone en avance rapide (adr-071, req-066#ac3) ; une relecture qui échoue garde le clone et dit sa cause dans `lastReadError` (req-066#ac11).
-    Le clone est asynchrone : lier répond 202 avec `Location`, et l'état se lit sur le repository ; un clone qui échoue ne laisse aucun clone partiel et dit sa cause dans `cloneError` (req-066#ac6, ac7, ac13). Lier un repository déjà lié ou en cours de clone répond 202 avec la même `Location`, sans second clone (req-066#ac14).
-    Rien n'est jamais écrit sur le remote d'un repository de code : ni commit, ni branch, ni push (req-066#ac9, adr-048).
-    Accès : comme `space-setup`, connexion allumée, 401 sans session valide et 403 hors de la liste de l'espace (req-042#ac2) ; connexion éteinte, ni 401 ni 403, et la route sert l'espace déclaré, désigné par le trigramme de la configuration du poste (adr-072).
-    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (lier est la création d'un lien, délier sa suppression), 202 + Location pour un traitement asynchrone, 204 pour une suppression, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
 paths:
   /api/v1/spaces/{trigramme}/code-repositories:
     get:

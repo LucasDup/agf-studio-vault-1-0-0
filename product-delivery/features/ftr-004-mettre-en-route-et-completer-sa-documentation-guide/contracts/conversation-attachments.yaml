@@ -1,15 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat conversation-attachments
-  version: 0.1.0
-  description: |
-    Contrat `conversation-attachments` de ftr-004 (req-067#ac1 à ac19), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058). Les conversations elles-mêmes sont dans le contrat `conversations` de ftr-002.
-    Joindre un fichier ou une archive ZIP à une conversation ouverte : le back end le contrôle, puis le dépose lui-même dans `inbox/` du worktree de la conversation, et nulle part ailleurs (adr-073, adr-072) ; il n'écrit jamais un artefact, une entrée ni un statut.
-    Contrôles, tous faits avant toute écriture (adr-073) : nom simple (sans `/`, `\`, `..`, caractère de contrôle ni point initial, req-067#ac13) ; format admis, contenu conforme à l'extension, 20 Mo au plus (req-067#ac2, ac3) ; pour une archive, aucune entrée hors de son dossier, ni chiffrée, ni illisible, 100 Mo décompressés et 500 fichiers au plus (req-067#ac8, ac9, ac10), une entrée d'un format refusé sautée et nommée (req-067#ac14), une archive dans l'archive gardée comme fichier (req-067#ac11) ; aucun secret dans le texte, ou dans le texte extrait d'un `.docx`, `.xlsx`, `.pptx` ou `.pdf` (req-067#ac6, ac12, ac19, outil d'extraction [hypothèse]).
-    Une archive se décompresse dans `inbox/<nom de l'archive>/`, ou `inbox/<nom de l'archive>-2/` (puis `-3`…) quand ce dossier existe déjà dans le worktree (req-067#ac15). Un fichier joint du même nom qu'un document de la branche principale le remplacera au « OK » (req-067#ac4) ; un second fichier joint du même nom dans la conversation remplace le premier (req-067#ac16) ; la réponse le dit dans `replaces`.
-    Après le dépôt, le back end demande à l'agent de la conversation de lancer `agf-inbox` dans le worktree : le résumé `<fichier>.md` est écrit avant le « OK » et se relit avec le fichier dans `conversation-review` (req-067#ac18, adr-073). « OK » fait le commit, contrôle le diff contre les secrets et fusionne (`conversations`, adr-048, adr-049, adr-070) ; abandonner la conversation n'écrit rien dans la branche principale (req-067#ac5).
-    Accès : comme `conversations`, connexion allumée, 401 sans session valide et 403 hors de la liste de l'espace (req-042#ac2) ; connexion éteinte, ni 401 ni 403, et la conversation est celle de l'espace déclaré (adr-072).
-    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (joindre est la création d'un fichier joint, retirer sa suppression), 201 + Location à la création, 204 pour une suppression, 409 pour un conflit d'état, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
 paths:
   /api/v1/conversations/{id}/attachments:
     get:
