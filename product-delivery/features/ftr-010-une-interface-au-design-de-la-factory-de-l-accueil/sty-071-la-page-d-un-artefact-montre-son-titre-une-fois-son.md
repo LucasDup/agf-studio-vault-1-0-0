@@ -34,3 +34,9 @@ Le product owner lit la page d'un artefact avec son titre une seule fois, une li
 
 - ftr-010 — « Terminé quand » 6
 - design#cp2, design#cp4, design#cp9, design#cp13, design#cp16, design#d8
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : critères req-074#ac1 à ac6 cités et décidables, dépendances justes. Constat moyen : le corps sans titre ou l'artefact sans ID (req-074#ac1, ac2) et le panneau de liens plus haut que la fenêtre (req-074#ac4), reportés au découpage par ftr-010#d3, n'ont aucune vérification dans la story.
+  - Raison : Aucun constat élevé ; une lacune de cas moyenne.
+  - Décidé par : reviewer

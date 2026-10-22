@@ -32,3 +32,9 @@ Le product owner voit, sur chaque écran construit de l'espace, le même bandeau
 - ftr-010 — « Terminé quand » 2
 - design#d13, design#cp12
 - experience — « Navigation de l'espace » et règle « Pas de rechargement dans un espace »
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : excellent. Revue de spécification : critères req-069#ac1 à ac4 cités et décidables, dépendance à sty-065 juste, une tranche ; aucun constat.
+  - Raison : Toutes les dimensions tiennent, aucun constat.
+  - Décidé par : reviewer

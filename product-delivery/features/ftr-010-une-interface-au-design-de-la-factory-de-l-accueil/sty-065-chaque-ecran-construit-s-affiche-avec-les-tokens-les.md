@@ -35,6 +35,12 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
 - design#d10, design#d11, design#cp1
 - agf-studio-front:src/app — l'audit `src-009` y relève l'absence d'une feuille de style globale
 
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : titre, description, critères req-068#ac1 à ac5 cités et décidables, une tranche. Constat moyen : l'état du front n'a pas été lu (sty-065#q1, clone absent), la référence agf-studio-front:src/app repose sur l'audit src-009.
+  - Raison : Aucun constat élevé ou critique ; une réserve moyenne déjà portée par la question ouverte.
+  - Décidé par : reviewer
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-22 · open · Le clone de agf-studio-front est absent du poste : son état (feuille de style globale, polices, structure des écrans) n'a pas été lu, et le découpage de ftr-010 repose sur l'audit src-009. Le builder confirme-t-il l'état du front avant de commencer ?

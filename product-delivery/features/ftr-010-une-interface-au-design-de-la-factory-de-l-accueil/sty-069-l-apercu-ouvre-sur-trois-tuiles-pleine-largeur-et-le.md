@@ -33,3 +33,9 @@ Le product owner ouvre l'aperçu d'un espace sur trois tuiles de chiffres, lit l
 - ftr-010 — « Terminé quand » 5
 - design#cp15, design#d9
 - experience#d11 — « Aperçu du vault »
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : critères req-072#ac1 à ac5 cités et décidables, dépendances justes. Constat moyen : le clavier des pastilles de statut et la conservation du choix, reportés au découpage par ftr-010#d3, n'ont aucune vérification propre à la story ; ajouter un critère de story (une pastille s'atteint au clavier et se choisit par Entrée ou Espace) ou les inscrire en question.
+  - Raison : Aucun constat élevé ; une lacune de cas moyenne.
+  - Décidé par : reviewer

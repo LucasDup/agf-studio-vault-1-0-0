@@ -34,3 +34,9 @@ Le product owner ne voit jamais une page blanche : un chargement montre des bloc
 - ftr-010 — « Terminé quand » 4
 - design#cp8, design#cp29, design#d12
 - experience — règles « Une attente montre ce qui charge, à sa place » et « Un état vide dit ce que l'écran montrera »
+
+## Décisions
+
+- **d1** · 2026-10-22 · Verdict global : excellent. Revue de spécification : critères req-071#ac1 à ac6 cités et décidables, dépendances à sty-065 et sty-066 justes. Constat faible : le squelette de req-071#ac1 suit les dimensions des tuiles et des lignes d'avant sty-069 et sty-070, qui devront le reprendre ; à noter dans leurs limites.
+  - Raison : Aucun constat élevé ni moyen.
+  - Décidé par : reviewer
