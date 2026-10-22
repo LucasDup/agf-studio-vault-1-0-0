@@ -2,7 +2,7 @@
 id: sty-064
 type: story
 title: "L'écran du journal des décisions liste les entrées du vault"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-026]
 depends_on: [sty-059]
@@ -62,3 +62,9 @@ Un écran, ouvert depuis la navigation, affiche le journal des décisions de l'e
 - **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d3** · 2026-10-23 · Revue du code : passed au tour 2 (run code-reviewer-d6c57a6c) : Réussite, tour 2. F1 est corrigé : sur les captures, les liens du journal et de la navigation du vault sont maintenant en navy. F2 n'est pas corrigé et reste minor (repli inutile dans state()). Le delta n'apporte aucun nouveau retour.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d4** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
