@@ -2,7 +2,7 @@
 id: sty-034
 type: story
 title: "L'affichage liste les repositories liés avec leur nom, leur remote et leur branche"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-033]
