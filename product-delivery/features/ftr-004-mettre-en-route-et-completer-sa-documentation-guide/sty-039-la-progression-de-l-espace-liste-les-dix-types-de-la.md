@@ -58,3 +58,12 @@ Un membre de l'espace voit sur l'accueil les dix types de la connaissance produi
 - **d5** · 2026-10-22 · [hypothèse] Les clones locaux de agf-studio-back et de agf-studio-front contiennent le code de lecture des artefacts décrit par l architecture, à étendre, sans story de mise en place.
   - Raison : Revue de spec de ftr-004 : sty-039#q1 était une hypothèse laissée en question ouverte, qui bloquait le passage à ready (D110) ; la question est close par cette décision.
   - Décidé par : exécution headless
+- **d6** · 2026-10-22 · Revue de spec de ftr-004, second passage après le tour de correction (lentille critique, angles développeur, UX designer, product manager et architecte) : verdict excellent. Les constats de ftr-004#d7 sur sty-039 sont corrigés : le chemin d'échec est couvert (sty-039#c1, 503 space-progress-unavailable, conforme à contracts/space-progress.yaml), le contrat est cité dans les Références, sty-039#q1 est devenue la décision [hypothèse] d5, et la story a trois critères. Un constat faible reste, sans correction appliquée : sty-039#c1 dit seulement ce qui n'est pas montré ; ce que voit le membre quand le vault est illisible n'a pas d'état dans sc-015 et ce comportement durable n'est porté par aucun critère de req-047 (ftr-004#q6, sc-015#q1).
+  - Raison : Revue de spec de la factory, second passage limité à sty-039 et sty-043 (agf-review, exécution headless, 2026-10-22) ; dimensions : développeur solide, UX designer correcte, product manager solide, architecte solide ; check.py ne relève rien sur la story.
+  - Décidé par : reviewer
+- **d7** · 2026-10-22 · Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.
+  - Raison : Revue de spec de ftr-004, second passage : l'hypothèse sur les clones est la décision d5 taguée [hypothèse], aucune question n'est ouverte, check.py ne relève aucun lien cassé.
+  - Décidé par : reviewer
+- **d8** · 2026-10-22 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
+  - Raison : Revue de spec de ftr-004, second passage : trois critères dont un chemin d'échec, description en une phrase, références par ID, rien ne contredit req-047 ni les contrats ; le seul constat restant est faible ; ftr-004 est validated.
+  - Décidé par : reviewer
