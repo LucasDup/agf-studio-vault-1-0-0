@@ -52,5 +52,8 @@ La route du journal renvoie les décisions et les questions encore dans les arte
 - **d2** · 2026-10-22 · La lacune de la lecture du journal est notée ici : aucun script d'agf-method ne liste toutes les entrées d'un vault, donc la lecture du journal est provisoire (adr-018) ; elle est à remonter à agf-method. Le critère sty-062#c1 ne porte plus de question ouverte, pour que la story puisse passer ready puis done.
   - Raison : Correction de la revue de conception (sty-062#d1) : c1 exigeait une question ouverte, interdite pour ready et pour done.
   - Décidé par : exécution headless
+- **d3** · 2026-10-22 · Verdict global : excellent. Seconde passe après la correction : le critère sty-062#c1 ne demande plus de question ouverte, la lacune est notée dans sty-062#d2 et q1 est close (constat critique de sty-062#d1 corrigé). Critères solide, références correcte. Faible : la référence « adr-043 — délais » mène au délai de 10 s par adr-043 qui reprend adr-033 ; citer adr-033 directement serait plus net (constat moyenne de sty-062#d1 réduit à faible, laissé tel quel).
+  - Raison : Revue de conception de ftr-006, seconde passe sur sty-062 seule.
+  - Décidé par : reviewer
 
 ## Questions ouvertes
