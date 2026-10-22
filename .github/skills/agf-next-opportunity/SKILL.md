@@ -35,7 +35,8 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 
 1. **Read.** List `product-knowledge/opportunities/`.
    Keep the opportunities whose status is `new` or `exploring` and that no requirement which is not `retired` lists in its `opportunities` (those are promoted, a state computed when read); `parked` and `dropped` are not open.
-   If there is none, say so in French (the ranking is empty, which never answers a request for a feature) and suggest `agf-opportunity` to note a request.
+   Also run `uv run {project-root}/agf-method/scripts/links.py overview` and keep its `proposed_without_feature`: `proposed` requirements that no feature groups yet, often the best work ready, though no opportunity lists them any more once promoted.
+   If there is no open opportunity, say so in French (the ranking of opportunities is empty, which never answers a request for a feature), show those requirements if there are some, and suggest `agf-opportunity` to note a request.
    For each one read the need, every request (date, organisation, excerpt), the deadlines, and the `capabilities` and `kpis` links.
 2. **Evidence.** Count the distinct organisations that asked (an organisation asking twice counts once for breadth) and note the date of the latest request.
 3. **Deadline.** Take the nearest deadline that is still ahead of today, with its consequence and origin tag.
@@ -48,6 +49,7 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
    If the PM confirms, invoke `agf-opportunity` to add the requests to one and to drop the other with its reason, with no voice change, then rank again.
 6. **Present.** Show the ranking as a short table (rank, ID, title, organisations, latest request, deadline, impact), then, for the first three, the reasons in one or two sentences each in French, citing the artefact IDs.
    Tell what was missing (no deadline, no link, no KPI) rather than guessing it.
+   Below the ranking, list `proposed_without_feature` apart (ID, title, capability), unranked: they are grouped by `agf-feature`, and the PM may prefer one to a request.
    End by asking which one the PM picks; the ranking proposes and the PM decides.
    The criteria, the ties and the wording of the reasons are in `{skill-root}/references/ranking.md`: read it before presenting.
    The order of criteria is the design's: evidence (distinct organisations, then recency), then the nearest deadline still ahead, then expected impact.
@@ -79,8 +81,8 @@ With nothing piped the script refuses at once (exit 2); a here-document is alway
 **Steps that must run**
 
 1. Activation 1 and 2: `resolve.py --skill agf-next-opportunity` and the persistent facts; read the persona section of `.github/agents/agf-pm.agent.md` for its principles, without changing voice.
-2. Rank, steps 1 to 5: read every open opportunity, count the distinct organisations and the latest request, take the nearest deadline still ahead, read the PRD and the KPIs for the impact, and propose merges without applying them.
-3. Present: the ranking and the reasons of the first three, citing artefact IDs, in the result as `assumptions` (one entry each), and what was missing (no deadline, no link, no KPI).
+2. Rank, steps 1 to 5: read every open opportunity and `links.py overview` for `proposed_without_feature`, count the distinct organisations and the latest request, take the nearest deadline still ahead, read the PRD and the KPIs for the impact, and propose merges without applying them.
+3. Present: the ranking and the reasons of the first three, citing artefact IDs, in the result as `assumptions` (one entry each), the requirements `proposed` with no feature, and what was missing (no deadline, no link, no KPI).
 4. Finish: the outcome event `logs.py event --input '{"type": "outcome", "skill": "agf-next-opportunity", "agent": "agf-pm", "outcome": "finished"}'`.
 
 **Stop as `blocked`** when no opportunity is open; this is not a failure of the request, so end `complete` with an empty ranking, and `blocked` is only for a missing product (no `product-knowledge/opportunities/` folder), with that `reason`.

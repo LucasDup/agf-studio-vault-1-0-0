@@ -1148,15 +1148,19 @@ class Vault:
         return declared_repositories(self.root)
 
     def highest(self, type_name: str) -> int:
-        """The highest number issued for a type: files are never deleted, so it is the highest ever issued, or reserved."""
+        """The highest number issued for a type: files are never deleted, so it is the highest ever issued, or reserved.
+
+        A number whose artefact folder was removed but whose `history/<id>.md` survives still counts (G-147).
+        """
         kind = self.types[type_name]
         best = 0
         pattern = re.compile(rf"^{kind.trigram}-(\d+)(?:-|\.md$|$)")
-        for art in self.artefacts:
-            for candidate in (art.id or "", art.path.name):
-                match = pattern.match(candidate)
-                if match:
-                    best = max(best, int(match.group(1)))
+        for candidate in [c for art in self.artefacts for c in (art.id or "", art.path.name)] + history_names(
+            self.root
+        ):
+            match = pattern.match(candidate)
+            if match:
+                best = max(best, int(match.group(1)))
         return max(best, reserved_numbers(self.root).get(kind.trigram, 0))
 
     def next_number(self, name: str, kind: str) -> int:

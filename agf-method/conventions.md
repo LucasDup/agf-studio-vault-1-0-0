@@ -105,6 +105,8 @@ Any other choice goes to the history only (`"history_only": true` in the script'
 | dropped | `dropped` | `Raison : <pourquoi>`, then `Fermée par : <qui>` when the closer is named |
 | moved | `moved` | `Déplacée vers : <id>#q<m>` (the new open question in the target) |
 
+A decision may answer several questions (one `answer` per question).
+A decision that answers only part of a question is recorded with `entries.py answer … --partial`: the question stays `open` and gains `Réponse partielle : <id>#d<n>[, …]`; it is closed by a later `answer` without `--partial`, or dropped.
 A moved question is first written in its target as a new open question `q<m>`, with the same date, text and fields and a field `Venue de : <artefact>#q<n>`; the target must take questions.
 The script gives an answered, dropped or moved question its new state and extra line and moves it to the history, so `## Questions ouvertes` holds open questions only.
 The answer becomes a decision of the artefact only if it is load-bearing.
@@ -158,5 +160,6 @@ Each type's `artefact.toml` also holds `[artefact.gates_fr]`: the same status ke
 The English line stays the key everywhere (`to_confirm`, the `confirmed` input of `transition.py`, the script checks); the French text is what the user reads.
 When a transition confirms at least one `[review]` line, `transition.py` records one decision in French that names the target status and lists the French texts of the lines confirmed, in the order of the gates; it records none when no line is confirmed.
 A reviewer's decision in a factory vault confirms a line when it cites the English line or its French text.
+Each status has a `kind` and a French display `label` in `[artefact.status.<status>]`: `initial` (the status a new artefact starts in, exactly one per type), `in-force` (alive and in use, including every working status), `closed` (finished: `done`) and `withdrawn` (given up or replaced: `dropped`, `retired`, `superseded`); a viewer reads them from `resolve.py --artefact`, while files and sentences keep the English value (D92).
 `retired` and `dropped` are terminal: to revive something, create a new artefact that cites the old one.
 Files are never deleted.

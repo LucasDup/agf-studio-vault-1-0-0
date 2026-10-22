@@ -8,18 +8,24 @@ Commandes :
   incoming <id>              les artefacts qui pointent vers <id> par un champ de lien, calculés à la lecture
   resolve <id>[#<entrée>]    le chemin, le type, le titre et le statut, plus la ligne d'une entrée (le chemin et la ligne de l'historique pour une entrée qui a quitté l'artefact)
   criteria <sty-id>          les critères d'acceptation d'un ticket, dans l'ordre de sa section, chacun avec son texte et son étiquette de test (`@req-014-ac2`, `@sty-005-c1`), plus l'étiquette du ticket (`@sty-005`) ; un critère que le requirement a barré en place (`### ac2 · ~~titre~~`) porte `retired: true`
-  overview                   l'état du vault : comptes par type et statut, opportunities promues (calculé), questions bloquantes ouvertes, features `validated` (en attente de découpage ou d'acceptation) et `ready`, tickets qui peuvent démarrer (`tickets.py next`)
+  overview                  l'état du vault : comptes par type et statut, opportunities promues (calculé), questions bloquantes ouvertes, features `validated` (en attente de découpage ou d'acceptation) et `ready`, requirements `proposed` qu'aucune feature ne groupe encore (`proposed_without_feature`, avec leur capability : le travail prêt à grouper, que les opportunities promues ne montrent plus), tickets qui peuvent démarrer (`tickets.py next`)
   requirements (--capability <cap-name> | --feature <ftr-id> | --status <statut>)
                              les requirements d'une capability, d'une feature ou d'un statut en un appel : id, titre, statut, nature, capability, énoncé, critères non barrés, features, opportunities ; un requirement `retired` n'est listé que par --status retired
+  set-features <ftr-id> <req-id>... [--remove]   range la feature dans le champ `features` de chaque requirement (ou l'en retire avec --remove), sans doublon et dans l'ordre ; un identifiant inconnu, un requirement `retired` ou un requirement sans champ `features` refuse tout ; imprime `{feature, changed: [{id, file, features}], unchanged: [id]}` (G-174)
   testids [--screen <sc-nnn>]  les identifiants de test (`data-testid`) des écrans, dans l'ordre des écrans puis de leurs lignes : `{"testids": [{screen, element, testid}], "problems": [...]}` ; `problems` liste sans échouer un identifiant mal formé, en double dans un écran ou porté par deux écrans (une experience en un seul fichier, version 4, est lue tant que le vault n'a aucun fichier d'écran)
   repositories [--name <nom>]  les dépôts déclarés dans `agf-method/config.toml` joints à leur fichier de `architecture/repositories/` : `{"repositories": [{name, remote, branch, readonly, kind, status, file, contenu, stack, contracts, ci, tests}], "problems": [...]}` ; ce qui manque est `null`, un dépôt déclaré sans fichier `active` ou un fichier `active` non déclaré est dans `problems`
   contracts <id>             les évolutions de contrat d'une feature (les lignes de son tableau) ou d'une story (les lignes dont la colonne `Story` est cette story), chacune `{contract, file, nature, story}`, plus `problems` : une ligne dont la story n'existe pas ou n'est pas de la feature
-  index                      l'aperçu des capabilities en Markdown sur la sortie standard, sans rien écrire dans le vault : par capability sa couverture (décrite ou non, requirements, journey), puis, quand le vault a des fichiers d'ADR, de dépôt ou d'écran, leur total par statut
+  artefacts                tous les fichiers d'artefact : {id, key, type, title, status, path, error} ; la clé d'un document vivant est son nom de type (`prd`)
+  graph                      tous les liens du vault : {source, target, entry, kind, field, line}, `kind` valant `frontmatter` ou `body`
+  outgoing <id>              les liens d'un artefact, chacun avec le type, le titre et le statut de sa cible
+  governing <cap|req|contrat>  les adrs `accepted` et les features de `validated` à `done` qui citent une capability, un requirement ou un contrat, à lire avant d'écrire un adr d'exception
+  index [--json]             l'aperçu des capabilities en Markdown sur la sortie standard, sans rien écrire dans le vault : par capability sa couverture (décrite ou non, requirements, journey ; « sans journey : <raison> » quand la capability n'en attend aucune et porte `without_journey`, aussi donné par `--json`), puis, quand le vault a des fichiers d'ADR, de dépôt ou d'écran, leur total par statut
 
 Les liens ne sont stockés que du côté qui dépend ; les liens inverses ne le sont jamais.
+`set-features` est la seule commande qui écrit : le champ `features` d'un requirement, jamais le corps.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
-`incoming`, `resolve`, `criteria`, `overview`, `requirements`, `testids`, `contracts` et `repositories` impriment un objet JSON ; `index` imprime du Markdown, identique pour un même vault.
-Code de sortie 0, 1 (identifiant introuvable ou entrée invalide) ou 2 (usage).
+Toutes les commandes impriment un objet JSON qui commence par `"version": 1` (une clé s'ajoute à une forme, jamais ne se renomme ni ne disparaît) ; `index` imprime du Markdown, identique pour un même vault, sauf avec `--json`.
+Code de sortie 0, 1 (identifiant introuvable ou entrée invalide, `{"error": …}`) ou 2 (usage).
 """
 
 from __future__ import annotations
@@ -37,6 +43,8 @@ import vault as vl  # pyright: ignore[reportMissingImports]
 sys.dont_write_bytecode = True
 
 NFR = "cap-nfr"
+JSON_VERSION = 1
+GOVERNING_FEATURE_STATUSES = {"validated", "ready", "in-progress", "done"}
 
 
 def summary(art: vl.Artefact) -> dict[str, Any]:
@@ -181,6 +189,7 @@ def overview(vault: vl.Vault) -> dict[str, Any]:
     ready = []
     validated = []
     promoted = promoted_ids(vault)
+    ungrouped = []
     for art in vault.artefacts:
         if art.error or art.type not in vault.types:
             continue
@@ -191,6 +200,8 @@ def overview(vault: vl.Vault) -> dict[str, Any]:
                 blocking.append(
                     {"artefact": art.id, "id": f"{art.id}#{q.id}", "file": art.rel, "line": q.line, "text": q.text}
                 )
+        if art.type == "requirement" and art.status == "proposed" and not art.frontmatter.get("features"):
+            ungrouped.append({**summary(art), "capability": art.path.parent.name})
         if art.type == "feature" and art.status == "ready":
             ready.append(summary(art))
         if art.type == "feature" and art.status == "validated":
@@ -201,6 +212,7 @@ def overview(vault: vl.Vault) -> dict[str, Any]:
         "blocking_questions": sort(blocking),
         "validated_features": sort(validated),
         "ready_features": sort(ready),
+        "proposed_without_feature": sort(ungrouped),
         "promoted_opportunities": sorted(promoted & {a.id for a in vault.of_type("opportunity") if a.id}),
         "tickets_to_start": [t["id"] for t in tickets.classify(tickets.build_tree(vault, None))["ready_to_start"]],
     }
@@ -227,42 +239,118 @@ def journeys_of(vault: vl.Vault, cap: vl.Artefact, req_ids: set[str]) -> int:
     return total
 
 
-def index(vault: vl.Vault) -> str:
+def index_data(vault: vl.Vault) -> dict[str, Any]:
+    """The capabilities overview as data: what `index` prints as Markdown and `index --json` prints as is."""
     capabilities = sorted(vault.of_type("capability"), key=lambda a: (a.id == NFR, a.id or ""))
-    lines = ["# Aperçu des capabilities", ""]
-    if not capabilities:
-        lines += ["Aucune capability.", ""]
-    else:
-        live = [c for c in capabilities if c.status != "retired"]
-        described = sum(c.status == "active" for c in live)
-        plural = "s" if described > 1 else ""
-        noun = "capabilities" if described > 1 else "capability"
-        lines += [f"{described} {noun} décrite{plural} sur {len(live)}", ""]
+    live = [c for c in capabilities if c.status != "retired"]
+    items = []
     for cap in capabilities:
-        lines += [f"## {cap.id} · {cap.title} ({cap.status or ''})", ""]
         folder = cap.path.parent
         reqs = sorted((r for r in vault.of_type("requirement") if r.path.parent == folder), key=lambda a: a.id or "")
-        state = {"active": "décrite", "retired": "`retired`"}.get(cap.status or "", "à décrire")
-        njrn = journeys_of(vault, cap, {r.id or "" for r in reqs})
-        lines += [f"Couverture : {state} · {count(len(reqs), 'requirement')} · {count(njrn, 'journey')}", ""]
+        items.append(
+            {
+                "id": cap.id,
+                "title": cap.title,
+                "status": cap.status or "",
+                "coverage": COVERAGE.get(cap.status or "", "to-describe"),
+                "journeys": journeys_of(vault, cap, {r.id or "" for r in reqs}),
+                "without_journey": str(cap.frontmatter.get("without_journey") or ""),
+                "requirements": [
+                    {
+                        "id": req.id,
+                        "title": req.title,
+                        "kind": str(req.frontmatter.get("kind") or ""),
+                        "status": req.status or "",
+                        "features": [str(f) for f in req.frontmatter.get("features") or []],
+                    }
+                    for req in reqs
+                ],
+            }
+        )
+    return {
+        "described": sum(c.status == "active" for c in live),
+        "live": len(live),
+        "capabilities": items,
+        **folders_data(vault),
+    }
+
+
+COVERAGE = {"active": "described", "retired": "retired"}
+COVERAGE_FR = {"described": "décrite", "retired": "`retired`", "to-describe": "à décrire"}
+
+
+def render_index(data: dict[str, Any]) -> str:
+    lines = ["# Aperçu des capabilities", ""]
+    if not data["capabilities"]:
+        lines += ["Aucune capability.", ""]
+    else:
+        described = data["described"]
+        plural = "s" if described > 1 else ""
+        noun = "capabilities" if described > 1 else "capability"
+        lines += [f"{described} {noun} décrite{plural} sur {data['live']}", ""]
+    for cap in data["capabilities"]:
+        lines += [f"## {cap['id']} · {cap['title']} ({cap['status']})", ""]
+        reqs = cap["requirements"]
+        state = COVERAGE_FR[cap["coverage"]]
+        reason = cap["without_journey"]
+        journeys = f"sans journey : {reason}" if reason and not cap["journeys"] else count(cap["journeys"], "journey")
+        lines += [f"Couverture : {state} · {count(len(reqs), 'requirement')} · {journeys}", ""]
         if not reqs:
             lines += ["Aucun requirement.", ""]
             continue
         lines += ["| ID | Titre | Nature | Statut | Features |", "|---|---|---|---|---|"]
         for req in reqs:
-            features = ", ".join(str(f) for f in req.frontmatter.get("features") or [])
-            kind = str(req.frontmatter.get("kind") or "")
-            lines.append(f"| {cell(req.id)} | {cell(req.title)} | {kind} | {req.status or ''} | {cell(features)} |")
+            lines.append(
+                f"| {cell(req['id'])} | {cell(req['title'])} | {req['kind']} | {req['status']} | {cell(', '.join(req['features']))} |"
+            )
         lines.append("")
-    lines += folders_section(vault)
+    lines += render_folders(data["folders"])
     return "\n".join(lines).rstrip("\n") + "\n"
+
+
+def index(vault: vl.Vault) -> str:
+    return render_index(index_data(vault))
+
+
+FEATURES_LINE_RE = re.compile(r"^features:[^\n]*(?:\n[ \t]+-[^\n]*)*", re.MULTILINE)
+
+
+def set_features(vault: vl.Vault, feature: str, req_ids: list[str], remove: bool) -> dict[str, Any]:
+    """Add `feature` to (or remove it from) the `features` of each requirement: one write per file, all or none."""
+    if not any(f.id == feature for f in vault.of_type("feature")):
+        raise vl.VaultError(f"{feature} is not a feature of the vault")
+    plan: list[tuple[vl.Artefact, list[str]]] = []
+    unchanged: list[str] = []
+    for ident in dict.fromkeys(req_ids):
+        req = next((r for r in vault.of_type("requirement") if r.id == ident), None)
+        if req is None or req.error:
+            raise vl.VaultError(f"{ident} is not a requirement of the vault")
+        if req.status == "retired" and not remove:
+            raise vl.VaultError(f"{ident} is retired: a feature cannot group it")
+        current = [str(f) for f in req.frontmatter.get("features") or []]
+        if "features" not in req.frontmatter:
+            raise vl.VaultError(f"{req.rel} has no `features` field in its frontmatter")
+        wanted = [f for f in current if f != feature] if remove else current + ([] if feature in current else [feature])
+        if wanted == current:
+            unchanged.append(ident)
+        else:
+            plan.append((req, wanted))
+    changed = []
+    for req, wanted in plan:
+        source, _body = vl.split_frontmatter(req.text)
+        head = text_head = req.text[: 4 + len(source or "")]
+        line = f"features: [{', '.join(wanted)}]"
+        head = FEATURES_LINE_RE.sub(lambda _m: line, head, count=1)
+        vl.write_text(req.path, head + req.text[len(text_head) :])
+        changed.append({"id": req.id, "file": req.rel, "features": wanted})
+    return {"feature": feature, "changed": changed, "unchanged": unchanged}
 
 
 FOLDER_TYPES = (("adr", "ADR"), ("repository", "Repositories"), ("screen", "Écrans"))
 
 
-def folders_section(vault: vl.Vault) -> list[str]:
-    """The adrs, repositories and screens by status, only when the vault has such files (D111): a one-file vault prints nothing more."""
+def folders_data(vault: vl.Vault) -> dict[str, Any]:
+    """The adrs, repositories and screens by status, only when the vault has such files (D111): a one-file vault lists none."""
     rows = []
     for name, label in FOLDER_TYPES:
         arts = [a for a in vault.of_type(name) if not a.error]
@@ -270,9 +358,16 @@ def folders_section(vault: vl.Vault) -> list[str]:
             by_status: dict[str, int] = {}
             for art in arts:
                 by_status[art.status or ""] = by_status.get(art.status or "", 0) + 1
-            rows.append(f"| {label} | {len(arts)} | {', '.join(f'{n} {s}' for s, n in sorted(by_status.items()))} |")
+            rows.append({"type": name, "label": label, "total": len(arts), "statuses": dict(sorted(by_status.items()))})
+    return {"folders": rows}
+
+
+def render_folders(rows: list[dict[str, Any]]) -> list[str]:
+    table = [
+        f"| {r['label']} | {r['total']} | {', '.join(f'{n} {s}' for s, n in r['statuses'].items())} |" for r in rows
+    ]
     return (
-        ["## Architecture et experience", "", "| Type | Total | Statuts |", "|---|---|---|", *rows, ""] if rows else []
+        ["## Architecture et experience", "", "| Type | Total | Statuts |", "|---|---|---|", *table, ""] if rows else []
     )
 
 
@@ -402,6 +497,125 @@ def contracts(vault: vl.Vault, ident: str) -> dict[str, Any]:
     return {"id": ident, "contracts": items, "problems": problems}
 
 
+def artefacts(vault: vl.Vault) -> dict[str, Any]:
+    """Every artefact file with its id, type, title, status and path; `key` is the id (a living document's is its type name), else the path."""
+    items = [
+        {
+            "id": art.id,
+            "key": art.id or art.rel,
+            "type": art.type,
+            "title": art.title,
+            "status": art.status,
+            "path": art.rel,
+            "error": art.error,
+        }
+        for art in vault.artefacts
+    ]
+    return {"artefacts": sorted(items, key=lambda i: (i["key"], i["path"]))}
+
+
+def edges_of(vault: vl.Vault) -> list[dict[str, Any]]:
+    """Every link of every artefact, one edge per source, target, entry, kind and field, with the line of its first occurrence."""
+    found: dict[tuple[str, str, str, str, str], dict[str, Any]] = {}
+
+    def add(source: str, target: str, entry: str | None, kind: str, field: str | None, line: int | None) -> None:
+        key = (source, target, entry or "", kind, field or "")
+        found.setdefault(
+            key, {"source": source, "target": target, "entry": entry, "kind": kind, "field": field, "line": line}
+        )
+
+    for art in vault.artefacts:
+        if art.error or not art.id:
+            continue
+        kind = vault.types.get(art.type or "")
+        for field, values in vl.link_fields(kind, art.frontmatter) if kind else []:
+            for value in values:
+                target, entry = vl.parse_ref(value)
+                if vl.ID_RE.match(target) and target != art.id:
+                    add(art.id, target, entry, "frontmatter", field, None)
+        first_body_line = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
+        for link in vl.find_links(art.body, first_body_line):
+            if link.id != art.id:
+                add(art.id, link.id, link.entry, "body", None, link.line)
+    return [found[key] for key in sorted(found)]
+
+
+def graph(vault: vl.Vault) -> dict[str, Any]:
+    return {"links": edges_of(vault)}
+
+
+def outgoing(vault: vl.Vault, ident: str) -> dict[str, Any]:
+    """The links an artefact stores or writes, each with the type, title and status of its target (`null` when it points to nothing)."""
+    source = vl.parse_ref(ident)[0]
+    if not vault.find(source):
+        raise vl.VaultError(f"{source} points to nothing")
+    out = []
+    for edge in edges_of(vault):
+        if edge["source"] != source:
+            continue
+        target = vault.find(edge["target"])
+        out.append(
+            {
+                **{k: v for k, v in edge.items() if k != "source"},
+                "type": target.type if target else vault.target_type(edge["target"]),
+                "title": target.title if target else None,
+                "status": target.status if target else None,
+            }
+        )
+    return {"id": source, "outgoing": out}
+
+
+def contract_names(vault: vl.Vault) -> set[str]:
+    """The contracts the architecture lists in `## Contrats` and the features' « Évolutions de contrat » tables name."""
+    names = {cells[0] for art in vault.of_type("architecture") for _line, cells in vl.table_rows(art.text, "Contrats")}
+    for feature in vault.of_type("feature"):
+        names |= {row["contract"] for row in vl.contracts_of(feature.text)}
+    return names
+
+
+def governing(vault: vl.Vault, ident: str) -> dict[str, Any]:
+    """The accepted adrs and the features from `validated` onward that cite a capability, a requirement or a contract, to read before an exception adr is written.
+
+    A capability is cited through itself or one of its requirements; a requirement lists the features it names in `features`.
+    A contract is a name, not an ID: a feature holds it in its « Évolutions de contrat » table, an adr writes it between backticks.
+    """
+    owner = vault.find(ident)
+    via: dict[str, set[str]] = {}
+    if owner is not None and owner.type in ("capability", "requirement"):
+        kind = owner.type
+        scope = {ident}
+        if kind == "capability":
+            scope |= {r.id for r in vault.of_type("requirement") if r.path.parent == owner.path.parent and r.id}
+        for edge in edges_of(vault):
+            if edge["target"] in scope:
+                via.setdefault(edge["source"], set()).add(edge["target"])
+            elif edge["source"] in scope and edge["field"] == "features":
+                via.setdefault(edge["target"], set()).add(edge["source"])
+    elif owner is None and ident in contract_names(vault):
+        kind = "contract"
+        mark = re.compile(f"`{re.escape(ident)}`")
+        for art in vault.artefacts:
+            if art.error or not art.id:
+                continue
+            if art.type == "feature" and any(row["contract"] == ident for row in vl.contracts_of(art.text)):
+                via.setdefault(art.id, set()).add(ident)
+            elif art.type == "adr" and mark.search(vl.mask(art.body)):
+                via.setdefault(art.id, set()).add(ident)
+    else:
+        raise vl.VaultError(f"{ident} is neither a capability, a requirement nor a contract of the vault")
+    groups: dict[str, list[dict[str, Any]]] = {"adrs": [], "features": []}
+    for art in vault.artefacts:
+        if art.type == "adr" and art.status == "accepted":
+            group = "adrs"
+        elif art.type == "feature" and art.status in GOVERNING_FEATURE_STATUSES:
+            group = "features"
+        else:
+            group = None
+        if group and art.id in via and art.id != ident:
+            groups[group].append({**summary(art), "via": sorted(via[art.id])})
+    return {"id": ident, "kind": kind, **{k: sorted(v, key=lambda i: i["id"] or "") for k, v in groups.items()}}
+
+
 def run(args: argparse.Namespace) -> tuple[Any, int]:
     root = Path(args.vault) if args.vault else vl.find_vault(Path.cwd())
     if root is None or not (root / "agf-method").is_dir():
@@ -417,13 +631,23 @@ def run(args: argparse.Namespace) -> tuple[Any, int]:
         return overview(vault), 0
     if args.command == "requirements":
         return requirements(vault, args.capability, args.feature, args.status), 0
+    if args.command == "set-features":
+        return set_features(vault, args.feature, args.requirements, args.remove), 0
     if args.command == "testids":
         return testids(vault, args.screen), 0
     if args.command == "contracts":
         return contracts(vault, args.id), 0
     if args.command == "repositories":
         return repositories(vault, args.name), 0
-    return index(vault), 0
+    if args.command == "artefacts":
+        return artefacts(vault), 0
+    if args.command == "graph":
+        return graph(vault), 0
+    if args.command == "outgoing":
+        return outgoing(vault, args.id), 0
+    if args.command == "governing":
+        return governing(vault, args.id), 0
+    return (index_data(vault) if args.json else index(vault)), 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -438,10 +662,20 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument("--capability")
     listing.add_argument("--feature")
     listing.add_argument("--status")
+    grouping = sub.add_parser("set-features")
+    grouping.add_argument("feature")
+    grouping.add_argument("requirements", nargs="+")
+    grouping.add_argument("--remove", action="store_true")
     sub.add_parser("testids").add_argument("--screen")
     sub.add_parser("contracts").add_argument("id")
     sub.add_parser("repositories").add_argument("--name")
-    sub.add_parser("index")
+    sub.add_parser("artefacts")
+    sub.add_parser("graph")
+    sub.add_parser("outgoing").add_argument("id")
+    sub.add_parser("governing").add_argument("id")
+    sub.add_parser("index").add_argument(
+        "--json", action="store_true", help="les mêmes données en JSON, au lieu du Markdown"
+    )
     return parser
 
 
@@ -455,6 +689,8 @@ def main(argv: list[str] | None = None) -> int:
     if isinstance(result, str):
         sys.stdout.write(result)
     else:
+        if code == 0:  # the shape of every JSON answer is versioned; a key is added, never renamed or removed
+            result = {"version": JSON_VERSION, **result}
         print(json.dumps(result, ensure_ascii=False))
     return code
 

@@ -31,3 +31,8 @@ active = [
   "Chaque terme lié est lui-même une entrée du glossaire.",
   "Les termes sont par ordre alphabétique.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.active]
+kind = "initial"
+label = "Actif"

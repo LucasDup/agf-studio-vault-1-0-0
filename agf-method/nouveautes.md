@@ -3,6 +3,14 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.8.5
+
+Le vault peut maintenant alimenter un écran ou un tableau de bord : un outil le lit en JSON, avec les artefacts, les liens entre eux et les formes d'identifiants.
+L'historique d'un élément, et ce qui a changé entre deux versions, est à une commande.
+Les statuts ont un genre, qu'un écran peut lire pour les regrouper.
+Le travail à la main recule : les features d'un requirement se règlent par un script, un numéro n'est jamais réutilisé, et un titre corrigé renomme le fichier.
+Une réponse ne ferme plus qu'un point d'une question, une capability sans journey le dit, et le classement des opportunities tient compte des requirements `proposed`.
+
 ## 0.8.4
 
 Une feature qui était prête n'est plus bloquée quand ses requirements changent : elle repasse en brouillon, avec la raison notée, et ses stories de brouillon la suivent.

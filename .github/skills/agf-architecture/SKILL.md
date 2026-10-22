@@ -74,6 +74,7 @@ When another skill calls the mode « Record a repository » (below), read `{proj
 - A decision is never edited once `accepted` or `superseded`: refuse any edit of such a file, whoever asks.
   To change a choice, write a new adr whose `supersedes` names the old one and accept the new one: that single call sets the old one `superseded`, and the replaced state is never written by hand.
 - A deliberate deviation from another decision or from a company standard is an adr of `kind` `exception`, with its three sections (the exception's scope, its risk and parades, and a review date `AAAA-MM-JJ`).
+  Before writing it, run `links.py governing <cap-name|req-nnn|contract>` for what it touches: the `accepted` adrs and the features from `validated` to `done` that cite the same capability or contract are the ones the exception must be read against, and cite them in its scope.
 - A repository is a `repository` artefact, `product-knowledge/architecture/repositories/<name>.md`, where `<name>` is the name declared in `agf-method/config.toml` (see « Record a repository »).
   Its `kind` is optional free text, `acceptance` the only value the scripts read, and it is never required.
 - A free document (a data model, a long rationale) goes in `product-knowledge/architecture/documents/<slug>.md`: lowercase ASCII, no frontmatter, no ID, not an artefact; the architecture cites it by its path in backticks.
@@ -137,6 +138,7 @@ When a feature creates or changes an interface contract (an API, an event, a sch
 Read the feature, the architecture's `## Contrats` table and `{project-root}/agf-method/conventions.md`, then for each contract:
 
 1. **Name.** The contract is a row of `## Contrats`, and « Contrat » in the feature is its exact name; a contract the architecture does not list yet is added there first (Update), with its type, owner and location, and the owning repository's file lists it under `## Contrats`.
+   When the contract keys a value by a vault ID, take the key pattern from `ids.py patterns` (one regex per type, living documents and capabilities included: `sc-005` and `cap-navigation` are IDs too), never from a guess.
 2. **File.** Write one file `product-delivery/features/ftr-<nnn>-<slug>/contracts/<contract-slug>.<ext>`: lowercase ASCII, the extension of the contract's own format (`yaml`, `yml`, `json`, `avsc`, `proto`), no frontmatter and no ID (it is not an artefact).
    A new contract is written whole; an existing one holds only the changed sections, never a copy of the whole contract.
    Read the existing contract in the owning repository (« Emplacement ») with Copilot's read tools to write the change against it.

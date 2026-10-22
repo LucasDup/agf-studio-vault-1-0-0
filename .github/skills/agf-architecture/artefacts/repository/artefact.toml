@@ -43,3 +43,12 @@ retired = [
   "Le nom n'est plus déclaré dans `agf-method/config.toml`.",
   "Aucune story qui n'est pas `done` ou `dropped` ne le liste.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.active]
+kind = "initial"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

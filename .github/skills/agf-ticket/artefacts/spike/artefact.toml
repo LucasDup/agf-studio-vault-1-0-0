@@ -77,3 +77,28 @@ done = [
 dropped = [
   "Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon).",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.ready]
+kind = "in-force"
+label = "Prêt"
+
+[artefact.status.in-progress]
+kind = "in-force"
+label = "En cours"
+
+[artefact.status.blocked]
+kind = "in-force"
+label = "Bloqué"
+
+[artefact.status.done]
+kind = "closed"
+label = "Terminé"
+
+[artefact.status.dropped]
+kind = "withdrawn"
+label = "Abandonné"

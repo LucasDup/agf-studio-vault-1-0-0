@@ -3,7 +3,8 @@ id: cap-relances
 type: capability
 title: Relances de paiement
 status: active
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-relances · Relances de paiement

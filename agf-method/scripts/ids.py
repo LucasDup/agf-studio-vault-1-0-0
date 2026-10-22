@@ -13,13 +13,16 @@ Commandes :
   next repository --input -  {"name": "…"} : l'identifiant d'un repository est son nom déclaré dans agf-method/config.toml, sans numéro ; refusé s'il n'est pas déclaré ou s'il existe déjà
   next <story|spike|bug> [--feature ftr-<nnn>] --input -   dans le dossier de la feature, sinon dans product-delivery/backlog/
   next requirement --capability cap-<nom> --input -   le requirement se range dans le dossier de sa capability
+  patterns                   lecture seule : l'expression régulière de l'identifiant de chaque type et des identifiants locaux (`#d3`, `#q1`, `#ac2`, `#st1`)
   renumber <fichier> [--base main] [--apply]   après une collision, l'artefact entrant (absent de la branch de base) prend le numéro libre suivant
   rename-capability <ancien> <nouveau> [--apply]   renomme le dossier d'une capability et met à jour ses liens
+  rename <id> --input - [--apply]   {"title": "…"} : le fichier (ou le dossier d'une feature) d'un artefact numéroté prend le slug du nouveau titre et son `title` est corrigé ; l'identifiant et les liens ne changent pas (G-148)
 
 L'identifiant est le plus grand numéro du type dans le vault, plus un ; les fichiers ne sont jamais supprimés.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
 Chaque appel imprime un objet JSON ; code de sortie 0, 1 (entrée invalide) ou 2 (usage).
-Sans --apply, renumber et rename-capability impriment seulement le plan ; avec --apply, ils l'exécutent.
+`patterns` ajoute `"version": 1` à son objet.
+Sans --apply, renumber, rename-capability et rename impriment seulement le plan ; avec --apply, ils l'exécutent.
 Pour renumber, les liens sont mis à jour dans l'artefact entrant et dans les autres fichiers absents de la base ;
 un fichier de la base modifié par la branch qui cite l'ancien identifiant est signalé dans `review`, jamais réécrit.
 """
@@ -51,6 +54,30 @@ def capability_id(name: str) -> str:
             f"name {name!r} does not give a valid capability ID (a French word, lowercase ASCII, starting with a letter)"
         )
     return ident
+
+
+PATTERNS_VERSION = 1
+LOCAL_IDS = {"decision": "d", "question": "q", "criterion": "ac", "state": "st"}  # the `#<entry>` of a link
+
+
+def id_pattern(kind: vl.ArtefactType) -> str:
+    """The regex a whole ID of the type matches, from the forms `vault.py` reads links with."""
+    if kind.living:
+        return f"^{kind.name}$"
+    if kind.name == "capability":
+        return f"^{vl.CAPABILITY}$"
+    if kind.declared_name:
+        return vl.REPOSITORY_NAME_RE.pattern
+    return f"^{kind.trigram}-\\d{{3,}}$"
+
+
+def patterns(vault: vl.Vault) -> dict[str, Any]:
+    """The ID form of each type of the vault and of each local ID: a contract's key pattern is derived from these, never guessed."""
+    types = {
+        name: {"id_rule": "named" if name == "capability" else kind.id_rule, "pattern": id_pattern(kind)}
+        for name, kind in sorted(vault.types.items())
+    }
+    return {"types": types, "entries": {name: f"^{prefix}\\d+$" for name, prefix in LOCAL_IDS.items()}}
 
 
 KEYS = {
@@ -290,16 +317,61 @@ def rename_capability(root: Path, vault: vl.Vault, old: str, new: str, apply: bo
     )
 
 
+def retitled(text: str, title: str) -> str:
+    """The text with the frontmatter `title` set to `title` (quoted when YAML would read it otherwise)."""
+    source, _body = vl.split_frontmatter(text)
+    head = text[: 4 + len(source or "")]
+    value = json.dumps(title, ensure_ascii=False) if re.search(r"[:#]|^[-'\"\[{&*!|>%@`]", title) else title
+    new_head, count = re.subn(r"^title:[^\n]*$", lambda _m: f"title: {value}", head, count=1, flags=re.MULTILINE)
+    if count != 1:
+        raise vl.VaultError("no title line in the frontmatter")
+    return new_head + text[len(head) :]
+
+
+def rename(root: Path, vault: vl.Vault, ident: str, data: dict[str, Any], apply: bool) -> dict[str, Any]:
+    """Give a numbered artefact the file name of a corrected title: the ID stays, so no link changes (G-148)."""
+    vl.check_keys("rename", data, ("title",), ())
+    art = vault.find(ident)
+    kind = vault.types.get(art.type or "") if art else None
+    if art is None or kind is None:
+        raise vl.VaultError(f"{ident} is not an artefact of this vault")
+    if kind.name == "capability":
+        raise vl.VaultError(f"{ident} is a capability: its name is its folder, use rename-capability")
+    if kind.living or kind.declared_name:
+        raise vl.VaultError(f"{ident}: only a numbered artefact can be renamed (not a living document or a repository)")
+    title = vl.text_field(data, "title", required=True)
+    slug = vl.slugify(title)
+    if not slug:
+        raise vl.VaultError("title gives an empty slug")
+    parts = art.rel.split("/")
+    at = max(i for i, part in enumerate(parts) if part.startswith(f"{ident}-") or part == f"{ident}.md")
+    suffix = ".md" if parts[at].endswith(".md") else ""
+    parts[at] = f"{ident}-{slug}{suffix}"
+    moves: list[tuple[str, str]] = []
+    source = "/".join(art.rel.split("/")[: at + 1])
+    target = "/".join(parts[: at + 1])
+    if source != target:
+        if (root / target).exists():
+            raise vl.VaultError(f"{target} already exists")
+        moves.append((source, target))
+    updates = {art.rel: retitled(art.text, title)} if title != art.title else {}
+    return finish("rename", root, ident, ident, updates, {art.rel: 0} if updates else {}, moves, [], apply)
+
+
 def run(args: argparse.Namespace) -> dict[str, Any]:
     root = Path(args.vault) if args.vault else vl.find_vault(Path.cwd())
     if root is None or not (root / "agf-method").is_dir():
         raise vl.VaultError("no agf-method/ folder found above the working directory: run agf-setup first")
     root = root.resolve()
     vault = vl.Vault(root)
+    if args.command == "patterns":
+        return {"version": PATTERNS_VERSION, **patterns(vault)}
     if args.command == "renumber":
         return renumber(root, vault, args.file, args.base, args.apply)
     if args.command == "rename-capability":
         return rename_capability(root, vault, args.old, args.new, args.apply)
+    if args.command == "rename":
+        return rename(root, vault, args.id, vl.read_json_input(args.input), args.apply)
     kind = vault.types.get(args.type)
     if kind is None:
         raise vl.VaultError(f"unknown artefact type {args.type!r}; known: {', '.join(sorted(vault.types))}")
@@ -346,6 +418,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--vault", help="racine du vault (par défaut : le dossier courant et ses parents)")
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("patterns")
     num = sub.add_parser("renumber")
     num.add_argument("file")
     num.add_argument("--base", default="main", help="branch de base (par défaut : main)")
@@ -354,6 +427,10 @@ def build_parser() -> argparse.ArgumentParser:
     cap.add_argument("old")
     cap.add_argument("new")
     cap.add_argument("--apply", action="store_true")
+    ren = sub.add_parser("rename")
+    ren.add_argument("id")
+    ren.add_argument("--input", required=True, help=vl.INPUT_HELP)
+    ren.add_argument("--apply", action="store_true")
     nxt = sub.add_parser(
         "next",
         epilog="JSON keys on --input -: "

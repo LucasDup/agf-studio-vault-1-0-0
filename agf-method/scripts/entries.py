@@ -16,10 +16,15 @@ Commandes :
                                       `quoted` liste les lignes qui citent l'ancien texte (12 caractères au moins)
   answer <artefact> q<n> --decision <id>#d<n>|adr-<nnn>
                                       la question est « answered » et passe à l'historique, avec « Réponse » et « Texte de la réponse » (le texte de la décision,
-                                      ou le titre d'un adr `accepted`)
+                                      ou le titre d'un adr `accepted`) ; une même décision peut répondre à plusieurs questions (un appel par question)
+  answer <artefact> q<n> --decision <id>#d<n>|adr-<nnn> --partial
+                                      la réponse ne couvre qu'une part : la question reste `open` dans l'artefact et gagne « Réponse partielle : <réf>[, <réf>…] »
+                                      (un adr ou une décision de plus s'ajoute à la liste) ; la sortie rend `state: "partial"` ; la question se ferme par un `answer` sans --partial
   drop <artefact> q<n>... --input -   {reason, by?} : chaque question nommée est « dropped » et passe à l'historique (une raison pour toutes ; `by` s'écrit « Fermée par »)
   move <artefact> q<n> --to <id>      la question est écrite dans <id> en nouvelle question ouverte q<m> (« Venue de : <artefact>#q<n> »),
                                       puis « moved » (« Déplacée vers : <id>#q<m> ») et passe à l'historique
+  list <artefact>                     lecture seule : {version, artefact, decisions, questions}, chaque entrée en vigueur ou dans l'historique avec son texte, ses champs,
+                                      son état (question), son fichier et sa ligne, `location` (`artefact` ou `history`), et pour l'historique `origin` et `reason`
   verdict <ftr-id>                    lecture seule : {feature, verdict, acceptance_tests, by, date} de la dernière décision de la feature qui porte un `Verdict`,
                                       `verdict: null` quand elle n'en a aucune
   trace <sty-id> --input -            {run, versions, stages} : ajoute une ligne à la section `## Trace` d'une story (la crée si elle manque) et l'imprime,
@@ -42,6 +47,7 @@ une question sur lui se pose dans l'architecture (`architecture#q<n>`), et le ve
 Refuse un fichier qui contient des marqueurs de conflit, et un « Remplace » ou une « Réponse » qui ne pointe sur rien.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
 Chaque appel imprime un objet JSON ; code de sortie 0, 1 (entrée invalide) ou 2 (usage).
+Les commandes en lecture seule (`list`, `next`, `verdict`, `trace` sans `--input`) ajoutent `"version": 1` à leur objet : une clé s'ajoute à une forme, jamais ne se renomme ni ne disparaît.
 """
 
 from __future__ import annotations
@@ -94,7 +100,8 @@ ACCEPTANCE_TESTS_RE = re.compile(r"^[a-z0-9][a-z0-9-]*@[0-9a-f]{7,40}$")
 VERDICTS = {"accepted": "acceptée", "refused": "refusée"}
 VERDICT_VALUES = {french: english for english, french in VERDICTS.items()}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-READ_ONLY = ("verdict",)
+READ_ONLY = ("verdict", "list")
+JSON_VERSION = 1
 # The JSON keys of each command (required, optional): `--help` prints them and any other key is refused, so a misspelt
 # key (`texte`, `owner` on a decision) fails at once instead of being dropped.
 KEYS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
@@ -264,6 +271,32 @@ def move_entry(
     return art.id or ""
 
 
+def answer_partly(vault: vl.Vault, art: vl.Artefact, qid: str, ref: str) -> dict[str, Any]:
+    """Record `ref` as a partial answer on the open question, which stays open: its remainder is still to be answered (G-142)."""
+    answer_text(vault, ref)  # the reference must point to a decision or an accepted adr
+    text = vl.read_text(art.path)
+    entry = next((e for e in vl.questions_of(text) if e.id == qid and not e.malformed), None)
+    if entry is None:
+        raise vl.VaultError(f"{art.id}#{qid} not found")
+    if not entry.open:
+        raise vl.VaultError(f"{art.id}#{qid} is {entry.state}: only an open question changes state")
+    refs = [r for r in entry.fields.get(PARTIAL_FIELD, "").split(", ") if r]
+    if ref not in refs:
+        refs.append(ref)
+    lines = text.split("\n")
+    block = set_field(lines[entry.line - 1 : entry.end - 1], PARTIAL_FIELD, ", ".join(refs))
+    lines[entry.line - 1 : entry.end - 1] = block
+    vl.write_text(art.path, "\n".join(lines))
+    return {
+        "artefact": art.id,
+        "entry": qid,
+        "ref": f"{art.id}#{qid}",
+        "state": "partial",
+        "file": art.rel,
+        "partial": refs,
+    }
+
+
 def decision_text(vault: vl.Vault, ref: str) -> str:
     """The one-sentence text of the decision `<id>#d<n>`, in its artefact or in the history."""
     ident, entry = vl.parse_ref(ref)
@@ -402,6 +435,7 @@ def change_question(
     return {"artefact": art.id, "entry": qid, "ref": f"{art.id}#{qid}", "state": state, "file": rel}
 
 
+PARTIAL_FIELD = "Réponse partielle"
 QUOTE_MIN = 12  # a shorter wording would match almost any line
 
 
@@ -503,6 +537,35 @@ def verdict_in_force(art: vl.Artefact) -> dict[str, Any]:
     }
 
 
+def entry_item(entry: vl.Entry, ident: str, file: str, location: str, origin: str, reason: str) -> dict[str, Any]:
+    return {
+        "id": entry.id,
+        "ref": f"{ident}#{entry.id}",
+        "date": entry.date,
+        "state": entry.state,
+        "text": entry.text,
+        "fields": entry.fields,
+        "file": file,
+        "line": entry.line,
+        "location": location,
+        "origin": origin,
+        "reason": reason,
+        "malformed": entry.malformed,
+    }
+
+
+def list_entries(vault: vl.Vault, art: vl.Artefact) -> dict[str, Any]:
+    """The decisions and questions of an artefact, in force and in its history, as the file writes them; read-only."""
+    out: dict[str, list[dict[str, Any]]] = {"decisions": [], "questions": []}
+    for entry in vl.decisions_of(art.text) + vl.questions_of(art.text):
+        out[f"{entry.kind}s"].append(entry_item(entry, art.id or "", art.rel, "artefact", "", ""))
+    for kept in vl.history_entries(vault.root, art.id or ""):
+        out[f"{kept.entry.kind}s"].append(
+            entry_item(kept.entry, art.id or "", kept.file, "history", kept.origin, kept.reason)
+        )
+    return {"artefact": art.id, **out}
+
+
 def declared_repositories(vault: vl.Vault) -> set[str]:
     """Every `repositories[].name` of the vault's `agf-method/config.toml`, read-only ones included."""
     return {r["name"] for r in vault.declared_repositories()}
@@ -593,6 +656,8 @@ def next_entry(vault: vl.Vault, ident: str, kind: str) -> dict[str, Any]:
 def execute(root: Path, args: argparse.Namespace, data: dict[str, Any] | None, question: str | None) -> dict[str, Any]:
     """One call on a vault read afresh, so a call of a batch sees what the previous one wrote."""
     vault = vl.Vault(root)
+    if args.command == "list":
+        return list_entries(vault, load(vault, args.artefact, DECISION_TYPES | QUESTION_TYPES, "decision or question"))
     if args.command == "verdict":
         return verdict_in_force(load(vault, args.artefact, {"feature"}, "verdict"))
     if args.command == "trace":
@@ -605,6 +670,8 @@ def execute(root: Path, args: argparse.Namespace, data: dict[str, Any] | None, q
     if args.command == "question":
         return add_question(vault, art, data or {})
     if args.command == "answer":
+        if args.partial:
+            return answer_partly(vault, art, args.question, args.decision)
         extra = [f"Réponse : {args.decision}", f"Texte de la réponse : {answer_text(vault, args.decision)}"]
         return change_question(vault, art, args.question, "answered", extra, "answered")
     if args.command == "drop":
@@ -617,6 +684,11 @@ def execute(root: Path, args: argparse.Namespace, data: dict[str, Any] | None, q
     target = load(vault, args.to, QUESTION_TYPES, "Questions ouvertes section")
     moved = carry_question(vault, art, args.question, target)
     return change_question(vault, art, args.question, "moved", [f"Déplacée vers : {args.to}#{moved}"], "moved")
+
+
+def is_read(args: argparse.Namespace) -> bool:
+    """A command that writes nothing: it takes no lock and its JSON answer carries the shape's `version`."""
+    return args.command in READ_ONLY or args.command == "next" or (args.command == "trace" and not args.input)
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
@@ -644,7 +716,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         with vl.transaction():  # all or nothing: a refused item undoes the ones written before it
             return {"results": [execute(root, args, data, question) for data, question in calls]}
 
-    if args.command in READ_ONLY or (args.command == "trace" and not args.input):
+    if is_read(args):
         return go()
     with vl.vault_lock(root):
         return go()
@@ -673,6 +745,9 @@ def build_parser() -> argparse.ArgumentParser:
     answer.add_argument("artefact")
     answer.add_argument("question")
     answer.add_argument("--decision", required=True)
+    answer.add_argument(
+        "--partial", action="store_true", help="la réponse n'en couvre qu'une part : la question reste ouverte"
+    )
     drop = keyed("drop")
     drop.add_argument("artefact")
     drop.add_argument("question", nargs="+")
@@ -686,6 +761,7 @@ def build_parser() -> argparse.ArgumentParser:
     following.add_argument("kind", choices=["d", "q"])
     verdict = sub.add_parser("verdict")
     verdict.add_argument("artefact")
+    sub.add_parser("list").add_argument("artefact")
     trace_cmd = keyed("trace")
     trace_cmd.add_argument("artefact")
     trace_cmd.add_argument("--input", help=vl.INPUT_HELP)
@@ -697,6 +773,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         result, code = run(args), 0
+        if is_read(args):  # a key is added to a shape, never renamed or removed
+            result = {"version": JSON_VERSION, **result}
     except vl.VaultError as error:
         result, code = {"error": str(error)}, 1
     print(json.dumps(result, ensure_ascii=False))

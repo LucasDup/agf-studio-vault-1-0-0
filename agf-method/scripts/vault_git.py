@@ -17,6 +17,10 @@ Commands:
                                              the cache or any `__pycache__` file, even if `.gitignore` does not ignore them: they are listed in `excluded`; the `__pycache__`
                                              files the vault already tracks are untracked (kept on disk), listed in `untracked`
   init                                       (D83) runs `git init -b main` when the folder is not a git repository
+  history <id|path>                          (G-144) the commits that touched one artefact file, newest first, following renames:
+                                             `commits` with commit, date (ISO 8601), author, subject and the path the file had then
+  diff <path> <rev> <rev>                    (G-144) the unified diff of one file between two revisions, as text in `diff`
+                                             with `from` and `to` echoed; empty when the file did not change
 
 Never push, merge, rebase, force or `--no-verify`; never `git add -A`: files are staged one by one.
 Nothing outside `product-knowledge/`, `product-delivery/` and `inbox/` is staged (not `agf-method/`, nor the logs, nor the sessions).
@@ -267,6 +271,54 @@ def init(vault: Path) -> dict[str, Any]:
     return {"initialized": True}
 
 
+def resolve_path(vault: Path, target: str) -> Path:
+    """A file of the vault named by a path (relative to the vault, or absolute) or by an artefact ID."""
+    given = Path(target)
+    candidate = given if given.is_absolute() else vault / given
+    if candidate.is_file() or candidate.parent.is_dir() and target.endswith(".md"):
+        return candidate
+    try:
+        found = vl.Vault(vault).find(target)
+    except vl.VaultError as error:
+        raise GitError(str(error)) from error
+    if found is None:
+        raise GitError(f"no artefact with the ID or the path {target}")
+    return found.path
+
+
+def history(vault: Path, target: str) -> dict[str, Any]:
+    root = top_level(vault)
+    path = resolve_path(vault, target)
+    done = git(
+        vault,
+        "log",
+        "--follow",
+        "--name-only",
+        "--format=%x1e%h%x1f%aI%x1f%an%x1f%s",
+        "--",
+        str(path),
+    )
+    commits = []
+    for record in done.stdout.split("\x1e")[1:]:
+        head, _, names = record.partition("\n")
+        short, date, author, subject = head.split("\x1f", 3)
+        files = [n for n in names.split("\n") if n]
+        commits.append(
+            {"commit": short, "date": date, "author": author, "subject": subject, "path": files[0] if files else ""}
+        )
+    return {"path": path.resolve().relative_to(root.resolve()).as_posix(), "commits": commits}
+
+
+def diff(vault: Path, target: str, old: str, new: str) -> dict[str, Any]:
+    root = top_level(vault)
+    path = resolve_path(vault, target)
+    for rev in (old, new):
+        if git(vault, "rev-parse", "--verify", "-q", f"{rev}^{{commit}}", check=False).returncode != 0:
+            raise GitError(f"unknown revision: {rev}")
+    text = git(vault, "diff", "--no-color", old, new, "--", str(path)).stdout
+    return {"path": path.resolve().relative_to(root.resolve()).as_posix(), "from": old, "to": new, "diff": text}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--vault", type=Path, help="the vault root (default: nearest folder with agf-method/)")
@@ -281,6 +333,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--paths", nargs="+", metavar="PATH", help="save only the changed files equal to or under these paths"
     )
     sub.add_parser("init")
+    sub.add_parser("history").add_argument("target", metavar="ID_OR_PATH")
+    comparing = sub.add_parser("diff")
+    comparing.add_argument("path")
+    comparing.add_argument("old", metavar="REV")
+    comparing.add_argument("new", metavar="REV")
     return parser
 
 
@@ -296,6 +353,10 @@ def main(argv: list[str] | None = None) -> int:
             result = state(vault, args.paths)
         elif args.command == "init":
             result = init(vault)
+        elif args.command == "history":
+            result = history(vault, args.target)
+        elif args.command == "diff":
+            result = diff(vault, args.path, args.old, args.new)
         else:
             if args.paths and args.installation:
                 raise GitError("--paths and --installation cannot be combined", 2)

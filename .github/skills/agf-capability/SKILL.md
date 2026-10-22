@@ -72,6 +72,7 @@ Ask when the intent is ambiguous.
 3. Get the ID: `ids.py next capability --input '{"name": "…"}'`.
    `cap-nfr` is reserved for the product-wide non-functional requirements and is never retired; `ids.py next capability` refuses it by name; when the first product-wide quality requirement needs it, get its ID and path with `ids.py next capability --input '{"nfr": true}'` (it refuses when `cap-nfr` already exists), then write it as a shell (title « Non-functional requirements du produit »; use the capability template).
 4. Write `capability.md` from `{skill-root}/artefacts/capability/template.md`, without the template comments.
+   A capability that expects no journey (API only, cross-cutting such as `cap-nfr`) gets `without_journey` set to a short French reason, once the analyst confirms it; otherwise leave it `null`, so `links.py index` shows the gap.
    A capability described alone, with no requirement, is valid: this is progressive documentation.
    A shell needs an intent and at least one line of inclusion or exclusion; the success signal and the users served are optional.
    The capability is created `draft` (`status: draft`), whatever the path, except in one case: when the `agf-onboarding` workflow calls this skill after the analyst approved the list of capabilities, and says so in its instruction, create it `active`.
@@ -83,7 +84,7 @@ Ask when the intent is ambiguous.
 1. Pick the capability (the folder); if none fits, create it first.
    A quality specific to one capability goes in that capability, a product-wide quality in `cap-nfr`.
 2. Decide the case:
-   - **wanted behaviour**: status `proposed`, with no feature needed; when it answers an opportunity (`agf-opportunity` invokes this skill to convert one), list it in `opportunities`; `features` stays empty until a feature groups the requirement for delivery (`agf-feature` asks this skill to set it);
+   - **wanted behaviour**: status `proposed`, with no feature needed; when it answers an opportunity (`agf-opportunity` invokes this skill to convert one), list it in `opportunities`; `features` stays empty until a feature groups the requirement for delivery (`agf-feature` sets it with `links.py set-features`, never by hand);
    - **current behaviour**: written straight as `active`, with `provenance` (`origin`, `reference`, `verified`), only when a feature or a bug touches that behaviour; a code reference is written `<repo>:<path>`, each path found in the repository's clone (find, grep) before it is written, since `check.py` warns `code-ref-unresolved` on a path that does not exist, and `verified: false` flags behaviour read but not confirmed;
    - **product-wide non-functional requirement** (`cap-nfr`): `active` once merged, since it constrains all future work.
 3. Follow `./references/requirement.md` (EARS patterns, Gherkin, provenance, statuses).

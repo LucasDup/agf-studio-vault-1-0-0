@@ -39,3 +39,12 @@ active = [
   "Aucun texte à remplacer ni commentaire de template ne subsiste.",
   "La revue du reviewer a eu lieu : le contrôle mécanique, la grille de bonne architecture, l'angle de vérification (versions et adéquation contrôlées, non affirmées) et l'angle adversaire (deux unités respectant tous les adr `accepted` qui se construisent pourtant de façon incompatible), avec le verdict donné en ligne.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"

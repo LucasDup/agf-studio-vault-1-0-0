@@ -82,7 +82,7 @@ Ask when the intent is ambiguous.
    A KPI that does not exist yet is created by `agf-prd`, the KPIs' only writer, with no voice change; so is a domain term missing from the product glossary.
 6. **Standards.** When a company standard bounds a constraint, invoke `agf-company-knowledge`, cite its pin `ck:<id>@<version>` as `[document]` evidence and never copy the standard; what the corpus does not hold is « non documenté », never answered from memory.
    A standard that applies and is not followed is an `exception` decision.
-7. **Group.** Invoke `agf-capability` (no voice change) to set this feature in the `features` of each chosen requirement; a requirement still missing is written there first, as `proposed`.
+7. **Group.** Run `links.py set-features ftr-<nnn> req-<nnn>…` to set this feature in the `features` of the chosen requirements (a wrong ID refuses all, and `--remove` takes the feature out); a requirement still missing is first written through `agf-capability` (no voice change), as `proposed`.
    The feature does not list them: `links.py incoming <id>` computes the list when read.
    The « terminé quand » checks cite the requirement criteria they prove (`req-<nnn>#ac<n>`).
 8. **Contracts.** Ask whether the feature creates or changes an interface contract.
@@ -98,7 +98,7 @@ Ask when the intent is ambiguous.
 - When `agf-breakdown` asks you to fill the `Story` column of « Évolutions de contrat » (one `{contract, story}` pair per row, the story being the one that applies the contract change), write each story ID in its row and change nothing else, status and scope included; a row it does not name stays empty.
 - A `validated` feature keeps its status when `agf-breakdown` asks for an update of its scope (D93): update the scope and the requirements it names, and change no status; the breakdown has already recorded the change as a decision.
   Otherwise a `validated` feature is changed only by sending it back to `draft`.
-- Answering, dropping or moving a question of a feature: never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`), `entries.py drop <artefact> q<n> --input '<json>'` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
+- Answering, dropping or moving a question of a feature: never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`; add `--partial` when the decision answers only part of the question, which then stays open; one decision may answer several questions), `entries.py drop <artefact> q<n> --input '<json>'` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
 
 ## Status
 
@@ -188,7 +188,7 @@ With nothing piped the script refuses at once (exit 2); a here-document is alway
 2. Read the persona section of `.github/agents/agf-pm.agent.md` for its principles, without changing voice.
 3. Create: choose the `proposed` requirements the request names; `ids.py next feature --input '<json>'`; write `feature.md` from the template with the why, the outcome in words, the scope with an exclusion and 3 to 6 « terminé quand » checks; a missing KPI goes to `agf-prd`, a missing term too.
 4. Standards: `agf-company-knowledge` when a standard bounds a constraint, cited by pin.
-5. Group: invoke `agf-capability` to set this feature in the `features` of the chosen requirements, and make the checks cite their criteria `req-<nnn>#ac<n>`; a headless run that skips this step is wrong.
+5. Group: run `links.py set-features` to set this feature in the `features` of the chosen requirements, and make the checks cite their criteria `req-<nnn>#ac<n>`; a headless run that skips this step is wrong.
 6. Review: run `agf-review` under its `edge-case-hunter` lens on the feature, and record the verdict as a decision of the feature with `entries.py decision`.
 7. Status: `transition.py set <id> validated --check-only`, and the `to_confirm` lines it returns.
 8. After every write: `check.py --paths <files written>`; then the promotion audit, the `captured` event and the outcome event `logs.py event --input '<json>'`.

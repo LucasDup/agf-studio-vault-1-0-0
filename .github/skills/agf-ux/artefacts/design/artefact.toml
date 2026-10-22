@@ -35,3 +35,12 @@ active = [
   "Aucun texte à remplacer ni commentaire de template ne subsiste.",
   "Aucune question ouverte bloquante ne subsiste.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"

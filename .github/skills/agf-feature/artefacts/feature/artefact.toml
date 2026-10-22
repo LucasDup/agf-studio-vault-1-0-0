@@ -100,3 +100,28 @@ dropped = [
   "Une décision enregistre pourquoi la feature est `dropped`.",
   "Les requirements que seule cette feature met en œuvre sont retirés par le skill capability.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.validated]
+kind = "in-force"
+label = "Validé"
+
+[artefact.status.ready]
+kind = "in-force"
+label = "Prêt"
+
+[artefact.status.in-progress]
+kind = "in-force"
+label = "En cours"
+
+[artefact.status.done]
+kind = "closed"
+label = "Terminé"
+
+[artefact.status.dropped]
+kind = "withdrawn"
+label = "Abandonné"

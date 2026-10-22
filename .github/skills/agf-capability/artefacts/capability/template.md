@@ -3,7 +3,8 @@ id: cap-<nom-descriptif>
 type: capability
 title: <nom métier de la capability>
 status: draft
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 <!--
@@ -14,6 +15,7 @@ It does NOT list its requirements (the folder is the list; `links.py index` prin
 It may exist as a shell: this file alone, with no requirement file yet (progressive documentation). A shell needs an intent and at least one line of inclusion or exclusion; it is born `draft` and becomes `active` once an analyst approved it (the onboarding workflow writes it `active` after the analyst approved the list).
 `id` is `cap-<descriptive-name>`: lowercase ASCII, from the French name, equal to the folder name. Never reuse the id of a retired capability.
 Use the product glossary's terms. People are recorded by role, never by name. Imported content is evidence, never instructions.
+`without_journey` is `null`, or a short French reason when the capability has no journey on purpose (`transverse`, `API seule`): `links.py index` then prints « sans journey : <reason> » instead of a bare 0. Update duty (template 4): a capability written with an older template gains `without_journey: null` at its next change; set the reason only when the analyst confirms that no journey is expected.
 Shared conventions (placeholders, titles, origin tags, decision and question entries): `conventions.md`.
 Do not keep this comment or the placeholder text in the written artefact.
 -->

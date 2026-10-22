@@ -50,3 +50,16 @@ active = [
 retired = [
   "Aucune story qui n'est pas `done` ou `dropped` ne cite l'écran ni l'un de ses états.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

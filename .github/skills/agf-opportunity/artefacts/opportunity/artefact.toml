@@ -38,3 +38,20 @@ parked = [
 dropped = [
   "La section Disposition donne la raison.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.new]
+kind = "initial"
+label = "Nouveau"
+
+[artefact.status.exploring]
+kind = "in-force"
+label = "En exploration"
+
+[artefact.status.parked]
+kind = "in-force"
+label = "En pause"
+
+[artefact.status.dropped]
+kind = "withdrawn"
+label = "Abandonné"

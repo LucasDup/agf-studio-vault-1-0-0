@@ -83,3 +83,16 @@ retired = [
   "Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`.",
   "Le fichier est conservé, jamais supprimé.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.proposed]
+kind = "initial"
+label = "Proposé"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

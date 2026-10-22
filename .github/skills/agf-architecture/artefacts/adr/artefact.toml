@@ -52,3 +52,16 @@ accepted = [
 superseded = [
   "Un adr `accepted` nomme celui-ci dans `supersedes`.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.proposed]
+kind = "initial"
+label = "Proposé"
+
+[artefact.status.accepted]
+kind = "in-force"
+label = "Accepté"
+
+[artefact.status.superseded]
+kind = "withdrawn"
+label = "Remplacé"

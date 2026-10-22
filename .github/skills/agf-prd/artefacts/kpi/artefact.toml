@@ -58,3 +58,20 @@ retired = [
   "Aucune feature `draft`, `validated`, `ready` ou `in-progress` ne liste encore ce KPI comme résultat attendu.",
   "Aucun KPI actif ne l'a encore dans `contributes_to`, ou ce lien est changé dans le même mouvement.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.not-measurable]
+kind = "in-force"
+label = "Non mesurable"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

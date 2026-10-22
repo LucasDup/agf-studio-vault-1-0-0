@@ -4,7 +4,7 @@ trigram = "cap"
 owner = "analyst"
 skill = "agf-capability"
 path = "product-knowledge/capabilities/cap-<name>/capability.md"
-template_version = 3
+template_version = 4
 statuses = ["draft", "active", "retired"]
 initial_status = "draft"
 
@@ -43,3 +43,16 @@ retired = [
   "Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés.",
   "`cap-nfr` ne peut jamais être retirée.",
 ]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

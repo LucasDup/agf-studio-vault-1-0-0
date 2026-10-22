@@ -6,7 +6,7 @@ Findings are reported in French.
 
 Mirrored in `artefact.toml` for the consistency script.
 
-- [ ] Frontmatter has `id`, `type: capability`, `title`, `status`, `template_version`, in this order, and no other link field.
+- [ ] Frontmatter has `id`, `type: capability`, `title`, `status`, `template_version`, then `without_journey` (`null`, or a short reason), in this order, and no other link field.
 - [ ] `id` is `cap-<descriptive-name>`: lowercase ASCII, equal to its folder name, unique in the vault; the file is `capability.md`.
 - [ ] `status` is `draft`, `active` or `retired`; a status change follows an allowed edge (`draft` to `active`, `draft` to `retired`, `active` to `retired`, never back).
 - [ ] Sections present in order: Finalité (Intention; Réussite when known), Frontière (Inclut or N'inclut pas, at least one line), Décisions; Utilisateurs servis, Contraintes and Questions ouvertes only when they have content.

@@ -3,6 +3,36 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.8.5] - 2026-10-22
+
+The read side for a UI.
+
+### Added
+
+- **vault-git**: history and diff of an artefact (G-144)
+- **artefacts**: a kind and a label on every status (G-145)
+- **scripts**: read-only JSON of the vault's artefacts and links (G-143)
+- **ids**: patterns prints the regex of each type's ID (G-206)
+- **links**: governing lists the adrs and features citing a cap (G-208)
+- **ids**: rename gives a file the name of its corrected title (G-148)
+- **links**: set-features groups requirements under a feature (G-174)
+- **links**: overview lists unfeatured proposed requirements (G-205)
+- **entries**: answer --partial keeps the question open (G-142)
+- **capability**: without_journey marks a journeyless capability (G-154)
+
+### Fixed
+
+- **links**: governing lists every feature from validated onward (G-208)
+- **ids**: next numbers count the shared history files (G-147)
+- **ids**: rename takes --input in its three forms (G-148)
+
+### Changed
+
+- **links**: outgoing pins its id filter (G-143)
+- **links**: the no-journey reason hides when journeys exist (G-154)
+- **delivery**: G-172 moves to 0.9.0 with the opportunity template
+- **delivery**: the 0.8.5 backlog is done
+
 ## [0.8.4] - 2026-10-22
 
 The feature lifecycle and the breakdown.
