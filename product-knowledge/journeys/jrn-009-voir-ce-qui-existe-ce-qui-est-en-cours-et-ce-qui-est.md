@@ -12,7 +12,7 @@ capabilities: [cap-acces, cap-consultation, cap-navigation, cap-administration]
 ## Protagoniste et contexte
 
 Un product owner veut, au début d'une semaine de travail, savoir ce qui existe dans le vault de son produit, ce qui est en cours et ce qui est prévu, sans lire les artefacts un par un `[hypothèse]`.
-Le cadrage dit qu'il se connecte pour « voir la connaissance du produit, ce qui est en cours, ce qui est prévu » et qu'il veut voir « le graphe global de tous les artefacts », « plus pour le plaisir qu'autre chose » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`).
+Le cadrage dit qu'il se connecte pour « voir la connaissance du produit, ce qui est en cours, ce qui est prévu » et qu'il veut voir « le graphe global de tous les artefacts », « plus pour le plaisir qu'autre chose » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `src-001`).
 
 ## Objectif
 

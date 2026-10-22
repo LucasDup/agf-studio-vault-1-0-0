@@ -39,7 +39,7 @@ template_version: 3
 ## Décisions
 
 - **d1** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle décrit l'ouverture de l'application et l'arrivée sur un vault, à la place de l'authentification par l'annuaire de l'entreprise et des rôles de l'ancienne direction.
-  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : le SSO, le mapping rôle/groupe et la séparation des tâches ; l'existence d'une connexion reste une question pour l'Architect.
+  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, src-001), réorientation prd#d2. Ce qu'on abandonne : le SSO, le mapping rôle/groupe et la séparation des tâches ; l'existence d'une connexion reste une question pour l'Architect.
   - Décidé par : exécution headless
 - **d2** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
   - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.

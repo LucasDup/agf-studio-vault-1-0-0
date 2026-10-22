@@ -38,7 +38,7 @@ template_version: 3
 
 ## Provenance
 
-- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « voir l'historique d'un artefact au fil du temps en utilisant l'historique git […] une sorte de diff en ligne » ; décision 3) `[déclaré]`
+- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, transcription : « voir l'historique d'un artefact au fil du temps en utilisant l'historique git […] une sorte de diff en ligne » ; décision 3) `[déclaré]`
 - `agf-method/conventions.md`, section « The shared history » : l'historique partagé est `product-delivery/history/<nom>.md`, écrit par les scripts `[document]`
 
 ## Questions ouvertes

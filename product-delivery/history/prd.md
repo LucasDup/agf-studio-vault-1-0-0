@@ -20,7 +20,7 @@ Origine : prd · replaced · - · - · r1
 
 Origine : prd · replaced · - · - · r1
 - **d10** · 2026-10-20 · Le travail de delivery de l'ancienne direction est remis à plat : les features ftr-001 à ftr-004 et leurs stories sont dropped, leurs requirements retired, les opportunities opp-001 à opp-012 dropped ; aucun fichier n'est supprimé.
-  - Raison : Décision 4 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md). Ce qu'on abandonne : livrer la chaîne de preuve de BMAD-IHM.
+  - Raison : Décision 4 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, src-001). Ce qu'on abandonne : livrer la chaîne de preuve de BMAD-IHM.
   - Décidé par : coordinateur
   - Remplacée par : prd#d11
 
@@ -38,7 +38,7 @@ Origine : prd · replaced · - · - · r1
 
 Origine : prd · replaced · - · - · r1
 - **d2** · 2026-10-20 · Le produit est réorienté : BMAD-IHM, surcouche de gouvernance pour une banque régulée, devient agf-studio, application de lecture d'un vault agf-method pour les product owners et les business analysts, dans le même vault et le même produit.
-  - Raison : Décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md) : le PRD est réécrit, l'ancien brief et l'ancien PRD BMAD restent cités comme documents d'origine du code, et le verdict de revue du PRD de BMAD-IHM (prd#d1) ne porte plus sur la direction du produit.
+  - Raison : Décision 1 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, src-001) : le PRD est réécrit, l'ancien brief et l'ancien PRD BMAD restent cités comme documents d'origine du code, et le verdict de revue du PRD de BMAD-IHM (prd#d1) ne porte plus sur la direction du produit.
   - Remplace : prd#d1
   - Décidé par : exécution headless
   - Remplacée par : prd#d19
@@ -134,7 +134,7 @@ Origine : prd · replaced · - · - · r1
   - Remplacée par : prd#d41
 
 Origine : prd · replaced · - · - · r1
-- **d38** · 2026-10-21 · La vision de l'état final d'agf-studio est consignée dans le PRD : être l'outil que tout le monde utilise, en sept thèmes (l'onglet toujours ouvert des gens du produit, le poste de travail du business analyst, la vue des techniques, un serveur MCP et un front, les agents membres visibles de l'équipe, des agents personnalisables, des agents à qui l'on confie du travail), avec l'ambition « Nous écrivons la façon dont le logiciel se fabrique demain ». Elle ne change ni les tranches (prd#d32) ni les premiers utilisateurs (prd#d14) ; les sept thèmes deviennent les opportunities opp-022 à opp-028. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/vision-cible-agf-studio-2026-10-21.md)
+- **d38** · 2026-10-21 · La vision de l'état final d'agf-studio est consignée dans le PRD : être l'outil que tout le monde utilise, en sept thèmes (l'onglet toujours ouvert des gens du produit, le poste de travail du business analyst, la vue des techniques, un serveur MCP et un front, les agents membres visibles de l'équipe, des agents personnalisables, des agents à qui l'on confie du travail), avec l'ambition « Nous écrivons la façon dont le logiciel se fabrique demain ». Elle ne change ni les tranches (prd#d32) ni les premiers utilisateurs (prd#d14) ; les sept thèmes deviennent les opportunities opp-022 à opp-028. [déclaré] (product owner d'agf-studio, 2026-10-21, src-002)
   - Raison : Déclaration écrite du product owner le 2026-10-21, transmise par le coordinateur. Le septième thème (confier une feature découpée à un agent) ferait d'agf-studio le point d'entrée de la factory : il croise prd#d13 et la frontière de l'orchestrateur (ADR 04 de l'umbrella) et appelle une décision d'architecture avant toute feature [hypothèse]. Les thèmes ne sont pas dans le périmètre : ce sont des opportunities.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
   - Remplacée par : prd#d43

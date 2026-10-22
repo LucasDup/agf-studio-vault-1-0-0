@@ -12,7 +12,7 @@ capabilities: [cap-acces, cap-administration, cap-consultation, cap-navigation]
 ## Protagoniste et contexte
 
 Un product owner, avant un point d'avancement sur son produit, veut relire une feature et voir sur quels requirements et quelles stories elle repose, sans ouvrir de fichier markdown ni de terminal `[hypothèse]`.
-Il veut « voir la connaissance du produit, ce qui est en cours, ce qui est prévu » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`).
+Il veut « voir la connaissance du produit, ce qui est en cours, ce qui est prévu » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `src-001`).
 Le vault de son produit est configuré dans l'application ; on suppose qu'il l'ouvre sans connexion propre au produit, ce que `cap-acces#q4` tient ouvert `[hypothèse]`.
 
 ## Objectif

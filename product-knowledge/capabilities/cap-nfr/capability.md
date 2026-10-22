@@ -37,7 +37,7 @@ template_version: 3
 
 ## Provenance
 
-- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, décisions 6 et 8) `[déclaré]`
+- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, décisions 6 et 8) `[déclaré]`
 - Contraintes d'entreprise : aucun seuil d'accessibilité (recherche « accessibilité » sans résultat) et aucun seuil de performance chiffré (recherche « performance » : listes de contrôle de revue de code seulement) `[document]` : non documenté dans les contraintes d'entreprise.
 
 ## Décisions
@@ -46,7 +46,7 @@ template_version: 3
   - Raison : Le produit aura toujours des exigences non-fonctionnelles ; il n'est jamais retraité ou fermé.
   - Décidé par : analyste
 - **d2** · 2026-10-20 · La capability est réécrite pour agf-studio le 2026-10-20 : elle porte les qualités de tout le produit (lecture d'un vault par les scripts d'agf-method, interface en français, accessibilité au clavier et au lecteur d'écran, ouverture rapide d'une page), à la place des NFR de l'ancienne direction.
-  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2. Ce qu'on abandonne : les seuils de la chaîne de preuve, de la copie WORM et de la reprise après sinistre du journal.
+  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, src-001), réorientation prd#d2. Ce qu'on abandonne : les seuils de la chaîne de preuve, de la copie WORM et de la reprise après sinistre du journal.
   - Décidé par : exécution headless
 - **d3** · 2026-10-20 · Le squelette réécrit le 2026-10-20 est approuvé au titre de l'analyste par le coordinateur, faute d'analyste dans la boucle ; le product owner relit.
   - Raison : Revue 06r, constat 3 : une capability `active` suppose un squelette approuvé.

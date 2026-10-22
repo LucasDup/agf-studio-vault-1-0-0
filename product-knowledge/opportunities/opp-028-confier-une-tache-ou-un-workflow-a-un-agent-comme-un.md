@@ -29,4 +29,4 @@ Voir aussi : opp-019, opp-026, opp-027.
 
 ## Demandes
 
-- **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`inbox/vision-cible-agf-studio-2026-10-21.md`, section 1) : les agents font partie de l'équipe, on peut leur confier une tâche, un workflow ; le product manager, la feature découpée, demande à un agent de la prendre pour l'exécuter, comme un développeur prend un ticket. `[déclaré]`
+- **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : les agents font partie de l'équipe, on peut leur confier une tâche, un workflow ; le product manager, la feature découpée, demande à un agent de la prendre pour l'exécuter, comme un développeur prend un ticket. `[déclaré]`

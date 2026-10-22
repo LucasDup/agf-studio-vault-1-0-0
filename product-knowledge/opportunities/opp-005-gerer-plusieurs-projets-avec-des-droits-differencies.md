@@ -24,7 +24,7 @@ Les sources se contredisent sur l'état réel : le code stocke déjà plusieurs 
 
 ## Disposition
 
-Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (inbox/cadrage-agf-studio-2026-10-20.md, section 2).
+Abandonnée le 2026-10-20 : le produit est réorienté en agf-studio, une interface de lecture des vaults agf-method ; la demande relevait de la gouvernance de BMAD-IHM, qui n'est plus la direction du produit (src-001, section 2).
 
 ## Décisions
 

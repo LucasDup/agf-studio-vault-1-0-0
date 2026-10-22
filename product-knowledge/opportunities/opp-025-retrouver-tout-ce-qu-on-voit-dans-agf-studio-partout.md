@@ -27,4 +27,4 @@ Voir aussi : opp-019.
 
 ## Demandes
 
-- **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`inbox/vision-cible-agf-studio-2026-10-21.md`, section 1) : c'est fait d'un MCP et d'un front, donc tout ce qu'ils voient est disponible partout où ils vont. `[déclaré]`
+- **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : c'est fait d'un MCP et d'un front, donc tout ce qu'ils voient est disponible partout où ils vont. `[déclaré]`

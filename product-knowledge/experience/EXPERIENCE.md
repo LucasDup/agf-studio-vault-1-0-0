@@ -9,7 +9,7 @@ template_version: 5
 
 ## Fondations
 
-- **Support :** application web `[document]` (`product-knowledge/PRD.md`, Finalité), lue sur un poste de travail, avec les versions courantes de Chrome, d'Edge et de Firefox, sur une largeur d'écran d'au moins 1280 px ; en dessous, la mise en page n'est pas garantie et rien ne s'adapte `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d6`) ; interface en français, langue de page `fr` `[document]` (`inbox/design-system-agentic-factory.md`, section Locale ; `cap-nfr`).
+- **Support :** application web `[document]` (`product-knowledge/PRD.md`, Finalité), lue sur un poste de travail, avec les versions courantes de Chrome, d'Edge et de Firefox, sur une largeur d'écran d'au moins 1280 px ; en dessous, la mise en page n'est pas garantie et rien ne s'adapte `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d6`) ; interface en français, langue de page `fr` `[document]` (`src-005`, section Locale ; `cap-nfr`).
 - **Socle :** voir `design` (Marque et style).
 
 | Standard | Version | S'applique à |
@@ -49,8 +49,8 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 
 ## Ton et formulations
 
-Voix du design system : simple, factuelle, sûre d'elle ; phrase en minuscules sauf le premier mot ; pas d'émoji ni de formule d'enthousiasme `[document]` (`inbox/design-system-agentic-factory.md`, section Content fundamentals).
-Aucun mot de git ni de markdown dans l'interface ; un résumé avant le détail ; chaque élément montre sa source `[document]` (`inbox/prd-suggestion.md`, section 7, brouillon d'un autre kit).
+Voix du design system : simple, factuelle, sûre d'elle ; phrase en minuscules sauf le premier mot ; pas d'émoji ni de formule d'enthousiasme `[document]` (`src-005`, section Content fundamentals).
+Aucun mot de git ni de markdown dans l'interface ; un résumé avant le détail ; chaque élément montre sa source `[document]` (`src-004`, section 7, brouillon d'un autre kit).
 Les dates que l'interface affiche s'écrivent JJ/MM/AAAA, le format du design system pour les tables et les champs ; les artefacts gardent AAAA-MM-JJ dans leurs fichiers `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `experience#d7`).
 Cette règle vaut pour le texte que l'interface affiche, non pour les descriptions de ce document, écrites avec les mots de la méthode.
 Deux textes de l'interface restent hors de la règle tant que leurs questions sont ouvertes : le remote et la branch d'un repository (`experience#q29`) et l'auteur d'une modification, que l'interface montre tel que git l'enregistre (`experience#d12`) jusqu'à la réponse à `cap-historique#q2`.
@@ -123,11 +123,11 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 - Un jeton enregistré n'est jamais réaffiché ; le remplacer demande d'en saisir un nouveau (`adr-052`).
 - Après « OK », la page de l'artefact montre la version fusionnée à son ouverture suivante (`adr-048`).
 
-**Interdit partout :** l'édition à la main d'un artefact `[document]` (`product-knowledge/PRD.md`, Hors périmètre), un jeton ou un secret affiché (`req-032`), une information portée par la seule couleur, un émoji `[document]` (`inbox/design-system-agentic-factory.md`, sections Color et Iconography), un écran vide sans message (`req-016#ac2`).
+**Interdit partout :** l'édition à la main d'un artefact `[document]` (`product-knowledge/PRD.md`, Hors périmètre), un jeton ou un secret affiché (`req-032`), une information portée par la seule couleur, un émoji `[document]` (`src-005`, sections Color et Iconography), un écran vide sans message (`req-016#ac2`).
 
 ### Règles d'expérience : fluide, clair, soigné
 
-Elles traduisent l'intention du product owner `[déclaré]` (2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`, `experience#d13`) en contrôles qu'un relecteur applique à un écran.
+Elles traduisent l'intention du product owner `[déclaré]` (2026-10-21, `src-003`, `experience#d13`) en contrôles qu'un relecteur applique à un écran.
 Chaque règle est une `[hypothèse]` en attente de confirmation (`experience#q30`) ; la colonne de droite dit la source qu'elle prolonge.
 
 | Règle | Un écran échoue si | Prolonge |
@@ -196,11 +196,11 @@ Ces lignes décrivent la sensation que l'intention du product owner implique, av
 - **d12** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc-009 n'est pas construit (`experience#q29`)
   - Raison : Réponse à experience#q22 pour l'auteur et les statuts : le brouillon du kit antérieur demande aucun mot de git dans l'interface, le glossaire de la méthode garde les statuts en anglais ; le build a livré l'auteur de git et le statut en anglais
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-- **d13** · 2026-10-21 · L'experience d'agf-studio porte l'intention du product owner : « tout doit être fluide, clair et soigné », un produit qui paraît « moderne, vraiment moderne » parce qu'il offre une nouvelle façon de travailler, et qui ne tombe pas dans « l'apparence basique, vue partout » `[déclaré]` (product owner d'agf-studio, 2026-10-21, inbox/intention-ux-agf-studio-2026-10-21.md) ; les règles d'expérience et la sensation de la conversation écrites le 2026-10-21 sont des propositions `[hypothèse]` en attente de la confirmation du product owner (experience#q30), avec l'accueil de l'espace (experience#q31), la place de la conversation (experience#q32) et le sujet des modifications dans l'historique (experience#q33)
+- **d13** · 2026-10-21 · L'experience d'agf-studio porte l'intention du product owner : « tout doit être fluide, clair et soigné », un produit qui paraît « moderne, vraiment moderne » parce qu'il offre une nouvelle façon de travailler, et qui ne tombe pas dans « l'apparence basique, vue partout » `[déclaré]` (product owner d'agf-studio, 2026-10-21, src-003) ; les règles d'expérience et la sensation de la conversation écrites le 2026-10-21 sont des propositions `[hypothèse]` en attente de la confirmation du product owner (experience#q30), avec l'accueil de l'espace (experience#q31), la place de la conversation (experience#q32) et le sujet des modifications dans l'historique (experience#q33)
   - Raison : Le product owner a nommé quatre qualités et un refus, pas les moyens : les règles prolongent req-037, req-038, req-039 et le design system pour les rendre vérifiables, et restent des hypothèses ; rien n'est tranché au-delà de l'intention elle-même
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d14** · 2026-10-21 · L'experience est réécrite pour agf-studio le 2026-10-20 : elle décrit une application de lecture d'un vault agf-method (dix écrans dont la discussion, plus tard), à la place des écrans, des états et de l'accessibilité de BMAD-IHM. Décision de la demande de réécriture, [déclaré].
-  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2, et exception au design system de l'entreprise design#d1. Ce qu'on abandonne : les écrans par rôle, la validation, l'export forensique, les demandes de modification et l'onboarding. Les écrans, les états et les identifiants de test de l'ancienne direction (BMAD-IHM, 17 écrans et 42 états dans son ancienne numérotation) ne sont pas repris ; la numérotation sc-001…, st1… recommence pour les écrans d'agf-studio, qu'aucun ticket ne cite encore. Reprise de experience#d1 sans la plage d'identifiants de l'ancienne direction, qui se lisait comme une plage de l'experience actuelle et pointait sur un écran absent : le vault a 16 écrans, de sc-001 à sc-016.
+  - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, src-001), réorientation prd#d2, et exception au design system de l'entreprise design#d1. Ce qu'on abandonne : les écrans par rôle, la validation, l'export forensique, les demandes de modification et l'onboarding. Les écrans, les états et les identifiants de test de l'ancienne direction (BMAD-IHM, 17 écrans et 42 états dans son ancienne numérotation) ne sont pas repris ; la numérotation sc-001…, st1… recommence pour les écrans d'agf-studio, qu'aucun ticket ne cite encore. Reprise de experience#d1 sans la plage d'identifiants de l'ancienne direction, qui se lisait comme une plage de l'experience actuelle et pointait sur un écran absent : le vault a 16 écrans, de sc-001 à sc-016.
   - Remplace : experience#d1
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 _2 décisions remplacées, voir l'historique._

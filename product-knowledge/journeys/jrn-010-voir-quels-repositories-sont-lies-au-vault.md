@@ -12,7 +12,7 @@ capabilities: [cap-acces, cap-administration]
 ## Protagoniste et contexte
 
 Un product owner veut contrôler quels repositories de code sont liés au vault de son produit, avec leur remote et leur branche, sans ouvrir le fichier de configuration du vault `[hypothèse]`.
-Le cadrage dit : « on a la possibilité de lier des repositories ; il faudrait un affichage qui montre les repositories qui ont été liés », et le marque comme un point « très important » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`).
+Le cadrage dit : « on a la possibilité de lier des repositories ; il faudrait un affichage qui montre les repositories qui ont été liés », et le marque comme un point « très important » `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `src-001`).
 
 ## Objectif
 

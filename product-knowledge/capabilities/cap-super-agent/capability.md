@@ -37,7 +37,7 @@ template_version: 3
 
 ## Provenance
 
-- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « Idéalement, pouvoir discuter avec le super agent sur le côté, pour interagir directement avec ces artefacts » ; décision 7) `[déclaré]`
+- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, transcription : « Idéalement, pouvoir discuter avec le super agent sur le côté, pour interagir directement avec ces artefacts » ; décision 7) `[déclaré]`
 
 ## Questions ouvertes
 

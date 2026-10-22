@@ -209,7 +209,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Spike spk-001 du 2026-10-21 : points 1 et 2 tenus depuis le poste, point 3 tenu en deux moitiés (jonction setCliUrl à exercer par sty-020), point 2 depuis EKS porté par q28, point 4 au product owner ; rapport inbox/spike-spk-001/rapport-2026-10-21.md
+  - Raison : Spike spk-001 du 2026-10-21 : points 1 et 2 tenus depuis le poste, point 3 tenu en deux moitiés (jonction setCliUrl à exercer par sty-020), point 2 depuis EKS porté par q28, point 4 au product owner ; rapport src-006
 
 Origine : architecture · answered · - · - · r1
 - **q37** · 2026-10-22 · answered · adr-065 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-053. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?

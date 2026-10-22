@@ -28,4 +28,4 @@ Voir aussi : opp-026.
 
 ## Demandes
 
-- **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`inbox/vision-cible-agf-studio-2026-10-21.md`, section 1) : les agents ont démarré génériques, soigneusement conçus, mais ils peuvent être personnalisés : nouvelle connaissance, instructions propres, façon de travailler de l'équipe. `[déclaré]`
+- **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : les agents ont démarré génériques, soigneusement conçus, mais ils peuvent être personnalisés : nouvelle connaissance, instructions propres, façon de travailler de l'équipe. `[déclaré]`

@@ -12,7 +12,7 @@ depends_on: []
 
 ## Pourquoi
 
-Le cadrage du 2026-10-20 appelle l'affichage des repositories liés un point « très important » `[déclaré]` (product owner d'agf-studio, `inbox/cadrage-agf-studio-2026-10-20.md`, transcription), et le product owner le veut dans la tranche locale maintenant `[déclaré]` (product owner d'agf-studio, 2026-10-21).
+Le cadrage du 2026-10-20 appelle l'affichage des repositories liés un point « très important » `[déclaré]` (product owner d'agf-studio, `src-001`, transcription), et le product owner le veut dans la tranche locale maintenant `[déclaré]` (product owner d'agf-studio, 2026-10-21).
 Sur le poste, connexion éteinte, l'espace est le seul déclaré dans la configuration du poste (`prd#d41`, `adr-065`) ; aujourd'hui l'utilisateur arrive sur un écran « Choix du vault » qui liste les vaults configurés, et aucun écran ne montre un repository `[observé]` (`agf-studio-front:src/app/artifacts/vault-picker.component.ts`, `agf-studio-front:src/app/app.routes.ts`).
 Les product owners et les business analysts de l'équipe d'agf-studio sont concernés : ils ne devraient ni choisir un vault ni ouvrir `agf-method/config.toml` pour savoir où est le code de leur produit (`jrn-010`).
 La feature vient après `ftr-003`, dont elle prolonge la lecture du vault, et avant que `ftr-002` ait besoin de l'espace ouvert dès l'arrivée `[hypothèse]` ; elle ne dépend d'aucune des deux.

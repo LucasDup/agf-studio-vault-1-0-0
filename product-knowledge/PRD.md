@@ -11,7 +11,7 @@ template_version: 2
 
 agf-studio est la plateforme où les product owners et les business analysts travaillent avec agf-method, sans VS Code ni configuration propre à chacun `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 Ils se connectent à un espace, qui leur donne les agents de la méthode, les skills et leur personnalisation, la connaissance produit et la livraison de leur produit, et les liens vers les sources externes `[déclaré]` (même source).
-Ils y discutent avec les agents pour faire évoluer le produit ou lui poser des questions, et lisent les artefacts dans un outil convivial : le frontmatter en tags et en pastilles de statut, les artefacts reliés en graphe, l'historique d'un artefact en diff en ligne `[déclaré]` (même source ; Cadrage d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`).
+Ils y discutent avec les agents pour faire évoluer le produit ou lui poser des questions, et lisent les artefacts dans un outil convivial : le frontmatter en tags et en pastilles de statut, les artefacts reliés en graphe, l'historique d'un artefact en diff en ligne `[déclaré]` (même source ; Cadrage d'agf-studio, 2026-10-20, `src-001`).
 
 **Le problème résolu.**
 Aujourd'hui, la méthode s'utilise dans VS Code : c'est lourd, et chaque utilisateur a sa propre configuration, difficile à gérer `[déclaré]` (product owner d'agf-studio, 2026-10-20).
@@ -35,11 +35,11 @@ C'est l'origine seulement : ces documents ne disent pas la direction du produit,
 
 Pour un product owner ou un business analyst, agf-studio est le seul endroit où travailler son produit avec la méthode, avec une utilisation fluide et la plus agréable possible `[déclaré]` (Cadrage d'agf-studio ; product owner d'agf-studio, 2026-10-20).
 La configuration de la méthode est portée par l'espace, plus par le poste de chacun `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-L'expérience doit être fluide, claire et soignée, et paraître vraiment moderne, parce que le produit offre une toute nouvelle façon de travailler, sans tomber dans l'apparence basique que l'on voit partout `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/intention-ux-agf-studio-2026-10-21.md`).
+L'expérience doit être fluide, claire et soignée, et paraître vraiment moderne, parce que le produit offre une toute nouvelle façon de travailler, sans tomber dans l'apparence basique que l'on voit partout `[déclaré]` (product owner d'agf-studio, 2026-10-21, `src-003`).
 Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `product-knowledge/experience/EXPERIENCE.md`).
 
 **Où l'on va.**
-Le product owner d'agf-studio dit l'état final qu'il vise : « L'objectif final est bien plus ambitieux : je veux que ce soit L'outil que tout le monde utilise. » `[déclaré]` (product owner d'agf-studio, 2026-10-21, traduction de travail du coordinateur, `inbox/vision-cible-agf-studio-2026-10-21.md`).
+Le product owner d'agf-studio dit l'état final qu'il vise : « L'objectif final est bien plus ambitieux : je veux que ce soit L'outil que tout le monde utilise. » `[déclaré]` (product owner d'agf-studio, 2026-10-21, traduction de travail du coordinateur, `src-002`).
 Il le décrit en sept thèmes `[déclaré]` (même source), chacun noté en opportunity `[hypothèse]` :
 
 1. Les gens du produit gardent l'onglet toujours ouvert : capter une demande du métier, déposer des notes de réunion, poser une question, regarder leur roadmap, rédiger un e-mail à partir de la connaissance du produit, dans une expérience additive, fluide et compréhensible (`opp-022`).
@@ -66,7 +66,7 @@ Ces sept thèmes décrivent la cible, pas le premier pas : la première étape r
 
 **Pas encore utilisateurs.**
 Les autres rôles de la méthode (Architect, UX Designer, développeurs) ne sont pas une cible au départ et gardent leurs outils `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-L'état final visé les fait entrer : les techniques viennent pour le graphe du code relié au graphe de la connaissance, l'architecture et le runbook `[déclaré]` (product owner d'agf-studio, 2026-10-21, `inbox/vision-cible-agf-studio-2026-10-21.md`) ; cela ne change pas `prd#d14` pour le départ.
+L'état final visé les fait entrer : les techniques viennent pour le graphe du code relié au graphe de la connaissance, l'architecture et le runbook `[déclaré]` (product owner d'agf-studio, 2026-10-21, `src-002`) ; cela ne change pas `prd#d14` pour le départ.
 
 **Non-utilisateurs.**
 Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve de BMAD-IHM n'est plus la direction du produit `[déclaré]` (Cadrage d'agf-studio, décision 3).
@@ -75,7 +75,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 **Dans le périmètre**
 
-- Lire un vault agf-method : les artefacts de `product-knowledge/` et de `product-delivery/`, documents vivants compris, listés par titre, type et statut, chacun montrant son fichier source `[document]` (`inbox/prd-suggestion.md`).
+- Lire un vault agf-method : les artefacts de `product-knowledge/` et de `product-delivery/`, documents vivants compris, listés par titre, type et statut, chacun montrant son fichier source `[document]` (`src-004`).
 - Rendre le frontmatter en tags et en pastilles de statut à code couleur (`active`, `in-progress`…), et rendre le corps de l'artefact `[déclaré]` (Cadrage d'agf-studio).
 - Montrer les artefacts reliés, dans les deux sens, avec un graphe local à côté de l'artefact, puis un graphe global de tous les artefacts `[déclaré]` (même source) ; les liens se lisent par ID, et les liens inverses se calculent `[document]` (`agf-method/help/artefacts.md`).
 - Montrer l'historique d'un artefact, tiré de git, comme un diff en ligne, lisible sans être technique, avec qui l'a modifié et quand `[déclaré]` (Cadrage d'agf-studio, décision 3).
@@ -90,10 +90,10 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 **Hors périmètre**
 
 - La chaîne de preuve de BMAD-IHM : journal chaîné et archivé, export forensique, validation à quatre yeux, demandes de modification `[déclaré]` (Cadrage d'agf-studio, décision 3).
-- Éditer le markdown à la main dans le produit : ce sont les agents qui écrivent les artefacts `[document]` (`inbox/prd-suggestion.md`, section Non-goals ; product owner d'agf-studio, 2026-10-20).
+- Éditer le markdown à la main dans le produit : ce sont les agents qui écrivent les artefacts `[document]` (`src-004`, section Non-goals ; product owner d'agf-studio, 2026-10-20).
 - Construire un harnais d'agents : agf-studio en réutilise un existant et n'en abstrait que le terminal `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - Lire des artefacts BMAD : agf-studio ne sert que des espaces agf-method `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-- Intégrer Jira ou gérer des tickets d'un outil de suivi `[document]` (`inbox/prd-suggestion.md`, section Non-goals).
+- Intégrer Jira ou gérer des tickets d'un outil de suivi `[document]` (`src-004`, section Non-goals).
 
 ## Décisions
 
@@ -106,7 +106,7 @@ _18 décisions remplacées, voir l'historique._
   - Raison : Décision 6 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : c'est la règle que la factory s'applique à elle-même (ADR 04 de l'umbrella). Ce qu'on abandonne : la liberté d'interpréter le format du vault dans le produit.
   - Décidé par : exécution headless
 - **d6** · 2026-10-20 · Le design system « Agentic Factory » est utilisé à titre exceptionnel pour agf-studio, à la place du design system de l'entreprise (Propulsion) que ck:6-developpement-frontend-angular déclare obligatoire ; l'exception répond à design#q1, que l'UX designer doit confirmer dans le design.
-  - Raison : Décision 8 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : l'exception est actée par le product owner le 2026-10-20 ; la copie du design system est dans inbox/design-system-agentic-factory.md. Ce qu'on abandonne : la conformité au design system imposé de l'entreprise.
+  - Raison : Décision 8 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : l'exception est actée par le product owner le 2026-10-20 ; la copie du design system est dans src-005. Ce qu'on abandonne : la conformité au design system imposé de l'entreprise.
   - Décidé par : exécution headless
 - **d9** · 2026-10-20 · Le produit s'appelle agf-studio.
   - Raison : Décision 2 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) : nom choisi après un brainstorming de noms (la lecture d'un corpus, la trame des liens, l'orientation, la lumière sur le vault) ; la forme « agf- suivi d'un mot » suit les repositories de la factory (agf-method, agf-builder, agf-tester, agf-orchestrator). Cette entrée remplace prd#d3 pour en retirer un texte entre chevrons que le contrôle de gate lit comme un texte à remplacer.
@@ -184,14 +184,14 @@ _18 décisions remplacées, voir l'historique._
 - **d36** · 2026-10-21 · La section « Ce que le produit fait aujourd'hui » décrit désormais le code d'agf-studio lui-même (agf-studio-back, agf-studio-front, agf-studio-acceptance) ; le code de bmad-ihm n'est plus cité comme celui du produit, seulement comme son origine. [déclaré] (product owner d'agf-studio, 2026-10-21)
   - Raison : Le produit a ses trois repositories et sa première feature de lecture est presque construite (ftr-003) : décrire le produit par le code de bmad-ihm ne dit plus ce qu'il fait. Les décisions du PRD ne changent pas.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-- **d37** · 2026-10-21 · La Vision retient l'intention d'expérience du product owner : fluide, claire et soignée, vraiment moderne parce que le produit offre une nouvelle façon de travailler, et sans l'apparence basique vue partout ; le design et l'experience portent le comment. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/intention-ux-agf-studio-2026-10-21.md)
+- **d37** · 2026-10-21 · La Vision retient l'intention d'expérience du product owner : fluide, claire et soignée, vraiment moderne parce que le produit offre une nouvelle façon de travailler, et sans l'apparence basique vue partout ; le design et l'experience portent le comment. [déclaré] (product owner d'agf-studio, 2026-10-21, src-003)
   - Raison : Déclaration écrite du product owner le 2026-10-21, déposée dans l'inbox. Il ne nomme ni ce qui est « vu partout » ni ce qui ferait la différence : c'est aux artefacts design et experience de le proposer, en hypothèses, et au product owner de trancher.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d42** · 2026-10-22 · Le trigramme « démo » de la tranche locale (prd#d41) pointe sur le vault d'agf-studio lui-même, cloné sur le poste : l'espace démo est le premier espace ouvert, celui d'agf-studio (prd#d16), et l'équipe y travaille son propre produit avec la connexion par jeton.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-22) : prd#d41 nomme un trigramme « démo » sans dire quel vault il ouvre ; prd#d16 fait du produit agf-studio le premier espace, et l'espace démo le prolonge sur le poste.
   - Alternatives écartées : Un vault de démonstration à part : non retenu.
   - Décidé par : product owner d'agf-studio
-- **d43** · 2026-10-22 · La vision de l'état final d'agf-studio est consignée dans le PRD : être l'outil que tout le monde utilise, en sept thèmes (l'onglet toujours ouvert des gens du produit, le poste de travail du business analyst, la vue des techniques, un serveur MCP et un front, les agents membres visibles de l'équipe, des agents personnalisables, des agents à qui l'on confie du travail), avec l'ambition « Nous écrivons la façon dont le logiciel se fabrique demain ». Elle ne change ni les tranches (prd#d41) ni les premiers utilisateurs (prd#d14) ; les sept thèmes deviennent les opportunities opp-022 à opp-028. [déclaré] (product owner d'agf-studio, 2026-10-21, inbox/vision-cible-agf-studio-2026-10-21.md)
+- **d43** · 2026-10-22 · La vision de l'état final d'agf-studio est consignée dans le PRD : être l'outil que tout le monde utilise, en sept thèmes (l'onglet toujours ouvert des gens du produit, le poste de travail du business analyst, la vue des techniques, un serveur MCP et un front, les agents membres visibles de l'équipe, des agents personnalisables, des agents à qui l'on confie du travail), avec l'ambition « Nous écrivons la façon dont le logiciel se fabrique demain ». Elle ne change ni les tranches (prd#d41) ni les premiers utilisateurs (prd#d14) ; les sept thèmes deviennent les opportunities opp-022 à opp-028. [déclaré] (product owner d'agf-studio, 2026-10-21, src-002)
   - Raison : Reprend prd#d38 à l'identique, sauf la citation des tranches : prd#d32 est remplacée par prd#d39, prd#d40 puis prd#d41. Raison d'origine : déclaration écrite du product owner le 2026-10-21, transmise par le coordinateur. Le septième thème (confier une feature découpée à un agent) ferait d'agf-studio le point d'entrée de la factory : il croise prd#d13 et la frontière de l'orchestrateur (ADR 04 de l'umbrella) et appelle une décision d'architecture avant toute feature [hypothèse]. Les thèmes ne sont pas dans le périmètre : ce sont des opportunities.
   - Remplace : prd#d38
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)

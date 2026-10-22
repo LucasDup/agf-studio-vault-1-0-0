@@ -40,7 +40,7 @@ template_version: 3
 
 ## Provenance
 
-- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`inbox/cadrage-agf-studio-2026-10-20.md`, transcription : « voir tous les artefacts reliés, avec un petit graphe sur le côté » et « le graphe global de tous les artefacts », ce dernier « plus pour le plaisir qu'autre chose ») `[déclaré]`
+- Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, transcription : « voir tous les artefacts reliés, avec un petit graphe sur le côté » et « le graphe global de tous les artefacts », ce dernier « plus pour le plaisir qu'autre chose ») `[déclaré]`
 - `agf-method/help/artefacts.md`, section Les liens `[document]`
 
 ## Questions ouvertes

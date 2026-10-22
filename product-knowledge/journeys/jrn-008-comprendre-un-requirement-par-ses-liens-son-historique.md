@@ -12,7 +12,7 @@ capabilities: [cap-consultation, cap-navigation, cap-historique]
 ## Protagoniste et contexte
 
 Un business analyst reprend un requirement qu'il n'a pas écrit et veut savoir pourquoi il dit ce qu'il dit : d'où il vient, ce qui en dépend, qui l'a modifié et quand, et quelles décisions l'ont façonné `[hypothèse]`.
-Le produit doit lui permettre de « regarder la différence et voir l'historique d'un artefact au fil du temps », de « voir tous les artefacts reliés » et de lire les décisions `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `inbox/cadrage-agf-studio-2026-10-20.md`, transcription et décision 3).
+Le produit doit lui permettre de « regarder la différence et voir l'historique d'un artefact au fil du temps », de « voir tous les artefacts reliés » et de lire les décisions `[déclaré]` (cadrage d'agf-studio, 2026-10-20, `src-001`, transcription et décision 3).
 Il a déjà ouvert le vault de son produit et sait où est le requirement `[hypothèse]`.
 
 ## Objectif
