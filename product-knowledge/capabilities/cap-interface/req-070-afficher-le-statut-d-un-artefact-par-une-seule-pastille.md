@@ -8,7 +8,7 @@ kind: functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-010]
 replaces: null
 adrs: []
 ---
@@ -50,9 +50,9 @@ Et elle a la même forme que les autres pastilles
 ### ac4 · Un seul composant
 
 ```gherkin
-Étant donné les écrans qui montrent un statut
-Quand on cherche le code qui dessine une pastille de statut
-Alors un seul composant la dessine, et aucune feuille de style d'écran ne définit une seconde pastille
+Étant donné le fichier de tokens, dont on change le fond de la famille « Actif » (`navy-tint`)
+Quand l'aperçu, la liste, une ligne de lien et la comparaison de deux versions sont rechargés
+Alors toutes les pastilles `in-progress` et `active` des quatre écrans ont le nouveau fond, sans exception
 ```
 
 ## Sources

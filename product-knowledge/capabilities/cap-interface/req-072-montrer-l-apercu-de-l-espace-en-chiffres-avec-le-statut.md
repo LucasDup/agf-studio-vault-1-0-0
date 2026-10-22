@@ -8,7 +8,7 @@ kind: functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-010]
 replaces: null
 adrs: []
 ---
@@ -44,7 +44,7 @@ Et la ligne n'écrit aucun « statut : nombre » en texte brut
 ```gherkin
 Étant donné l'aperçu d'un espace
 Quand l'utilisateur clique la pastille `active` du type `requirement`
-Alors la liste des artefacts ne montre que ceux au statut `active`
+Alors la liste des artefacts ne montre que ceux au statut `active`, de tous les types
 Et toutes les pastilles `active` du décompte sont marquées pressées par un contour `ink` d'un pixel, sans fond plein sombre
 Et l'aperçu n'a aucune seconde rangée de boutons de statut
 ```
@@ -55,6 +55,15 @@ Et l'aperçu n'a aucune seconde rangée de boutons de statut
 Étant donné un statut choisi dans l'aperçu
 Quand l'utilisateur clique de nouveau une pastille de ce statut
 Alors le choix est levé, les pastilles ne sont plus marquées pressées, et la liste montre tous les artefacts
+```
+
+### ac5 · Un espace sans artefact
+
+```gherkin
+Étant donné un espace qui ne contient aucun artefact
+Quand l'aperçu s'affiche
+Alors le message d'état de `req-030#ac3` remplace les tuiles, le décompte et la liste
+Et aucune tuile, aucun compte et aucun groupe ne sont affichés
 ```
 
 ## Sources

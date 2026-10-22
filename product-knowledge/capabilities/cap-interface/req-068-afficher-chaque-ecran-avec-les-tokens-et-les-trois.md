@@ -8,7 +8,7 @@ kind: functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-010]
 replaces: null
 adrs:
   - adr-025
@@ -43,10 +43,10 @@ Et le texte est en `ink` sur un fond `background`
 ### ac3 · Aucune valeur en dur hors du fichier de tokens
 
 ```gherkin
-Étant donné les feuilles de style des composants du front
-Quand on les parcourt
-Alors aucune ne contient de couleur écrite en hexadécimal, de nom de police ni de rayon en pixels
-Et chaque couleur, chaque style de texte, chaque espacement et chaque rayon vient d'une variable du fichier de tokens
+Étant donné un écran affiché et le fichier de tokens du front
+Quand on change dans ce fichier la valeur de `ink`, puis celle de `space-md`, et que l'écran est rechargé
+Alors tout le texte de l'écran qui est en `ink` change de couleur, et tout écart de 16 px entre éléments liés change de taille
+Et aucune couleur, police ni taille de texte de l'écran ne reste à sa valeur d'origine sans être un token
 ```
 
 ### ac4 · Un titre d'onglet par écran

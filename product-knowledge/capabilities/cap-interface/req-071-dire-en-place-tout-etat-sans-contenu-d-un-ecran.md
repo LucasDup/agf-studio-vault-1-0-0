@@ -8,7 +8,7 @@ kind: functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-010]
 replaces: null
 adrs: []
 ---
@@ -17,7 +17,7 @@ adrs: []
 
 ## Requirement
 
-Quand un écran n'a pas de contenu à montrer (chargement, artefact introuvable, adresse inconnue), le système doit le dire à l'emplacement du contenu, par un message d'état qui donne une phrase et une sortie, et ne doit jamais laisser une page blanche.
+Quand un écran n'a pas de contenu à montrer (chargement, artefact introuvable, adresse inconnue, lecture en échec), le système doit le dire à l'emplacement du contenu, par un message d'état qui donne une phrase et une sortie, et ne doit jamais laisser une page blanche.
 
 ## Critères d'acceptation
 
@@ -45,7 +45,7 @@ Et le décalage cumulé de la mise en page mesuré à l'arrivée du contenu est 
 ```gherkin
 Étant donné l'adresse de la page d'un artefact dont l'ID n'existe pas dans l'espace
 Quand l'utilisateur ouvre cette adresse
-Alors un message d'état s'affiche à la place de la page, avec un titre en `h2`, la phrase de `req-016#ac2` et un lien de sortie vers la liste des artefacts
+Alors un message d'état s'affiche à la place de la page, avec un titre en `h2`, une phrase qui nomme l'ID de l'adresse (formule de `req-016#ac2`) et un lien de sortie vers la liste des artefacts
 Et le message tient dans le contenu borné de l'écran, et n'est pas un panneau sur toute la largeur de la fenêtre
 ```
 
@@ -61,9 +61,19 @@ Et la page n'est pas vide
 ### ac5 · Un seul message d'état
 
 ```gherkin
-Étant donné les écrans qui montrent un message d'état
-Quand on cherche le code qui dessine un message d'état
-Alors un seul composant le dessine, avec le même titre, la même phrase et la même sortie sur tous les écrans
+Étant donné un artefact introuvable, une adresse inconnue et une lecture en échec
+Quand leurs messages s'affichent
+Alors les trois ont la même structure : un titre en `h2`, une phrase en `body`, un lien de sortie en `navy` et une icône de 20 px en `ink-muted`, sur un panneau `surface`
+Et seuls le texte de la phrase et la destination de la sortie changent d'un message à l'autre
+```
+
+### ac6 · La lecture échoue
+
+```gherkin
+Étant donné l'aperçu d'un espace dont la lecture échoue ou dépasse 10 secondes
+Quand le squelette de chargement est affiché
+Alors il est remplacé par le message d'état de `req-028#ac5`, avec sa sortie
+Et aucun squelette ne reste à l'écran
 ```
 
 ## Sources

@@ -8,7 +8,7 @@ kind: functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-010]
 replaces: null
 adrs: []
 ---
@@ -26,7 +26,7 @@ Quand l'utilisateur ouvre un écran d'un espace, le système doit l'afficher sou
 ```gherkin
 Étant donné un espace « ABC » dont l'aperçu et la page d'un artefact sont construits
 Quand l'utilisateur ouvre l'aperçu de l'espace
-Alors un bandeau en tête de l'écran montre le logotype « Agentic Factory » suivi du photon, puis le trigramme « ABC »
+Alors un bandeau en tête de l'écran montre le logotype « Agentic Factory » suivi du photon, puis le nom de l'espace « ABC » tel que la route de l'espace le donne, en attendant le trigramme des espaces de `ftr-007`
 Et le bandeau montre un lien vers chaque écran de l'espace qui est construit
 Et un filet sépare le bandeau du contenu
 ```

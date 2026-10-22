@@ -8,7 +8,7 @@ kind: functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-010]
 replaces: null
 adrs: []
 ---
@@ -24,9 +24,9 @@ Quand l'utilisateur choisit deux versions d'un artefact, le système doit montre
 ### ac1 · La phrase qui date les changements
 
 ```gherkin
-Étant donné un artefact `req-017` dont l'utilisateur choisit la version du 08/10/2026 et celle du 15/10/2026
+Étant donné un artefact `req-017` dont l'utilisateur choisit la version du 15/10/2026, puis celle du 08/10/2026
 Quand les différences s'affichent
-Alors un titre `h2` au-dessus du texte écrit « Changements entre le 08/10/2026 et le 15/10/2026 »
+Alors, la date la plus ancienne venant toujours en premier, un titre `h2` au-dessus du texte écrit « Changements entre le 08/10/2026 et le 15/10/2026 »
 ```
 
 ### ac2 · Du texte rendu, sans syntaxe
@@ -36,6 +36,7 @@ Alors un titre `h2` au-dessus du texte écrit « Changements entre le 08/10/2026
 Quand les différences s'affichent
 Alors le titre est rendu en titre, la liste en liste, le code en ligne en code, le gras en gras et le bloc en bloc de code
 Et aucun « # », aucun accent grave, aucun « ** » ni aucune clôture de bloc de code n'est visible
+Et un script placé dans le texte d'une version ne s'exécute pas (assainissement de `req-018#ac4`)
 ```
 
 ### ac3 · Les passages changés sont marqués en place
@@ -53,7 +54,8 @@ Et aucun passage ne commence par « + » ou par « - »
 Étant donné des différences qui comptent trois passages changés, dont un seul est à l'écran
 Quand l'utilisateur active « Passage suivant »
 Alors le passage changé suivant entre dans la fenêtre et reçoit le focus
-Et à partir du dernier passage, le contrôle est désactivé ou revient au premier
+Et sur le dernier passage, le contrôle est désactivé
+Et quand les différences ne comptent aucun passage changé, le contrôle est désactivé
 ```
 
 ### ac5 · La frise garde le design
