@@ -21,7 +21,7 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 - `req-027#ac1` — nom, remote et branche ; le remote est montré sans identifiant ni mot de passe, comme l'exige `req-027#ac4`
 - `req-027#ac2`
 - `req-027#ac3`
-- `req-027#ac4` — identifiant et mot de passe d'une URL https ; les autres formes de credential attendent la réponse à `ftr-005#q7`
+- `req-027#ac4` — le credential du remote est retiré comme `ftr-005#d20` le précise
 
 ## Limites
 
@@ -34,18 +34,9 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 - adr-043 — les appels de scripts restent bornés et le vault de l'URL est validé contre la configuration avant tout appel
 - contrat repositories (`repositories.yaml`) — liste des repositories liés d'un vault
 - `sc-009`, `sc-009#st1`
-- `ftr-005#d3` — la sortie de la configuration du vault ne se journalise pas
+- `ftr-005#d21` — la sortie de la configuration du vault ne se journalise pas
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Le clone local de agf-studio-front est absent du vault : son état est inconnu. [hypothèse] : il contient l écran Choix du vault et les routes décrits par l architecture, à étendre.
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
-- **q2** · 2026-10-22 · open · Faut-il une règle d architecture qui interdit de journaliser la sortie de resolve.py --config, qui peut porter un remote avec credential (ftr-005#q9) ? [hypothèse] : oui, l architecte l écrit avant cette story.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
 
 ## Décisions
 
@@ -61,3 +52,6 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 - **d4** · 2026-10-22 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
   - Décidé par : reviewer
+- **d5** · 2026-10-22 · Le clone d'agf-studio-front est présent sous repositories/ du vault : agf-studio-front:src/app/artifacts/vault-picker.component.ts est l'écran « Choix du vault », routé à la racine par agf-studio-front:src/app/app.routes.ts avec les routes vaults/:vault, vaults/:vault/artifacts/:key et son historique, et l'écran des repositories liés y est à ajouter [observé].
+  - Raison : Lecture du clone le 2026-10-22 (dernier commit « Merge sty-015 ») : aucune route ni composant des repositories liés n'existe ; le composant et les routes décrits par l'architecture sont bien ceux à étendre.
+  - Décidé par : business analyst

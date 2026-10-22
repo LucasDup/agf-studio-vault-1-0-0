@@ -34,11 +34,6 @@ Un product owner ou un business analyst lit quel espace ne s'ouvre pas et pourqu
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-22 · open · Le délai de 10 secondes de la lecture de la liste des artefacts est une hypothèse de req-028 que le product owner doit confirmer (ftr-005, Hypothèses). [hypothèse] : 10 secondes.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -53,3 +48,7 @@ Un product owner ou un business analyst lit quel espace ne s'ouvre pas et pourqu
 - **d4** · 2026-10-22 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
   - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
   - Décidé par : reviewer
+- **d5** · 2026-10-22 · Le délai de lecture de la liste des artefacts, au-delà duquel l'espace est dit ne pas s'ouvrir (req-028#ac5), est de 10 secondes, le chiffre de req-028 et d'adr-043 [hypothèse].
+  - Raison : Le chiffre est une hypothèse de req-028#ac5, répétée par req-020#ac4, req-021#ac4 et adr-043 ; aucune source ne le confirme ni ne propose une autre valeur, et la question propose elle-même 10 secondes. Posée par délégation du coordinateur : le product owner ne l'a pas confirmée. Ce qui renverserait : une valeur du product owner, qui remplace cette décision et change req-028#ac5 par agf-capability.
+  - À revoir le : 2026-11-20
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-22)

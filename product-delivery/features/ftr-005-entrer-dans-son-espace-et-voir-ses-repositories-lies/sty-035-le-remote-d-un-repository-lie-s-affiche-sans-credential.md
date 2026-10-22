@@ -18,7 +18,22 @@ Un product owner ou un business analyst ne voit jamais l'identifiant ni le mot d
 
 ## Critères d'acceptation
 
-- `req-027#ac4` — identifiant et mot de passe d'une URL https ; les autres formes de credential attendent la réponse à `ftr-005#q7`
+- `req-027#ac4` — identifiant et mot de passe d'une adresse https
+
+1. **Un jeton seul ou un paramètre d'adresse ne s'affiche pas** (`sty-035#c1`) `[hypothèse]`
+   **Étant donné** un repository « api » dont le remote est `https://jeton-secret@example.org/produit/api.git?acces=abc`
+   **Quand** l'utilisateur ouvre l'affichage des repositories
+   **Alors** la ligne de « api » montre le remote `https://example.org/produit/api.git`
+   **Et** ni « jeton-secret » ni « abc » ne s'affiche
+2. **Le mot de passe d'une adresse ssh ne s'affiche pas** (`sty-035#c2`) `[hypothèse]`
+   **Étant donné** un repository « api » dont le remote est `ssh://git:secret-a@example.org/produit/api.git`
+   **Quand** l'utilisateur ouvre l'affichage des repositories
+   **Alors** la ligne de « api » montre le remote `ssh://git@example.org/produit/api.git`
+   **Et** « secret-a » ne s'affiche pas
+3. **Un remote qui n'est pas une adresse à schéma est montré tel quel** (`sty-035#c3`) `[hypothèse]`
+   **Étant donné** un repository « api » dont le remote est `git@example.org:produit/api.git`
+   **Quand** l'utilisateur ouvre l'affichage des repositories
+   **Alors** la ligne de « api » montre le remote `git@example.org:produit/api.git`
 
 ## Limites
 
@@ -27,15 +42,10 @@ Un product owner ou un business analyst ne voit jamais l'identifiant ni le mot d
 ## Références
 
 - contrat repositories (`repositories.yaml`) — champ `remote` de la liste des repositories liés
-- `ftr-005#q7` — les autres formes de credential
-- `ftr-005#d3` — la sortie de la configuration du vault ne se journalise pas
+- `ftr-005#d20` — les parties d'un remote à retirer
+- `ftr-005#d21` — la sortie de la configuration du vault ne se journalise pas
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Quelles parties d un remote faut-il retirer en plus de l identifiant et du mot de passe (jeton seul, jeton en paramètre, remote qui n est pas une URL) ? Voir ftr-005#q7. [hypothèse] : cette story ne retire que l identifiant et le mot de passe d une URL https.
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
 
 ## Décisions
 

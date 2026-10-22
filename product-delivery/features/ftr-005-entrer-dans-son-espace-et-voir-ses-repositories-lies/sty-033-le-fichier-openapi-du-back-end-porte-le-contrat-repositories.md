@@ -14,7 +14,7 @@ repositories: [agf-studio-back]
 
 ## Description
 
-Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du back end la route des repositories liés d'un vault, à partir du fichier de contrat de la feature, que les autres stories de la feature lisent `[hypothèse]` (rôle `builder` : le travail est un fichier de contrat, pas une mise en place d'infrastructure). Le champ `role` de chaque repository lié se lit dans le champ `kind` de l'artefact du repository sous `architecture/repositories/`, jamais dans une section de l'architecture ; il vaut `null` quand cet artefact ne donne pas de `kind`.
+Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du back end la route des repositories liés d'un vault, à partir du fichier de contrat de la feature, que les autres stories de la feature lisent `[hypothèse]` (rôle `builder` : le travail est un fichier de contrat, pas une mise en place d'infrastructure).
 
 ## Critères d'acceptation
 
@@ -22,6 +22,7 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
    **Étant donné** le fichier de contrat `repositories` du dossier `contracts/` de la feature, évolution compatible
    **Quand** le fichier OpenAPI du back end est ouvert
    **Alors** il décrit la route de liste des repositories liés d'un vault avec le paramètre, la forme de la réponse et la forme de l'erreur du fichier de contrat
+   **Et** la description du champ `role` suit le champ `kind` de l'artefact du repository sous `product-knowledge/architecture/repositories/` et dit qu'il vaut `null` sans artefact ou sans `kind`
    **Et** les routes déjà décrites sont inchangées
 2. **Le fichier OpenAPI est valide** (`sty-033#c2`)
    **Étant donné** le fichier OpenAPI du back end
@@ -38,11 +39,6 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - contrat repositories (`repositories.yaml`) — liste des repositories liés d'un vault
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Le clone local de agf-studio-back est absent du vault : son état et le contenu actuel de contracts/openapi.yaml sont-ils bien ceux que décrit l architecture ? [hypothèse] : oui, la story ajoute la route au fichier existant.
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
 
 ## Décisions
 
@@ -61,3 +57,6 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - **d5** · 2026-10-22 · Revue de conception de sty-033 après la reprise (lentilles adversarial et cas limites, angles développeur, UX designer, product manager, architecte) : verdict passable. Dimensions : critique mince ; cas limites correcte. Constats. Élevée : la Description lit le rôle dans le champ kind de l'artefact repository, mais c1 et les Limites font recopier le fichier de contrat repositories.yaml, interdit de modification, dont le champ role lit encore la section « Repositories » de l'architecture ; la story se contredit et le builder recopiera la règle fausse dans le fichier OpenAPI du back end (correction : conditionner sty-033 à la reprise du contrat par agf-architecture, ou dire dans c1 que la description du champ role suit le champ kind). Moyenne : la règle du kind n'est vérifiée par aucun critère de sty-033 (correction : un « Et » à c1 sur la description du champ role, null sans kind). Moyenne : la Description fait maintenant deux phrases, alors que sty-033#d1 confirme « la description est une phrase » (correction : fondre la règle du kind dans les Limites ou une phrase unique). Faible : le chemin architecture/repositories/ omet product-knowledge/ (correction : product-knowledge/architecture/repositories/). Lignes de porte : sty-033#d2 à d4 tiennent toujours ; la ligne de sty-033#d1 ne tient plus ; la ligne sur les hypothèses et questions et celle de la checklist ne sont pas confirmées (sty-033#q1 ouverte, constat élevé).
   - Raison : Deuxième passe de la revue de conception de ftr-005 limitée à sty-033, seul artefact repris ; aucune correction appliquée par le relecteur, les constats sont à reprendre par agf-ticket (et agf-architecture pour le contrat).
   - Décidé par : reviewer
+- **d6** · 2026-10-22 · Le clone d'agf-studio-back est présent sous repositories/ du vault et son fichier agf-studio-back:contracts/openapi.yaml décrit déjà listVaults, listArtifacts, getArtifact, getArtifactLinks, getArtifactHistory, getArtifactDiff et getVaultOverview, comme le dit la section Contrats de l'architecture : la story y ajoute la route des repositories liés [observé].
+  - Raison : Lecture du clone le 2026-10-22 (dernier commit « Merge sty-015 ») : les sept operationId du fichier sont ceux que l'architecture liste, aucune route repositories n'y figure encore. La validité du fichier (c2) reste à prouver par l'outil de validation, que la story demande.
+  - Décidé par : business analyst

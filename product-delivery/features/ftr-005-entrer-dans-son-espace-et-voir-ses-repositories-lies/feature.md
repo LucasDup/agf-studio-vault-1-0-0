@@ -109,18 +109,19 @@ _6 décisions remplacées, voir l'historique._
   - Raison : Reprend ftr-005#d1 avec les décisions en vigueur : prd#d41 remplace prd#d32, adr-065 remplace adr-053 ; tout membre choisit les repositories liés (réponse du product owner du 2026-10-22). La feature ne dépend ni de ftr-003 ni de ftr-002 et ne déplace aucun KPI directement.
   - Remplace : ftr-005#d1
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d19** · 2026-10-22 · Quand la configuration du poste ne déclare aucun espace, l'application n'ouvre rien et affiche le message d'état de sc-001#st2 (« Aucun espace n'est déclaré. », phrase en [hypothèse]) ; quand elle en déclare plusieurs, cas que la tranche locale n'attend pas (prd#d41, adr-072), elle ouvre le premier déclaré, dans l'ordre où la route vaults les renvoie, sans écran de choix et sans montrer les autres [hypothèse].
+  - Raison : Aucune source ne tranche : req-028 ne décrit que « l'espace déclaré » et retire le choix entre espaces (ac1) ; sty-037#q1 propose le premier déclaré, sc-001#st2 donne le message pour zéro espace (experience#q15 le dit non décrit par un requirement) et le contrat vaults renvoie les vaults « dans l'ordre de la configuration » [observé] (agf-studio-back:contracts/openapi.yaml, listVaults). Ce qui renverserait cette hypothèse : un critère de req-028 que pose le product owner (par exemple refuser une configuration à plusieurs espaces). À proposer à agf-capability pour req-028, hors des fichiers de ftr-005.
+  - Alternatives écartées : Refuser de démarrer sur une configuration à plusieurs espaces : écarté, aucune source n'en parle et l'application resterait inutilisable pour une simple ligne de trop.
+  - À revoir le : 2026-11-20
+  - Décidé par : business analyst
+- **d20** · 2026-10-22 · Le remote d'un repository lié est envoyé sans credential : pour une adresse http ou https, tout ce qui précède l'hôte (identifiant et mot de passe, identifiant seul, jeton seul), les paramètres d'adresse et le fragment sont retirés ; pour une autre adresse à schéma (`ssh://git@hôte/…`), seul le mot de passe est retiré ; un remote qui ne se lit pas comme une adresse à schéma (`git@example.org:produit/api.git`, chemin local) est envoyé tel que le vault le déclare (req-027#ac1) [hypothèse].
+  - Raison : req-027#ac4 ne couvre que l'identifiant et le mot de passe d'une adresse https ; le contrat repositories exige que le credential soit retiré avant l'envoi, jamais seulement masqué, et laisse la forme illisible « à préciser ». Retirer tout ce qui précède l'hôte est le choix prudent, un jeton pouvant tenir lieu d'identifiant ; une adresse `git@hôte:chemin` ou un chemin local ne porte pas de credential. Ce qui renverserait cette hypothèse : un product owner qui ne veut retirer que l'identifiant et le mot de passe (sty-035 reprend alors son seul critère req-027#ac4). À proposer à agf-capability pour req-027, hors des fichiers de ftr-005.
+  - Alternatives écartées : Ne retirer que l'identifiant et le mot de passe d'une adresse https : écarté, un jeton seul avant l'hôte ou en paramètre s'afficherait.
+  - À revoir le : 2026-11-20
+  - Décidé par : business analyst
+- **d21** · 2026-10-22 · Les stories qui lisent la sortie de resolve.py --config (sty-034, sty-035) ne l'écrivent dans aucun journal, brute ou après retrait du credential, et ne la rendent que par la route repositories ; la phrase de journalisation des Conventions de l'architecture qui l'interdit, parce que cette sortie peut porter un remote avec credential, est proposée à l'Architect, et aucune de ces stories n'attend son écriture [hypothèse].
+  - Raison : La règle d'entreprise « aucun jeton ni secret dans les journaux » (ck:7-securite#7-7-journalisation-securite/ce-qu-il-ne-faut-jamais-journaliser@32371ae) et les Conventions (« jamais renvoyés ni journalisés », adr-051, adr-052) visent les jetons et les conversations, pas le remote d'un vault ; adr-043 borne les appels sans parler des journaux, et req-032 ne vise que les jetons. Ce qui renverserait cette hypothèse : l'Architect juge la règle déjà couverte par la règle d'entreprise ; la phrase se pose alors par agf-architecture sur ARCHITECTURE.md, fichier que cette passe ne touche pas.
+  - À revoir le : 2026-11-20
+  - Décidé par : Architect
 
 ## Questions ouvertes
-
-- **q5** · 2026-10-21 · open · Que fait l'application quand la configuration du poste ne déclare aucun espace, ou en déclare plusieurs ? req-028 ne décrit que « l'espace déclaré » et retire le choix entre plusieurs espaces (ac1) ; aucun critère ne dit quel espace s'ouvre, ni ce qui s'affiche quand il n'y en a aucun.
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
-- **q7** · 2026-10-21 · open · Quelles parties d'un remote faut-il retirer ? req-027#ac4 ne couvre que l'identifiant et le mot de passe d'une URL https ; un jeton seul placé avant l'hôte, un jeton en paramètre d'adresse, et un remote qui ne se lit pas comme une URL (chemin local) ne sont pas décrits, et le contrat repositories laisse la forme d'un remote illisible « à préciser ».
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non
-- **q9** · 2026-10-21 · open · La sortie de resolve.py --config peut porter un remote avec credential (req-027#ac4) : faut-il une règle d'architecture qui interdit de la journaliser, adr-033 bornant les appels sans rien dire des journaux et req-032 ne visant que les jetons ? [hypothèse] : oui, une phrase dans les Conventions (journalisation), à écrire par l'architecte avant la story de la route repositories.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
