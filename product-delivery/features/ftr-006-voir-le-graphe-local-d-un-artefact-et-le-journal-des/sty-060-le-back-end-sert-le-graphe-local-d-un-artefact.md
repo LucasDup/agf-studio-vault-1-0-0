@@ -2,7 +2,7 @@
 id: sty-060
 type: story
 title: "Le back end sert le graphe local d'un artefact"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
