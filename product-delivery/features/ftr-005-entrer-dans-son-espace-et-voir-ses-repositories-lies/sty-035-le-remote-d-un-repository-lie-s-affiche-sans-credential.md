@@ -2,7 +2,7 @@
 id: sty-035
 type: story
 title: "Le remote d'un repository lié s'affiche sans credential"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-034]
