@@ -15,6 +15,11 @@ Origine : architecture · kept
   - Raison : retenu du session log
   - Décidé par : session
 
+Origine : architecture · kept
+- **d4** · 2026-10-22 · [hypothèse] connexions, repositories-lies et demarrage se déduisent de leurs faits ; inbox et configuration se déclarent par PATCH ; tout membre peut sauter ; la progression compte tout statut sur la branche principale et répond 503 si le vault ne se lit pas. Dépend de ftr-004#q2, q3, q5, q6 (product owner, UX).
+  - Raison : retenu du session log
+  - Décidé par : session
+
 ## Questions ouvertes
 
 Origine : architecture · dropped

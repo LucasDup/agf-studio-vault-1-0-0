@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat space-progress
+  version: 0.1.0
+  description: |
+    Contrat `space-progress` de ftr-004 (req-047#ac1, ac2, ac3), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    La progression se calcule à chaque lecture depuis le vault de l'espace, par les scripts d'agf-method (adr-018) et le cache clé par le HEAD git (adr-027) ; elle n'est stockée nulle part et n'écrit rien.
+    Seuls comptent les artefacts de la branche principale du vault, c'est-à-dire fusionnés : un artefact d'une conversation sans « OK » ne compte pas (ftr-004#d2, sty-046#c2) [hypothèse]. Un artefact compte quel que soit son statut, en attendant ftr-004#q5 [hypothèse].
+    Un collègue qui vient de fusionner est vu à la lecture suivante, le HEAD ayant changé (adr-027) ; aucun envoi au front n'est prévu (ftr-004#q6).
+    La progression guide et ne bloque rien : aucune autre route ne la lit pour refuser une conversation ou une feature (cap-administration#d6, req-047).
+    Profil local (adr-053) : un seul espace, désigné par son trigramme ; aucune connexion, l'utilisateur est celui du poste.
+    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : enveloppe { data }, 503 + Retry-After, problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
+paths:
+  /api/v1/spaces/{trigramme}/progress:
+    get:
+      operationId: getSpaceProgress
+      summary: Les dix types de la connaissance produit, faits ou à faire, et « Documentation complète » (req-047)
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+      responses:
+        "200":
+          description: Les dix types dans l'ordre de la méthode, chacun fait s'il a au moins un artefact, et `complete` quand les dix sont faits (req-047#ac1, ac2, ac3).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/SpaceProgress"
+        "404":
+          description: Trigramme inconnu (`space-not-found`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: |
+            Le vault ne peut pas être lu, ou la lecture dépasse le délai (`space-progress-unavailable`, délai de 10 secondes [hypothèse], adr-033).
+            La progression n'est jamais renvoyée avec tous les types à faire quand le vault ne se lit pas (ftr-004#q6) [hypothèse] ; ce que montre l'écran reste à l'UX (sc-015#q1).
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+components:
+  schemas:
+    SpaceProgress:
+      type: object
+      required: [trigramme, complete, types]
+      properties:
+        trigramme: { type: string }
+        complete:
+          type: boolean
+          description: "`true` quand chacun des dix types a au moins un artefact : le front affiche « Documentation complète » (req-047#ac2)."
+        types:
+          type: array
+          description: Toujours les dix types, dans l'ordre prd, kpi, product-glossary, capability, requirement, journey, design, experience, architecture, opportunity (req-047#ac1) ; jamais un type de la livraison (jrn-012#d1).
+          minItems: 10
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/ProgressType"
+    ProgressType:
+      type: object
+      required: [type, state]
+      properties:
+        type:
+          type: string
+          enum: [prd, kpi, product-glossary, capability, requirement, journey, design, experience, architecture, opportunity]
+          description: Nom du type d'artefact d'agf-method ; le libellé affiché est celui du front.
+        state:
+          type: string
+          enum: [faite, a-faire]
+          description: "`faite` quand le vault a au moins un artefact de ce type dans sa branche principale (req-047)."
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

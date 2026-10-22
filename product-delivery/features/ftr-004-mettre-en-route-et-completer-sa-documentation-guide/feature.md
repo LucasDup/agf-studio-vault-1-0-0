@@ -3,7 +3,7 @@ id: ftr-004
 type: feature
 title: Mettre en route et compléter sa documentation, guidé
 status: validated
-template_version: 4
+template_version: 5
 kpis: [kpi-001]
 depends_on: [ftr-001, ftr-002]
 ---
@@ -43,7 +43,12 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 
 ## Évolutions de contrat
 
-À définir par l'architecte : les contrats du setup et de la progression ne sont pas encore listés (`architecture#q33`).
+| Contrat | Fichier | Nature | Story |
+|---|---|---|---|
+| `space-setup` | `space-setup.yaml` | compatible | |
+| `space-progress` | `space-progress.yaml` | compatible | |
+
+`space-setup` et `space-progress` sont de nouvelles routes de la section « Contrats » de l'architecture, écrites en entier dans `contracts/` (`adr-058`).
 
 ## Terminé quand
 
