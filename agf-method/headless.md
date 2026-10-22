@@ -42,6 +42,7 @@ A caller started this run and reads only your final structured result (`agf-meth
   Never record your own inference as a decision, and never write that a role decided something when nobody from that role took part.
   The one exception is a review verdict: it is the one decision a headless run may write without a stated choice, in the artefact it reviews, and nowhere else.
 - Credit every entry you write (a decision, a verdict, an open question, an answer) to « exécution headless », in the `by` field of `entries.py`.
+  The method's own credit forms are « exécution headless » and `reviewer`; `by` is written as given, so a coordinated run that acts on an owner's instruction passes that role (`product`, `analyst`, `architect`) and never repeats the credit in the decision's text.
   Never credit a role, with one exception: in a factory vault (`factory = true`), when the request names the role the run takes (`reviewer` for the spec review, `product` for the Accept, `analyst` for the reword of a story's check), every entry the run writes carries that role in `by`.
 - Headless does not shorten the skill: run every step it lists, including the skills it invokes.
   A skill's Headless section lists the steps that must run; a run that skips one is wrong.
@@ -60,7 +61,11 @@ A caller started this run and reads only your final structured result (`agf-meth
   This includes a status change that is one of the skill's own steps, such as a feature's `validated` change.
 - A headless run never confirms a `to_confirm` line itself.
   Only in a factory vault (`factory = true` in `agf-method/config.toml`) may the reviewer role's recorded verdict confirm it: the artefact already holds a decision by `reviewer` that cites the line, and the run passes it back with `--confirm -` (JSON `{"confirmed": [...], "by": "reviewer"}`).
-- In a factory vault a `by` other than `reviewer` counts as a person's confirmation, so the orchestrator passes only `reviewer`, and only with that verdict.
+- Who confirms a `[review]` line, once and for every artefact: (a) a person, named in `by` (any `by` other than `reviewer` counts as a person); or (b) in a factory vault, a `reviewer` run, with a recorded verdict.
+  For a story the verdict is a decision by `reviewer` saying `Verdict global : passable` or better (`bon`, `excellent`): it confirms every `[review]` line of that story at once, the spec reviewer cites no line one by one, and `faible` confirms none.
+  For any other artefact the reviewer's decision must cite the line.
+  `transition.py stories <feature> ready` applies this story by story: the stories with a verdict are set `ready` (`ready`), the others stay `draft` and are named (`pending`, with their lines).
+- In a factory vault the orchestrator passes only `reviewer`, and only with that verdict.
   A confirmed line of the architecture leaves no decision, because `entries.py` refuses them there.
 - With no such verdict, do not change the status, copy the lines of `to_confirm` verbatim into `manual_gates`, and end with the status `partial`.
 - `manual_gates` holds the lines to confirm by a person or a reviewer's verdict; `blockers` holds only checks that fail, `script_failed` lines included.

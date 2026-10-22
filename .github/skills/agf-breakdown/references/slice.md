@@ -16,8 +16,10 @@ A story is an implementation slice sequenced to reach the feature's "done when" 
    Read the areas the slices will touch, enough to draw slices that do not collide.
 3. Read the code of every declared repository with Copilot's search and read tools, and cite what you found as `<repo>:<path>`.
    Work that reads a lot and returns a little (learning a repository, a long document) runs in a subagent that returns a compact summary; when subagents are unavailable, say so and continue inline.
-4. Tell the user what you read and what you concluded, including which repositories are empty (see "Empty repositories"); ask what is wrong or missing and whether there are other references.
-5. Where a requirement contradicts the code or the architecture, say which one and what each says, and offer to write it as an open question of the feature (`entries.py question`); never settle it silently.
+4. For each verification a ticket will claim (a test command, a build, a pipeline job), check where it can run: read the repository's CI file and the test command from `links.py repositories`, and compare the services the tests need (a database, a vault, a queue) with those the CI job provides.
+   A verification that cannot run where the ticket claims is rewritten to one that can, or the ticket carries an open question naming the missing service; never claim a check that its CI cannot run.
+5. Tell the user what you read and what you concluded, including which repositories are empty (see "Empty repositories"); ask what is wrong or missing and whether there are other references.
+6. Where a requirement contradicts the code or the architecture, say which one and what each says, and offer to write it as an open question of the feature (`entries.py question`); never settle it silently.
 
 ## Empty repositories
 
@@ -45,6 +47,7 @@ Draft one set, in build order, before any ticket is written.
 - **Cover everything.** Every acceptance criterion of every functional requirement, and every non-functional requirement, that names the feature is cited by at least one ticket.
   A ticket cites a criterion as `req-<nnn>#ac<n>`, never restates it, and says in plain text which part it delivers when it delivers only part.
   A check the requirements do not state (migration, flag, roll-out, a failure path) is a story-only criterion `c<n>`.
+  When a criterion counts business scenarios (« les 5 cas de facturation »), the ticket names the key of the verification report that identifies one scenario (a test case's name or ID in the test report), so the count is checked in the report and a scenario is never mapped by guesswork.
 - **Prerequisites.** Each ticket lists in `depends_on` the tickets that must be done before it can start (`sty-`, `spk-`, `bug-<nnn>`): only a real dependency, not the build order.
 - **Contract changes.** For each row of the feature's « Évolutions de contrat », the first ticket of the feature, after any set-up story, is a story « appliquer l'évolution du contrat <nom> », in the repository that owns the contract (the owner column of its row in `## Contrats`).
   Every story that provides or consumes that contract lists it in `depends_on`.
@@ -54,6 +57,8 @@ Draft one set, in build order, before any ticket is written.
   Its criteria are the stack's observable start as the architecture's « Pile technique » names it, for instance a Spring Boot skeleton that serves `/v3/api-docs`, or an Angular skeleton with its `package.json` and a passing `ng build` (examples only: use the stack of the architecture).
   Done when the repository builds and starts as that stack says, with nothing of the feature in it; behaviour comes in the stories that depend on it.
   It counts apart from the cap of eight behaviour stories.
+- **Design foundation.** When the product's design (« Marque et style ») names an interface system and the feature builds screens, the first front story is a delivery-only enabler: it installs the tokens, the typography and the navigation shell in the front repository's global styles, and every screen story depends on it.
+  A feature whose front already carries that foundation has no such story; the check is the global stylesheet, read as `<repo>:<path>`.
 - **Verification.** Each ticket says how it will be checked: the criteria it cites, its own criteria, or one `Vérifier :` line for a draft.
 - **Unknowns.** An unknown that must be settled before building is put to the user: answer it now, record it as an open question of the tickets it affects (blocking when it gates the start), or cut a spike when they ask for one.
   A spike is written only when the question gates work and a person must settle it; an unknown that touches several features is a decision for the architecture or the PRD, not a spike.

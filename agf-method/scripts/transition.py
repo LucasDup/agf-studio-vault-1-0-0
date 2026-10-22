@@ -8,9 +8,9 @@ Commande :
   set <id> <statut> [--check-only]   n'écrit le nouveau statut que si aucun contrôle ne bloque
   stories <ftr-id> ready [--check-only] [--confirm -]   met `ready` toutes les stories `draft` d'une feature, d'un bloc :
       les contrôles de chaque story sont lancés, les lignes `review` sont rendues une fois (`to_confirm`, les mêmes pour chaque
-      story) ; tout ou rien : une ligne `script` en échec bloque l'ensemble (rien n'est écrit, la story et la ligne sont nommées) ;
-      avec `--confirm -` (même entrée que `set`), chaque story passe `ready` et reçoit une seule décision qui liste les lignes
-      confirmées pour l'ensemble et nomme la feature (G-076)
+      story) ; une ligne `script` en échec bloque l'ensemble (rien n'est écrit, la story et la ligne sont nommées) ;
+      avec `--confirm -` (même entrée que `set`), chaque story dont toutes les lignes sont confirmées passe `ready` (`ready`) et reçoit une seule décision
+      qui liste les lignes confirmées et nomme la feature (G-076) ; les autres restent `draft` et sont nommées (`pending`, G-139)
 
 Contrôles tirés de artefact.toml : transition permise, frontmatter requis, cardinalité et résolution des liens,
 état des `depends_on`, aucune question bloquante ouverte pour `validated` et `active`, aucune question ouverte pour `ready` d'un ticket (une hypothèse gardée est une décision étiquetée `[hypothèse]`, D110) ni pour `done`,
@@ -22,12 +22,15 @@ Chaque ligne de porte porte une étiquette : `[script]` (décidée ici, rendue d
 sont rendus dans `validator_review` (information, rien à confirmer).
 `--confirm -` lit en JSON {confirmed: [<ligne>...], by: <rôle>} : quand chaque ligne `review` est confirmée, le statut est écrit et
 chaque confirmation est inscrite comme décision (entries.py). Dans un vault `factory = true`, `by: "reviewer"` n'est accepté
-que si l'artefact porte déjà une décision du rôle reviewer qui cite la ligne ; une personne confirme dans tous les vaults.
+que si l'artefact porte déjà une décision du rôle reviewer qui cite la ligne, ou, pour une story, un verdict du reviewer
+`Verdict global : passable` ou mieux, qui confirme toutes les lignes `review` de la story (`faible` n'en confirme aucune, G-139) ; une personne confirme dans tous les vaults.
 Contrôles des types dossier (D111) : un adr ne devient `accepted` que si son `kind`, ses sections et ses dates sont valides et si `supersedes` est vide ou nomme un adr `accepted` ;
 dans le même appel, l'adr nommé par `supersedes` passe `superseded` (seule sa ligne `status` est écrite, jamais le reste du fichier) ; un adr ne devient `superseded` que si un adr `accepted` le nomme ;
 une architecture ne devient `active` que si un adr `accepted` existe ; un repository ne devient `retired` que si son nom n'est plus déclaré dans `agf-method/config.toml` ;
 un écran ne devient `active` que si ses états ont un identifiant `st<n>` unique dans le fichier et ses éléments testables un `data-testid` unique dans tous les écrans ;
 une experience ne devient `active` que si chaque journey qui n'est pas `retired` est nommée par un écran.
+Une feature `ready` revient `draft` avec `--confirm -` et {reason, by} : la raison est inscrite comme décision de la feature, ses tickets `ready` repassent `draft`, aucune porte n'est rejouée ;
+un ticket du dossier `in-progress`, `blocked` ou `done` refuse le retour (G-209).
 Contrôles ajoutés : une feature ne devient `validated` que si un requirement la nomme, et `ready` que si sa couverture est complète et que sa décision en vigueur porte `Verdict : acceptée` ; un requirement ne devient `active` que si chacun de ses critères est cité par un ticket `done` (hors `cap-nfr`) ;
 un ticket ne devient `ready` que si les requirements qu'il cite n'ont pas une provenance non vérifiée ;
 une story d'une feature ne devient `ready` que si la feature est `ready` ou `in-progress` et que sa décision en vigueur porte `Verdict : acceptée` (D76, D88).
@@ -172,6 +175,8 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
         found += verdict_findings(art)
     if art.type == "feature" and target in ("in-progress", "done"):
         found += feature_tickets_findings(vault, art, target)
+    if art.type == "feature" and target == "draft" and current == "ready":
+        found += started_ticket_findings(vault, art)
     if art.type == "requirement" and target == "active":
         found += activation_findings(vault, art)
     found += folder_type_findings(vault, art, target)
@@ -381,6 +386,18 @@ def feature_tickets_findings(vault: vl.Vault, feature: vl.Artefact, target: str)
     ]
 
 
+def started_ticket_findings(vault: vl.Vault, feature: vl.Artefact) -> list[dict[str, Any]]:
+    """A `ready` feature goes back to `draft` only while none of its tickets has started: they would have nothing to follow."""
+    return [
+        finding(
+            "ticket-started",
+            f"{t.id} is {t.status}: a feature goes back to `draft` only while its tickets are `draft` or `ready`",
+        )
+        for t in feature_tickets(vault, feature)
+        if t.status in ("in-progress", "blocked", "done")
+    ]
+
+
 def verdict_findings(feature: vl.Artefact) -> list[dict[str, Any]]:
     """A feature is ready only once its decision in force says `Verdict : acceptée`."""
     verdicts = [e.fields["Verdict"] for e in vl.decisions_of(feature.text) if "Verdict" in e.fields]
@@ -521,6 +538,21 @@ def reviewer_cited(art: vl.Artefact, line: str, french: str = "") -> bool:
     )
 
 
+VERDICT_RE = re.compile(r"\bverdict(?:\s+global)?\s*:?\s*(excellent|bon|passable|faible)\b", re.IGNORECASE)
+PASSING_VERDICTS = ("excellent", "bon", "passable")
+
+
+def reviewer_story_verdict(art: vl.Artefact) -> bool | None:
+    """The latest verdict of a decision by the reviewer role (`Verdict global : <excellent|bon|passable|faible>`, or « verdict bon » in a sentence):
+    True when `passable` or better, False for `faible`, None when the artefact holds none."""
+    found: bool | None = None
+    for e in vl.decisions_of(art.text):
+        match = VERDICT_RE.search(e.text) if e.fields.get("Décidé par") == "reviewer" else None
+        if match:
+            found = match.group(1).lower() in PASSING_VERDICTS
+    return found
+
+
 def reviewer_verdict(architecture: vl.Artefact, adr: str) -> bool:
     """True when the architecture holds a decision by the reviewer role that names the adr and accepts it (a text with « accept », never « refus »)."""
     named = re.compile(rf"(?<![\w-]){re.escape(adr)}(?!\w)")
@@ -557,7 +589,11 @@ def confirmed_lines(
             given = given if architecture is not None and reviewer_verdict(architecture, art.id or "") else []
         else:
             kind = vault.types.get(art.type or "") if vault else None
-            given = [x for x in given if reviewer_cited(art, x, kind.gate_text_fr(status, x) if kind else "")]
+            verdict = reviewer_story_verdict(art) if art.type == "story" else None
+            if verdict is None:
+                given = [x for x in given if reviewer_cited(art, x, kind.gate_text_fr(status, x) if kind else "")]
+            elif not verdict:
+                given = []
     return given, by
 
 
@@ -679,7 +715,10 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     passed, failed, to_confirm = split_gates(gates, findings)
     confirm = vl.read_json_input(args.confirm) if args.confirm else {}
     by = ""
-    if confirm and not errors:
+    back_to_draft = art.type == "feature" and art.status == "ready" and args.status == "draft"
+    if back_to_draft and not errors and not args.check_only:
+        reason, by = back_to_draft_input(confirm)
+    if confirm and not errors and not back_to_draft:
         factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
         confirmed, by = confirmed_lines(art, to_confirm, confirm, factory, args.status, root)
         to_confirm = [x for x in to_confirm if x not in confirmed]
@@ -701,6 +740,8 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     }
     if not errors and not args.check_only and not to_confirm:
         # the decisions first: a failure leaves the status unwritten
+        if back_to_draft:
+            result["tickets_reset"] = reset_tickets(vault, art, reason, by)
         record_confirmations(root, art.id or "", args.status, confirmed, by)
         current = vl.Vault(root).find(art.id or "") or art
         vl.write_text(art.path, set_status(current.text, args.status))
@@ -708,6 +749,26 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         if art.type == "adr" and args.status == "accepted":
             result["superseded"] = supersede(vault, art)
     return result, 1 if errors else 0
+
+
+def back_to_draft_input(confirm: dict[str, Any]) -> tuple[str, str]:
+    """The reason and the author of a feature's move from `ready` back to `draft`, read from the `--confirm -` input."""
+    if not confirm:
+        raise vl.VaultError('a feature goes back to `draft` with --confirm - and {"reason": "<why>", "by": "<role>"}')
+    return vl.text_field(confirm, "reason", required=True), vl.text_field(confirm, "by", required=True)
+
+
+def reset_tickets(vault: vl.Vault, feature: vl.Artefact, reason: str, by: str) -> list[str]:
+    """Record the reason on the feature and send its `ready` tickets back to `draft`; the ids reset."""
+    entries.add_decision(
+        vault,
+        feature,
+        {"text": f"Retour de {feature.id} au statut draft : {reason}", "reason": reason, "by": by},
+    )
+    reset = [t for t in feature_tickets(vault, feature) if t.status == "ready"]
+    for ticket in reset:
+        vl.write_text(ticket.path, set_status(ticket.text, "draft"))
+    return [t.id or "" for t in reset]
 
 
 def supersede(vault: vl.Vault, new: vl.Artefact) -> list[str]:
@@ -760,31 +821,39 @@ def run_stories(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 "validator_review": review,
             }
         )
-    confirmed: list[str] = []
+    confirmed_of: dict[str, list[str]] = {s.id or "": [] for s in stories}
     by = ""
     if args.confirm and not blocked:
         factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
         confirm = vl.read_json_input(args.confirm)
-        per_story = []
         for story in stories:
             lines, by = confirmed_lines(story, to_confirm, confirm, factory, args.status, root)
-            per_story.append(set(lines))
-        confirmed = [x for x in to_confirm if all(x in s for s in per_story)]
-    remaining = [x for x in to_confirm if x not in confirmed]
+            confirmed_of[story.id or ""] = [x for x in lines if x in gates_of[story.id or ""]]
+    # a story passes on its own: every line of its gate confirmed
+    passing = [s for s in stories if all(x in confirmed_of[s.id or ""] for x in gates_of[s.id or ""])]
+    pending = {
+        s.id or "": [x for x in gates_of[s.id or ""] if x not in confirmed_of[s.id or ""]]
+        for s in stories
+        if s not in passing
+    }
+    remaining = [x for x in to_confirm if any(x in lines for lines in pending.values())]
     result: dict[str, Any] = {
         "id": args.id,
         "to": args.status,
         "written": False,
         "stories": results,
         "to_confirm": remaining,
+        "ready": [],
+        "pending": [{"id": ident, "to_confirm": lines} for ident, lines in pending.items()],
     }
-    if not blocked and not args.check_only and not remaining:
-        for story in stories:
-            record_confirmations(root, story.id or "", args.status, confirmed, by, feature=args.id)
-        for story in stories:
+    if not blocked and not args.check_only and (args.confirm or not remaining):
+        for story in passing:
+            record_confirmations(root, story.id or "", args.status, confirmed_of[story.id or ""], by, feature=args.id)
+        for story in passing:
             current = vl.Vault(root).find(story.id or "") or story
             vl.write_text(story.path, set_status(current.text, args.status))
-        result["written"] = True
+        result["ready"] = [s.id for s in passing]
+        result["written"] = bool(passing)
     return result, 1 if blocked else 0
 
 

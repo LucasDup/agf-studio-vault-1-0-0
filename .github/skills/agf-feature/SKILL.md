@@ -110,7 +110,7 @@ The script decides the `[script]` lines; what it returns as `to_confirm` is conf
   No open question may block the breakdown.
   The breakdown (`agf-breakdown`) then cuts a `validated` feature.
 - **`ready`**: only through Accept (next section): the breakdown has cut the stories, its coverage check passes, the verdict in force is `acceptée`, each contract change is confirmed and the decisions recorded since `validated` are reviewed in the verdict; the script checks the coverage and the verdict.
-  A `ready` feature goes back to `validated` when it needs rework.
+  A `ready` feature goes back to `validated` when its stories are sound and only the feature needs rework, and back to `draft` when its requirements changed and the breakdown must be redone: `transition.py set <id> draft --confirm -` with `{"reason": "<pourquoi>", "by": "<rôle>"}` records the reason as a decision, sends its `ready` stories back to `draft` and re-runs no gate; it refuses while a story is `in-progress`, `blocked` or `done`.
 - **`in-progress`**: a story or spike of the feature is under way; the script checks nothing more.
 - **`done`**: every story, spike and bug is `done` or dropped; each product-wide decision is carried over to the PRD's standing decisions (`agf-prd`) or to the architecture as a new `adr` file (`agf-architecture`, Update: `ids.py next adr`, the adr template, then accepted), the new entry citing this feature; an existing `accepted` adr is never edited, a change is a new adr that supersedes it; no question is open.
   A requirement becomes `active` through its tickets' `done`, not through the feature's.

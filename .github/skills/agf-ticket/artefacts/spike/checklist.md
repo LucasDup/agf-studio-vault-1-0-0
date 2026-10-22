@@ -27,7 +27,7 @@ Findings are reported in French. Run structure first, then content, then the gat
 - [ ] When tickets wait on it, the spike has an owner: an open blocking question names, as `Responsable`, the role of the person who starts it and says what must be settled; a story of a validated feature depends on a spike only then.
 - [ ] One criterion records the answer where the waiting tickets will find it; one names who must accept it, by role.
 - [ ] Requirement criteria are cited (`req-014#ac2`), never copied.
-- [ ] No source-code paths or snippets, no names of people, no estimates.
+- [ ] No source-code path or snippet in the body; code evidence only as `<repo>:<path>` in Références, no names of people, no estimates.
 - [ ] Terms match the product glossary.
 - [ ] Prose is lean: every sentence earns its place.
 - [ ] Questions and decisions follow the entry format of `conventions.md` and are local to the spike; nothing is settled by guessing; a `ready` or later spike has no open blocking question.

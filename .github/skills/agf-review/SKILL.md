@@ -32,13 +32,14 @@ You change no voice: keep speaking as the current agent, the one that started yo
 
 ## Lenses
 
-The lenses are these five, fixed by the package.
+The lenses are these six, fixed by the package.
 
 | Code | Name | Applies to | When | Reference |
 |---|---|---|---|---|
 | `adversarial` | Critique | any | always | `references/lens-adversarial.md` |
 | `edge-case-hunter` | Cas limites | any | content with behaviour to trace: code, diffs, and the exigences, features, stories and parcours that define behaviour; skip prose with no behavioural surface | `references/lens-edge-case-hunter.md` |
 | `verification-gap` | Lacunes de vérification | code | reviewed inside a repository where tests can be searched and read | `references/lens-verification-gap.md` |
+| `page-whole` | Page entière | code | a screen's diff or files, when the product's design names an interface system | `references/lens-page-whole.md` |
 | `structure` | Structure | docs | documents whose shape is the author's to change | `references/lens-structure.md` |
 | `prose` | Rédaction | docs, after `structure` | documents being copy-edited | `references/lens-prose.md` |
 
@@ -127,8 +128,10 @@ With nothing piped the script refuses at once (exit 2); a here-document is alway
 3. Run every selected lens one after the other, `prose` after `structure`, each from its reference, and keep every lens's findings.
 4. Render the findings in the one-line format of `findings.md`, with the verdict per dimension and the overall verdict; this goes into the result as `assumptions` (one entry per finding of gravité `critique` or `élevée`, the rest counted).
 5. Record the verdict as a decision of the reviewed artefact by invoking its own skill, which writes it with `entries.py decision <artefact> --input '<json>'`; a diff, a file or pasted text has no artefact and records nothing.
-6. Cite the `[review]` gate lines it confirms: in a factory vault, when the request names the role `reviewer`, for each artefact the run reviews (the feature, and each story of it when the request names the feature), run `transition.py set <id> <target> --check-only` (the target is the status the request names, `ready` by default) and, for each `[review]` line it returns that this review confirms, record one decision with `entries.py decision <id> --input '<json>'`, `"by": "reviewer"`, whose `text` is the exact line as `transition.py` returned it (`transition.py` accepts a line only from a decision by `reviewer` that cites it).
-   A line the review cannot confirm gets no decision and goes to `manual_gates`.
+6. Confirm the `[review]` gate lines: in a factory vault, when the request names the role `reviewer`, for each artefact the run reviews (the feature, and each story of it when the request names the feature), run `transition.py set <id> <target> --check-only` (the target is the status the request names, `ready` by default) to read the `[review]` lines it returns. For an artefact that is not a story (the feature), record one decision per line this review confirms with `entries.py decision <id> --input '<json>'`, `"by": "reviewer"`, whose `text` is the exact line as `transition.py` returned it (`transition.py` accepts a line of such an artefact only from a decision by `reviewer` that cites it).
+   For a story, a decision is written only where something was checked: read the story and what it cites first, then write one `Verdict global : <excellent|bon|passable|faible>` decision per story that was checked (`"by": "reviewer"`, in the story); a verdict `passable` or better confirms every `[review]` line of that story at once (G-139, `headless.md`, « Gate lines »), so no line is cited one by one, and `faible` confirms none.
+   A story that was not checked gets no decision; a line the review refuses, cannot confirm, or that a finding it raised contradicts goes to `manual_gates` as `<story id>: <the exact line>`, one entry per finding on a story, and a line neither checked nor refused is left out of both (G-186).
+   A run that checked nothing writes no decision; the orchestrator reads only `assumptions`, `open_questions` and `manual_gates`, so zero decisions is a valid result.
 7. Log the outcome with `logs.py event --input '{"type": "validation", "skill": "agf-review", "agent": "<agent>", "artefact": "<id>", "outcome": "<verdict global>", "detail": "<lenses run>"}'`.
 
 **Stop as `blocked`** when the request names no content to review (no artefact, section, diff, file or text) or the content is empty; write nothing and give that as the `reason`.

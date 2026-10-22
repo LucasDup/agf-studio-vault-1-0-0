@@ -3,6 +3,36 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.8.4] - 2026-10-22
+
+The feature lifecycle and the breakdown.
+
+### Added
+
+- **breakdown**: design foundation story and page-whole lens (G-177)
+- **ticket**: a ticket may cite code in Références only (G-161)
+- **architecture**: the description names ADRs and repositories (G-185)
+- **transition**: a ready feature goes back to draft (G-209)
+- **transition**: a reviewer verdict confirms a story's lines (G-139)
+
+### Fixed
+
+- **review**: the overall verdict counts medium findings (G-163)
+- **review**: a gate decision only where the spec review checked (G-186)
+- **transition**: a dropped ticket does not block ready to draft (G-209)
+
+### Changed
+
+- **breakdown**: rule 1 admits contract and enabler stories (G-160)
+- **breakdown**: name the report key of a business scenario (G-164)
+- **breakdown**: check where each verification runs (G-187)
+- **path**: headless order of features and meaning of depends_on (G-162)
+- Merge build/breakdown-0-8-4: tree rule 1 admits enablers, scenario report keys, where a verification runs, the design foundation story and the page-whole lens, the headless order (G-160, G-164, G-187, G-177, G-162)
+- Merge build/reviews-0-8-4: tickets cite code in their references, a severity floor for the lens, the architecture description names its three types, a gate decision only where the spec review checked (G-161, G-163, G-185, G-186)
+- **agf-review**: the feature cites lines, a story takes a verdict
+- Merge build/lifecycle-0-8-4: a ready feature goes back to draft, a reviewer verdict confirms a story lines (G-209, G-139)
+- **delivery**: the 0.8.4 backlog is done
+
 ## [0.8.3] - 2026-10-22
 
 The checks stop crying wolf and catch the real slips.

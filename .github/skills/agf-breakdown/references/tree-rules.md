@@ -27,7 +27,8 @@ They are checked on every draft set (`validate.md`) and by the scripts after wri
 
 A draft set passes when:
 
-1. Its first ticket is the tracer bullet, with no prerequisite other than a spike that gates it.
+1. Its first ticket is the tracer bullet, with no prerequisite other than a spike that gates it, the set-up story of its repository, a contract story (« appliquer l'évolution du contrat ») or a named enabler story; these come ahead of the tracer bullet and the tracer bullet may depend on them.
+   An enabler story is a delivery-only story that names what the tracer bullet cannot run without (a start-up script, a CI service) and says so in its description; it cites no criterion and counts apart from the cap of eight behaviour stories.
 2. Every ticket is one slice that a single session can finish; a ticket with more than about eight criteria is split.
 3. Every acceptance criterion of the feature's functional requirements, and every non-functional requirement naming the feature, is cited by at least one ticket, as `req-<nnn>#ac<n>`.
 4. No criterion is copied: each is cited once and written in its requirement.
@@ -35,3 +36,4 @@ A draft set passes when:
 6. Tickets that can run in parallel do not depend on each other and do not touch the same area.
 7. Every ticket says how it is verified.
 8. Deferred scope is named and none of it is in a ticket; every feature scope item is in a ticket or in the deferred scope.
+9. When the design names an interface system and the feature builds screens, a story installs its tokens, typography and navigation shell, and every screen story lists it in `depends_on`.

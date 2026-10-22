@@ -11,7 +11,7 @@ initial_status = "draft"
 [artefact.transitions]
 draft = ["validated", "dropped"]
 validated = ["ready", "draft", "dropped"]
-ready = ["in-progress", "validated", "dropped"]
+ready = ["in-progress", "validated", "draft", "dropped"]
 in-progress = ["done", "dropped"]
 done = []
 dropped = []

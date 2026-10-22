@@ -1,6 +1,6 @@
 ---
 name: agf-architecture
-description: "Crée, met à jour ou valide l'architecture du produit, document vivant : paradigme, ADR, conventions, contrats, pile technique, déploiement et schéma Mermaid ; vérifie qu'une feature respecte le cadre d'architecture. Utiliser quand l'utilisateur dit « propose une archi », « fais une proposition d'archi fonctionnelle », « ajoute une décision d'architecture », « génère un schéma de solution », « vérifie que c'est conforme au cadre d'archi », « dossier d'architecture », « ADR », pour répondre à une question, l'abandonner ou la déplacer."
+description: "Crée, met à jour ou valide l'architecture du produit, document vivant, ses décisions (un ADR par décision) et ses repositories : paradigme, conventions, contrats, pile technique, déploiement et schéma Mermaid ; vérifie qu'une feature respecte le cadre d'architecture. Utiliser quand l'utilisateur dit « propose une archi », « fais une proposition d'archi fonctionnelle », « ajoute une décision d'architecture », « génère un schéma de solution », « vérifie que c'est conforme au cadre d'archi », « dossier d'architecture », « ADR », pour répondre à une question, l'abandonner ou la déplacer."
 ---
 # Architecture
 

@@ -42,8 +42,8 @@ Une phrase en tête, puis une note :
 
 | Verdict | Condition |
 |---|---|
-| `excellent` | Toutes les dimensions `solide` ou `correcte`, aucun constat de gravité `élevée` ou `critique` |
-| `bon` | Au plus une dimension `mince`, aucun constat `critique` |
+| `excellent` | Toutes les dimensions `solide` ou `correcte`, aucun constat de gravité `élevée` ou `critique`, et au plus 3 constats `moyenne` |
+| `bon` | Au plus une dimension `mince` et aucun constat `critique`, ou toutes les dimensions `solide` ou `correcte` avec plus de 3 constats `moyenne` |
 | `passable` | Plusieurs dimensions `minces` ou un constat de gravité `élevée` |
 | `faible` | Une dimension `cassée` ou un constat `critique` |
 

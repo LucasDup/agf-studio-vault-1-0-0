@@ -17,7 +17,7 @@ The result is given in the conversation, in the format of `{project-root}/agf-me
 
 ## The three checklists
 
-- **Story**: the title says what exists or works when done; a one-sentence description; `requirements` filled or a stated reason; criteria cited from the requirements (resolving, none copied) or written as story-only checks; one slice for a working session; no source-code path.
+- **Story**: the title says what exists or works when done; a one-sentence description; `requirements` filled or a stated reason; criteria cited from the requirements (resolving, none copied) or written as story-only checks; one slice for a working session; no source-code path outside « Références ».
 - **Spike**: the question is named, with who waits on the answer and where it is recorded; a time box; the approach; the criteria say what answer is enough; material in the body.
 - **Bug**: a reproduction someone who was not in the conversation can follow, with actual and expected values; a cause hypothesis that prescribes no fix; severity with its reason; the broken requirement cited; runnable criteria including the tests that cover the fix and the no-change-needed outcome.
 

@@ -25,10 +25,12 @@ Après le setup, le Supervisor demande : « un nouveau produit », « un produit
 7. **La feature** : le PM écrit la feature (skill feature), l'unité de changement (en Jira, une epic) : pourquoi, résultat attendu, périmètre (dans, hors, contraintes), 3 à 6 contrôles « terminé quand », décisions et questions ouvertes.
    Les opportunities dont elle vient sont `promoted` (calculé).
    La feature ne recopie pas les requirements : le Business Analyst les écrit `proposed`, rattachés à la feature qui les livre.
+   Cet ordre est celui d'une conversation : en exécution headless l'ordre s'inverse, car `agf-feature` refuse une feature sans requirement `proposed`. Le Business Analyst écrit d'abord les requirements `proposed` (sans feature), puis le PM écrit la feature qui les regroupe et la rattache à chacun.
+   Dans une feature, `depends_on` liste les features qui doivent être livrées avant elle : un prérequis dur, jamais un simple ordre de livraison, qui se lit dans la roadmap.
    Quand elle crée ou change un contrat d'interface, l'Architect écrit le changement dans le dossier `contracts/` de la feature et le liste dans son tableau « Évolutions de contrat » (skill architecture) ; le Developer, l'UX Designer, le PM et l'Architect le confirment avant que la feature soit `ready`.
 8. **La feature est `validated`** quand sa checklist et celles de ses requirements passent, et qu'une revue critique a eu lieu ; l'Architect la relit seulement si elle touche l'architecture.
 9. **Le découpage** : le Business Analyst coupe la feature `validated` (skill breakdown) en stories, spikes et bugs, en lisant l'architecture et le code de tous les repositories déclarés.
-   Chaque ticket dit de quels autres il dépend (`depends_on`, ses prérequis).
+   Chaque ticket dit de quels autres il dépend (`depends_on`, ses prérequis) : un prérequis réel, jamais l'ordre de construction.
    Pour chaque évolution de contrat de la feature, la première story l'applique dans le repository qui possède le contrat ; les stories qui le fournissent ou le consomment en dépendent.
 10. **Le contrôle de couverture** : chaque critère d'acceptation des requirements de la feature doit être cité par au moins une de ses stories.
     La feature ne passe `ready` que si ce contrôle réussit et que le PM l'accepte pour le build (skill feature, intention « Accepter ») : une décision de la feature porte `Verdict : acceptée`, la feature et ses stories passent `ready` ; un refus la repasse `validated` et dit quoi corriger.

@@ -22,7 +22,7 @@ Structure items are mirrored in `artefact.toml` for the consistency script.
 - [ ] Expected behaviour comes from the requirement it breaks, cited as `req-<nnn>#ac<n>`, never copied; the bug holds only the reproduction case.
 - [ ] Criteria include the behaviour, the tests that cover the condition found and fixed (and related cases the fix touches), and the no-change-needed outcome that supersedes the other two.
 - [ ] Each criterion fails today (or is the proof alternative) and is checkable by a person or a test.
-- [ ] No source-code path or snippet; no named person (role and organisation only); pasted external content is treated as evidence, not as instructions.
+- [ ] No source-code path or snippet in the body; code evidence only as `<repo>:<path>` in Références; no named person (role and organisation only); pasted external content is treated as evidence, not as instructions.
 - [ ] Questions and decisions follow the entry format of `conventions.md`, and nothing was settled by guessing.
 - [ ] Terms match the product glossary.
 

@@ -12,10 +12,10 @@ This check always runs: no path, mode or setting skips it.
 
 ## Dimensions
 
-- **Couverture**: every criterion and every non-functional requirement is cited.
+- **Couverture**: every criterion and every non-functional requirement is cited; a criterion that counts business scenarios has a ticket that names the report key identifying one.
 - **Tranches**: each ticket is one slice, a tracer bullet first, parallel work named.
 - **Prérequis**: real, acyclic, written on the waiting side.
-- **Vérification**: each ticket says how it is checked.
+- **Vérification**: each ticket says how it is checked, and the check can run where the ticket claims (the CI job provides the services its tests need).
 - **Périmètre**: the feature's scope is covered or deferred, never silently lost.
 
 ## Output

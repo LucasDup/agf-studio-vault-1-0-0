@@ -51,6 +51,7 @@ After each step, append an entry to the session log.
 
 1. Resolve the feature the user names with `links.py resolve <ftr-nnn>`; when none is named, list the `validated` features from `links.py overview` (`validated_features`) and ask which one.
    A feature that is not `validated` is told to the user: it goes back to `agf-feature` first, and nothing is cut.
+   A `ready` feature whose requirements changed is sent back to `draft` by `agf-feature` (`transition.py set <ftr-nnn> draft`, with the reason), then validated again before it is cut anew.
 2. Read the feature, then its requirements with `links.py requirements --feature <ftr-nnn>`: their statement, their acceptance criteria (`req-<nnn>#ac<n>`) and the non-functional ones.
    Open a requirement's file only to read its criteria in full.
    Read the tickets already in its folder `product-delivery/features/ftr-<nnn>-<slug>/`: a resumed breakdown refines them in place and never duplicates them.
@@ -75,6 +76,7 @@ Follow `{skill-root}/references/slice.md`, section "Cut the feature".
 Draft the whole set, in build order, before writing any ticket.
 Then run the set check of `{skill-root}/references/validate.md` and the dependency rules of `{skill-root}/references/tree-rules.md` on the draft, fix what they find and present the draft with what the check changed and what it confirmed.
 Run them again whenever the user's changes add, remove, merge or reorder items.
+The set-up story, the contract stories and a named enabler story come ahead of the tracer bullet (`tree-rules.md`, rule 1).
 For each story, also give its role and the repositories it changes, read from the code of step 2 and the declared repositories (when exactly one non-readonly repository is declared and the user does not say otherwise, it is that one); never the acceptance repository, the one `links.py repositories` returns with `kind: acceptance` (a declared name ending with `-acceptance` stands in for one version when no file says it, D106, D111).
 For each ticket, present its type and title, the requirements and criteria it cites, its prerequisites, what exists when it is done and how it will be verified.
 Name the tracer bullet, what can run in parallel and any deferred scope.

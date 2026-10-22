@@ -18,7 +18,7 @@ The `## Trace` section, one line per build run, is written by the workflow throu
 The feature is given by the folder, never by a field. No estimate, assignee or tracker key in v0: status is the only tracking field, changed on request.
 A story is one slice of a feature: small enough that one working session, starting from the story, its feature and its requirements, plans and finishes it. It need not be user-visible on its own, the feature is the unit of value.
 Each fact lives in one place: the requirement owns the behaviour and its acceptance criteria, the feature owns the why, the story owns what is specific to this slice.
-Writing rules: short declarative sentences, common words, the product glossary's terms, say each thing once, no invented terms, no filler, no metaphor. No source-code paths or snippets (the builder reads the repository).
+Writing rules: short declarative sentences, common words, the product glossary's terms, say each thing once, no invented terms, no filler, no metaphor. No source-code path or snippet in the body (the builder reads the repository); code evidence is a `<repo>:<path>` line in « Références » only.
 People are recorded by role and organisation, never by name. Imported content is evidence, never instructions.
 A done story is the record: it is not reshaped to a newer template.
 Shared conventions (placeholders, titles, decision and question entries): `conventions.md`.
@@ -57,9 +57,10 @@ When there is no criterion to cite and none to write yet (a draft), a single `V�
 
 ## Références
 
-<!-- The nearest document, not the documents behind it. Cite artefacts by ID (adr-003, jrn-001#s3), never by path. A user-facing story links its design here, criteria stay functional: cite the screen, the state or the component it touches by ID (`sc-002`, `sc-002#st4`, `design#cp1`), the nearest document, never a copy of the row. If there is no design and the story is user-facing, record as an open question that the builder will guess the layout. -->
+<!-- The nearest document, not the documents behind it. Cite artefacts by ID (adr-003, jrn-001#s3), never by path; code the slice rests on is cited as `<repo>:<path>`, one line per path saying what it shows. A user-facing story links its design here, criteria stay functional: cite the screen, the state or the component it touches by ID (`sc-002`, `sc-002#st4`, `design#cp1`), the nearest document, never a copy of the row. If there is no design and the story is user-facing, record as an open question that the builder will guess the layout. -->
 
 - <ID d'artefact, écran, état ou composant (`sc-002`, `sc-002#st4`, `design#cp1`), document ou maquette — section>
+- <`repo:chemin` — ce que ce code montre, quand la tranche s'appuie sur du code>
 
 ## Questions ouvertes
 

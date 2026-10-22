@@ -3,6 +3,13 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.8.4
+
+Une feature qui était prête n'est plus bloquée quand ses requirements changent : elle repasse en brouillon, avec la raison notée, et ses stories de brouillon la suivent.
+Le verdict du reviewer sur une story suffit pour confirmer ses lignes de contrôle et lancer les stories.
+Le découpage place d'abord une story de mise en place, puis une story qui installe les fondations du design (couleurs, typographie, navigation) avant la première story d'écran.
+La revue contrôle aussi une page dans son ensemble, et la description de l'architecture annonce les décisions et les repositories qu'elle écrit.
+
 ## 0.8.3
 
 Le contrôle du vault donne moins de fausses alertes : la vérification du vocabulaire laisse de côté le code, les chemins et les citations, et un identifiant pris en exemple n'est plus compté comme un lien cassé.

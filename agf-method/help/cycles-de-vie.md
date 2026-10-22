@@ -369,6 +369,7 @@ Passages permis :
 - validated → dropped
 - ready → in-progress
 - ready → validated
+- ready → draft
 - ready → dropped
 - in-progress → done
 - in-progress → dropped

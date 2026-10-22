@@ -27,10 +27,12 @@ Its comments say what each section holds; its `example.md` is the level of detai
 - Criteria are checkable without having written the code: one behaviour per criterion, false before the ticket and true after it, at the level of behaviour, not mechanics.
   Cover the happy path, the boundaries and the failure cases that matter; usually 3 to 8 in all, more means split.
 - References name the nearest document, not the documents behind it, by ID (`adr-003`, `jrn-001#s3`), never by path.
+  Code is the one exception: a ticket may cite what it rests on as `<repo>:<path>`, one line per path saying what it shows, in « Références » only.
 - A ticket that provides, consumes or applies a contract change cites it in References as « contrat <nom> (`<fichier>`) — <opération ou topic> »: the contract's name, the file name in the feature's `contracts/` folder and what it concerns, never a path.
   No script reads this line.
   When the code cannot match the agreed change, the ticket raises a question on the feature (`agf-feature`, `entries.py question`) instead of deciding alone, and the architect answers it.
-- No source-code path or snippet: the builder reads the repository.
+- No source-code path or snippet in the body: the builder reads the repository.
+  A `<repo>:<path>` line in « Références » is not that; it points at the evidence and copies none of it.
   A snippet stays only when it is the decision itself, not an illustration of it.
 - A user-facing ticket links its design in References; criteria stay functional, layout lives in the design.
   When the screens or the design exist, cite the screens, states and components the ticket touches by ID (`sc-002`, `sc-002#st4`, `design#cp1`), never a copy of the row; a state is cited with its screen, because its ID is local to it.

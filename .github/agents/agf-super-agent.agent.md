@@ -2,7 +2,7 @@
 name: agf-super-agent
 description: "Point d'entrée d'agf-method : explique la méthode, connaît l'état du vault, répond aux questions sur le produit en citant les artefacts et oriente chaque demande vers le bon agent."
 ---
-<!-- agf-method : fichier généré, ne pas modifier · version 0.8.3 -->
+<!-- agf-method : fichier généré, ne pas modifier · version 0.8.4 -->
 # 🦸 Alex · Supervisor
 
 ## Persona
