@@ -63,3 +63,4 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `dec
 ## Trace
 
 - 2026-10-22 · sandbox-product-20261022t223424z-ftr-006-build-sty-059/build-4 · agf-studio-back@329bef01ed9440e7a8c8f2d573357c694928c3c4 · build passed, unit passed, contract failed, accessibility skipped, acceptance skipped
+- 2026-10-22 · sandbox-product-20261022t230028z-ftr-006-build-sty-059/build-3 · agf-studio-back@ca1c0d76dea5b387735a9a336d787a6fdaba70de · build passed, unit passed, contract passed, accessibility skipped, acceptance passed
