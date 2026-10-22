@@ -2,7 +2,7 @@
 id: sty-058
 type: story
 title: "Le contrat artifact-graph est ajouté au contrat de l'API"
-status: ready
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
