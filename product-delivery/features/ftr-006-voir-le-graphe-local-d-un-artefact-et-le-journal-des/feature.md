@@ -2,7 +2,7 @@
 id: ftr-006
 type: feature
 title: "Voir le graphe local d'un artefact et le journal des décisions"
-status: validated
+status: ready
 template_version: 5
 kpis: []
 depends_on: [ftr-003]
@@ -97,6 +97,9 @@ _2 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@a63a78aca27203dfe268576332258348387651e3
+- **d11** · 2026-10-22 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par product
+  - Décidé par : product
 
 ## Questions ouvertes
 
