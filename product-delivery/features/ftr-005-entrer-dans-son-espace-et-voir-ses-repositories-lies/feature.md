@@ -118,3 +118,7 @@ _4 décisions remplacées, voir l'historique._
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
+- **q10** · 2026-10-22 · open · la revue du design garde un constat élevé après un tour de correction : La Description lit le rôle dans le champ kind, mais c1 et les Limites font recopier repositories.yaml (non modifiable), qui lit encore la section « Repositories » (sty-033 Description, c1, Limites) — le builder recopiera la règle fausse dans le fichier OpenAPI du back end. Correction : faire reprendre le contrat par agf-architecture avant sty-033, ou dire dans c1 que la description du champ role suit le champ kind.
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
