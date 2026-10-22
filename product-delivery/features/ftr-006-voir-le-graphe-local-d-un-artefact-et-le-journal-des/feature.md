@@ -107,3 +107,7 @@ _2 décisions remplacées, voir l'historique._
   - Posée par : revue cas limites (agf-review)
   - Responsable : Architect
   - Bloquante : non
+- **q2** · 2026-10-22 · open · ftr-006 ne peut pas passer prête : transition.py stories ftr-006 ready:
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : non
