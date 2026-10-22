@@ -14,7 +14,7 @@ repositories: [agf-studio-front]
 
 ## Description
 
-Le product owner lit un statut sous la même pastille dans l'aperçu, la liste, les liens et la comparaison de deux versions ; la pastille est un composant unique que les autres stories de la feature reprennent.
+Le product owner lit un statut sous la même pastille dans l'aperçu, la liste, les liens et la comparaison de deux versions ; dans l'aperçu, la pastille remplace aussi le décompte par type, jusqu'ici écrit en texte brut ; la pastille est un composant unique que les autres stories de la feature reprennent.
 
 ## Critères d'acceptation
 
@@ -38,3 +38,6 @@ Le product owner lit un statut sous la même pastille dans l'aperçu, la liste, 
 - **d1** · 2026-10-22 · Verdict global : faible. Revue de spécification, constat élevé : req-070#ac1 et req-070#ac4 demandent la même pastille « dans l'aperçu », or l'aperçu écrit son décompte par type en texte brut (src-009) jusqu'à sty-069 (req-072#ac2), qui dépend de sty-067 ; les deux critères ne peuvent pas passer à la fin de sty-067, la story n'est pas une tranche finissable seule. Correction proposée : faire porter la pastille du décompte de l'aperçu par sty-067 (dire dans sa description qu'elle remplace le texte brut du décompte), ou citer req-070#ac1 et ac4 dans sty-069 et les retirer de sty-067. Constat moyen : le statut absent ou illisible, reporté au découpage par ftr-010#d3, n'a aucune vérification dans la story.
   - Raison : Dimension découpage cassée pour cette story : un critère cité ne peut pas être vérifié quand la story est faite.
   - Décidé par : reviewer
+- **d2** · 2026-10-22 · [déclaré] Dans l'aperçu, la pastille du décompte par type est portée par sty-067 : elle remplace le texte brut de src-009 ; req-070#ac1 et req-070#ac4 restent cités dans sty-067 (constat de la revue de spécification d1).
+  - Raison : Correction du constat élevé de la revue de spécification : req-070#ac1 et ac4 ne pouvaient pas passer à la fin de sty-067 tant que le décompte de l'aperçu restait en texte brut jusqu'à sty-069.
+  - Décidé par : analyst
