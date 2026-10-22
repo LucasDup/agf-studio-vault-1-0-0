@@ -1,14 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat neurones-token
-  version: 0.1.0
-  description: |
-    Contrat `neurones-token` de ftr-009 (req-061) : le token Neurones du membre connecté. La valeur entre et ne ressort jamais (req-032) ; elle est chiffrée selon adr-052 (adr-066). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Le token est rangé dans le document du membre, clé par l'identifiant GitHub de la session, écrit par le seul service du membre, et supprimé quand le login quitte la liste de tous les espaces (adr-068).
-    Il se vérifie par `GET /rest/api/user/current` de Neurones [hypothèse], avec un délai de 10 secondes [hypothèse], et la réponse se classe selon adr-066 : 401 ou 403 refusent le token ; pas de réponse, une erreur réseau ou toute autre réponse que 200 disent Neurones injoignable.
-    Un token enregistré, remplacé ou retiré arrête les conteneurs de session de ce membre ; sa conversation suivante en relance un avec le token en vigueur (adr-066, adr-067).
-    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : enveloppe { data }, 503 + Retry-After, problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
-    Connexion éteinte : 404 `login-disabled` (adr-065). Sans session valide : 401 `session-required` ou `session-expired`.
 paths:
   /api/v1/me/neurones-token:
     get:

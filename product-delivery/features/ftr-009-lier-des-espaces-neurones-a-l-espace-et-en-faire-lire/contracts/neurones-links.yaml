@@ -1,12 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat neurones-links
-  version: 0.1.0
-  description: |
-    Contrat `neurones-links` de ftr-009 (req-060) : la liste des pages racines Neurones liées d'un espace, lue dans la configuration d'agf-method du vault par ses scripts (adr-018, adr-066). Lier, délier et importer ne sont pas des routes : ce sont des demandes au super agent, par le contrat `conversations` de ftr-002 (adr-042, adr-066). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Tant que le script d'agf-method qui liste les pages liées n'existe pas, la liste se lit dans la configuration du vault par `uv run agf-method/scripts/resolve.py --config` [hypothèse] ; le script la remplacera (adr-066, changements d'agf-method 1 et 2).
-    La lisibilité de chaque page se vérifie à chaque lecture avec le token du membre qui consulte, un appel par page avec un délai de 10 secondes [hypothèse], et se classe selon adr-066 ; elle ne se stocke pas.
-    Connexion éteinte : 404 `login-disabled` (adr-065).
 paths:
   /api/v1/spaces/{trigramme}/neurones-links:
     parameters:
