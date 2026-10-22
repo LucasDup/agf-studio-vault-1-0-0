@@ -134,5 +134,8 @@ _8 décisions remplacées, voir l'historique._
 - **d26** · 2026-10-22 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par product
   - Décidé par : product
+- **d27** · 2026-10-22 · Le fichier de contrat repositories.yaml devient un fichier partiel : il ne garde que paths (la route GET /api/v1/vaults/{vault}/repositories) et components.schemas (LinkedRepository, Problem), sans openapi ni info, valeurs inchangées.
+  - Raison : Le stage contract de la CI de sty-033 a échoué deux fois (même empreinte contract) : le fichier était un document OpenAPI complet (openapi et info) alors que sa ligne de « Évolutions de contrat » dit compatible ; le script ci/contract le prenait pour un nouveau contrat et remplaçait la base du back end par ce seul fichier (« le contrat généré diffère du contrat agréé »). La convention du skill devops bpi-tools-devops-ci-scripts (SKILL.md ligne 106) et agf-architecture (« Contract changes of a feature », point 2) veulent qu'un contrat existant ne porte que les sections modifiées. Le code du builder était juste.
+  - Décidé par : Architect
 
 ## Questions ouvertes

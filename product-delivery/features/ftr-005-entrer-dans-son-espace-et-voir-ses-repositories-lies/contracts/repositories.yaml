@@ -1,11 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat repositories
-  version: 0.1.0
-  description: |
-    Contrat `repositories` : la liste des repositories liés d'un vault, avec le rôle que l'artefact repository de chacun lui donne (req-027#ac1, ac2, ac3, ac4, ac5, ac6). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Le vault déclare les repositories (`uv run agf-method/scripts/resolve.py --config`, clé `repositories[]`) ; agf-studio les lit et n'en déclare, n'en modifie et n'en supprime aucun (req-027, hors périmètre).
-    Le rôle est le champ `kind` de l'artefact repository `product-knowledge/architecture/repositories/<nom>.md`, dont l'identifiant est le nom déclaré (req-027#d2), jamais une section de l'architecture ni la configuration d'agf-method ; `uv run agf-method/scripts/links.py repositories` le joint à chaque repository déclaré (clé `kind`) [observé]. Il vaut `null` quand aucun artefact ne porte ce nom, ou que son `kind` est absent ou vide (req-027#ac5, req-027#ac6 ; `kind` vide : req-027#d3, [hypothèse]).
 paths:
   /api/v1/vaults/{vault}/repositories:
     get:
