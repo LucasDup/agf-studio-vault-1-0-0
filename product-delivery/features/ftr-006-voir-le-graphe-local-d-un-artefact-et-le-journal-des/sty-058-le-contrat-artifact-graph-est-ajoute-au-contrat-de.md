@@ -51,3 +51,8 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
   - Décidé par : coordinateur
 
 ## Questions ouvertes
+
+- **q2** · 2026-10-23 · open · the CI step failed twice in a row with the same fingerprint (contract)
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
