@@ -52,9 +52,9 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 
 | Contrat | Fichier | Nature | Story |
 |---|---|---|---|
-| `session` | `session.yaml` | compatible | |
-| `spaces` | `spaces.yaml` | compatible | |
-| `space-gitlab-tokens` | `space-gitlab-tokens.yaml` | compatible | |
+| `session` | `session.yaml` | compatible | sty-047 |
+| `spaces` | `spaces.yaml` | compatible | sty-048 |
+| `space-gitlab-tokens` | `space-gitlab-tokens.yaml` | compatible | sty-049 |
 
 ## Terminé quand
 
@@ -102,3 +102,6 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - **d9** · 2026-10-22 · Correction de lecture de ftr-007#d3 : req-058 a gagné ac7 à ac13, non ac7 à ac14 ; la limite de requêtes de GitHub est dans ac4, et aucun critère de req-058 ne porte le jeton non autorisé pour le SSO de l'organisation.
   - Raison : req-058 s'arrête à ac13 [observé] ; ftr-007 est validated, ftr-007#d3 ne se corrige donc pas (entries.py correct le refuse) ; le cas du jeton non autorisé pour le SSO est signalé à agf-capability.
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d10** · 2026-10-22 · Découpage [hypothèse] en 3 stories de contrat, 1 story de fondation du design et 7 stories de comportement. Contrats (back, en chaîne car ils modifient le même fichier OpenAPI) : sty-047 session, sty-048 spaces, sty-049 space-gitlab-tokens. Fondation du front : sty-050, tokens et polices du design system, dont dépendent les écrans de sty-051 et sty-055. Balle traçante : sty-051 (jeton valide connecte, connexion éteinte par défaut, req-058#ac1 et ac12, back et front). Après sty-051, en parallèle : sty-052 (refus de connexion, ac2 à ac4 et ac9), sty-053 (fermeture de la session, ac5 à ac8, ac10, ac11, ac13), sty-054 (espace démo et refus des autres comptes, req-042#ac1 à ac6). Puis sty-055 (saisie et refus des jetons GitLab, req-043#ac1 à ac6 et ac9), puis en parallèle sty-056 (saisie concurrente, req-043#ac7) et sty-057 (expiration, req-045#ac1 à ac7 et req-043#ac8). Aucun spike. Périmètre différé : aucun au-delà du hors périmètre de la feature (SSO, annuaire, req-044, ftr-004, req-059 dans ftr-008). Les clones des repositories sont absents du vault : une question ouverte sur sty-047 (back) et sty-050 (front). Une question bloquante sur sty-055 : la dépendance MongoDB et l'agrégat espace ne sont livrés par aucune story d'une feature prête (architecture#q29). Les stories restent draft jusqu'à l'Accept. Un relecteur indépendant reste à lancer.
+  - Raison : Le cadre du découpage : tranche fine qui traverse back et front d'abord, un contrat par story, puis un groupe de critères par story ; chaque critère des quatre requirements est cité une fois, la couverture passe, aucune story ne dépasse 8 critères ; les stories de contrat et de fondation comptent à part du plafond de 8.
+  - Décidé par : exécution headless

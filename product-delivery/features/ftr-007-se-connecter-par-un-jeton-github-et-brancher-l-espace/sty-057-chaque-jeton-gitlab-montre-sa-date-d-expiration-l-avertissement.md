@@ -1,0 +1,41 @@
+---
+id: sty-057
+type: story
+title: "Chaque jeton GitLab montre sa date d'expiration, l'avertissement à 14 jours, l'état expiré et l'état à saisir de nouveau"
+status: draft
+template_version: 4
+requirements: [req-045, req-043]
+depends_on: [sty-049, sty-055]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-057 · Chaque jeton GitLab montre sa date d'expiration, l'avertissement à 14 jours, l'état expiré et l'état à saisir de nouveau
+
+## Description
+
+Un membre de l'espace démo voit la date d'expiration des deux jetons GitLab, est prévenu à 14 jours de l'échéance avec un accès au remplacement, et voit qu'un jeton qui ne se déchiffre plus est à saisir de nouveau (`req-045`, `req-043`).
+
+## Critères d'acceptation
+
+- `req-045#ac1` « La date d'expiration est visible »
+- `req-045#ac2` « Un jeton proche de l'échéance déclenche l'avertissement »
+- `req-045#ac3` « Pas d'avertissement hors du délai »
+- `req-045#ac4` « Un jeton expiré »
+- `req-045#ac5` « Un jeton sans date d'expiration »
+- `req-045#ac6` « Les bornes du délai d'avertissement »
+- `req-045#ac7` « Un jeton qui expire aujourd'hui »
+- `req-043#ac8` « Un jeton qui ne se déchiffre plus »
+
+## Limites
+
+- À ne pas modifier : la saisie et les refus des jetons (sty-055).
+- À ne pas modifier : la valeur d'un jeton n'est jamais affichée, même pour un jeton à saisir de nouveau.
+
+## Références
+
+- adr-052 — la version de la clé de chiffrement d'un jeton
+- contrat space-gitlab-tokens (`space-gitlab-tokens.yaml`) — état, `expiresOn` et `expiringSoon` de chaque jeton
+- `sc-013`, `sc-013#st3`, `sc-013#st5`, `sc-013#st6`, `sc-013#st8`, `sc-013#st16`
+- ftr-007 — le délai de 14 jours est confirmé par le product owner `[déclaré]` (req-045)
+- experience#d7 — une date s'affiche en JJ/MM/AAAA

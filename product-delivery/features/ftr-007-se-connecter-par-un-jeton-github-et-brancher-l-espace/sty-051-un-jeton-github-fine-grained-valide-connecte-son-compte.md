@@ -1,0 +1,51 @@
+---
+id: sty-051
+type: story
+title: "Un jeton GitHub fine-grained valide connecte son compte, et sans connexion allumée l'espace s'ouvre comme avant"
+status: draft
+template_version: 4
+requirements: [req-058]
+depends_on: [sty-047, sty-050]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-051 · Un jeton GitHub fine-grained valide connecte son compte, et sans connexion allumée l'espace s'ouvre comme avant
+
+## Description
+
+Un membre de l'équipe colle son jeton GitHub sur l'écran de connexion du poste et entre sous son identité ; c'est la première tranche, qui traverse le réglage de la connexion, la route de session du back end et l'écran de connexion du front (`req-058`).
+
+## Critères d'acceptation
+
+- `req-058#ac1` « Un jeton valide connecte l'utilisateur »
+- `req-058#ac12` « La connexion désactivée »
+
+1. **La connexion est éteinte par défaut** (`sty-051#c1`)
+   **Étant donné** un poste dont la configuration ne mentionne pas la connexion
+   **Quand** le back end démarre
+   **Alors** la connexion est éteinte
+   **Et** les routes de la session répondent « connexion désactivée »
+2. **Une connexion allumée exige les deux clés** (`sty-051#c2`)
+   **Étant donné** un poste dont la configuration allume la connexion
+   **Quand** le back end démarre sans la clé de chiffrement ou sans la clé du pseudonyme
+   **Alors** le back end refuse de démarrer
+   **Et** le message nomme la clé absente
+3. **Le jeton ne ressort jamais** (`sty-051#c3`)
+   **Étant donné** un utilisateur connecté par un jeton
+   **Quand** les réponses du back end et ses journaux sont lus
+   **Alors** la valeur du jeton n'y figure nulle part
+
+## Limites
+
+- À ne pas modifier : les routes de lecture des artefacts et des repositories liés, qui restent ouvertes connexion éteinte.
+- À ne pas modifier : le comportement des conversations connexion éteinte (ftr-002).
+
+## Références
+
+- adr-064 — la connexion par un jeton GitHub collé, gardé en mémoire de session
+- adr-072 — le réglage de la connexion et la configuration du poste
+- contrat session (`session.yaml`) — création et lecture de la session, connexion désactivée
+- `sc-011`, `sc-011#st6`, `sc-011#st10`
+- `agf-studio-back:src/main/resources/application-local.yaml` — le profil local, à compléter du réglage de la connexion
+- ftr-007#d2 — la connexion ne s'active que par la configuration du poste
