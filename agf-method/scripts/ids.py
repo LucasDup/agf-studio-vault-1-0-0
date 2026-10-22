@@ -6,6 +6,8 @@
 
 Commandes :
   next <type> --input -      {"title": "…"} donne {id, slug, file, path} ; ne crée rien, l'artefact est écrit juste après
+  next <type> [--reserve] --input -   avec un tableau [{"title": "…"}, …], un lot : {"results": [...]} aux numéros qui se suivent (un objet refusé refuse tout) ;
+                             --reserve note le dernier numéro rendu (agf-method/cache/, ignoré par git, sous verrou) : un appel parallèle prend le suivant
   next capability --input -  {"name": "…"} donne un cap-<nom> libre (cap-nfr est réservé) ; {"nfr": true} donne cap-nfr, refusé s'il existe déjà
   next <adr|screen> --input -   {"title": "…"} donne adr-<nnn> ou sc-<nnn>, comme pour les autres types numérotés (D111)
   next repository --input -  {"name": "…"} : l'identifiant d'un repository est son nom déclaré dans agf-method/config.toml, sans numéro ; refusé s'il n'est pas déclaré ou s'il existe déjà
@@ -51,6 +53,18 @@ def capability_id(name: str) -> str:
     return ident
 
 
+KEYS = {
+    "capability": ((), ("name", "nfr")),
+    "repository": (("name",), ()),
+    "numbered": (("title",), ()),
+}
+
+
+def check_item_keys(kind: vl.ArtefactType, data: dict[str, Any]) -> None:
+    group = "capability" if kind.name == "capability" else "repository" if kind.declared_name else "numbered"
+    vl.check_keys(f"next {kind.name}", data, *KEYS[group])
+
+
 def next_capability(vault: vl.Vault, data: dict[str, Any]) -> dict[str, str]:
     if data.get("nfr") is True:
         ident = RESERVED_CAPABILITY
@@ -85,7 +99,12 @@ def next_repository(vault: vl.Vault, kind: vl.ArtefactType, data: dict[str, Any]
 
 
 def next_numbered(
-    vault: vl.Vault, kind: vl.ArtefactType, data: dict[str, Any], capability: str | None, feature: str | None = None
+    vault: vl.Vault,
+    kind: vl.ArtefactType,
+    data: dict[str, Any],
+    capability: str | None,
+    feature: str | None = None,
+    offset: int = 0,
 ) -> dict[str, str]:
     standalone = kind.definition.get("standalone_path")
     if feature and not standalone:
@@ -94,7 +113,7 @@ def next_numbered(
     slug = vl.slugify(title)
     if not slug:
         raise vl.VaultError("title gives an empty slug")
-    ident = f"{kind.trigram}-{vault.highest(kind.name) + 1:03d}"
+    ident = f"{kind.trigram}-{vault.highest(kind.name) + 1 + offset:03d}"  # offset: the earlier items of a batch
     parts = {"nnn": ident.split("-", 1)[1], "slug": slug}
     if "<name>" in kind.path:
         if not capability:
@@ -286,12 +305,41 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         raise vl.VaultError(f"unknown artefact type {args.type!r}; known: {', '.join(sorted(vault.types))}")
     if kind.living:
         raise vl.VaultError(f"{kind.name} is a living document: it has no ID and a fixed name ({kind.path})")
-    data = vl.read_json_input()
-    if kind.name == "capability":
-        return next_capability(vault, data)
-    if kind.declared_name:
-        return next_repository(vault, kind, data)
-    return next_numbered(vault, kind, data, args.capability, args.feature)
+    items, many = vl.read_json_batch(args.input)
+    numbered = kind.name != "capability" and not kind.declared_name
+    if args.reserve and not numbered:
+        raise vl.VaultError(f"--reserve applies to numbered types, not to a {kind.name}")
+    if args.reserve:  # the lock is taken before the numbers are read, so two reservations never get the same one
+        with vl.vault_lock(root):
+            return issue(root, kind, items, many, args, reserve=True)
+    return issue(root, kind, items, many, args, reserve=False)
+
+
+def issue(
+    root: Path,
+    kind: vl.ArtefactType,
+    items: list[dict[str, Any]],
+    many: bool,
+    args: argparse.Namespace,
+    *,
+    reserve: bool,
+) -> dict[str, Any]:
+    vault = vl.Vault(root)
+    results: list[dict[str, str]] = []
+    for data in items:
+        check_item_keys(kind, data)
+        if kind.name == "capability":
+            found = next_capability(vault, data)
+        elif kind.declared_name:
+            found = next_repository(vault, kind, data)
+        else:
+            found = next_numbered(vault, kind, data, args.capability, args.feature, offset=len(results))
+        if any(found["id"] == earlier["id"] for earlier in results):
+            raise vl.VaultError(f"{found['id']} comes twice in the batch")
+        results.append(found)
+    if reserve:
+        vl.reserve_number(root, kind.trigram, int(results[-1]["id"].rsplit("-", 1)[1]))
+    return {"results": results} if many else results[0]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -306,13 +354,23 @@ def build_parser() -> argparse.ArgumentParser:
     cap.add_argument("old")
     cap.add_argument("new")
     cap.add_argument("--apply", action="store_true")
-    nxt = sub.add_parser("next")
+    nxt = sub.add_parser(
+        "next",
+        epilog="JSON keys on --input -: "
+        + "; ".join(f"{name}: {vl.keys_summary(*keys)}" for name, keys in KEYS.items()),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     nxt.add_argument("type")
-    nxt.add_argument("--input", required=True, choices=["-"])
+    nxt.add_argument("--input", required=True, help=vl.INPUT_HELP)
     nxt.add_argument(
         "--feature", help="feature du ticket (ftr-<nnn>) ; sans elle, le ticket va dans product-delivery/backlog/"
     )
     nxt.add_argument("--capability", help="capability du requirement (cap-<nom>)")
+    nxt.add_argument(
+        "--reserve",
+        action="store_true",
+        help="note le dernier numéro rendu dans agf-method/cache/ : un autre appel, même en parallèle, ne le rend plus",
+    )
     return parser
 
 

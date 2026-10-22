@@ -45,5 +45,5 @@ For each, the user chooses: fix (the skill applies it, then revalidates what cha
 
 ## Recording
 
-Give the verdict in the conversation, then record it as a decision of the validated artefact with `entries.py decision <id> --input -`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
-A requirement has a `Décisions` section: record its verdict there, with `entries.py decision <req-nnn> --input -`.
+Give the verdict in the conversation, then record it as a decision of the validated artefact with `entries.py decision <id> --input '<json>'`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
+A requirement has a `Décisions` section: record its verdict there, with `entries.py decision <req-nnn> --input '<json>'`.

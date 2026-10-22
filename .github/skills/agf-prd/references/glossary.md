@@ -41,7 +41,7 @@ A term earns its place only if a reader could otherwise use it wrongly or pick a
 2. Update « Voir aussi » entries that name the old word.
 3. Search the vault (PRD, capabilities, requirements, journeys, features) for the old word and list the artefacts that use it with their IDs.
    Do not edit them: each is fixed through its own skill, and the user chooses when.
-4. Record the rename as a decision of the glossary (`entries.py decision product-glossary --input -`).
+4. Record the rename as a decision of the glossary (`entries.py decision product-glossary --input '<json>'`).
 
 ## Check
 

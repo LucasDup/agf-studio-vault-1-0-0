@@ -11,6 +11,22 @@ A caller started this run and reads only your final structured result (`agf-meth
 
 - Headless starts only on an explicit flag from the caller, never guessed from the wording of the request.
 - Skills outside the feature path stay interactive and have no Headless section.
+  The headless-capable skills are the ones with a `## Headless` section: `agf-architecture`, `agf-breakdown`, `agf-capability`, `agf-company-knowledge`, `agf-feature`, `agf-next-opportunity`, `agf-opportunity`, `agf-prd`, `agf-review`, `agf-ticket` and `agf-ux`.
+
+## A skill without a Headless section
+
+- `agf-onboarding`, `agf-feedback`, `agf-inbox` and every other skill without a `## Headless` section ask questions, so they do not run headless: write nothing, run no step of the skill, and end with the status `blocked` and a `reason` that names the skill and says it has no headless mode.
+- The result is `blocked`, not a new outcome: it is the one unsuccessful status the caller already handles (it reads `reason` and stops the step), so no caller needs to know a new value.
+  A skill never falls back on its interactive path in a headless run, because there is no one to answer.
+- The schema requires an `intent`: write the `intent` of the request (`create`, `update`, `validate` or `accept`), or `create` when the request names none.
+
+## What the caller provides
+
+- The session-level instruction: the run is headless, which is this file, and the request is the one named skill's.
+  The message text alone did not hold in an SDK run (the agent skipped `memlog.py init`), so the caller states it in the system prompt of the session.
+- The allowed tools: the read and edit tools and the shell commands `uv run …` of the vault's scripts; no tool that asks the user a question.
+- The vault at the working directory (the nearest folder above it holding `agf-method/`), and the request piped or written in the prompt.
+- The git save: the run saves nothing, so the caller commits the vault itself with `uv run agf-method/scripts/vault_git.py save --message "<text>"` once it has read the result; the skill `agf-git` is not run.
 
 ## What changes
 
@@ -34,7 +50,9 @@ A caller started this run and reads only your final structured result (`agf-meth
 
 - Use the vault's scripts for identifiers, entries, statuses and the session log: `ids.py`, `entries.py`, `transition.py`, `memlog.py`.
   Never write an ID, an entry or a status by hand.
-- Their calling shapes come from `--help`; `entries.py` and `memlog.py` take their text as JSON on standard input, never as arguments.
+- Their calling shapes come from `--help`; `entries.py` and `memlog.py` take their text as JSON through `--input`, never as positional arguments.
+- Give that JSON in a quoted here-document (`uv run … --input - <<'EOF'`), never `echo '…' |`: a French apostrophe ends a single-quoted string.
+  A script run with nothing piped refuses at once with the exit code 2.
 
 ## Gate lines
 
@@ -55,7 +73,8 @@ A caller started this run and reads only your final structured result (`agf-meth
 ## The result
 
 End with the structured result of the schema.
-Leave out `reason`, `verdict` and `acceptance_tests` when they do not apply, rather than writing them as an empty string (an empty one is read as absent); a `blocked` result always has a non-empty `reason`, and an `accept` result always has its verdict.
+`summary` is one sentence that says what the run did, for a caller's own check of the contract; it is optional, and a `blocked` result states there what was not done.
+Leave out `reason`, `verdict`, `acceptance_tests` and `summary` when they do not apply, rather than writing them as an empty string (an empty one is read as absent); a `blocked` result always has a non-empty `reason`, and an `accept` result always has its verdict.
 
 The statuses:
 

@@ -8,6 +8,7 @@
     "status": {"enum": ["complete", "partial", "blocked"]},
     "intent": {"enum": ["create", "update", "validate", "accept"]},
     "reason": {"type": "string"},
+    "summary": {"type": "string"},
     "verdict": {"enum": ["accepted", "refused", ""]},
     "acceptance_tests": {"type": "string"},
     "artefacts": {

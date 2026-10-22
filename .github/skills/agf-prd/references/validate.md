@@ -46,7 +46,7 @@ Per finding the user chooses: **corriger** (invoke the update of this skill, the
 
 ## 5. Record
 
-Record the overall verdict, the findings fixed, deferred or ignored and the reason as one decision of the validated artefact: `entries.py decision <prd|kpi-nnn> --input -`.
-The glossary has a `Décisions` section too: record its verdict with `entries.py decision product-glossary --input -`.
+Record the overall verdict, the findings fixed, deferred or ignored and the reason as one decision of the validated artefact: `entries.py decision <prd|kpi-nnn> --input '<json>'`.
+The glossary has a `Décisions` section too: record its verdict with `entries.py decision product-glossary --input '<json>'`.
 Log the outcome (`logs.py event`, type `validation`) and offer to roll the findings into an Update.
 Validation ends here; it does not run Finalize.

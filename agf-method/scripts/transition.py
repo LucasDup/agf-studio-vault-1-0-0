@@ -635,7 +635,7 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     kind, findings, review, gates = evaluate(vault, root, art, args.status)
     errors = [f for f in findings if f["severity"] == "error"]
     passed, failed, to_confirm = split_gates(gates, findings)
-    confirm = vl.read_json_input() if args.confirm else {}
+    confirm = vl.read_json_input(args.confirm) if args.confirm else {}
     by = ""
     if confirm and not errors:
         factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
@@ -722,7 +722,7 @@ def run_stories(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     by = ""
     if args.confirm and not blocked:
         factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
-        confirm = vl.read_json_input()
+        confirm = vl.read_json_input(args.confirm)
         per_story = []
         for story in stories:
             lines, by = confirmed_lines(story, to_confirm, confirm, factory, args.status, root)
@@ -754,12 +754,18 @@ def build_parser() -> argparse.ArgumentParser:
     setter.add_argument("id")
     setter.add_argument("status")
     setter.add_argument("--check-only", action="store_true")
-    setter.add_argument("--confirm", choices=["-"], help="JSON sur l'entrée standard : {confirmed: [...], by: <rôle>}")
+    setter.add_argument(
+        "--confirm",
+        help="JSON ({confirmed: [...], by: <rôle>}) : - (entrée standard), un JSON en ligne ou un chemin de fichier",
+    )
     group = sub.add_parser("stories")
     group.add_argument("id", help="the feature")
     group.add_argument("status", choices=["ready"])
     group.add_argument("--check-only", action="store_true")
-    group.add_argument("--confirm", choices=["-"], help="JSON sur l'entrée standard : {confirmed: [...], by: <rôle>}")
+    group.add_argument(
+        "--confirm",
+        help="JSON ({confirmed: [...], by: <rôle>}) : - (entrée standard), un JSON en ligne ou un chemin de fichier",
+    )
     return parser
 
 

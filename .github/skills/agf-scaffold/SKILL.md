@@ -55,5 +55,5 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 
 ## Outcome
 
-At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input -`: `{"type": "outcome", "skill": "agf-scaffold", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-scaffold", "detail": "<court>"}`.
+At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-scaffold", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-scaffold", "detail": "<court>"}`.
 Never record the user's text, a document's content or a path.

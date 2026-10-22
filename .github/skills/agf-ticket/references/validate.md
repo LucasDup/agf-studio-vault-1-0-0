@@ -13,7 +13,7 @@ The result is given in the conversation, in the format of `{project-root}/agf-me
 4. Walk the Structure, Content and Gates parts of the checklist.
    Give a verdict per content dimension (`solide`, `correcte`, `mince`, `cassée`, `sans objet`), backed by quotes.
    Write a finding only when it adds information, with its location (section, `req-245#ac2`, `sty-014#c1`), the expression in question, its severity and a proposed fix.
-5. When subagents are available, hand the content lens to one of them (fresh context, only the ticket, its feature, its requirements and the checklist): it returns only the compact summary (overall verdict, verdicts per dimension, number of findings per severity, its two to five main findings); otherwise do it yourself after the Structure part.
+5. When subagents are available, hand the content lens to one of them (fresh context, only the ticket, its feature, its requirements and the checklist): it returns only the compact summary (overall verdict, verdicts per dimension, number of findings per severity, its two to five main findings); otherwise (none available, or none can start, as in a headless run) do it yourself after the Structure part.
 
 ## The three checklists
 
@@ -47,4 +47,4 @@ For each, the user chooses: fix (the skill applies it, then revalidates what cha
 
 ## Recording
 
-Give the verdict in the conversation, then record it as a decision of the validated ticket with `entries.py decision <id> --input -`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
+Give the verdict in the conversation, then record it as a decision of the validated ticket with `entries.py decision <id> --input '<json>'`: the overall verdict, the findings fixed, deferred or ignored, and the reason.

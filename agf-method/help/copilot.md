@@ -43,3 +43,17 @@ Le risque : n'importe quelle commande peut s'exécuter sans vous demander, y com
 Les règles d'interdiction (`--deny-tool`) l'emportent sur les autorisations.
 
 Le plugin de l'entreprise interdit d'écrire un fichier depuis le terminal (redirection `>` ou `>>`, `tee`, `cat <<`, `cp`, `mv`) : les skills de la méthode écrivent donc toujours avec un script ou avec l'outil de modification, jamais avec une commande du terminal.
+
+## Un script qui reçoit du texte
+
+Les scripts de la méthode qui reçoivent du texte (`--input -`) le lisent en JSON sur l'entrée standard.
+Un agent qui n'a que le terminal le donne dans un here-document entre guillemets, jamais avec `echo '…' |`, car une apostrophe française ferme la chaîne et coupe le texte :
+
+```sh
+uv run agf-method/scripts/entries.py decision prd --input - <<'EOF'
+{"text": "L'équipe garde l'export.", "reason": "…", "by": "…"}
+EOF
+```
+
+Lancé sans rien d'envoyé, le script s'arrête aussitôt avec le code 2 et le dit.
+Sous le SDK, chaque lecture est une autorisation à part : les agents lisent avec l'outil de lecture, et non avec `find … | head` ou `cat`.

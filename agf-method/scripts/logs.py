@@ -89,11 +89,13 @@ def os_family() -> str:
     )
 
 
-def read_input() -> dict:
+def read_input(source: str = "-") -> dict:
     try:
-        data = json.loads(sys.stdin.read())
+        data = json.loads(vault_reader.read_input_text(source))
     except json.JSONDecodeError as exc:
         raise LogError(f"input is not valid JSON: {exc}") from exc
+    except vault_reader.VaultError as exc:
+        raise LogError(str(exc)) from exc
     if not isinstance(data, dict):
         raise LogError("input must be a JSON object")
     return data
@@ -106,7 +108,14 @@ def text(data: dict, key: str) -> str:
     return value.strip()
 
 
+EVENT_KEYS = (("type",), ("skill", "agent", "artefact", "outcome", "detail", "session_id"))
+
+
 def write_event(vault: Path, author: str, data: dict) -> Path:
+    try:
+        vault_reader.check_keys("event", data, *EVENT_KEYS)
+    except vault_reader.VaultError as exc:
+        raise LogError(str(exc)) from exc
     kind = text(data, "type")
     if kind not in EVENT_TYPES:
         raise LogError(f"type must be one of {', '.join(EVENT_TYPES)}")
@@ -332,7 +341,7 @@ def run(args: argparse.Namespace) -> dict:
         written = write_snapshot(vault, author)
         return {"file": relative(vault, written)} if written else {"skipped": "already written today"}
     if args.command == "event":
-        result = {"file": relative(vault, write_event(vault, author, read_input()))}
+        result = {"file": relative(vault, write_event(vault, author, read_input(args.input)))}
         best_effort_snapshot(vault, author)
         return result
     if args.should_ask:
@@ -341,8 +350,8 @@ def run(args: argparse.Namespace) -> dict:
         asked = count_asks(vault, author)
         return {"ask": asked < MAX_ASKS, "skill": args.skill, "asked": asked}
     if not args.input:
-        raise LogError("feedback needs --input - or --should-ask")
-    result = {"file": relative(vault, write_feedback(vault, author, read_input()))}
+        raise LogError("feedback needs --input or --should-ask")
+    result = {"file": relative(vault, write_feedback(vault, author, read_input(args.input)))}
     best_effort_snapshot(vault, author, replace=True)
     return result
 
@@ -351,10 +360,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--vault", help="racine du vault (par défaut : le dossier courant et ses parents)")
     sub = parser.add_subparsers(dest="command", required=True)
-    event = sub.add_parser("event")
-    event.add_argument("--input", required=True, choices=["-"])
+    event = sub.add_parser(
+        "event",
+        epilog=f"JSON keys on --input -: {vault_reader.keys_summary(*EVENT_KEYS)}",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    event.add_argument("--input", required=True, help=vault_reader.INPUT_HELP)
     feedback = sub.add_parser("feedback")
-    feedback.add_argument("--input", choices=["-"])
+    feedback.add_argument("--input", help=vault_reader.INPUT_HELP)
     feedback.add_argument("--should-ask", action="store_true")
     feedback.add_argument("--skill")
     sub.add_parser("snapshot")

@@ -15,7 +15,7 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 ## Conventions
 
 - `{project-root}` is the nearest folder above the working directory that contains `agf-method/`; `{skill-root}` is this skill's folder.
-- Shared scripts are called as `uv run {project-root}/agf-method/scripts/<x>.py` (`resolve.py`, `memlog.py`, `ids.py`, `entries.py`, `transition.py`, `tickets.py`, `check.py`, `logs.py`); text goes in as JSON through `--input -`, never as shell arguments; a script's JSON is told to the user in French.
+- Shared scripts are called as `uv run {project-root}/agf-method/scripts/<x>.py` (`resolve.py`, `memlog.py`, `ids.py`, `entries.py`, `transition.py`, `tickets.py`, `check.py`, `logs.py`); text goes in as JSON through `--input`: a quoted here-document on `-`, a file path, or an inline JSON string in single quotes; never as positional shell arguments, never an unquoted string; a script's JSON is told to the user in French.
   One command per shell call, always `uv run …`: never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
   When no search tool exists, the one shell form allowed is a bounded, quoted `grep -rn '<pattern>' <folder>` (`-l` for a listing, at most one folder, never the whole vault), never an unquoted pattern.
 - Evidence carries its origin tag (`[déclaré]`, `[document]`, `[mesure]`, `[observé]`, `[hypothèse]`).
@@ -44,9 +44,9 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
    Each message starts with the active agent's icon.
 5. Greet the user, and say that `agf-party-mode` and `agf-elicitation` are available at any point.
    Scan the first message for a misroute: cutting a whole feature into tickets goes to `agf-breakdown`, a feature to `agf-feature`, a request or an idea to `agf-opportunity`, feedback on the method to `agf-feedback`; suggest it before going on (and record a `misroute` event, see Closing).
-6. Session log: `memlog.py list`; resume an open session (named after the ticket: `sty-014`; read it with `memlog.py show --session <name>`) or start one with `memlog.py init --input -` (named `<AAAA-MM-JJ>-<slug>` while there is no ID).
+6. Session log: `memlog.py list`; resume an open session (named after the ticket: `sty-014`; read it with `memlog.py show --session <name>`) or start one with `memlog.py init --input '<json>'` (named `<AAAA-MM-JJ>-<slug>` while there is no ID).
    Resume or close as abandoned a stale one.
-   The log is working memory only: log ideas, decisions and open points with `memlog.py append --session <name> --input -` and `{"text": "…", "type": "…"}`; the artefact is the record.
+   The log is working memory only: log ideas, decisions and open points with `memlog.py append --session <name> --input '{"text": "…", "type": "…"}'`; the artefact is the record.
 
 ## Intents
 
@@ -68,7 +68,7 @@ Ask when the intent is ambiguous, or when the type (story, spike, bug) is not cl
    Brain dump first when the user has material: verbal context and inputs (paths or pasted text), then "anything else?".
 2. Find the home: the feature the ticket belongs to (read its file in `product-delivery/features/ftr-<nnn>-<slug>/`) or none (`product-delivery/backlog/`).
    A ticket of a `dropped` feature is refused.
-3. Get the ID: `ids.py next <story|spike|bug> [--feature <ftr-nnn>] --input -` with `{"title": "…"}` returns `{id, slug, file, path}` and creates nothing.
+3. Get the ID: `ids.py next <story|spike|bug> [--feature <ftr-nnn>] --input '{"title": "…"}'` returns `{id, slug, file, path}` and creates nothing.
    Pass `--feature` with the feature found at step 2, or omit it for the backlog; write the file at the returned `path` (the feature's folder, or `product-delivery/backlog/`) right after, from `{skill-root}/artefacts/<type>/template.md`, without the template comments.
 4. Fill the frontmatter: `requirements` with existing `req-<nnn>` IDs, `depends_on` with the tickets that must be done first (stored on the waiting side only), and for a bug its `severity`.
    For a story also write `role` and `repositories` (D101): `role` is `builder`, or `devops` only when the slice is infrastructure (CI scripts, images, runner or stack set-up); `repositories` lists the repositories of `{project-root}/agf-method/config.toml` that the slice changes, never one declared `readonly = true` and never the acceptance repository (the one whose file has `kind: acceptance`, read with `links.py repositories`; a declared name ending with `-acceptance` stands in for one version when no file says it, D106, D111), and is `[]` when the slice touches no code repository (documentation or vault only).
@@ -90,8 +90,8 @@ Then run `check.py --paths <file written>`: fix the errors, report the warnings.
   The script decides the `[script]` lines; confirm with the user what it returns in `to_confirm`, then pass the confirmation back with `--confirm -`, which writes the change and records each confirmation as a decision.
 - To set every `draft` story of a feature `ready` after its acceptance, run `transition.py stories <ftr-id> ready --check-only`, confirm the `to_confirm` lines with the user once for the whole set, then pass them back with `--confirm -`: it is all or nothing, and it records one decision per story naming the feature; a story cut later in a `ready` feature goes `ready` alone through `set`.
 - `dropped` needs a decision recording why (`entries.py decision`), written before the transition.
-- Answering, dropping or moving a question of a story, a spike or a bug: never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`), `entries.py drop <artefact> q<n> --input -` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
-- `blocked` is for a started ticket that cannot go on: first write an open blocking question naming what blocks it, its owner being who can unblock it (`entries.py question <id> --input -` with `blocking: true`), then `transition.py set <id> blocked`, which needs no confirmation; it goes back to `ready` or `in-progress` once unblocked, and `tickets.py next` never offers it.
+- Answering, dropping or moving a question of a story, a spike or a bug: never edit the files by hand; `entries.py answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `entries.py decision`), `entries.py drop <artefact> q<n> --input '<json>'` (with the reason) or `entries.py move <artefact> q<n> --to <id>` (the target must take questions), then run `check.py` on the files written.
+- `blocked` is for a started ticket that cannot go on: first write an open blocking question naming what blocks it, its owner being who can unblock it (`entries.py question <id> --input '<json>'` with `blocking: true`), then `transition.py set <id> blocked`, which needs no confirmation; it goes back to `ready` or `in-progress` once unblocked, and `tickets.py next` never offers it.
 - `in-progress` requires every ticket of `depends_on` to be `done` or `in-progress`; the script checks it.
 - A spike run outside the factory takes the regular path `ready → in-progress → done`, with its confirmations, and records its answer in the feature's decision.
 - A ticket that depends on a `dropped` one is reported: correct its `depends_on`.
@@ -121,30 +121,44 @@ Record the verdict as a decision of the validated ticket (`entries.py decision`)
    Nothing meaningful stays only in the log.
 2. Triage the open questions and `[hypothèse]` tags: resolve the blocking ones one at a time, defer the others with an owner and a review date (`À revoir le`).
 3. Validate, then set the status with `transition.py` when the user asks for it.
-4. Log the outcome with `logs.py event --input -`: finished or abandoned, the ID created or updated, the validation result and any friction (invalid override, missing prerequisite, script error, misroute); never the content of documents or the user's text.
+4. Log the outcome with `logs.py event --input '<json>'`: finished or abandoned, the ID created or updated, the validation result and any friction (invalid override, missing prerequisite, script error, misroute); never the content of documents or the user's text.
 5. Share the paths written, name the likely next skill (`agf-breakdown` for a whole feature, `agf-capability` for a missing requirement), then save and name the next step as the closing rule of Conventions says, and come back to the previous agent without announcing it.
 
 ## Headless
 
 Headless mode starts only on the caller's explicit flag, never from the wording of the request; then this section applies, and `{project-root}/agf-method/headless.md` is the rule every skill follows (no question, no voice change, inferences tagged `[hypothèse]`, manual gates left to a person).
 
+**Calling a script with `--input`**: it takes three forms, a quoted here-document on `-`, a file path, or an inline JSON string in single quotes.
+A text field always goes through the here-document, never `echo '…' |` (a French apostrophe ends a single-quoted string and cuts the text); the inline form is for IDs and fixed values (`{"title": "…"}`, `{"type": "outcome", …}`):
+
+```
+uv run {project-root}/agf-method/scripts/<script>.py <command> --input - <<'EOF'
+{"text": "…"}
+EOF
+```
+
+Keys: `ids.py next` `{"title": "…"}` (`{"name": "…"}` for a capability or a repository); `entries.py` as the Credit paragraph, plus `correct` `{"text": "…"}` and `drop` `{"reason": "…"}`; `memlog.py init` `{"fields": {…}, "session": "…", "slug": "…"}` (`session` or `slug`, or `--session`) and `append` `{"text": "…", "type": "…", "by": "…"}`; `logs.py event` `{"type": "outcome", "skill": "<skill>", …}`.
+With nothing piped the script refuses at once (exit 2); a here-document is always enough.
+
 **Steps that must run**
 
-1. Activation 1 to 3 and 6: `resolve.py --skill agf-ticket`, the persistent facts, the conventions and glossary, the type's definition, then the session log (`memlog.py init --input -`, `memlog.py append --session <name> --input -`).
+1. Activation 1 to 3 and 6: `resolve.py --skill agf-ticket`, the persistent facts, the conventions and glossary, the type's definition, then the session log (`memlog.py init --input '<json>'`, `memlog.py append --session <name> --input '<json>'`).
 2. Read the persona section of `.github/agents/agf-analyst.agent.md` for its principles, without changing voice.
-3. Create or update: settle the type from the request (a defect is a bug, a question whose answer unblocks other tickets is a spike, one slice of work is a story), find the home (the feature's folder or `product-delivery/backlog/`; a ticket of a `dropped` feature is refused), `ids.py next <story|spike|bug> [--feature <ftr-nnn>] --input -` and the file from the template.
+3. Create or update: settle the type from the request (a defect is a bug, a question whose answer unblocks other tickets is a spike, one slice of work is a story), find the home (the feature's folder or `product-delivery/backlog/`; a ticket of a `dropped` feature is refused), `ids.py next <story|spike|bug> [--feature <ftr-nnn>] --input '<json>'` and the file from the template.
 4. Fill `requirements` with existing IDs, `depends_on` and, for a bug, `severity`; for a story, `role` and `repositories` as the interactive step says (never the acceptance repository; take the caller's values, otherwise infer them and tag a guess `[hypothèse]`), follow `{skill-root}/references/ticket.md` and its self-review, and run `check.py --paths <file written>`.
 5. A missing domain term goes to `agf-prd`.
+   `ids.py next` only allocates the ID and creates nothing: write the file, then `check.py --paths <file>`, and allocate again for the next file.
+   Fix the wording of a draft question or decision with `entries.py correct <id>#<q|d><n> --input '{"text": "…"}'`, never by hand; the questions section is never written by hand, only through `entries.py question`.
 6. Status: `transition.py set <id> ready` only when the caller's request asks, after the checklist passes (a story is set `ready` whenever its feature is `ready` or `in-progress` and its verdict in force is `acceptée`; otherwise it stays `draft`); a ticket with an open question, blocking or not, stays `draft`; `dropped` needs a decision written first.
 7. Validate (when the intent is to validate): the checklist, the verdict recorded with `entries.py decision`.
-8. Closing: the promotion audit, the `captured` event, and the outcome event `logs.py event --input -`; skip the feedback question when `agf-breakdown` called the skill.
+8. Closing: the promotion audit, the `captured` event, and the outcome event `logs.py event --input '<json>'`; skip the feedback question when `agf-breakdown` called the skill.
 
 **Reword a story's check** (intent `update`): the request names a story's own check `sty-<nnn>#c<n>` (the factory's test judge marked it `to-clarify`) and the judge's reason, and, in a factory vault (`factory = true` in `agf-method/config.toml`), names the role `analyst`.
 Nothing else changes, so skip the rest of step 3 and step 4 (no template bring-up, no `role` or `repositories` written, no status change, no other criterion touched, no new ID):
 
 1. Read the story, then `links.py criteria <sty-id>`; the check must be one of the story's own (`sty-<nnn>#c<n>`), in a story that is not `done` or `dropped`, in a feature that is not `dropped`; the feature's status does not matter (`validated`, `ready` and `in-progress` are allowed).
 2. Reword only that check's text in French Gherkin so that the judge's reason no longer applies (one observable behaviour, the product glossary's terms); keep its ID, its title, its position, its numbered line, its indent and its bold keywords (Étant donné, Quand, Alors, Et) exactly as they are, change only the words, and do not change what it proves.
-3. Record one decision on the story with `entries.py decision <sty-id> --input -`: `{"text": "Le critère sty-<nnn>#c<n> est reformulé : <the judge's reason, in one sentence>.", "reason": "<the judge's reason>", "by": "analyst"}` when the request names the role `analyst` in a factory vault, `"by": "exécution headless"` otherwise; the text is tagged `[déclaré]`, the request being the stated choice for this decision.
+3. Record one decision on the story with `entries.py decision <sty-id> --input - <<'EOF'` with `{"text": "Le critère sty-<nnn>#c<n> est reformulé : <the judge's reason, in one sentence>.", "reason": "<the judge's reason>", "by": "analyst"}` when the request names the role `analyst` in a factory vault, `"by": "exécution headless"` otherwise; the text is tagged `[déclaré]`, the request being the stated choice for this decision.
 4. `check.py --paths <the story file>`: report only findings on the reworded check; a `story-fields-missing` warning or a `template_version` info on an older story is expected and is not fixed here. Then Headless step 8 (the `captured` event and the outcome event).
 5. The result is `complete`, `intent` `update`, the story under `artefacts` (`{"id": "sty-<nnn>", "action": "updated"}`), the decision's `ref` returned by `entries.py` under `decisions`; a caller verifies with `links.py criteria <sty-id>` before and after (only that check's text differs).
 
@@ -156,4 +170,4 @@ Stop as `blocked` (nothing written, the reason says which) when the ID is not fo
 
 **Manual gates**: `transition.py set` returning `to_confirm` lines stops the status change: copy them verbatim into `manual_gates`, leave the ticket where it is and end `partial`; the `ready` change of a spike or a bug that `agf-breakdown` asks for is passed to this rule too.
 
-**Credit**: except in the reword above, write `"by": "exécution headless"` in every `entries.py` input (`entries.py decision <artefact> --input -` with `{"text": "…", "reason": "…", "by": "exécution headless"}`, `entries.py question <artefact> --input -` with `{"text": "…", "by": "exécution headless", "owner": "…"}`).
+**Credit**: except in the reword above, write `"by": "exécution headless"` in every `entries.py` input (`entries.py decision <artefact> --input '{"text": "…", "reason": "…", "by": "exécution headless"}'`, `entries.py question <artefact> --input '{"text": "…", "by": "exécution headless", "owner": "…"}'`).

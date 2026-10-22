@@ -23,4 +23,4 @@ This check always runs: no path, mode or setting skips it.
 Write the result in the format of `{project-root}/agf-method/findings.md`: a verdict per dimension, one line per finding, then the overall verdict.
 Merge findings into fix (mechanical), suggest (a guideline, with its reason) or ask (needs the user); resolve coverage gaps, missing prerequisites and contradictions before the user approves; the user decides suggestions and scope changes.
 A declined suggestion is recorded as a decision of the feature and not raised again unless new evidence changes its basis.
-Record the overall verdict as a decision of the feature with `entries.py decision <ftr-nnn> --input -`; no report file is written.
+Record the overall verdict as a decision of the feature with `entries.py decision <ftr-nnn> --input '<json>'`; no report file is written.

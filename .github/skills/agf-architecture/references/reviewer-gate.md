@@ -37,4 +37,4 @@ Give a one-sentence verdict, then the critical and high findings one by one; med
 For each finding the user chooses: fix, discuss, defer (« Reporté » or an open question of the architecture) or ignore.
 **At Finalize this is your own gate**: apply the clear fixes rather than handing over a list, and surface only what genuinely needs the user.
 A hole found by the adversarial lens is closed with a new adr (`ids.py next adr`, then the adr template), never by editing an `accepted` or `superseded` one; a `proposed` adr under review is fixed in place.
-Record the verdict with `entries.py decision architecture --input -`, one decision per adr, whose text names the `adr-<nnn>` and says accepted or refused: in a factory vault `transition.py set adr-<nnn> accepted` reads the reviewer's verdict there.
+Record the verdict with `entries.py decision architecture --input '<json>'`, one decision per adr, whose text names the `adr-<nnn>` and says accepted or refused: in a factory vault `transition.py set adr-<nnn> accepted` reads the reviewer's verdict there.

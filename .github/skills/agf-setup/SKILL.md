@@ -143,5 +143,5 @@ It ends once the repository is cloned and its row recorded; report the result to
 
 ## Outcome
 
-Record the outcome with `logs.py event --input -`: `{"type": "outcome", "skill": "agf-setup", "agent": "agf-super-agent", "outcome": "finished|abandoned", "detail": "<court>"}`; on friction (script error, failed clone, missing prerequisite) `{"type": "friction", "skill": "agf-setup", "detail": "<court>"}`.
+Record the outcome with `logs.py event --input '{"type": "outcome", "skill": "agf-setup", "agent": "agf-super-agent", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, failed clone, missing prerequisite) `{"type": "friction", "skill": "agf-setup", "detail": "<court>"}`.
 Never record a path, a URL or the user's text.

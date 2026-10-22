@@ -3,6 +3,44 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.8.2] - 2026-10-22
+
+The scripts never wait, race or ignore a key.
+
+### Added
+
+- **vault-git**: save --paths stages only the named files (G-216)
+- **entries**: correct covers the slips the gap lists (G-135)
+- **entries**: answer may cite an accepted adr (G-201)
+- **entries**: batch input, id reservation and a write lock (G-136)
+- **entries**: --help lists the JSON keys, unknown keys fail (G-188)
+- **scripts**: --help lists the keys of logs, memlog, ids (G-188)
+- **scripts**: --input takes -, an inline JSON or a file path (G-198)
+- **setup**: check the git identity, agf-git offers to set it (G-198)
+
+### Fixed
+
+- **memlog**: init accepts session in its JSON input (G-217)
+- **memlog**: init's key list knows session (G-188)
+- **scripts**: --input - refuses a terminal instead of waiting (G-198)
+- **headless**: blocked intent, here-document-only refusal (G-137, G-198)
+
+### Changed
+
+- Merge build/vault-git-0-8-2: save --paths stages the named files, memlog init takes session in its input (G-216, G-217)
+- **conventions**: the dropped row names who closed a question (G-135)
+- **vault**: the lock is released on an exception (G-136)
+- Merge build/entries-0-8-2: correct widened, answer cites an adr, batch input with a write lock, --help lists the keys (G-135, G-201, G-136, G-188)
+- **skills**: the here-document form in every Headless section (G-170)
+- **headless**: the contract for unsectioned skills and callers (G-137)
+- **skills**: the Headless key lists follow --help (G-170)
+- Merge build/headless-0-8-2: --input - refuses a terminal, the here-document form in every Headless section, the headless contract for unsectioned skills and callers (G-198, G-170, G-137)
+- **skills**: every --input line shows a runnable form (G-198)
+- **skills**: the --input rule names the three forms (G-198)
+- **scripts**: inline --input detects an array (G-198)
+- Merge build/input-forms-0-8-2: --input takes -, a file or inline JSON, every skill line shows a runnable form, the git identity is checked (G-198)
+- **delivery**: the 0.8.2 backlog is done
+
 ## [0.8.1] - 2026-10-22
 
 The headless contract and the build gate lose their silent holes, the release tools stop tripping on their own output, and the super-agent briefs on an update.

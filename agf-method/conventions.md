@@ -102,7 +102,7 @@ Any other choice goes to the history only (`"history_only": true` in the script'
 |---|---|---|
 | open | `open` | none |
 | answered | `answered` | `Réponse : <id>#d<n>` (the decision that answers it), then `Texte de la réponse : <the decision's text>` |
-| dropped | `dropped` | `Raison : <pourquoi>` |
+| dropped | `dropped` | `Raison : <pourquoi>`, then `Fermée par : <qui>` when the closer is named |
 | moved | `moved` | `Déplacée vers : <id>#q<m>` (the new open question in the target) |
 
 A moved question is first written in its target as a new open question `q<m>`, with the same date, text and fields and a field `Venue de : <artefact>#q<n>`; the target must take questions.

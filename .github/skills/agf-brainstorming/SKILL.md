@@ -52,13 +52,13 @@ The stance adds one more frame (`references/mode-*.md`).
 **The session log** is the session's memory: the single source everything builds from, and the file a resume reloads.
 Whatever is not in it is gone.
 Log every idea, decision, question and bit of user direction you would regret losing, one line each, the gist in the user's meaning, in time order, never edited or reordered; skip your own prompts and small talk.
-All writes go through `memlog.py`, text in as JSON on standard input (`--input -`), never as a shell argument:
+All writes go through `memlog.py`, text in as JSON through `--input` (a quoted here-document on `-`, a file path, or an inline JSON string in single quotes; a text field with an apostrophe goes through the here-document), never as positional shell arguments:
 
-- `uv run {project-root}/agf-method/scripts/memlog.py init --input -` with `{"fields": {"topic": "<topic>", "goal": "<goal>", "mode": "<facilitator|partner|autonomous>"}, "slug": "<slug>"}`: creates the log `<YYYY-MM-DD>-<slug>` once topic, goal and stance are known.
-- `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input -` with `{"text": "<one-line gist>", "type": "<kind>"}`: logs one entry.
+- `uv run {project-root}/agf-method/scripts/memlog.py init --input '{"fields": {"topic": "<topic>", "goal": "<goal>", "mode": "<facilitator|partner|autonomous>"}, "slug": "<slug>"}'`: creates the log `<YYYY-MM-DD>-<slug>` once topic, goal and stance are known.
+- `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"text": "<one-line gist>", "type": "<kind>"}'`: logs one entry.
   `type` is one of `idea`, `insight`, `question`, `decision`, `direction`, `technique` (a switch: "début de <name>"); omit it for a plain note.
   Add `"by": "user"` or `"by": "coach"` to mark authorship: **required in Partenaire créatif**, unneeded otherwise.
-- `uv run {project-root}/agf-method/scripts/memlog.py set --session <name> --input -` with `{"key": "mode", "value": "<stance>"}`: changes a header field (the stance, when it changes mid-session).
+- `uv run {project-root}/agf-method/scripts/memlog.py set --session <name> --input '{"key": "mode", "value": "<stance>"}'`: changes a header field (the stance, when it changes mid-session).
 
 ## Run a session
 
@@ -103,5 +103,5 @@ Load `references/finalize.md` (after `## Converging`, or directly when the user 
 
 ## Outcome
 
-At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input -`: `{"type": "outcome", "skill": "agf-brainstorming", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-brainstorming", "detail": "<court>"}`.
+At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-brainstorming", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-brainstorming", "detail": "<court>"}`.
 Never record the user's text, a document's content or a path. A session that ends in `references/finalize.md` records its outcome there, once.

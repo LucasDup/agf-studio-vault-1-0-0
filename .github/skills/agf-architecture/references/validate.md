@@ -39,5 +39,5 @@ One dimension per group of the checklist, each with a verdict (`solide`, `correc
 Give the result in the format of `{project-root}/agf-method/findings.md`: a one-sentence overall verdict with its grade, a verdict per dimension, then one finding per line (`[<dimension>] <severity> · <title> (<location>) — <note> Correction : <correction>`), and the mechanical notes of the lint and of `transition.py` at the end.
 Cite the precise location (section, `adr-<nnn>`, a repository name, an entry such as `architecture#q1`) and quote the phrase at fault; write a finding only when it carries information.
 Severity measures the impact on the architecture's usefulness, not the ease of the fix.
-The verdict is given in the conversation, then recorded with `entries.py decision architecture --input -`; the verdict on one adr names it (`adr-<nnn>`) and says whether it is accepted or refused; no report file is written.
+The verdict is given in the conversation, then recorded with `entries.py decision architecture --input '<json>'`; the verdict on one adr names it (`adr-<nnn>`) and says whether it is accepted or refused; no report file is written.
 For each critical or high finding, the user chooses: fix, discuss, defer or ignore.

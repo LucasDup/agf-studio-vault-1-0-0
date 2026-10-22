@@ -9,6 +9,9 @@ Commands:
                                              conflict markers, operation in progress, identity
   save --message <text>                      commits the modified artefact files (`product-knowledge/`, `product-delivery/`, `inbox/`)
                                              on the current branch, in practice the main branch (D78); never a new branch
+  save --paths <p> [<p> …] --message <text> (G-216) likewise, but stages only the changed files equal to or under the named paths
+                                             (relative to the vault, or absolute); the other changes stay as they are; a path that matches
+                                             no changed file refuses the save (exit 1, nothing committed); `status --paths` lists them as `selected`
   save --installation --message <text>       (D83) likewise commits the files the installation wrote (list from
                                              `setup.py status`, field `installation`); never `agf-method/.env`, the logs, the sessions,
                                              the cache or any `__pycache__` file, even if `.gitignore` does not ignore them: they are listed in `excluded`; the `__pycache__`
@@ -136,11 +139,28 @@ def conflict_files(files: list[Path]) -> list[Path]:
     return found
 
 
-def state(vault: Path) -> dict[str, Any]:
+def select_paths(vault: Path, root: Path, files: list[Path], paths: list[str]) -> list[Path]:
+    """The changed files equal to or under one of the named paths; a path matching none is an error."""
+    chosen: list[Path] = []
+    for name in paths:
+        wanted = Path(name) if Path(name).is_absolute() else vault / name
+        wanted = wanted.resolve() if wanted.exists() else wanted.parent.resolve() / wanted.name
+        hits = [p for p in files if p.resolve() == wanted or wanted in p.resolve().parents or p == wanted]
+        if not hits:
+            raise GitError(f"--paths: no change under {name}: nothing was committed")
+        chosen.extend(p for p in hits if p not in chosen)
+    return chosen
+
+
+def state(vault: Path, paths: list[str] | None = None) -> dict[str, Any]:
     root = top_level(vault)
     branch = current_branch(vault)
     files = changed_files(vault, root)
+    selected = {}
+    if paths:
+        selected = {"selected": sorted(p.relative_to(root).as_posix() for p in select_paths(vault, root, files, paths))}
     return {
+        **selected,
         "in_repo": True,
         "branch": branch,
         "changed": sorted(p.relative_to(root).as_posix() for p in files),
@@ -151,7 +171,7 @@ def state(vault: Path) -> dict[str, Any]:
     }
 
 
-def save(vault: Path, message: str, installation: bool = False) -> dict[str, Any]:
+def save(vault: Path, message: str, installation: bool = False, paths: list[str] | None = None) -> dict[str, Any]:
     root = top_level(vault)
     current = current_branch(vault)
     if not current:
@@ -168,6 +188,8 @@ def save(vault: Path, message: str, installation: bool = False) -> dict[str, Any
         files = [*files, *(p for p in untracked if p not in files)]
     else:
         files = changed_files(vault, root)
+        if paths and files:
+            files = select_paths(vault, root, files, paths)
     if not files:
         raise GitError(
             "nothing to commit under "
@@ -249,10 +271,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--vault", type=Path, help="the vault root (default: nearest folder with agf-method/)")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("status")
+    sub.add_parser("status").add_argument(
+        "--paths", nargs="+", metavar="PATH", help="show which changes --paths would save"
+    )
     saving = sub.add_parser("save")
     saving.add_argument("--message", required=True)
     saving.add_argument("--installation", action="store_true", help="save the files the installation wrote")
+    saving.add_argument(
+        "--paths", nargs="+", metavar="PATH", help="save only the changed files equal to or under these paths"
+    )
     sub.add_parser("init")
     return parser
 
@@ -266,11 +293,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     try:
         if args.command == "status":
-            result = state(vault)
+            result = state(vault, args.paths)
         elif args.command == "init":
             result = init(vault)
         else:
-            result = save(vault, args.message, args.installation)
+            if args.paths and args.installation:
+                raise GitError("--paths and --installation cannot be combined", 2)
+            result = save(vault, args.message, args.installation, args.paths)
         code = 0
     except GitError as error:
         result, code = {"error": str(error)}, error.code

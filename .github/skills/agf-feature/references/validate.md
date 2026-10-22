@@ -49,5 +49,5 @@ A missing KPI is a recommendation, never a blocking finding.
 
 ## Recording
 
-Give the verdict in the conversation, then record it with `entries.py decision <id> --input -`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
+Give the verdict in the conversation, then record it with `entries.py decision <id> --input '<json>'`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
 A status change then goes through `transition.py set`.

@@ -3,6 +3,13 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.8.2
+
+Les agents ne restent plus figés à attendre une réponse qui ne vient pas : quand un script n'a rien à lire, il le dit tout de suite.
+Plusieurs questions se traitent d'un seul coup, et deux écritures en même temps ne se mélangent plus.
+Une décision peut maintenant citer une décision d'architecture acceptée, et l'on garde la trace de qui a clos une question.
+Le session log prend le nom que la demande lui donne, et l'enregistrement du vault ne sauvegarde que les fichiers qu'on a nommés.
+
 ## 0.8.1
 
 Après une mise à jour de la méthode, le super-agent commence par vous le dire, quelle que soit votre demande : il liste ce que la mise à jour vous laisse à refaire, demande une seule fois s'il peut mettre le vault à jour, puis vous présente en quelques mots ce qui a changé depuis la dernière fois.

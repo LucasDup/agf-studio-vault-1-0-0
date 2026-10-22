@@ -11,13 +11,16 @@ et les marqueurs de conflit sont lus d'une seule façon, pour que deux scripts n
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import os
 import re
 import sys
+import time
 import tomllib
 import unicodedata
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -63,15 +66,68 @@ def configure_stdout() -> None:
             stream.reconfigure(newline="\n")
 
 
-def read_json_input() -> dict[str, Any]:
-    """The JSON object a script gets on stdin (`--input -`): text never travels as shell arguments."""
+INPUT_HELP = "JSON : - (standard input), an inline JSON starting with { or [, or a file path"
+NO_INPUT_MESSAGE = "no JSON on standard input: give it in a quoted here-document (… --input - <<'EOF')"
+
+
+def read_stdin_text() -> str:
+    """Standard input read to its end for `--input -`; a terminal is refused at once (exit 2), never waited on.
+
+    A pipe that never closes is the caller's bug: the script reads until the writer is done.
+    """
+    if sys.stdin.isatty():
+        print(json.dumps({"error": NO_INPUT_MESSAGE}, ensure_ascii=False))
+        raise SystemExit(2)
+    return sys.stdin.read()
+
+
+def read_input_text(source: str = "-") -> str:
+    """The text `--input` names: `-` is standard input, a string starting with `{` or `[` is the JSON itself, anything else a file path."""
+    if source == "-":
+        return read_stdin_text()
+    if source.lstrip().startswith(("{", "[")):
+        return source
     try:
-        data = json.loads(sys.stdin.read())
+        return Path(source).read_text(encoding="utf-8")
+    except OSError as error:
+        raise VaultError(
+            f"input file not found: {source} (--input takes -, an inline JSON starting with {{ or [, or a file path)"
+        ) from error
+
+
+def read_json_batch(source: str = "-") -> tuple[list[dict[str, Any]], bool]:
+    """The JSON of `--input` as a list of objects, and whether it was an array (a batch: one result per object)."""
+    try:
+        data = json.loads(read_input_text(source))
+    except json.JSONDecodeError as error:
+        raise VaultError(f"input is not valid JSON: {error}") from error
+    many = isinstance(data, list)
+    items = data if many else [data]
+    if not items or not all(isinstance(item, dict) for item in items):
+        raise VaultError("input must be a JSON object, or a non-empty array of JSON objects")
+    return items, many
+
+
+def read_json_input(source: str = "-") -> dict[str, Any]:
+    """The JSON object a script gets from `--input` (stdin, an inline JSON or a file)."""
+    try:
+        data = json.loads(read_input_text(source))
     except json.JSONDecodeError as error:
         raise VaultError(f"input is not valid JSON: {error}") from error
     if not isinstance(data, dict):
         raise VaultError("input must be a JSON object")
     return data
+
+
+def keys_summary(required: tuple[str, ...], optional: tuple[str, ...]) -> str:
+    return f"required: {', '.join(required) or 'none'}; optional: {', '.join(optional) or 'none'}"
+
+
+def check_keys(command: str, data: dict[str, Any], required: tuple[str, ...], optional: tuple[str, ...]) -> None:
+    """Refuse a JSON key the command does not know, naming it: a misspelt key would otherwise be dropped silently."""
+    extra = sorted(set(data) - set(required) - set(optional))
+    if extra:
+        raise VaultError(f"unknown key for {command}: {', '.join(extra)} ({keys_summary(required, optional)})")
 
 
 def text_field(data: dict[str, Any], key: str, *, required: bool = False) -> str:
@@ -101,10 +157,95 @@ def read_text(path: Path) -> str:
 
 def write_text(path: Path, text: str) -> None:
     """Written whole beside the file, then moved over it, so a reader never sees half a file."""
+    if _journal is not None and path not in _journal:
+        _journal[path] = read_text(path) if path.is_file() else None
     temp = path.with_name(f".{path.name}.tmp")
     with open(temp, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
     os.replace(temp, path)
+
+
+# --- Writers: lock, transaction, reserved numbers ---------------------------------------------------------------
+
+LOCK_FILE = "agf-method/cache/vault.lock"  # `cache/` is gitignored
+RESERVED_FILE = "agf-method/cache/reserved-ids.json"
+LOCK_TIMEOUT = 10.0  # seconds a writer waits for another one
+LOCK_STALE = 30.0  # a lock older than this was left by a writer that died
+_journal: dict[Path, str | None] | None = None
+
+
+@contextlib.contextmanager
+def vault_lock(root: Path, *, timeout: float = LOCK_TIMEOUT, stale: float = LOCK_STALE) -> Iterator[None]:
+    """One writer at a time: a lock file made with O_EXCL (portable, no `fcntl`), released on exit, stale after a while."""
+    path = root / LOCK_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            handle = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                if time.time() - path.stat().st_mtime > stale:
+                    path.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.monotonic() >= deadline:
+                raise VaultError(
+                    f"the vault is locked by another writer ({LOCK_FILE}); retry, or delete the file if none runs"
+                ) from None
+            time.sleep(0.02)
+            continue
+        os.close(handle)
+        break
+    try:
+        yield
+    finally:
+        path.unlink(missing_ok=True)
+
+
+@contextlib.contextmanager
+def transaction() -> Iterator[None]:
+    """Every `write_text` inside is undone when the block raises: a batch is all or nothing."""
+    global _journal
+    outer, _journal = _journal, {}
+    mine = _journal
+    try:
+        yield
+    except BaseException:
+        for path, before in mine.items():
+            if before is None:
+                path.unlink(missing_ok=True)
+            else:
+                write_text_plain(path, before)
+        raise
+    finally:
+        _journal = outer
+        if outer is not None:
+            for path, before in mine.items():
+                outer.setdefault(path, before)
+
+
+def write_text_plain(path: Path, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
+def reserved_numbers(root: Path) -> dict[str, int]:
+    """The highest number reserved per trigram (`ids.py next --reserve`); empty when none was."""
+    try:
+        data = json.loads((root / RESERVED_FILE).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, int)} if isinstance(data, dict) else {}
+
+
+def reserve_number(root: Path, trigram: str, number: int) -> None:
+    kept = reserved_numbers(root)
+    kept[trigram] = max(kept.get(trigram, 0), number)
+    path = root / RESERVED_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_text(path, json.dumps(kept, sort_keys=True) + "\n")
 
 
 # --- Frontmatter -----------------------------------------------------------------------------------------------
@@ -957,7 +1098,7 @@ class Vault:
         return declared_repositories(self.root)
 
     def highest(self, type_name: str) -> int:
-        """The highest number issued for a type: files are never deleted, so it is the highest ever issued."""
+        """The highest number issued for a type: files are never deleted, so it is the highest ever issued, or reserved."""
         kind = self.types[type_name]
         best = 0
         pattern = re.compile(rf"^{kind.trigram}-(\d+)(?:-|\.md$|$)")
@@ -966,7 +1107,7 @@ class Vault:
                 match = pattern.match(candidate)
                 if match:
                     best = max(best, int(match.group(1)))
-        return best
+        return max(best, reserved_numbers(self.root).get(kind.trigram, 0))
 
     def next_number(self, name: str, kind: str) -> int:
         """One more than the highest `d`/`q` number of a piece of work, in its artefact and its history: never reused."""

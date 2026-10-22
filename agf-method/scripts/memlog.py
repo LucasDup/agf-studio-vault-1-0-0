@@ -34,7 +34,7 @@ Forme du fichier :
 
 Le texte entre toujours en JSON sur l'entrée standard (`--input -`), jamais en argument ; le nom de session reste un argument.
 Commandes (la cible est `--session NOM` dans le vault, ou `--path FICHIER`) :
-  init   [--session NOM | --path FICHIER] --input -    {"fields": {"topic": …}, "slug": …} crée le session log (erreur s'il existe, sauf avec `--new-round` : le nouveau log s'appelle alors `<nom>-<AAAA-MM-JJ>`, puis `-2`, `-3`…, l'ancien reste tel quel et la sortie nomme le fichier, G-171) ; sans cible, `slug` donne `<AAAA-MM-JJ>-<slug>` du jour
+  init   [--session NOM | --path FICHIER] --input -    {"fields": {"topic": …}, "session": …, "slug": …} crée le session log (erreur s'il existe, sauf avec `--new-round` : le nouveau log s'appelle alors `<nom>-<AAAA-MM-JJ>`, puis `-2`, `-3`…, l'ancien reste tel quel et la sortie nomme le fichier, G-171) ; `session` dans l'entrée vaut `--session` (les deux, différents : erreur) ; sans cible, `slug` donne `<AAAA-MM-JJ>-<slug>` du jour
   append <cible> --input -                             {"text": …, "type": …, "by": …} ajoute une entrée datée à la fin ; type `event` et texte `captured` ou `abandoned` clôt la session
   set    <cible> --input -                             {"key": …, "value": …} fixe ou remplace un champ de l'en-tête
   keep   --session NOM --entry N                       copie l'entrée n du session log (à partir de 1) dans l'historique partagé `product-delivery/history/<NOM>.md` et ajoute l'événement `kept` (REQ-16.8, D73) ; aucun texte en entrée
@@ -96,10 +96,14 @@ def resolve(args: argparse.Namespace, data: dict[str, Any] | None = None) -> Pat
     if args.path:
         return Path(args.path)
     name = args.session
+    given = vl.text_field(data or {}, "session")
+    if name and given and name != given:
+        raise vl.VaultError(f"--session {name!r} and the input's session {given!r} differ: give one")
+    name = name or given or None
     if name is None:
         slug = vl.slugify(vl.text_field(data or {}, "slug"))
         if not slug:
-            raise vl.VaultError("init needs --session, --path or a slug in the input")
+            raise vl.VaultError("init needs --session, --path, a session or a slug in the input")
         name = f"{datetime.now().strftime('%Y-%m-%d')}-{slug}"
     return sessions_dir(args) / f"{session_name(name)}{SUFFIX}"
 
@@ -247,8 +251,22 @@ def next_round(path: Path) -> Path:
     return candidate
 
 
+KEYS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "init": ((), ("fields", "session", "slug")),
+    "append": (("text",), ("type", "by")),
+    "set": (("key", "value"), ()),
+}
+
+
+def read_keyed(command: str, source: str) -> dict[str, Any]:
+    """The JSON on stdin, refused when it holds a key the command does not know."""
+    data = vl.read_json_input(source)
+    vl.check_keys(command, data, *KEYS[command])
+    return data
+
+
 def cmd_init(args: argparse.Namespace) -> dict[str, Any]:
-    data = vl.read_json_input()
+    data = read_keyed("init", args.input)
     path = resolve(args, data)
     if path.exists() and args.new_round and not args.path:
         path = next_round(path)
@@ -266,7 +284,7 @@ def cmd_init(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def cmd_append(args: argparse.Namespace) -> dict[str, Any]:
-    data = vl.read_json_input()
+    data = read_keyed("append", args.input)
     text = " ".join(vl.text_field(data, "text", required=True).split())  # one-line entry, no prose bloat
     label = vl.text_field(data, "type")
     if vl.text_field(data, "by"):
@@ -306,7 +324,7 @@ def cmd_keep(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def cmd_set(args: argparse.Namespace) -> dict[str, Any]:
-    data = vl.read_json_input()
+    data = read_keyed("set", args.input)
     key, value = vl.text_field(data, "key", required=True), vl.text_field(data, "value", required=True)
     path = resolve(args)
     _raw, meta, body = read_log(path)
@@ -351,7 +369,9 @@ def cmd_list(args: argparse.Namespace) -> dict[str, Any]:
 
 def add_target(sp: argparse.ArgumentParser, *, required: bool = True) -> None:
     """Every command addresses the log the same way: a session name in the vault or an explicit path."""
-    sp.add_argument("--input", required=True, choices=["-"], help="le texte, en JSON sur l'entrée standard")
+    sp.add_argument(
+        "--input", required=True, help="le JSON : - (entrée standard), un JSON en ligne ou un chemin de fichier"
+    )
     g = sp.add_mutually_exclusive_group(required=required)
     g.add_argument("--session", help="nom de la session : identifiant d'artefact, ou <AAAA-MM-JJ>-<slug>")
     g.add_argument("--path", help="chemin explicite du session log")
@@ -362,7 +382,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--vault", help="racine du vault (par défaut : le dossier courant et ses parents)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    pi = sub.add_parser("init", help="crée le session log")
+    def keyed(name: str, **kwargs: Any) -> argparse.ArgumentParser:
+        """A subparser whose `--help` ends with the JSON keys it accepts."""
+        return sub.add_parser(
+            name,
+            epilog=f"JSON keys on --input -: {vl.keys_summary(*KEYS[name])}",
+            formatter_class=argparse.RawDescriptionHelpFormatter,
+            **kwargs,
+        )
+
+    pi = keyed("init", help="crée le session log")
     add_target(pi, required=False)
     pi.add_argument(
         "--new-round",
@@ -371,11 +400,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pi.set_defaults(func=cmd_init)
 
-    pa = sub.add_parser("append", help="ajoute une entrée à la fin")
+    pa = keyed("append", help="ajoute une entrée à la fin")
     add_target(pa)
     pa.set_defaults(func=cmd_append)
 
-    pset = sub.add_parser("set", help="fixe un champ de l'en-tête")
+    pset = keyed("set", help="fixe un champ de l'en-tête")
     add_target(pset)
     pset.set_defaults(func=cmd_set)
 

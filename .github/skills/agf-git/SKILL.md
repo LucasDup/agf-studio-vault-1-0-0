@@ -17,7 +17,8 @@ Everything the user reads is French, plain, and shows no git command (the users 
 - `{project-root}` is the nearest folder above the working directory that contains `agf-method/`.
 - Scripts are called as `uv run {project-root}/agf-method/scripts/<x>.py`; a script's JSON is told to the user in French.
   One command per shell call, always `uv run …`: never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
-- Never run `git` yourself to commit: only `vault_git.py save` commits.
+  When no search tool exists, the one shell form allowed is a bounded, quoted `grep -rn '<pattern>' <folder>` (`-l` for a listing, at most one folder, never the whole vault), never an unquoted pattern.
+- Never run `git` yourself to commit: only `vault_git.py save` commits; the one other `git` call is `git config --local` for the identity (Flow, step 1).
 - Never run this skill headless: a headless run asks nothing and saves nothing; the caller owns git.
 
 ## Activation
@@ -32,14 +33,15 @@ Everything the user reads is French, plain, and shows no git command (the users 
    - `in_repo` false, or exit code 3: say in French that the folder is not under git yet and offer to create it; on yes run `vault_git.py init`, then read `status` again; on no, stop.
    - `operation_in_progress` true: say that a merge or a rebase is in progress and that saving waits until the team has finished it; stop.
    - `conflict_markers` not empty: say which artefacts hold git conflict markers and offer to help resolve the conflict first (`agf-method/help/git.md`); stop.
-   - `identity` false: say that git does not know who is saving and that the team lead must set the name and the e-mail once; stop.
+   - `identity` false: say in French that git does not know yet who is saving, and offer to set the name and the e-mail for this folder only; on yes, ask for the two values (this is the one question the skill may ask), run `git config --local user.name "<name>"` then `git config --local user.email "<email>"` as two shell calls, read `status` again and go on; on no, stop.
    - `changed` empty: say there is nothing to save; stop (unless `agf-setup` handed over for the installation: see below).
-2. Do not ask: save what the skill wrote, never ask the user to commit or to run anything (D89).
+2. Do not ask: save what the skill wrote, never ask the user to commit or to run anything (D89); the only question this skill may ask is the name and the e-mail when `identity` is false.
    Never use the words « commit » or « committer » in what the user reads, except to echo a phrase of theirs.
 3. When the user says not to save, or to stop, do nothing, write nothing and do not save again in this session about the same `changed` list; log the outcome as abandoned (below) and stop.
 4. Build the message: one French line of at most 72 characters that names the artefact IDs written and the skill that wrote them, for example « Découpage de ftr-002 en stories (agf-breakdown) ».
    Take the IDs from the `changed` file names; never put a document's content or a person's name in it.
 5. Run `vault_git.py save --message "<message>"`.
+   When `changed` holds files this session did not write, name the ones it wrote with `--paths <file> …` so only those are saved.
 6. Say in French, in one line naming what was saved, with no command and no branch name, for example « J'ai sauvegardé ftr-002 et ses stories dans git, sur la branche principale. »; nothing was sent to the project, since sending stays with the team.
    Add one sentence: the user can open a new conversation now, and nothing is lost, since the work is in the vault and the session log (« Vous pouvez ouvrir une nouvelle conversation si vous le souhaitez : rien n'est perdu, le travail est dans le référentiel »).
 7. If the script answers with an `error` key, say what it means in plain French and what the person can ask the team; never retry with another method and never write the commit by hand.
@@ -56,6 +58,6 @@ If `installation_changed` is empty, say there is nothing to save.
 
 ## Outcome
 
-Record the outcome with `logs.py event --input -`: `{"type": "outcome", "skill": "agf-git", "agent": "agf-super-agent", "outcome": "finished|abandoned", "detail": "<court>"}`; on friction (script error, refusal) `{"type": "friction", "skill": "agf-git", "detail": "<court>"}`.
+Record the outcome with `logs.py event --input '{"type": "outcome", "skill": "agf-git", "agent": "agf-super-agent", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal) `{"type": "friction", "skill": "agf-git", "detail": "<court>"}`.
 Never record the message, a path or the user's text.
 Then come back to the previous agent when the voice changed, without announcing it.

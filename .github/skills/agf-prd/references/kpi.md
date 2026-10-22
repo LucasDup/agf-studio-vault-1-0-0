@@ -25,13 +25,13 @@ Spoken in the PM's voice; use the product glossary's terms verbatim.
    What is not known yet is `à préciser` while the KPI is `draft`; never invent it.
 4. Fill « Cible »: baseline with unit, period and origin tag (say so, and why, when unknown; never invent one), target, target date, one line of justification.
    When optimising the KPI could be gamed, say in « Cible » which KPI must not degrade and why (the counter-metric, named in words).
-5. Get the ID: `ids.py next kpi --input -` with `{"title": "…"}` returns `{id, slug, file, path}` and creates nothing; write the template right after, with `status: draft`.
+5. Get the ID: `ids.py next kpi --input '{"title": "…"}'` returns `{id, slug, file, path}` and creates nothing; write the template right after, with `status: draft`.
    Then `check.py --paths <file>`; fix the errors.
 6. Ask whether this KPI feeds another one (`contributes_to`, no self-reference, no cycle); leave `null` otherwise.
 
 ## Update
 
-- Change only what the user asks and keep the history: a formula change starts a new comparable series, so record it as a decision (`entries.py decision <kpi-id> --input -`) or, if the meaning changes, create a new KPI that cites the old one in a decision.
+- Change only what the user asks and keep the history: a formula change starts a new comparable series, so record it as a decision (`entries.py decision <kpi-id> --input '<json>'`) or, if the meaning changes, create a new KPI that cites the old one in a decision.
 - A target change is a decision too (with its reason).
 - Unresolved formula or data issues are questions of the KPI (`entries.py question`), never written by hand.
 

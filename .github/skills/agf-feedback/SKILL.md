@@ -23,10 +23,12 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 5. Record the feedback:
 
    ```bash
-   uv run {project-root}/agf-method/scripts/logs.py feedback --input -
+   uv run {project-root}/agf-method/scripts/logs.py feedback --input - <<'EOF'
+   {"skill": "…", "agent": "…", "artefact": "…", "utile": "…", "temps": "…", "comment": "…"}
+   EOF
    ```
 
-   with a JSON object on standard input `{"skill": "…", "agent": "…", "artefact": "…", "utile": "…", "temps": "…", "comment": "…"}` (`utile` and `temps` as in the question's reference).
+   (`utile` and `temps` as in the question's reference).
 6. Tell the user the file written (the result's `file` key), remind them it is kept on this machine like the other logs, then return to the previous agent.
 
 If the script answers with an error (`error` key), say it in French and offer to retry; never write the file by hand.

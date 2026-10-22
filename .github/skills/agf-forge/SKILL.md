@@ -77,7 +77,7 @@ Tell them too that they can name an agent at any time to change who takes part i
 
 The session log is named after the opportunity when the idea is one (`opp-006`), otherwise `<YYYY-MM-DD>-<slug>` with a lowercase ASCII `<slug>` derived from the idea.
 Create it once the goal is known:
-`uv run {project-root}/agf-method/scripts/memlog.py init --input -` with `{"fields": {"idea": "<idea>", "goal": "<goal>"}, "slug": "<slug>"}` (for an opportunity's name, add `--session <opp-nnn>` and omit `slug`).
+`uv run {project-root}/agf-method/scripts/memlog.py init --input '{"fields": {"idea": "<idea>", "goal": "<goal>"}, "slug": "<slug>"}'` (for an opportunity's name, add `--session <opp-nnn>` and omit `slug`).
 
 Tell the user the path: state is on disk now, so the session survives interruption.
 If `init` fails, do not abort: run the forge in the conversation and say the state will not persist.
@@ -107,7 +107,7 @@ In attack mode, never agree with the idea until the user ends the mode.
 For each answer, either challenge the weak point or build on the strong point, whichever helps the user think better.
 
 Capture as you go each decision, assumption, crack, kill and locked idea, one line in the user's meaning:
-`uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input -` with `{"type": "<decision|assumption|crack|kill|direction|lock|note>", "text": "<gist>"}`.
+`uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"type": "<decision|assumption|crack|kill|direction|lock|note>", "text": "<gist>"}'`.
 A `lock` is an idea the user hardens: settled, not to be reopened; the locks are what the outcome is distilled from.
 Do not read the log back except on resume.
 If the user raises a different branch, log it and stay put: the loop and the stray insight both survive.
@@ -158,7 +158,7 @@ This skill writes no report and no file.
 ## End
 
 1. Promotion audit: walk the log with the user; each entry that mattered is captured in an artefact (through its skill), kept in the history (`memlog.py keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside, and nothing meaningful stays only in the log.
-2. Log the closing: `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input -` with `{"type": "event", "text": "captured"}` (`abandoned` if the user gives up or leaves the topic midway).
-3. Record the outcome in the usage log: `uv run {project-root}/agf-method/scripts/logs.py event --input -` with `{"type": "outcome", "skill": "agf-forge", "agent": "<agent>", "outcome": "finished|abandoned", "artefact": "<ID of the opportunity written, if any>"}`; on friction (invalid override, script error, misroute), `{"type": "friction", "skill": "agf-forge", "detail": "<short>"}`.
+2. Log the closing: `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"type": "event", "text": "captured"}'` (`abandoned` if the user gives up or leaves the topic midway).
+3. Record the outcome in the usage log: `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-forge", "agent": "<agent>", "outcome": "finished|abandoned", "artefact": "<ID of the opportunity written, if any>"}'`; on friction (invalid override, script error, misroute), `{"type": "friction", "skill": "agf-forge", "detail": "<short>"}`.
    Never record the content of the idea or the user's text.
 4. Tell the user in French which opportunity was written or updated, if any, and name the likely next step (`agf-next-opportunity` to rank it).

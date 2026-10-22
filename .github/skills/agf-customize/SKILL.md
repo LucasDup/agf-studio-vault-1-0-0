@@ -18,6 +18,7 @@ When the attribute wanted is not offered, say so plainly and invent no field.
 - `{project-root}` is the nearest folder above the working directory that contains `agf-method/`; `{skill-root}` is this skill's folder.
 - Shared scripts are called as `uv run {project-root}/agf-method/scripts/<x>.py`: `resolve.py` (`--list`, `--skill`, `--artefact`, `--all`) and `agents.py` (`generate --agent`); a script's JSON is told to the user in French.
   One command per shell call, always `uv run …`: never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
+  When no search tool exists, the one shell form allowed is a bounded, quoted `grep -rn '<pattern>' <folder>` (`-l` for a listing, at most one folder, never the whole vault), never an unquoted pattern.
 - Never delete a file; no script writes the override: you edit it yourself and keep the team's comments.
 
 ## Preflight
@@ -102,5 +103,5 @@ Then come back to the previous agent, without announcing it.
 
 ## Outcome
 
-At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input -`: `{"type": "outcome", "skill": "agf-customize", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-customize", "detail": "<court>"}`.
+At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-customize", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-customize", "detail": "<court>"}`.
 Never record the user's text, a document's content or a path.

@@ -19,7 +19,7 @@ Everything written into the artefact is French.
 
 ## What a screen holds
 
-One file per screen, allocated with `ids.py next screen --input -` (`sc-<nnn>`, status `draft`).
+One file per screen, allocated with `ids.py next screen --input '<json>'` (`sc-<nnn>`, status `draft`).
 
 - `journeys`: the journeys that pass through it, by ID; never copy their steps.
 - `prototype`: `null`; it is where a prototype will live (a link, or `<repo>:<path>` of an export), and no script reads it yet.

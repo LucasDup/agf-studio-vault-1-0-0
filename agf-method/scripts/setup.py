@@ -303,7 +303,27 @@ def vscode_candidates(windows: bool) -> list[Path]:
     return [Path(base) / tail for base, tail in bases if base]
 
 
-def check_prerequisites(windows: bool | None = None) -> list[dict[str, Any]]:
+def git_identity(vault: Path) -> dict[str, Any]:
+    """The `git-identity` prerequisite: `user.name` and `user.email`, from the repository or the global configuration (G-198).
+
+    Without them `vault_git.py save` refuses (exit 6) and the usage logs name their author `unknown`; a warning, not an error,
+    since the install itself works.
+    """
+    missing = [key for key in ("user.name", "user.email") if not run_tool(["git", "config", key], cwd=vault)[1]]
+    scope = "--local" if (vault / ".git").exists() else "--global"
+    fix = "; ".join(f'git config {scope} {key} "<{key.split(".")[1]}>"' for key in ("user.name", "user.email"))
+    return {
+        "name": "git-identity",
+        "found": not missing,
+        "version": None,
+        "minimum": None,
+        "level": "warning" if missing else "ok",
+        "how_to_install": fix,
+        "missing": missing,
+    }
+
+
+def check_prerequisites(windows: bool | None = None, vault: Path | None = None) -> list[dict[str, Any]]:
     entries = []
     on_windows = sys.platform == "win32" if windows is None else windows
     for name, command, minimum, how in prerequisites(on_windows):
@@ -338,6 +358,8 @@ def check_prerequisites(windows: bool | None = None) -> list[dict[str, Any]]:
         if by_name[name]["level"] != "ok":
             by_name[name]["level"] = "info"
             by_name[name]["note"] = "not installed or below the minimum version; setup never asks for it"
+    if vault is not None and by_name["git"]["found"]:
+        entries.append(git_identity(vault))
     return entries
 
 
@@ -554,7 +576,7 @@ def status(vault: Path, package: Path) -> dict[str, Any]:
     repositories = repository_states(vault, config) if is_installed else []
     tracked = env_tracked(vault)
     logs_in_git = logs_tracked(vault)
-    prerequisites = check_prerequisites()
+    prerequisites = check_prerequisites(vault=vault)
     misplaced = misplaced_root(vault)
 
     errors = (

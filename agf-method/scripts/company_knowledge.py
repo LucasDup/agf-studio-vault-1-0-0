@@ -25,6 +25,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import vault
+
 sys.dont_write_bytecode = True
 
 PROVIDER = "files"
@@ -140,7 +144,11 @@ def cmd_toc(args) -> dict:
 
 def cmd_search(args) -> dict:
     try:
-        data = json.loads(sys.stdin.read())
+        text = vault.read_input_text(args.input)
+    except vault.VaultError as e:
+        raise ValueError(str(e)) from e
+    try:
+        data = json.loads(text)
         words = fold(str(data["query"])).split()
         limit = int(data.get("limit", 5))
     except (ValueError, KeyError, TypeError):
@@ -197,7 +205,7 @@ def main(argv: list[str]) -> int:
     p.add_argument("--source")
     p.set_defaults(fn=cmd_toc)
     p = sub.add_parser("search")
-    p.add_argument("--input", required=True, choices=["-"])
+    p.add_argument("--input", required=True, help=vault.INPUT_HELP)
     p.set_defaults(fn=cmd_search)
     p = sub.add_parser("get")
     p.add_argument("id")

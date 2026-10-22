@@ -16,10 +16,10 @@ Onboarding asks it only once, at the end of the whole workflow, never after each
 3. If `ask` is `true`, record that it was asked, before asking it:
 
    ```bash
-   uv run {project-root}/agf-method/scripts/logs.py event --input -
+   uv run {project-root}/agf-method/scripts/logs.py event --input - <<'EOF'
+   {"type": "feedback-asked", "skill": "<skill>", "agent": "<agent>"}
+   EOF
    ```
-
-   with `{"type": "feedback-asked", "skill": "<skill>", "agent": "<agent>"}` on standard input.
 
 ## The question
 
@@ -36,13 +36,9 @@ The question is optional: if the user does not answer or skips it, write nothing
 When the user answers, write a file with:
 
 ```bash
-uv run {project-root}/agf-method/scripts/logs.py feedback --input -
-```
-
-and on standard input:
-
-```json
+uv run {project-root}/agf-method/scripts/logs.py feedback --input - <<'EOF'
 {"skill": "<skill>", "agent": "<agent>", "artefact": "<ID of the artefact, or empty>", "utile": "oui", "temps": "pareil", "comment": "<the added word, or empty>"}
+EOF
 ```
 
 - `utile` is `oui`, `en partie` or `non`; `temps` is `plus vite`, `pareil` or `moins vite`; a partial answer leaves the other field empty.
