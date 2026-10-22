@@ -2,7 +2,7 @@
 id: adr-065
 type: adr
 title: "Deux profils d'un même back end : le profil local peut activer la connexion par jeton, les jetons GitLab et le push du vault"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-053

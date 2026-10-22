@@ -30,11 +30,12 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - Les commits signés de l'identité GitHub de l'utilisateur, et le contrôle des secrets avant chaque commit (`req-059`).
 - « OK » qui relit la branche distante, fusionne et pousse la branche principale, et ses échecs : relecture impossible, push refusé ou sans réponse, jeton du vault inutilisable, compte retiré de la liste (`req-059`).
 - La fermeture d'une session pendant un tour, et la reprise avec le jeton de la nouvelle session (`req-059`).
+- Connexion éteinte, le push au « OK » avec le jeton du vault donné par la configuration du poste, la lecture des trois variables de jetons et leur contrôle au démarrage (`req-059#ac12`, `adr-070`).
 
 **Hors périmètre**
 
 - La connexion, l'espace démo et la saisie des jetons GitLab : `ftr-007`.
-- La conversation avec la connexion éteinte : `ftr-002`, inchangée.
+- La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne sans push.
 - Le push de la branche de conversation à chaque tour, que `adr-048` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK ».
 
 **Contraintes**
@@ -52,6 +53,7 @@ Aucune. Les issues de « OK » passent par les contrats `conversation-review` et
 2. « OK » relit la branche distante, fusionne et pousse la branche principale, et la fusion n'est dite faite qu'après le push ; un push sans réponse est tranché en relisant la branche distante (`req-059#ac3`, `req-059#ac9`).
 3. Une relecture impossible, un push refusé, un jeton du vault absent, expiré ou à saisir de nouveau, et un compte retiré de la liste ne laissent aucune fusion dans le clone, chacun avec son message, les changements restant à relire (`req-059#ac4`, `req-059#ac5`, `req-059#ac8`, `req-059#ac10`).
 4. Un secret dans les changements empêche le commit sans être montré, et une session fermée pendant un tour l'interrompt sans commit partiel, la reprise tournant avec le jeton de la nouvelle session (`req-059#ac7`, `req-059#ac11`).
+5. Connexion éteinte, avec les trois variables de jetons données, le back end démarre après les avoir fait accepter par GitLab, refuse de démarrer en nommant la variable d'un jeton refusé, et « OK » pousse la branche principale comme connexion allumée ; un jeton du vault devenu inutilisable refuse « OK » (`req-059#ac12`, `adr-070`).
 
 ## Hypothèses
 

@@ -296,3 +296,9 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **d11** · 2026-10-22 · Les contrats de la plateforme sont nommés dans la section Contrats de l'architecture, chacun avec la feature qui l'écrit dans son dossier contracts/ (adr-058) : conversations, conversation-stream et conversation-review par ftr-002 ; space-setup et space-progress par ftr-004 ; repositories par ftr-005 ; session, spaces et space-gitlab-tokens par ftr-007 ; neurones-token et neurones-links par ftr-009 ; vault-graph, refresh et runs restent à écrire par la feature qui les porte.
   - Raison : Les dossiers contracts/ de ces features existent et la section Contrats les liste avec leurs routes [observé] ; architecture#q33 citait adr-036, superseded par adr-058.
   - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d12** · 2026-10-22 · Porte du relecteur sur adr-070 : acceptée après corrections, faites : un seul port GitLabTokenPort et ses deux adapters, noms des trois variables fixés, jeton du vault donné mais inutilisable refuse « OK », variable absente sans blocage au démarrage, droit de push sur branche protégée laissé en hypothèse liée à architecture#q27, pas d'écran des jetons connexion éteinte, push connexion éteinte rattaché à ftr-008 (req-059#ac12).
+  - Raison : Revue en contexte neuf (vérification et adversariale) du 2026-10-22.
+  - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d13** · 2026-10-22 · Passage de adr-070 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
