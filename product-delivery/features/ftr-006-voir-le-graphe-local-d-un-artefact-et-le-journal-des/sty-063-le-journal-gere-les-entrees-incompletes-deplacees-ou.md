@@ -54,3 +54,7 @@ La route du journal couvre les cas limites : vault sans entrée, entrée sans da
 - **d4** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-22 · sandbox-product-20261022t230028z-ftr-006-build-sty-063/build-6 · agf-studio-back@cdf699fe6a714ccf8f6103c37d0e19cda56f7369 · build passed, unit passed, contract passed, accessibility skipped, acceptance passed
