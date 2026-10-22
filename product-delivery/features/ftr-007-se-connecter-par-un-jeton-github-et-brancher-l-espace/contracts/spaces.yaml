@@ -1,9 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat spaces
-  version: 0.1.0
-  description: |
-    Contrat `spaces` de ftr-007 (req-042) : les espaces que le compte connecté peut ouvrir. Sur le poste, un espace est un trigramme déclaré dans la configuration avec son vault et la liste des logins GitHub autorisés ; seul le trigramme démo en a une (prd#d41, adr-064). Connexion éteinte, cette liste répond 404 `login-disabled` et les autres routes servent l'espace déclaré (adr-072). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
 paths:
   /api/v1/spaces:
     get:

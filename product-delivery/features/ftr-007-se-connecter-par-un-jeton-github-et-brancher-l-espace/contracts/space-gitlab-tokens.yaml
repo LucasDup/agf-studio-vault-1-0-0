@@ -1,10 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat space-gitlab-tokens
-  version: 0.1.0
-  description: |
-    Contrat `space-gitlab-tokens` de ftr-007 (req-043, req-045) : les deux jetons GitLab d'un espace, le jeton du vault (lecture et écriture sur le repository du vault) et le jeton du code (portées de lecture seule). Les valeurs entrent, ne ressortent jamais (req-032) et sont chiffrées au repos avec la version de leur clé (req-033). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Connexion désactivée : 404 `login-disabled` (req-058#ac12, adr-072). Chiffrement au repos selon adr-052 ; l'écran est sc-013.
 paths:
   /api/v1/spaces/{trigramme}/gitlab-tokens:
     parameters:
