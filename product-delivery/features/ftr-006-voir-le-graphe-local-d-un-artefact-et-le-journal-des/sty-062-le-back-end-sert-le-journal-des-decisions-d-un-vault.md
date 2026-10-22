@@ -2,7 +2,7 @@
 id: sty-062
 type: story
 title: "Le back end sert le journal des décisions d'un vault"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-026]
 depends_on: [sty-059]
