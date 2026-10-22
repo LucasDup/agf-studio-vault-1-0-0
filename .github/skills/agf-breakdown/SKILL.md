@@ -94,7 +94,7 @@ The acceptance verdict reviews this decision.
 
 On approval, invoke the `agf-ticket` skill once per ticket, in build order, telling it:
 - the feature, so the ticket is written in its folder, and the ticket type;
-- its title, description, the criteria it cites (`req-<nnn>#ac<n>`), story-only criteria and its verification, as agreed;
+- its title, description, the criteria it cites (`req-<nnn>#ac<n> « <titre du critère> »`), story-only criteria and its verification, as agreed;
 - for a story, its `role` (`builder`, or `devops` when the slice is infrastructure: CI scripts, images, runner or stack set-up) and its `repositories` (the declared, non-readonly repositories of `config.toml` that the slice changes, never the acceptance repository (`-acceptance`, D106), `[]` when it touches no code repository), settled at step 4 with the rest of the cut;
 - its `depends_on`, using the IDs of tickets already written: write prerequisites before the tickets that wait on them;
 - to leave a story `draft` once its checklist passes (a story becomes `ready` only once the feature is `ready`, which the Accept intent of `agf-feature` does), to set a spike or a bug `ready` once its checklist passes, and to leave in `draft` a ticket that holds a blocking question or cites a requirement whose `provenance.verified` is false;
@@ -158,6 +158,15 @@ With nothing piped the script refuses at once (exit 2); a here-document is alway
 6. Step 5: invoke `agf-ticket` once per ticket in build order, prerequisites first, giving each story its `role` and `repositories` (never the acceptance repository; inferred from the feature's scope, the code and the declared repositories, a guess tagged `[hypothèse]`, and an open question on the story when a slice's repository cannot be inferred), with the instruction to leave a story `draft` (Accept sets it `ready`) and to set a spike or a bug `ready` once its checklist passes (a ticket citing an unverified requirement stays `draft`) and not to ask the feedback question; record the cut as one decision with `entries.py decision ftr-<nnn> --input '{"text": "…", "reason": "…", "by": "exécution headless"}'`; then fill the `Story` column of « Évolutions de contrat » through `agf-feature` with the ids written, then `check.py --paths <files written>`.
 7. Step 6: the coverage check `transition.py set <ftr-nnn> ready --check-only`, ignoring `feature-not-accepted`; for each uncovered criterion cut or cite a story through `agf-ticket` and run it again; a gap that cannot be closed is recorded as a decision with its reason.
 8. Step 7: the promotion audit, the `captured` event, `tickets.py status --feature <ftr-nnn>` for the result, and the outcome event `logs.py event --input '<json>'`; skip the end-of-workflow feedback question.
+
+9. Independent reader, for a feature of more than three tickets (`./references/validate.md`, step 2): add `independent reader pending: <ftr-nnn>` to `assumptions` and do not run the set check a second time yourself; the caller launches the second run below.
+
+**Independent reader run** (result intent `validate`, when the request asks to validate the breakdown of a feature, per `{project-root}/agf-method/headless.md`, « A run that checks another run's files »):
+
+1. Open no session log and read nothing the first run left but its files: the feature (`links.py resolve <ftr-nnn>`), its requirements (`links.py requirements --feature <ftr-nnn>`), the tickets of its folder and `./references/tree-rules.md`.
+2. Run the dimensions of `./references/validate.md` on those files, then `tickets.py status --feature <ftr-nnn>` and `check.py` on the ticket files; write no ticket and change no file but the verdict.
+3. Give the compact summary in the format of `{project-root}/agf-method/findings.md` in `assumptions` (one entry per finding of gravité `critique` or `élevée`, the rest counted), and record the overall verdict with `entries.py decision ftr-<nnn> --input '<json>'`, `"by": "exécution headless"`.
+4. Stop as `blocked`, writing nothing, when the feature holds no ticket or is neither `validated` nor `ready` (the stop rule below, on a `validated` feature, does not apply to this run).
 
 **Stop as `blocked`** when the request names no feature, or the feature is not `validated`: a feature that is not `validated` is cut into nothing, so write nothing and give the feature and its status as the `reason`.
 

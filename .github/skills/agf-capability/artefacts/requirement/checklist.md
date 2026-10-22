@@ -48,4 +48,4 @@ The owner's principles (analyst: precision) add to this list at creation and val
 - [ ] **active, with `replaces`.** The replaced requirement is `retired` in the same change.
 - [ ] **active, unverified.** If `provenance.verified` is false, the requirement is flagged as unverified in what is shown to the user.
 - [ ] **retired.** One of: replaced by an `active` requirement that names it in `replaces`; every feature in `features` is `dropped`; or a `done` feature removed the behaviour. The file is kept.
-- [ ] **Status change.** The change follows `proposed → active | retired` or `active → retired`; `retired` is terminal; nothing is deleted.
+- [ ] **Status change.** The change follows `proposed → active | retired`, `active → proposed` (no `done` ticket cites it) or `active → retired`; `retired` is terminal; nothing is deleted.

@@ -13,7 +13,7 @@ Gates say what each status requires.
 - [ ] `status` is one of `draft`, `validated`, `ready`, `in-progress`, `done`, `dropped`, and a change follows an allowed transition.
 - [ ] Every ID in `kpis` and `depends_on` resolves to an existing artefact of the right type.
 - [ ] No list of requirements, stories or reverse links is stored in the file.
-- [ ] Sections are present in this order: Pourquoi, Résultat attendu, Périmètre, Évolutions de contrat, Terminé quand, then Hypothèses and Questions ouvertes when not empty, then Décisions.
+- [ ] Sections are present in this order: Pourquoi, Résultat attendu, Périmètre, Évolutions de contrat, Terminé quand, then Hypothèses when not empty, then Décisions and Questions ouvertes (created by `entries.py`, in that order).
 - [ ] « Évolutions de contrat » is « Aucune. » or a table whose every row has a contract named in the architecture's `## Contrats`, a file in `contracts/` and a nature `compatible` or `cassant`, and every file of `contracts/` has a row.
 - [ ] No leftover placeholder or guidance comment.
 - [ ] No section for delivery plan, shipping, measurement or evaluation.

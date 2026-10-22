@@ -12,7 +12,7 @@ The UX designer's principles add to this list.
 - [ ] « Marque et style » opens with a « Socle » line; a company design system there is pinned as `ck:<id>` with its version.
 - [ ] Token tables have the template's columns; every token name is unique across the file, kebab-case with its group prefix for a product token, or the system's own name for an inherited one.
 - [ ] Every row of « Composants » has an ID (`cp<n>`), numbered in order; none is renumbered once cited.
-- [ ] Every token has a value or « héritée »; every colour value is a hex value or a light/dark pair.
+- [ ] Every token has a value or « héritée »; every colour value is a hex value or a light/dark pair. An inherited token is listed by name with « héritée » and no value, whatever the system's value is.
 - [ ] Every token cited in the design or in `EXPERIENCE.md` is defined in a token table here.
 - [ ] Decisions and questions follow the entry format of `conventions.md` (`design#d<n>`, `design#q<n>`); no person is named.
 - [ ] No template comment, no unresolved placeholder (`<…>`).
@@ -21,8 +21,9 @@ The UX designer's principles add to this list.
 ## Content (judgment: strong, adequate, thin or broken, with findings only where they add information)
 
 - [ ] **Inherit, then differ.** The interface system is named and the design records only what the product changes or adds; nothing restates the system's defaults.
-- [ ] **Company standard followed.** When the company knowledge names a mandatory design system, the product uses it, or a decision names the exception and why, with an « À revoir le » date; the standard was read through `agf-company-knowledge`, not recalled.
-- [ ] **Meaning held.** Each brand colour has one meaning, and « Jamais pour » stops it being used for another.
+- [ ] **Company standard followed.** When the company knowledge names a mandatory design system, the product uses it, or an `exception` adr of the architecture, listed in its « Standards hérités », names the deviation and why, and the design cites it; the standard was read through `agf-company-knowledge`, not recalled, and a pin is verified with `company_knowledge.py get <id> --pin <version> --no-text`.
+- [ ] **Brownfield names kept.** A token that exists in the code keeps its name (`md-sys-color-primary`); the group prefixes apply only to a token the product creates.
+- [ ] **Meaning held.** Each brand colour has one meaning, and « Jamais pour » stops it being used for another; when the sources do not say, the cell reads « non précisé par les sources », never an invented `[hypothèse]`.
 - [ ] **Contrast stated.** Every colour pair that carries text has a target ratio.
 - [ ] **Component coverage.** Every component the experience names has a visual spec here, or is listed as taken from the system unchanged; names are identical in both documents.
 - [ ] **Look only.** No behaviour, state logic, wording rule or flow: those belong to the experience and the journeys.

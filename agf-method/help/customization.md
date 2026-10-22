@@ -27,6 +27,17 @@ Demander au Supervisor (`CUS`, skill customize) : « ajoute un principe au PM »
 Il trouve le réglage, montre l'avant et l'après en français, attend un accord, écrit dans `custom/`, puis fait vérifier le fichier.
 Un fichier invalide est mis de côté en entier et le Supervisor aide à le corriger (« corrige notre fichier custom »).
 
+## Travailler avec un seul agent
+
+Une équipe qui veut parler à un seul agent garde le Supervisor et lui ajoute les entrées de menu des autres agents, dans `custom/agf-super-agent.toml` : une entrée par skill, avec un code que le menu du Supervisor n'a pas encore (`PRD`, `REQ`, `TKT`…, les mêmes que ceux du rôle).
+Un principe ajouté peut dire que le Supervisor est l'agent unique de l'équipe.
+Ce qui change :
+
+- Le Supervisor lance ces skills avec sa propre voix : le skill écrit l'artefact et en reste le seul auteur, le Supervisor n'en écrit toujours aucun lui-même.
+- L'orientation ne change pas : une demande qui relève d'un type d'artefact va au skill de ce type, et la prochaine étape suggérée est toujours une seule.
+- Les agents de rôle restent générés comme avant, et l'équipe qui les veut les garde ; elle choisit celui qu'elle ouvre dans le sélecteur.
+- Les principes livrés du Supervisor restent en place, y compris le point sur la version de la méthode à l'ouverture de chaque session : un fichier de `custom/` ajoute, il ne retire rien.
+
 ## Ajouter ses propres skills et agents
 
 L'équipe dépose ses skills dans `.github/skills/` et ses agents dans `.github/agents/`, à la racine du vault : le système les trouve en parcourant ces dossiers.

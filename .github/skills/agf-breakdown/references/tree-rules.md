@@ -30,7 +30,7 @@ A draft set passes when:
 1. Its first ticket is the tracer bullet, with no prerequisite other than a spike that gates it, the set-up story of its repository, a contract story (« appliquer l'évolution du contrat ») or a named enabler story; these come ahead of the tracer bullet and the tracer bullet may depend on them.
    An enabler story is a delivery-only story that names what the tracer bullet cannot run without (a start-up script, a CI service) and says so in its description; it cites no criterion and counts apart from the cap of eight behaviour stories.
 2. Every ticket is one slice that a single session can finish; a ticket with more than about eight criteria is split.
-3. Every acceptance criterion of the feature's functional requirements, and every non-functional requirement naming the feature, is cited by at least one ticket, as `req-<nnn>#ac<n>`.
+3. Every acceptance criterion of the feature's functional requirements, and every non-functional requirement naming the feature, is cited by at least one ticket, as `req-<nnn>#ac<n> « <titre du critère> »`.
 4. No criterion is copied: each is cited once and written in its requirement.
 5. Every `depends_on` names a ticket of the set or of the backlog, with no cycle, and each dependency is real (the later ticket cannot start without the earlier result).
 6. Tickets that can run in parallel do not depend on each other and do not touch the same area.

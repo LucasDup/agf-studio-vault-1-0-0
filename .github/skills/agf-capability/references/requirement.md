@@ -38,6 +38,7 @@ Before writing the criteria, walk the grid of the company test team's `testing-a
 
 - One French Gherkin scenario per criterion, with only the keywords `Étant donné`, `Quand`, `Alors`, `Et`, `Mais`, under a heading `### ac<n> · <cas>`.
 - Local IDs `ac1`, `ac2`… in order, never renumbered or reused; a retired criterion is struck out in place, not deleted.
+- Before striking out or rewording a criterion, run `links.py citations req-<nnn>#ac<n>`: it lists every artefact and `contracts/` file that cites it; tell the owner of each one, or rewrite the citation, in the same change.
 - A retired criterion keeps its heading and strikes only the title, then gives one sentence saying why (and the criterion that replaces it, if any), with no Gherkin:
 
   ```
@@ -52,7 +53,7 @@ Before writing the criteria, walk the grid of the company test team's `testing-a
 - When the behaviour has them, give a criterion to an authorised and an unauthorised role, an allowed and a forbidden state transition, a repetition, a concurrent action or a resumption, and a rejection that leaves no side effect; do not force one criterion of each kind: each criterion answers a rule or a risk.
 - No security, GDPR or performance criterion unless a source gives a behaviour or a threshold.
 - The Gherkin uses fictitious, minimal data, never real personal data or secrets.
-- Stories, spikes and bugs cite a criterion as `req-<nnn>#ac<n>` and never copy it; a check specific to one story (migration, feature flag) stays in the story.
+- Stories, spikes and bugs cite a criterion as `req-<nnn>#ac<n> « <titre du critère> »` and never copy it; a check specific to one story (migration, feature flag) stays in the story.
 
 ## Non-functional requirement
 
@@ -78,7 +79,8 @@ Before writing the criteria, walk the grid of the company test team's `testing-a
 | `active` | every acceptance criterion is cited by a `done` ticket (computed by script), or `provenance` is set (written straight as `active`), or a product-wide `cap-nfr` requirement once merged |
 | `retired` | replaced by an `active` requirement that names it in `replaces`, or all its features `dropped`, or behaviour removed by a `done` feature |
 
-- Transitions: `proposed` to `active` or `retired`, `active` to `retired`; `retired` is terminal and the file is never deleted.
+- Transitions: `proposed` to `active` or `retired`, `active` to `proposed` or `retired`; `retired` is terminal and the file is never deleted.
+- An `active` requirement goes back to `proposed` (a `cap-nfr` requirement that becomes a target again while no story proves it) only while no `done` ticket cites it; `transition.py` refuses otherwise and names the ticket, and no status is added.
 - When a requirement that replaces another becomes `active`, the replaced one becomes `retired` in the same change.
 - Follow-ups (`follow_ups` of `transition.py`) are applied only when the calling skill asks.
 - An `active` requirement is corrected in place only when no criterion's verdict changes, and the correction is recorded as a decision; otherwise a new requirement `replaces` it.

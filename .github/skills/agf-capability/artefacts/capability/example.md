@@ -37,16 +37,16 @@ without_journey: null
 
 - Un client ne reçoit pas de relance pour une facture contestée (source : pratique commerciale confirmée par les clients à l'origine de `opp-003`).
 
-## Questions ouvertes
-
-- **q1** · 2026-09-14 · open · Faut-il relancer les clients particuliers, ou seulement les clients professionnels ?
-  - Posée par : analyste
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-09-14 · Les relances sont une capability distincte de la facturation.
   - Raison : le rythme d'évolution et les KPI diffèrent (`kpi-003` ne concerne que les relances), et la facturation reste lisible sans elles.
   - Alternatives écartées : un sous-ensemble de `cap-facturation`, écarté car la frontière avec le recouvrement serait devenue floue.
   - Décidé par : analyste, avec le responsable produit
+
+## Questions ouvertes
+
+- **q1** · 2026-09-14 · open · Faut-il relancer les clients particuliers, ou seulement les clients professionnels ?
+  - Posée par : analyste
+  - Responsable : responsable produit
+  - Bloquante : non

@@ -3,7 +3,8 @@ id: ftr-002
 type: feature
 title: Relances automatiques des factures impayées
 status: validated
-template_version: 5
+template_version: 6
+slice: null
 kpis: [kpi-001, kpi-003]
 depends_on: []
 ---
@@ -61,13 +62,6 @@ Le gestionnaire n'a plus à relancer lui-même : un rappel part seul après l'é
 
 - Les clients destinataires ont une adresse e-mail valide sur la facture, puisque sa saisie est déjà obligatoire [hypothèse].
 
-## Questions ouvertes
-
-- **q1** · 2026-09-22 · open · Faut-il mettre le gestionnaire en copie ?
-  - Posée par : analyste
-  - Responsable : responsable produit
-  - Bloquante : non
-
 ## Décisions
 
 - **d1** · 2026-09-22 · Un seul rappel, 7 jours après l'échéance, pour cette feature.
@@ -85,3 +79,14 @@ Le gestionnaire n'a plus à relancer lui-même : un rappel part seul après l'é
   - Raison : valider d'abord le risque technique le plus incertain.
   - Alternatives écartées : commencer par l'écran d'historique (aucune valeur sans l'envoi).
   - Décidé par : analyste
+- **d5** · 2026-10-08 · Aucune relance n'est envoyée pour une facture dont la désactivation a été demandée, quelle que soit la feature qui relance : la règle est reprise dans un nouvel adr (adr-005), qui ne remplace aucun adr (supersedes: null) et cite ftr-002.
+  - Raison : une décision à l'échelle du produit, absente de l'architecture, s'y reporte avant que la feature soit `done`, et un adr accepté ne se modifie pas.
+  - Alternatives écartées : la garder dans cette feature (les autres features ne la verraient pas).
+  - Décidé par : responsable produit, avec l'architecte
+
+## Questions ouvertes
+
+- **q1** · 2026-09-22 · open · Faut-il mettre le gestionnaire en copie ?
+  - Posée par : analyste
+  - Responsable : responsable produit
+  - Bloquante : non

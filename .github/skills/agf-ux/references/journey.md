@@ -16,12 +16,13 @@ Everything written into the artefact is French.
 - One action per step, numbered `s1`, `s2`… in order; an ID cited elsewhere (`jrn-004#s3`) never changes: a new step takes the next free number, nothing is renumbered.
 - « Action de l'utilisateur » is from the user's side; « Résultat visible » is what the user observes, not what the system does inside and not a described screen.
 - A step the system performs alone says « aucune, le système agit ».
+- The « Origine » column gives each step its origin tag and, when it is not obvious, its source in a few words; a step with no source is `[hypothèse]`.
 - The climax is the step where the protagonist gets the value of the journey: bold in the table, and « Moment clé » says in one or two sentences why it matters to them.
 
 ## Link the journey and each step
 
 - `capabilities` lists the capabilities the journey goes through (at least one).
-- The « Requirements » column lists what the step relies on: a requirement (`req-014`, or `req-014#ac2` for one acceptance criterion) or a capability (`cap-relances`) when no requirement is written yet.
+- The « Requirements » column lists what the step relies on: a requirement (`req-014`, or `req-014#ac2 « Envoyée »` for one acceptance criterion, with its title as it is when the step is written) or a capability (`cap-relances`) when no requirement is written yet.
 - A requirement is cited, never copied.
 - A step outside the product writes « hors produit » instead of a requirement.
 - A step with neither requirement nor capability is a finding: tell the user, keep the journey `draft` and write no requirement here.

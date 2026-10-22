@@ -3,7 +3,7 @@ id: sc-002
 type: screen
 title: "Détail de facture"
 status: active
-template_version: 1
+template_version: 2
 journeys: [jrn-001]
 prototype: null
 ---

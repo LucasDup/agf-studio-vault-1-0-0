@@ -168,6 +168,6 @@ Stop as `blocked` (nothing written, the reason says which) when the ID is not fo
 
 **Where a user would be asked**: what remains unsettled when writing (offer no default: take the default the skill would offer and tag it `[hypothèse]`); the type when it is unclear (this ends `blocked`, see above); a missing requirement for a bug (record an open question, do not create the requirement here).
 
-**Manual gates**: `transition.py set` returning `to_confirm` lines stops the status change: copy them verbatim into `manual_gates`, leave the ticket where it is and end `partial`; the `ready` change of a spike or a bug that `agf-breakdown` asks for is passed to this rule too.
+**Manual gates**: `transition.py set` returning `to_confirm` lines stops the status change: copy them as `{"stories": ["<the ticket's own sty- id>"], "line": "<the line, verbatim>"}` objects into `manual_gates`, leave the ticket where it is and end `partial`; the `ready` change of a spike or a bug that `agf-breakdown` asks for is passed to this rule too.
 
 **Credit**: except in the reword above, write `"by": "exécution headless"` in every `entries.py` input (`entries.py decision <artefact> --input '{"text": "…", "reason": "…", "by": "exécution headless"}'`, `entries.py question <artefact> --input '{"text": "…", "by": "exécution headless", "owner": "…"}'`).

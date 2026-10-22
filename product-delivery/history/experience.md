@@ -5,134 +5,136 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Décisions
 
-Origine : experience · replaced
+Origine : experience · replaced · - · - · r1
 - **d1** · 2026-10-20 · L'experience est réécrite pour agf-studio le 2026-10-20 : elle décrit une application de lecture d'un vault agf-method (dix écrans dont la discussion, plus tard), à la place des écrans, des états et de l'accessibilité de BMAD-IHM. Décision de la demande de réécriture, [déclaré].
   - Raison : Cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20, inbox/cadrage-agf-studio-2026-10-20.md), réorientation prd#d2, et exception au design system de l'entreprise design#d1. Ce qu'on abandonne : les écrans par rôle, la validation, l'export forensique, les demandes de modification et l'onboarding. Les lignes sc-001 à sc-017, st1 à st42 et les identifiants de test de l'ancienne direction ne sont pas repris ; la numérotation sc-001…, st1… recommence pour les écrans d'agf-studio, qu'aucun ticket ne cite encore.
   - Décidé par : exécution headless
+  - Remplacée par : experience#d14
 
-Origine : experience · replaced
+Origine : experience · replaced · - · - · r1
 - **d4** · 2026-10-20 · sc-010 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; « Inviter un membre », `sc-015#st1` et la progression suivent prd#d34, prd#d32 et cap-administration#d6 ; les écrans sc-011 à sc-013, sc-016 pour plusieurs membres et les graphes sont de la tranche partagée.
   - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-055.
   - Décidé par : product owner d'agf-studio
+  - Remplacée par : experience#d16
 
 ## Questions ouvertes
 
-Origine : experience · corrected
+Origine : experience · corrected · - · - · r1
 - **q7** · 2026-10-20 · open · Le guide du rôle contient des consignes qui ne correspondent plus aux écrans ni au PRD : il demande à l'Admin d'utiliser « Ajouter un projet » (le bouton s'appelle « Onboarder un nouveau projet »), dit qu'une demande de modification « génère automatiquement une PR Git » (le produit n'écrit rien dans le dépôt, q4 du PRD), renvoie à une section « Changements appliqués sur ce projet » (le cockpit affiche « Changements appliqués » avec un texte provisoire) et à des ordres de dashboard à vérifier (bmad-ihm:frontend/src/app/shared/components/role-guide-panel/role-guide-panel.component.ts). Qui met à jour ce contenu et d'après quelle source ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
 
-Origine : experience · corrected
+Origine : experience · corrected · - · - · r1
 - **q11** · 2026-10-20 · open · Plusieurs libellés de l'interface s'écartent du product glossary ou de la spécification UX : « Administrateur » (pastille de rôle) pour Admin, « Ségrégation des Devoirs » pour séparation des tâches, « four-eyes » pour validation à quatre yeux, « Change proposal » et « Changements en cours » pour demande de modification, et des boutons « OK », « Confirmer » et « Soumettre » que la spécification proscrit au profit de l'action précise. Le message de succès de l'approbation n'a pas non plus la forme de la spécification (« entrée tracée journal » au lieu de « dans le journal »). Quels libellés l'équipe veut-elle retenir ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
 
-Origine : experience · corrected
+Origine : experience · corrected · - · - · r1
 - **q10** · 2026-10-20 · open · Les identifiants de test de ce document sont à ajouter dans le code : une seule balise data-testid existe aujourd'hui, export-forensic-button, sur le bouton d'export de la liste des artefacts (bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html), et son nom ne suit pas la forme <écran>-<élément>. Garde-t-on ce nom tel quel, puisqu'un test peut déjà le cibler, et qui ajoute les autres au fil des tickets ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q1** · 2026-10-20 · dropped · L'écran « À propos » (route /about, qui détaille la résidence des données, la conformité et la mention juridique des approbations) n'est atteint par aucun lien de l'interface ni par aucune journey : comment l'utilisateur y accède-t-il, et à qui s'adresse-t-il ? Rien dans les templates ne pointe vers cette route (bmad-ihm:frontend/src/app/app.routes.ts, bmad-ihm:frontend/src/app/app.component.html).
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : L'écran « À propos » (résidence des données, conformité, mention juridique des approbations) appartient à la chaîne de preuve de BMAD-IHM, hors périmètre d'agf-studio (prd#d2) ; l'experience ne le reprend pas.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q2** · 2026-10-20 · dropped · Quelles journeys passent par les écrans Mes projets (Lecteur), Détail d'un projet en administration (rotation des credentials Git), Journal système et Guide du rôle ? Aucune journey ne les atteint aujourd'hui : faut-il écrire une journey pour le Lecteur et pour l'exploitation par l'Admin, ou ces écrans sont-ils des surfaces d'appui ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Les écrans Mes projets, Détail d'un projet en administration, Journal système et Guide du rôle sont ceux des rôles de l'ancienne direction ; ils ne font plus partie d'agf-studio (prd#d2) et les journeys jrn-001 à jrn-006 sont retired. Les quatre journeys d'agf-studio (jrn-007 à jrn-010) atteignent les écrans sc-001 à sc-009.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q3** · 2026-10-20 · dropped · L'équipe confirme-t-elle WCAG 2.1 niveau AA et RGAA 4 comme niveau d'accessibilité visé ? Seule la spécification UX (2026-05-10) le pose ; les contraintes d'entreprise ne disent rien de l'accessibilité (non documenté) et aucun audit par un tiers n'a eu lieu. Une fois confirmé, ce niveau est à enregistrer comme décision.
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Question reprise par cap-nfr#q4, qui demande la norme d'accessibilité d'agf-studio au product owner ; le niveau WCAG 2.1 AA et RGAA 4 venait de la spécification UX de BMAD-IHM, qui n'est plus la source de l'experience.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q4** · 2026-10-20 · dropped · Les raccourcis clavier (? pour la liste, g puis d, g puis l, j et k, c pour commenter) et les liens d'évitement (« Aller au contenu principal », « Aller à l'audit trail ») prévus par la spécification UX sont absents du code (aucun gestionnaire de touche global ni lien d'évitement dans bmad-ihm:frontend/src/app). Restent-ils voulus pour le produit ? Le constat 10 de l'audit préliminaire du 2026-09-07 signale aussi l'absence de lien d'évitement.
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Les raccourcis clavier et les liens d'évitement venaient de la spécification UX de BMAD-IHM ; aucune source d'agf-studio ne les demande. Si le product owner les veut, une nouvelle question les posera.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q5** · 2026-10-20 · dropped · Que voit l'utilisateur quand sa session approche de l'expiration ? La spécification UX prévoit une alerte 5 minutes avant, avec une option « Prolonger » ; le code renvoie simplement à la connexion sur une réponse 401 (bmad-ihm:frontend/src/app/core/auth/auth.interceptor.ts). Une saisie en cours (commentaire, motif) est-elle perdue dans ce cas ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : L'expiration de session suppose une connexion par l'annuaire de l'entreprise, que l'ancienne direction exigeait ; agf-studio ne sait pas encore s'il exige une connexion (cap-acces#q4).
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q6** · 2026-10-20 · dropped · Le mode dégradé (Ping Identity indisponible) doit-il désactiver les actions qui modifient (Approuver, Rejeter, Commenter, Exporter, Onboarder, Demander modification) ? Le bandeau annonce « mode lecture seule actif » et une directive existe pour désactiver ces boutons (bmad-ihm:frontend/src/app/shared/a11y/disable-in-degraded-mode.directive.ts), mais aucun template ne l'emploie : les boutons restent actifs. Ce comportement est à confirmer, puis à décrire par un requirement de cap-acces.
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Le mode dégradé concernait l'indisponibilité de l'annuaire et la désactivation des actions de validation, de rejet et d'export, qui n'existent plus dans agf-studio, vue en lecture (prd#d2).
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r2
 - **q7** · 2026-10-20 · dropped · Le guide du rôle contient des consignes qui ne correspondent plus aux écrans ni au PRD : il demande à l'Admin d'utiliser « Ajouter un projet » (le bouton s'appelle « Onboarder un nouveau projet »), dit qu'une demande de modification « génère automatiquement une PR Git » (le produit n'écrit rien dans le dépôt, q4 du PRD) et renvoie à une section « Changements appliqués sur ce projet » (le cockpit affiche « Changements appliqués » avec un texte provisoire) (bmad-ihm:frontend/src/app/shared/components/role-guide-panel/role-guide-panel.component.ts). Qui met à jour ce contenu et d'après quelle source ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Le guide du rôle est un écran de l'ancienne direction, lié aux quatre rôles applicatifs retirés (cap-acces, d1) ; l'experience ne le reprend pas.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q8** · 2026-10-20 · dropped · La table des matières à gauche de l'artefact et la disposition en trois zones prévues par la spécification UX (table des matières, contenu, historique) sont-elles toujours voulues ? Le code n'a que deux zones, contenu et historique, et la cible de la table des matières (tiroir sous 1366 px) n'existe pas (bmad-ihm:frontend/src/app/shared/components/app-shell/app-shell.component.html).
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : La table des matières et la disposition en trois zones venaient de la spécification UX de BMAD-IHM et du shell de l'artefact du code hérité ; la page d'un artefact d'agf-studio se compose de sc-004 et de son panneau latéral sc-005, sans table des matières demandée par une source.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q9** · 2026-10-20 · dropped · Le bloc « Changements appliqués » du Cockpit forensique affiche « Aucun changement à afficher pour le moment (Epic 5) » : ce texte provisoire, qui cite un epic du suivi de livraison, est visible de l'Auditeur alors que le suivi de livraison marque l'epic terminé (bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.html). Le bloc doit-il lister les demandes de modification terminées, comme la spécification UX le prévoit, ou être retiré ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Le bloc « Changements appliqués » du Cockpit forensique appartient à l'écran de l'auditeur et aux demandes de modification, retirés d'agf-studio (prd#d2).
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r2
 - **q10** · 2026-10-20 · dropped · Les identifiants de test de ce document sont à ajouter dans le code : une seule balise data-testid existe aujourd'hui, export-forensic-button, sur le bouton d'export de la liste des artefacts (bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html), et son nom ne suit pas la forme écran puis élément. Garde-t-on ce nom tel quel, puisqu'un test peut déjà le cibler, et qui ajoute les autres au fil des tickets ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : La seule balise data-testid du code hérité, export-forensic-button, est celle de l'export forensique, retiré d'agf-studio ; les identifiants de test d'agf-studio sont écrits dans le tableau « Identifiants de test » pour ses écrans sc-001 à sc-009.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r2
 - **q11** · 2026-10-20 · dropped · Plusieurs libellés de l'interface s'écartent du product glossary ou de la spécification UX : « Administrateur » (pastille de rôle) pour Admin, « Ségrégation des Devoirs » pour séparation des tâches, « four-eyes » pour validation à quatre yeux, « Changements en cours » et le titre anglais d'une demande de modification pour demande de modification, et des boutons « OK », « Confirmer » et « Soumettre » que la spécification proscrit au profit de l'action précise. Le message de succès de l'approbation n'a pas non plus la forme de la spécification (« entrée tracée journal » au lieu de « dans le journal »). Quels libellés l'équipe veut-elle retenir ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Les libellés en cause (Administrateur, Ségrégation des Devoirs, four-eyes, demande de modification, boutons OK et Soumettre) appartiennent à des écrans et à des termes de l'ancienne direction, retirés du product glossary (product-glossary#d1) ; les formulations d'agf-studio sont dans « Ton et formulations ».
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q12** · 2026-10-20 · dropped · Le message de petit écran n'existe que dans la page d'un artefact (shell de l'artefact) : sous 1024 px, les autres écrans (tableaux de bord, liste des artefacts, administration) s'affichent sans garde. La spécification prévoit un message bloquant pour tout le produit, avec un texte différent (« optimisé pour poste fixe (≥ 1024px) »). Où doit-il s'appliquer, et avec quel texte ?
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Le message de petit écran était celui du shell de l'artefact du code hérité (seuil de 1024 px) ; la largeur minimale d'agf-studio et son comportement en dessous sont posés par une nouvelle question.
 
-Origine : experience · dropped
+Origine : experience · dropped · - · - · r1
 - **q13** · 2026-10-20 · dropped · Quels états de chargement et d'erreur les écrans Mes projets, Cockpit forensique (indicateurs et tuiles) et Provisioning doivent-ils montrer ? Leurs templates n'en portent aucun : seul le tableau de bord du Validateur a « Chargement… » et « Erreur de chargement » (bmad-ihm:frontend/src/app/features/dashboard/reader-dashboard/reader-dashboard.component.html, bmad-ihm:frontend/src/app/features/admin/provisioning/provisioning.component.html). La liste des artefacts a aussi un filtre de statut qui démarre sur « En revue » pour tous les rôles, alors que la spécification donne « tous statuts » à l'Auditeur.
   - Posée par : exécution headless
   - Responsable : responsable produit
   - Bloquante : non
   - Raison : Les écrans Mes projets, Cockpit forensique et Provisioning, et le filtre de statut « En revue » de la liste, sont ceux de l'ancienne direction ; les états de chargement, vide et erreur d'agf-studio sont dans le tableau « États » et leurs lacunes dans une nouvelle question.
 
-Origine : experience · corrected
+Origine : experience · corrected · - · - · r1
 - **q15** · 2026-10-20 · open · Quels requirements décrivent les comportements que l'experience pose sans en avoir : l'aperçu du vault (comptes par type et par statut, sans requirement), l'écran sans vault configuré, la lecture de l'historique d'un fichier qui échoue, et le chargement ou l'échec de lecture d'un écran ? Ce sont des constats pour agf-capability ; l'experience ne les invente pas, ses états st2, st14 et st19 les marquent non décrits.
   - Posée par : exécution headless
   - Responsable : business analyst
   - Bloquante : non
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q17** · 2026-10-20 · answered · Quels statuts comptent pour « ce qui est en cours » et pour « ce qui est prévu » dans l'aperçu du vault ? Le cadrage parle de ce qui existe, de ce qui est en cours et de ce qui est prévu [déclaré] sans lier ces mots aux statuts de la méthode ; les familles de pastilles du design (cp1) sont une hypothèse de rangement, non une définition de ces trois mots.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
@@ -140,13 +142,13 @@ Origine : experience · answered
   - Réponse : experience#d2
   - Texte de la réponse : Les statuts de l'aperçu du vault sont regroupés comme dans req-030 : en cours = in-progress, exploring, ready, validated ; prévu = draft, proposed, new ; en vigueur = active, done. C'est une [hypothèse] que le product owner confirme ; les autres statuts sont comptés par statut sans groupe.
 
-Origine : experience · corrected
+Origine : experience · corrected · - · - · r1
 - **q23** · 2026-10-20 · open · Quelle alternative en texte pour les graphes local et global (liste des voisins, résumé lu par le lecteur d'écran, parcours au clavier de nœud en nœud) ? L'experience pose les listes de liens de sc-005 comme version en texte du graphe local [hypothèse] ; le graphe global, de plus de cent nœuds, n'a pas de version en texte, hors la liste des artefacts de sc-003.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q24** · 2026-10-20 · answered · Où et comment s'ouvre la discussion avec le super agent (panneau à côté de l'artefact, ouverture et fermeture, conversation gardée d'un artefact à l'autre) ? req-029 la pose à côté de l'artefact sans plus ; elle est pour plus tard et aucune journey ne l'atteint, si bien que sc-010 n'a ni état ni identifiant de test.
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -154,7 +156,7 @@ Origine : experience · answered
   - Réponse : experience#d3
   - Texte de la réponse : L'experience passe à la plateforme : sc-001 devient le choix de l'espace, sc-009 montre les seuls repositories liés avec leur rôle, sc-010 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc-011), setup guidé (sc-012), administration de l'espace (sc-013), relecture des changements (sc-014), progression (sc-015, sur l'accueil et dans la navigation), mes conversations (sc-016) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q21** · 2026-10-20 · answered · Un écran d'agf-studio a-t-il une action principale, donc un bouton principal en sun ? Le design system veut un seul bouton principal par vue et agf-studio est une vue en lecture : aucun écran décrit ici n'en porte, et les ouvertures de page passent par des lignes et des liens.
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -162,7 +164,7 @@ Origine : experience · answered
   - Réponse : experience#d3
   - Texte de la réponse : L'experience passe à la plateforme : sc-001 devient le choix de l'espace, sc-009 montre les seuls repositories liés avec leur rôle, sc-010 devient la conversation avec les agents (panneau à côté de l'artefact qui s'agrandit en page entière, plusieurs membres, n'importe quel participant peut cliquer « OK »), et six écrans s'ajoutent : connexion (sc-011), setup guidé (sc-012), administration de l'espace (sc-013), relecture des changements (sc-014), progression (sc-015, sur l'accueil et dans la navigation), mes conversations (sc-016) ; l'interdiction de modifier un artefact devient l'interdiction de l'éditer à la main.
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q25** · 2026-10-20 · answered · Quels navigateurs et quelle largeur minimale d'écran agf-studio prend-il en charge, et que voit-on en dessous ? Aucune source d'agf-studio ne le dit : « poste de travail » vient du brief de cette réécriture et de l'ancienne direction [hypothèse], et les contraintes d'entreprise ne le couvrent pas (non documenté).
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
@@ -170,7 +172,7 @@ Origine : experience · answered
   - Réponse : experience#d6
   - Texte de la réponse : agf-studio prend en charge les versions courantes de Chrome, d'Edge et de Firefox sur un poste de travail, avec une largeur d'écran minimale de 1280 px ; en dessous, la mise en page n'est pas garantie et rien ne s'adapte `[déclaré]` (product owner d'agf-studio, 2026-10-21)
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q20** · 2026-10-20 · answered · Quel format de date l'interface affiche-t-elle : JJ/MM/AAAA, que le design system donne pour les tables et les champs, ou AAAA-MM-JJ, celui des artefacts et du glossaire de la méthode ? L'experience écrit JJ/MM/AAAA dans ses exemples [hypothèse].
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -178,7 +180,7 @@ Origine : experience · answered
   - Réponse : experience#d7
   - Texte de la réponse : L'interface affiche les dates en JJ/MM/AAAA, le format que le design system donne pour les tables et les champs ; les artefacts gardent AAAA-MM-JJ dans leurs fichiers `[déclaré]` (product owner d'agf-studio, 2026-10-21)
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q16** · 2026-10-20 · answered · Comment la liste des artefacts se regroupe-t-elle (par type, par statut, ou l'un dans l'autre), dans quel ordre, et avec ou sans recherche ? Le cadrage et le brief parlent d'une liste par type et par statut, req-015 la laisse sans tri, filtre ni recherche, et le design system trie ses lignes de feuille de route du bloqué au reste ; le design system n'a pas d'arbre.
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -186,7 +188,7 @@ Origine : experience · answered
   - Réponse : experience#d9
   - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : la liste des artefacts est plate, une ligne par artefact avec son type, son titre, son ID, sa pastille de statut et le chemin de son fichier source, dans l'ordre que le back end donne, type puis titre ; elle n'est ni regroupée ni triable, et n'a pas de recherche ; elle ne se restreint à un statut que par le choix fait dans l'aperçu `[observé]` (agf-studio-front:src/app/artifacts/artifact-list.component.html ; agf-studio-front:src/app/artifacts/artifact-list.service.ts ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q26** · 2026-10-20 · answered · Un ID d'un champ de lien ouvre-t-il l'artefact visé, qu'il soit sur une ligne de la liste des liens ou dans un tag ? req-017#ac2 ne rend plus les champs de lien en tags, req-020 liste les liens sortants et req-021 les liens entrants sans dire que la ligne s'ouvre ; seul le graphe ouvre un voisin (req-022#ac2). Cette question reprend jrn-007#q1 pour l'experience [hypothèse : la ligne ne s'ouvre pas].
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -194,7 +196,7 @@ Origine : experience · answered
   - Réponse : experience#d10
   - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : un ID d'une ligne de lien (sc-005) et le tag de type de la page d'un artefact (sc-004) ne s'ouvrent pas, ce sont du texte sans lien ni action ; seul le titre d'une ligne de la liste (sc-003) ouvre la page de l'artefact `[observé]` (agf-studio-front:src/app/artifacts/artifact-links.component.html ; agf-studio-front:src/app/artifacts/artifact-page.component.html ; agf-studio-front:src/app/artifacts/artifact-list.component.html)
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q27** · 2026-10-20 · answered · Comment l'utilisateur choisit-il un statut dans l'aperçu du vault pour en lister les artefacts (req-030#ac2) : un clic sur le compte d'un statut, une liste de choix, ou autre ? req-030 dit qu'il choisit un statut sans le geste ; le design system n'a ni liste de choix ni filtre (design#q15), et cp15 ne fixe pas l'état du contrôle [hypothèse].
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -202,7 +204,7 @@ Origine : experience · answered
   - Réponse : experience#d11
   - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : dans l'aperçu du vault, le statut se choisit par une rangée de boutons, un par statut présent dans le vault, dans l'ordre d'apparition ; le bouton choisi est marqué comme pressé, un nouveau clic sur lui lève le choix, et la liste des artefacts du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (agf-studio-front:src/app/artifacts/vault-overview.component.html, groupe « Lister les artefacts d'un statut » ; agf-studio-front:src/app/artifacts/vault-overview.component.ts, `toggle` ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q22** · 2026-10-20 · answered · Comment nomme-t-on dans l'interface les notions de git et du vault qu'une règle d'interface écarte : le remote et la branch d'un repository lié (req-027), l'auteur d'une modification, les valeurs de statut en anglais (in-progress) ? Le brouillon du kit antérieur demande aucun mot de git ni de markdown dans l'interface [document], req-027 demande le remote et la branche, et le glossaire de la méthode garde ces mots en anglais.
   - Posée par : exécution headless
   - Responsable : UX Designer
@@ -210,7 +212,7 @@ Origine : experience · answered
   - Réponse : experience#d12
   - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc-009 n'est pas construit (`experience#q29`)
 
-Origine : experience · answered
+Origine : experience · answered · - · - · r1
 - **q28** · 2026-10-20 · answered · Combien de temps avant l'expiration d'un jeton GitLab l'espace prévient-il ses membres, et où (navigation, administration de l'espace, les deux) ? adr-052 demande l'alerte sans en fixer le délai.
   - Posée par : UX Designer
   - Responsable : product owner d'agf-studio

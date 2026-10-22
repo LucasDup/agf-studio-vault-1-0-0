@@ -11,6 +11,7 @@ Les templates sont verrouillés : un artefact garde la même structure d'un prod
 | opportunity : une demande ou un irritant du métier | `opp-<nnn>` | PM | `new`, `exploring`, `promoted`, `parked`, `dropped` | `product-knowledge/opportunities/` |
 | PRD : finalité, vision, utilisateurs, périmètre (document vivant) | aucun | PM | `draft`, `active` | `product-knowledge/PRD.md` |
 | KPI : un résultat mesuré, sa formule, sa cible | `kpi-<nnn>` | PM | `draft`, `not-measurable`, `active`, `retired` | `product-knowledge/kpis/` |
+| source : un document de l'inbox sur lequel s'appuie un artefact, figé avec son résumé | `src-<nnn>` | PM | `active`, `retired` | `product-knowledge/sources/` |
 | product glossary : les termes du domaine (document vivant) | aucun | PM | `active` | `product-knowledge/PRODUCT-GLOSSARY.md` |
 | capability : un ensemble cohérent de comportements du produit | `cap-<nom>` | Business Analyst | `draft`, `active`, `retired` | `product-knowledge/capabilities/cap-<nom>/capability.md` |
 | requirement : un comportement et ses critères d'acceptation | `req-<nnn>` | Business Analyst | `proposed`, `active`, `retired` | dans le dossier de sa capability |
@@ -49,7 +50,9 @@ Pas de contrat qui change : la feature écrit « Aucune. ».
 
 Une capability est un ensemble de comportements du produit (par exemple le paiement) ; un requirement est un de ces comportements.
 Le PRD ne liste pas les capabilities et les capabilities ne listent pas leurs requirements : les dossiers sont la liste.
-Les non-functional requirements de tout le produit vivent dans `cap-nfr`.
+Les non-functional requirements de tout le produit vivent dans `cap-nfr`, y compris un requirement que les sources numérotent comme fonctionnel (« FR-12 ») quand c'est une contrainte de qualité.
+Un requirement `proposed` peut citer, dans sa section facultative « Sources », où le comportement voulu est décrit, chaque source avec son étiquette d'origine.
+Le lien d'une opportunity vers une capability ou un KPI peut être suivi de `# [origine: <étiquette>]` (aucun script ne la lit encore), et le périmètre du PRD d'un produit existant sépare « Livré » et « Visé ».
 
 ## Les ID
 

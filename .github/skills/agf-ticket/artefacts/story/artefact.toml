@@ -5,7 +5,7 @@ owner = "analyst"
 skill = "agf-ticket"
 path = "product-delivery/features/ftr-<nnn>-<slug>/sty-<nnn>-<slug>.md"
 standalone_path = "product-delivery/backlog/sty-<nnn>-<slug>.md"   # a story with no feature
-template_version = 3
+template_version = 4
 statuses = ["draft", "ready", "in-progress", "blocked", "done", "dropped"]
 initial_status = "draft"
 
@@ -41,8 +41,9 @@ ready = [
   "[review] `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).",
   "[review] Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.",
   "[review] The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.",
-  "[review] Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.",
-  "[review] The checklist passes, and for a story in a feature, the feature is not `dropped`.",
+  "[review] Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`.",
+  "[script] No question is open and every reference resolves.",
+  "[review] The checklist passes.",
 ]
 in-progress = [
   "[script] The story was `ready`, and every ticket in `depends_on` is `done` or `in-progress`.",
@@ -54,7 +55,7 @@ done = [
   "[review] The story is never reshaped to a newer template once `done`.",
 ]
 dropped = [
-  "[review] A decision records why the ticket is dropped (cut from the feature, won't fix, duplicate)."
+  "[script] A decision records why the ticket is dropped (cut from the feature, won't fix, duplicate)."
 ]
 
 [artefact.gates_fr]
@@ -65,8 +66,9 @@ ready = [
   "Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place).",
   "Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe.",
   "La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code.",
-  "Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]` ; aucune question n'est ouverte ; chaque référence se résout.",
-  "La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`.",
+  "Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`.",
+  "Aucune question n'est ouverte et chaque référence se résout.",
+  "La checklist est validée.",
 ]
 in-progress = [
   "La story était `ready`, et chaque ticket de `depends_on` est `done` ou `in-progress`.",

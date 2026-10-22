@@ -4,7 +4,7 @@ trigram = "sc"
 owner = "ux-designer"
 skill = "agf-ux"
 path = "product-knowledge/experience/screens/sc-<nnn>-<slug>.md"
-template_version = 1
+template_version = 2
 statuses = ["draft", "active", "retired"]
 initial_status = "draft"
 

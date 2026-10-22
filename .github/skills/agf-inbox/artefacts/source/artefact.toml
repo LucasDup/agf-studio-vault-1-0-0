@@ -1,0 +1,30 @@
+[artefact]
+type = "source"
+trigram = "src"
+owner = "pm"
+skill = "agf-inbox"
+path = "product-knowledge/sources/src-<nnn>-<slug>.md"
+template_version = 1
+statuses = ["active", "retired"]
+initial_status = "active"
+
+[artefact.transitions]
+active = ["retired"]
+retired = []                                  # terminal: a changed file is promoted again as a new source that `replaces` this one
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "origin", "dated", "from", "sha256", "author", "replaces"]
+
+[[artefact.links]]
+field = "replaces"
+targets = ["source"]
+cardinality = "0..1"
+when = "optional; the earlier source of the same inbox file, promoted again after the file changed"
+
+[artefact.status.active]
+kind = "initial"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

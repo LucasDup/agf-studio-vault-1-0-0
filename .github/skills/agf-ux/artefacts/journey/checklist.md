@@ -10,7 +10,7 @@ Deterministic; mirrored in `artefact.toml` for the consistency script.
 - [ ] `id` matches `jrn-<nnn>` in lowercase and the file name is `jrn-<nnn>-<slug>.md`.
 - [ ] `status` is one of `draft`, `active`, `retired`, and the change follows an allowed transition.
 - [ ] `capabilities` has at least one ID and every ID resolves to a capability.
-- [ ] Sections are present in order: Protagoniste et contexte, Objectif, Étapes, Moment clé, Variantes et échecs, Questions ouvertes, Décisions (Points de friction, Questions ouvertes and Décisions may be omitted); questions and decisions follow the entry format of `conventions.md`.
+- [ ] Sections are present in order: Protagoniste et contexte, Objectif, Étapes, Moment clé, Variantes et échecs, Décisions, Questions ouvertes (Points de friction, Décisions and Questions ouvertes may be omitted); questions and decisions follow the entry format of `conventions.md`.
 - [ ] The steps table has columns Étape, Action de l'utilisateur, Résultat visible, Requirements.
 - [ ] Step IDs are `s1`, `s2`... unique, in order, and none has been renumbered since other artefacts cite them.
 - [ ] Every ID cited (requirements, capabilities, opportunities, bugs) resolves; links use IDs, never paths.

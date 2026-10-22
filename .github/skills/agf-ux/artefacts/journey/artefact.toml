@@ -4,7 +4,7 @@ trigram = "jrn"
 owner = "ux-designer"
 skill = "agf-ux"
 path = "product-knowledge/journeys/jrn-<nnn>-<slug>.md"
-template_version = 3
+template_version = 4
 statuses = ["draft", "active", "retired"]
 initial_status = "draft"
 

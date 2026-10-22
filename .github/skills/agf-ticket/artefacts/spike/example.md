@@ -3,9 +3,10 @@ id: spk-001
 type: spike
 title: "Le service d'envoi d'e-mails tient-il les relances automatiques de Factura ?"
 status: ready
-template_version: 2
+template_version: 3
 requirements: [req-014]
 depends_on: []
+role: architect
 ---
 
 # spk-001 · Le service d'envoi d'e-mails tient-il les relances automatiques de Factura ?

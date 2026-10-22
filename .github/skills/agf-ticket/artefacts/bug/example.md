@@ -3,7 +3,7 @@ id: bug-002
 type: bug
 title: "L'échéance d'une facture datée du 31 est décalée d'un mois"
 status: ready
-template_version: 2
+template_version: 3
 severity: P2
 requirements: [req-009]
 depends_on: []
@@ -53,15 +53,15 @@ Le défaut est probablement dans ce calcul d'échéance et non dans l'affichage,
 - req-009, section Échéance de la facture
 - Signalement du support, pièce jointe « capture-echeance.png »
 
+## Décisions
+
+- **d1** · 2026-10-05 · Le correctif ne modifie pas les échéances des factures déjà émises ; leur correction est un sujet à part.
+  - Raison : corriger des factures émises touche la comptabilité des clients et demande sa propre analyse.
+  - Décidé par : responsable produit
+
 ## Questions ouvertes
 
 - **q1** · 2026-10-05 · open · Faut-il lister les factures déjà émises touchées par le défaut, pour prévenir les clients concernés ?
   - Posée par : analyste
   - Responsable : responsable produit
   - Bloquante : non
-
-## Décisions
-
-- **d1** · 2026-10-05 · Le correctif ne modifie pas les échéances des factures déjà émises ; leur correction est un sujet à part.
-  - Raison : corriger des factures émises touche la comptabilité des clients et demande sa propre analyse.
-  - Décidé par : responsable produit

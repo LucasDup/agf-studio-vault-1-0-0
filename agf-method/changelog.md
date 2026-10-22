@@ -3,6 +3,70 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.9.0] - 2026-10-22
+
+The breaking changes, then brownfield and the rest.
+
+**Breaking.** The templates of the opportunity (2 to 3), the requirement (3 to 4), the feature (5 to 6), the experience (5 to 6) and the spike (2 to 3) are bumped, and an updated vault shows `template-outdated` infos until its artefacts are brought up to date. The migration `0.9.0` rewrites every `Origine` line of the history files to carry the date and role of the move and a revision counter. A new artefact type `source` (trigram `src`, folder `product-knowledge/sources/`) is written by `inbox.py promote`, and the rule `evidence-in-inbox` is an error from `validated`, `ready`, `active`, `accepted`, `in-progress` and `done` on, so an artefact that still cites an inbox file as evidence needs that file promoted.
+
+### Added
+
+- **templates**: add brownfield parts to three templates (G-150)
+- **ux**: brownfield rules in the design and journey references (G-151)
+- **transition**: script gate lines and conditional review (G-149)
+- **transition**: an active requirement may go back to proposed (G-219)
+- **headless**: manual_gates items are {stories, line} objects (G-213)
+- **opportunity**: horizon line, no cap on opportunities (G-152)
+- **skills**: small thresholds for sources, KPI, capability (G-153)
+- **spike**: optional role in the template, listed as owner (G-197)
+- **experience**: cross-screen rules section in the template (G-215)
+- **architecture**: one home for unfollowed standards, headless (G-156)
+- **contracts**: rows take several files, a repo path, a feature (G-157)
+- **inbox**: convert.py turns docx, pptx, xlsx and pdf into text (G-194)
+- **agf-capability**: a review finding updates the requirement (G-158)
+- **agf-breakdown**: the independent reader runs headlessly (G-159)
+- **source**: a promoted source is an artefact (G-193)
+- **inbox**: promote copies an inbox file into a source (G-193)
+- **check**: evidence-in-inbox and source-replaced (G-193)
+- **entries**: entries.py alone creates both sections (G-138)
+- **history**: date, role and revision of a moved entry (G-146)
+- **opportunity**: an opportunity holds open questions (G-141)
+- **links**: citations lists who cites a criterion (G-169)
+- **check**: warn when a cited criterion's text changed (G-169)
+- **requirement**: an optional slice scopes the coverage rule (G-202)
+- **transition**: an opportunity's disposition is written by set (G-172)
+- **check**: warn on a parked or dropped opportunity with no disposition
+
+### Fixed
+
+- **convert**: four light libraries instead of markitdown (G-194)
+- **example**: the carried-over decision goes to a new adr (G-181)
+- **check**: a folder or a placeholder is no inbox citation (G-193)
+- **source**: a kind and a label on each status (G-193, G-145)
+- **links**: citations scans the vault once (G-169)
+
+### Changed
+
+- **skills**: manual_gates items are objects in each skill (G-213)
+- **inbox**: agf-inbox reads the converted text of a binary (G-194)
+- **agents**: document the single-agent customisation (G-184)
+- **catalogues**: one parity test set for brain and pick_methods (G-183)
+- **feature**: add a carried-over decision to the example (G-181)
+- **catalogues**: one argument shape for the parity test (G-183)
+- **skills**: promote a source before citing it (G-193)
+- **source**: count the source in the type list (G-193)
+- **skills**: bring a source up to its template (G-193)
+- **source**: pin the inbox no-rewrite and the warning statuses (G-193)
+- **agf-inbox**: the skill writes digests and sources (G-193)
+- **source**: incoming carries its version key (G-193, G-143)
+- **skills**: split a feature, name the slices in the PRD (G-202)
+- **skills**: skills that cite a criterion write its title (G-169)
+- **criteria**: pin own-file, no-gain and case choices (G-169, G-202)
+- **agf-feature**: a split requirement has one slice; null gain unknown
+- **opportunity**: the script writes Disposition, the skill says so
+- the src trigram and where the contracts live (G-193, G-169)
+- **delivery**: the 0.9.0 backlog is done
+
 ## [0.8.6] - 2026-10-22
 
 Install, update and the second round of checks.

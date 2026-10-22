@@ -10,9 +10,9 @@ Deterministic, mirrored in `artefact.toml` for the consistency script.
 - [ ] Frontmatter starts with `id`, `type`, `title`, `status`, `template_version`, in this order, then `capabilities` and `kpis`.
 - [ ] `id` matches `opp-<nnn>`, the file is named `opp-<nnn>-<slug>.md` in `product-knowledge/opportunities/`, and `type` is `opportunity`.
 - [ ] `status` is one of `new`, `exploring`, `parked`, `dropped` (`promoted` is computed, never stored), and the last change followed an allowed transition.
-- [ ] `template_version` is `2`.
+- [ ] `template_version` is `3`.
 - [ ] Every ID in `capabilities` resolves to a capability folder and every ID in `kpis` resolves to a KPI file.
-- [ ] The sections `Besoin` and `Demandes` are present, and `Demandes` has at least one entry; `Décisions` comes last and may be omitted, its entries follow the format of `conventions.md`.
+- [ ] The sections `Besoin` and `Demandes` are present, and `Demandes` has at least one entry; `Décisions` and `Questions ouvertes` come last, in that order, and may be omitted, their entries follow the format of `conventions.md`.
 - [ ] Every request entry has a date, a role, an organisation and an excerpt.
 - [ ] A deadline, when present, has a date, a consequence and an origin tag; no request stores « urgent » or a priority.
 - [ ] No unresolved placeholder (`<...>`) and no leftover template comment.

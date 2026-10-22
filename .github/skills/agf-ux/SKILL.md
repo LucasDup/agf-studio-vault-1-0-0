@@ -177,7 +177,7 @@ Fix the wording of a draft question or decision with `entries.py correct <id>#<q
 
 **Where a user would be asked**: the brain dump, the stakes calibration and the working mode (always the fast path; infer from the sources); a concern the sources leave silent (record an open question, never an invented section); a protagonist detail no source supports (leave it out and record an open question).
 
-**Manual gates**: a journey, a screen, the design and the experience are born `draft`; becoming `active` is a gate: run `transition.py set <id> active --check-only` (`design` or `experience` for the two documents), copy the `to_confirm` lines verbatim into `manual_gates`, leave it `draft` and end `partial`.
+**Manual gates**: a journey, a screen, the design and the experience are born `draft`; becoming `active` is a gate: run `transition.py set <id> active --check-only` (`design` or `experience` for the two documents), copy the `to_confirm` lines as `{"stories": [], "line": "<the line, verbatim>"}` objects into `manual_gates`, leave it `draft` and end `partial`.
 When both documents exist, run the experience's cross-checks (`{skill-root}/references/validate.md`) and report their findings.
 
 **Credit**: write `"by": "exécution headless"` in every `entries.py` input (`entries.py decision <artefact> --input '{"text": "…", "reason": "…", "by": "exécution headless"}'`, `entries.py question <artefact> --input '{"text": "…", "by": "exécution headless", "owner": "…"}'`).

@@ -3,7 +3,7 @@ id: kpi-001
 type: kpi
 title: "Part des factures payées à leur échéance"
 status: active
-template_version: 2
+template_version: 3
 scope: product
 contributes_to: null
 ---

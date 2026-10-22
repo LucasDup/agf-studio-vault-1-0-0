@@ -31,9 +31,15 @@ un écran ne devient `active` que si ses états ont un identifiant `st<n>` uniqu
 une experience ne devient `active` que si chaque journey qui n'est pas `retired` est nommée par un écran.
 Une feature `ready` revient `draft` avec `--confirm -` et {reason, by} : la raison est inscrite comme décision de la feature, ses tickets `ready` repassent `draft`, aucune porte n'est rejouée ;
 un ticket du dossier `in-progress`, `blocked` ou `done` refuse le retour (G-209).
+Une opportunity passe `parked` ou `dropped` avec `--confirm -` et {reason, by, revisit (optionnel, `parked`)} : le script écrit la section Disposition (« Mise en pause le <date> : … À revoir : … » ou « Abandonnée le <date> : … ») et la consigne comme décision, la porte `review` est alors satisfaite (G-172) ;
+sans `--confirm -`, le résultat porte `"disposition": null`.
 Contrôles ajoutés : une feature ne devient `validated` que si un requirement la nomme, et `ready` que si sa couverture est complète et que sa décision en vigueur porte `Verdict : acceptée` ; un requirement ne devient `active` que si chacun de ses critères est cité par un ticket `done` (hors `cap-nfr`) ;
 un ticket ne devient `ready` que si les requirements qu'il cite n'ont pas une provenance non vérifiée ;
 une story d'une feature ne devient `ready` que si la feature est `ready` ou `in-progress` et que sa décision en vigueur porte `Verdict : acceptée` (D76, D88).
+Lignes de porte décidées ici : un décompte, une section ou un lien (3 à 6 « Terminé quand », une entrée « Hors périmètre », une décision avant `dropped`,
+les contrôles de retrait d'une capability, aucun ticket `done` ne cite un requirement `active` qui revient à `proposed`) ; une ligne `review` qui ne vaut que pour certains artefacts (revue de l'architecte, confirmations de contrat) n'est pas demandée quand elle ne s'applique pas (G-149).
+Un requirement ou une feature peut porter un `slice` (G-202) : la couverture d'une feature ignore un requirement dont le `slice` diffère du sien (les deux doivent en porter un).
+Pour `set <ftr> ready`, la clé `gained_criteria` liste, pour chaque requirement `proposed` que la feature partage avec une autre feature de la même tranche, les critères gagnés depuis le dernier contrôle de cette autre feature (sa dernière décision « Passage au statut ready confirmé », au jour près, relue dans l'historique git du vault ; `criteria: null` quand git ne peut pas le dire).
 Les suites (requirements à activer ou retirer, tickets ouverts qui citent un requirement remplacé) sont rendues dans `follow_ups`, jamais appliquées.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
 Chaque appel imprime un objet JSON ; code de sortie 0, 1 (contrôle bloquant ou entrée invalide) ou 2 (usage).
@@ -46,6 +52,7 @@ import json
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -71,6 +78,21 @@ SCRIPT_GATES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     ),
     (re.compile(r"^The feature's decision in force carries"), ("feature-not-accepted",)),
     (re.compile(r"^No (?:blocking )?question is open\.$"), ("open-question",)),
+    (
+        re.compile(r"^No question is open and every reference resolves\.$"),
+        ("open-question", "link-unresolved", "link-type"),
+    ),
+    (re.compile(r"^3 to 6 'done when' checks"), ("done-when",)),
+    (re.compile(r"^Scope has at least one entry under 'out'"), ("scope-out",)),
+    (re.compile(r"^A decision records why the (?:feature|ticket) is dropped"), ("drop-decision",)),
+    (re.compile(r"^No requirement in the folder is `proposed` or `active`"), ("capability-requirements",)),
+    (
+        re.compile(r"^No feature that is `draft`, `validated`, `ready` or `in-progress` has requirements"),
+        ("capability-features",),
+    ),
+    (re.compile(r"^No `active` KPI or live opportunity still names"), ("capability-links",)),
+    (re.compile(r"^`cap-nfr` can never be retired"), ("capability-nfr",)),
+    (re.compile(r"^No `done` ticket cites the requirement"), ("demotion",)),
     (re.compile(r"^No placeholder or template comment is left\.$"), ("placeholder", "template-comment")),
     (re.compile(r"^At least one `accepted` adr exists\.$"), ("no-accepted-adr",)),
     (re.compile(r"^`kind` is `decision` or `exception`, and `supersedes`"), ("adr-kind", "supersedes")),
@@ -92,6 +114,24 @@ SCRIPT_GATES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r"^At least one story or spike of the feature is `in-progress` or `done`"), ("no-started-ticket",)),
     (re.compile(r"^Every story, spike and bug in the feature folder is `done` or dropped"), ("ticket-not-done",)),
 )
+PROPOSED_REVIEW = re.compile(r"^(?:`kind` is `functional` or|Functional: one EARS|The requirement checklist passes)")
+# `[review]` lines that apply only to some artefacts: a pattern on the line text -> the test of the artefact it applies to.
+# A line that does not apply is not asked for confirmation (G-149).
+REVIEW_APPLIES: tuple[tuple[re.Pattern[str], Callable[[vl.Vault, vl.Artefact], bool]], ...] = (
+    (re.compile(r"^The architect has also reviewed the feature"), lambda v, a: architecture_impact(v, a)),
+    (re.compile(r"^Each contract change in "), lambda v, a: bool(vl.contracts_of(a.text))),
+    # a requirement coming back from `active` passed these lines when it was written
+    (PROPOSED_REVIEW, lambda v, a: a.status != "active"),
+    (
+        re.compile(r"^Each breaking change has a decision"),
+        lambda v, a: any(c["nature"] == "cassant" for c in vl.contracts_of(a.text)),
+    ),
+)
+LIVE_OPPORTUNITIES = ("new", "exploring")
+
+
+DISPOSITION_STATUSES = ("parked", "dropped")
+DISPOSITION_HEADING = "Disposition"
 
 
 def finding(rule: str, message: str, severity: str = "error", line: int | None = None) -> dict[str, Any]:
@@ -180,6 +220,7 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
     if art.type == "requirement" and target == "active":
         found += activation_findings(vault, art)
     found += folder_type_findings(vault, art, target)
+    found += structural_findings(vault, art, target)
     if art.type in TICKET_TYPES and target == "ready":
         found += unverified_findings(vault, art)
         found += acceptance_findings(vault, art)
@@ -256,6 +297,103 @@ def folder_type_findings(vault: vl.Vault, art: vl.Artefact, target: str) -> list
     return found
 
 
+def section_text(text: str, heading: str) -> list[str]:
+    """The lines of a `## heading` section of a body, template comments blanked."""
+    lines = vl.mask(text).split("\n")
+    found = vl.find_section(lines, heading)
+    return lines[found[0] + 1 : found[1]] if found else []
+
+
+def scope_out_entries(text: str) -> int:
+    """The bullets under « Hors périmètre » in a feature's « Périmètre »."""
+    count, inside = 0, False
+    for line in section_text(text, "Périmètre"):
+        if line.startswith("**"):
+            inside = line.strip().strip("*").strip() == "Hors périmètre"
+        elif inside and re.match(r"^[-*]\s+\S", line):
+            count += 1
+    return count
+
+
+def architecture_impact(vault: vl.Vault, feature: vl.Artefact) -> bool:
+    """A feature touches the architecture when it changes a contract, or it or a requirement naming it cites an adr."""
+    kind = vault.types.get("feature")
+    cited = [link.id for link in vl.all_links(feature, kind)] if kind else []
+    cited += [str(a) for r in grouped_requirements(vault, feature) for a in r.frontmatter.get("adrs") or []]
+    return bool(vl.contracts_of(feature.text)) or any(re.fullmatch(r"adr-\d+", vl.parse_ref(i)[0]) for i in cited)
+
+
+def structural_findings(vault: vl.Vault, art: vl.Artefact, target: str) -> list[dict[str, Any]]:
+    """The `[script]` gate lines a count, a section or a link decides (G-149)."""
+    found: list[dict[str, Any]] = []
+    if art.type == "feature" and target == "validated":
+        checks = sum(1 for line in section_text(art.text, "Terminé quand") if re.match(r"^\d+\.\s+\S", line))
+        if not 3 <= checks <= 6:
+            found.append(finding("done-when", f"« Terminé quand » holds {checks} check(s), it needs 3 to 6"))
+        if not scope_out_entries(art.text):
+            found.append(
+                finding("scope-out", "« Périmètre » has no entry under « Hors périmètre »: write at least one")
+            )
+    if target == "dropped" and (art.type == "feature" or art.type in TICKET_TYPES) and not vl.decisions_of(art.text):
+        found.append(
+            finding(
+                "drop-decision", f"{art.id} holds no decision: record why it is dropped (entries.py decision) first"
+            )
+        )
+    if art.type == "capability" and target == "retired":
+        found += capability_retirement_findings(vault, art)
+    if art.type == "requirement" and art.status == "active" and target == "proposed":
+        found += [
+            finding(
+                "demotion", f"{t.id} is done and cites {art.id}: an active requirement a done ticket cites stays active"
+            )
+            for t in done_tickets(vault)
+            if any(link.id == art.id for link in vl.all_links(t, vault.types.get(t.type or "")))
+        ]
+    return found
+
+
+def capability_retirement_findings(vault: vl.Vault, cap: vl.Artefact) -> list[dict[str, Any]]:
+    """Retiring a capability: its folder, the features that use it and the KPIs and opportunities that name it hold nothing live."""
+    found: list[dict[str, Any]] = []
+    if cap.id == NFR:
+        found.append(finding("capability-nfr", f"{NFR} can never be retired"))
+    folder = cap.path.parent
+    reqs = [r for r in vault.of_type("requirement") if r.path.parent == folder]
+    live = [r.id or "" for r in reqs if r.status in ("proposed", "active")]
+    if live:
+        found.append(finding("capability-requirements", f"{cap.id} still holds {', '.join(live)}: retire them first"))
+    features = sorted(
+        {
+            vl.parse_ref(str(f))[0]
+            for r in reqs
+            for f in r.frontmatter.get("features") or []
+            if (o := vault.find(vl.parse_ref(str(f))[0])) is not None
+            and o.status in ("draft", "validated", "ready", "in-progress")
+        }
+    )
+    if features:
+        found.append(
+            finding(
+                "capability-features", f"{', '.join(features)} still has requirements in {cap.id}: move or drop them"
+            )
+        )
+    named = [
+        a.id or ""
+        for kind, field, statuses in (
+            ("kpi", "scope", ("active",)),
+            ("opportunity", "capabilities", LIVE_OPPORTUNITIES),
+        )
+        for a in vault.of_type(kind)
+        if not a.error
+        and a.status in statuses
+        and cap.id in [vl.parse_ref(str(x))[0] for x in a.frontmatter.get(field) or []]
+    ]
+    if named:
+        found.append(finding("capability-links", f"{', '.join(sorted(named))} still names {cap.id}: re-point it first"))
+    return found
+
+
 def grouped_requirements(vault: vl.Vault, feature: vl.Artefact) -> list[vl.Artefact]:
     """The requirements that name the feature in their `features`."""
     return [
@@ -320,18 +458,82 @@ def citations(vault: vl.Vault, tickets: list[vl.Artefact]) -> set[tuple[str, str
     return cited
 
 
+def slice_of(art: vl.Artefact) -> str | None:
+    """The optional `slice` of a requirement or a feature (G-202), `None` when unset."""
+    value = art.frontmatter.get("slice")
+    return str(value) if value else None
+
+
+def other_slice(req: vl.Artefact, feature: vl.Artefact) -> bool:
+    """True when both name a slice and the slices differ: the requirement is another slice's work (G-202)."""
+    mine, theirs = slice_of(feature), slice_of(req)
+    return bool(mine and theirs and mine != theirs)
+
+
 def uncovered(vault: vl.Vault, feature: vl.Artefact) -> list[str]:
     """What the feature's stories do not cite: each acceptance criterion of its `proposed` functional requirements, and each
-    `proposed` non-functional requirement (or a functional one that has no criterion) as a whole."""
+    `proposed` non-functional requirement (or a functional one that has no criterion) as a whole; a requirement of another slice is skipped."""
     folder = str(feature.path.parent.relative_to(vault.root).as_posix()) + "/"
     cited = citations(vault, [s for s in vault.of_type("story") if not s.error and s.rel.startswith(folder)])
     missing: list[str] = []
     for req in sorted(vault.of_type("requirement"), key=lambda a: a.id or ""):
         features = [vl.parse_ref(str(f))[0] for f in req.frontmatter.get("features") or []]
-        if feature.id not in features or req.status != "proposed" or not req.id:
+        if feature.id not in features or req.status != "proposed" or not req.id or other_slice(req, feature):
             continue
         missing += missing_refs(req, cited)
     return missing
+
+
+READY_DECISION = "Passage au statut ready confirmé"
+
+
+def last_check(vault: vl.Vault, feature: vl.Artefact) -> str | None:
+    """The date of the feature's last check: its latest decision « Passage au statut ready confirmé : … » (G-202), in force or in the history; `None` when none is recorded."""
+    entries_ = list(vl.decisions_of(feature.text)) + [h.entry for h in vl.history_entries(vault.root, feature.id or "")]
+    dates = [e.date for e in entries_ if e.kind == "decision" and e.text.startswith(READY_DECISION)]
+    return max(dates) if dates else None
+
+
+def criteria_at(root: Path, rel: str, day: str) -> set[str] | None:
+    """The criteria a requirement file held at the end of `day`, from the git history of the vault; an empty set when the file did not exist yet, `None` when git cannot tell."""
+
+    def git(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, text=True, stdin=subprocess.DEVNULL, check=False
+        )
+
+    if git("rev-parse", "--is-inside-work-tree").returncode or git("ls-files", "--error-unmatch", "--", rel).returncode:
+        return None
+    rev = git("log", "-1", "--format=%H", f"--until={day} 23:59:59", "--", rel).stdout.strip()
+    if not rev:
+        return set()
+    shown = git("show", f"{rev}:./{rel}")
+    return (
+        {ac for ac, _retired in vl.criteria_of(shown.stdout.replace("\r\n", "\n"))} if shown.returncode == 0 else None
+    )
+
+
+def gained_criteria(vault: vl.Vault, feature: vl.Artefact) -> list[dict[str, Any]]:
+    """For each requirement the feature shares with another feature of the same slice: the criteria it gained since that other feature's last check (G-202).
+
+    They count in the other feature's coverage now and nobody has said so; `criteria` is `None` when git cannot tell.
+    """
+    found: list[dict[str, Any]] = []
+    for req in sorted(vault.of_type("requirement"), key=lambda a: a.id or ""):
+        names = [vl.parse_ref(str(f))[0] for f in req.frontmatter.get("features") or []]
+        if req.error or req.status != "proposed" or feature.id not in names:
+            continue
+        for other_id in sorted(set(names) - {feature.id}):
+            other = vault.find(other_id)
+            since = last_check(vault, other) if other is not None and other.type == "feature" else None
+            if other is None or since is None or other_slice(req, other):
+                continue
+            before = criteria_at(vault.root, req.rel, since)
+            now = [ac for ac, retired in vl.criteria_of(req.text) if not retired]
+            gained = None if before is None else [ac for ac in now if ac not in before]
+            if gained != []:
+                found.append({"requirement": req.id, "feature": other_id, "since": since, "criteria": gained})
+    return found
 
 
 def done_tickets(vault: vl.Vault, also: str | None = None) -> list[vl.Artefact]:
@@ -674,6 +876,12 @@ def set_status(text: str, target: str) -> str:
     return new_head + text[len(head) :]
 
 
+def applies(vault: vl.Vault, art: vl.Artefact, tag: str, text: str) -> bool:
+    """False for a `[review]` line that concerns another kind of artefact than this one (REVIEW_APPLIES)."""
+    test = next((t for pattern, t in REVIEW_APPLIES if pattern.search(text)), None) if tag == "review" else None
+    return test is None or test(vault, art)
+
+
 def evaluate(
     vault: vl.Vault, root: Path, art: vl.Artefact, status: str
 ) -> tuple[vl.ArtefactType, list[dict[str, Any]], list[str], list[tuple[str, str]]]:
@@ -685,6 +893,7 @@ def evaluate(
     blocked_early = any(f["rule"] in ("unknown-status", "transition") for f in findings)
     review: list[str] = []
     gates = [] if blocked_early else kind.tagged_gates().get(status, [])
+    gates = [(tag, text) for tag, text in gates if applies(vault, art, tag, text)]
     if not blocked_early:
         findings += shared_checks(art, kind, status)
         more, review = run_validators(art, kind, root)
@@ -716,9 +925,18 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     confirm = vl.read_json_input(args.confirm) if args.confirm else {}
     by = ""
     back_to_draft = art.type == "feature" and art.status == "ready" and args.status == "draft"
+    shelving = art.type == "opportunity" and args.status in DISPOSITION_STATUSES
+    line = None
+    if shelving and confirm and "reason" in confirm and not errors:
+        line = disposition_line(args.status, confirm)
+        by = vl.text_field(confirm, "by", required=True)
     if back_to_draft and not errors and not args.check_only:
         reason, by = back_to_draft_input(confirm)
-    if confirm and not errors and not back_to_draft:
+    if line is not None:
+        # the script writes the Disposition section itself: that is the line the gate asks a person to confirm
+        confirmed = []
+        to_confirm = []
+    elif confirm and not errors and not back_to_draft:
         factory = bool(cu.load_toml(root / "agf-method/config.toml").get("factory"))
         confirmed, by = confirmed_lines(art, to_confirm, confirm, factory, args.status, root)
         to_confirm = [x for x in to_confirm if x not in confirmed]
@@ -738,17 +956,71 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         "validator_review": review,
         "follow_ups": [] if errors else follow_ups(vault, art, args.status),
     }
+    if art.type == "feature" and args.status == "ready":
+        result["gained_criteria"] = gained_criteria(vault, art)
+    if shelving:
+        result["disposition"] = line
     if not errors and not args.check_only and not to_confirm:
         # the decisions first: a failure leaves the status unwritten
         if back_to_draft:
             result["tickets_reset"] = reset_tickets(vault, art, reason, by)
-        record_confirmations(root, art.id or "", args.status, confirmed, by)
-        current = vl.Vault(root).find(art.id or "") or art
-        vl.write_text(art.path, set_status(current.text, args.status))
+        current = art
+        if line is not None:
+            entries.add_decision(vault, art, {"text": line, "reason": confirm["reason"].strip(), "by": by})
+            current = vl.Vault(root).find(art.id or "") or art
+            current_text = write_disposition(current.text, line)
+        else:
+            record_confirmations(root, art.id or "", args.status, confirmed, by)
+            current = vl.Vault(root).find(art.id or "") or art
+            current_text = current.text
+        vl.write_text(art.path, set_status(current_text, args.status))
         result["written"] = True
         if art.type == "adr" and args.status == "accepted":
             result["superseded"] = supersede(vault, art)
     return result, 1 if errors else 0
+
+
+def disposition_line(status: str, confirm: dict[str, Any]) -> str:
+    """The French line of the « Disposition » section for a move to `parked` or `dropped`, from the `--confirm -` input."""
+    reason = vl.text_field(confirm, "reason", required=True).rstrip(" .")
+    date = entries.today()
+    if status == "dropped":
+        return f"Abandonnée le {date} : {reason}."
+    revisit = confirm.get("revisit")
+    if revisit is not None and not isinstance(revisit, str):
+        raise vl.VaultError("revisit must be a string")
+    revisit = (revisit or "").strip().rstrip(" .")
+    return f"Mise en pause le {date} : {reason}." + (f" À revoir : {revisit}." if revisit else "")
+
+
+def write_disposition(text: str, line: str) -> str:
+    """Put `line` in `## Disposition`: replace the section's text, or create it after « Pistes et prochaine preuve »."""
+    lines = text.split("\n")
+    masked = vl.mask(text).split("\n")
+    section = vl.find_section(masked, DISPOSITION_HEADING)
+    if section is not None:
+        start, stop = section
+        lines[start + 1 : stop] = ["", line, ""]
+        return "\n".join(lines)
+    at = len(lines)
+    after = vl.find_section(masked, "Pistes et prochaine preuve")
+    if after is not None:
+        at = after[1]
+    else:
+        later = [s[0] for h in (vl.DECISIONS_HEADING, "Questions ouvertes") if (s := vl.find_section(masked, h))]
+        if later:
+            at = min(later)
+    while at > 0 and not lines[at - 1].strip():
+        at -= 1
+    rest = lines[at:]
+    while rest and not rest[0].strip():
+        rest.pop(0)
+    lines[at:] = (
+        ["", f"## {DISPOSITION_HEADING}", "", line, "", *rest]
+        if rest
+        else ["", f"## {DISPOSITION_HEADING}", "", line, ""]
+    )
+    return "\n".join(lines)
 
 
 def back_to_draft_input(confirm: dict[str, Any]) -> tuple[str, str]:

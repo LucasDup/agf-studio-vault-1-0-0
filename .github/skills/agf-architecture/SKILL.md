@@ -108,7 +108,8 @@ Pull the user's vision out, do not insert yours: an open question beats multiple
    If the input is too thin, record the real gaps as open questions instead of inventing answers.
 5. **Company standards.** Before binding a paradigm, a datastore, an API or event convention, authentication or encryption, invoke the skill `agf-company-knowledge` (search, then read the useful section; never the whole corpus).
    - A standard that was read is `[document]` evidence: write it in « Standards hérités » as `ck:<id>` with its version, and say in « Suivi par » how the product follows it.
-   - A standard that applies and is not followed is an `exception` decision, listed in that table too.
+   - A standard that applies and is not followed is an `exception` adr, listed in that table too.
+     This table is the one place that records a standard the product does not follow: the design and the experience cite the standard they read and point to this row (`adr-<nnn>`), they never record the deviation a second time.
    - A standard not found or a source unreachable: write « non vérifié » and name what is missing in an open question; what the corpus does not cover is « non documenté », never answered from memory.
 6. **Open stack** (new product, small project): recommend a well-known current starter, after verifying the going choice on the web; a good one pre-decides a coherent slab of the architecture.
 7. **Existing code: investigate before you decide.** Read enough of the real code, in every repository of `code_roots`, with Copilot's own search and read tools, to ratify the conventions already there instead of inventing new ones; tag them `[ADOPTÉ]` and do not re-tell the user what the scan shows.
@@ -139,9 +140,14 @@ Read the feature, the architecture's `## Contrats` table and `{project-root}/agf
 
 1. **Name.** The contract is a row of `## Contrats`, and « Contrat » in the feature is its exact name; a contract the architecture does not list yet is added there first (Update), with its type, owner and location, and the owning repository's file lists it under `## Contrats`.
    When the contract keys a value by a vault ID, take the key pattern from `ids.py patterns` (one regex per type, living documents and capabilities included: `sc-005` and `cap-navigation` are IDs too), never from a guess.
+   A row is one contract with a short name, in one line: an API is one row (its routes are described in the feature's contract file), never one row per route, so the table stays short.
 2. **File.** Write one file `product-delivery/features/ftr-<nnn>-<slug>/contracts/<contract-slug>.<ext>`: lowercase ASCII, the extension of the contract's own format (`yaml`, `yml`, `json`, `avsc`, `proto`), no frontmatter and no ID (it is not an artefact).
    A new contract is written whole; an existing one holds only the changed sections, never a copy of the whole contract.
+   A line that cites an acceptance criterion, in the contract file or in the architecture, writes `req-<nnn>#ac<n> « <titre du critère> »` (the title as it is when written), which `check.py` compares.
    Read the existing contract in the owning repository (« Emplacement ») with Copilot's read tools to write the change against it.
+   « Fichier » may also be several files separated by commas, `<repo>:<path>` (a file kept in a code repository, never copied here), `ftr-<nnn>:<file>` (the file of another feature, when this feature only reuses the contract, with no copy) or « à décrire ».
+   An OpenAPI product keeps one contract for the API: its row points to the product's shared OpenAPI file as `<repo>:<path>` when the code repository holds it, otherwise to one file of the feature carrying the changed paths; it never has one file per route.
+   When the contract cannot be described yet, for example the feature creates the first API of the product, and in a headless run: write « à décrire » in « Fichier » and an open question of the feature saying what is missing (`entries.py question <ftr-id> --input -`); never invent the contract.
 3. **Nature.** Compatible by default.
    A breaking change is a whole new contract (a new version, a new topic), never an in-place edit: record a decision with `entries.py decision <ftr-id> --input '<json>'` that names the contract, says why a compatible change was not possible and gives your analysis of the impact on every consumer.
 4. **Company rules.** Look up the versioning and payload rules through `agf-company-knowledge` (search, then the useful section) and cite the pin; what it does not cover is « non documenté ».
@@ -149,7 +155,7 @@ Read the feature, the architecture's `## Contrats` table and `{project-root}/agf
    A feature that changes no contract says « Aucune. ».
 6. **Agreement.** The developer, the UX designer, the PM and the architect each confirm the change; `agf-feature` records the confirmations at Accept.
    The files are never updated after the feature is `ready`: when the code cannot match the agreed change, the story raises a question on the feature and you answer it here.
-7. Run `check.py --paths <feature.md>`: the rules `contract-file`, `contract-unknown`, `contract-unlisted` and `contract-breaking` read the table and the folder, never a file's content; the format itself is validated by the code repository's linters.
+7. Run `check.py --paths <feature.md>`: the rules `contract-file`, `contract-unknown`, `contract-unlisted` and `contract-breaking` read the table and the folder, never a file's content (`contract-file` checks only the files of `contracts/` and of another feature, not a `<repo>:<path>`); the format itself is validated by the code repository's linters.
 
 ## Create
 
@@ -227,16 +233,19 @@ With nothing piped the script refuses at once (exit 2); a here-document is alway
 1. Activation 1 to 4: read the persona section of `.github/agents/agf-architect.agent.md` for its principles without changing voice, `resolve.py --skill agf-architecture`, the session log (`memlog.py init --session architecture --input '<json>'`, `memlog.py append --session architecture --input '<json>'`), the glossaries, conventions and the type's definition.
 2. Read the sources named in the request and the code of every repository of `code_roots` when it is not empty; cite code as `<repo>:<path>`.
 3. Company standards: `agf-company-knowledge` before binding a paradigm, a datastore, an API or event convention, authentication or encryption; a standard read goes in « Standards hérités » as `ck:<id>` with its version, an unreachable source is « non vérifié ».
+   A standard that applies and is not followed is written as an `exception` adr (`proposed`) with its three sections, « Portée de l'exception », « Risque et parades » and « À revoir avant le »; the review date comes from the request, otherwise it is three months after today and tagged `[hypothèse]` in the adr's text, and the architect confirms it when accepting.
+   Its row of « Standards hérités » names the adr in « Suivi par ».
 4. Create from the template (status `draft`) or update: decisions as adr files (`ids.py next adr --input '<json>'`, the adr template, status `proposed`), a declared repository without a file as a `repository` file (`ids.py next repository --input '<json>'`), open questions through `entries.py question architecture --input '<json>'`; a decision the request does not state is not an `adr`, it is a `[hypothèse]` in the text or an open question.
    Never edit an `accepted` or `superseded` adr: a change is a new adr with `supersedes`.
 5. After every write: `check.py --paths <files written>`, the mechanical lint `uv run {skill-root}/scripts/lint_architecture.py product-knowledge/architecture/ARCHITECTURE.md` on the document and `uv run {skill-root}/scripts/lint_adr.py <adr file>` on each adr.
 6. Validate (when the intent is to validate): the review gate per adr, the verdict recorded with `entries.py decision architecture --input '<json>'`; a feature checked against the architecture gives one finding per gap citing `adr-<nnn>`.
 7. Finalize: the promotion audit, the `captured` event, the review gate run one lens after the other, the triage, and the outcome event `logs.py event --input '<json>'`; skip the end-of-workflow feedback question.
+   The verification lens (it needs the web) and the adversarial lens (it needs subagents) that this run could not use are not skipped silently: write one open question of the architecture per lens (`entries.py question architecture --input '<json>'`, not blocking) saying which lens did not run and why, and end `partial` proposing a second headless pass where the tools exist (`references/reviewer-gate.md`, « Headless »).
 
 **Stop as `blocked`** when the request names no source, no code to read and no architecture to update or validate; write nothing and give that as the `reason`.
 
 **Where a user would be asked**: the working mode (the fast path, never the coaching one); the load-bearing calls (paradigm, stack, major boundaries): take the choice the request or the existing architecture states, otherwise record it as an open question with `blocking` set and end `partial` rather than choosing; a version or fit that cannot be checked is « non vérifié » in an open question.
 
-**Manual gates**: `transition.py set architecture active` and `transition.py set adr-<nnn> accepted` are gates: run each with `--check-only`, copy the `to_confirm` lines verbatim into `manual_gates`, leave the architecture `draft` and each adr `proposed`, and end `partial`.
+**Manual gates**: `transition.py set architecture active` and `transition.py set adr-<nnn> accepted` are gates: run each with `--check-only`, copy the `to_confirm` lines as `{"stories": [], "line": "<the line, verbatim>"}` objects into `manual_gates`, leave the architecture `draft` and each adr `proposed`, and end `partial`.
 
 **Credit**: write `"by": "exécution headless"` in every `entries.py` input, and as « Décidé par » of every adr, and never credit the architect role.

@@ -4,7 +4,7 @@ trigram = "opp"
 owner = "pm"
 skill = "agf-opportunity"
 path = "product-knowledge/opportunities/opp-<nnn>-<slug>.md"
-template_version = 2
+template_version = 3
 statuses = ["new", "exploring", "parked", "dropped"]   # `promoted` is computed, never stored: a requirement that is not `retired` lists the opportunity in `opportunities`
 initial_status = "new"
 

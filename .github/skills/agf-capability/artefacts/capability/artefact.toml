@@ -25,10 +25,10 @@ active = [
   "[review] The shell states an intent and at least one line of inclusion or exclusion; the success signal and the users served are optional.",
 ]
 retired = [
-  "[review] No requirement in the folder is `proposed` or `active`.",
-  "[review] No feature that is `draft`, `validated`, `ready` or `in-progress` has requirements in this capability.",
-  "[review] No `active` KPI or opportunity still names this capability as its scope or as affected; otherwise they are re-pointed first.",
-  "[review] `cap-nfr` can never be retired.",
+  "[script] No requirement in the folder is `proposed` or `active`.",
+  "[script] No feature that is `draft`, `validated`, `ready` or `in-progress` has requirements in this capability.",
+  "[script] No `active` KPI or live opportunity still names this capability as its scope or as affected; otherwise they are re-pointed first.",
+  "[script] `cap-nfr` can never be retired.",
 ]
 
 [artefact.gates_fr]
@@ -40,7 +40,7 @@ active = [
 retired = [
   "Aucun requirement du dossier n'est `proposed` ou `active`.",
   "Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability.",
-  "Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés.",
+  "Aucun KPI `active` ni aucune opportunity en cours ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés.",
   "`cap-nfr` ne peut jamais être retirée.",
 ]
 

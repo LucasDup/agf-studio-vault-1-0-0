@@ -3,7 +3,7 @@ id: opp-003
 type: opportunity
 title: "Relances automatiques par e-mail des factures impayées"
 status: exploring
-template_version: 2
+template_version: 3
 capabilities:
   - cap-relances
   - cap-facturation
@@ -27,6 +27,8 @@ Relancer plus tôt et de façon régulière raccourcirait les retards de paiemen
 - **2026-07-21** · Experte-comptable, cabinet partenaire (12 clients sur Factura) · réunion partenaires : « Mes clients paient en retard, ils aimeraient un rappel automatique sans que je m'en mêle. »
 - **2026-08-27** · Responsable administrative, bureau d'études (8 salariés) · formulaire de contact : « Un rappel automatique après l'échéance nous ferait gagner du temps. »
 - **2026-09-18** · Gérante, boutique de décoration (2 salariés) · entretien client : « Je n'ose pas relancer, un mail automatique et poli m'arrangerait. » Nuance : elle craint que la relance froisse ses clients fidèles.
+
+**Horizon :** v2 [déclaré]
 
 ## Pistes et prochaine preuve
 

@@ -7,7 +7,7 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Questions ouvertes
 
-Origine : cap-historique · answered
+Origine : cap-historique · answered · - · - · r1
 - **q1** · 2026-10-20 · answered · Quel script d'agf-method donne l'historique git d'un artefact et le diff entre deux versions ? `vault_git.py --help` ne liste que status, save et init [observé] : aucune commande ne lit l'historique d'un fichier. Selon la décision 6 du cadrage [déclaré], la lacune est remontée comme feedback à agf-method et comme gap dans l'inbox de l'umbrella, pas comblée dans agf-studio.
   - Posée par : exécution headless
   - Responsable : Architect
@@ -15,7 +15,7 @@ Origine : cap-historique · answered
   - Réponse : cap-historique#d2
   - Texte de la réponse : [déclaré] (product owner d'agf-studio, 2026-10-21) Aucun script d'agf-method ne lit l'historique git d'un fichier ni un diff entre deux versions ; agf-studio les lit lui-même avec JGit sur le clone du vault (adr-019), par exception à prd#d5. La lacune est remontée à agf-method en feedback.
 
-Origine : cap-historique · answered
+Origine : cap-historique · answered · - · - · r1
 - **q2** · 2026-10-20 · answered · Comment l'application désigne-t-elle qui a modifié un artefact : l'auteur du commit tel que git l'enregistre, ou un rôle ? Les artefacts de la méthode désignent les personnes par leur rôle, jamais par leur nom [document] (agf-method/conventions.md), alors que git enregistre le nom de l'auteur [hypothèse] ; le cadrage demande « qui a modifié » [déclaré].
   - Posée par : exécution headless
   - Responsable : product owner

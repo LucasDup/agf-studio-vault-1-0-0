@@ -3,6 +3,15 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.9.0
+
+Cette version change des choses dans un vault existant, et la mise à jour le dit avant d'écrire.
+Un fichier de preuve déposé dans l'inbox devient une source du produit, avec son auteur et sa date : tant qu'un artefact avancé en cite encore un directement, le contrôle le signale comme une erreur, et chaque fichier se promeut en une commande.
+Les documents Word, PowerPoint, Excel et PDF de l'inbox sont lus comme du texte.
+Un produit qui existe déjà a sa place dans les templates : ce qu'il a, ses sources, ses règles transverses.
+Une norme que le produit ne suit pas a un seul lieu, une décision d'exception, et la raison pour laquelle une opportunity est mise de côté ou abandonnée est écrite par le script.
+Les anciens templates restent lisibles : le contrôle indique seulement les artefacts à remettre à jour, et l'historique des décisions garde la date et le rôle de chaque déplacement.
+
 ## 0.8.6
 
 Le vault est lu de plus près : les mots de statut et de rôle qui ne sont pas ceux de la méthode sont signalés, de même que les questions déjà tranchées par un requirement, ou posées sur un élément abandonné.

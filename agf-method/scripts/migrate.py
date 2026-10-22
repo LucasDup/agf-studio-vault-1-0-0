@@ -691,6 +691,62 @@ def op_rewrite_citations(ctx: Context, spec: dict[str, Any]) -> OpResult:
     return result
 
 
+# The shared history ---------------------------------------------------------------------------------------------
+
+
+OLD_ORIGIN_RE = re.compile(r"^Origine : (\S+) · (\S+)$")
+
+
+def replacements_of(root: Path) -> dict[str, str]:
+    """`<artefact>#d<n>` that a later decision names in `Remplace`, to the ref of that decision (any file, history too)."""
+    found: dict[str, str] = {}
+    vault = vl.Vault(root)
+    sources = [(a.id or "", a.text) for a in vault.artefacts]
+    sources += [(name, vl.read_text(vl.history_path(root, name))) for name in vl.history_names(root)]
+    for ident, text in sources:
+        for entry in vl.decisions_of(text):
+            replaced = entry.fields.get("Remplace", "")
+            if replaced and not entry.malformed:
+                found.setdefault(replaced, f"{ident}#{entry.id}")
+    return found
+
+
+def op_history_origin(ctx: Context, spec: dict[str, Any]) -> OpResult:
+    """Every history entry carries `Origine : <id> · <reason> · <date> · <role> · r<n>`, and a replaced decision the
+    `Remplacée par` that replaced it when the vault says which (G-146).
+
+    A line from before has no move date and no role, written `-`: the move was not recorded. Nothing to do on a line
+    already in the new form, so a second run changes nothing."""
+    result = OpResult("history-origin", vl.HISTORY_FOLDER)
+    replaced_by = replacements_of(ctx.root)
+    for name in vl.history_names(ctx.root):
+        path = vl.history_path(ctx.root, name)
+        text = vl.read_text(path)
+        lines = text.split("\n")
+        entries = vl.decisions_of(text) + vl.questions_of(text)
+        seen: dict[str, int] = {}
+        edits: list[tuple[int, int, list[str]]] = []  # (origin line index, block end index, new lines), file order
+        for entry in sorted(entries, key=lambda e: e.line):
+            seen[entry.id] = seen.get(entry.id, 0) + 1
+            at = entry.line - 2
+            old = OLD_ORIGIN_RE.match(lines[at]) if at >= 0 else None
+            if old is None or entry.malformed:
+                continue
+            block = lines[entry.line - 1 : entry.end - 1]
+            ref = replaced_by.get(f"{old.group(1)}#{entry.id}")
+            if old.group(2) == "replaced" and ref and "Remplacée par" not in entry.fields:
+                block = [*block, f"  - Remplacée par : {ref}"]
+            edits.append(
+                (at, entry.end - 1, [vl.origin_line(old.group(1), old.group(2), "", "", seen[entry.id]), *block])
+            )
+        if not edits:
+            continue
+        for at, end, new in reversed(edits):
+            lines[at:end] = new
+        write(ctx, path, "\n".join(lines), result, created=False)
+    return result
+
+
 OPS: dict[str, Callable[[Context, dict[str, Any]], OpResult]] = {
     "replace-line": op_replace_line,
     "mkdir": op_mkdir,
@@ -701,6 +757,7 @@ OPS: dict[str, Callable[[Context, dict[str, Any]], OpResult]] = {
     "narrow-table": op_narrow_table,
     "cut-section": op_cut_section,
     "rewrite-citations": op_rewrite_citations,
+    "history-origin": op_history_origin,
 }
 
 

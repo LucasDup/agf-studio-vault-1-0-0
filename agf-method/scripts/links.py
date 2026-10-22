@@ -5,8 +5,9 @@
 """Liens inverses, résolution d'identifiants et aperçus du vault (knowledge/scripts.md, new 6).
 
 Commandes :
-  incoming <id>              les artefacts qui pointent vers <id> par un champ de lien, calculés à la lecture
+  incoming <id>              les artefacts qui pointent vers <id> par un champ de lien, calculés à la lecture ; pour une `source` (`src-<nnn>`), qu'aucun champ de lien ne désigne chez celui qui la cite, les artefacts qui la citent en prose comptent aussi (`field: body`, un par artefact)
   resolve <id>[#<entrée>]    le chemin, le type, le titre et le statut, plus la ligne d'une entrée (le chemin et la ligne de l'historique pour une entrée qui a quitté l'artefact)
+  citations <req-nnn#acN>    tout ce qui cite ce critère : les artefacts (texte et liens), `EXPERIENCE.md` et `ARCHITECTURE.md` compris, et les fichiers `contracts/` des features, chacun `{id, file, line, text, recorded}` ; `recorded` est le titre écrit après la citation (`req-014#ac2 « titre »`) quand la ligne le donne, et `changed: true` s'il diffère du titre actuel
   criteria <sty-id>          les critères d'acceptation d'un ticket, dans l'ordre de sa section, chacun avec son texte et son étiquette de test (`@req-014-ac2`, `@sty-005-c1`), plus l'étiquette du ticket (`@sty-005`) ; un critère que le requirement a barré en place (`### ac2 · ~~titre~~`) porte `retired: true`
   overview                  l'état du vault : comptes par type et statut, opportunities promues (calculé), questions bloquantes ouvertes, features `validated` (en attente de découpage ou d'acceptation) et `ready`, requirements `proposed` qu'aucune feature ne groupe encore (`proposed_without_feature`, avec leur capability : le travail prêt à grouper, que les opportunities promues ne montrent plus), tickets qui peuvent démarrer (`tickets.py next`)
   requirements (--capability <cap-name> | --feature <ftr-id> | --status <statut>)
@@ -66,6 +67,9 @@ def incoming(vault: vl.Vault, ident: str) -> dict[str, Any]:
     if not vault.resolve(target):
         raise vl.VaultError(f"{target} points to nothing")
     found = []
+    prose = (
+        vault.target_type(target) == "source"
+    )  # a source is cited in prose: no link field holds it on the citing side
     for art in vault.artefacts:
         kind = vault.types.get(art.type or "")
         if art.error or kind is None or art.id == target:
@@ -73,8 +77,66 @@ def incoming(vault: vl.Vault, ident: str) -> dict[str, Any]:
         for field, values in vl.link_fields(kind, art.frontmatter):
             if any(vl.parse_ref(v)[0] == target for v in values):
                 found.append({"id": art.id, "type": art.type, "title": art.title, "status": art.status, "field": field})
+        if prose and any(link.id == target for link in vl.find_links(art.body)):
+            found.append({"id": art.id, "type": art.type, "title": art.title, "status": art.status, "field": "body"})
     found.sort(key=lambda f: (f["id"] or "", f["field"]))
-    return {"id": target, "incoming": found}
+    out: dict[str, Any] = {"id": target, "incoming": found}
+    owners = vault.by_id(target)
+    if owners and owners[0].type == "requirement":
+        counts = {vl.parse_ref(ref)[1] or "": len(items) for ref, items in citation_index(vault, target).items()}
+        out["criteria"] = dict(sorted(counts.items(), key=lambda kv: int(kv[0][2:])))
+    return out
+
+
+def citation_index(vault: vl.Vault, only: str | None = None) -> dict[str, list[dict[str, Any]]]:
+    """Every citation `req-nnn#acN` of the vault by reference: in the artefacts (frontmatter and body, `EXPERIENCE.md` and `ARCHITECTURE.md` among them) and in the features' `contracts/` files (G-169).
+
+    The requirement's own file is left out. `only` keeps the citations of one requirement.
+    """
+    index: dict[str, list[dict[str, Any]]] = {}
+
+    def add(owner: str | None, file: str, text: str, own: str | None) -> None:
+        for cite in vl.find_citations(text):
+            if own == cite.id or (only and cite.id != only):
+                continue
+            item = {"id": owner, "file": file, "line": cite.line, "text": cite.text, "recorded": cite.recorded}
+            index.setdefault(cite.ref, []).append(item)
+
+    for art in vault.artefacts:
+        if not art.error:
+            add(art.id, art.rel, art.text, art.id)
+    for path in vl.contract_files(vault.root):
+        add(None, path.relative_to(vault.root).as_posix(), vl.read_text(path), None)
+    for ref, items in index.items():
+        title = current_title(vault, ref)
+        for item in items:
+            item["changed"] = item["recorded"] is not None and title is not None and item["recorded"] != title
+    return index
+
+
+def current_title(vault: vl.Vault, ref: str) -> str | None:
+    """The heading title of a criterion now, struck-out marks removed; `None` when the requirement or the criterion is gone."""
+    ident, entry = vl.parse_ref(ref)
+    owners = [a for a in vault.by_id(ident) if a.type == "requirement" and not a.error]
+    return vl.criterion_titles(owners[0].text).get(entry or "") if owners else None
+
+
+def citations(vault: vl.Vault, ref: str) -> dict[str, Any]:
+    """Who cites a criterion, to read before it is struck out or reworded."""
+    ident, entry = vl.parse_ref(ref)
+    if not entry or entry[:2] != "ac":
+        raise vl.VaultError(f"{ref} is not a criterion: give req-<nnn>#ac<n>")
+    resolve(vault, ref)
+    items = []
+    for item in citation_index(vault, ident).get(ref, []):
+        out = {k: item[k] for k in ("id", "file", "line", "text")}
+        if item["recorded"] is not None:
+            out["recorded"] = item["recorded"]
+        if item["changed"]:
+            out["changed"] = True
+        items.append(out)
+    items.sort(key=lambda i: (i["file"], i["line"]))
+    return {"criterion": ref, "title": current_title(vault, ref), "citations": items}
 
 
 def entry_line(vault: vl.Vault, art: vl.Artefact, ident: str, entry: str) -> int | None:
@@ -625,6 +687,8 @@ def run(args: argparse.Namespace) -> tuple[Any, int]:
         return incoming(vault, args.id), 0
     if args.command == "resolve":
         return resolve(vault, args.id), 0
+    if args.command == "citations":
+        return citations(vault, args.id), 0
     if args.command == "criteria":
         return criteria(vault, args.id), 0
     if args.command == "overview":
@@ -656,6 +720,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("incoming").add_argument("id")
     sub.add_parser("resolve").add_argument("id")
+    sub.add_parser("citations").add_argument("id")
     sub.add_parser("criteria").add_argument("id")
     sub.add_parser("overview")
     listing = sub.add_parser("requirements").add_mutually_exclusive_group(required=True)

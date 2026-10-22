@@ -3,7 +3,7 @@ id: jrn-<nnn>
 type: journey
 title: "<objectif de la journey, dans les mots de l'utilisateur>"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [] # 1..n cap-<name>; the capabilities the journey goes through
 ---
 <!--
@@ -16,6 +16,7 @@ Never invent a missing piece to close a gap: put it in "Questions ouvertes".
 A requirement missing for a step is a finding for the capability skill, not something to write here.
 Step IDs (`s1`, `s2`...) never change once other artefacts cite them (`jrn-001#s3`): add new steps at the end of the table or with the next free number, never renumber.
 Omit a section that does not apply only if the template says it may be omitted; otherwise say in one line why it does not apply.
+Update duty (version 4): none for the content of an older artefact. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 -->
 
 # <jrn-nnn> · <titre>
@@ -31,12 +32,14 @@ Omit a section that does not apply only if the template says it may be omitted; 
 ## Étapes
 
 <!-- One row per step, one action per step, numbered in order. "Action" is from the user's perspective; "Résultat visible" is what the user can observe, not what the system does inside. A step the system performs alone says so in "Action" ("aucune, le système agit") and its result is what the user later sees.
-"Requirements" lists what the step relies on: a requirement (`req-014`, or `req-014#ac2` for one acceptance criterion) or a capability (`cap-relances`) when no requirement is written yet. A step that happens outside the product writes "hors produit" instead.
-Mark the climax step in bold: the beat where the protagonist gets the value of the journey. -->
+"Requirements" lists what the step relies on: a requirement (`req-014`, or `req-014#ac2 « Envoyée »` for one acceptance criterion, with its title as it is when the step is written) or a capability (`cap-relances`) when no requirement is written yet. A step that happens outside the product writes "hors produit" instead.
+Mark the climax step in bold: the beat where the protagonist gets the value of the journey.
+"Origine" is the origin tag of `conventions.md` (`[observé]`, `[document]`, `[déclaré]`, `[mesure]`, `[hypothèse]`) of what the step says, followed by the source in a few words when it is not obvious; a step with no source is `[hypothèse]`.
+Update (template_version 3 to 4): an existing journey gains the « Origine » column the next time it is changed, each step tagged from the evidence the journey already cites, `[hypothèse]` when it cites none. -->
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | <une action> | <ce que l'utilisateur observe> | <req-nnn ou cap-nom> |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | <une action> | <ce que l'utilisateur observe> | <req-nnn ou cap-nom> | <[origine], source> |
 
 ## Moment clé
 
@@ -54,20 +57,20 @@ Mark the climax step in bold: the beat where the protagonist gets the value of t
 
 - <friction> (<opp-nnn, bug-nnn>)
 
-## Questions ouvertes
-
-<!-- Optional: omit when none. Unknown steps, protagonist evidence or behaviour. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
-
-- **q1** · <AAAA-MM-JJ> · open · <question>
-  - Posée par : <rôle>
-  - Responsable : <rôle>
-  - Bloquante : <oui | non>
-
 ## Décisions
 
-<!-- Optional: omit when none. Choices that shape the journey, and validation verdicts. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
+<!-- Optional: omit when none. Choices that shape the journey, and validation verdicts. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
 
 - **d1** · <AAAA-MM-JJ> · <décision en une phrase>
   - Raison : <pourquoi>
   - Alternatives écartées : <options et pourquoi>
   - Décidé par : <rôle>
+
+## Questions ouvertes
+
+<!-- Optional: omit when none. Unknown steps, protagonist evidence or behaviour. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
+
+- **q1** · <AAAA-MM-JJ> · open · <question>
+  - Posée par : <rôle>
+  - Responsable : <rôle>
+  - Bloquante : <oui | non>

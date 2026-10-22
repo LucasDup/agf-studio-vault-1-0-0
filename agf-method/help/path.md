@@ -33,6 +33,7 @@ Après le setup, le Supervisor demande : « un nouveau produit », « un produit
    Chaque ticket dit de quels autres il dépend (`depends_on`, ses prérequis) : un prérequis réel, jamais l'ordre de construction.
    Pour chaque évolution de contrat de la feature, la première story l'applique dans le repository qui possède le contrat ; les stories qui le fournissent ou le consomment en dépendent.
 10. **Le contrôle de couverture** : chaque critère d'acceptation des requirements de la feature doit être cité par au moins une de ses stories.
+    Un requirement d'un autre `slice` que celui de la feature est ignoré par ce contrôle.
     La feature ne passe `ready` que si ce contrôle réussit et que le PM l'accepte pour le build (skill feature, intention « Accepter ») : une décision de la feature porte `Verdict : acceptée`, la feature et ses stories passent `ready` ; un refus la repasse `validated` et dit quoi corriger.
 11. **Le suivi** : le PM ou le Business Analyst change les statuts des tickets sur demande ; la feature est `done` quand tous ses tickets sont `done` ou `dropped`, que ses décisions valables pour tout le produit sont reportées dans le PRD ou l'architecture et qu'aucune question n'est ouverte.
     Ses requirements deviennent alors `active`.

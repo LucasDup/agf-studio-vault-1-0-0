@@ -6,7 +6,7 @@ Findings are reported in French.
 
 - [ ] The file is `product-knowledge/PRODUCT-GLOSSARY.md`.
 - [ ] Frontmatter keys come in the order `type`, `title`, `status`, `template_version`, with no `id` (living document) and no link field.
-- [ ] `type` is `product-glossary`, `status` is `active`, `template_version` is `2`.
+- [ ] `type` is `product-glossary`, `status` is `active`, `template_version` is `4`.
 - [ ] The intro states that this is a product vocabulary, not a data glossary.
 - [ ] Each term is a `###` heading, in alphabetical order, with no duplicate heading.
 - [ ] Each term has a definition; `À éviter` and `Voir aussi` appear only when they have content.

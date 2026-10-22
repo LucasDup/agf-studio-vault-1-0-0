@@ -47,6 +47,27 @@ A caller started this run and reads only your final structured result (`agf-meth
 - Headless does not shorten the skill: run every step it lists, including the skills it invokes.
   A skill's Headless section lists the steps that must run; a run that skips one is wrong.
 
+## A finding sent to an artefact's skill
+
+A skill that holds a review's finding about another type's artefact (`agf-feature` about a requirement) sends it to the owning skill, which updates the artefact instead of turning the finding into a question.
+The finding is written in the request as this JSON, once, and the owning skill's Headless section cites this form:
+
+```
+{"finding": {"reviewer": "<reviewing skill>", "artefact": "<ID reviewed>", "text": "<the finding, quoted>", "gravity": "critique|élevée|moyenne|faible", "criterion": "<req-nnn#acN, when the finding concerns one>"}, "by": "<reviewing role>"}
+```
+
+- `by` is the role that reviewed (`reviewer` in a factory vault); without it the credit is « exécution headless » as above.
+- The result needs no new key: the updated or created artefact is in `artefacts`, and the criterion concerned (`req-nnn#acN`) is named in `summary` and in the decision's text.
+
+## A run that checks another run's files
+
+A check that asks for a reader who did not write the work (the independent reader of `agf-breakdown`) cannot use a subagent headlessly, so it is a second headless run of the same skill with the intent `validate`, given only the files the first run wrote.
+
+- The first run does not wait for it: it ends with its own status and adds one line to `assumptions`, `independent reader pending: <artefact ID>`.
+  The line goes in `assumptions` because `manual_gates` is for a person or a reviewer, `blockers` is for a check that failed and `open_questions` is for a choice nobody made; none of them says « a caller must launch a run ».
+- The caller launches the second run, with the intent `validate` and the artefact ID, and nothing from the first run: no session log, no conversation, no summary.
+- The second run reads the files, writes only the verdict decision, and returns its compact summary in `assumptions`.
+
 ## Scripts
 
 - Use the vault's scripts for identifiers, entries, statuses and the session log: `ids.py`, `entries.py`, `transition.py`, `memlog.py`.
@@ -67,8 +88,9 @@ A caller started this run and reads only your final structured result (`agf-meth
   `transition.py stories <feature> ready` applies this story by story: the stories with a verdict are set `ready` (`ready`), the others stay `draft` and are named (`pending`, with their lines).
 - In a factory vault the orchestrator passes only `reviewer`, and only with that verdict.
   A confirmed line of the architecture leaves no decision, because `entries.py` refuses them there.
-- With no such verdict, do not change the status, copy the lines of `to_confirm` verbatim into `manual_gates`, and end with the status `partial`.
+- With no such verdict, do not change the status, copy the lines of `to_confirm` as `{"stories": [], "line": "<the line, verbatim>"}` objects into `manual_gates`, and end with the status `partial`.
 - `manual_gates` holds the lines to confirm by a person or a reviewer's verdict; `blockers` holds only checks that fail, `script_failed` lines included.
+- Each `manual_gates` item is an object `{"stories": ["sty-044", "sty-046"], "line": "<the line, verbatim>"}`: `stories` lists the tickets the line is left open for (one item per line, from `transition.py stories`), and is `[]` when the line concerns the artefact the run names; a bare string is refused by the schema.
 
 ## Stop as blocked
 

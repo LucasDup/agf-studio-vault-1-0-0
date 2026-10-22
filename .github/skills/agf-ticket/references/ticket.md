@@ -14,7 +14,7 @@ Its comments say what each section holds; its `example.md` is the level of detai
 - A story is one slice of its feature: one working session, starting from the story, its feature and its requirements, plans and finishes it.
   It need not be user-visible on its own, the feature is the unit of value.
   Several stories can cover one requirement.
-- A story cites a requirement's criterion as `req-<nnn>#ac<n>` and never copies it.
+- A story cites a requirement's criterion as `req-<nnn>#ac<n> « <titre du critère> »`, with the criterion's title as it is when the story is written, and never copies it: `check.py` compares the title (`criterion-text-changed`).
   When it delivers only part of a criterion, it says which part in plain text, on the line after the citation.
 - Story-only checks (migration, flag, roll-out, a failure path the requirement does not state, a binding decision) are local criteria `c1`, `c2`, cited as `sty-<nnn>#c1`, in French Gherkin.
   A draft with nothing to cite yet carries one `Vérifier :` line.

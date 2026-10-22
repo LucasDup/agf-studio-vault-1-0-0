@@ -64,7 +64,7 @@ def load_extra(file: Path) -> list[dict]:
     {category, technique_name, description[, detail]} objects. This is how
     customize.toml's `additional_techniques` become first-class across *every*
     subcommand (categories/list/random/show), so category draws include them too, not just the in-chat flows."""
-    data = json.loads(file.read_text(encoding="utf-8-sig"))
+    data = json.loads(Path(file).read_text(encoding="utf-8-sig"))
     if not isinstance(data, list):
         raise ValueError("--extra must be a JSON array of objects")
     rows = []

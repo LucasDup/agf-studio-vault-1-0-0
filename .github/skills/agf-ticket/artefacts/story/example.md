@@ -3,7 +3,7 @@ id: sty-005
 type: story
 title: "Une relance part automatiquement 7 jours après l'échéance d'une facture impayée"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-014]
 depends_on: [spk-001]
 role: builder
@@ -50,6 +50,12 @@ Un e-mail de relance part au client dont la facture est restée impayée 7 jours
 - adr-003 — les e-mails passent par un service tiers et une file de messages
 - spk-001 — évaluation du service d'envoi d'e-mails
 
+## Décisions
+
+- **d1** · 2026-09-14 · Les relances automatiques sont livrées désactivées par défaut et activées compte par compte.
+  - Raison : limiter le risque sur kpi-003 pendant la mise en service.
+  - Décidé par : responsable produit
+
 ## Questions ouvertes
 
 - **q1** · 2026-09-30 · open · Le traitement quotidien peut-il s'exécuter une fois par jour, avant 9 h, heure de Paris ?
@@ -60,9 +66,3 @@ Un e-mail de relance part au client dont la facture est restée impayée 7 jours
   - Posée par : analyste
   - Responsable : responsable produit
   - Bloquante : non
-
-## Décisions
-
-- **d1** · 2026-09-14 · Les relances automatiques sont livrées désactivées par défaut et activées compte par compte.
-  - Raison : limiter le risque sur kpi-003 pendant la mise en service.
-  - Décidé par : responsable produit

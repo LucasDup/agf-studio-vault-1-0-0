@@ -4,7 +4,7 @@ trigram = "kpi"
 owner = "pm"
 skill = "agf-prd"
 path = "product-knowledge/kpis/kpi-<nnn>-<slug>.md"
-template_version = 2
+template_version = 3
 statuses = ["draft", "not-measurable", "active", "retired"]
 initial_status = "draft"
 

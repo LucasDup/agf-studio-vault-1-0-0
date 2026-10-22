@@ -2,7 +2,7 @@
 type: product-glossary
 title: Product glossary — Factura
 status: active
-template_version: 3
+template_version: 4
 ---
 
 # Product glossary — Factura

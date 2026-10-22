@@ -14,15 +14,18 @@ Avertissements : mots que le product glossary donne à éviter (sauf les mots de
 Question d'un ticket `ready` : l'avertissement `ready-open-question` (G-196), une question encore ouverte, datée du 2026-10-21 ou avant (D110).
 Dépendance d'une story : l'avertissement `story-depends-on-draft` (G-126), une story `ready` ou `in-progress` dont `depends_on` nomme un ticket `draft`.
 Champs d'une story : erreur `story-role` (`role` autre que `builder` ou `devops`), erreur `story-repositories` (`repositories` qui n'est pas une liste de noms, un nom que `agf-method/config.toml` ne déclare pas, ou déclaré `readonly = true`) et l'avertissement `story-repositories` (le dépôt d'acceptation, celui dont le fichier porte `kind: acceptance`, ou à défaut le nom qui finit par `-acceptance`, listé par une story, D106) ; les deux champs sont facultatifs, mais l'avertissement `story-fields-missing` signale une story ni `done` ni `dropped` à laquelle il en manque un (agf-ticket les ajoute).
-Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contrat », sans jamais lire le contenu d'un fichier) : erreur `contract-file` (une ligne dont le fichier n'est pas dans `contracts/`), erreur `contract-unknown` (un contrat qui n'est pas une ligne de `## Contrats` de l'architecture, ou une architecture absente ou illisible), avertissement `contract-unlisted` (un fichier de `contracts/` qu'aucune ligne ne nomme), avertissement `contract-without-story` (une ligne d'une feature `ready` ou `in-progress` dont la colonne `Story` est vide), erreur `contract-breaking` (une ligne `cassant` sans décision en vigueur de la feature qui nomme le contrat).
+Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contrat », sans jamais lire le contenu d'un fichier) : erreur `contract-file` (une ligne dont un fichier n'est pas dans `contracts/`, ou dans celui de la feature citée par `ftr-<nnn>:<fichier>` ; `<dépôt>:<chemin>` et « à décrire » ne sont pas contrôlés), erreur `contract-unknown` (un contrat qui n'est pas une ligne de `## Contrats` de l'architecture, ou une architecture absente ou illisible), avertissement `contract-unlisted` (un fichier de `contracts/` qu'aucune ligne ne nomme), avertissement `contract-without-story` (une ligne d'une feature `ready` ou `in-progress` dont la colonne `Story` est vide), erreur `contract-breaking` (une ligne `cassant` sans décision en vigueur de la feature qui nomme le contrat).
 Dossiers d'architecture et d'expérience (D111) : avertissements `repository-file-missing` (un dépôt déclaré sans fichier `active` dans `architecture/repositories/`), `repository-undeclared` (un fichier `active` que la configuration ne déclare pas, quand elle déclare des dépôts), `screen-index` (une ligne de l'index de l'experience sans fichier d'écran, ou un écran non `retired` sans ligne), `testid-invalid` (un état ou un identifiant de test mal formé ou en double dans un écran), `testid-duplicate` (un identifiant de test que deux écrans portent), `journey-without-screen` (une journey non `retired` qu'aucun écran ne nomme) et `citation-outdated` (`experience#sc<n>` ou `experience#st<n>`, devenus `sc-<nnn>` et `sc-<nnn>#st<n>`).
 Références de code : l'avertissement `code-ref-unresolved` (G-133), un `provenance.reference` de la forme `<dépôt>:<chemin>` dont le dépôt est déclaré et cloné dans `repositories/<dépôt>/` du vault, mais dont le chemin n'existe pas dans le clone (un suffixe `:<ligne>` ou `#<ancre>` ne compte pas) ; un dépôt déclaré sans clone ne tire que l'information `code-ref-unchecked` (« non vérifié »).
 Tableaux : l'avertissement `table-shape` (G-204), dans l'architecture, l'experience, une feature ou un écran, un tableau sans ligne de séparation sous son en-tête (un tableau coupé en deux par une ligne vide) ou une ligne d'une autre largeur que l'en-tête.
 Dépôts : l'avertissement `repository-placeholder` (G-180), un texte de template resté dans un fichier de dépôt `active` (un dépôt naît `active` : aucune transition n'évalue cette ligne de sa barrière).
+Sources promues (G-193) : `evidence-in-inbox`, un artefact qui cite un chemin sous `inbox/` au lieu de l'identifiant d'une `source` (`inbox.py promote` la crée et réécrit la citation) ; avertissement tant que l'artefact est `draft`, `new`, `exploring`, `proposed`, `parked`, `blocked` ou `not-measurable`, erreur à partir de `validated`, `ready`, `in-progress`, `done`, `active` ou `accepted` (`INBOX_CITATION_SEVERITY`) ; un artefact `dropped`, `retired`, `superseded` ou `rejected` est de l'historique et n'est pas signalé, ni une `source`, dont `from` est le chemin de l'inbox ; une ligne par artefact et par chemin ; et `source-replaced`, l'information d'un artefact qui cite une source `retired` dont une source `active` a pris la suite par `replaces` (la source `active` est nommée).
 Critères barrés : l'information `retired-criterion-cited` (G-200), une citation `req-nnn#acN` d'un critère que le requirement a barré (`### ac<n> · ~~titre~~`), qui n'est pas un lien cassé.
 Mots de la méthode : l'avertissement `method-word` (G-167), avec la ligne dans `context`, un titre d'agent à éviter ou écrit en minuscules dans une ligne de tableau ou de checklist (« chef de produit », « product manager »), un statut qui n'est pas celui du glossaire de la méthode dans un tableau, une checklist ou une étape Gherkin (« statut actif », « la feature est `active` »).
 Après un recut (G-168) : l'information `question-on-dropped` (une question ouverte sur un artefact `dropped` ou `retired`) et l'information `question-answered-by-requirement` (une question ouverte d'une capability qui reprend le titre de l'un de ses requirements).
+Disposition (G-172) : l'avertissement `disposition-missing`, avec la ligne dans `context`, une opportunity `parked` ou `dropped` dont la section Disposition est absente ou vide.
 Noms de personnes : l'information `person-name` (G-155), avec la ligne dans `context`, un titre de civilité suivi d'un nom (« M. Durand »), une adresse e-mail, « Persona : <Prénom> » ou un prénom et un nom après un rôle (« sponsor Jean Durand ») dans un artefact ou dans un digest de l'inbox passé par `--paths` ; un nom de produit ou de ville sans ces signes ne compte pas.
+Critères modifiés : l'avertissement `criterion-text-changed` (G-169), une citation `req-nnn#acN « titre »` (dans un artefact ou un fichier `contracts/` de feature) dont le titre écrit diffère du titre actuel du critère ; une citation sans titre n'est pas comparée.
 Nombre d'ADR : l'information `adr-count` (G-203), plus d'adrs `accepted` que 8 par feature plus 10, sur le vault entier.
 Informations : `link-pending` (une citation d'une entrée de l'architecture, du design ou de l'experience quand le document n'est pas encore écrit, G-166 ; un lien suivi de `(exemple)` ou `(ancien)` n'est pas un lien cassé), `repository-kind-fallback` (le dépôt d'acceptation reconnu à son seul suffixe, un fichier doit porter `kind: acceptance`), un placeholder resté dans un bloc d'ADR d'une architecture en un fichier (`adr-placeholder`, G-121 ; un fichier d'ADR a sa propre barrière dans `transition.py`), un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
@@ -377,6 +380,109 @@ def check_retired_criterion_citations(vault: vl.Vault, art: vl.Artefact, kind: v
                 link.line or key_line(art, "requirements"),
                 f"{link.ref} cite un critère barré de {link.id}",
                 f"relire la citation et la rattacher au critère qui remplace {link.entry}, ou la retirer",
+            )
+        )
+    return found
+
+
+# `evidence-in-inbox` (G-193): the severity by status of the artefact that cites an inbox path; a status not listed (dropped, retired, superseded, rejected) is history
+INBOX_CITATION_SEVERITY = {
+    "draft": "warning",
+    "new": "warning",
+    "exploring": "warning",
+    "proposed": "warning",
+    "parked": "warning",
+    "blocked": "warning",
+    "not-measurable": "warning",
+    "validated": "error",
+    "ready": "error",
+    "in-progress": "error",
+    "done": "error",
+    "active": "error",
+    "accepted": "error",
+}
+# `inbox/<path>` as a token: not the end of a longer path, and stopping at a placeholder (`inbox/<chemin>` ends at `inbox/`)
+INBOX_PATH_RE = re.compile(rf"(?<![\w/.-]){vl.INBOX_FOLDER}/(?![*])[^\s`'\")\]<>|]*")
+
+
+def check_evidence_in_inbox(art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
+    """`evidence-in-inbox` (G-193): the inbox is not kept clean, so an artefact cites a promoted source (`src-nnn`), never an `inbox/` path."""
+    severity = INBOX_CITATION_SEVERITY.get(art.status or "")
+    if kind.name == "source" or severity is None:
+        return []
+    first: dict[str, int] = {}
+    count: dict[str, int] = {}
+    for number, line in enumerate(vl.mask(art.text).split("\n"), 1):
+        for match in INBOX_PATH_RE.finditer(line):
+            path = match.group(0).rstrip(".,;:")
+            if path.endswith("/"):
+                continue  # a folder (`inbox/`, `inbox/neurones-cache/`) is no file to promote
+            first.setdefault(path, number)
+            count[path] = count.get(path, 0) + 1
+    return [
+        finding(
+            "evidence-in-inbox",
+            severity,
+            art.rel,
+            first[path],
+            f"cite {path} ({count[path]} fois) au lieu d'une source promue : un fichier de l'inbox n'est pas gardé",
+            f"`inbox.py promote {path}` crée la source `src-<nnn>` et remplace la citation par son identifiant",
+        )
+        for path in first
+    ]
+
+
+def check_source_replaced(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
+    """`source-replaced` (G-193): an info for a citation of a `retired` source that a later `active` one took over by `replaces`."""
+    if kind.name == "source":
+        return []
+    successor = {
+        str(s.frontmatter["replaces"]): s
+        for s in vault.of_type("source")
+        if not s.error and s.frontmatter.get("replaces")
+    }
+    found: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for link in vl.find_links(art.body, art.text.count("\n", 0, len(art.text) - len(art.body)) + 1):
+        old = vault.find(link.id)
+        if link.id in seen or old is None or old.type != "source" or old.status != "retired":
+            continue
+        seen.add(link.id)
+        newest, hops = old, 0
+        while newest.status == "retired" and str(newest.id) in successor and hops < len(vault.artefacts):
+            newest, hops = successor[str(newest.id)], hops + 1
+        if newest.status == "active":
+            found.append(
+                finding(
+                    "source-replaced",
+                    "info",
+                    art.rel,
+                    link.line,
+                    f"{link.id} est remplacée par {newest.id}, `active`",
+                    f"relire la citation et la rattacher à {newest.id}, ou garder {link.id} si l'ancienne version est voulue",
+                )
+            )
+    return found
+
+
+def criterion_text_changed(vault: vl.Vault, file: str, text: str, own: str | None) -> list[dict[str, Any]]:
+    """`criterion-text-changed` (G-169): a warning for each citation `req-nnn#acN « titre »` whose recorded title is no longer the criterion's heading; a citation with no title is not compared."""
+    found: list[dict[str, Any]] = []
+    for cite in vl.find_citations(text):
+        req = vault.find(cite.id)
+        if cite.recorded is None or cite.id == own or req is None or req.type != "requirement" or req.error:
+            continue
+        now = vl.criterion_titles(req.text).get(cite.entry)
+        if now is None or now == cite.recorded:
+            continue
+        found.append(
+            finding(
+                "criterion-text-changed",
+                "warning",
+                file,
+                cite.line,
+                f"{cite.ref} est cité sous le titre « {cite.recorded} », le critère s'intitule maintenant « {now} »",
+                "relire la citation : si le critère dit encore la même chose, écrire son titre actuel ; sinon la rattacher au critère qui convient",
             )
         )
     return found
@@ -802,6 +908,12 @@ def check_feature_ready(vault: vl.Vault, art: vl.Artefact, line: int | None) -> 
     return found
 
 
+def other_contracts(vault: vl.Vault, ident: str) -> Path | None:
+    """The `contracts/` folder of another feature, `None` when `ident` is not a feature of the vault."""
+    other = vault.find(ident)
+    return other.path.parent / "contracts" if other is not None and other.type == "feature" else None
+
+
 def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
     """A feature's « Évolutions de contrat » table against its `contracts/` folder and the architecture's `## Contrats`."""
     rows = [(n, c) for n, c in vl.table_rows(art.text, "Évolutions de contrat") if len(c) >= 3]
@@ -825,18 +937,32 @@ def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
             )
         )
     decisions = [" ".join([e.text, *e.fields.values()]).lower() for e in vl.decisions_of(art.text)]
+    listed: set[str] = set()
     for line, (contract, file, nature, *rest) in rows:
-        if not (folder / file).is_file():
-            found.append(
-                finding(
-                    "contract-file",
-                    "error",
-                    art.rel,
-                    line,
-                    f"le fichier `{file}` du contrat « {contract} » n'est pas dans `contracts/`",
-                    "écrire le fichier par agf-architecture, ou corriger son nom dans le tableau",
+        refs = [r.strip(" `") for r in re.split(r"[,;]", file) if r.strip(" `")]
+        if not refs:
+            refs = [""]
+        for ref in refs:
+            if ref.casefold().startswith("à décrire"):
+                continue
+            other = re.match(r"(ftr-\d+):(.+)$", ref)
+            if other is None and re.match(r"[\w.-]+:.+$", ref):
+                continue
+            if other is None:
+                listed.add(ref)
+            home, name = (folder, ref) if other is None else (other_contracts(vault, other.group(1)), other.group(2))
+            if home is None or not (home / name).is_file():
+                where = "`contracts/`" if other is None else f"`contracts/` de {other.group(1)}"
+                found.append(
+                    finding(
+                        "contract-file",
+                        "error",
+                        art.rel,
+                        line,
+                        f"le fichier `{ref}` du contrat « {contract} » n'est pas dans {where}",
+                        "écrire le fichier par agf-architecture, ou corriger son nom dans le tableau",
+                    )
                 )
-            )
         if known is not None and contract not in known:
             found.append(
                 finding(
@@ -870,7 +996,6 @@ def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
                     "enregistrer une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'impact pour les consommateurs",
                 )
             )
-    listed = {c[1] for _, c in rows}
     if folder.is_dir():
         for path in sorted(folder.iterdir()):
             if path.is_file() and path.name not in listed:
@@ -1463,6 +1588,31 @@ def check_stale_questions(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, A
     return found
 
 
+def check_disposition(art: vl.Artefact) -> list[dict[str, Any]]:
+    """`disposition-missing` (G-172), a warning: a `parked` or `dropped` opportunity whose « Disposition » section is absent or empty."""
+    if art.type != "opportunity" or art.status not in ("parked", "dropped"):
+        return []
+    masked = vl.mask(art.text).split("\n")
+    section = vl.find_section(masked, "Disposition")
+    body = [i for i in range(section[0] + 1, section[1]) if masked[i].strip()] if section else []
+    if body:
+        return []
+    line = section[0] + 1 if section else None
+    return [
+        {
+            **finding(
+                "disposition-missing",
+                "warning",
+                art.rel,
+                line,
+                f"l'opportunity {art.id} est `{art.status}` et sa section Disposition est {'vide' if section else 'absente'}",
+                f"`transition.py set {art.id} {art.status} --confirm -` avec la raison écrit la section et la consigne comme décision",
+            ),
+            "context": masked[section[0]].strip() if section else (art.title or ""),
+        }
+    ]
+
+
 # people are recorded by role, never by name (conventions.md); this reads the signs of a real person, not every capitalised pair (G-155)
 NAME = r"[A-ZÉÈÀ][a-zéèêëïîôûüç'-]+"
 PERSON_RES = (
@@ -1630,10 +1780,14 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
             findings += check_code_references(vault, art, declared, unchecked)
         if kind is not None and not art.error:
             findings += check_retired_criterion_citations(vault, art, kind)
+        if kind is not None and not art.error:
+            findings += check_evidence_in_inbox(art, kind) + check_source_replaced(vault, art, kind)
         if kind is not None and kind.name == "requirement" and not art.error:
             findings += check_criterion_form(art)
         if not art.error:
-            findings += check_entries(art) + check_stale_questions(vault, art)
+            findings += criterion_text_changed(vault, art.rel, art.text, art.id)
+        if not art.error:
+            findings += check_entries(art) + check_stale_questions(vault, art) + check_disposition(art)
         if kind is not None and kind.name == "architecture" and not art.error and not vault.of_type("adr"):
             findings += check_adr_placeholders(vault, art)
     ids = {a.id for a in targets} | {hit.stem for _given, hit in skipped if vl.in_history(root, hit)}
@@ -1643,6 +1797,8 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     findings += check_testid_duplicates(vault, names)
     if not args.paths:
         findings += check_adr_count(vault)
+        for path in vl.contract_files(root):
+            findings += criterion_text_changed(vault, path.relative_to(root).as_posix(), vl.read_text(path), None)
     findings += check_pairing(vault, None if not args.paths else names)
     findings += check_glossary(vault, targets)
     for art in targets:

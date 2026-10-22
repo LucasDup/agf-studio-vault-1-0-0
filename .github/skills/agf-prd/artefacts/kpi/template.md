@@ -3,7 +3,7 @@ id: kpi-<nnn>
 type: kpi
 title: "<résultat mesuré, en une phrase>"
 status: draft
-template_version: 2
+template_version: 3
 scope: product
 contributes_to: null
 ---
@@ -18,6 +18,7 @@ Frontmatter notes (remove with the comments):
 - No owner, dates, readings, current value or health: git has the dates, and readings are out of v0.
 Remove sections that do not apply (see each one); do not fill them with "N/A".
 Shared conventions (placeholders, titles, origin tags, decision and question entries): `conventions.md`.
+Update duty (version 3): none for the content of an older artefact. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 -->
 
 # <kpi-nnn> · <titre>
@@ -75,20 +76,20 @@ Concrete blocker (missing data, instrumentation or access), role who unblocks it
 
 <Blocage, qui le lève, prochaine revue.>
 
-## Questions ouvertes
-
-<!-- Optional: omit when none. Unresolved formula or data issues. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
-
-- **q1** · <AAAA-MM-JJ> · open · <question>
-  - Posée par : <rôle>
-  - Responsable : <rôle>
-  - Bloquante : <oui | non>
-
 ## Décisions
 
-<!-- Optional: omit when none. Formula changes (each starts a new comparable series), target changes, and validation verdicts. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
+<!-- Optional: omit when none. Formula changes (each starts a new comparable series), target changes, and validation verdicts. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
 
 - **d1** · <AAAA-MM-JJ> · <décision en une phrase>
   - Raison : <pourquoi>
   - Alternatives écartées : <options et pourquoi>
   - Décidé par : <rôle>
+
+## Questions ouvertes
+
+<!-- Optional: omit when none. Unresolved formula or data issues. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
+
+- **q1** · <AAAA-MM-JJ> · open · <question>
+  - Posée par : <rôle>
+  - Responsable : <rôle>
+  - Bloquante : <oui | non>

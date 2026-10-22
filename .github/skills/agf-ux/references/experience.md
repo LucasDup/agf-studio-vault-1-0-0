@@ -13,6 +13,8 @@ Everything written into the artefact is French.
 - « Ton et formulations »: do and don't pairs drawn from real screens.
 - « Comportement des composants »: the behaviour of each component the product adds or changes, under the same name as in the design.
 - « Interactions »: primitives, confirmation rules, what is banned everywhere.
+- « Règles transverses » (optional): `Règle | Échoue si | Étend`, one row per rule that holds on every screen and that a reviewer can apply by looking; `Échoue si` is an observable fault, not a wish, and `Étend` cites a section, `experience#d<n>`, a requirement or a pinned standard, or « — ».
+  A rule written as a bullet of « Interactions » stays there only when it is a primitive; a rule a reviewer checks goes in this table.
 - « Accessibilité »: the target level and its origin, and the behaviours that meet it (keyboard order, focus, announcements, errors tied to fields).
 - « Inspirations et anti-modèles » and « Adaptation aux écrans »: only when they apply.
 - It holds no state and no test ID: they are in the screens.
@@ -49,10 +51,12 @@ The name is lowercase words separated by dashes, in English, `<screen>-<element>
 Only what a test acts on or reads gets one (an action, a field, a message, a list, the message of a state), never decoration; a state whose message a test reads has its element too.
 Never rename one once a story or a test cites it: add a row, never rewrite one.
 The code is never read to check them: a missing one is a code bug.
+Brownfield: write the mark « proposé » or « présent dans le code » after each ID in its cell; « présent dans le code » only when a source cited in the screen shows the ID, « proposé » otherwise, and a proposed ID never replaces one the code already has.
 
 ## Company knowledge
 
-Consult `agf-company-knowledge` before writing « Fondations » and « Accessibilité »: pin each standard read as `ck:<id>` with its version.
+Consult `agf-company-knowledge` before writing « Fondations » and « Accessibilité »: pin each standard read as `ck:<id>` with its version, verified with `company_knowledge.py get <id> --pin <version> --no-text`.
+A standard that applies and that the product does not follow is not recorded here: it is an `exception` adr of the architecture, listed in its « Standards hérités »; cite the adr by ID.
 A point the corpus does not cover is « non documenté », and the team's choice (an accessibility level, for example) is recorded as a decision; never fill it from memory.
 
 ## Never invent a behaviour

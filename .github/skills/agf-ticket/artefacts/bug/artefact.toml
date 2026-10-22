@@ -5,7 +5,7 @@ owner = "analyst"
 skill = "agf-ticket"
 path = "product-delivery/features/ftr-<nnn>-<slug>/bug-<nnn>-<slug>.md"
 standalone_path = "product-delivery/backlog/bug-<nnn>-<slug>.md"   # a bug with no feature
-template_version = 2
+template_version = 3
 statuses = ["draft", "ready", "in-progress", "blocked", "done", "dropped"]
 initial_status = "draft"
 
@@ -53,7 +53,7 @@ done = [
   "[script] No question is open.",
 ]
 dropped = [
-  "[review] A decision records why the ticket is dropped (cut from the feature, won't fix, duplicate)."
+  "[script] A decision records why the ticket is dropped (cut from the feature, won't fix, duplicate)."
 ]
 
 [artefact.gates_fr]

@@ -125,7 +125,7 @@ FRENCH_VALUES = {
 # D91: the five living documents' files are named in uppercase; a vault written before it holds the lowercase names.
 LIVING_DOCUMENTS = ("prd", "product-glossary", "architecture", "design", "experience")
 QUESTION_LINE_RE = re.compile(r"^(- \*\*q\d+\*\* · [^·\r\n]+ · )(ouverte|répondue|abandonnée|déplacée)( · )", re.M)
-ORIGIN_LINE_RE = re.compile(r"^(Origine : \S+ · )(" + "|".join(FRENCH_VALUES) + r")(?=\r?$)", re.M)
+ORIGIN_LINE_RE = re.compile(r"^(Origine : \S+ · )(" + "|".join(FRENCH_VALUES) + r")(?=(?: · .*)?\r?$)", re.M)
 IGNORE_EXTERNAL = "/repositories/"  # anchored: a `repositories/` folder of the architecture is the vault's (D111)
 
 # What the folder holds besides the method (G-047, D82): top-level names that are the method's own, never counted.

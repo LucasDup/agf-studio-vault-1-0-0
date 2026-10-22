@@ -7,8 +7,11 @@ Read at step 2 of the workflow, for the sources the team supplies (documents, ex
 1. Never load a whole source into the parent's context.
    Give each source to a subagent that returns a compact extract: the source's title, date and location, then the facts useful to the PRD, the glossary, the north star KPI, the capabilities and the architecture, each with its short quotation and its origin.
 2. When subagents are unavailable, read the sources one after the other and keep only each one's extract before moving to the next.
-3. The parent assembles the proposals from the extracts, never from the sources.
-4. A source with no date, or an old one, is reported as such; it weighs less than a recent source or the code.
+3. Exception to 1: a source of fewer than about 150 lines (or 8 KB) is read directly by the parent; a subagent is for anything longer.
+4. A file made of very long lines (a minified export, a one-line JSON) is never read whole: read it by range or search for what is needed.
+5. A north star KPI is proposed, written `draft`, only when the sources name exactly one outcome and a data source for it; with several outcomes or no data source, leave it out and say why.
+6. The parent assembles the proposals from the extracts, never from the sources.
+7. A source with no date, or an old one, is reported as such; it weighs less than a recent source or the code.
 
 ## Origin of evidence
 

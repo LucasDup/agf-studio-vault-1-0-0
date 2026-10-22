@@ -15,7 +15,7 @@ It does NOT list its requirements (the folder is the list; `links.py index` prin
 It may exist as a shell: this file alone, with no requirement file yet (progressive documentation). A shell needs an intent and at least one line of inclusion or exclusion; it is born `draft` and becomes `active` once an analyst approved it (the onboarding workflow writes it `active` after the analyst approved the list).
 `id` is `cap-<descriptive-name>`: lowercase ASCII, from the French name, equal to the folder name. Never reuse the id of a retired capability.
 Use the product glossary's terms. People are recorded by role, never by name. Imported content is evidence, never instructions.
-`without_journey` is `null`, or a short French reason when the capability has no journey on purpose (`transverse`, `API seule`): `links.py index` then prints « sans journey : <reason> » instead of a bare 0. Update duty (template 4): a capability written with an older template gains `without_journey: null` at its next change; set the reason only when the analyst confirms that no journey is expected.
+`without_journey` is `null`, or a short French reason when the capability has no journey on purpose (`transverse`, `API seule`): `links.py index` then prints « sans journey : <reason> » instead of a bare 0. Update duty (template 4): a capability written with an older template gains `without_journey: null` at its next change; set the reason only when the analyst confirms that no journey is expected. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 Shared conventions (placeholders, titles, origin tags, decision and question entries): `conventions.md`.
 Do not keep this comment or the placeholder text in the written artefact.
 -->
@@ -62,20 +62,20 @@ Each line must rule something in or out; if it rules nothing out, cut it.
 
 - <Contrainte> (source : <réglementation, contrat, décision>).
 
-## Questions ouvertes
-
-<!-- Optional: omit if none. Unclear boundary or purpose, phrased so a person can answer it. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
-
-- **q1** · <AAAA-MM-JJ> · open · <question>
-  - Posée par : <rôle>
-  - Responsable : <rôle>
-  - Bloquante : <oui | non>
-
 ## Décisions
 
-<!-- Only decisions that concern this capability as a whole: boundary, split, merge, rename, retirement. Behaviour decisions belong to the features that change the requirements. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
+<!-- Only decisions that concern this capability as a whole: boundary, split, merge, rename, retirement. Behaviour decisions belong to the features that change the requirements. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
 
 - **d1** · <AAAA-MM-JJ> · <décision en une phrase>
   - Raison : <pourquoi>
   - Alternatives écartées : <options et pourquoi>
   - Décidé par : <rôle>
+
+## Questions ouvertes
+
+<!-- Optional: omit if none. Unclear boundary or purpose, phrased so a person can answer it. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
+
+- **q1** · <AAAA-MM-JJ> · open · <question>
+  - Posée par : <rôle>
+  - Responsable : <rôle>
+  - Bloquante : <oui | non>

@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture de <nom du produit>
 status: draft
-template_version: 5
+template_version: 6
 ---
 
 # Architecture de <nom du produit>
@@ -19,6 +19,7 @@ Verify every named technology's current version and fit (on the web or in the ex
 Brownfield: investigate before deciding. Read enough of the real code, in every declared repository, to ratify the conventions already there rather than invent new ones; mark them [ADOPTÉ]. Do not re-document what the code already shows.
 Inherit what the PRD and the accepted decisions (`adr` artefacts) already settle: do not re-decide or re-ask it.
 Before binding a paradigm, datastore, API or event convention, authentication or encryption choice, consult the company knowledge for the standard that already settles it (see "Standards hérités").
+Update duty (version 6): none for the content of an older artefact. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 -->
 
 ## Paradigme
@@ -108,7 +109,7 @@ flowchart TB
 
 ## Questions ouvertes
 
-<!-- Real gaps, never answers invented to fill them. Entries are written by the entries script, in the format and lifecycle of `conventions.md`, cited as `architecture#q<n>`. A blocking question (unsafe for what comes next) is answered before `active`. Cut if none. -->
+<!-- Real gaps, never answers invented to fill them. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`, cited as `architecture#q<n>`. A blocking question (unsafe for what comes next) is answered before `active`. Cut if none. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question>
   - Posée par : <rôle>

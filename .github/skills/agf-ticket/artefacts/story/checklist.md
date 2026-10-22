@@ -10,7 +10,7 @@ The owner's (analyst) principles add to this list at creation and validation.
 - [ ] `status` is one of `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped`, and a status change follows an allowed transition.
 - [ ] Every ID in `requirements` exists and is a requirement; every `req-<nnn>#ac<n>` cited in the body resolves in a linked requirement.
 - [ ] The file sits in its feature's folder, or in `backlog/` when it has no feature, and is named `sty-<nnn>-<slug>.md`.
-- [ ] Sections appear in order: Description, Critères d'acceptation, Limites (optional), Références, Questions ouvertes (optional), Décisions (optional); no unresolved placeholder.
+- [ ] Sections appear in order: Description, Critères d'acceptation, Limites (optional), Références, Décisions (optional), Questions ouvertes (optional); no unresolved placeholder.
 - [ ] No estimate, assignee, tracker key or reverse link (the feature's stories and the requirement's stories are computed).
 - [ ] Prerequisites, when present, are sty-, spk- or bug- IDs that exist and form no cycle.
 

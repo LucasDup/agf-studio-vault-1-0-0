@@ -1,0 +1,12 @@
+# 0.9.0 (G-146): a history entry keeps the date and role of its move, a revision counter and what replaced it.
+# Every operation does nothing when its postcondition already holds; see scripts/migrate.py for the kinds.
+
+[migration]
+version = "0.9.0"
+summary = [
+  "L'historique : chaque ligne Origine porte la date et le rôle du déplacement et un numéro de révision r<n> ; une décision remplacée dit par quoi (Remplacée par).",
+  "Les lignes déjà écrites reçoivent « - » pour la date et le rôle (le déplacement n'avait pas été enregistré).",
+]
+
+[[op]]
+kind = "history-origin"

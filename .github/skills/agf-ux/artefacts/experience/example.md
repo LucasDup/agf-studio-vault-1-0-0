@@ -2,7 +2,7 @@
 type: experience
 title: Experience de Factura
 status: active
-template_version: 5
+template_version: 6
 ---
 
 # Experience de Factura
@@ -50,6 +50,13 @@ template_version: 5
 - Les filtres de la liste s'appliquent sans bouton « Valider ».
 
 **Interdit partout :** le défilement infini (la liste est paginée), une action visible seulement au survol.
+
+## Règles transverses
+
+| Règle | Échoue si | Étend |
+|---|---|---|
+| Une action qui efface une donnée se confirme avant de s'exécuter | un écran supprime sans demande de confirmation, ou sans proposer l'annulation | Interactions |
+| Un état vide propose l'action suivante | un écran affiche « aucun résultat » sans lien ni bouton pour continuer | req-009 |
 
 ## Accessibilité
 

@@ -3,9 +3,10 @@ id: req-014
 type: requirement
 title: Relance automatique 7 jours après l'échéance
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-003
 features:

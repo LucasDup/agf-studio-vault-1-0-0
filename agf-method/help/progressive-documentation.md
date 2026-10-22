@@ -30,6 +30,7 @@ Les sources restent hors du vault : les artefacts les citent par titre, date et 
 
 Déposez ce que vous avez (comptes rendus, exports, documents de cadrage, présentations) dans `inbox/`, dans les dossiers que vous voulez et dans n'importe quel format.
 Demandez ensuite au PM de traiter l'inbox (`INB`, skill inbox) : à côté de chaque fichier, il écrit un résumé du même nom avec `.md` en plus (`rapport.pdf` donne `rapport.pdf.md`), avec qui, ce que dit le document, des pistes pour le produit et les questions ouvertes.
+Un document Word, PowerPoint, Excel ou PDF est d'abord converti en texte (dans `agf-method/cache/inbox/`, non enregistré dans git) : au premier usage sur un poste, la récupération du convertisseur demande le réseau, ou l'index Python de l'entreprise (variable `UV_INDEX_URL`) ; les conversions suivantes n'attendent plus rien.
 Un résumé n'est pas un artefact : il n'a ni identifiant ni statut, et les vérifications ne le lisent pas.
 Les documents d'origine restent sur la machine de la personne qui les a déposés ; seuls les fichiers `.md` (les résumés) sont enregistrés dans git, et un collègue peut les lire sans l'original.
 

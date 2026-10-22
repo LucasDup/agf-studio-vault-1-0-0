@@ -7,7 +7,7 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Questions ouvertes
 
-Origine : cap-validation · dropped
+Origine : cap-validation · dropped · - · - · r1
 - **q1** · 2026-10-20 · dropped · `cap-validation` et `cap-journal-preuve` restent-elles deux capabilities distinctes, ou une seule « gouvernance » ?
   - Posée par : analyste
   - Responsable : analyste
@@ -15,7 +15,7 @@ Origine : cap-validation · dropped
   - Justification : Séparées parce que la preuve évolue à un autre rythme (chaîne de hash, WORM, rétention) et porte ses propres scénarios d'acceptation.
   - Raison : Doublon de q2, écrite à la main par la session puis réenregistrée par le script.
 
-Origine : cap-validation · dropped
+Origine : cap-validation · dropped · - · - · r1
 - **q2** · 2026-10-20 · dropped · cap-validation et cap-journal-preuve restent-elles deux capabilities distinctes, ou une seule « gouvernance » ? Séparées parce que la preuve évolue à un autre rythme (chaîne de hash, WORM, rétention) et porte ses propres scénarios d'acceptation.
   - Posée par : exécution headless
   - Responsable : analyste

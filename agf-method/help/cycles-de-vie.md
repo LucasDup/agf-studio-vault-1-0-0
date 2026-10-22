@@ -97,6 +97,25 @@ Aucune gate.
 - Aucune feature `draft`, `validated`, `ready` ou `in-progress` ne liste encore ce KPI comme résultat attendu. (confirmée)
 - Aucun KPI actif ne l'a encore dans `contributes_to`, ou ce lien est changé dans le même mouvement. (confirmée)
 
+## Source
+
+Statuts : active, retired.
+Statut initial : active.
+
+Passages permis :
+
+- active → retired
+
+Gates par statut :
+
+### Source : active
+
+Aucune gate.
+
+### Source : retired
+
+Aucune gate.
+
 ## Product glossary
 
 Statuts : active.
@@ -140,10 +159,10 @@ Aucune gate.
 
 ### Capability : retired
 
-- Aucun requirement du dossier n'est `proposed` ou `active`. (confirmée)
-- Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. (confirmée)
-- Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. (confirmée)
-- `cap-nfr` ne peut jamais être retirée. (confirmée)
+- Aucun requirement du dossier n'est `proposed` ou `active`. (script)
+- Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. (script)
+- Aucun KPI `active` ni aucune opportunity en cours ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. (script)
+- `cap-nfr` ne peut jamais être retirée. (script)
 
 ## Requirement
 
@@ -154,6 +173,7 @@ Passages permis :
 
 - proposed → active
 - proposed → retired
+- active → proposed
 - active → retired
 
 Gates par statut :
@@ -163,6 +183,7 @@ Gates par statut :
 - Le champ `kind` vaut `functional` ou `non-functional`, et le corps a la variante correspondante. (confirmée)
 - Fonctionnelle : une phrase EARS et au moins un critère d'acceptation `ac1`… ; non fonctionnelle : catégorie, seuil et méthode de vérification. (confirmée)
 - La checklist des requirements est validée. (confirmée)
+- Aucun ticket `done` ne cite le requirement, quand il revient de `active`. (script)
 
 ### Requirement : active
 
@@ -382,19 +403,20 @@ Aucune gate.
 
 ### Feature : validated
 
-- 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. (confirmée)
-- Le périmètre a au moins une entrée sous « hors périmètre ». (confirmée)
+- 3 à 6 contrôles « terminé quand » sont écrits. (script)
+- Le périmètre a au moins une entrée sous « hors périmètre ». (script)
 - La checklist de la feature est validée. (confirmée)
 - Au moins un requirement nomme cette feature dans son champ `features`. (script)
 - Chaque adr que cette feature cite est `accepted`, ou `proposed` avec le verdict du reviewer. (script)
 - Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. (confirmée)
-- La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'Architect l'a aussi relue si elle touche l'architecture. (confirmée)
-- Aucune question ouverte ne bloque le découpage en stories. (confirmée)
+- La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. (confirmée)
+- L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change un contrat, ou elle ou un requirement qui la nomme cite un adr). (confirmée)
+- Aucune question bloquante n'est ouverte. (script)
 
 ### Feature : ready
 
 - Le skill breakdown a découpé les stories de la feature. (confirmée)
-- Couverture : chaque critère d'acceptation des functional requirements `proposed` qui nomment cette feature est cité par au moins une de ses stories, et chaque non-functional requirement `proposed` qui la nomme est cité par au moins une story. (script)
+- Couverture : chaque critère d'acceptation des functional requirements `proposed` qui nomment cette feature est cité par au moins une de ses stories, et chaque non-functional requirement `proposed` qui la nomme est cité par au moins une story ; un requirement dont le `slice` diffère de celui de la feature est ignoré. (script)
 - La décision en vigueur de la feature porte `Verdict : acceptée`. (script)
 - Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. (confirmée)
 - Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'Architect sur l'impact pour les consommateurs. (confirmée)
@@ -412,7 +434,7 @@ Aucune gate.
 
 ### Feature : dropped
 
-- Une décision enregistre pourquoi la feature est `dropped`. (confirmée)
+- Une décision enregistre pourquoi la feature est `dropped`. (script)
 - Les requirements que seule cette feature met en œuvre sont retirés par le skill capability. (confirmée)
 
 ## Story
@@ -449,8 +471,9 @@ Aucune gate.
 - Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). (confirmée)
 - Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. (confirmée)
 - La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. (confirmée)
-- Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]` ; aucune question n'est ouverte ; chaque référence se résout. (confirmée)
-- La checklist est validée, et pour une story d'une feature, la feature n'est pas `dropped`. (confirmée)
+- Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. (confirmée)
+- Aucune question n'est ouverte et chaque référence se résout. (script)
+- La checklist est validée. (confirmée)
 
 ### Story : in-progress
 
@@ -468,7 +491,7 @@ Aucune gate.
 
 ### Story : dropped
 
-- Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon). (confirmée)
+- Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon). (script)
 
 ## Spike
 
@@ -522,7 +545,7 @@ Aucune gate.
 
 ### Spike : dropped
 
-- Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon). (confirmée)
+- Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon). (script)
 
 ## Bug
 
@@ -575,4 +598,4 @@ Aucune gate.
 
 ### Bug : dropped
 
-- Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon). (confirmée)
+- Une décision enregistre pourquoi le ticket est `dropped` (retiré de la feature, ne sera pas corrigé, doublon). (script)

@@ -84,10 +84,20 @@ Ask when the intent is ambiguous.
    A standard that applies and is not followed is an `exception` decision.
 7. **Group.** Run `links.py set-features ftr-<nnn> req-<nnn>…` to set this feature in the `features` of the chosen requirements (a wrong ID refuses all, and `--remove` takes the feature out); a requirement still missing is first written through `agf-capability` (no voice change), as `proposed`.
    The feature does not list them: `links.py incoming <id>` computes the list when read.
-   The « terminé quand » checks cite the requirement criteria they prove (`req-<nnn>#ac<n>`).
+   The « terminé quand » checks cite the requirement criteria they prove (`req-<nnn>#ac<n> « <titre du critère> »`).
 8. **Contracts.** Ask whether the feature creates or changes an interface contract.
    If yes, invoke `agf-architecture` (no voice change, « Contract changes of a feature ») to write the files in `contracts/`, and write the table rows it gives you (« Contrat » is the exact name of a row of the architecture's `## Contrats`, « Nature » is `compatible` or `cassant`); if no, write « Aucune. ».
 9. Record choices the user made (a declined suggestion included) as decisions, and gaps as questions, only through `entries.py`.
+
+## Split a feature
+
+To carve a feature out of another (a light feature out of a draft one), name the part taken out as a slice:
+
+1. Create the new feature (Create, steps 1 to 5) for that part and give it a `slice`, a short lowercase slug (`relance-mail`); give the old feature a `slice` too when it has none.
+2. Re-group through `agf-capability` (no voice change): for each requirement that moves, replace the old feature by the new one in its `features` and set its `slice` to the slice that owns it.
+   A requirement has one slice and cannot stay in both features: when both need it, split it into two requirements through `agf-capability`, one per slice, never keep one under both.
+3. Revise the old feature: remove what moved from its scope and from its « terminé quand » checks, and record the split as a decision of each feature through `entries.py`.
+4. Run `transition.py set <ftr> ready --check-only` on both: the coverage skips a requirement of the other slice, and `gained_criteria` lists the criteria a shared requirement gained since the other feature's last check; tell the PM before the verdict.
 
 ## Update
 
@@ -193,11 +203,15 @@ With nothing piped the script refuses at once (exit 2); a here-document is alway
 7. Status: `transition.py set <id> validated --check-only`, and the `to_confirm` lines it returns.
 8. After every write: `check.py --paths <files written>`; then the promotion audit, the `captured` event and the outcome event `logs.py event --input '<json>'`.
 
+**A review finding about a requirement**: `agf-feature` is the skill that holds the findings of step 6 (`agf-review` hands them back to its caller and updates nothing).
+A finding of gravité `critique` or `élevée` that names a requirement the feature groups, or a criterion of one, is not turned into a question: invoke `agf-capability` (no voice change) in its headless step « Update from a review », with the finding in the form of `{project-root}/agf-method/headless.md` ("A finding sent to an artefact's skill"), `reviewer` being `agf-review` and `artefact` the feature.
+A finding that names no requirement, and one of another gravity, stays a question or an assumption as before.
+
 **Stop as `blocked`** when the request names no requirement, no source and no feature to update; write nothing and give that as the `reason`.
 
 **Where a user would be asked**: the brain dump and the coaching questions (infer, tag `[hypothèse]`, or record an open question; a domain implication the input leaves silent is always an open question); the rigor probe (take the heavier rigor); which requirements a feature groups when the request names none (only if the sources settle it, otherwise `blocked`).
 
-**Manual gates**: setting the feature to `validated` is a manual gate (D60, D68): the run writes every file, copies the `to_confirm` lines of `transition.py` verbatim into `manual_gates`, leaves the statuses where they are and ends `partial`. `ready`, `in-progress` and `done` are never reached by this skill's headless run: the headless Accept below records a verdict and the workflow sets the statuses.
+**Manual gates**: setting the feature to `validated` is a manual gate (D60, D68): the run writes every file, copies the `to_confirm` lines of `transition.py` as `{"stories": [], "line": "<the line, verbatim>"}` objects into `manual_gates`, leaves the statuses where they are and ends `partial`. `ready`, `in-progress` and `done` are never reached by this skill's headless run: the headless Accept below records a verdict and the workflow sets the statuses.
 
 **Headless Accept** (result intent `accept`, when the request asks to accept the feature) is verdict-only (D102): it records the verdict and changes no status.
 

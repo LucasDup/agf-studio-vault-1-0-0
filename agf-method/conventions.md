@@ -36,8 +36,10 @@ Every fact used as evidence carries its origin.
 
 An assumption is evidence with the origin `inference`; it is confirmed or replaced before the artefact relies on it.
 
-**Supplied sources** (exports, workshop reports, e-mails, spreadsheets) stay outside the vault: they often hold names and personal data, which the vault records only by role and organisation.
-An artefact cites a source by its title, its date and where it lives (a wiki space, a shared folder, a mailbox, named by role), and quotes the short excerpt it relies on, so it stands alone if the source moves.
+**Supplied sources** (exports, workshop reports, e-mails, spreadsheets) often hold names and personal data, which the vault records only by role and organisation.
+A source an artefact relies on is first promoted: `inbox.py promote` copies the inbox file into a `source` artefact (`src-<nnn>`, `product-knowledge/sources/`) that holds the anonymised digest and, for a text file, its frozen text, and prose cites the source by that ID (`src-001`), never by an `inbox/` path.
+A source that lives elsewhere (a wiki space, a shared folder, a mailbox, named by role) is cited by its title, its date and where it lives, with the short excerpt the artefact relies on, so it stands alone if the source moves.
+A `source` records its author as a role and an organisation and the document's own date (`dated`), the one exception to « No dates and no authors » above, since git cannot know them.
 
 **Company standards** read through the company knowledge are `[document]` evidence, cited as a pin: `ck:<id>` and its version (`ck:7-securite#7-2-cryptographie@6e987c9`), never copied.
 They are not links between artefacts and are not stored in frontmatter; the architecture lists them in "Standards hérités", other artefacts cite them in their provenance or constraints (`knowledge/company-knowledge.md`).
@@ -46,6 +48,7 @@ They are not links between artefacts and are not stored in frontmatter; the arch
 
 Decisions and questions are entries inside the artefact they concern, in its `## Décisions` and `## Questions ouvertes` sections.
 They are written only by the entries script, through the artefact's skill; the model never writes or numbers them by hand.
+The script also creates the two sections, « Décisions » first and « Questions ouvertes » second, with the first entry: a skill that writes an artefact leaves them out, and a missing one is inserted in that order.
 The artefact holds only what is in force: an answered, dropped, moved or replaced entry leaves it for the shared history (below).
 
 **Where they exist**
@@ -53,7 +56,7 @@ The artefact holds only what is in force: an answered, dropped, moved or replace
 | Section | Types |
 |---|---|
 | `## Décisions` | every type (feature, PRD, capability, requirement, KPI, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture, the `adr` and the `repository`, which hold none (an architecture decision is itself an artefact) |
-| `## Questions ouvertes` | feature, PRD, architecture, design, experience, screen, capability, KPI, journey, story, spike, bug |
+| `## Questions ouvertes` | opportunity, feature, PRD, architecture, design, experience, screen, capability, KPI, journey, story, spike, bug |
 
 **IDs and citations**
 
@@ -117,7 +120,9 @@ A question blocks only the artefact it sits in: a question that must hold back a
 **The shared history**
 
 - One committed file per piece of work, `product-delivery/history/<name>.md`, where `<name>` is the memlog's session name (an artefact ID, `prd`, `architecture`, or `<YYYY-MM-DD>-<slug>`).
-  It is not an artefact (no type, no ID), is written only by the scripts, and holds the same entries in the same format, each preceded by its origin line `Origine : <artefact id> · <reason>`, the reason being `answered`, `dropped`, `replaced`, `moved`, `corrected` or `kept`.
+  It is not an artefact (no type, no ID), is written only by the scripts, and holds the same entries in the same format, each preceded by its origin line `Origine : <artefact id> · <reason> · <date> · <role> · r<n>`, the reason being `answered`, `dropped`, `replaced`, `moved`, `corrected` or `kept`.
+  The date is the move's, the role is the one that caused it (the `by` of the decision, of the closing or of the correction; `--by` on `answer` and `move`), `-` for either when unknown (a line written before 0.9.0 has both as `-`), and `r<n>` counts the times the entry ID was written in this file, so `<file>#<entry>@r<n>` is unique.
+  A replaced decision carries `Remplacée par : <id>#d<n>`, the decision that replaced it.
 - A move writes the history first and the artefact second, so an interruption never loses an entry.
 - Under `## Décisions` the artefact shows the decision in force and, where decisions were replaced, one line « n décision(s) remplacée(s), voir l'historique ».
 - Entry IDs are unchanged by a move and never reused; citations such as `prd#d3` or `ftr-002#q1` keep resolving, because the consistency check looks in the history too.

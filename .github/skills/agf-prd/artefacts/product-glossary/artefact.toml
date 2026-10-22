@@ -4,7 +4,7 @@ trigram = ""                          # living document, no ID
 owner = "pm"
 skill = "agf-prd"
 path = "product-knowledge/PRODUCT-GLOSSARY.md"
-template_version = 3
+template_version = 4
 statuses = ["active"]
 initial_status = "active"
 

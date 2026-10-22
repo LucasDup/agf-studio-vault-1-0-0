@@ -20,6 +20,7 @@ import sys
 import time
 import tomllib
 import unicodedata
+from datetime import datetime
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -38,7 +39,7 @@ QUESTIONS_HEADING = "Questions ouvertes"
 QUESTION_STATES = ("open", "answered", "dropped", "moved")
 SLUG_AROUND = 50
 
-NUMBERED = r"(?:opp|kpi|req|jrn|ftr|sty|spk|bug|adr|sc)-\d{3,}"
+NUMBERED = r"(?:opp|kpi|req|jrn|ftr|sty|spk|bug|adr|sc|src)-\d{3,}"
 CAPABILITY = r"cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 ENTRY = r"(?:d|q|ac|sc|st|cp|s)\d+"
 LINK_RE = re.compile(
@@ -557,6 +558,48 @@ def criteria_of(text: str) -> list[tuple[str, bool]]:
     ]
 
 
+def criterion_titles(text: str) -> dict[str, str]:
+    """The title of each acceptance criterion heading of a requirement by local ID, struck-out marks removed."""
+    return {
+        m.group(1): m.group(2).strip().removeprefix("~~").removesuffix("~~").strip()
+        for m in CRITERION_HEADING_RE.finditer(mask(text))
+    }
+
+
+# A citation of a criterion in text, with the title recorded at citation time when the citing line gives it: `req-014#ac2 « titre »` (G-169).
+CITATION_RE = re.compile(r"(?<![\w/#:.-])(req-\d{3,})#(ac\d+)(?!\w)`?(?:[ \t]*«[ \t]*([^»\n]*?)[ \t]*»)?")
+
+
+@dataclass(frozen=True)
+class Citation:
+    id: str  # `req-014`
+    entry: str  # `ac2`
+    line: int  # 1-based
+    recorded: str | None  # the title written after the citation, `None` when the line gives none
+    text: str  # the citing line, stripped
+
+    @property
+    def ref(self) -> str:
+        return f"{self.id}#{self.entry}"
+
+
+def find_citations(text: str, first_line: int = 1) -> list[Citation]:
+    """Each `req-nnn#acN` in the text (fenced code and comments left out), with the title recorded after it when there is one."""
+    lines = text.split("\n")
+    found: list[Citation] = []
+    for number, line in enumerate(mask(text).split("\n"), first_line):
+        for match in CITATION_RE.finditer(line):
+            recorded = match.group(3)
+            found.append(Citation(match.group(1), match.group(2), number, recorded, lines[number - first_line].strip()))
+    return found
+
+
+def contract_files(root: Path) -> list[Path]:
+    """The files of the features' `contracts/` folders, in path order: they are no artefacts, in the contract's own format."""
+    base = root / "product-delivery/features"
+    return sorted(p for p in base.glob("*/contracts/*") if p.is_file()) if base.is_dir() else []
+
+
 def contracts_of(text: str) -> list[dict[str, Any]]:
     """The rows of a feature's « Évolutions de contrat » table, in order: `{line, contract, file, nature, story}`.
 
@@ -980,7 +1023,10 @@ def read_artefact(path: Path, root: Path, types: dict[str, ArtefactType] | None 
 # `product-delivery/history/<name>.md`: not an artefact (no type, no ID), written only by scripts (D73, REQ-16.7).
 # Same entry format as an artefact's `## Décisions` and `## Questions ouvertes`, each entry preceded by its origin line.
 
-ORIGIN_RE = re.compile(r"^Origine : (\S+) · (\S+)$")
+# `Origine : <artefact> · <reason> · <date of the move> · <role> · r<n>`: the date and role of the move (`-` when unknown,
+# as on a line written before 0.9.0) and the revision `r<n>` of the entry's ID in this file, so `<file>#<entry>@r<n>`
+# is unique (G-146). A line from before 0.9.0 has the first two fields only.
+ORIGIN_RE = re.compile(r"^Origine : (\S+) · (\S+)(?: · (\S+) · ([^·]+?) · r(\d+))?$")
 SUPERSEDED = "corrected"  # the earlier text of a corrected entry: its ID is still in force in the artefact
 
 
@@ -990,6 +1036,9 @@ class HistoryEntry:
     origin: str  # the artefact ID the entry left, or the session name for a kept memlog entry
     reason: str  # answered, dropped, replaced, moved, corrected, kept
     file: str  # path relative to the vault
+    date: str = ""  # the move's date, `-` or empty when unknown
+    by: str = ""  # the role that caused the move, `-` or empty when unknown
+    revision: int = 0  # the n-th time this entry ID was written in this file (1 for the first), 0 before 0.9.0
 
 
 def in_history(root: Path, path: Path) -> bool:
@@ -1020,10 +1069,21 @@ def history_text(name: str) -> str:
     )
 
 
-def append_history(root: Path, name: str, kind: str, origin: str, reason: str, block: list[str]) -> str:
-    """Add an entry, preceded by its origin line, at the end of the history's section; returns the history's path."""
+def origin_line(origin: str, reason: str, date: str, by: str, revision: int) -> str:
+    return f"Origine : {origin} · {reason} · {date or '-'} · {by or '-'} · r{revision}"
+
+
+def append_history(
+    root: Path, name: str, kind: str, origin: str, reason: str, block: list[str], *, date: str = "", by: str = ""
+) -> str:
+    """Add an entry, preceded by its origin line, at the end of the history's section; returns the history's path.
+
+    The origin line carries the date and role of the move and the entry's revision in this file (G-146)."""
     path = history_path(root, name)
     text = read_text(path) if path.is_file() else history_text(name)
+    first = ENTRY_START_RE.match(block[0]) if block else None
+    revision = 1 + sum(1 for h in history_entries(root, name) if first and h.entry.id == first.group(1))
+    date = date or datetime.now().astimezone().date().isoformat()
     lines = text.split("\n")
     section = find_section(mask(text).split("\n"), DECISIONS_HEADING if kind == "decision" else QUESTIONS_HEADING)
     if section is None:
@@ -1031,7 +1091,7 @@ def append_history(root: Path, name: str, kind: str, origin: str, reason: str, b
     last = section[1]
     while last > section[0] + 1 and not lines[last - 1].strip():
         last -= 1
-    lines[last:last] = ["", f"Origine : {origin} · {reason}", *block]
+    lines[last:last] = ["", origin_line(origin, reason, date, by, revision), *block]
     path.parent.mkdir(parents=True, exist_ok=True)
     write_text(path, "\n".join(lines).rstrip("\n") + "\n")
     return path.relative_to(root).as_posix()
@@ -1048,7 +1108,17 @@ def history_entries(root: Path, name: str) -> list[HistoryEntry]:
     found = []
     for entry in decisions_of(text) + questions_of(text):
         before = ORIGIN_RE.match(lines[entry.line - 2]) if entry.line >= 2 else None
-        found.append(HistoryEntry(entry, before.group(1) if before else "", before.group(2) if before else "", rel))
+        found.append(
+            HistoryEntry(
+                entry,
+                before.group(1) if before else "",
+                before.group(2) if before else "",
+                rel,
+                before.group(3) or "" if before else "",
+                before.group(4) or "" if before else "",
+                int(before.group(5) or 0) if before else 0,
+            )
+        )
     return found
 
 

@@ -5,24 +5,24 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Décisions
 
-Origine : architecture · kept
+Origine : architecture · kept · - · - · r1
 - **d1** · 2026-10-21 · agf-studio-back:ci/contract fusionne les fichiers de contrat complets par paths et components.schemas seulement : un schéma partagé (Problem) doit être identique dans chaque fichier, et aucun components.parameters ne survit [observé]. Le chemin agf-studio-back:contracts/openapi.yaml est prévu par ce script [observé]. ck:2-architecture#2-3-conception-d-api-rest@a02aa42 : 503 avec Retry-After, erreur avec code, reference, message [document].
   - Raison : retenu du session log
   - Décidé par : session
 
-Origine : architecture · kept
+Origine : architecture · kept · - · - · r1
 - **d2** · 2026-10-21 · conversations.yaml repris : abandon et reprise par PATCH (ftr-002#d11), « OK » asynchrone sur une révision relue par POST merges, nouveau « OK » après conflit résolu (ftr-002#d10), cause typée des erreurs de session (sty-021#c1), schéma Problem partagé (adr-058), aucun verbe dans les chemins (ck:2-architecture#2-3@a02aa42). Questions ftr-002#q8 et #q9, q6 abandonnée.
   - Raison : retenu du session log
   - Décidé par : session
 
-Origine : architecture · kept
+Origine : architecture · kept · - · - · r1
 - **d4** · 2026-10-22 · [hypothèse] connexions, repositories-lies et demarrage se déduisent de leurs faits ; inbox et configuration se déclarent par PATCH ; tout membre peut sauter ; la progression compte tout statut sur la branche principale et répond 503 si le vault ne se lit pas. Dépend de ftr-004#q2, q3, q5, q6 (product owner, UX).
   - Raison : retenu du session log
   - Décidé par : session
 
 ## Questions ouvertes
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q2** · 2026-10-20 · dropped · Quelle règle fixe ce qui entre dans le journal, qui ne s'efface pas, et ce qui reste dans une table effaçable ? Aujourd'hui seul le texte des commentaires est effaçable (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/GdprErasureService.java, qui précise que l'effacement n'affecte jamais event_log), alors que event_log garde l'identifiant OIDC de l'acteur et que cap-donnees-personnelles annonce la suppression des identifiants d'annuaire du journal. Le rôle d'écriture du journal, limité à INSERT et SELECT, interdit aussi toute pseudonymisation après coup.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -30,7 +30,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur le journal d'approbations et l'effacement des données personnelles : adr-015 retire le journal signé et la capability cap-donnees-personnelles est retired.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q4** · 2026-10-20 · dropped · Est-il acceptable que l'échec de la copie WORM n'interrompe pas la requête (fail-open, après commit) ? EventLogWriter journalise l'erreur et continue, en renvoyant l'alerte à une requête de jointure qui n'existe pas dans le code (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java), alors que la preuve doit survivre à la perte de la base (scénario d'acceptation sur la suppression du dépôt, D1.2 du planning). Le commentaire du code renvoie à une décision du sponsor non datée et non retrouvée dans les documents.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -38,7 +38,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur la copie WORM : adr-016 la retire.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q5** · 2026-10-20 · dropped · Les réglages de session du code sont-ils voulus ? Le planning fixe un cookie préfixé __Host-, SameSite Strict, une inactivité de 30 minutes et une durée absolue de 8 heures (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D2.3, 2026-05-10) ; le code pose SameSite Lax et ne configure aucun délai (bmad-ihm:backend/src/main/resources/application.yml, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auth/SecurityConfig.java).
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -46,7 +46,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur le cookie de session : adr-024 retire l'authentification et la session.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q8** · 2026-10-20 · dropped · Quel est l'annuaire d'authentification du produit : Ping Identity ou ForgeRock ? Le planning, le code et la capability cap-acces disent Ping Identity (bmad-ihm:backend/src/main/resources/application.yml) ; le README annonce un OIDC ForgeRock (bmad-ihm:README.md, section Stack cible) et la contrainte d'entreprise ck:7-securite#7-6-oidc-oauth2@6630f5f décrit un fournisseur d'entreprise propre. La capability et l'architecture supposent aujourd'hui Ping Identity.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -54,7 +54,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur l'annuaire Ping Identity ou ForgeRock : adr-024 retire l'authentification.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q9** · 2026-10-20 · dropped · Le sponsor confirme-t-il la projection des demandes de modification dans artifact_index avec le discriminant source_type (git ou native) ? L'arbitrage du 2026-09-20 la recommandait en demandant une confirmation explicite avant le développement (bmad-ihm:_bmad-output/planning-artifacts/sprint-change-proposal-2026-09-20.md, section 2.4) ; elle est livrée (bmad-ihm:db/migration/V000000000028__add_source_type_to_artifact_index.sql) sans trace de confirmation dans les sources lues.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -62,7 +62,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur la projection des demandes de modification : cap-demandes-modification est retired et adr-014 retire l'index.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q11** · 2026-10-20 · dropped · Deux écritures simultanées dans le journal peuvent-elles lire le même hash précédent et fourchonner la chaîne ? EventLogWriter lit la dernière entrée par SELECT ... ORDER BY ts_utc DESC LIMIT 1 puis insère, sous isolation REPEATABLE_READ, sans verrou sur la chaîne (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java) ; la chaîne est globale à l'instance. [hypothèse] aucun test lu ne couvre l'écriture concurrente.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -70,7 +70,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur la chaîne de hash du journal : adr-015 la retire.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q13** · 2026-10-20 · dropped · Comment se construit l'identifiant source_event_id d'une entrée du journal pour chaque type d'événement ? La règle d'unicité (source, source_event_id) est décidée (adr-011), mais aucune convention n'est écrite : une clé sans l'acteur a fait fusionner deux approbations distinctes d'une demande de modification et bloqué le contrôle à quatre yeux, corrigé dans ApprovalService (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, commentaire de la Story 5.12). Deux services respectant l'unicité peuvent encore se tromper de clé.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -78,7 +78,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La question portait sur la clé source_event_id du journal : adr-015 retire le journal et adr-023 retire l'ingestion des événements.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q3** · 2026-10-20 · dropped · Quelle est la cible d'hébergement réelle et qui la valide ? Le planning décrit un cluster Kubernetes managé sur AWS à Paris, une base managée multi-AZ, un déploiement par Helm, des images signées et une reprise sur Francfort (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D5.1 à D5.13, 2026-05-10) ; le code n'a que deux modules Terraform (réseau sur deux zones, stockage WORM), des étapes de construction et de déploiement vides dans la CI et aucun environnement (bmad-ihm:infra/README.md, bmad-ihm:.gitlab-ci.yml), et le README annonce « on-prem ou tenant AWS UE dédié » (bmad-ihm:README.md). De plus, la contrainte d'entreprise ck:4-bases-de-donnees-offre-de-service@3988ff9 demande une validation du choix de base par l'équipe responsable des bases : aucune source ne dit qu'elle a eu lieu (non vérifié).
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -86,7 +86,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : La cible d'hébergement de BMAD-IHM (cluster, base managée) et la validation de la base ne valent plus : adr-014 retire la base ; l'accès d'un déploiement partagé est dans architecture#q17 et prd#q11.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q6** · 2026-10-20 · dropped · Quelles conventions d'API gouvernent : celles du planning ou la contrainte d'entreprise ck:2-architecture#2-3-conception-d-api-rest@a02aa42 ? Le planning retient des réponses sans enveloppe, des erreurs RFC 9457 et une pagination par curseur (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D3.3, D3.5 et section Format Patterns, 2026-05-10) ; la contrainte demande une enveloppe data, un format d'erreur avec code applicatif et référence de log, et une pagination par offset sous 10 000 éléments. Le code suit le planning (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ArtifactPage.java) ; aucune exception à la contrainte n'est écrite.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -94,7 +94,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Les conventions d'API comparées étaient celles du code de BMAD-IHM : l'API d'agf-studio est nouvelle, la question est reposée dans architecture#q19.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q7** · 2026-10-20 · dropped · Les décisions du planning sur la description OpenAPI du contrat (springdoc avec contrôle Spectral en CI, D3.2) et sur la mise à jour en direct de la piste d'audit par Server-Sent Events (D3.6), toutes deux du 2026-05-10 dans bmad-ihm:_bmad-output/planning-artifacts/architecture.md, sont-elles abandonnées ou seulement en attente ? Le code n'a ni dépendance OpenAPI ni point d'entrée text/event-stream (bmad-ihm:backend/pom.xml, bmad-ihm:frontend/package.json).
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -102,7 +102,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : OpenAPI et les événements poussés étaient des décisions du planning de BMAD-IHM : la documentation de l'API d'agf-studio est reposée dans architecture#q19, et aucun événement poussé n'est prévu (adr-023).
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q10** · 2026-10-20 · dropped · Comment le produit s'exploite-t-il : supervision, traces et logs ? Le planning prévoit Prometheus et Grafana, des traces OpenTelemetry, des logs JSON vers la pile de la banque et des alertes sur la rupture de chaîne (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D3.10, D5.8 et D5.9, 2026-05-10) ; le code expose seulement /actuator/prometheus et ne contient ni exporteur OpenTelemetry ni encodeur de logs JSON (bmad-ihm:backend/pom.xml), et la pile de logs de la banque reste à confirmer par le sponsor selon le planning lui-même.
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -110,14 +110,14 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : L'exploitation décrite était celle de BMAD-IHM (supervision de la chaîne de preuve) : la première livraison tourne en local, et la supervision est reportée dans le document.
 
-Origine : architecture · corrected
+Origine : architecture · corrected · - · - · r1
 - **q1** · 2026-10-20 · open · Les services d'application doivent-ils rester en JDBC direct et importer des classes d'adapter, ou passer par des ports comme le prévoient le document de planification (ports de dépôt) et la contrainte d'entreprise ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 ? Aujourd'hui EventLogWriter et ApprovalService utilisent JdbcTemplate (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java), ChangeProposalService importe adapter.out.persistence (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java), et le seul test d'architecture de dépendance ne garde que le domaine. À trancher aussi : garder les noms de paquets adapter/in et adapter/out du code, ou ceux du planning et de la contrainte (infrastructure).
   - Posée par : exécution headless
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q14** · 2026-10-20 · dropped · Garder Angular 20, Spring Boot 3.5 et Java 21 est-il une exception aux contraintes d'entreprise, et faut-il l'écrire comme telle ? La contrainte ck:6-developpement-frontend-angular@7599d1c donne Angular 19.x, TypeScript 5.8 et Node 24, et ck:3-developpement-backend-java#3-1-stack-technique@636d758 donne Java 25 et Spring Boot 4.x ; le code a Angular 20.3, TypeScript 5.9, Java 21 et Spring Boot 3.5.3 (bmad-ihm:frontend/package.json, bmad-ihm:backend/pom.xml) et le cadrage garde ce socle « pour l'instant » [déclaré]. Aucune décision de type exception n'est écrite : la date de revue et le risque sont à donner par le product owner.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
@@ -125,7 +125,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Remplacée par l exception adr-032, qui enregistre l écart de version avec les standards d entreprise, son risque et sa date de revue.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q12** · 2026-10-20 · dropped · Quelle est la politique de montée de version des composants épinglés ? Le planning note que le support open source de Spring Boot 3.5 s'arrête le 2026-06-30 et celui d'Angular 20 le 2026-11-28 (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, section Starter Template Evaluation, 2026-05-10) ; le code épingle Spring Boot 3.5.3 et Angular 20.3.26 (bmad-ihm:backend/pom.xml, bmad-ihm:frontend/package-lock.json). Ces dates n'ont pas pu être revérifiées sur le web dans cette exécution (non vérifié).
   - Posée par : exécution headless
   - Responsable : sponsor
@@ -133,7 +133,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Remplacée par l exception adr-032 : les dates de fin de support du planning y sont dans le risque, avec la revue au 2026-11-15, plus tôt que la date d Angular 20 ; la question était datée du 2026-11-20 et son responsable, sponsor, est un rôle de l ancienne direction que correct ne peut pas changer.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q18** · 2026-10-20 · dropped · adr-005, adr-006 et adr-008 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-006 reste vraie par sa borne, puisque adr-019 n'écrit jamais dans git.
   - Posée par : exécution headless
   - Responsable : Architect
@@ -141,7 +141,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : adr-028, adr-029 et adr-030 remplacent adr-005, adr-008 et adr-006 : la question est tranchée par la demande de coordination.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q16** · 2026-10-20 · dropped · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise (prd#q10) ? Les skills de la méthode ne tournent aujourd'hui que dans Claude Code ou Copilot (agf-method/help/agents.md), ce qui contraint le choix : un runtime qui ne les charge pas ne ferait pas agir le super agent sur un artefact. La discussion est hors de la première feature (prd#d7) ; aucun composant n'est prévu pour elle dans cette architecture.
   - Posée par : exécution headless
   - Responsable : Architect
@@ -149,7 +149,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Doublon, et dépassée par la réorientation (prd#d12, prd#d13) : elle ne visait que le super agent et proposait des SDK et un proxy ; le choix du harnais réutilisé est porté par architecture#q24.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q17** · 2026-10-20 · dropped · Quelle décision d'accès faut-il avant un déploiement partagé ? adr-024 laisse la première livraison sans authentification, pour un usage local ou d'une seule équipe ; le PRD ne dit pas si agf-studio tourne dans le réseau de l'entreprise (prd#q11), et la contrainte ck:7-securite#7-6-oidc-oauth2@6630f5f impose Authorization Code avec PKCE dès qu'il y a un OIDC.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
@@ -157,7 +157,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Tranchée par adr-041 (connexion GitHub OAuth avec les comptes gérés de l'entreprise, appartenance à l'organisation, habilitation par trigramme) et adr-045 (un seul trigramme au MVP) ; la conformité PKCE reste dans architecture#q25. Le script ne permet pas de répondre à une question de l'architecture par une ADR, d'où l'abandon avec renvoi.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q24** · 2026-10-20 · dropped · Le Copilot SDK (Copilot CLI piloté en mode serveur, un client par utilisateur, authentification OAuth GitHub, usage facturé à l'abonnement Copilot de chaque utilisateur [document] docs.github.com/en/copilot/how-tos/copilot-sdk/set-up-copilot-sdk/github-oauth) convient-il comme harnais réutilisé (prd#d13) ? Retenu comme piste par le product owner, tous les PO et BA ayant une licence Copilot [déclaré] (2026-10-20). À prouver : (1) Copilot CLI en mode serveur charge les agents et les skills d'agf-method depuis l'espace ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, compatibles avec les restrictions d'IP et le SSO, depuis le poste puis depuis EKS (prd#d21) ; (3) le stockage et le renouvellement des jetons GitHub respectent les contraintes de sécurité de l'entreprise ; (4) les conditions d'utilisation permettent ce mode d'usage ; (5) le risque de la préversion du SDK est acceptable. Devient bloquante pour la première feature qui fait discuter un agent ; les points 1 et 2 se prouvent par un spike.
   - Posée par : product owner d'agf-studio
   - Responsable : Architect
@@ -165,7 +165,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Dépassée par la revue du 2026-10-20 : le Copilot SDK est en disponibilité générale (adr-046) et Copilot CLI charge les skills de .github/skills ; les points encore à prouver sont repris dans une nouvelle question.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q25** · 2026-10-20 · dropped · Comment l'architecture tient-elle l'identité du MVP sur serveur (prd#d24) ? À fixer et à prouver : (1) la connexion « Se connecter avec GitHub » (comptes gérés, SSO de l'entreprise) respecte ck:7-securite#7-6-oidc-oauth2 (Authorization Code avec PKCE) ou demande une exception ; (2) l'application OAuth est autorisée par l'organisation GitHub de l'entreprise, et les IP de sortie d'EKS par ses restrictions d'IP ; (3) agf-studio vérifie que l'utilisateur appartient à l'organisation GitHub de l'entreprise ; (4) le jeton GitHub n'est gardé qu'en mémoire le temps de la session ; (5) les deux jetons GitLab de l'espace (lecture et écriture sur le vault, lecture seule sur le code) sont rangés dans un gestionnaire de secrets, leur expiration est signalée au tech lead avant l'échéance, et ils sont supprimés à la fermeture de l'espace ; (6) chaque commit et chaque merge request du bot GitLab nomme l'utilisateur qui l'a demandé ; (7) chaque session d'agent ne reçoit que les jetons de son utilisateur et de son espace. La délégation GitLab par utilisateur est l'étape suivante.
   - Posée par : product owner d'agf-studio
   - Responsable : Architect
@@ -173,7 +173,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-041, adr-046, adr-048, adr-050 et adr-052 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q15** · 2026-10-20 · dropped · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-019 montre le nom de git tel quel en attendant la réponse [hypothèse].
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
@@ -181,7 +181,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Réglée par adr-060 : l'auteur d'une modification s'affiche tel que git l'enregistre (prd#d30) ; la question ne peut pas être « answered » par le script, qui n'accepte pas un adr comme réponse
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q23** · 2026-10-20 · dropped · Le product owner confirme-t-il les décisions que la coordination a proposées ? Sont à confirmer : adr-013 à adr-016, adr-017 à adr-019, adr-023 à adr-031, adr-033 à adr-035 et l'exception adr-032 ; chacune porte « Décidé par : exécution headless » tant qu'il ne les a pas confirmées, ce qui est une porte avant le statut active.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
@@ -189,21 +189,21 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-15
   - Raison : Confirmation par délégation du product owner d'agf-studio (2026-10-21) des décisions adr-013 à adr-016, adr-017 à adr-019, adr-023 à adr-031, adr-033 à adr-035 et de l'exception adr-032 ; la mention « exécution headless » reste, la méthode n'offrant pas d'entrée de confirmation
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q34** · 2026-10-21 · dropped · Les emplacements du Paradigme, des Conventions, de la Pile technique et de la Carte capabilities → architecture nomment encore bmad-ihm (backend/src/main/java/tech/bank/bmadihm/…, frontend/src/app/) alors que les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9), qui n'ont encore aucun code [observé]. Quels paquets et quels dossiers le back end et le front gardent-ils, et les conventions [ADOPTÉ] lues dans bmad-ihm valent-elles encore ? La décision adr-058 corrige le seul chemin du fichier OpenAPI.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - Raison : Réglée le 2026-10-21 : les sections Paradigme, Conventions, Pile technique et Carte capabilities → architecture nomment agf-studio-back et agf-studio-front [observé] ; le script n'accepte pas une réponse sans décision d<n>
 
-Origine : architecture · corrected
+Origine : architecture · corrected · - · - · r1
 - **q33** · 2026-10-20 · open · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage), et quelle feature les écrit dans son dossier contracts/ (adr-036) ? La section Contrats ne liste encore que les routes de lecture du vault.
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q30** · 2026-10-20 · dropped · Que reste-t-il à prouver pour le Copilot SDK comme harnais (prd#d13, adr-046) ? (1) Copilot CLI charge les agents d'agf-method (.github/agents), en plus des skills de .github/skills, déjà confirmé ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, avec les restrictions d'IP, depuis le poste puis depuis EKS ; (3) un Copilot CLI tourne dans un conteneur de session piloté à distance par le SDK Java ; (4) les conditions d'utilisation permettent ce mode d'usage. Les points 1 à 3 se prouvent par un spike.
   - Posée par : Architect
   - Responsable : Architect
@@ -211,7 +211,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Spike spk-001 du 2026-10-21 : points 1 et 2 tenus depuis le poste, point 3 tenu en deux moitiés (jonction setCliUrl à exercer par sty-020), point 2 depuis EKS porté par q28, point 4 au product owner ; rapport inbox/spike-spk-001/rapport-2026-10-21.md
 
-Origine : architecture · answered
+Origine : architecture · answered · - · - · r1
 - **q37** · 2026-10-22 · answered · adr-065 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-053. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?
   - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
   - Responsable : Architect
@@ -219,7 +219,7 @@ Origine : architecture · answered
   - Réponse : architecture#d10
   - Texte de la réponse : Les deux règles d'adr-065 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard (adr-064), et le diff d'une conversation est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation ; elles se livrent dans ftr-002, pas seulement dans ftr-007. Le contrat conversations de ftr-002 cite adr-065 au lieu d'adr-053, et les stories sty-020, sty-022 et sty-024 sont à reprendre sur ces deux règles avant leur construction.
 
-Origine : architecture · answered
+Origine : architecture · answered · - · - · r2
 - **q33** · 2026-10-20 · answered · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage, runs de la factory), et quelle feature les écrit dans son dossier contracts/ (adr-036) ? La section Contrats ne liste encore que les routes de lecture du vault, celles des conversations et le contrat `runs` à écrire (adr-062).
   - Posée par : Architect
   - Responsable : Architect
@@ -228,7 +228,7 @@ Origine : architecture · answered
   - Réponse : architecture#d11
   - Texte de la réponse : Les contrats de la plateforme sont nommés dans la section Contrats de l'architecture, chacun avec la feature qui l'écrit dans son dossier contracts/ (adr-058) : conversations, conversation-stream et conversation-review par ftr-002 ; space-setup et space-progress par ftr-004 ; repositories par ftr-005 ; session, spaces et space-gitlab-tokens par ftr-007 ; neurones-token et neurones-links par ftr-009 ; vault-graph, refresh et runs restent à écrire par la feature qui les porte.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q26** · 2026-10-20 · dropped · Comment agf-studio lit-il l'appartenance d'un utilisateur au groupe de l'annuaire d'un trigramme (prd#d26), alors que la connexion passe par GitHub (prd#d24) ? Piste [hypothèse] : avec les comptes GitHub gérés, les groupes du fournisseur d'identité peuvent être reliés à des équipes GitHub, qu'agf-studio lirait avec le jeton de l'utilisateur ; sinon, un accès en lecture à l'annuaire de l'entreprise. À vérifier avec l'équipe qui administre l'entreprise GitHub et l'annuaire.
   - Posée par : product owner d'agf-studio
   - Responsable : Architect
@@ -236,7 +236,7 @@ Origine : architecture · dropped
   - À revoir le : 2026-11-20
   - Raison : Ses prémisses sont remplacées : prd#d24 et prd#d26 sont remplacées par prd#d30 et prd#d28, et sur le poste la liste de logins de la configuration tient lieu d'habilitation (prd#d41, adr-064). La question reste pour la tranche partagée et est reposée sur ces décisions.
 
-Origine : architecture · dropped
+Origine : architecture · dropped · - · - · r1
 - **q35** · 2026-10-21 · dropped · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état (adr-061) ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (profil local), puis une API de l'orchestrateur ou un appel du client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
   - Posée par : exécution headless
   - Responsable : Architect

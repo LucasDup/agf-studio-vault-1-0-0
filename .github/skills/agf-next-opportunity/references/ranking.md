@@ -11,6 +11,7 @@ The ranking proposes and the PM decides: the criteria below guide the order, the
 3. **Nearest deadline still ahead.** A deadline in the future counts, the nearest first, with the days left computed from today's date.
    A past deadline is shown as « échéance dépassée » and does not count as urgency.
    An opportunity with no deadline is not penalised; it simply has no urgency to show.
+   A `Horizon` (the version or period the team aims at) is shown next to the deadline and is not urgency: an opportunity whose horizon is a later version is not ranked down for it, and the tension with its evidence is stated.
 4. **Expected impact.** High when it points to the north star KPI, medium for other listed KPIs or capabilities, unknown when none is listed.
    Impact read from the links alone is a `[hypothèse]`.
 

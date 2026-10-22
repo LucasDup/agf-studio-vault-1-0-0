@@ -11,17 +11,17 @@ Commandes :
   decision <artefact> --input -       {text, reason, by, alternatives?, replaces?, review?, verdict?, acceptance_tests?, history_only?} écrit d<n>
   question <artefact> --input -       {text, by, owner, blocking?, review?} écrit q<n> « open »
   next <artefact> d|q                 lecture seule : {artefact, entry, ref} de la prochaine décision (d) ou question (q), sans rien écrire
-  correct <id>#<entrée> --input -     {text?, owner?, review?} : corrige l'entrée (en vigueur, ou déjà sortie vers l'historique) ; l'ancien texte va à l'historique, « corrected » ;
+  correct <id>#<entrée> --input -     {text?, owner?, review?, by?} : corrige l'entrée (en vigueur, ou déjà sortie vers l'historique) ; l'ancien texte va à l'historique, « corrected » ;
                                       le texte change tant que l'artefact est `draft`, ou seulement par ses identifiants sinon ; `owner` (question) et `review` changent toujours ;
                                       `quoted` liste les lignes qui citent l'ancien texte (12 caractères au moins)
-  answer <artefact> q<n> --decision <id>#d<n>|adr-<nnn>
+  answer <artefact> q<n> --decision <id>#d<n>|adr-<nnn> [--by <rôle>]
                                       la question est « answered » et passe à l'historique, avec « Réponse » et « Texte de la réponse » (le texte de la décision,
                                       ou le titre d'un adr `accepted`) ; une même décision peut répondre à plusieurs questions (un appel par question)
   answer <artefact> q<n> --decision <id>#d<n>|adr-<nnn> --partial
                                       la réponse ne couvre qu'une part : la question reste `open` dans l'artefact et gagne « Réponse partielle : <réf>[, <réf>…] »
                                       (un adr ou une décision de plus s'ajoute à la liste) ; la sortie rend `state: "partial"` ; la question se ferme par un `answer` sans --partial
   drop <artefact> q<n>... --input -   {reason, by?} : chaque question nommée est « dropped » et passe à l'historique (une raison pour toutes ; `by` s'écrit « Fermée par »)
-  move <artefact> q<n> --to <id>      la question est écrite dans <id> en nouvelle question ouverte q<m> (« Venue de : <artefact>#q<n> »),
+  move <artefact> q<n> --to <id> [--by <rôle>]  la question est écrite dans <id> en nouvelle question ouverte q<m> (« Venue de : <artefact>#q<n> »),
                                       puis « moved » (« Déplacée vers : <id>#q<m> ») et passe à l'historique
   list <artefact>                     lecture seule : {version, artefact, decisions, questions}, chaque entrée en vigueur ou dans l'historique avec son texte, ses champs,
                                       son état (question), son fichier et sa ligne, `location` (`artefact` ou `history`), et pour l'historique `origin` et `reason`
@@ -39,6 +39,9 @@ Chaque écriture prend un verrou sur le vault (`agf-method/cache/vault.lock`, p�
 `acceptance_tests` (`<repository>@<commit>`, commit de 7 à 40 caractères hexadécimaux) nomme le commit accepté du repository de tests d'acceptation ; il n'est admis qu'avec `verdict`, et rien ne vérifie que le repository ou le commit existent.
 Une décision écrite avec `replaces` envoie la décision remplacée à l'historique ; `history_only: true` écrit la décision à l'historique seul.
 L'historique est `product-delivery/history/<artefact>.md` : l'entrée y est écrite avant de quitter l'artefact, donc aucune n'est perdue.
+Chaque entrée y suit sa ligne `Origine : <artefact> · <raison> · <date du déplacement> · <rôle> · r<n>` (`-` quand le rôle ou la date est inconnu) :
+le rôle est le `by` de la décision, de la fermeture ou de la correction (`--by` pour `answer` et `move`), et `r<n>` compte les écritures de cet identifiant dans le fichier,
+donc `<fichier>#<entrée>@r<n>` est unique. Une décision remplacée y porte `Remplacée par : <id>#d<n>`.
 L'artefact ne garde que ce qui est en vigueur, et « n décision(s) remplacée(s), voir l'historique » sous `## Décisions`.
 
 <artefact> est un identifiant (ftr-002, sc-006, prd, architecture…).
@@ -82,6 +85,7 @@ DECISION_TYPES = {
     "bug",
 }
 QUESTION_TYPES = {
+    "opportunity",
     "feature",
     "prd",
     "architecture",
@@ -110,10 +114,12 @@ KEYS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         ("alternatives", "replaces", "review", "verdict", "acceptance_tests", "history_only"),
     ),
     "question": (("text", "by", "owner"), ("blocking", "review")),
-    "correct": ((), ("text", "owner", "review")),
+    "correct": ((), ("text", "owner", "review", "by")),
     "drop": (("reason",), ("by",)),
     "trace": (("run", "versions", "stages"), ()),
 }
+# The two sections only this script creates, in the order it lays them out (the templates follow it, G-138).
+SECTION_ORDER = (vl.DECISIONS_HEADING, vl.QUESTIONS_HEADING)
 TRACE_HEADING = "Trace"
 TRACE_STAGES = ("build", "unit", "contract", "accessibility", "acceptance")
 TRACE_RESULTS = ("passed", "failed", "error", "skipped")
@@ -166,13 +172,51 @@ def load(vault: vl.Vault, ident: str, allowed: set[str], what: str) -> vl.Artefa
     return art
 
 
-def insert_block(text: str, heading: str, block: list[str], *, create: bool) -> tuple[str, int]:
-    """Add `block` after the last content line of `## heading`; returns the new text and the block's first line."""
+def prepare_section(text: str, heading: str) -> str:
+    """Make `## heading` ready for its first entry (G-138).
+
+    Refuses a bullet that is no numbered entry (the numbering would sit after a line the scripts cannot read) and drops
+    a lone prose line in a section with no entry (« Aucune décision. »), which the first entry replaces."""
     lines = text.split("\n")
-    section = vl.find_section(vl.mask(text).split("\n"), heading)
+    masked = vl.mask(text).split("\n")
+    section = vl.find_section(masked, heading)
+    if section is None:
+        return text
+    start, stop = section
+    body = [i for i in range(start + 1, stop) if masked[i].strip()]
+    for i in body:
+        if masked[i].startswith("- ") and not vl.ENTRY_MALFORMED_RE.match(masked[i]):
+            raise vl.VaultError(
+                f"'## {heading}' holds a line that is no entry (line {i + 1}): entries are written by entries.py, "
+                "so remove it or rewrite it as an entry before adding one"
+            )
+    only = [i for i in body if not masked[i].startswith("- **")]
+    if len(only) == 1 and len(body) == 1 and not COUNT_RE.match(masked[only[0]]):
+        del lines[only[0]]
+        if only[0] < len(lines) and not lines[only[0]].strip() and not lines[only[0] - 1].strip():
+            del lines[only[0]]
+        return "\n".join(lines)
+    return text
+
+
+def insert_block(text: str, heading: str, block: list[str], *, create: bool) -> tuple[str, int]:
+    """Add `block` after the last content line of `## heading`; returns the new text and the block's first line.
+
+    A missing « Décisions » or « Questions ouvertes » is created in that order, before the other one if it exists."""
+    if heading in SECTION_ORDER and not COUNT_RE.match(block[0]):  # the count line is no entry
+        text = prepare_section(text, heading)
+    lines = text.split("\n")
+    masked = vl.mask(text).split("\n")
+    section = vl.find_section(masked, heading)
     if section is None:
         if not create:
             raise vl.VaultError(f"the file has no '## {heading}' section")
+        later = vl.find_section(masked, SECTION_ORDER[1]) if heading == SECTION_ORDER[0] else None
+        if later is not None:
+            at = later[0]
+            glue = [] if at == 0 or not lines[at - 1].strip() else [""]
+            lines[at:at] = [*glue, f"## {heading}", "", *block, ""]
+            return "\n".join(lines), at + len(glue) + 3
         while lines and lines[-1] == "":
             lines.pop()
         lines += ["", f"## {heading}", "", *block, ""]
@@ -241,6 +285,7 @@ def move_entry(
     extra: list[str] | None = None,
     *,
     change: str | None = None,
+    by: str = "",
 ) -> str:
     """Send an entry to the history, then remove it from the artefact: the history is written first, so none is lost."""
     text = vl.read_text(art.path)
@@ -259,7 +304,7 @@ def move_entry(
         for h in vl.history_entries(vault.root, art.id or "")
     )
     if not already:  # a retry after an interrupted move does not write the entry twice
-        vl.append_history(vault.root, art.id or "", kind, art.id or "", reason, block)
+        vl.append_history(vault.root, art.id or "", kind, art.id or "", reason, block, date=today(), by=by)
     start, stop = entry.line - 1, entry.end - 1
     if start > 0 and not lines[start - 1].strip() and (stop >= len(lines) or not lines[stop].strip()):
         start -= 1
@@ -363,7 +408,7 @@ def add_decision(vault: vl.Vault, art: vl.Artefact, data: dict[str, Any]) -> dic
         block.append(f"  - Tests d'acceptation : {tests}")
     out = {"artefact": art.id, "entry": f"d{number}", "ref": f"{art.id}#d{number}"}
     if history_only:
-        rel = vl.append_history(vault.root, art.id or "", "decision", art.id or "", "kept", block)
+        rel = vl.append_history(vault.root, art.id or "", "decision", art.id or "", "kept", block, date=today(), by=by)
         file, line = rel, vl.history_entries(vault.root, art.id or "")[-1].entry.line
     else:
         new, line = insert_block(art.text, vl.DECISIONS_HEADING, block, create=True)
@@ -373,7 +418,7 @@ def add_decision(vault: vl.Vault, art: vl.Artefact, data: dict[str, Any]) -> dic
         ident, entry = vl.parse_ref(replaces)
         owner = vault.find(ident)
         if owner is not None and any(e.id == entry for e in vl.decisions_of(vl.read_text(owner.path))):
-            move_entry(vault, owner, entry or "", "replaced")
+            move_entry(vault, owner, entry or "", "replaced", [f"Remplacée par : {out['ref']}"], by=by)
     return {**out, "file": file, "line": line}
 
 
@@ -423,14 +468,14 @@ def carry_question(vault: vl.Vault, art: vl.Artefact, qid: str, target: vl.Artef
 
 
 def change_question(
-    vault: vl.Vault, art: vl.Artefact, qid: str, state: str, extra: list[str], reason: str
+    vault: vl.Vault, art: vl.Artefact, qid: str, state: str, extra: list[str], reason: str, by: str = ""
 ) -> dict[str, Any]:
     entry = next((e for e in vl.questions_of(art.text) if e.id == qid and not e.malformed), None)
     if entry is None:
         raise vl.VaultError(f"{art.id}#{qid} not found")
     if not entry.open:
         raise vl.VaultError(f"{art.id}#{qid} is {entry.state}: only an open question changes state")
-    move_entry(vault, art, qid, reason, extra, change=state)
+    move_entry(vault, art, qid, reason, extra, change=state, by=by)
     rel = vl.history_path(vault.root, art.id or "").relative_to(vault.root).as_posix()
     return {"artefact": art.id, "entry": qid, "ref": f"{art.id}#{qid}", "state": state, "file": rel}
 
@@ -482,6 +527,7 @@ def correct_entry(vault: vl.Vault, ref: str, data: dict[str, Any]) -> dict[str, 
     art = load(vault, ident, DECISION_TYPES if entry_id[0] == "d" else QUESTION_TYPES, "decision or question")
     check_keys("correct", data)
     text, owner, review = one_line(data, "text"), one_line(data, "owner"), review_date(data)
+    by = one_line(data, "by")
     if not (text or owner or review):
         raise vl.VaultError("correct needs text, owner or review")
     if owner and entry_id[0] != "q":
@@ -504,7 +550,7 @@ def correct_entry(vault: vl.Vault, ref: str, data: dict[str, Any]) -> dict[str, 
             "(only its IDs may change here)"
         )
     quoted = quoting(vault, entry.text, (rel, entry.line)) if text and text != entry.text else []
-    vl.append_history(vault.root, ident, entry.kind, ident, vl.SUPERSEDED, old_block)
+    vl.append_history(vault.root, ident, entry.kind, ident, vl.SUPERSEDED, old_block, date=today(), by=by)
     if kept:  # the history grew: find the entry again before changing it
         entry = vault.in_history(ident, entry_id).entry  # type: ignore[union-attr]
         source = vl.read_text(path)
@@ -673,17 +719,17 @@ def execute(root: Path, args: argparse.Namespace, data: dict[str, Any] | None, q
         if args.partial:
             return answer_partly(vault, art, args.question, args.decision)
         extra = [f"Réponse : {args.decision}", f"Texte de la réponse : {answer_text(vault, args.decision)}"]
-        return change_question(vault, art, args.question, "answered", extra, "answered")
+        return change_question(vault, art, args.question, "answered", extra, "answered", args.by)
     if args.command == "drop":
         check_keys("drop", data or {})
         reason, by = one_line(data or {}, "reason", required=True), one_line(data or {}, "by")
         extra = [f"Raison : {reason}", *([f"Fermée par : {by}"] if by else [])]
-        return change_question(vault, art, question or "", "dropped", extra, "dropped")
+        return change_question(vault, art, question or "", "dropped", extra, "dropped", by)
     if vault.find(args.to) is None or args.to == args.artefact:
         raise vl.VaultError(f"Déplacée vers {args.to} points to no other artefact")
     target = load(vault, args.to, QUESTION_TYPES, "Questions ouvertes section")
     moved = carry_question(vault, art, args.question, target)
-    return change_question(vault, art, args.question, "moved", [f"Déplacée vers : {args.to}#{moved}"], "moved")
+    return change_question(vault, art, args.question, "moved", [f"Déplacée vers : {args.to}#{moved}"], "moved", args.by)
 
 
 def is_read(args: argparse.Namespace) -> bool:
@@ -748,6 +794,7 @@ def build_parser() -> argparse.ArgumentParser:
     answer.add_argument(
         "--partial", action="store_true", help="la réponse n'en couvre qu'une part : la question reste ouverte"
     )
+    answer.add_argument("--by", default="", help="le rôle qui répond, écrit dans la ligne Origine de l'historique")
     drop = keyed("drop")
     drop.add_argument("artefact")
     drop.add_argument("question", nargs="+")
@@ -756,6 +803,7 @@ def build_parser() -> argparse.ArgumentParser:
     move.add_argument("artefact")
     move.add_argument("question")
     move.add_argument("--to", required=True)
+    move.add_argument("--by", default="", help="le rôle qui déplace, écrit dans la ligne Origine de l'historique")
     following = sub.add_parser("next")
     following.add_argument("artefact")
     following.add_argument("kind", choices=["d", "q"])

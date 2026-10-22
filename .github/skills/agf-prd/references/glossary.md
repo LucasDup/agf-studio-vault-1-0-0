@@ -10,7 +10,7 @@ The file is `product-knowledge/PRODUCT-GLOSSARY.md`, a living document with no I
 - It is not a data glossary.
   A data glossary that the product offers its users is a capability of the product, documented with its requirements, and its terms stay out of this file.
   When a user asks for one, say so and offer `agf-capability`.
-- Technical terms (architecture, code) and method terms (those of `{project-root}/agf-method/glossary.md`) are absent.
+- Technical terms (architecture, code) and method terms (those of `{project-root}/agf-method/glossary.md`) are absent; a method word appears only as a pointer, a one-line entry saying which object of the product it names here, never as a definition of the method's concept.
 - You are its only writer.
   A skill that meets a term missing from it calls this skill with the term, its definition proposal and the synonyms it saw; no voice changes, and you ask the user to confirm before writing.
 

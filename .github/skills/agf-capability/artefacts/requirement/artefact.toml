@@ -4,13 +4,13 @@ trigram = "req"
 owner = "analyst"
 skill = "agf-capability"
 path = "product-knowledge/capabilities/cap-<name>/req-<nnn>-<slug>.md"
-template_version = 3
+template_version = 4
 statuses = ["proposed", "active", "retired"]
 initial_status = "proposed"                # exception: a requirement written from existing behaviour (provenance set) may be created directly as active
 
 [artefact.transitions]
 proposed = ["active", "retired"]
-active = ["retired"]
+active = ["proposed", "retired"]   # back to proposed only while no done ticket cites it
 retired = []
 
 [artefact.frontmatter]
@@ -19,6 +19,10 @@ required = ["id", "type", "title", "status", "template_version", "kind", "proven
 [artefact.fields.kind]
 values = ["functional", "non-functional"]
 description = "Picks the body variant: EARS statement and Gherkin acceptance criteria, or category, threshold and verification method."
+
+[artefact.fields.slice]
+shape = "null, or a short lowercase slug"
+description = "Optional (template version 4). Names the slice of the work the requirement belongs to; the coverage rule of a feature skips a requirement whose slice differs from the feature's own `slice`. Not in `required`: a requirement with no slice counts for every feature that names it."
 
 [artefact.fields.provenance]
 shape = "null, or a map: origin, reference, verified"
@@ -55,6 +59,7 @@ proposed = [
   "[review] `kind` is `functional` or `non-functional`, and the body has the matching variant.",
   "[review] Functional: one EARS statement and at least one acceptance criterion `ac1`…; non-functional: category, threshold and verification method.",
   "[review] The requirement checklist passes.",
+  "[script] No `done` ticket cites the requirement, when it comes back from `active`.",
 ]
 active = [
   "[script] Every acceptance criterion (a non-functional requirement counts as one) is cited by a `done` ticket; no feature condition.",
@@ -72,6 +77,7 @@ proposed = [
   "Le champ `kind` vaut `functional` ou `non-functional`, et le corps a la variante correspondante.",
   "Fonctionnelle : une phrase EARS et au moins un critère d'acceptation `ac1`… ; non fonctionnelle : catégorie, seuil et méthode de vérification.",
   "La checklist des requirements est validée.",
+  "Aucun ticket `done` ne cite le requirement, quand il revient de `active`.",
 ]
 active = [
   "Chaque critère d'acceptation (un non-functional requirement en compte un) est cité par un ticket `done` ; aucune condition sur la feature.",

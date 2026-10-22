@@ -6,11 +6,11 @@ Structure items are mirrored in `artefact.toml` for the consistency script.
 ## Structure
 
 - [ ] The file is `bug-<nnn>-<slug>.md`, in `product-delivery/backlog/` (standalone) or in its feature's folder.
-- [ ] Frontmatter keys come in the order `id`, `type`, `title`, `status`, `template_version`, `severity`, `requirements`, `depends_on`; `type` is `bug`; `template_version` is 2.
+- [ ] Frontmatter keys come in the order `id`, `type`, `title`, `status`, `template_version`, `severity`, `requirements`, `depends_on`; `type` is `bug`; `template_version` is 3.
 - [ ] `status` is one of `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped`, and a status change follows an allowed transition.
 - [ ] `severity` is `P0`, `P1`, `P2` or `P3`; every ID in `depends_on` is an existing `sty-`, `spk-` or `bug-` ticket.
 - [ ] Every ID in `requirements` is a `req-<nnn>` that resolves; no path, no reverse link, no estimate, assignee or tracker field.
-- [ ] Sections are present in order: Description, Reproduction, Hypothèse de cause, Critères d'acceptation, Références, Questions ouvertes (optional), Décisions (optional).
+- [ ] Sections are present in order: Description, Reproduction, Hypothèse de cause, Critères d'acceptation, Références, Décisions (optional), Questions ouvertes (optional).
 - [ ] No unresolved placeholder and no leftover template comment.
 
 ## Content

@@ -38,3 +38,10 @@ For each finding the user chooses: fix, discuss, defer (« Reporté » or an ope
 **At Finalize this is your own gate**: apply the clear fixes rather than handing over a list, and surface only what genuinely needs the user.
 A hole found by the adversarial lens is closed with a new adr (`ids.py next adr`, then the adr template), never by editing an `accepted` or `superseded` one; a `proposed` adr under review is fixed in place.
 Record the verdict with `entries.py decision architecture --input '<json>'`, one decision per adr, whose text names the `adr-<nnn>` and says accepted or refused: in a factory vault `transition.py set adr-<nnn> accepted` reads the reviewer's verdict there.
+
+## Headless
+
+A headless run has no user to pick lenses, and often no subagents and no web.
+The checklist walker and the mechanical lints always run, inline.
+A lens that needs a tool the run lacks (the verification lens needs the web or the code, the adversarial lens needs subagents or a fresh context) is not run quietly and not skipped silently: each becomes one non-blocking open question of the architecture (`entries.py question architecture --input '<json>'`) that names the lens and what it lacked, and the run ends `partial`.
+A second headless pass, started where the tools exist and given those questions, runs the missing lens and answers each question with the verdict as a decision of the architecture.

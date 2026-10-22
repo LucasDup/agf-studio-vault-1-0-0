@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture de Factura
 status: active
-template_version: 5
+template_version: 6
 ---
 
 # Architecture de Factura

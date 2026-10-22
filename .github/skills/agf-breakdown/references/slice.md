@@ -45,7 +45,7 @@ Draft one set, in build order, before any ticket is written.
 - **Parallel work.** Draw slices along boundaries that do not collide (different services, screens, modules), so two people or two sessions can work at once; name which tickets can run in parallel.
 - **Deferred scope.** What the feature's scope puts out stays out; a cut-down version of a requirement is written as a deferred scope, with the reason, never silently dropped.
 - **Cover everything.** Every acceptance criterion of every functional requirement, and every non-functional requirement, that names the feature is cited by at least one ticket.
-  A ticket cites a criterion as `req-<nnn>#ac<n>`, never restates it, and says in plain text which part it delivers when it delivers only part.
+  A ticket cites a criterion as `req-<nnn>#ac<n> « <titre du critère> »` (the title as it is when the ticket is written, which `check.py` compares), never restates it, and says in plain text which part it delivers when it delivers only part.
   A check the requirements do not state (migration, flag, roll-out, a failure path) is a story-only criterion `c<n>`.
   When a criterion counts business scenarios (« les 5 cas de facturation »), the ticket names the key of the verification report that identifies one scenario (a test case's name or ID in the test report), so the count is checked in the report and a scenario is never mapped by guesswork.
 - **Prerequisites.** Each ticket lists in `depends_on` the tickets that must be done before it can start (`sty-`, `spk-`, `bug-<nnn>`): only a real dependency, not the build order.

@@ -4,7 +4,7 @@ trigram = ""                          # living document: no ID, fixed name
 owner = "ux-designer"
 skill = "agf-ux"
 path = "product-knowledge/DESIGN.md"
-template_version = 2
+template_version = 3
 statuses = ["draft", "active"]
 initial_status = "draft"
 

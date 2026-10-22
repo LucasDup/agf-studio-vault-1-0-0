@@ -5,11 +5,11 @@ Findings are reported in French. Run structure first, then content, then the gat
 ## Structure (deterministic, mirrored in `artefact.toml`)
 
 - [ ] Frontmatter keys in order: `id`, `type`, `title`, `status`, `template_version`, `requirements`.
-- [ ] `id` matches `spk-<nnn>` in lowercase; `type` is `spike`; `template_version` is `2`.
+- [ ] `id` matches `spk-<nnn>` in lowercase; `type` is `spike`; `template_version` is `3`.
 - [ ] `status` is one of `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped`, and the change from the previous status is an allowed transition.
 - [ ] `requirements` is a list (possibly empty) of existing `req-<nnn>` IDs, never paths.
 - [ ] File name is `spk-<nnn>-<slug>.md`, in the feature folder or in `product-delivery/backlog/`.
-- [ ] Sections present, in order: Description, Approche, Critères d'acceptation, Références; Questions ouvertes and Décisions only when not empty.
+- [ ] Sections present, in order: Description, Approche, Critères d'acceptation, Références; Décisions and Questions ouvertes only when not empty.
 - [ ] `requirements` and `depends_on` are present (possibly empty); no `assignee`, `estimate`, `risk`, `parent`, tracker or date field.
 - [ ] No Given/When/Then keywords in criteria: each criterion carries a `Vérification :` line.
 - [ ] No template comments remain.

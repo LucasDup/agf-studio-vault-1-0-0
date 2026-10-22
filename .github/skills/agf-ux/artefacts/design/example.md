@@ -2,7 +2,7 @@
 type: design
 title: Design de Factura
 status: active
-template_version: 2
+template_version: 3
 ---
 
 # Design de Factura

@@ -3,7 +3,7 @@ id: jrn-001
 type: journey
 title: "Relancer un client dont la facture est en retard"
 status: active
-template_version: 3
+template_version: 4
 capabilities: [cap-relances]
 ---
 

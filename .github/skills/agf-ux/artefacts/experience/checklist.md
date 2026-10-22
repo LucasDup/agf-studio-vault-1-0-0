@@ -8,7 +8,7 @@ The UX designer's principles add to this list.
 
 - [ ] The file is `product-knowledge/experience/EXPERIENCE.md`; frontmatter keys are `type`, `title`, `status`, `template_version`, in that order; there is no `id`, no link field and no date.
 - [ ] `type` is `experience`, `status` is `draft` or `active`, `template_version` matches the template.
-- [ ] Sections follow the template order: Fondations, Architecture de l'information, Ton et formulations, Comportement des composants, Interactions, Accessibilité, Inspirations et anti-modèles (optional), Adaptation aux écrans (optional), Décisions, Questions ouvertes; an omitted section has no empty header.
+- [ ] Sections follow the template order: Fondations, Architecture de l'information, Ton et formulations, Comportement des composants, Interactions, Règles transverses (optional), Accessibilité, Inspirations et anti-modèles (optional), Adaptation aux écrans (optional), Décisions, Questions ouvertes; an omitted section has no empty header.
 - [ ] There is no flow section and no numbered user flow: flows are journeys, cited by ID.
 - [ ] Every standard in « Fondations » is `ck:<id>` with a version.
 - [ ] Every ID cited (`jrn-…`, `req-…`, `cap-…`, `sc-…`) exists and is not `retired`; links use IDs, never paths.
