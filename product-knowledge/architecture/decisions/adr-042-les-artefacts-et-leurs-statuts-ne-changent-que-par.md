@@ -2,7 +2,7 @@
 id: adr-042
 type: adr
 title: "Les artefacts et leurs statuts ne changent que par les skills d'agf-method lancés par les agents"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-017

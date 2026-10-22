@@ -10,7 +10,7 @@ template_version: 5
 ## Paradigme
 
 Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/`) ; les adapters de la plateforme (agents, MongoDB, espaces git) restent à créer.
-Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner le super agent de la méthode par le Copilot SDK, une session par conversation dans son propre conteneur (`adr-046`, `adr-056`), et n'écrit dans le vault que par les skills d'agf-method que cet agent exécute (`adr-042`) ; le vault reste la seule source des artefacts.
+Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner le super agent de la méthode par le Copilot SDK, une session par conversation dans son propre conteneur (`adr-046`, `adr-056`), et n'écrit un artefact dans le vault que par les skills d'agf-method que cet agent exécute, le back end ne déposant lui-même que les fichiers joints, dans `inbox/` du worktree, après ses contrôles (`adr-042`, `adr-073` proposed) ; le vault reste la seule source des artefacts.
 Le même back end tourne sous un profil local et un profil partagé ; le profil local a deux réglages, connexion éteinte par défaut, ou connexion allumée par un jeton GitHub fine-grained collé sur le poste (`adr-065`, `adr-064`).
 Les accès externes nouveaux passent par cinq ports : runtime d'agents, espace git, secrets, identité, mesure d'usage (`adr-037`).
 Le back end et le front end ne se rencontrent que par l'API HTTP du back end (« Contrats »).
@@ -62,7 +62,7 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 |---|---|
 | Nommage (entités, fichiers, interfaces, événements) | Ports en `...Port` sous `domain/port/inbound` et `domain/port/outbound`, adapters en `...Adapter`, cas d'usage entrant en `...UseCase` et son service en `...Service` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/port/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/`). Un artefact s'adresse par son ID (`req-014`), un document vivant par son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) `[hypothèse]` (`adr-035`, `adr-043`, `architecture#q19`). Une branche de conversation s'appelle `agf-studio/conv-<id>` (`adr-048`) ; un espace se désigne par son trigramme, paramètre `{trigramme}` (`adr-050`) ; `{vault}` est le nom que la configuration donne au dossier d'un vault, unique. |
 | Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs en `application/problem+json` avec `code` et `reference` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ApiExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DataResponse.java`), d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-058`). La date d'une entrée reste `AAAA-MM-JJ` ; celle de git garde son fuseau ; le format affiché est une question du design (`experience#q20`). |
-| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Le vault ne change que par les skills d'agf-method exécutés par les agents, puis par les commits et la fusion du back end sur « OK », après `check.py` (`adr-042`, `adr-048`, `adr-049`) ; l'état de la plateforme ne change que dans ses agrégats MongoDB, chacun avec un seul écrivain (`adr-038`, `adr-050`). Un script d'agf-method qui échoue ou dépasse son délai est dit pour la partie concernée, jamais par les artefacts d'un autre vault (`req-028#ac5`, `adr-043`). Aucun secret dans la configuration commitée ; jetons GitLab et conversations chiffrés, jamais renvoyés ni journalisés (`adr-051`, `adr-052`) ; jeton GitHub en mémoire de session, passé au conteneur de session par son entrée standard, et diff contrôlé contre les secrets avant chaque commit, connexion allumée ou éteinte (`adr-064`, `adr-065`, `architecture#d10`). Toute réponse HTTP porte les en-têtes de sécurité obligatoires (CSP `default-src 'self'`, `nosniff`, `X-Frame-Options: DENY`, HSTS, `Cache-Control: no-store` pour les données sensibles) `[document]` (`ck:7-securite#7-4-securite-backend-java/securite-http-en-tetes-obligatoires@265a822`). |
+| État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Le vault ne change que par les skills d'agf-method exécutés par les agents, et par les fichiers joints que le back end dépose dans `inbox/` du worktree après ses contrôles, puis par les commits et la fusion du back end sur « OK », après `check.py` (`adr-042`, `adr-073`, `adr-048`, `adr-049`) ; sur le poste, le back end relit le remote du vault au moins toutes les 30 s et avance son clone en avance rapide (`adr-071`) ; l'état de la plateforme ne change que dans ses agrégats MongoDB, chacun avec un seul écrivain (`adr-038`, `adr-050`). Un script d'agf-method qui échoue ou dépasse son délai est dit pour la partie concernée, jamais par les artefacts d'un autre vault (`req-028#ac5`, `adr-043`). Aucun secret dans la configuration commitée ; jetons GitLab et conversations chiffrés, jamais renvoyés ni journalisés (`adr-051`, `adr-052`) ; jeton GitHub en mémoire de session, passé au conteneur de session par son entrée standard, et diff contrôlé contre les secrets avant chaque commit, connexion allumée ou éteinte (`adr-064`, `adr-065`, `architecture#d10`). Toute réponse HTTP porte les en-têtes de sécurité obligatoires (CSP `default-src 'self'`, `nosniff`, `X-Frame-Options: DENY`, HSTS, `Cache-Control: no-store` pour les données sensibles) `[document]` (`ck:7-securite#7-4-securite-backend-java/securite-http-en-tetes-obligatoires@265a822`). |
 
 ## Contrats
 
@@ -88,6 +88,8 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 | `conversation-review` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | `space-setup` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | `space-progress` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `space-code-repositories` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
+| `conversation-attachments` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | `runs` | API | back end | à écrire par la feature qui le porte (`adr-058`) |
 | `session` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | `spaces` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
@@ -98,14 +100,13 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 
 - `vaults` : `GET /api/v1/vaults`, les vaults configurés ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` (`req-028#ac3`) ou `422` (`req-028#ac4`) ; `repositories` (`ftr-005`) : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche et rôle ; le rôle est le champ `kind` de l'artefact repository de `product-knowledge/architecture/repositories/`, joint par `links.py repositories`, `null` sans artefact ou sans `kind` (`req-027#d2`).
 - `artifact-list` : `GET …/vaults/{vault}/artifacts`, avec `?type=` et `?status=` (`req-015`, `req-019`, `req-030`) ; `vault-overview` : `…/overview`, les comptes par type et par statut (`req-030`, `experience#q17`) ; `artifact` : `…/artifacts/{key}` (`req-016` à `req-019`) ; `artifact-links` : `…/links` (`req-020`, `req-021`).
-- `artifact-graph` (`ftr-006`) : `…/artifacts/{key}/graph`, nœuds et liens, nœud introuvable compris (`req-022`) ; `vault-graph` : `GET …/vaults/{vault}/graph` (`req-023`) ; `decision-log` (`ftr-006`) : `GET …/vaults/{vault}/decisions` (`req-026`).
+- `artifact-graph` (`ftr-006`) : `…/artifacts/{key}/graph`, nœuds et liens, nœud introuvable compris (`req-022`) ; `vault-graph` : `GET …/vaults/{vault}/graph` (`req-023`) ; `decision-log` (`ftr-006`) : `GET …/vaults/{vault}/decisions` (`req-026`) ; `refresh` : `POST …/vaults/{vault}/refresh`, qui relit aussi le remote (`adr-023`, `adr-071`, `architecture#q22`).
 - `artifact-history` : `…/history`, des commits ; `artifact-diff` : `…/diff?from=&to=`, un état (`changed`, `identical`, `first-version`) et des segments `added`, `removed` ou `kept` : le front ne lit jamais le YAML (`req-024`, `req-025`, `adr-060`).
 - Une route de lecture dont le script ou la lecture git échoue ou dépasse le délai répond `503` avec `Retry-After` et un code `<contrat>-unavailable`, sauf les liens, qui le disent par sens dans une réponse `200` (`req-028#ac5`).
-- `refresh` : `POST …/vaults/{vault}/refresh` (`adr-023`, `architecture#q22`).
 - `conversations`, `conversation-stream`, `conversation-review` (`ftr-002`) : conversations d'un espace, messages et interruptions ; les événements de la session en `text/event-stream` (`adr-055`) ; la relecture en segments, puis « OK » asynchrone par `POST …/merges` et `GET …/merges/{mergeId}` (`req-048` à `req-053`, `req-056`, `adr-049`). Aucun verbe dans les chemins, `202` et `Location` pour un traitement asynchrone (`ck:2-architecture#2-3-conception-d-api-rest@a02aa42`).
-- `space-setup` (`ftr-004`) : `GET`, `PATCH …/spaces/{trigramme}/setup`, le guide de premier usage du membre qui le lit ; les cinq étapes se calculent à la lecture sur l'état de l'espace, seul le saut de chaque membre est enregistré dans l'agrégat espace ; connexion allumée, le membre est le login de la session, connexion éteinte l'utilisateur du poste `[hypothèse]` (`req-046`, `ftr-004#d15` à `d17`). `space-progress` : `GET …/spaces/{trigramme}/progress`, pour chaque type de la connaissance produit le compte « faits / total » lu sur les statuts, `503` et jamais « à faire » quand le vault ne se lit pas, relue après chaque fusion (`req-047`, `ftr-004#d18`, `ftr-004#d19`, `adr-023`).
+- `space-setup` (`ftr-004`) : `GET`, `PATCH …/spaces/{trigramme}/setup`, le guide de premier usage du membre qui le lit ; les quatre étapes se calculent à la lecture sur l'état de l'espace, seul le saut de chaque membre est enregistré dans l'agrégat espace ; connexion allumée, le membre est le login de la session, connexion éteinte l'utilisateur du poste (`req-046`, `ftr-004#d15` à `d17`, `adr-072`). `space-progress` : `GET …/spaces/{trigramme}/progress`, pour chaque type de la connaissance produit le compte « faits / total » lu sur les statuts, `503` et jamais « à faire » quand le vault ne se lit pas ; une fusion d'un autre poste se voit dans les 60 s (`req-047`, `ftr-004#d18`, `ftr-004#d19`, `adr-023`, `adr-071`). `space-code-repositories` : `GET`, `POST …/spaces/{trigramme}/code-repositories`, `GET`, `DELETE …/code-repositories/{name}`, lier et délier un repository déclaré, cloné en lecture seule dans `code/<repository>/` (`req-066`, `adr-069`, `adr-072`). `conversation-attachments` : `GET`, `POST …/conversations/{id}/attachments`, `DELETE …/attachments/{attachmentId}`, un fichier ou une archive ZIP contrôlé et déposé par le back end dans `inbox/` du worktree (`req-067`, `adr-073`).
 - `runs` `[hypothèse]` (`adr-062`) : lancer un run de la factory pour une feature d'un espace, lire son état et lister les runs de l'espace ; aucun détail de route avant la feature qui le porte (`architecture#q39`).
-- `session`, `spaces`, `space-gitlab-tokens` (`ftr-007`) : la connexion par un jeton GitHub fine-grained collé (`adr-064`, `req-058`) ; connexion allumée, toute route sous `/api/v1/vaults` et `/api/v1/spaces` répond `401` (`session-required`) sans session et `403` (`space-forbidden`) hors de la liste de l'espace (`req-042`) ; les espaces du compte (`prd#d41`) ; l'état des deux jetons GitLab sans leur valeur et leur saisie (`req-043`, `req-045`) ; connexion éteinte, ces routes répondent `404` `login-disabled` (`adr-065`).
+- `session`, `spaces`, `space-gitlab-tokens` (`ftr-007`) : la connexion par un jeton GitHub fine-grained collé (`adr-064`, `req-058`) ; connexion allumée, toute route sous `/api/v1/vaults` et `/api/v1/spaces` répond `401` (`session-required`) sans session et `403` (`space-forbidden`) hors de la liste de l'espace (`req-042`) ; les espaces du compte (`prd#d41`) ; l'état des deux jetons GitLab sans leur valeur et leur saisie (`req-043`, `req-045`) ; connexion éteinte, `session`, la liste `GET /api/v1/spaces` et `space-gitlab-tokens` répondent `404` `login-disabled`, les autres routes servent l'espace déclaré par son trigramme (`adr-070`, `adr-072`).
 - `neurones-token`, `neurones-links` (`ftr-009`) : le token Neurones du membre, sans sa valeur (`req-061`) ; les pages racines liées et leur lisibilité pour le membre (`req-060`) ; lier, délier et importer passent par `conversations` ; le token passe au conteneur de session et se range dans le document du membre (`adr-066`, `adr-067`, `adr-068`, proposed).
 - Le back end appelle `check.py` avant chaque fusion (`adr-049`) ; il n'appelle ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py` ; `adr-018` reste.
 
@@ -140,15 +141,14 @@ flowchart TB
   nav -->|"profil partagé : OAuth, SSO de l'entreprise"| gh["GitHub (comptes gérés)"]
   web -->|"/api ; sur le poste, jeton GitHub collé"| be["Back end Spring Boot (EKS, un exemplaire au MVP ; conteneur sur le poste)"]
   be -->|"Copilot SDK Java ; jeton par l'entrée standard"| sess["Conteneur de session : Copilot CLI, jeton GitHub de l'utilisateur"]
-  sess -->|"skills d'agf-method"| wt["Worktree de la conversation (seul volume monté)"]
+  sess -->|"skills d'agf-method"| wt["Worktree de la conversation ; clones du code en lecture seule"]
   be -->|"uv run, processus bornés"| scripts["Scripts d'agf-method"]
   be --> mongo[("MongoDB : espaces, conversations chiffrées, usage")]
-  be --- vol[("Clones par espace : volume EBS, ou dossier du poste")]
+  be --- vol[("Clones par espace : volume EBS, ou ~/.agf-studio sur le poste")]
   be -->|"commit, push, fusion ; jeton du vault en écriture, du code en lecture"| gl["GitLab"]
 ```
 
-Le même conteneur de back end tourne en local et sur EKS (`adr-043`) ; chaque session d'agent a son propre conteneur, sans clé ni jeton GitLab (`adr-046`) ; au MVP, un seul trigramme sur le serveur (`adr-047`).
-Sur le poste, le profil local a deux réglages (`adr-065`) : connexion éteinte par défaut, un espace, la fusion dans le clone sans push, le jeton Copilot pris dans `COPILOT_GITHUB_TOKEN` du back end ; connexion allumée, le jeton GitHub fine-grained collé (`adr-064`), les espaces de la configuration du poste, le seul trigramme `demo`, qui pointe le vault d'agf-studio, les jetons GitLab et le push du vault au « OK ».
+Le même conteneur de back end tourne en local et sur EKS (`adr-043`) ; chaque session d'agent a son propre conteneur, sans clé ni jeton GitLab (`adr-046`) ; au MVP, un seul trigramme sur le serveur (`adr-047`). Sur le poste, le profil local a deux réglages (`adr-070`) : connexion éteinte par défaut, un espace, les jetons pris dans l'environnement du back end ; connexion allumée, le jeton GitHub fine-grained collé (`adr-064`) ; avec `ftr-004`, toutes les données locales vont dans `~/.agf-studio/`, le vault cloné depuis son remote et poussé avec son jeton ou les credentials git du poste (`adr-072`).
 L'image du back end est `eclipse-temurin:21-jre` avec Python 3, `git` et `uv` `[observé]` (`agf-studio-back:.agf/app.Dockerfile`) ; l'image de session d'`adr-046` (Copilot CLI, Python, `uv`) n'existe pas encore.
 Les pratiques EKS et CloudFront de l'entreprise sont à obtenir (`architecture#q28`) ; un déploiement partagé attend la revue de l'exception `adr-032`.
 
@@ -177,25 +177,16 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `adr-025` | `agf-studio-front` n'a ni fichier de tokens du design system ni polices sous `public/fonts/` (`agf-studio-front:src/styles.css`, `architecture#q20`). | Écran par écran. |
 | `adr-034` | Aucun journal des décisions dans `agf-studio-back`. | `ftr-006`. |
 | `adr-037` | Aucun des cinq ports dans `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/port/outbound/`. | Chaque port à la première story qui l'utilise (`ftr-002`, `ftr-007`). |
-| `adr-038` | Aucune dépendance MongoDB dans `agf-studio-back:pom.xml` ; accord d'ABD non obtenu (`architecture#q29`). | Première story de `ftr-002`. |
-| `adr-041` | Aucune connexion GitHub OAuth. | Tranche partagée. |
+| `adr-038`, `adr-048`, `adr-049`, `adr-051`, `adr-054`, `adr-055`, `adr-056` | Aucune dépendance MongoDB dans `agf-studio-back:pom.xml`, accord d'ABD non obtenu (`architecture#q29`) ; rien n'est écrit dans git ; aucune fusion ni appel de `check.py` ; aucun masquage ni chiffrement des conversations ; aucune collection des journaux de session ; aucune route en flux ; aucune configuration `custom/` du super agent dans le vault. | `ftr-002`, dès sa première story pour `adr-038`. |
+| `adr-041`, `adr-047` | Aucune connexion GitHub OAuth ; aucun pod ni volume d'espace. | Tranche partagée. |
 | `adr-043` | Délai des scripts de 5 s par défaut (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodIncomingLinksAdapter.java`) et aucun `server.address` (`agf-studio-back:src/main/resources/application-local.yaml`) ; aucun déploiement EKS. | 10 s et 127.0.0.1 par la prochaine story du back end ; EKS avec la tranche partagée. |
-| `adr-046` | Ni conteneur ni image de session. | `sty-020` (`ftr-002`). |
-| `adr-047` | Aucun pod ni volume d'espace. | Tranche partagée. |
-| `adr-048` | `agf-studio-back` n'écrit rien dans git. | `ftr-002`. |
-| `adr-049` | Aucune fusion ni appel de `check.py`. | `ftr-002`. |
+| `adr-046`, `adr-063` | Ni conteneur ni image de session ; aucun gestionnaire de permissions du Copilot SDK. | `sty-020` (`ftr-002`). |
 | `adr-050` | Aucun agrégat ni pseudonyme. | `ftr-002`, `ftr-005`. |
-| `adr-051` | Aucun masquage ni chiffrement des conversations. | `ftr-002`. |
 | `adr-052` | Aucun SecretCipherPort. | `ftr-002` (clé exigée au démarrage, `adr-065`), `ftr-007`. |
-| `adr-054` | Aucune collection des journaux de session. | `ftr-002`. |
-| `adr-055` | Aucune route en flux. | `ftr-002`. |
-| `adr-056` | Aucune configuration `custom/` du super agent dans le vault. | `ftr-002`. |
 | `adr-058` | `agf-studio-back:contracts/openapi.yaml` décrit les sept routes de ftr-003 `[observé]`, `getArtifactDiff` sans controller. | Les fichiers des features suivantes y entrent par leur première story ; le diff, par `adr-060`. |
 | `adr-060` | Aucun adapter de diff : seul l'historique est lu (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java`). | La story du diff de `ftr-003`. |
 | `adr-062` | Aucun FactoryRunPort. | La feature qui porte `runs` (`architecture#q39`). |
-| `adr-063` | Aucun gestionnaire de permissions du Copilot SDK. | `sty-020` (`ftr-002`). |
-| `adr-064` | Aucune route `session` ; `agf-studio-back:src/main/resources/application-local.yaml` cite encore `adr-053`. | `ftr-007`. |
-| `adr-065` | Aucun réglage de connexion ni contrôle des secrets du diff. | `ftr-002` (connexion éteinte, `architecture#d10`), `ftr-007`, `ftr-008`. |
+| `adr-064`, `adr-065` | Aucune route `session` ; `agf-studio-back:src/main/resources/application-local.yaml` cite encore `adr-053` ; aucun réglage de connexion ni contrôle des secrets du diff. | `ftr-007` ; pour `adr-065`, aussi `ftr-002` (connexion éteinte, `architecture#d10`) et `ftr-008`. |
 
 ## Reporté
 
@@ -304,5 +295,20 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Raison : Revue en contexte neuf (vérification et adversariale) du 2026-10-22.
   - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
 - **d13** · 2026-10-22 · Passage de adr-070 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+- **d14** · 2026-10-22 · Porte du relecteur sur adr-067, adr-071, adr-072 et adr-073 : adr-071 et adr-073 acceptées ; adr-067 et adr-072 acceptées après corrections, faites : aucun jeton n'est écrit dans un clone monté (adr-072, adr-067), et adr-072 remplace toute la puce « Guide » d'adr-070. req-067#ac6 et ac12 vérifient le refus avant tout dépôt. ftr-004 et ses requirements : correcte.
+  - Raison : Revues en contexte neuf du 2026-10-22 (deux passes : cas limites et porte, puis passe courte critique et élevée).
+  - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d15** · 2026-10-22 · Passage de adr-067 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+- **d16** · 2026-10-22 · Passage de adr-071 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+- **d17** · 2026-10-22 · Passage de adr-073 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
+- **d18** · 2026-10-22 · Passage de adr-072 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio

@@ -1,0 +1,241 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · contrat space-code-repositories
+  version: 0.1.0
+  description: |
+    Contrat `space-code-repositories` de ftr-004 (req-066#ac1 à ac14), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Les repositories de code que le vault déclare (`agf-method/config.toml`, lu par `uv run agf-method/scripts/links.py repositories`, adr-018), chacun lié ou non sur le poste ; lier ajoute le repository à la liste des repositories liés de l'agrégat espace puis le clone en lecture seule, avec le jeton du code, sur la branche déclarée, dans `code/<repository>/` du dossier des données (adr-072) ; délier l'en retire puis supprime le clone (req-066#ac4).
+    La liste des repositories liés de l'agrégat espace fait foi, le clone n'en est que la matérialisation (adr-069, adr-072) : un repository est `lie` quand il est dans la liste et que son clone est complet ; au démarrage et à chaque relecture, le back end reclone un repository de la liste sans clone complet (req-066#ac10) et supprime le clone d'un repository que le vault ne déclare plus (req-066#ac12).
+    Relecture : avec le vault, au moins toutes les 30 secondes et à chaque « actualiser », le back end relit le remote de chaque repository lié et avance son clone en avance rapide (adr-071, req-066#ac3) ; une relecture qui échoue garde le clone et dit sa cause dans `lastReadError` (req-066#ac11).
+    Le clone est asynchrone : lier répond 202 avec `Location`, et l'état se lit sur le repository ; un clone qui échoue ne laisse aucun clone partiel et dit sa cause dans `cloneError` (req-066#ac6, ac7, ac13). Lier un repository déjà lié ou en cours de clone répond 202 avec la même `Location`, sans second clone (req-066#ac14).
+    Rien n'est jamais écrit sur le remote d'un repository de code : ni commit, ni branch, ni push (req-066#ac9, adr-048).
+    Accès : comme `space-setup`, connexion allumée, 401 sans session valide et 403 hors de la liste de l'espace (req-042#ac2) ; connexion éteinte, ni 401 ni 403, et la route sert l'espace déclaré, désigné par le trigramme de la configuration du poste (adr-072).
+    Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (lier est la création d'un lien, délier sa suppression), 202 + Location pour un traitement asynchrone, 204 pour une suppression, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
+paths:
+  /api/v1/spaces/{trigramme}/code-repositories:
+    get:
+      operationId: listSpaceCodeRepositories
+      summary: Les repositories de code que le vault déclare, chacun avec son état sur le poste (req-066#ac1, ac3, ac11, ac12)
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+      responses:
+        "200":
+          description: Un élément par repository déclaré, dans l'ordre de la déclaration ; un repository que le vault ne déclare plus n'y est pas (req-066#ac12).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CodeRepository"
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Trigramme inconnu (`space-not-found`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`, délai de 10 secondes, adr-043).
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    post:
+      operationId: linkSpaceCodeRepository
+      summary: Lier un repository déclaré, ce qui le clone sur le poste (req-066#ac1, ac2, ac5, ac8, ac14)
+      description: |
+        Tout membre de l'espace lie un repository (req-066#ac2, adr-069).
+        Les refus qui se savent avant le clone répondent tout de suite, sans rien écrire : jeton du code absent (req-066#ac5), repository non déclaré (req-066#ac8).
+        Les échecs du clone lui-même (jeton refusé, remote injoignable, branche absente) se lisent dans `cloneError` du repository (req-066#ac6, ac7, ac13).
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeRepositoryLink"
+      responses:
+        "202":
+          description: Le repository est ajouté aux repositories liés et son clone est lancé, ou était déjà lancé ou fait (req-066#ac14).
+          headers:
+            Location:
+              description: "`/api/v1/spaces/{trigramme}/code-repositories/{name}`."
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CodeRepository"
+        "400":
+          description: Corps illisible, ou sans `name` (`code-repository-link-invalid`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Trigramme inconnu (`space-not-found`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "422":
+          description: Le vault ne déclare pas ce repository (`code-repository-not-declared`, req-066#ac8), ou aucun jeton du code n'est donné (`code-token-missing`, req-066#ac5) ; rien n'est écrit.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: L'écriture de l'agrégat espace échoue ou dépasse le délai (`space-code-repositories-unavailable`) ; rien n'est changé.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  /api/v1/spaces/{trigramme}/code-repositories/{name}:
+    get:
+      operationId: getSpaceCodeRepository
+      summary: L'état d'un repository déclaré sur le poste, dont celui de son clone (req-066#ac1, ac6, ac7, ac10, ac11, ac13)
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+        - { name: name, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Le repository et son état.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CodeRepository"
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Trigramme inconnu (`space-not-found`), ou repository que le vault ne déclare pas (`code-repository-not-declared`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`).
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    delete:
+      operationId: unlinkSpaceCodeRepository
+      summary: Délier un repository, ce qui supprime son clone du poste (req-066#ac4, ac9)
+      description: "Idempotent : délier un repository non lié répond 204 sans rien changer. Un clone en cours est arrêté et ce qu'il a écrit supprimé."
+      parameters:
+        - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
+        - { name: name, in: path, required: true, schema: { type: string } }
+      responses:
+        "204":
+          description: Le repository n'est plus lié et son clone n'est plus dans le dossier des données.
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Trigramme inconnu (`space-not-found`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: L'écriture de l'agrégat espace ou la suppression du clone échoue ou dépasse le délai (`space-code-repositories-unavailable`) ; le repository reste lié.
+          headers:
+            Retry-After:
+              description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
+              schema:
+                type: integer
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+components:
+  schemas:
+    CodeRepositoryLink:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          description: Le nom du repository, tel que le vault le déclare.
+    CodeRepository:
+      type: object
+      required: [name, branch, state]
+      properties:
+        name:
+          type: string
+          description: Le nom déclaré dans le vault.
+        branch:
+          type: string
+          description: La branche déclarée.
+        kind:
+          type:
+            - string
+            - "null"
+          description: Le rôle, comme le contrat `repositories` le donne (req-027#d2) ; `null` sans artefact repository ou sans `kind`.
+        state:
+          type: string
+          enum: [non-lie, clonage, lie, echec]
+          description: |
+            `non-lie` : absent de la liste des repositories liés de l'espace.
+            `clonage` : dans la liste, clone en cours ou repris après un arrêt du back end ; jamais montré lié (req-066#ac10).
+            `lie` : dans la liste, clone complet (req-066#ac1).
+            `echec` : dans la liste, le dernier clone a échoué, sans clone partiel ; `cloneError` dit la cause (req-066#ac6, ac7, ac13) ; le back end réessaie à la relecture suivante [hypothèse].
+        revision:
+          type:
+            - string
+            - "null"
+          description: Le commit du clone, `null` sans clone complet.
+        cloneError:
+          type:
+            - string
+            - "null"
+          enum: [code-token-refused, remote-unreachable, branch-not-found, null]
+          description: La cause du dernier clone qui a échoué (req-066#ac6, ac7, ac13), `null` sinon.
+        lastReadError:
+          type:
+            - string
+            - "null"
+          enum: [code-token-refused, remote-unreachable, null]
+          description: La cause de la dernière relecture du remote qui a échoué sur un repository `lie` ; le clone est gardé à `revision` et l'état reste `lie` (req-066#ac11) ; `null` quand la dernière relecture a réussi.
+        lastReadAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+          description: La date de la dernière relecture réussie du remote, `null` sans clone.
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.

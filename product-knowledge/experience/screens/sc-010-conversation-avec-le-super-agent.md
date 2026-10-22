@@ -38,7 +38,7 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | st13 | Import d'une page que d'autres membres ne peuvent pas lire | Avant le « OK », la conversation dit que le contenu importé sera lisible dans le vault par des membres qui ne peuvent pas lire la page dans Neurones (`req-063#ac11`, sc-014#st11) |
 | st14 | Connexion éteinte et page Neurones | La conversation dit qu'agf-studio ne lit pas Neurones sans connexion, et que les pages se lisent et s'importent depuis VS Code avec le token rangé dans « agf-method/.env » ; le super agent ne répond pas de mémoire et rien n'est écrit (`req-062#ac10`, `req-063#ac13`) |
 | st15 | Conversation abandonnée explicitement | L'utilisateur abandonne la conversation ; rien n'est fusionné et elle est listée abandonnée dans sc-016 (`req-053#ac4`) ; la commande d'abandon est dans la conversation `[hypothèse]` |
-| st16 | Fichier joint | Le fichier joint apparaît dans la conversation et dans les changements proposés sous « inbox/<nom> » ; il n'entre dans la branche principale qu'au « OK », puis `agf-inbox` écrit son résumé (`req-067#ac1`) |
+| st16 | Fichier joint | Le fichier joint apparaît dans la conversation ; l'agent écrit son résumé avec `agf-inbox` dans le worktree avant le « OK », et les changements proposés montrent « inbox/<nom> » et son résumé « inbox/<nom>.md », relus ensemble ; ils n'entrent dans la branche principale qu'au « OK » (`req-067#ac1`, `req-067#ac18`, `adr-073`) |
 | st17 | Format refusé | La conversation dit que ce format n'est pas admis et donne les formats admis ; aucun changement n'est proposé (`req-067#ac2`) |
 | st18 | Fichier trop grand | La conversation dit que le fichier dépasse 20 Mo `[hypothèse]` pour la borne ; rien n'est proposé pour lui (`req-067#ac3`) |
 | st19 | Document de même nom dans l'inbox | Avant le « OK », la conversation dit que le document « inbox/<nom> » sera remplacé, l'ancien restant dans l'historique git (`req-067#ac4`) |
@@ -48,6 +48,12 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | st23 | Archive trop grande ou trop nombreuse | La conversation dit que l'archive dépasse 100 Mo une fois décompressée ou 500 fichiers `[hypothèse]` pour les bornes ; aucun de ses fichiers n'est proposé (`req-067#ac8`) |
 | st24 | Archive avec un chemin hors de son dossier | La conversation dit qu'un chemin sort du dossier de l'archive (« ../ », chemin absolu, lien symbolique) ; toute l'archive est refusée et rien n'est écrit dans le worktree (`req-067#ac9`) |
 | st25 | Archive chiffrée ou illisible | La conversation dit que l'archive est chiffrée, ou qu'elle ne se lit pas ; aucun de ses fichiers n'est proposé (`req-067#ac10`) |
+| st26 | Nom de fichier non admis | La conversation dit que le nom du fichier n'est pas admis (« / », « \ », « .. », caractère de contrôle ou point initial) ; rien n'est écrit dans le worktree (`req-067#ac13`) |
+| st27 | Fichier sauté dans une archive | Les autres fichiers de l'archive sont proposés ; la conversation nomme chaque fichier sauté parce que son format n'est pas admis (`req-067#ac14`) |
+| st28 | Dossier de l'archive déjà présent | Les fichiers de l'archive sont proposés sous « inbox/<nom de l'archive>-2/ », et la conversation le dit ; l'ancien dossier ne change pas (`req-067#ac15`) |
+| st29 | Deux fichiers joints de même nom | La conversation dit que le premier fichier joint est remplacé par le second ; un seul « inbox/<nom> » est proposé (`req-067#ac16`) |
+| st30 | Fichier joint retiré avant « OK » | Le membre retire un fichier joint ; le fichier et son résumé disparaissent des changements proposés, les autres restent (`req-067#ac17`) |
+| st31 | Secret dans un document bureautique | Comme st21, pour un secret trouvé dans le texte extrait d'un `.docx`, `.xlsx`, `.pptx` ou `.pdf` ; le fichier n'est pas proposé (`req-067#ac19`, `adr-073`) |
 
 ## Éléments et identifiants de test
 
@@ -81,6 +87,9 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | Message de fichier refusé (format, taille) | `conversation-attachment-refused-message` |
 | Avertissement de document de même nom remplacé | `conversation-attachment-replace-warning` |
 | Message d'archive refusée (taille, nombre de fichiers, chemin, chiffrée ou illisible) | `conversation-archive-refused-message` |
+| Mention d'un fichier sauté dans une archive | `conversation-archive-skipped-entry` |
+| Mention du dossier de l'archive renommé | `conversation-archive-renamed-notice` |
+| Bouton Retirer un fichier joint | `conversation-attachment-remove-button` |
 
 ## Décisions
 

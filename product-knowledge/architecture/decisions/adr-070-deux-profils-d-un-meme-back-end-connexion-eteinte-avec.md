@@ -2,7 +2,7 @@
 id: adr-070
 type: adr
 title: "Deux profils d'un même back end : connexion éteinte avec des jetons donnés par la configuration du poste"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-065

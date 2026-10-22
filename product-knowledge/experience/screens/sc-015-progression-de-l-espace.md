@@ -33,7 +33,7 @@ L'accueil de l'espace (sc-002) et la navigation, sur tous les écrans ; à la pl
 | st9 | Type dont tous les artefacts sont exclus | Un type dont tous les artefacts sont retired ou dropped dit « à faire » ; « Documentation complète » n'est pas affiché (`req-047#ac8`) |
 | st10 | Opportunity promoted | Remplacé par st11 : `promoted` est calculé, jamais un statut (`ftr-004#d25`). Ancien traitement : une opportunity promoted compte comme faite : une promoted et une new donnent « 1/2 » (`req-047#ac9`) |
 | st11 | Opportunity citée par un requirement | Une opportunity est faite quand un requirement qui n'est pas retired la cite (`promoted_opportunities` de `links.py overview`) : une citée par un requirement proposed, une citée seulement par un requirement retired et une citée par aucun donnent « 1/3 » (`req-047#ac9`, `ftr-004#d25`) |
-| st12 | Fusion faite sur un autre poste | Avec un jeton du vault, l'artefact fusionné par un collègue sur un autre poste est compté au plus 60 s après la fusion, sans action du membre (`req-047#ac7`, `adr-071`) |
+| st12 | Fusion faite sur un autre poste | Là où le remote du vault se lit, avec son jeton ou avec les credentials git du poste, l'artefact fusionné par un collègue sur un autre poste est compté dans les 60 s qui suivent la fusion, sans action du membre (`req-047#ac7`, `adr-071`) |
 
 ## Éléments et identifiants de test
 

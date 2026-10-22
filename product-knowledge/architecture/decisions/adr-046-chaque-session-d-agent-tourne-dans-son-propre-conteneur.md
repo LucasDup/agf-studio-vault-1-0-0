@@ -2,7 +2,7 @@
 id: adr-046
 type: adr
 title: "Chaque session d'agent tourne dans son propre conteneur, avec le seul jeton GitHub de son utilisateur et le seul worktree de sa conversation"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-039

@@ -13,6 +13,7 @@ replaces: null
 adrs:
   - adr-043
   - adr-071
+  - adr-072
 ---
 
 # req-047 · Voir la progression de l'espace jusqu'à une documentation complète
@@ -20,7 +21,7 @@ adrs:
 ## Requirement
 
 Le système doit afficher la progression de l'espace comme la liste des types de la connaissance produit dans l'ordre de la méthode (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity), lue sur les statuts à chaque lecture : la ligne d'un document vivant (PRD, glossaire du produit, design, experience, architecture) dit « complet » ou « à faire », la ligne d'un type compté (KPI, capability, requirement, journey, opportunity) dit « faits/total », le nombre de ses artefacts faits sur le total de ceux qui ne sont ni retired ni dropped, ou « à faire » quand ce total est nul ; quand chaque ligne est au vert, c'est-à-dire chaque document vivant complet et chaque type compté avec autant de faits que de total, le système doit afficher « Documentation complète » ; la progression ne doit empêcher ni une conversation ni la création d'une feature.
-Là où un jeton du vault est donné, le système doit compter dans la progression un artefact fusionné sur un autre poste au plus 60 s après sa fusion.
+Là où le remote du vault se lit, avec le jeton du vault ou, connexion éteinte, avec les credentials git du poste, le système doit compter dans la progression un artefact fusionné sur un autre poste dans les 60 s qui suivent sa fusion.
 Si le vault ne se lit pas en 10 s, alors le système doit dire que la progression est indisponible, sans marquer aucun type à faire.
 
 ## Critères d'acceptation
@@ -83,9 +84,9 @@ Mais aucun type n'est marqué à faire
 ### ac7 · La progression suit les fusions
 
 ```gherkin
-Étant donné l'espace « ABC » avec un jeton du vault, un membre qui affiche la progression, et un collègue d'un autre poste qui fusionne une capability active dans l'espace
+Étant donné l'espace « ABC » dont le remote du vault se lit, un membre qui affiche la progression, et un collègue d'un autre poste qui fusionne une capability active dans l'espace
 Quand la fusion est faite
-Alors, au plus 60 s après la fusion, la ligne capability de la progression du membre compte cette capability
+Alors, dans les 60 s qui suivent la fusion, la ligne capability de la progression du membre compte cette capability
 ```
 
 ### ac8 · Un type dont tous les artefacts sont exclus
@@ -108,5 +109,5 @@ Alors la ligne opportunity dit « 1/3 »
 ## Hors périmètre
 
 - Ce qui rend un artefact fait suit son statut de fin de documentation : active pour PRD, KPI, glossaire, capability, journey, design, experience et architecture ; pour un requirement, active ou rangé dans une feature validated, ready ou in-progress ; pour une opportunity, listée dans `promoted_opportunities` de `uv run agf-method/scripts/links.py overview`, c'est-à-dire citée par un requirement qui n'est pas retired (`promoted` est calculé, jamais un statut écrit ; `ftr-004#d25`) ; une opportunity dropped n'est comptée ni dans les faits ni dans le total (ac5).
-- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-043`) ; le délai de 60 s suit `adr-071`.
+- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-043`) ; le délai de 60 s suit `adr-071` (remote relu au moins toutes les 30 s, progression relue par le front toutes les 30 s).
 - Le guide de premier usage (voir req-046).
