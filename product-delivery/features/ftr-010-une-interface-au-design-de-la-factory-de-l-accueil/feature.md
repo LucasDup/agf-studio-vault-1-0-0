@@ -94,3 +94,10 @@ Aucune.
   - Remplace : ftr-010#d7
   - Décidé par : reviewer
 _1 décision remplacée, voir l'historique._
+
+## Questions ouvertes
+
+- **q1** · 2026-10-23 · open · l'étape devops n'a rien changé ; constat du testeur : DEVOPS: pas de besoin nouveau pour ce passage.
+  - Posée par : exécution headless
+  - Responsable : devops
+  - Bloquante : non
