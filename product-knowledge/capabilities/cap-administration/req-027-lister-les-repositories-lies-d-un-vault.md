@@ -2,7 +2,7 @@
 id: req-027
 type: requirement
 title: Lister les repositories liés de l'espace
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -99,4 +99,10 @@ Et elle dit que l'architecture ne décrit pas ce repository
   - Décidé par : analyst
 - **d3** · 2026-10-22 · Revue de conception de ftr-005, seconde passe après la reprise, sur req-027 seulement (lentilles adversarial et edge-case-hunter ; angles développeur, UX designer, product manager, architecte) : verdict excellent. Dimensions : développeur correcte ; UX designer correcte ; product manager correcte ; architecte correcte. Constat critique de ftr-005#d14 corrigé : l'énoncé, ac5, ac6 et le hors périmètre lisent le rôle dans le champ kind de l'artefact repository de product-knowledge/architecture/repositories/ (req-027#d2). Constats. Faible : aucun critère ne dit ce que montre une ligne quand l'artefact du repository existe mais que son kind est vide ou illisible ; seul sty-036#c1 le dit (correction : étendre ac6 ou l'énoncé « Si aucun artefact … ne décrit » à un kind absent) ; la correspondance entre un repository déclaré et son artefact (identifiant de l'artefact égal au nom déclaré) reste implicite dans ac5 et ac6 (correction : le dire dans l'énoncé) ; le hors périmètre attribue au product owner du 2026-10-20 la règle du champ kind, alors que sa déclaration portait sur le rôle décrit par l'architecture, le champ kind venant de req-027#d2 (correction : citer req-027#d2 pour le champ).
   - Raison : Revue de conception de la factory avant l'Accept, passe limitée aux artefacts de la reprise (req-027, sty-036) ; aucune correction appliquée par le relecteur, les constats sont à reprendre par agf-capability.
+  - Décidé par : reviewer
+- **d4** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-e68a8787) : Réussite : aucun retour. Le front affiche le rôle, ou la mention de sc-009#st2 avec ses data-testid, sans toucher au nom, au remote ni à la branche. Les tests back (rôles, kind absent, nul, vide ou illisible) et front couvrent req-027#ac5, req-027#ac6 et sty-036#c1, et les trois captures sont conformes à sc-009#st2.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d5** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
