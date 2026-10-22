@@ -2,7 +2,7 @@
 id: req-026
 type: requirement
 title: Afficher le journal des décisions d'un produit
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -132,3 +132,12 @@ Alors chaque ligne de prd d17 montre sa raison d'historique
 - Si la façon dont la méthode construit son historique se prête mal à cet affichage, un gap est ouvert dans l'inbox de l'umbrella, sans contournement dans le produit `[déclaré]` (cadrage d'agf-studio, décision 3).
 - Les états et les raisons sont ceux de la méthode : une question est `open`, `answered`, `dropped` ou `moved`, et une entrée d'historique a pour raison `replaced`, `corrected` ou `kept` `[document]` (`agf-method/glossary.md`, Statuts).
 - Source du comportement : l'historique partagé est un fichier `product-delivery/history/<nom>.md` par travail, écrit par les scripts, qui garde les décisions remplacées et les questions closes avec leur ligne d'origine `[document]` (`agf-method/conventions.md`, section « The shared history ») ; `links.py resolve <id>#<entrée>` donne le chemin, le type, le titre et le statut d'un artefact et la ligne d'une entrée, y compris pour une entrée qui a quitté l'artefact `[observé]` (`links.py --help`).
+
+## Décisions
+
+- **d1** · 2026-10-23 · Revue du code : passed au tour 2 (run code-reviewer-d6c57a6c) : Réussite, tour 2. F1 est corrigé : sur les captures, les liens du journal et de la navigation du vault sont maintenant en navy. F2 n'est pas corrigé et reste minor (repli inutile dans state()). Le delta n'apporte aucun nouveau retour.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
