@@ -2,7 +2,7 @@
 id: sty-059
 type: story
 title: "Le contrat decision-log est ajouté au contrat de l'API"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -51,6 +51,12 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `dec
 - **d3** · 2026-10-23 · La cause de l'échec du stage contract est le fichier de contrat decision-log.yaml de ftr-006, qui était un document OpenAPI complet pour une évolution compatible ; il est maintenant un fichier partiel (ftr-006#d14). Le code du builder était juste : on relance le build de la story sans le modifier.
   - Raison : Les deux échecs de la CI avaient la même empreinte contract : le script ci/contract prenait le fichier complet pour un nouveau contrat et remplaçait la base du back end (même cause que sty-033#d10). Décision prise par le coordinateur par délégation du product owner.
   - Décidé par : coordinateur
+- **d4** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-676002ce) : Validé : le contrat decision-log est appliqué tel quel dans openapi.yaml et couvert par les tests c1 et c2 ; 1 minor (Retry-After du 503 non vérifié par le test c1).
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d5** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 
