@@ -69,6 +69,7 @@ When another skill calls the mode « Record a repository » (below), read `{proj
   It holds the paradigm, the conventions, the contracts, the stack, the structure, the capability map, « Reporté », the questions and the `## Écarts` table; it holds no decision and no repository (they are files beside it).
 - `## Écarts` (`adr | composant | plan de mise en conformité`) is the living place for what an `accepted` decision does not yet bind: the architect edits it, a row leaves when the code complies.
   A gap is never written in an adr.
+- One adr per structural choice, not per parameter: a value, a size or a version that two units could not choose incompatibly goes in the architecture's tables, and `check.py` reports `adr-count` when the `accepted` adrs exceed 8 per feature plus 10.
 - Decisions are `adr` artefacts, one file each in `product-knowledge/architecture/decisions/` (D111): the ID comes from `uv run {project-root}/agf-method/scripts/ids.py next adr --input '{"title"}'` on standard input, the file is written from the adr template (status `proposed`), and `transition.py set adr-<nnn> accepted` accepts it after the reviewer gate, which runs per adr.
 - A decision is never edited once `accepted` or `superseded`: refuse any edit of such a file, whoever asks.
   To change a choice, write a new adr whose `supersedes` names the old one and accept the new one: that single call sets the old one `superseded`, and the replaced state is never written by hand.

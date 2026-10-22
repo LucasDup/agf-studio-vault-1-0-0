@@ -3,6 +3,13 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.8.3
+
+Le contrôle du vault donne moins de fausses alertes : la vérification du vocabulaire laisse de côté le code, les chemins et les citations, et un identifiant pris en exemple n'est plus compté comme un lien cassé.
+Un critère retiré reste lisible et ne compte plus dans la couverture ; le citer en est signalé sans être une erreur.
+Une feature ne devient `validated` que si les décisions d'architecture qu'elle cite sont acceptées ou relues, et le contrôle prévient quand elle en cite une qui a été remplacée.
+Le nombre de décisions d'un produit est surveillé, et les tableaux abîmés comme les chemins de code qui n'existent pas sont signalés.
+
 ## 0.8.2
 
 Les agents ne restent plus figés à attendre une réponse qui ne vient pas : quand un script n'a rien à lire, il le dit tout de suite.

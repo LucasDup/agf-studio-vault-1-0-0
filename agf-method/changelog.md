@@ -3,6 +3,39 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.8.3] - 2026-10-22
+
+The checks stop crying wolf and catch the real slips.
+
+### Added
+
+- **transition**: validated needs cited adrs accepted/reviewed (G-207)
+- **check**: glossary-avoid skips code and quotes, shows context (G-134)
+- **check**: warn on pre-D110 questions and empty contract Story (G-196)
+- **check**: warn when a feature cites a replaced adr (G-173)
+- **vault**: Entry.author reads Décidé par or Posée par (G-190)
+- **check**: warn on code references to missing paths (G-133)
+- **check**: warn when a table loses its shape (G-204)
+- **check**: run the active repository placeholder line (G-180)
+- **check**: define the struck-out criterion form and skip it (G-200)
+- **check**: bound the adr granularity and report adr-count (G-203)
+
+### Fixed
+
+- **lint**: roles are checked and « porte » is avoided (G-214)
+- **transition**: a cited superseded adr follows its chain (G-207)
+- **check**: example ids and pending targets are not broken links (G-166)
+- **vault**: testids_of reads its tables with table_rows (G-176)
+- **links**: one struck-criterion form, report the legacy one (G-200)
+
+### Changed
+
+- Merge build/gates-0-8-3: validated needs the cited adrs accepted or reviewed, the lint checks roles and porte (G-207, G-214)
+- Merge build/check-a-0-8-3: the glossary check skips code, paths and quotes, example ids and pending targets are not broken links, two new warnings, a replaced adr cited by a feature warns (G-134, G-166, G-196, G-173)
+- Merge build/vault-0-8-3: one table reader, Entry.author (G-176, G-190)
+- Merge build/check-b-0-8-3: code references checked, table shapes, the repository placeholder line, one struck-criterion form, the adr count (G-133, G-204, G-180, G-200, G-203)
+- **delivery**: the 0.8.3 backlog is done
+
 ## [0.8.2] - 2026-10-22
 
 The scripts never wait, race or ignore a key.

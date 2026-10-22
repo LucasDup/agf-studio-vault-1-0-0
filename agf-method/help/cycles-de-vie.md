@@ -385,8 +385,9 @@ Aucune gate.
 - Le périmètre a au moins une entrée sous « hors périmètre ». (confirmée)
 - La checklist de la feature est validée. (confirmée)
 - Au moins un requirement nomme cette feature dans son champ `features`. (script)
+- Chaque adr que cette feature cite est `accepted`, ou `proposed` avec le verdict du reviewer. (script)
 - Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. (confirmée)
-- La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. (confirmée)
+- La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'Architect l'a aussi relue si elle touche l'architecture. (confirmée)
 - Aucune question ouverte ne bloque le découpage en stories. (confirmée)
 
 ### Feature : ready
@@ -394,8 +395,8 @@ Aucune gate.
 - Le skill breakdown a découpé les stories de la feature. (confirmée)
 - Couverture : chaque critère d'acceptation des functional requirements `proposed` qui nomment cette feature est cité par au moins une de ses stories, et chaque non-functional requirement `proposed` qui la nomme est cité par au moins une story. (script)
 - La décision en vigueur de la feature porte `Verdict : acceptée`. (script)
-- Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le développeur, le UX designer, le PM et l'architecte, et chaque confirmation est enregistrée dans les décisions. (confirmée)
-- Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'architecte sur l'impact pour les consommateurs. (confirmée)
+- Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. (confirmée)
+- Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'Architect sur l'impact pour les consommateurs. (confirmée)
 - Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation. (confirmée)
 
 ### Feature : in-progress

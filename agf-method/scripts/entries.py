@@ -498,7 +498,7 @@ def verdict_in_force(art: vl.Artefact) -> dict[str, Any]:
         "feature": art.id,
         "verdict": VERDICT_VALUES.get(last.fields["Verdict"], last.fields["Verdict"]),
         "acceptance_tests": last.fields.get("Tests d'acceptation") or None,
-        "by": last.fields.get("Décidé par") or None,
+        "by": last.author,
         "date": last.date,
     }
 

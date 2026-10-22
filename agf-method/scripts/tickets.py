@@ -91,7 +91,7 @@ def load_tickets(vault: vl.Vault) -> list[dict[str, Any]]:
                     "id": q.id,
                     "blocking": q.blocking,
                     "owner": q.fields.get("Responsable", ""),
-                    "by": q.fields.get("Posée par") or None,
+                    "by": q.author,
                 }
                 for q in vl.questions_of(art.text)
                 if q.open

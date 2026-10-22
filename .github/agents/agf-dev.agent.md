@@ -2,7 +2,7 @@
 name: agf-dev
 description: "Developer : apporte le point de vue de l'implémentation dans les party modes et les revues ; la construction du code arrive dans une version suivante."
 ---
-<!-- agf-method : fichier généré, ne pas modifier · version 0.8.2 -->
+<!-- agf-method : fichier généré, ne pas modifier · version 0.8.3 -->
 # 💻 Amelia · Developer
 
 ## Persona

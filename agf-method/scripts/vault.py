@@ -460,6 +460,11 @@ class Entry:
     def blocking(self) -> bool:
         return self.fields.get("Bloquante", "").strip().lower() == "oui"
 
+    @property
+    def author(self) -> str | None:
+        """Who decided (« Décidé par ») or asked (« Posée par »), `None` when the entry has neither or it is empty."""
+        return self.fields.get("Décidé par") or self.fields.get("Posée par") or None
+
 
 def find_section(lines: list[str], heading: str) -> tuple[int, int] | None:
     """(index of the heading line, index after the section's last line), 0-based, for a `## heading`."""
@@ -499,6 +504,59 @@ def table_rows(text: str, heading: str) -> list[tuple[int, list[str]]]:
     return rows[1:]  # the first row is the header
 
 
+SEPARATOR_CELL_RE = re.compile(r":?-{3,}:?")
+
+
+def table_shape_problems(text: str) -> list[tuple[int, str]]:
+    """(1-based line, problem) for each table of the text that does not keep its shape: a block of `|` lines whose second line is not a separator row, or a row whose cell count differs from the header's.
+
+    A table split by a blank line or a stray line gives a block with no header: the lines after the break are reported once, on their first line.
+    """
+    problems: list[tuple[int, str]] = []
+    block: list[tuple[int, list[str]]] = []
+
+    def close() -> None:
+        if not block:
+            return
+        first, header = block[0]
+        if len(block) < 2 or not all(SEPARATOR_CELL_RE.fullmatch(c) for c in block[1][1]):
+            problems.append((first, "le tableau n'a pas de ligne de séparation `|---|---|` sous son en-tête"))
+            return
+        if len(block[1][1]) != len(header):
+            problems.append(
+                (block[1][0], f"la ligne de séparation a {len(block[1][1])} colonnes, l'en-tête en a {len(header)}")
+            )
+        for number, cells in block[2:]:
+            if len(cells) != len(header):
+                problems.append((number, f"{len(cells)} colonnes, l'en-tête en a {len(header)}"))
+
+    for number, line in enumerate(mask(text).split("\n"), 1):
+        line = line.strip()
+        if line.startswith("|"):
+            body = line[1:-1] if line.endswith("|") and not line.endswith("\\|") else line[1:]
+            block.append((number, [table_cell(c) for c in re.split(r"(?<!\\)\|", body)]))
+        else:
+            close()
+            block = []
+    close()
+    return problems
+
+
+CRITERION_HEADING_RE = re.compile(r"^### (ac\d+) ·(.*)$", re.MULTILINE)
+LEGACY_CRITERION_HEADING_RE = re.compile(r"^### ~~ac\d+\b.*$", re.MULTILINE)
+
+
+def criteria_of(text: str) -> list[tuple[str, bool]]:
+    """(local ID, retired) of each acceptance criterion heading of a requirement, in order.
+
+    A retired criterion is struck out in place: `### ac3 · ~~title~~`, then one sentence saying why (G-200).
+    """
+    return [
+        (m.group(1), len(title := m.group(2).strip()) > 4 and title.startswith("~~") and title.endswith("~~"))
+        for m in CRITERION_HEADING_RE.finditer(mask(text))
+    ]
+
+
 def contracts_of(text: str) -> list[dict[str, Any]]:
     """The rows of a feature's « Évolutions de contrat » table, in order: `{line, contract, file, nature, story}`.
 
@@ -521,15 +579,7 @@ def testids_of(text: str) -> tuple[list[dict[str, Any]], list[str]]:
     """
 
     def rows(heading: str) -> list[list[str]]:
-        lines = mask(text).split("\n")
-        section = find_section(lines, heading)
-        found = []
-        for line in lines[section[0] + 1 : section[1]] if section else []:
-            if line.strip().startswith("|"):
-                cells = [c.strip().strip("`").strip() for c in line.strip().strip("|").split("|")]
-                if not all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
-                    found.append(cells)
-        return found[1:]  # the first row is the header
+        return [cells for _line, cells in table_rows(text, heading)]
 
     screens = {r[0] for r in rows("Architecture de l'information") if r}
     items: list[dict[str, Any]] = []

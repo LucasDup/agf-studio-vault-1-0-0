@@ -84,7 +84,7 @@ Ask when the intent is ambiguous.
    A quality specific to one capability goes in that capability, a product-wide quality in `cap-nfr`.
 2. Decide the case:
    - **wanted behaviour**: status `proposed`, with no feature needed; when it answers an opportunity (`agf-opportunity` invokes this skill to convert one), list it in `opportunities`; `features` stays empty until a feature groups the requirement for delivery (`agf-feature` asks this skill to set it);
-   - **current behaviour**: written straight as `active`, with `provenance` (`origin`, `reference`, `verified`), only when a feature or a bug touches that behaviour; a code reference is written `<repo>:<path>`, and `verified: false` flags behaviour read but not confirmed;
+   - **current behaviour**: written straight as `active`, with `provenance` (`origin`, `reference`, `verified`), only when a feature or a bug touches that behaviour; a code reference is written `<repo>:<path>`, each path found in the repository's clone (find, grep) before it is written, since `check.py` warns `code-ref-unresolved` on a path that does not exist, and `verified: false` flags behaviour read but not confirmed;
    - **product-wide non-functional requirement** (`cap-nfr`): `active` once merged, since it constrains all future work.
 3. Follow `./references/requirement.md` (EARS patterns, Gherkin, provenance, statuses).
    Write one behaviour as one French EARS sentence with the subject « le système » (at most one `Si … alors` sentence per failure case of the same behaviour), then the acceptance criteria, one French Gherkin scenario per criterion (`Étant donné`, `Quand`, `Alors`, `Et`, `Mais`), numbered `ac1`, `ac2`… and never renumbered.

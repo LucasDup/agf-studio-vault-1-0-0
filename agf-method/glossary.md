@@ -97,7 +97,7 @@ Question states (REQ-16.7) are `open`, `answered`, `dropped` and `moved`; the re
 
 « responsable » is the owner of an artefact type (« Le PM est responsable des features ») and « agent d'accueil » the user's selected agent, to which the voice comes back after a skill; both stay French, and « propriétaire », « owner » and « agent par défaut » are avoided.
 Users who call themselves PO are served by the PM: « PO » is understood.
-A person's role in an entry (« Posée par », « Responsable », « Décidé par », a requester) is written the way the team says it (« responsable produit », « PO », « analyste », « tech lead »): the words to avoid above do not apply to it.
+A person's role in an entry (« Posée par », « Responsable », « Décidé par », a requester) is written the way the team says it (« responsable produit », « PO », « analyste », « tech lead »): the words to avoid above do not apply to it (the lint skips a line that names one of these fields); anywhere else the agent's title is written (« le Developer », « l'Architect »).
 
 ## Skills
 
@@ -127,7 +127,7 @@ The act keeps its French word: « découpage » for a breakdown, « revue » for
 | Concept | Terme | À éviter | Note |
 |---|---|---|---|
 | vault | le vault | référentiel produit, coffre, base produit, dépôt | A repository is a git repository, never the vault. |
-| gate | la gate | condition de passage | « DoR » and « DoD » are understood: they are the `ready` and `done` gates. |
+| gate | la gate | condition de passage, ligne de porte, porte de passage, une porte, les portes | « DoR » and « DoD » are understood: they are the `ready` and `done` gates. « porte » alone is the verb « porter » (« porte sur »), so only the noun phrases are checked. |
 | template | un template | modèle, gabarit | |
 | checklist | une checklist | liste de contrôle | |
 | embedded and external mode | le mode embedded ; le mode external | mode intégré, mode embarqué, mode externe, mode séparé | Embedded: the vault lives in the application repository. External: it is its own repository. |

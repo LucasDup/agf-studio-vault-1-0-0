@@ -38,6 +38,15 @@ Before writing the criteria, walk the grid of the company test team's `testing-a
 
 - One French Gherkin scenario per criterion, with only the keywords `Étant donné`, `Quand`, `Alors`, `Et`, `Mais`, under a heading `### ac<n> · <cas>`.
 - Local IDs `ac1`, `ac2`… in order, never renumbered or reused; a retired criterion is struck out in place, not deleted.
+- A retired criterion keeps its heading and strikes only the title, then gives one sentence saying why (and the criterion that replaces it, if any), with no Gherkin:
+
+  ```
+  ### ac2 · ~~Payée~~
+
+  Remplacé par ac3 : la règle de paiement a changé.
+  ```
+
+  The coverage rule (`transition.py`) and `links.py requirements` skip it; `links.py criteria` marks a story's citation of it `retired`; `check.py` reports a citation of it as the info `retired-criterion-cited`, never as a broken link.
 - At least one nominal criterion; each `Si … alors` case and each real boundary has its own criterion; no criterion adds behaviour the sentence does not state.
 - Each `Alors` is decidable by a test or a demonstration, with the exact values that matter; a criterion that restates the sentence is not one.
 - When the behaviour has them, give a criterion to an authorised and an unauthorised role, an allowed and a forbidden state transition, a repetition, a concurrent action or a resumption, and a rejection that leaves no side effect; do not force one criterion of each kind: each criterion answers a rule or a risk.

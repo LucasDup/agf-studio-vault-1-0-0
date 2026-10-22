@@ -28,6 +28,8 @@ The architect's principles add to this list.
 
 ### → active
 
+A repository starts `active`, so no transition evaluates these lines: `check.py` does, on every `active` repository file (`file-name`, `repository-undeclared`, `repository-placeholder`).
+
 - [ ] The ID is the file name and a declared repository.
 - [ ] No placeholder or template comment is left.
 - [ ] Contenu says in one line what the repository holds; the contract paths were checked.

@@ -21,6 +21,7 @@ The architect's principles add to this list.
 
 ## Content (judgment)
 
+- [ ] **One adr per structural choice, not per parameter.** A value, a size or a version that two units could not choose incompatibly is a line of the architecture, not an adr; several adrs that settle one choice are one adr (`check.py` reports `adr-count` when the `accepted` adrs exceed 8 per feature plus 10).
 - [ ] **Invariant only.** Two units one level down could choose incompatibly, the call is non-obvious and it is a real trade-off; otherwise it is « Reporté » in the architecture.
 - [ ] **Enforceable rule.** Règle can be checked by a reviewer or a script, and it prevents the divergence named in Empêche.
 - [ ] **Decision, not discussion.** Pourquoi is short: the trade-off, the alternatives rejected, the consequences.

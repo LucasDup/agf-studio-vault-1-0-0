@@ -7,7 +7,7 @@
 Commandes :
   incoming <id>              les artefacts qui pointent vers <id> par un champ de lien, calculés à la lecture
   resolve <id>[#<entrée>]    le chemin, le type, le titre et le statut, plus la ligne d'une entrée (le chemin et la ligne de l'historique pour une entrée qui a quitté l'artefact)
-  criteria <sty-id>          les critères d'acceptation d'un ticket, dans l'ordre de sa section, chacun avec son texte et son étiquette de test (`@req-014-ac2`, `@sty-005-c1`), plus l'étiquette du ticket (`@sty-005`)
+  criteria <sty-id>          les critères d'acceptation d'un ticket, dans l'ordre de sa section, chacun avec son texte et son étiquette de test (`@req-014-ac2`, `@sty-005-c1`), plus l'étiquette du ticket (`@sty-005`) ; un critère que le requirement a barré en place (`### ac2 · ~~titre~~`) porte `retired: true`
   overview                   l'état du vault : comptes par type et statut, opportunities promues (calculé), questions bloquantes ouvertes, features `validated` (en attente de découpage ou d'acceptation) et `ready`, tickets qui peuvent démarrer (`tickets.py next`)
   requirements (--capability <cap-name> | --feature <ftr-id> | --status <statut>)
                              les requirements d'une capability, d'une feature ou d'un statut en un appel : id, titre, statut, nature, capability, énoncé, critères non barrés, features, opportunities ; un requirement `retired` n'est listé que par --status retired
@@ -124,7 +124,7 @@ def statement_lines(text: str) -> list[str]:
     return [line.strip() for line in lines if line.strip()]
 
 
-def criterion_of(vault: vl.Vault, ref: str) -> dict[str, str]:
+def criterion_of(vault: vl.Vault, ref: str) -> dict[str, Any]:
     """A requirement's criterion (its heading and Gherkin), or the requirement whole (its title and the sentence of its requirement section)."""
     resolve(vault, ref)
     ident, entry = vl.parse_ref(ref)
@@ -143,7 +143,10 @@ def criterion_of(vault: vl.Vault, ref: str) -> dict[str, str]:
             break
         if line.strip() and not line.startswith(("```", "~~~")):
             gherkin.append(line.strip())
-    return {"id": ref, "heading": heading, "text": "\n".join(gherkin), "tag": tag_of(ref)}
+    item = {"id": ref, "heading": heading, "text": "\n".join(gherkin), "tag": tag_of(ref)}
+    if dict(vl.criteria_of(req.text)).get(entry):
+        item["retired"] = True  # struck out in place (G-200): the story cites a criterion that no longer counts
+    return item
 
 
 def criteria(vault: vl.Vault, ident: str) -> dict[str, Any]:
@@ -152,7 +155,7 @@ def criteria(vault: vl.Vault, ident: str) -> dict[str, Any]:
     if len(owners) != 1 or owners[0].type != "story":
         raise vl.VaultError(f"{ident} is not a story of the vault")
     lines = section_lines(owners[0].text, "Critères d'acceptation")
-    items: list[dict[str, str]] = []
+    items: list[dict[str, Any]] = []
     i = 0
     while i < len(lines):
         cited, own = CITED_RE.match(lines[i]), OWN_RE.match(lines[i])
@@ -273,9 +276,6 @@ def folders_section(vault: vl.Vault) -> list[str]:
     )
 
 
-CRITERION_RE = re.compile(r"^### (ac\d+) ·")
-
-
 def requirements(vault: vl.Vault, capability: str | None, feature: str | None, status: str | None) -> dict[str, Any]:
     """The requirements of a capability, a feature or a status, in one listing: a `retired` one only for `--status retired`."""
     if capability is not None and not any(c.id == capability for c in vault.of_type("capability")):
@@ -295,7 +295,6 @@ def requirements(vault: vl.Vault, capability: str | None, feature: str | None, s
         if status is None and req.status == "retired":
             continue
         statement = statement_lines(req.text)
-        found = (CRITERION_RE.match(line) for line in section_lines(req.text, "Critères d'acceptation"))
         items.append(
             {
                 "id": req.id,
@@ -304,7 +303,7 @@ def requirements(vault: vl.Vault, capability: str | None, feature: str | None, s
                 "kind": req.frontmatter.get("kind"),
                 "capability": cap,
                 "statement": " ".join(statement),
-                "criteria": [m.group(1) for m in found if m],
+                "criteria": [ac for ac, retired in vl.criteria_of(req.text) if not retired],
                 "features": features,
                 "opportunities": [str(o) for o in req.frontmatter.get("opportunities") or []],
             }

@@ -10,12 +10,18 @@ Commande :
 Erreurs : liens qui ne mènent à rien ou vers le mauvais type (entrées comprises), identifiants en double, nom ou dossier qui ne
 correspond pas au type, frontmatter manquant, type ou statut inconnu, requirement hors d'un dossier de capability, marqueurs de conflit,
 entrées mal formées ou à identifiant local en double, statuts incohérents, ticket `ready`, `in-progress` ou `blocked` qui cite un ADR `superseded` (un ticket `done` ou `dropped` est de l'historique) (`ticket-cites-replaced-adr`, G-120).
-Avertissements : mots que le product glossary donne à éviter (sauf les mots de la méthode, `METHOD_TERMS` : ticket, story, spike, bug, feature, PRD, KPI, opportunity, capability, requirement, journey, architecture… ; un terme composé s'admet par sa propre entrée du glossaire), taille dépassée, ticket ouvert qui cite un requirement remplacé, ticket `draft` qui cite un ADR `superseded` (`ticket-cites-replaced-adr`, G-120), feature `ready` sans story dans son dossier ou dont la décision en vigueur ne porte pas `Verdict : acceptée`.
+Avertissements : mots que le product glossary donne à éviter (sauf les mots de la méthode, `METHOD_TERMS` : ticket, story, spike, bug, feature, PRD, KPI, opportunity, capability, requirement, journey, architecture… ; un terme composé s'admet par sa propre entrée du glossaire ; le texte entre accents graves, les chemins, les citations et les noms exacts comme `PATCH` ne comptent pas, et l'avertissement porte la ligne dans `context`, G-134), taille dépassée, ticket ouvert qui cite un requirement remplacé, ticket `draft`, ou feature ouverte, qui cite un ADR `superseded` (`ticket-cites-replaced-adr`, G-120, G-173), feature `ready` sans story dans son dossier ou dont la décision en vigueur ne porte pas `Verdict : acceptée`.
+Question d'un ticket `ready` : l'avertissement `ready-open-question` (G-196), une question encore ouverte, datée du 2026-10-21 ou avant (D110).
 Dépendance d'une story : l'avertissement `story-depends-on-draft` (G-126), une story `ready` ou `in-progress` dont `depends_on` nomme un ticket `draft`.
 Champs d'une story : erreur `story-role` (`role` autre que `builder` ou `devops`), erreur `story-repositories` (`repositories` qui n'est pas une liste de noms, un nom que `agf-method/config.toml` ne déclare pas, ou déclaré `readonly = true`) et l'avertissement `story-repositories` (le dépôt d'acceptation, celui dont le fichier porte `kind: acceptance`, ou à défaut le nom qui finit par `-acceptance`, listé par une story, D106) ; les deux champs sont facultatifs, mais l'avertissement `story-fields-missing` signale une story ni `done` ni `dropped` à laquelle il en manque un (agf-ticket les ajoute).
-Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contrat », sans jamais lire le contenu d'un fichier) : erreur `contract-file` (une ligne dont le fichier n'est pas dans `contracts/`), erreur `contract-unknown` (un contrat qui n'est pas une ligne de `## Contrats` de l'architecture, ou une architecture absente ou illisible), avertissement `contract-unlisted` (un fichier de `contracts/` qu'aucune ligne ne nomme), avertissement `contract-without-story` (une ligne d'une feature `ready` dont la colonne `Story` est vide), erreur `contract-breaking` (une ligne `cassant` sans décision en vigueur de la feature qui nomme le contrat).
+Contrats d'une feature (dossier `contracts/` et tableau « Évolutions de contrat », sans jamais lire le contenu d'un fichier) : erreur `contract-file` (une ligne dont le fichier n'est pas dans `contracts/`), erreur `contract-unknown` (un contrat qui n'est pas une ligne de `## Contrats` de l'architecture, ou une architecture absente ou illisible), avertissement `contract-unlisted` (un fichier de `contracts/` qu'aucune ligne ne nomme), avertissement `contract-without-story` (une ligne d'une feature `ready` ou `in-progress` dont la colonne `Story` est vide), erreur `contract-breaking` (une ligne `cassant` sans décision en vigueur de la feature qui nomme le contrat).
 Dossiers d'architecture et d'expérience (D111) : avertissements `repository-file-missing` (un dépôt déclaré sans fichier `active` dans `architecture/repositories/`), `repository-undeclared` (un fichier `active` que la configuration ne déclare pas, quand elle déclare des dépôts), `screen-index` (une ligne de l'index de l'experience sans fichier d'écran, ou un écran non `retired` sans ligne), `testid-invalid` (un état ou un identifiant de test mal formé ou en double dans un écran), `testid-duplicate` (un identifiant de test que deux écrans portent), `journey-without-screen` (une journey non `retired` qu'aucun écran ne nomme) et `citation-outdated` (`experience#sc<n>` ou `experience#st<n>`, devenus `sc-<nnn>` et `sc-<nnn>#st<n>`).
-Informations : `repository-kind-fallback` (le dépôt d'acceptation reconnu à son seul suffixe, un fichier doit porter `kind: acceptance`), un placeholder resté dans un bloc d'ADR d'une architecture en un fichier (`adr-placeholder`, G-121 ; un fichier d'ADR a sa propre barrière dans `transition.py`), un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
+Références de code : l'avertissement `code-ref-unresolved` (G-133), un `provenance.reference` de la forme `<dépôt>:<chemin>` dont le dépôt est déclaré et cloné dans `repositories/<dépôt>/` du vault, mais dont le chemin n'existe pas dans le clone (un suffixe `:<ligne>` ou `#<ancre>` ne compte pas) ; un dépôt déclaré sans clone ne tire que l'information `code-ref-unchecked` (« non vérifié »).
+Tableaux : l'avertissement `table-shape` (G-204), dans l'architecture, l'experience, une feature ou un écran, un tableau sans ligne de séparation sous son en-tête (un tableau coupé en deux par une ligne vide) ou une ligne d'une autre largeur que l'en-tête.
+Dépôts : l'avertissement `repository-placeholder` (G-180), un texte de template resté dans un fichier de dépôt `active` (un dépôt naît `active` : aucune transition n'évalue cette ligne de sa barrière).
+Critères barrés : l'information `retired-criterion-cited` (G-200), une citation `req-nnn#acN` d'un critère que le requirement a barré (`### ac<n> · ~~titre~~`), qui n'est pas un lien cassé.
+Nombre d'ADR : l'information `adr-count` (G-203), plus d'adrs `accepted` que 8 par feature plus 10, sur le vault entier.
+Informations : `link-pending` (une citation d'une entrée de l'architecture, du design ou de l'experience quand le document n'est pas encore écrit, G-166 ; un lien suivi de `(exemple)` ou `(ancien)` n'est pas un lien cassé), `repository-kind-fallback` (le dépôt d'acceptation reconnu à son seul suffixe, un fichier doit porter `kind: acceptance`), un placeholder resté dans un bloc d'ADR d'une architecture en un fichier (`adr-placeholder`, G-121 ; un fichier d'ADR a sa propre barrière dans `transition.py`), un artefact écrit avec un `template_version` plus ancien que celui de son type (son skill le met à jour au prochain changement), une feature `validated` ou `ready` sans KPI, un standard épinglé (`ck:<id>`) dont la version a changé ou qui est introuvable (`company_knowledge.py get --no-text`), et une note quand le fournisseur est injoignable.
 Le vault est le plus proche dossier, depuis le dossier courant, qui contient agf-method/ (option --vault pour le forcer).
 Imprime un objet JSON {summary, findings, counts, checked} (`summary`, la ligne de comptes du vault ou, avec --paths, des chemins, vient en premier) ; `--errors-only` ne liste que les erreurs, `counts` garde tout (G-189) ; code de sortie 0, 1 (au moins une erreur ou entrée invalide) ou 2 (usage).
 """
@@ -36,6 +42,8 @@ import vault as vl  # pyright: ignore[reportMissingImports]
 
 sys.dont_write_bytecode = True
 
+# an `accepted` adr per structural choice, not per parameter (G-203): more than 8 per feature plus 10 draws an info
+ADR_PER_FEATURE, ADR_BASE = 8, 10
 SIZE_CAP = {"prd": 300, "architecture": 300, "design": 300, "experience": 300}
 PLACEHOLDERS = {"nnn": r"\d{3,}", "slug": r"[a-z0-9]+(?:-[a-z0-9]+)*", "name": r"[a-z0-9]+(?:-[a-z0-9]+)*"}
 CAPABILITY_FOLDER_RE = re.compile(r"^product-knowledge/capabilities/(cap-[^/]+)/[^/]+\.md$")
@@ -44,6 +52,8 @@ CK_SCRIPT = Path(__file__).with_name("company_knowledge.py")
 PIN_RE = re.compile(
     r"(?<![^\s`(\"'])ck:([a-z0-9][a-z0-9#/-]*)(?:@([0-9a-f]{7}))?`?(?:[ \t]*\|[ \t]*`?([0-9a-f]{7})`?[ \t]*\|)?"
 )
+# the day D110 was decided: a ticket is `ready` with no open question from then on
+D110_DATE = "2026-10-21"
 OPEN_TICKET_STATUSES = ("draft", "ready", "in-progress", "blocked")
 AVOID_RE = re.compile(r"^- \*\*À éviter :\*\*\s*(.*)$")
 # the five origin tags of conventions.md; the glossary check does not read them as words
@@ -57,6 +67,10 @@ METHOD_TERMS = {
     ).split()
     + ["opportunité", "capacité", "exigence", "parcours", "expérience", "glossaire produit", "product glossary"]
 }
+# a link followed by « (exemple) » or « (ancien) » is an example or an abandoned id, not a broken link (G-166)
+MARKED_RE = r"\s*\((?:exemple|ancien)\)"
+# the living documents a design-first run cites before it writes them; the PRD comes first, so a missing one stays broken
+LIVING_DOCUMENTS = ("architecture", "design", "experience")
 EVIDENCE_TAG_RE = re.compile(rf"(?<=\[)(?:{'|'.join(EVIDENCE_TAGS)})(?=\]| :)")
 
 
@@ -291,8 +305,25 @@ def check_links(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> lis
                     "pointer vers un artefact du bon type",
                 )
     first_body_line = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
+    body_lines = vl.mask(art.body).split("\n")
     for link in vl.find_links(art.body, first_body_line):
         if vault.resolve(link.ref):
+            continue
+        if re.search(rf"{re.escape(link.ref)}{MARKED_RE}", body_lines[link.line - first_body_line]):
+            continue  # an example or an abandoned id, marked as such (G-166)
+        if link.id in LIVING_DOCUMENTS and vault.find(link.id) is None and (link.ref, link.line) not in seen:
+            # a living document the same run writes later: design first, then the document (G-166)
+            seen.add((link.ref, link.line))
+            found.append(
+                finding(
+                    "link-pending",
+                    "info",
+                    art.rel,
+                    link.line,
+                    f"{link.ref} : le document n'est pas encore écrit",
+                    "écrire le document, puis relancer le contrôle",
+                )
+            )
             continue
         if (
             link.id == "experience"
@@ -322,6 +353,45 @@ def check_links(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> lis
             "corriger l'identifiant ou créer l'artefact visé",
         )
     return found
+
+
+def check_retired_criterion_citations(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
+    """`retired-criterion-cited` (G-200): an info for each citation `req-nnn#acN` of a criterion the requirement struck out in place; the heading still resolves, so it is no broken link."""
+    found: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for link in vl.all_links(art, kind):
+        if not link.entry or link.entry[:2] != "ac" or link.id == art.id or link.ref in seen:
+            continue
+        target = vault.find(link.id)
+        if target is None or target.type != "requirement" or not dict(vl.criteria_of(target.text)).get(link.entry):
+            continue
+        seen.add(link.ref)
+        found.append(
+            finding(
+                "retired-criterion-cited",
+                "info",
+                art.rel,
+                link.line or key_line(art, "requirements"),
+                f"{link.ref} cite un critère barré de {link.id}",
+                f"relire la citation et la rattacher au critère qui remplace {link.entry}, ou la retirer",
+            )
+        )
+    return found
+
+
+def check_criterion_form(art: vl.Artefact) -> list[dict[str, Any]]:
+    """`criterion-form` (G-200): an info for a heading `### ~~ac<n> …~~`, the earlier form that strikes the ID too; it is no criterion, the one form is `### ac<n> · ~~titre~~`."""
+    return [
+        finding(
+            "criterion-form",
+            "info",
+            art.rel,
+            art.text.count("\n", 0, m.start()) + 1,
+            f"{m.group(0)!r} n'est pas un critère : l'identifiant ne doit pas être barré",
+            "écrire `### ac<n> · ~~titre~~` (identifiant en clair, titre barré)",
+        )
+        for m in vl.LEGACY_CRITERION_HEADING_RE.finditer(vl.mask(art.text))
+    ]
 
 
 def check_entries(art: vl.Artefact) -> list[dict[str, Any]]:
@@ -457,11 +527,11 @@ def adr_replacements(vault: vl.Vault) -> dict[str, str]:
 
 
 def check_replaced_adr_citations(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
-    """`ticket-cites-replaced-adr` (G-120): an error on a `ready`, `in-progress` or `blocked` ticket, a warning on a `draft` one, nothing on a `done` or `dropped` one (history), for each ADR a later ADR replaces."""
-    if art.status not in OPEN_TICKET_STATUSES:
+    """`ticket-cites-replaced-adr` (G-120, G-173): an error on an open ticket past `draft`, a warning on a `draft` ticket and on an open feature (a feature's decisions cite the ADRs they were made under), nothing on a `done` or `dropped` one (history), for each ADR a later ADR replaces."""
+    if art.status not in OPEN_TICKET_STATUSES + ("validated",):
         return []
     replaced = adr_replacements(vault)
-    severity = "warning" if art.status == "draft" else "error"
+    severity = "warning" if art.status == "draft" or kind.name == "feature" else "error"
     found: list[dict[str, Any]] = []
     seen: set[str] = set()
     for link in vl.all_links(art, kind):
@@ -474,11 +544,27 @@ def check_replaced_adr_citations(vault: vl.Vault, art: vl.Artefact, kind: vl.Art
                 severity,
                 art.rel,
                 link.line,
-                f"ticket `{art.status}` qui cite {link.id} (ligne {link.line or 'frontmatter'}), remplacé par {replaced[link.id]}",
-                f"relire le ticket et citer {replaced[link.id]}, ou ce qui le remplace à son tour",
+                f"{'feature' if kind.name == 'feature' else 'ticket'} `{art.status}` qui cite {link.id} (ligne {link.line or 'frontmatter'}), remplacé par {replaced[link.id]}",
+                f"relire {'la feature' if kind.name == 'feature' else 'le ticket'} et citer {replaced[link.id]}, ou ce qui le remplace à son tour",
             )
         )
     return found
+
+
+def check_pre_d110_questions(art: vl.Artefact) -> list[dict[str, Any]]:
+    """`ready-open-question` (G-196): a `ready` ticket that keeps an open question written on or before the day D110 was decided, when `transition.py` began to refuse `ready` with one."""
+    return [
+        finding(
+            "ready-open-question",
+            "warning",
+            art.rel,
+            q.line,
+            f"ticket `ready` qui garde la question {q.id} ouverte, écrite le {q.date}, avant D110",
+            "répondre à la question, l'abandonner, ou la garder comme décision étiquetée `[hypothèse]`",
+        )
+        for q in vl.questions_of(art.text)
+        if q.open and q.date <= D110_DATE
+    ]
 
 
 def check_adr_placeholders(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
@@ -503,6 +589,26 @@ def check_adr_placeholders(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, 
     return found
 
 
+def check_adr_count(vault: vl.Vault) -> list[dict[str, Any]]:
+    """`adr-count` (G-203): an info when the `accepted` adrs outnumber `ADR_PER_FEATURE` per feature plus `ADR_BASE`, a sign that parameters were recorded as decisions."""
+    accepted = [a for a in vault.of_type("adr") if a.status == "accepted" and not a.error]
+    features = [f for f in vault.of_type("feature") if not f.error]
+    cap = ADR_PER_FEATURE * len(features) + ADR_BASE
+    if len(accepted) <= cap:
+        return []
+    architecture = vault.find("architecture")
+    return [
+        finding(
+            "adr-count",
+            "info",
+            architecture.rel if architecture else "product-knowledge/architecture/decisions",
+            None,
+            f"{len(accepted)} adrs `accepted` pour {len(features)} feature(s), au-dessus de {cap} ({ADR_PER_FEATURE} par feature plus {ADR_BASE})",
+            "un adr porte sur un choix structurant, pas sur un paramètre : ranger les paramètres dans l'architecture, ou remplacer une chaîne d'adrs par un seul",
+        )
+    ]
+
+
 def check_depends_on_draft(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
     """`story-depends-on-draft` (G-126): a warning for each `draft` ticket a `ready` or `in-progress` story depends on."""
     found: list[dict[str, Any]] = []
@@ -520,6 +626,62 @@ def check_depends_on_draft(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, 
                 f"passer {dep.id} à `ready`, ou retirer {dep.id} de `depends_on`",
             )
         )
+    return found
+
+
+CODE_REF_RE = re.compile(r"^([a-z0-9][a-z0-9-]*):(\S.*)$")
+CODE_REF_SUFFIX_RE = re.compile(r"(?::\d+(?:-\d+)?|#\S*)+$")
+
+
+def code_references(art: vl.Artefact) -> list[tuple[str, str]]:
+    """The `(repository, path)` of each `<repo>:<path>` in the artefact's `provenance.reference`, a line number or an anchor cut off the path."""
+    provenance = art.frontmatter.get("provenance")
+    reference = provenance.get("reference") if isinstance(provenance, dict) else None
+    if not isinstance(reference, str):
+        return []
+    found = []
+    for part in re.split(r"\s*[;,]\s+", reference.strip()):
+        match = CODE_REF_RE.match(part.strip("` "))
+        if match:
+            found.append((match.group(1), CODE_REF_SUFFIX_RE.sub("", match.group(2))))
+    return found
+
+
+def check_code_references(
+    vault: vl.Vault, art: vl.Artefact, declared: dict[str, bool], unchecked: set[str]
+) -> list[dict[str, Any]]:
+    """`code-ref-unresolved` (G-133): a `<repo>:<path>` provenance whose path is not in the repository's clone; `code-ref-unchecked` (info, once per repository) when the declared repository has no clone."""
+    found: list[dict[str, Any]] = []
+    for name, path in code_references(art):
+        if name not in declared:
+            continue  # « wiki: page des règles » is no code reference
+        clone = (vault.root / "repositories" / name).resolve()
+        line = key_line(art, "provenance")
+        if not clone.is_dir():
+            if name in unchecked:
+                continue
+            unchecked.add(name)
+            found.append(
+                finding(
+                    "code-ref-unchecked",
+                    "info",
+                    art.rel,
+                    line,
+                    f"{name}:{path} non vérifié : le dépôt `{name}` n'est pas cloné dans repositories/",
+                    f"cloner `{name}` dans repositories/ pour que le contrôle lise ses chemins",
+                )
+            )
+        elif not (target := (clone / path).resolve()).is_relative_to(clone) or not target.exists():
+            found.append(
+                finding(
+                    "code-ref-unresolved",
+                    "warning",
+                    art.rel,
+                    line,
+                    f"{name}:{path} : ce chemin n'existe pas dans le dépôt `{name}`",
+                    "chercher le fichier dans le dépôt (find, grep) avant de l'écrire, puis corriger la référence",
+                )
+            )
     return found
 
 
@@ -564,8 +726,10 @@ def check_status(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> li
         found += check_contracts(vault, art)
     if kind.name in ("story", "spike", "bug") and art.status in OPEN_TICKET_STATUSES:
         found += check_replaced_citations(vault, art, kind, line)
-    if kind.name in ("story", "spike", "bug"):
+    if kind.name in ("story", "spike", "bug", "feature"):
         found += check_replaced_adr_citations(vault, art, kind)
+    if kind.name in ("story", "spike", "bug") and art.status == "ready":
+        found += check_pre_d110_questions(art)
     if kind.name == "story" and art.status in ("ready", "in-progress"):
         found += check_depends_on_draft(vault, art)
     if kind.name == "journey" and art.status == "active":
@@ -681,14 +845,14 @@ def check_contracts(vault: vl.Vault, art: vl.Artefact) -> list[dict[str, Any]]:
                     "reprendre le nom exact du contrat, ou l'ajouter à l'architecture par agf-architecture",
                 )
             )
-        if art.status == "ready" and not (rest[0] if rest else ""):
+        if art.status in ("ready", "in-progress") and not (rest[0] if rest else ""):
             found.append(
                 finding(
                     "contract-without-story",
                     "warning",
                     art.rel,
                     line,
-                    f"le contrat « {contract} » d'une feature `ready` n'a pas de story dans la colonne `Story`",
+                    f"le contrat « {contract} » d'une feature `{art.status}` n'a pas de story dans la colonne `Story`",
                     "faire remplir la colonne par agf-feature, appelé par agf-breakdown",
                 )
             )
@@ -732,6 +896,42 @@ def check_testids(art: vl.Artefact) -> list[dict[str, Any]]:
             "corriger la ligne de « Identifiants de test » par agf-ux (un écran de l'architecture de l'information, des mots en minuscules séparés par des tirets, un identifiant unique)",
         )
         for problem in vl.testids_of(art.text)[1]
+    ]
+
+
+def check_repository_placeholders(art: vl.Artefact) -> list[dict[str, Any]]:
+    """`repository-placeholder` (G-180): a template leftover in an `active` repository file.
+
+    A repository starts `active`, so no transition runs its gate line « No placeholder or template comment is left »: this rule does.
+    """
+    return [
+        finding(
+            "repository-placeholder",
+            "warning",
+            art.rel,
+            number,
+            f"fichier de dépôt `active` : {message}",
+            "écrire le contenu réel du dépôt par agf-architecture, ou retirer le texte du template",
+        )
+        for number, _rule, message in vl.placeholders_of(art.text)
+    ]
+
+
+TABLE_SHAPE_KINDS = ("architecture", "experience", "feature", "screen")
+
+
+def check_table_shape(art: vl.Artefact) -> list[dict[str, Any]]:
+    """`table-shape` (G-204): a table of a document the scripts parse that lost its separator line or has a row of another width, usually after a hand edit."""
+    return [
+        finding(
+            "table-shape",
+            "warning",
+            art.rel,
+            number,
+            f"tableau : {problem}",
+            "réparer le tableau (une ligne d'en-tête, une ligne de séparation, des lignes de même largeur, sans ligne vide au milieu)",
+        )
+        for number, problem in vl.table_shape_problems(art.text)
     ]
 
 
@@ -1035,17 +1235,38 @@ def split_terms(text: str) -> list[str]:
     return [t for t in cleaned if t]
 
 
+def spared_spans(text: str) -> str:
+    """The line with what the glossary check does not read blanked (G-134): quoted excerpts, paths and file names."""
+
+    def blank(match: re.Match[str]) -> str:
+        return " " * len(match.group())
+
+    text = re.sub(r"«[^»]*»|\"[^\"]*\"", blank, text)
+    return re.sub(r"\S*/\S*|[\w-]+\.[a-z]{2,5}\b", blank, text)
+
+
+def other_sense(hit: re.Match[str], term: str, text: str) -> bool:
+    """An exact name, not the avoided word: an all-caps word (`PATCH`, `ACR`) or a capitalised one inside a sentence (« Signature »), when the term itself is neither."""
+    word = hit.group()
+    if len(word) > 1 and word.isupper() and not term.isupper():
+        return True
+    before = text[: hit.start()].rstrip()
+    return word[0].isupper() and not term[0].isupper() and bool(before) and before[-1] not in ".!?:;»"
+
+
 def check_glossary(vault: vl.Vault, targets: list[vl.Artefact]) -> list[dict[str, Any]]:
     glossary = next((a for a in vault.artefacts if a.type == "product-glossary" and not a.error), None)
     if glossary is None:
         return []
-    avoid: list[str] = []
+    avoid: list[tuple[str, str]] = []  # (avoided word, the glossary term to use)
     known: list[str] = []
+    heading = ""
     for text in vl.mask(glossary.body).split("\n"):
         match = AVOID_RE.match(text)
         if match:
-            avoid += split_terms(match.group(1))
+            avoid += [(term, heading) for term in split_terms(match.group(1))]
         elif text.startswith("### "):
+            heading = text[4:].strip()
             # a space also matches a hyphen, so the slug `export-comptable` is the term « Export comptable »
             known.append(rf"(?<!\w){'[ -]'.join(map(re.escape, text[4:].split()))}(?!\w)")
     found: list[dict[str, Any]] = []
@@ -1053,23 +1274,32 @@ def check_glossary(vault: vl.Vault, targets: list[vl.Artefact]) -> list[dict[str
         if art is glossary or art.error:
             continue
         first = art.text.count("\n", 0, len(art.text) - len(art.body)) + 1
+        original = art.body.split("\n")
         for number, text in enumerate(vl.mask(art.body, inline_code=True).split("\n"), first):
-            text = EVIDENCE_TAG_RE.sub(lambda m: " " * len(m.group()), text)
+            context = original[number - first].strip()[:120]
+            text = spared_spans(EVIDENCE_TAG_RE.sub(lambda m: " " * len(m.group()), text))
             spans = [m.span() for pattern in known for m in re.finditer(pattern, text, re.IGNORECASE)]
-            for term in avoid:
+            for term, use in avoid:
                 if term.casefold() in METHOD_TERMS:
                     continue
                 hits = re.finditer(rf"(?<!\w){re.escape(term)}(?!\w)", text, re.IGNORECASE)
-                if any(not any(a <= m.start() and m.end() <= b and (a, b) != m.span() for a, b in spans) for m in hits):
+                if any(
+                    not any(a <= m.start() and m.end() <= b and (a, b) != m.span() for a, b in spans)
+                    and not other_sense(m, term, text)
+                    for m in hits
+                ):
                     found.append(
-                        finding(
-                            "glossary-avoid",
-                            "warning",
-                            art.rel,
-                            number,
-                            f"mot à éviter selon le product glossary : « {term} »",
-                            "employer le terme du glossaire",
-                        )
+                        {
+                            **finding(
+                                "glossary-avoid",
+                                "warning",
+                                art.rel,
+                                number,
+                                f"à éviter : {term}, employer : {use}" if use else f"à éviter : {term}",
+                                "employer le terme du glossaire",
+                            ),
+                            "context": context,
+                        }
                     )
     return found
 
@@ -1178,6 +1408,7 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         )
     declared = declared_repositories(root)
     acceptance = acceptance_repositories(vault, declared)
+    unchecked: set[str] = set()
     for art in targets:
         kind, found = check_identity(vault, art)
         findings += found
@@ -1187,8 +1418,18 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
             findings += check_testids(art)
         if kind is not None and kind.name == "screen" and not art.error:
             findings += check_screen(art)
+        if kind is not None and kind.name in TABLE_SHAPE_KINDS and not art.error:
+            findings += check_table_shape(art)
+        if kind is not None and kind.name == "repository" and art.status == "active" and not art.error:
+            findings += check_repository_placeholders(art)
         if kind is not None and kind.name == "story":
             findings += check_story_fields(art, declared, acceptance)
+        if kind is not None and not art.error:
+            findings += check_code_references(vault, art, declared, unchecked)
+        if kind is not None and not art.error:
+            findings += check_retired_criterion_citations(vault, art, kind)
+        if kind is not None and kind.name == "requirement" and not art.error:
+            findings += check_criterion_form(art)
         if not art.error:
             findings += check_entries(art)
         if kind is not None and kind.name == "architecture" and not art.error and not vault.of_type("adr"):
@@ -1198,6 +1439,8 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     names = {a.rel for a in targets}
     findings += [f for f in check_duplicates(vault) if f["file"] in names]
     findings += check_testid_duplicates(vault, names)
+    if not args.paths:
+        findings += check_adr_count(vault)
     findings += check_pairing(vault, None if not args.paths else names)
     findings += check_glossary(vault, targets)
     findings += check_pins([a for a in targets if not a.error])

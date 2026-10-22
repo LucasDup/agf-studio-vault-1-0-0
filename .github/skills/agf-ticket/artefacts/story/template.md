@@ -35,7 +35,7 @@ Shared conventions (placeholders, titles, decision and question entries): `conve
 ## Critères d'acceptation
 
 <!--
-Cite, never copy: a requirement's criterion is written once, in the requirement, and cited as `req-014#ac2`. Add a line after the citation only to say which part this slice delivers.
+Cite, never copy: a requirement's criterion is written once, in the requirement, and cited as `req-014#ac2`. An example in the text uses a name, never an ID that does not exist; a worked example of a broken link is written `ftr-999 (exemple)`. Add a line after the citation only to say which part this slice delivers.
 Add story-only checks (migration, feature flag, roll-out, a failure path the requirement does not state, a binding decision) as local criteria `c1`, `c2`, cited as `sty-nnn#c1`, in French Gherkin (Étant donné, Quand, Alors, Et, Mais).
 Rules for a criterion: one behaviour someone can observe and check without having written the code; false before the story and true after it, through this story's work alone; at the level of behaviour, not mechanics ("Étant donné un utilisateur connecté au panier vide", never "cliquer sur..."); the rule, not an instance, unless the value is the requirement (a limit, a rounding rule, exact text); cover the happy path, the boundaries and the failure cases that matter; one criterion per rule, not per test case; enough that building the wrong thing cannot pass, usually 3 to 8 in all, more means split.
 When there is no criterion to cite and none to write yet (a draft), a single `Vérifier :` line says how the slice will be checked.

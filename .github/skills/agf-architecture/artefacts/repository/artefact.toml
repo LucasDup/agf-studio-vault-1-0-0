@@ -21,6 +21,7 @@ description = "Optional free text (back end, front end, library, batch...), `nul
 
 # No link fields: stories name a repository in their `repositories` field, checked against `agf-method/config.toml`.
 
+# A repository starts `active` and no transition enters it: the `active` `[script]` lines below are rules `check.py` runs on every `active` file (G-180).
 [artefact.gates]
 active = [
   "[script] `id` is the file name and a `[[repositories]]` name of `agf-method/config.toml`.",

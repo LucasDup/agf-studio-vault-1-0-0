@@ -67,7 +67,10 @@ The response is observable from outside the system. One behaviour only: one main
 
 <!--
 Acceptance criteria are what makes the requirement testable. They are owned by the requirement, so they outlive stories; stories and spikes cite them as `req-<nnn>#ac2`, never copy them.
-- Local IDs ac1, ac2, … never renumbered; a retired criterion is struck out in place, not deleted.
+- Local IDs ac1, ac2, … never renumbered; a retired criterion is struck out in place, not deleted: keep the heading, strike only the title, give one sentence saying why (and which criterion replaces it), no Gherkin. The coverage rule skips it and a citation of it is an info, not a broken link:
+    ### ac2 · ~~<Ancien titre>~~
+
+    Remplacé par ac3 : <pourquoi>.
 - One scenario per criterion, in Gherkin with the French keywords Étant donné, Quand, Alors, Et, Mais. Exact values where they matter.
 - At least one criterion for the nominal case; add the boundary and failure cases that bend the behaviour (the EARS "Si … alors" cases each get one).
 - Each criterion must be decidable by a test or a demonstration. No criterion that only restates the statement.

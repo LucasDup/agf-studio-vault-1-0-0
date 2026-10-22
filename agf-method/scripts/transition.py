@@ -81,6 +81,7 @@ SCRIPT_GATES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r"every ticket in `depends_on` is"), ("depends-on",)),
     (re.compile(r"^Coverage: "), ("coverage",)),
     (re.compile(r"^At least one requirement names this feature"), ("no-requirement",)),
+    (re.compile(r"^Every adr this feature cites is `accepted`"), ("adr-not-reviewed",)),
     (re.compile(r"^Every acceptance criterion \(a non-functional requirement counts"), ("activation",)),
     (re.compile(r"^In `cap-nfr`, a product-wide requirement may instead"), ("activation",)),
     (re.compile(r"^No requirement the ticket cites has `provenance.verified` false"), ("unverified-requirement",)),
@@ -164,6 +165,8 @@ def generic_checks(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType, tar
                 found.append(finding("depends-on", f"depends_on: {ref} is {dep.status}, it must be done first"))
     if art.type == "feature" and target == "validated" and not grouped_requirements(vault, art):
         found.append(finding("no-requirement", f"no requirement names {art.id} in its `features`: group at least one"))
+    if art.type == "feature" and target == "validated":
+        found += cited_adr_findings(vault, art, kind)
     if art.type == "feature" and target == "ready":
         found += coverage_findings(vault, art)
         found += verdict_findings(art)
@@ -257,10 +260,49 @@ def grouped_requirements(vault: vl.Vault, feature: vl.Artefact) -> list[vl.Artef
     ]
 
 
+def cited_adr_findings(vault: vl.Vault, feature: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
+    """Each adr the feature cites that is neither `accepted` nor `proposed` with a recorded reviewer verdict (G-207).
+    A `superseded` adr is followed along its replacements and holds when the chain ends on one that holds."""
+    architecture = vault.find("architecture")
+    replaced_by = vault.adr_supersessions()
+
+    def holds(adr: vl.Artefact) -> bool:
+        return adr.status == "accepted" or (
+            adr.status == "proposed" and architecture is not None and reviewer_verdict(architecture, adr.id or "")
+        )
+
+    found: list[dict[str, Any]] = []
+    for ident in dict.fromkeys(link.id for link in vl.all_links(feature, kind)):
+        adr = vault.find(ident)
+        if adr is None or adr.type != "adr" or holds(adr):
+            continue
+        reason = ""
+        if adr.status == "superseded":
+            seen = [ident]
+            end: vl.Artefact | None = adr
+            while end is not None and end.status == "superseded" and not reason:
+                nxt = replaced_by.get(end.id or "")
+                if nxt is None:
+                    reason = "no adr replaces it"
+                elif nxt in seen or len(seen) > 20:
+                    reason = "its replacement chain loops or runs past 20 adrs: " + " > ".join(seen + [nxt])
+                else:
+                    seen.append(nxt)
+                    end = vault.find(nxt)
+            if not reason and end is not None and holds(end):
+                continue
+            reason = reason or f"its replacement {seen[-1]} is {end.status if end else 'missing'}"
+            reason += ": cite an adr that is accepted"
+        else:
+            reason = "accept it, or record the reviewer's verdict on it in the architecture"
+        found.append(finding("adr-not-reviewed", f"{feature.id} cites {ident}, {adr.status}: {reason}"))
+    return found
+
+
 def missing_refs(req: vl.Artefact, cited: set[tuple[str, str | None]]) -> list[str]:
-    """What `cited` leaves out of a requirement: each acceptance criterion, or the requirement as a whole when it is
-    non-functional or has no criterion."""
-    criteria = re.findall(r"^### (ac\d+) ·", vl.mask(req.text), re.MULTILINE)
+    """What `cited` leaves out of a requirement: each acceptance criterion that is not struck out (G-200), or the requirement
+    as a whole when it is non-functional or has no criterion."""
+    criteria = [ac for ac, retired in vl.criteria_of(req.text) if not retired]
     if req.frontmatter.get("kind") == "non-functional" or not criteria:
         return [] if any(ident == req.id for ident, _entry in cited) else [req.id or ""]
     return [f"{req.id}#{ac}" for ac in criteria if (req.id, ac) not in cited]
