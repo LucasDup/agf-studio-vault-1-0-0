@@ -100,33 +100,34 @@ _2 décisions remplacées, voir l'historique._
 - **d13** · 2026-10-22 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le développeur, le UX designer, le PM et l'architecte, et chaque confirmation est enregistrée dans les décisions. ; Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'architecte sur l'impact pour les consommateurs. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par product
   - Décidé par : product
+- **d14** · 2026-10-22 · La progression guide et ne bloque jamais rien : tant qu'un type est à faire, une conversation s'ouvre et une feature se crée ; req-047 gagne le critère qui le prouve.
+  - Raison : Réponse du product owner à ftr-004#q1, 2026-10-22.
+  - Décidé par : product owner d'agf-studio
+- **d15** · 2026-10-22 · Le setup guidé devient un guide de premier usage propre à chaque membre : il l'invite à brancher les repositories, à lier un ou plusieurs espaces Neurones, à déposer un ou deux documents dans l'inbox, et lui fait découvrir les fonctionnalités une à une ; chaque membre peut le sauter pour lui seul et le reprendre depuis la navigation ; une étape qu'un collègue a déjà faite pour l'espace (un repository branché) est montrée faite. Lier un espace Neurones demande sa propre feature : l'étape n'apparaît qu'une fois cette feature livrée.
+  - Raison : Réponse du product owner à ftr-004#q2, 2026-10-22 : apprendre les fonctionnalités une à une et voir les possibilités ; le guide vaut pour agf-studio et peut-être pour agf-method.
+  - Alternatives écartées : Un setup commun à l'espace, sauté pour tous (req-046 avant cette décision) : écarté.
+  - Décidé par : product owner d'agf-studio
+- **d16** · 2026-10-22 · L'état de chaque étape se calcule à la lecture, sur l'état actuel de l'espace : connexions faites quand les deux jetons GitLab sont valides, repositories quand au moins un est lié, inbox quand au moins un document y est déposé, configuration quand le setup d'agf-method est enregistré, démarrage quand un premier PRD est fusionné ; une étape redevient à faire quand sa cause disparaît (jeton expiré, repository délié) ; quand toutes sont faites, le guide laisse la place à la progression.
+  - Raison : Réponse du product owner à ftr-004#q3, 2026-10-22 ; remplace l'étape inbox faite sans document de ftr-004#d2 [hypothèse] pour la liste exacte des faits de chaque étape.
+  - Décidé par : product owner d'agf-studio
+- **d17** · 2026-10-22 · Tout membre de l'espace voit et peut faire chaque étape, y compris les connexions, dans l'ordre qu'il veut ; le guide montre d'abord la première étape non faite, et une étape faite le reste tant que sa cause tient.
+  - Raison : Réponse du product owner à ftr-004#q4, 2026-10-22 ; un seul droit par espace au MVP (prd#d29).
+  - Alternatives écartées : Le tech lead d'abord, dans un ordre strict (req-046#ac1 avant cette décision) : écarté.
+  - Décidé par : product owner d'agf-studio
+- **d18** · 2026-10-22 · La progression devient une vue de la qualité du vault, un peu ludique : pour chaque type, un compte « faits / total » lu sur les statuts par les scripts d'agf-method (par exemple « PRD complet », « capabilities décrites 0/6 », « requirements prêts 30/50 »), recalculé à chaque lecture, pour donner envie de tout passer au vert. Un artefact retired ou dropped ne compte pas ; un document vivant créé vide ne compte pas comme fait.
+  - Raison : Réponse du product owner à ftr-004#q2 et ftr-004#q5, 2026-10-22 : toujours montrer à l'utilisateur la qualité de son vault.
+  - Alternatives écartées : Un type fait dès qu'il a un artefact (req-047 avant cette décision) : écarté. Un compte fondé sur la checklist de chaque type : écarté, plus lent à passer au vert.
+  - Décidé par : product owner d'agf-studio
+- **d19** · 2026-10-22 · Quand le vault ne se lit pas, la progression dit qu'elle est indisponible, jamais « à faire » ; elle se met à jour après chaque fusion dans l'espace et à la réouverture de la page.
+  - Raison : Réponse du product owner à ftr-004#q6, 2026-10-22.
+  - Alternatives écartées : Montrer le dernier état lu avec sa date : écarté.
+  - Décidé par : product owner d'agf-studio
+- **d20** · 2026-10-22 · Les réponses du product owner (ftr-004#d14 à d19) changent req-046 et req-047 : guide propre à chaque membre, étapes dans n'importe quel ordre et calculées à la lecture, progression comptée par type sur les statuts. Les stories sty-039 à sty-046, encore draft, sont à redécouper par la factory (agf-breakdown) sur les nouveaux critères ; la feature revient en validated dès que ses questions bloquantes q9 à q12 sont closes.
+  - Raison : Une feature ready qui demande une reprise revient en validated ; le PM ne découpe pas, le découpage reste à la factory.
+  - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-22 · open · À propos de req-047 (lentille cas limites, gravité élevée) : l'exigence dit que la progression « ne doit empêcher ni une conversation ni la création d'une feature », mais aucun critère ne le prouve quand la documentation est incomplète (ac1 et ac3 s'arrêtent à l'affichage, ac2 ne couvre que la conversation une fois la documentation complète) et aucun ne couvre la création d'une feature. Un ticket peut donc bloquer une conversation ou une feature tant qu'un type manque et passer tous les critères. Faut-il ajouter à req-047 un critère « type manquant : une conversation s'ouvre et une feature se crée » ?
-  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
-  - Responsable : business analyst
-  - Bloquante : non
-- **q2** · 2026-10-22 · open · À propos de req-046#ac3 (lentille cas limites, gravité moyenne) : le saut du setup ne dit pas si c'est le setup de l'espace pour tous les membres ou celui du seul membre qui saute, ni qui peut sauter (tout membre ou le tech lead seul), ni ce qui se passe ensuite : reprise du setup (jrn-012, variante « Setup sauté »), progression toujours visible, saut avant que les connexions soient faites (l'espace s'ouvre sans repositories liés). Aucun critère ne le couvre et aucun contrôle « terminé quand » de la feature ne prouve le saut, pourtant dans son périmètre. Qui peut sauter, pour qui, et le setup peut-il reprendre après un saut ?
-  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q3** · 2026-10-22 · open · À propos de req-046 (lentille cas limites, gravité moyenne) : « étape faite » et « setup terminé » ne sont pas définis. Qu'est-ce qui rend faite chacune des cinq étapes (connexions, repositories liés, inbox, configuration, démarrage), par exemple un repository lié au moins, un document déposé, un premier PRD fusionné ? Une étape faite redevient-elle à faire quand sa cause disparaît (jeton expiré, req-045, ou repository délié) ? Et que montre l'espace quand les cinq étapes sont faites : le setup disparaît-il, et un membre qui l'ouvre ensuite voit-il quoi ?
-  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q4** · 2026-10-22 · open · À propos de req-046#ac1 et ac2 (lentille cas limites, gravité moyenne) : les rôles et l'ordre du setup ne sont pas décidés. Tant que les connexions ne sont pas faites, un membre qui n'est pas tech lead voit-il les étapes collectives, et peut-il les faire ? Si le tech lead est absent, le setup attend-il ? Quand une étape est faite avant la précédente (configuration avant inbox), le setup reprend-il à la première étape non faite dans l'ordre, et l'étape faite reste-t-elle faite ?
-  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q5** · 2026-10-22 · open · À propos de req-047 (lentille cas limites, gravité moyenne) : « au moins un artefact » d'un type ne dit pas ce qui compte. Un artefact `retired` ou `dropped` compte-t-il ? Un document vivant (design, experience, architecture, glossaire du produit) créé vide par l'initialisation d'un vault compte-t-il comme fait ? Si le dernier artefact d'un type est retiré, « Documentation complète » disparaît-il ?
-  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q6** · 2026-10-22 · open · À propos de req-047 et de la feature (lentille cas limites, gravité moyenne) : ni l'exigence ni ses critères ne disent où la progression s'affiche (le périmètre de la feature dit « sur l'accueil et dans la navigation »), ni ce qu'elle montre quand le vault est illisible ou injoignable (tout « à faire » serait faux), ni quand elle se met à jour après la fusion d'un collègue. Que montre la progression quand le vault ne peut pas être lu, et à quel moment un membre voit-il l'artefact qu'un collègue vient de fusionner ?
-  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
-  - Responsable : UX designer
-  - Bloquante : non
 - **q7** · 2026-10-22 · open · À propos des contrats (architecture#q33) : aucune ligne d Évolutions de contrat n existe, donc aucune story de contrat n est cutée. Les routes de l état du setup et de la progression (sty-039, sty-043, sty-044, sty-045, sty-046) n ont ni fichier dans le dossier contracts/ de la feature ni ligne dans la section Contrats de l architecture. Quels contrats ces routes ajoutent-elles ? Les stories du back end attendent la réponse de l architecte pour citer le contrat.
   - Posée par : exécution headless
   - Responsable : Architect
