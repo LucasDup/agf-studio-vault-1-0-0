@@ -135,3 +135,19 @@ _2 décisions remplacées, voir l'historique._
   - Posée par : exécution headless
   - Responsable : devops
   - Bloquante : non
+- **q9** · 2026-10-22 · open · ftr-004 ne peut pas passer prête : transition.py stories ftr-004 ready: no confirmation for 'The title says what exists or works when the story is done, and the description is one sentence.'
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
+- **q10** · 2026-10-22 · open · ftr-004 ne peut pas passer prête : transition.py stories ftr-004 ready: no confirmation for 'The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.'
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
+- **q11** · 2026-10-22 · open · ftr-004 ne peut pas passer prête : transition.py stories ftr-004 ready: no confirmation for 'Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.'
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
+- **q12** · 2026-10-22 · open · ftr-004 ne peut pas passer prête : transition.py stories ftr-004 ready: no confirmation for 'The checklist passes, and for a story in a feature, the feature is not `dropped`.'
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : oui
