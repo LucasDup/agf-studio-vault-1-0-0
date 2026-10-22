@@ -56,3 +56,7 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
   - Posée par : exécution headless
   - Responsable : pilote métier
   - Bloquante : oui
+
+## Trace
+
+- 2026-10-22 · sandbox-product-20261022t223424z-ftr-006-build-sty-058/build-4 · agf-studio-back@08d5b60c208209ce1e0fbc69796a28061d68cfeb · build passed, unit passed, contract failed, accessibility skipped, acceptance skipped
