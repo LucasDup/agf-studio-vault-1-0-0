@@ -18,9 +18,10 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 
 ## Critères d'acceptation
 
-- `req-027#ac1` — nom, remote et branche ; le remote est ici montré tel que le vault le déclare, son masquage vient avec une autre story
+- `req-027#ac1` — nom, remote et branche ; le remote est montré sans identifiant ni mot de passe, comme l'exige `req-027#ac4`
 - `req-027#ac2`
 - `req-027#ac3`
+- `req-027#ac4` — identifiant et mot de passe d'une URL https ; les autres formes de credential attendent la réponse à `ftr-005#q7`
 
 ## Limites
 
