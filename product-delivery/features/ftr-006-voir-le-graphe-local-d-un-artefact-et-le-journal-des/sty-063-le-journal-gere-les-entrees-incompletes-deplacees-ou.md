@@ -2,7 +2,7 @@
 id: sty-063
 type: story
 title: "Le journal gère les entrées incomplètes, déplacées ou en erreur"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-026]
 depends_on: [sty-062]
@@ -48,3 +48,9 @@ La route du journal couvre les cas limites : vault sans entrée, entrée sans da
 - **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d3** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-e0bec1c4) : Réussi : aucun blocker ni major ; 1 minor (le contrôle du HEAD git n'a pas de lien avec ce que lit le journal). Les cas limites ac4, ac8, ac9, ac10 et ac11 de req-026 sont couverts par des tests.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d4** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
