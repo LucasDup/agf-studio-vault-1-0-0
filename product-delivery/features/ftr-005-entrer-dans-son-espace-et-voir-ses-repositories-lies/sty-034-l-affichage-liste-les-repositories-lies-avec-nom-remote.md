@@ -2,7 +2,7 @@
 id: sty-034
 type: story
 title: "L'affichage liste les repositories liés avec leur nom, leur remote et leur branche"
-status: blocked
+status: in-progress
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-033]
@@ -38,11 +38,6 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 
 ## Questions ouvertes
 
-- **q3** · 2026-10-23 · open · the triage changed the frozen part of agf-studio-acceptance: stubs/contracts/artifact-graph/getArtifactGraph.json, stubs/contracts/decision-log/getDecisionLog.json (commit 0d60eb9681b361143f76862b403aa4dce70202a3, to revert)
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -69,6 +64,9 @@ _1 décision remplacée, voir l'historique._
 - **d8** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d9** · 2026-10-23 · Le blocage de sty-034#q3 est un faux positif du contrôle des parties figées de la factory : la base de comparaison était l'étiquette d'acceptation de ftr-005 au lieu de main, la branche de la story n'existant pas encore, et les deux stubs de ftr-006 sont sur main depuis son étape devops ; le correctif du tri, le commit 0d60eb9 de agf-studio-acceptance (branche sty-034, une ligne de RepositoriesSteps.java), est gardé et la construction reprend.
+  - Raison : Analyse de la cause : le tri n'a touché aucun fichier de stubs ; revenir sur 0d60eb9 annulerait un correctif juste sans rien changer à la cause.
+  - Décidé par : coordinateur
 
 ## Trace
 
