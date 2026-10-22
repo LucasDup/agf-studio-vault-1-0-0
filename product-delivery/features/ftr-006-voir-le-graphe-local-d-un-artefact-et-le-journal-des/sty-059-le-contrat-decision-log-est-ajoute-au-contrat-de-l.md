@@ -2,7 +2,7 @@
 id: sty-059
 type: story
 title: "Le contrat decision-log est ajouté au contrat de l'API"
-status: in-progress
+status: blocked
 template_version: 4
 requirements: []
 depends_on: []
