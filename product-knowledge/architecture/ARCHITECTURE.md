@@ -274,6 +274,10 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q40** · 2026-10-22 · open · Comment l'écran des repositories liés (sc-009) montre-t-il un `kind` que le contrat repositories envoie tel qu'il est écrit, en particulier la valeur machine `acceptance` d'agf-studio-acceptance ? [hypothèse] : le back end ne traduit pas le kind, l'experience dit le libellé affiché (par exemple « tests d'acceptation »), sans changer le contrat.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
 
 ## Décisions
 
