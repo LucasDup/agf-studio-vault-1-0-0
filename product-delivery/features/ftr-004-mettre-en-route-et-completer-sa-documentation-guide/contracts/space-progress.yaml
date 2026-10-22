@@ -1,14 +1,15 @@
 openapi: 3.1.0
 info:
   title: agf-studio · contrat space-progress
-  version: 0.2.0
+  version: 0.3.0
   description: |
-    Contrat `space-progress` de ftr-004 (req-047#ac1 à ac7), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Contrat `space-progress` de ftr-004 (req-047#ac1 à ac9), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     La progression est une vue de la qualité du vault : pour chaque type de la connaissance produit, le compte de ses artefacts faits sur son total, lu sur les statuts (ftr-004#d18).
     Elle se calcule à chaque lecture depuis la branche principale du vault de l'espace, par les scripts d'agf-method (`uv run agf-method/scripts/links.py overview` pour les comptes par type et par statut, `uv run agf-method/scripts/links.py requirements --status <statut>` et les features pour les requirements rangés) (adr-018), avec les règles d'appel d'adr-043 ; elle n'est stockée nulle part et n'écrit rien.
     Seuls comptent les artefacts fusionnés : un artefact d'une conversation sans « OK » ne compte pas (ftr-004#d2, jrn-014#s4).
-    Un artefact `retired` ou `dropped` ne compte ni dans les faits ni dans le total (req-047#ac5). Un artefact est fait selon son statut (req-047, hors périmètre, [hypothèse]) : `active` pour prd, kpi, product-glossary, capability, journey, design, experience et architecture ; pour un requirement, `active`, ou `proposed` et rangé dans une feature `validated`, `ready` ou `in-progress` ; pour une opportunity, `promoted`. Un document vivant créé vide est `draft`, donc à faire (req-047#ac5).
-    Fraîcheur : le back end relit le HEAD du vault selon adr-023 et après chaque fusion qu'il fait (adr-048, adr-049), et un HEAD différent invalide le calcul ; la réponse porte la révision lue (`ETag`). Le front relit la progression à la réouverture de la page, à la fin d'une fusion qu'il a demandée, et à intervalle fixe tant que la page est ouverte, pour voir la fusion d'un collègue (req-047#ac7, ftr-004#d19) ; intervalle de 30 secondes [hypothèse], une relecture inchangée répond 304.
+    Un artefact `retired` ou `dropped` ne compte ni dans les faits ni dans le total (req-047#ac5). Un artefact est fait selon son statut (req-047, hors périmètre, [hypothèse]) : `active` pour prd, kpi, product-glossary, capability, journey, design, experience et architecture ; pour un requirement, `active`, ou `proposed` et rangé dans une feature `validated`, `ready` ou `in-progress` ; pour une opportunity, être listée dans `promoted_opportunities` de `links.py overview`, c'est-à-dire citée par un requirement qui n'est pas `retired` (`promoted` est calculé, jamais un statut écrit, req-047#ac9, ftr-004#d25). Un document vivant créé vide est `draft`, donc à faire (req-047#ac5).
+    Fraîcheur : le back end relit le HEAD du vault selon adr-023 et après chaque fusion qu'il fait (adr-048, adr-049), et un HEAD différent invalide le calcul ; avec un jeton du vault, il relit la branche principale distante au plus toutes les 60 secondes et avance le clone en avance rapide (adr-071), pour qu'une fusion faite sur un autre poste soit comptée dans les 60 s (req-047#ac7). La réponse porte un `ETag` qui couvre la révision lue et les comptes calculés. Le front relit la progression à la réouverture de la page, à la fin d'une fusion qu'il a demandée, et à intervalle fixe tant que la page est ouverte (ftr-004#d19) ; intervalle de 30 secondes [hypothèse], une relecture inchangée répond 304.
+    Accès : comme `space-gitlab-tokens`, connexion allumée, une requête sans session valide reçoit 401 et un compte hors de la liste de l'espace 403 (req-042#ac2) ; connexion éteinte, il n'y a ni session ni liste, et ni 401 ni 403 ne sont renvoyés (adr-070).
     La progression guide et ne bloque rien : aucune autre route ne la lit pour refuser une conversation ou une feature (ftr-004#d14, req-047#ac4).
     Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : enveloppe { data }, 503 + Retry-After, problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
 paths:
@@ -28,7 +29,7 @@ paths:
           description: Les dix types dans l'ordre de la méthode, chacun avec `done` et `total`, et `complete` quand chaque type est au vert (req-047#ac1, ac2, ac3).
           headers:
             ETag:
-              description: La révision de la branche principale du vault lue (identifiant du commit).
+              description: Un condensat de la révision de la branche principale du vault lue (identifiant du commit) et des comptes calculés de chaque type.
               schema:
                 type: string
           content:
@@ -41,6 +42,12 @@ paths:
                     $ref: "#/components/schemas/SpaceProgress"
         "304":
           description: La branche principale n'a pas changé depuis la révision envoyée.
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "404":
           description: Trigramme inconnu (`space-not-found`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
@@ -94,7 +101,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string

@@ -27,16 +27,18 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 
 **Dans le périmètre**
 
-- Le setup guidé en deux temps, collectif et reprenable, qui peut être sauté (`jrn-012`).
+- Le guide de premier usage propre à chaque membre, en quatre étapes (connexions, repositories liés, inbox, démarrage), reprenable et qui peut être sauté (`jrn-012`, `ftr-004#d25`).
+- Cloner sur le poste un repository de code déclaré (`req-066`) et joindre un fichier ou une archive ZIP à une conversation pour le déposer dans l'inbox (`req-067`).
 - La progression de l'espace sur l'accueil et dans la navigation, dans l'ordre de la méthode, jusqu'à « Documentation complète » ; elle guide et ne bloque rien (`cap-administration#d6`, `jrn-014`).
 
 **Hors périmètre**
 
-- Les connexions elles-mêmes : la connexion par jeton et les jetons GitLab sont dans `ftr-007`, le choix des repositories liés dans `ftr-001` (`req-044`).
+- Les connexions elles-mêmes : la connexion par jeton et les jetons GitLab sont dans `ftr-007` ; le choix des repositories liés de la tranche partagée reste dans `ftr-001` (`req-044`), la feature ne clone que sur le poste (`req-066`, `ftr-004#d25`).
+- L'étape « configuration » du guide : retirée (`ftr-004#d25`).
 - L'étape « lier un espace Neurones » du guide : elle attend `ftr-009` (`ftr-004#d15`).
 - Les types de la livraison dans la progression : seuls ceux de la connaissance produit comptent (`jrn-012#d1`).
 - Un état de l'espace « en attente de nouvelles opportunités » ou une question automatique du super agent à la fin : retirés (`jrn-014#d2`).
-- La connexion par le SSO et l'habilitation par l'annuaire de la tranche partagée (`prd#d41`) : la feature tourne sur le profil local, connexion allumée (`adr-065`, `ftr-004#d21`).
+- La connexion par le SSO et l'habilitation par l'annuaire de la tranche partagée (`prd#d41`) : la feature tourne sur le profil local, connexion allumée ou éteinte (`adr-070`, `ftr-004#d21`, `ftr-004#d23`).
 
 **Contraintes**
 
@@ -53,11 +55,12 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 
 ## Terminé quand
 
-1. Tout membre, tech lead ou non, ouvre son propre guide sur la première étape non faite et fait chaque étape, connexions comprises, dans l'ordre qu'il choisit (`req-046#ac1`, `req-046#ac6`).
-2. Une étape faite pour l'espace est montrée faite dans le guide de chaque membre et redevient à faire quand sa cause disparaît ; un membre saute son guide pour lui seul et le reprend depuis la navigation ; quand les cinq étapes sont faites, la progression remplace le guide (`req-046#ac2`, `req-046#ac3`, `req-046#ac4`, `req-046#ac5`, `req-046#ac7`).
-3. La progression liste les dix types de la connaissance produit dans l'ordre de la méthode, chacun avec son compte « faits / total » (`req-047#ac1`).
-4. « Documentation complète » ne s'affiche que quand chaque type est au vert ; un artefact retired ou dropped ne compte pas et un document vivant vide reste à faire ; la progression suit les fusions des collègues et se dit indisponible quand le vault ne se lit pas, sans marquer de type à faire ; une conversation et une feature restent possibles à tout moment (`req-047#ac2`, `req-047#ac3`, `req-047#ac4`, `req-047#ac5`, `req-047#ac6`, `req-047#ac7`).
-5. L'équipe d'agf-studio passe de l'espace branché au premier PRD fusionné en suivant le setup (`jrn-012#s5`).
+1. Tout membre, tech lead ou non, ouvre son propre guide sur la première de ses quatre étapes non faite et fait chaque étape dans l'ordre qu'il choisit ; l'étape des connexions suit la présence, le déchiffrement et l'expiration des jetons, ou les variables du poste connexion éteinte (`req-046#ac1`, `req-046#ac6`, `req-046#ac8`, `req-046#ac9`).
+2. Une étape faite pour l'espace est montrée faite dans le guide de chaque membre, y compris après une fusion faite sur un autre poste, au plus 60 s après, et redevient à faire quand sa cause disparaît ; un membre saute son guide pour lui seul et le reprend depuis la navigation ; quand les quatre étapes sont faites, la progression remplace le guide (`req-046#ac2`, `req-046#ac3`, `req-046#ac4`, `req-046#ac5`, `req-046#ac7`, `req-046#ac10`).
+3. Un membre clone sur le poste, en lecture seule, un repository que le vault déclare, et le délie ; un jeton du code absent ou refusé, un repository injoignable ou non déclaré refusent le clone sans rien laisser, et rien n'est jamais écrit dans le repository (`req-066#ac1` à `req-066#ac9`).
+4. Un membre joint un fichier ou une archive ZIP à une conversation : il n'entre dans `inbox/` de la branche principale que par « OK » ; un format, une taille, une archive dangereuse, chiffrée ou illisible sont refusés sans rien écrire, et un secret empêche tout commit (`req-067#ac1` à `req-067#ac12`).
+5. La progression liste les dix types de la connaissance produit dans l'ordre de la méthode, chacun avec son compte « faits / total » ; « Documentation complète » ne s'affiche que quand chaque type est au vert ; un artefact retired ou dropped ne compte pas, une opportunity est faite quand un requirement non retired la cite ; la progression compte la fusion d'un autre poste au plus 60 s après, se dit indisponible quand le vault ne se lit pas, et ne bloque ni une conversation ni une feature (`req-047#ac1` à `req-047#ac9`).
+6. L'équipe d'agf-studio passe de l'espace branché au premier PRD fusionné en suivant le guide (`jrn-012#s5`).
 
 ## Décisions
 
@@ -87,7 +90,7 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
   - Raison : Revue de spec de la factory sur le design de ftr-004 (agf-review, exécution headless, 2026-10-22) ; dimensions : développeur mince, UX designer correcte, product manager correcte, architecte correcte ; remplace le verdict de la revue précédente.
   - Remplace : ftr-004#d7
   - Décidé par : reviewer
-_3 décisions remplacées, voir l'historique._
+_4 décisions remplacées, voir l'historique._
 
 - **d12** · 2026-10-22 · Acceptation de ftr-004 pour la construction par le product manager, nouveau passage : verdict global bon. Les huit stories (sty-039 à sty-046), inchangées depuis ftr-004#d10, couvrent chaque critère de req-046 et req-047 (couverture vérifiée par transition.py) et les cinq contrôles « terminé quand ». La seule décision enregistrée depuis le verdict en vigueur, la revue de design ftr-004#d11 (verdict bon, aucun constat critique ni élevé), est relue ; ses constats moyens sont repris ci-dessous et n'empêchent pas la construction. Tests d'acceptation acceptés : agf-studio-acceptance@b145904136a5b12f18212806fe90fd1511d8d941.
   - Raison : Dimensions : valeur et résultat attendu correcte ; périmètre et couverture solide ; stories correcte ; contrats correcte ; décisions depuis le verdict en vigueur (d11) relues. Constats : [contrats] moyenne · space-progress et space-setup citent adr-027 et adr-033, tous deux superseded (par adr-038 et adr-043), et la fraîcheur de la progression (« vu à la lecture suivante ») ne suit pas adr-023 (ftr-004#d11 constat 1) — Correction : agf-architecture cite adr-043 et adr-023 dans les deux contrats et aligne la fraîcheur, ou répond à ftr-004#q6 ; tant que ce constat tient, la confirmation des évolutions de contrat reste à faire. [contrats] moyenne · colonne Story vide dans « Évolutions de contrat », ftr-004#q7 périmée, sty-044, sty-045 et sty-046 n'y citent pas space-setup — Correction : agf-breakdown remplit space-progress → sty-039, space-setup → sty-043, q7 close, contrat cité dans les trois stories. [stories] moyenne · sty-040 a un critère, sty-042, sty-043 et sty-046 deux, et aucune story ne couvre les refus 400 et 422 d'updateSpaceSetup (ftr-004#d11 constat 3) — Correction : agf-ticket ajoute critères de borne et d'échec. [stories] moyenne · sty-044#c3 et sty-046 tranchent ftr-004#q4 et ftr-004#q3 sans décision [hypothèse], et sty-041#c2 n'est pas observable — Correction : agf-ticket. [expérience] moyenne · sc-012 sans identifiant de test pour reprendre le setup ni déclarer inbox ou configuration faite — Correction : agf-ux. [hypothèses] moyenne · ftr-004#q1 à q6 restent ouvertes et les défauts de ftr-004#d2 sont des [hypothèse] — Correction : réponses du product owner avant la clôture. [livraison] faible · ftr-004#q8 (lecture bornée de .git/HEAD) et dépendance à ftr-002, encore validated — Correction : réponse devops avant le test 503, construction ordonnée après ftr-002. Aucun constat critique ni élevé.
@@ -104,9 +107,6 @@ _3 décisions remplacées, voir l'historique._
 - **d15** · 2026-10-22 · Le setup guidé devient un guide de premier usage propre à chaque membre : il l'invite à brancher les repositories, à lier un ou plusieurs espaces Neurones, à déposer un ou deux documents dans l'inbox, et lui fait découvrir les fonctionnalités une à une ; chaque membre peut le sauter pour lui seul et le reprendre depuis la navigation ; une étape qu'un collègue a déjà faite pour l'espace (un repository branché) est montrée faite. Lier un espace Neurones demande sa propre feature : l'étape n'apparaît qu'une fois cette feature livrée.
   - Raison : Réponse du product owner à ftr-004#q2, 2026-10-22 : apprendre les fonctionnalités une à une et voir les possibilités ; le guide vaut pour agf-studio et peut-être pour agf-method.
   - Alternatives écartées : Un setup commun à l'espace, sauté pour tous (req-046 avant cette décision) : écarté.
-  - Décidé par : product owner d'agf-studio
-- **d16** · 2026-10-22 · L'état de chaque étape se calcule à la lecture, sur l'état actuel de l'espace : connexions faites quand les deux jetons GitLab sont valides, repositories quand au moins un est lié, inbox quand au moins un document y est déposé, configuration quand le setup d'agf-method est enregistré, démarrage quand un premier PRD est fusionné ; une étape redevient à faire quand sa cause disparaît (jeton expiré, repository délié) ; quand toutes sont faites, le guide laisse la place à la progression.
-  - Raison : Réponse du product owner à ftr-004#q3, 2026-10-22 ; remplace l'étape inbox faite sans document de ftr-004#d2 [hypothèse] pour la liste exacte des faits de chaque étape.
   - Décidé par : product owner d'agf-studio
 - **d17** · 2026-10-22 · Tout membre de l'espace voit et peut faire chaque étape, y compris les connexions, dans l'ordre qu'il veut ; le guide montre d'abord la première étape non faite, et une étape faite le reste tant que sa cause tient.
   - Raison : Réponse du product owner à ftr-004#q4, 2026-10-22 ; un seul droit par espace au MVP (prd#d29).
@@ -137,18 +137,15 @@ _3 décisions remplacées, voir l'historique._
 - **d24** · 2026-10-22 · ftr-004 est retenue hors de la remise à la factory du 2026-10-22 : la factory ne la redécoupe ni ne la construit tant que ftr-004#q13 est ouverte. La feature reste au statut ready faute de transition directe vers draft, et le passage par validated demanderait de confirmer des lignes fausses.
   - Raison : Revue de contexte neuf du 2026-10-22 (verdict mince) ; décision du PM, à confirmer par le product owner.
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d25** · 2026-10-22 · Réponses du product owner à ftr-004#q13 : le guide a quatre étapes, connexions, repositories liés, inbox et démarrage ; l'étape configuration est retirée. Chaque étape se calcule à la lecture : connexions faite quand les deux jetons GitLab sont présents, se déchiffrent et n'ont pas atteint leur date d'expiration (connexion allumée), ou sont donnés par l'environnement et acceptés au démarrage (connexion éteinte, adr-070) ; repositories liés faite quand au moins un repository déclaré par le vault est cloné en lecture seule, avec le jeton du code, et à jour sur le poste, hors du vault (req-066, adr-072), délier supprimant le clone ; inbox faite quand au moins un document est dans inbox/ de la branche principale, déposé en joignant un fichier ou une archive ZIP à une conversation, relu et validé par « OK », puis résumé par agf-inbox (req-067) ; démarrage faite quand un premier PRD est fusionné. Avec un jeton du vault, le back end relit la branche principale distante toutes les 60 s et avance le clone en avance rapide quand il n'a aucun travail local en cours, et le guide et la progression suivent (adr-071, req-046#ac2, req-047#ac7). Une opportunity est faite quand elle est listée dans promoted_opportunities de links.py overview, c'est-à-dire citée par un requirement qui n'est pas retired (req-047#ac9). req-044 reste le choix des repositories de la tranche partagée. Le redécoupage de ftr-004#d22 cite aussi req-046#ac8 à ac10, req-047#ac8 et ac9, req-066 et req-067 ; ftr-004#d24 ne retient plus la feature.
+  - Raison : Réponses du product owner d'agf-studio du 2026-10-22 à ftr-004#q13 [déclaré], et constats de la revue de contexte neuf du 2026-10-22 (définition des jetons valides, opportunity promoted calculée). Les nouveaux requirements n'ont pas besoin de ftr-008 : le clone et la relecture du distant ne demandent que les jetons GitLab de ftr-007 ou de l'environnement (adr-070), et le dépôt dans l'inbox passe par la conversation et « OK » de ftr-002 ; depends_on reste [ftr-002, ftr-005, ftr-007].
+  - Alternatives écartées : Garder l'étape configuration, toujours faite dans la tranche locale : écarté. Attendre ftr-001 et req-044 pour l'étape des repositories : écarté, le SSO n'est pas sur le poste. Attendre ftr-009 pour l'étape inbox : écarté. Laisser la fusion d'un autre poste invisible jusqu'à « actualiser » : écarté.
+  - Remplace : ftr-004#d16
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
-- **q7** · 2026-10-22 · open · À propos des contrats (architecture#q33) : aucune ligne d Évolutions de contrat n existe, donc aucune story de contrat n est cutée. Les routes de l état du setup et de la progression (sty-039, sty-043, sty-044, sty-045, sty-046) n ont ni fichier dans le dossier contracts/ de la feature ni ligne dans la section Contrats de l architecture. Quels contrats ces routes ajoutent-elles ? Les stories du back end attendent la réponse de l architecte pour citer le contrat.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-- **q8** · 2026-10-22 · open · l'étape devops n'a rien changé ; constat du testeur : DEVOPS: confirmer que l'image du back lit `.git/HEAD` du vault monté, avec un délai de lecture borné (10 s [hypothèse], adr-033). Sinon le blocage du tube nommé ne produit pas le 503. Il faudrait alors que la pile offre un autre moyen de ralentir la lecture du vault.
-  - Posée par : exécution headless
+- **q15** · 2026-10-22 · open · L'étape devops n'a rien changé ; constat du testeur : confirmer que l'image du back lit `.git/HEAD` du vault monté, avec un délai de lecture borné (10 s [hypothèse], adr-043). Sinon le blocage du tube nommé ne produit pas le 503. Il faudrait alors que la pile offre un autre moyen de ralentir la lecture du vault.
+  - Posée par : PM (agf-feature, séance du product owner d'agf-studio)
   - Responsable : devops
   - Bloquante : non
-- **q13** · 2026-10-22 · open · La feature ne doit pas être construite en l'état : la revue de contexte neuf du 2026-10-22 trouve trois étapes du guide impossibles ou toujours vraies dans la tranche locale (repositories liés : req-044 n'est que dans ftr-001 ; inbox : aucun moyen d'y déposer un document dans agf-studio hors ftr-009 ; configuration : toujours faite), la fusion d'un collègue d'un autre poste jamais vue (chaque poste a son clone et sa base), et une opportunity « promoted » qui n'est pas un statut. Comment le product owner veut-il régler ces quatre points avant le redécoupage ?
-  - Posée par : PM (agf-feature, séance du product owner d'agf-studio)
-  - Responsable : product owner d'agf-studio
-  - Bloquante : oui

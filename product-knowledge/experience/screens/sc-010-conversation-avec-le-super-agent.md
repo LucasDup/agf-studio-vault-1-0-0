@@ -13,7 +13,7 @@ prototype: null
 ## Rôle
 
 Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée, en panneau à côté de l'artefact ou en page entière ; suivre la réponse au fil de l'eau ; ouvrir la relecture (sc-014).
-Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`)
+Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`) ; joindre un fichier ou une archive ZIP, déposé dans `inbox/` du worktree de la conversation et qui n'entre dans la branche principale que par « OK » (`req-067`, `adr-072`)
 
 ## Accès depuis
 
@@ -38,6 +38,16 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | st13 | Import d'une page que d'autres membres ne peuvent pas lire | Avant le « OK », la conversation dit que le contenu importé sera lisible dans le vault par des membres qui ne peuvent pas lire la page dans Neurones (`req-063#ac11`, sc-014#st11) |
 | st14 | Connexion éteinte et page Neurones | La conversation dit qu'agf-studio ne lit pas Neurones sans connexion, et que les pages se lisent et s'importent depuis VS Code avec le token rangé dans « agf-method/.env » ; le super agent ne répond pas de mémoire et rien n'est écrit (`req-062#ac10`, `req-063#ac13`) |
 | st15 | Conversation abandonnée explicitement | L'utilisateur abandonne la conversation ; rien n'est fusionné et elle est listée abandonnée dans sc-016 (`req-053#ac4`) ; la commande d'abandon est dans la conversation `[hypothèse]` |
+| st16 | Fichier joint | Le fichier joint apparaît dans la conversation et dans les changements proposés sous « inbox/<nom> » ; il n'entre dans la branche principale qu'au « OK », puis `agf-inbox` écrit son résumé (`req-067#ac1`) |
+| st17 | Format refusé | La conversation dit que ce format n'est pas admis et donne les formats admis ; aucun changement n'est proposé (`req-067#ac2`) |
+| st18 | Fichier trop grand | La conversation dit que le fichier dépasse 20 Mo `[hypothèse]` pour la borne ; rien n'est proposé pour lui (`req-067#ac3`) |
+| st19 | Document de même nom dans l'inbox | Avant le « OK », la conversation dit que le document « inbox/<nom> » sera remplacé, l'ancien restant dans l'historique git (`req-067#ac4`) |
+| st20 | Fichier joint puis conversation abandonnée | Rien de ce qui a été joint n'entre dans la branche principale (`req-067#ac5`, sc-010#st15) |
+| st21 | Secret dans un fichier joint | Comme st4 : aucun commit, la conversation dit qu'un secret a été trouvé, sans le montrer ; vaut aussi pour un fichier décompressé d'une archive (`req-067#ac6`, `req-067#ac12`, `adr-070`) |
+| st22 | Archive ZIP décompressée | Les changements proposés montrent les fichiers de l'archive sous « inbox/<nom de l'archive>/ », avec leur arborescence, et jamais l'archive elle-même ; une archive dans l'archive reste un fichier (`req-067#ac7`, `req-067#ac11`) |
+| st23 | Archive trop grande ou trop nombreuse | La conversation dit que l'archive dépasse 100 Mo une fois décompressée ou 500 fichiers `[hypothèse]` pour les bornes ; aucun de ses fichiers n'est proposé (`req-067#ac8`) |
+| st24 | Archive avec un chemin hors de son dossier | La conversation dit qu'un chemin sort du dossier de l'archive (« ../ », chemin absolu, lien symbolique) ; toute l'archive est refusée et rien n'est écrit dans le worktree (`req-067#ac9`) |
+| st25 | Archive chiffrée ou illisible | La conversation dit que l'archive est chiffrée, ou qu'elle ne se lit pas ; aucun de ses fichiers n'est proposé (`req-067#ac10`) |
 
 ## Éléments et identifiants de test
 
@@ -66,3 +76,14 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | Avertissement de contenu lisible par d'autres membres | `conversation-neurones-visibility-warning` |
 | Message de Neurones sans connexion | `conversation-neurones-login-off-message` |
 | Commande Abandonner la conversation | `conversation-abandon-button` |
+| Bouton Joindre un fichier | `conversation-attach-button` |
+| Un fichier joint dans la conversation | `conversation-attachment` |
+| Message de fichier refusé (format, taille) | `conversation-attachment-refused-message` |
+| Avertissement de document de même nom remplacé | `conversation-attachment-replace-warning` |
+| Message d'archive refusée (taille, nombre de fichiers, chemin, chiffrée ou illisible) | `conversation-archive-refused-message` |
+
+## Décisions
+
+- **d1** · 2026-10-22 · La conversation permet de joindre un fichier ou une archive ZIP, déposé dans inbox/ du worktree jusqu'au « OK » : sc-010#st16 à st25 et cinq identifiants de test disent le fichier joint, ses refus (format, taille, archive trop grande, chemin hors du dossier, archive chiffrée ou illisible), le document de même nom, l'abandon et le secret.
+  - Raison : ftr-004#d25 et réponse du product owner d'agf-studio du 2026-10-22 sur les archives ZIP ; req-067, adr-072. Les bornes et les phrases restent des [hypothèse].
+  - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)

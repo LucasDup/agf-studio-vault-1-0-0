@@ -1,23 +1,24 @@
 openapi: 3.1.0
 info:
   title: agf-studio · contrat space-setup
-  version: 0.2.0
+  version: 0.3.0
   description: |
-    Contrat `space-setup` de ftr-004 (req-046#ac1 à ac7), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Contrat `space-setup` de ftr-004 (req-046#ac1 à ac10), nouveau : le fichier est complet. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
     Le guide de premier usage est propre à chaque membre (ftr-004#d15) : la route renvoie le guide du membre qui la lit, jamais celui d'un autre.
-    Tout membre voit et peut faire chaque étape, connexions comprises, dans l'ordre qu'il veut (ftr-004#d17, prd#d29) ; le guide ouvre d'abord la première étape non faite.
-    L'état de chaque étape se calcule à chaque lecture sur l'état actuel de l'espace, et n'est stocké nulle part (ftr-004#d16) : une étape faite par un collègue est faite pour tous (req-046#ac2), et une étape redevient à faire quand sa cause disparaît (req-046#ac5).
-    Faits de chaque étape (ftr-004#d16) : connexions quand les deux jetons GitLab de l'espace sont valides (agrégat espace, adr-038, adr-052) ; repositories-lies quand au moins un repository est lié (agrégat espace, adr-050) ; inbox quand au moins un document est déposé dans `inbox/` du vault (`uv run agf-method/scripts/inbox.py list`) ; configuration quand le setup d'agf-method est enregistré (`uv run agf-method/scripts/setup.py status`) ; demarrage quand un PRD est fusionné dans la branche principale du vault (`uv run agf-method/scripts/links.py overview`). Le vault se lit par ces scripts (adr-018), avec les règles d'appel d'adr-043 ; le choix exact de la sortie de chaque script qui rend l'étape faite est [hypothèse].
-    Seul le saut est enregistré, par membre : un drapeau dans l'agrégat espace, écrit par le seul service de l'espace (adr-038, adr-050) [hypothèse]. Connexion allumée (adr-065), il est clé par l'identifiant GitHub du login de la session ; connexion éteinte, il n'y a qu'un guide, celui de l'utilisateur du poste [hypothèse].
-    Connexion éteinte, l'espace n'a aucun jeton GitLab (adr-065) : l'étape connexions est `sans-objet`, ne compte pas parmi les étapes à faire, et le guide n'y ouvre jamais [hypothèse].
+    Tout membre voit et peut faire chaque étape, connexions comprises, dans l'ordre qu'il veut (ftr-004#d17, adr-069) ; le guide ouvre d'abord la première étape non faite.
+    Le guide a quatre étapes : connexions, repositories-lies, inbox, demarrage ; l'étape configuration est retirée (ftr-004#d25).
+    L'état de chaque étape se calcule à chaque lecture sur l'état actuel de l'espace et du poste, et n'est stocké nulle part (ftr-004#d25, adr-068) : une étape faite par un collègue est faite pour tous (req-046#ac2), et une étape redevient à faire quand sa cause disparaît (req-046#ac5).
+    Faits de chaque étape (ftr-004#d25) : connexions, connexion allumée, quand les deux jetons GitLab de l'espace sont présents, se déchiffrent et n'ont pas atteint leur date d'expiration (agrégat espace, adr-068, adr-052, req-046#ac9), et, connexion éteinte, quand le jeton GitHub et les deux jetons GitLab sont donnés par l'environnement et ont été acceptés au démarrage (adr-070, req-046#ac8) ; repositories-lies quand au moins un repository déclaré est cloné et à jour dans le dossier de travail du poste, `code/<repository>/` du dossier des données (req-066, adr-072, req-046#ac10) ; inbox quand au moins un document est dans `inbox/` de la branche principale du vault (`uv run agf-method/scripts/inbox.py list`, req-067) ; demarrage quand un PRD est fusionné dans la branche principale du vault (`uv run agf-method/scripts/links.py overview`). Le vault se lit par ces scripts (adr-018), avec les règles d'appel d'adr-043 ; le choix exact de la sortie de chaque script qui rend l'étape faite est [hypothèse].
+    Seul le saut est enregistré, par membre : un drapeau dans l'agrégat espace, écrit par le seul service de l'espace (adr-068, adr-069) [hypothèse]. Connexion allumée, il est clé par l'identifiant GitHub du login de la session ; connexion éteinte, il n'y a qu'un guide, celui de l'utilisateur du poste (adr-070) [hypothèse].
     Le setup n'écrit aucun artefact : une étape qui en écrit un passe par une conversation et « OK » (adr-042).
-    Fraîcheur : le back end relit le HEAD du vault selon adr-023 et après chaque fusion qu'il fait (adr-048, adr-049) ; la réponse porte la révision lue (`ETag`), et le front relit le guide à son ouverture et après chaque fusion qu'il voit (`space-progress`).
+    Fraîcheur : le back end relit le HEAD du vault selon adr-023 et après chaque fusion qu'il fait (adr-048, adr-049) ; avec un jeton du vault, il relit la branche principale distante au plus toutes les 60 secondes et avance le clone en avance rapide (adr-071), pour qu'une fusion faite sur un autre poste se voie dans les 60 s (req-046#ac2). L'`ETag` couvre la révision de la branche principale lue, l'état calculé de chacune des quatre étapes et la prochaine date d'expiration d'un jeton GitLab : un jeton qui expire change l'`ETag`, et un 304 ne masque jamais une étape redevenue à faire (req-046#ac5). Le front relit le guide à son ouverture, après chaque fusion qu'il voit, et à intervalle fixe tant que le guide est ouvert (30 secondes [hypothèse], comme `space-progress`).
+    Accès : comme `space-gitlab-tokens`, connexion allumée, une requête sans session valide reçoit 401 et un compte hors de la liste de l'espace 403 (req-042#ac2) ; connexion éteinte, il n'y a ni session ni liste, et ni 401 ni 403 ne sont renvoyés (adr-070).
     Règles d'API suivies : ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [document] : aucun verbe dans les chemins (sauter et reprendre sont un changement du guide), 200 pour un PATCH avec corps, 503 + Retry-After, enveloppe { data } et problem+json (schéma Problem, identique dans chaque fichier de contrat, adr-058).
 paths:
   /api/v1/spaces/{trigramme}/setup:
     get:
       operationId: getSpaceSetup
-      summary: Le guide de premier usage du membre qui le lit, ses cinq étapes calculées sur l'état actuel de l'espace (req-046#ac1, ac2, ac5, ac6, ac7)
+      summary: Le guide de premier usage du membre qui le lit, ses quatre étapes calculées sur l'état actuel de l'espace et du poste (req-046#ac1, ac2, ac5, ac6, ac7, ac8, ac9, ac10)
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
         - name: If-None-Match
@@ -27,10 +28,10 @@ paths:
           description: La révision d'une lecture précédente ; égale à la révision actuelle, la réponse est 304.
       responses:
         "200":
-          description: Les cinq étapes, chacune faite, à faire ou sans objet, la première étape non faite, et l'état du guide de ce membre.
+          description: Les quatre étapes, chacune faite ou à faire, la première étape non faite, et l'état du guide de ce membre.
           headers:
             ETag:
-              description: La révision de la branche principale du vault et de l'agrégat espace lue ; un `If-None-Match` égal reçoit 304.
+              description: Un condensat de la révision de la branche principale du vault lue, de la version de l'agrégat espace, de l'état calculé de chacune des quatre étapes et de la prochaine date d'expiration d'un jeton GitLab ; un `If-None-Match` égal reçoit 304.
               schema:
                 type: string
           content:
@@ -42,7 +43,13 @@ paths:
                   data:
                     $ref: "#/components/schemas/MemberGuide"
         "304":
-          description: Rien n'a changé depuis la révision envoyée dans `If-None-Match`.
+          description: Ni la révision, ni l'agrégat espace, ni l'état d'une étape, ni la prochaine date d'expiration n'ont changé depuis l'`ETag` envoyé dans `If-None-Match`.
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "404":
           description: Trigramme inconnu (`space-not-found`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
@@ -61,7 +68,7 @@ paths:
         Idempotent : sauter un guide déjà sauté, ou reprendre un guide en cours, renvoie le même état, sans erreur.
         Le saut ne vaut que pour le membre qui le demande : le guide des autres membres ne change pas, et aucune étape ne change d'état (req-046#ac3).
         La reprise se fait depuis la navigation et ouvre la première étape non faite (req-046#ac4).
-        Aucune étape ne se déclare faite : chacune se calcule sur ses faits (ftr-004#d16).
+        Aucune étape ne se déclare faite : chacune se calcule sur ses faits (ftr-004#d25).
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
       requestBody:
@@ -83,6 +90,12 @@ paths:
                     $ref: "#/components/schemas/MemberGuide"
         "400":
           description: Corps illisible, ou sans `skipped` booléen (`setup-change-invalid`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "401":
+          description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion allumée, le compte n'est pas dans la liste de l'espace (`space-forbidden`, req-042#ac2).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "404":
           description: Trigramme inconnu (`space-not-found`).
@@ -112,13 +125,13 @@ components:
           type:
             - string
             - "null"
-          enum: [connexions, repositories-lies, inbox, configuration, demarrage, null]
+          enum: [connexions, repositories-lies, inbox, demarrage, null]
           description: La première étape à faire dans l'ordre des étapes, que le guide ouvre, même quand une étape suivante est faite (req-046#ac1, ac6) ; `null` quand aucune n'est à faire.
         steps:
           type: array
-          description: Toujours les cinq étapes, dans l'ordre connexions, repositories-lies, inbox, configuration, demarrage (req-046) ; un ordre d'affichage, jamais un ordre imposé (ftr-004#d17).
-          minItems: 5
-          maxItems: 5
+          description: Toujours les quatre étapes, dans l'ordre connexions, repositories-lies, inbox, demarrage (req-046) ; un ordre d'affichage, jamais un ordre imposé (ftr-004#d17).
+          minItems: 4
+          maxItems: 4
           items:
             $ref: "#/components/schemas/GuideStep"
     GuideStep:
@@ -127,11 +140,11 @@ components:
       properties:
         name:
           type: string
-          enum: [connexions, repositories-lies, inbox, configuration, demarrage]
+          enum: [connexions, repositories-lies, inbox, demarrage]
         state:
           type: string
-          enum: [faite, a-faire, sans-objet]
-          description: "`faite` quand le fait de l'étape tient à cette lecture (ftr-004#d16) ; `a-faire` sinon, y compris quand sa cause a disparu (jeton expiré, repository délié, req-046#ac5) ; `sans-objet` pour connexions, connexion éteinte [hypothèse]. Aucune date ni aucun auteur n'est renvoyé."
+          enum: [faite, a-faire]
+          description: "`faite` quand le fait de l'étape tient à cette lecture (ftr-004#d25) ; `a-faire` sinon, y compris quand sa cause a disparu (jeton expiré ou qui ne se déchiffre plus, repository délié ou clone en retard, req-046#ac5, ac9, ac10). Aucune date ni aucun auteur n'est renvoyé."
     MemberGuideChange:
       type: object
       required: [skipped]
@@ -142,7 +155,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string
