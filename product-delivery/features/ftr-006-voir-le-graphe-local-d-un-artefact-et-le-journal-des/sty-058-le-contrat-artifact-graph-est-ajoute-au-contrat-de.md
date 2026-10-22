@@ -52,6 +52,9 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
 - **d4** · 2026-10-23 · La cause de l'échec du stage contract est le fichier de contrat artifact-graph.yaml de ftr-006, qui était un document OpenAPI complet pour une évolution compatible ; il est maintenant un fichier partiel (ftr-006#d14). Le code du builder était juste : on relance le build de la story sans le modifier.
   - Raison : Les deux échecs de la CI avaient la même empreinte contract : le script ci/contract prenait le fichier complet pour un nouveau contrat et remplaçait la base du back end (même cause que sty-033#d10). Décision prise par le coordinateur par délégation du product owner.
   - Décidé par : coordinateur
+- **d5** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-96a04834) : Validé : la route GET /artifacts/{key}/graph et les schémas Graph, Node et Edge recopient à l'identique le contrat partiel artifact-graph.yaml de ftr-006, les routes existantes ne changent pas, et c1 et c2 sont couverts par des tests étiquetés. Un seul retour, minor : une assertion d'un ancien test est affaiblie sans nécessité.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 
