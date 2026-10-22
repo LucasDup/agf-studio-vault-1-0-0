@@ -69,3 +69,7 @@ _1 décision remplacée, voir l'historique._
 - **d8** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-22 · sandbox-product-20261022t215428z-ftr-005-build-sty-034/build-4 · agf-studio-acceptance@0d60eb9681b361143f76862b403aa4dce70202a3, agf-studio-back@3d6ffead2de8d7eff71eeaa913cb39b59545a2b0, agf-studio-front@023bcc9dc34b36c9d8450cfe221fc8da09d1316e · build passed, unit passed, contract passed, accessibility passed, acceptance failed
