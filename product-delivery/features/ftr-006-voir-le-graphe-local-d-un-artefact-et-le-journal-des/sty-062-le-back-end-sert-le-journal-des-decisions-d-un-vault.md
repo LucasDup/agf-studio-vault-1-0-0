@@ -30,7 +30,6 @@ La route du journal renvoie les décisions et les questions encore dans les arte
    **Étant donné** qu'aucun script d'agf-method ne liste toutes les entrées d'un vault
    **Quand** la lecture du journal est livrée
    **Alors** le code nomme cette lecture « provisoire » au sens d'`adr-018`
-   **Et** la lacune est notée dans une question ouverte de la story, à remonter à agf-method
 
 ## Limites
 
@@ -50,10 +49,8 @@ La route du journal renvoie les décisions et les questions encore dans les arte
 - **d1** · 2026-10-22 · Verdict global : faible. La dimension des critères est cassée : c1 demande que « la lacune est notée dans une question ouverte de la story », alors qu'aucune question ouverte n'est permise pour ready ni pour done ; la story ne peut pas finir si c1 est tenu, et q1 bloque déjà ready. Moyenne : la référence « adr-043 — délais » doit être adr-033. Correction : retirer la seconde clause de c1 et noter la lacune dans une décision de la story (ou dans la feature, qui la remonte déjà à agf-method), puis fermer q1.
   - Raison : Revue de conception de ftr-006 (ftr-006#d7).
   - Décidé par : reviewer
+- **d2** · 2026-10-22 · La lacune de la lecture du journal est notée ici : aucun script d'agf-method ne liste toutes les entrées d'un vault, donc la lecture du journal est provisoire (adr-018) ; elle est à remonter à agf-method. Le critère sty-062#c1 ne porte plus de question ouverte, pour que la story puisse passer ready puis done.
+  - Raison : Correction de la revue de conception (sty-062#d1) : c1 exigeait une question ouverte, interdite pour ready et pour done.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Aucun script d'agf-method ne liste toutes les entrées d'un vault : la lecture du journal est provisoire (adr-018). La lacune est à remonter à agf-method.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
