@@ -37,9 +37,11 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : titre, description, critères req-068#ac1 à ac5 cités et décidables, une tranche. Constat moyen : l'état du front n'a pas été lu (sty-065#q1, clone absent), la référence agf-studio-front:src/app repose sur l'audit src-009.
-  - Raison : Aucun constat élevé ou critique ; une réserve moyenne déjà portée par la question ouverte.
+- **d2** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification, story inchangée : critères req-068#ac1 à ac5 cités et décidables, une tranche. Constat moyen toujours ouvert : l'état du front n'a pas été lu (sty-065#q1, clone absent), la référence agf-studio-front:src/app repose sur l'audit src-009.
+  - Raison : Aucun constat élevé ni critique ; une réserve moyenne portée par la question ouverte.
+  - Remplace : sty-065#d1
   - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
 
 ## Questions ouvertes
 

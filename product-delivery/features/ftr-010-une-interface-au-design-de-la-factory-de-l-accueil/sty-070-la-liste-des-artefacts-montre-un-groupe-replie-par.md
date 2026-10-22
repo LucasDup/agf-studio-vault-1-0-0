@@ -37,6 +37,8 @@ Le product owner lit la liste d'un espace en groupes repliés par type, ouvre ce
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : critères req-073#ac1 à ac5 cités et décidables, dépendance à sty-069 justifiée par req-073#ac5. Constat moyen : les groupes repliés font échouer les scénarios d'acceptation existants de req-015#ac1, ac2, ac4, req-016#ac1 et req-030#ac2 tant qu'ils n'ouvrent pas le groupe (ftr-010#d1), et la story, limitée à agf-studio-front, ne dit pas qui met ces scénarios à jour ; le nommer dans ses limites ou ses références.
+- **d2** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification, story inchangée : critères req-073#ac1 à ac5 cités et décidables, dépendance à sty-069 justifiée par req-073#ac5. Constat moyen toujours ouvert : les groupes repliés font échouer les scénarios d'acceptation existants de req-015#ac1, ac2, ac4, req-016#ac1 et req-030#ac2, et désormais celui de req-070#ac1 écrit par sty-069, tant qu'ils n'ouvrent pas le groupe (ftr-010#d1) ; la story ne dit pas qui met ces scénarios à jour.
   - Raison : Aucun constat élevé ; un risque de régression des tests existants sans responsable.
+  - Remplace : sty-070#d1
   - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._

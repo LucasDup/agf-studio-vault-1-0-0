@@ -38,9 +38,11 @@ Le product owner ouvre l'aperçu d'un espace sur trois tuiles de chiffres, lit l
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : critères req-072#ac1 à ac5 cités et décidables, dépendances justes. Constat moyen : le clavier des pastilles de statut et la conservation du choix, reportés au découpage par ftr-010#d3, n'ont aucune vérification propre à la story ; ajouter un critère de story (une pastille s'atteint au clavier et se choisit par Entrée ou Espace) ou les inscrire en question.
-  - Raison : Aucun constat élevé ; une lacune de cas moyenne.
-  - Décidé par : reviewer
 - **d2** · 2026-10-23 · [déclaré] sty-069 cite aussi req-070#ac1 et req-070#ac4 (la même pastille dans l'aperçu, la liste, les liens et la comparaison ; un seul composant) et ajoute req-070 à ses requirements : elle est la dernière story à mettre la pastille dans un écran, après sty-067 dont elle dépend.
   - Raison : Correction du constat élevé de la revue de spécification sur sty-067 (sty-067#d1, ftr-010#d7) : ces deux critères ne peuvent passer qu'une fois le décompte de l'aperçu écrit en pastilles, ce que fait req-072#ac2 ici.
   - Décidé par : business analyst
+- **d3** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification après sty-069#d2 : req-072#ac1 à ac5, req-070#ac1 et req-070#ac4 cités et décidables ; la dépendance à sty-067 rend req-070#ac1 et ac4 vérifiables à la fin de la story, les quatre écrans portant alors la pastille. Constats moyens : le clavier des pastilles de statut et la conservation du choix, reportés au découpage par ftr-010#d3, n'ont toujours aucune vérification propre à la story ; le scénario de req-070#ac1 lit une ligne de la liste à plat, que sty-070 replie ensuite, et ftr-010#d1 ne couvre pas req-070 : dire dans les limites que ce scénario ouvre le groupe du type une fois sty-070 livrée.
+  - Raison : Aucun constat élevé ni critique ; deux constats moyens.
+  - Remplace : sty-069#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._

@@ -37,6 +37,8 @@ Le product owner ne voit jamais une page blanche : un chargement montre des bloc
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : excellent. Revue de spécification : critères req-071#ac1 à ac6 cités et décidables, dépendances à sty-065 et sty-066 justes. Constat faible : le squelette de req-071#ac1 suit les dimensions des tuiles et des lignes d'avant sty-069 et sty-070, qui devront le reprendre ; à noter dans leurs limites.
+- **d2** · 2026-10-22 · Verdict global : excellent. Seconde revue de spécification, story inchangée : critères req-071#ac1 à ac6 cités et décidables, dépendances à sty-065 et sty-066 justes. Constat faible : le squelette de req-071#ac1 suit les dimensions des tuiles et des lignes d'avant sty-069 et sty-070, qui devront le reprendre.
   - Raison : Aucun constat élevé ni moyen.
+  - Remplace : sty-068#d1
   - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._

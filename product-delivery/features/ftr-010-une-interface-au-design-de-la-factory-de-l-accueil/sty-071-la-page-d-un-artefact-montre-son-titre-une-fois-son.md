@@ -37,6 +37,8 @@ Le product owner lit la page d'un artefact avec son titre une seule fois, une li
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon. Revue de spécification : critères req-074#ac1 à ac6 cités et décidables, dépendances justes. Constat moyen : le corps sans titre ou l'artefact sans ID (req-074#ac1, ac2) et le panneau de liens plus haut que la fenêtre (req-074#ac4), reportés au découpage par ftr-010#d3, n'ont aucune vérification dans la story.
+- **d2** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification, story inchangée : critères req-074#ac1 à ac6 cités et décidables, dépendances justes. Constat moyen toujours ouvert : le corps sans titre ou l'artefact sans ID (req-074#ac1, ac2) et le panneau de liens plus haut que la fenêtre (req-074#ac4), reportés au découpage par ftr-010#d3, n'ont aucune vérification dans la story.
   - Raison : Aucun constat élevé ; une lacune de cas moyenne.
+  - Remplace : sty-071#d1
   - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._

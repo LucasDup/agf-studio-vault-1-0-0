@@ -35,6 +35,8 @@ Le product owner voit, sur chaque écran construit de l'espace, le même bandeau
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : excellent. Revue de spécification : critères req-069#ac1 à ac4 cités et décidables, dépendance à sty-065 juste, une tranche ; aucun constat.
+- **d2** · 2026-10-22 · Verdict global : excellent. Seconde revue de spécification, story inchangée : critères req-069#ac1 à ac4 cités et décidables, dépendance à sty-065 juste, une tranche ; aucun constat.
   - Raison : Toutes les dimensions tiennent, aucun constat.
+  - Remplace : sty-066#d1
   - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
