@@ -2,7 +2,7 @@
 id: ftr-008
 type: feature
 title: "Faire écrire le super agent sous son identité et pousser le vault au « OK », connexion allumée"
-status: draft
+status: validated
 template_version: 5
 kpis: []
 depends_on: [ftr-002, ftr-007]
@@ -62,3 +62,6 @@ Aucune. Les issues de « OK » passent par les contrats `conversation-review` et
 - **d1** · 2026-10-22 · La feature porte req-059, séparé de ftr-007 ; ses revues sont celles de ftr-007 : la porte des adr-064 et adr-065 et la revue cas limites de req-059, en contexte neuf, consignées en ftr-007#d6, toutes les corrections faites. Revue d'architecture : conforme à adr-065 et adr-064 ; aucune évolution de contrat propre, les issues de « OK » passent par conversation-review et conversation-stream de ftr-002.
   - Raison : Choix du product owner le 2026-10-22 (ftr-007#d7) ; req-059 n'a pas changé depuis sa revue.
   - Décidé par : Architect (agf-architecture, séance du product owner d'agf-studio)
+- **d2** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio
