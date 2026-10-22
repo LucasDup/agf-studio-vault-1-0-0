@@ -50,10 +50,13 @@ Un membre de l'espace démo saisit le jeton du vault et le jeton du code dans l'
 - **d1** · 2026-10-22 · Verdict global : faible — les critères et les états de sc-013 sont justes, mais la story ne peut pas se construire : le document espace qui porte les jetons chiffrés vit dans MongoDB (adr-068, proposed), absent du back end, livré par la première story de ftr-002, dont ftr-007 ne dépend plus (ftr-007#d7) ; la question bloquante sty-055#q1 reste à l'architecte (architecture#q29).
   - Raison : Revue de conception du reviewer de ftr-007, constat élevé consigné en ftr-007#d11.
   - Décidé par : reviewer
+- **d2** · 2026-10-22 · Aucune story existante ne livre la dépendance MongoDB ni l'agrégat espace avant la saisie des jetons : sty-055 n'a donc aucune dépendance à ajouter, et sa dépendance reste à créer. Les stories de ftr-002 (spk-001, sty-017 à sty-030) sont des contrats, des comportements de conversation ou de journaux et aucune ne crée la connexion MongoDB ni le document espace ; celles de ftr-007 (sty-047 à sty-054) ne les créent pas non plus. L'architecture attend MongoDB de ftr-002 « dès sa première story » (ARCHITECTURE, tableau des écarts, ligne adr-038) sans qu'une story le porte. [observé]
+  - Raison : Recherche dans les stories de ftr-002, ftr-005 et ftr-007 (tickets.py status, mentions de MongoDB, d'agrégat et de document espace) : seuls sty-030 (journaux copiés dans MongoDB, adr-054) et sty-031 de ftr-003 (service externe injoignable) le nomment, sans le livrer. adr-072 fait créer le document espace au démarrage avec ftr-004, dont aucune story ne le porte non plus. L'accord d'ABD (architecture#q29) reste ouvert et n'est pas tranché ici. Une story à créer est proposée au PM : un back end qui se connecte à MongoDB et porte l'agrégat espace avec le chiffrement des jetons (adr-068, adr-052).
+  - Décidé par : business analyst
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-22 · open · Le document espace qui porte les jetons GitLab chiffrés vit dans MongoDB (adr-068), absent du back end : l'accord d'ABD n'est pas obtenu (architecture#q29) et sa première story est dans ftr-002. Quelle story livre la dépendance MongoDB et l'agrégat espace avant la saisie des jetons ?
-  - Posée par : exécution headless
-  - Responsable : Architect
+- **q2** · 2026-10-22 · open · Aucune story ne livre la connexion à MongoDB et l'agrégat espace (sty-055#d2) : dans quelle feature écrire cette story, ftr-007 ou ftr-002, pour que sty-055 en dépende, sachant que l'accord d'ABD (architecture#q29) est encore attendu ?
+  - Posée par : business analyst
+  - Responsable : PM
   - Bloquante : oui
