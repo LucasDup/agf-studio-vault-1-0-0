@@ -103,6 +103,9 @@ _3 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@14bc261cafb1fcec73de14a406e34825f39c112c
+- **d14** · 2026-10-23 · Les fichiers de contrat artifact-graph.yaml et decision-log.yaml deviennent des fichiers partiels : ils ne gardent que `paths` et `components`, sans `openapi` ni `info`, chaque valeur inchangée. Le back end sert un seul contrat contracts/openapi.yaml, et les deux lignes de « Évolutions de contrat » sont compatible : un fichier existant ne porte que les sections modifiées.
+  - Raison : Les stories sty-058 et sty-059 se sont arrêtées sur deux échecs de la CI avec la même empreinte contract : un fichier OpenAPI complet est pris par le script ci/contract pour un nouveau contrat et remplace la base du back end (même cause que ftr-005#d27). Règle de agf-architecture, « Contract changes of a feature », point 2 : un contrat nouveau s'écrit en entier, un contrat existant ne porte que les sections modifiées, jamais une copie du contrat entier. Comparaison des clés gardées avec le fichier d'avant : égales.
+  - Décidé par : Architect
 
 ## Questions ouvertes
 

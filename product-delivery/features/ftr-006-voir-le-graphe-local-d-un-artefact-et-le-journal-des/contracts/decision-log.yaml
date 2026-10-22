@@ -1,10 +1,3 @@
-openapi: 3.1.0
-info:
-  title: agf-studio · contrat decision-log
-  version: 0.1.0
-  description: |
-    Contrat `decision-log` de ftr-006 (req-026) : le journal des décisions d'un vault. Source de agf-studio-back:contracts/openapi.yaml (adr-058).
-    Sources, tri et identité d'une entrée : adr-034. La lecture est provisoire tant qu'agf-method n'expose pas la liste des entrées d'un vault (adr-018, ftr-006).
 paths:
   /api/v1/vaults/{vault}/decisions:
     get:
