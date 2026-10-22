@@ -2,7 +2,7 @@
 id: sty-058
 type: story
 title: "Le contrat artifact-graph est ajouté au contrat de l'API"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -55,13 +55,11 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
 - **d5** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-96a04834) : Validé : la route GET /artifacts/{key}/graph et les schémas Graph, Node et Edge recopient à l'identique le contrat partiel artifact-graph.yaml de ftr-006, les routes existantes ne changent pas, et c1 et c2 sont couverts par des tests étiquetés. Un seul retour, minor : une assertion d'un ancien test est affaiblie sans nécessité.
   - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
   - Décidé par : reviewer
+- **d6** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q3** · 2026-10-23 · open · merged agf-studio-back but sty-058 cannot be set done:
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
