@@ -58,3 +58,36 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - **d1** · 2026-10-20 · La feature est de la tranche partagée ; la progression y est simplifiée : elle guide et ne bloque rien, sans état « en attente de nouvelles opportunités » ni question automatique du super agent.
   - Raison : prd#d32 et cap-administration#d6, décisions du product owner d'agf-studio [déclaré] (2026-10-20) ; jrn-014#d2.
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-10-22 · Trois cas limites de la revue ftr-004#d3 reçoivent la valeur par défaut qui découle des textes, tant que le product owner n'a pas répondu [hypothèse] : deux membres qui font la même étape en même temps la rendent faite une seule fois pour tous ; l'étape inbox sans document à déposer est faite (jrn-012, variante « Aucun document à déposer ») ; la progression ne compte que les artefacts fusionnés dans le vault, pas ceux d'une conversation sans « OK » (jrn-014#s4).
+  - Raison : Défauts lus dans req-046#ac2 (une étape faite l'est pour tous), dans les variantes de jrn-012 et dans jrn-014#s4 ; revue cas limites de la feature, exécution headless demandée par le coordinateur, 2026-10-22. À confirmer ou à remplacer par le product owner d'agf-studio avec les réponses à ftr-004#q3 et ftr-004#q5.
+  - Décidé par : business analyst (exécution headless, coordinateur, 2026-10-22)
+- **d3** · 2026-10-22 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-046 et req-047 : verdict passable. Un constat élevé : req-047 n'a aucun critère qui prouve que la progression laisse ouvrir une conversation et créer une feature quand la documentation est incomplète (ftr-004#q1). Cinq moyens : le saut du setup (portée, qui, reprise, saut avant les connexions, et aucun contrôle « terminé quand » du saut) ftr-004#q2 ; la définition d'une étape faite et du setup terminé ftr-004#q3 ; les rôles et l'ordre des étapes ftr-004#q4 ; ce qui compte comme « au moins un artefact » ftr-004#q5 ; l'endroit d'affichage, le vault illisible et la fraîcheur de la progression ftr-004#q6. Trois cas limites reçoivent un défaut tagué [hypothèse] (ftr-004#d2). Un faible sans correction : la feature dépend de ftr-001 et ftr-002 mais l'étape des repositories liés montre ce que livre ftr-005 (req-027), qui n'est pas dans depends_on. Aucune question bloquante, aucune correction appliquée : req-046 et req-047 restent proposed. L'architecte n'a pas relu la feature, dont les contrats du setup et de la progression restent à définir (architecture#q33) : cette moitié de la ligne de gate n'est pas confirmée.
+  - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated ; revue faite en exécution headless pour le coordinateur le 2026-10-22, requirements et feature lus en entier, bords parcourus par classes (rôles, transitions interdites, répétitions, actions concurrentes, rejets, bornes, données absentes).
+  - Décidé par : business analyst (exécution headless, coordinateur, 2026-10-22)
+
+## Questions ouvertes
+
+- **q1** · 2026-10-22 · open · À propos de req-047 (lentille cas limites, gravité élevée) : l'exigence dit que la progression « ne doit empêcher ni une conversation ni la création d'une feature », mais aucun critère ne le prouve quand la documentation est incomplète (ac1 et ac3 s'arrêtent à l'affichage, ac2 ne couvre que la conversation une fois la documentation complète) et aucun ne couvre la création d'une feature. Un ticket peut donc bloquer une conversation ou une feature tant qu'un type manque et passer tous les critères. Faut-il ajouter à req-047 un critère « type manquant : une conversation s'ouvre et une feature se crée » ?
+  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
+  - Responsable : business analyst
+  - Bloquante : non
+- **q2** · 2026-10-22 · open · À propos de req-046#ac3 (lentille cas limites, gravité moyenne) : le saut du setup ne dit pas si c'est le setup de l'espace pour tous les membres ou celui du seul membre qui saute, ni qui peut sauter (tout membre ou le tech lead seul), ni ce qui se passe ensuite : reprise du setup (jrn-012, variante « Setup sauté »), progression toujours visible, saut avant que les connexions soient faites (l'espace s'ouvre sans repositories liés). Aucun critère ne le couvre et aucun contrôle « terminé quand » de la feature ne prouve le saut, pourtant dans son périmètre. Qui peut sauter, pour qui, et le setup peut-il reprendre après un saut ?
+  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q3** · 2026-10-22 · open · À propos de req-046 (lentille cas limites, gravité moyenne) : « étape faite » et « setup terminé » ne sont pas définis. Qu'est-ce qui rend faite chacune des cinq étapes (connexions, repositories liés, inbox, configuration, démarrage), par exemple un repository lié au moins, un document déposé, un premier PRD fusionné ? Une étape faite redevient-elle à faire quand sa cause disparaît (jeton expiré, req-045, ou repository délié) ? Et que montre l'espace quand les cinq étapes sont faites : le setup disparaît-il, et un membre qui l'ouvre ensuite voit-il quoi ?
+  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q4** · 2026-10-22 · open · À propos de req-046#ac1 et ac2 (lentille cas limites, gravité moyenne) : les rôles et l'ordre du setup ne sont pas décidés. Tant que les connexions ne sont pas faites, un membre qui n'est pas tech lead voit-il les étapes collectives, et peut-il les faire ? Si le tech lead est absent, le setup attend-il ? Quand une étape est faite avant la précédente (configuration avant inbox), le setup reprend-il à la première étape non faite dans l'ordre, et l'étape faite reste-t-elle faite ?
+  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q5** · 2026-10-22 · open · À propos de req-047 (lentille cas limites, gravité moyenne) : « au moins un artefact » d'un type ne dit pas ce qui compte. Un artefact `retired` ou `dropped` compte-t-il ? Un document vivant (design, experience, architecture, glossaire du produit) créé vide par l'initialisation d'un vault compte-t-il comme fait ? Si le dernier artefact d'un type est retiré, « Documentation complète » disparaît-il ?
+  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q6** · 2026-10-22 · open · À propos de req-047 et de la feature (lentille cas limites, gravité moyenne) : ni l'exigence ni ses critères ne disent où la progression s'affiche (le périmètre de la feature dit « sur l'accueil et dans la navigation »), ni ce qu'elle montre quand le vault est illisible ou injoignable (tout « à faire » serait faux), ni quand elle se met à jour après la fusion d'un collègue. Que montre la progression quand le vault ne peut pas être lu, et à quel moment un membre voit-il l'artefact qu'un collègue vient de fusionner ?
+  - Posée par : business analyst (exécution headless, coordinateur, 2026-10-22)
+  - Responsable : UX designer
+  - Bloquante : non
