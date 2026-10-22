@@ -14,7 +14,7 @@ repositories: [agf-studio-back]
 
 ## Description
 
-Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du back end la route des repositories liés d'un vault, à partir du fichier de contrat de la feature, que les autres stories de la feature lisent `[hypothèse]` (rôle `builder` : le travail est un fichier de contrat, pas une mise en place d'infrastructure).
+Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du back end la route des repositories liés d'un vault, à partir du fichier de contrat de la feature, que les autres stories de la feature lisent `[hypothèse]` (rôle `builder` : le travail est un fichier de contrat, pas une mise en place d'infrastructure). Le champ `role` de chaque repository lié se lit dans le champ `kind` de l'artefact du repository sous `architecture/repositories/`, jamais dans une section de l'architecture ; il vaut `null` quand cet artefact ne donne pas de `kind`.
 
 ## Critères d'acceptation
 
