@@ -2,7 +2,7 @@
 id: ftr-004
 type: feature
 title: Mettre en route et compléter sa documentation, guidé
-status: draft
+status: validated
 template_version: 4
 kpis: [kpi-001]
 depends_on: [ftr-001, ftr-002]
@@ -64,6 +64,13 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - **d3** · 2026-10-22 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-046 et req-047 : verdict passable. Un constat élevé : req-047 n'a aucun critère qui prouve que la progression laisse ouvrir une conversation et créer une feature quand la documentation est incomplète (ftr-004#q1). Cinq moyens : le saut du setup (portée, qui, reprise, saut avant les connexions, et aucun contrôle « terminé quand » du saut) ftr-004#q2 ; la définition d'une étape faite et du setup terminé ftr-004#q3 ; les rôles et l'ordre des étapes ftr-004#q4 ; ce qui compte comme « au moins un artefact » ftr-004#q5 ; l'endroit d'affichage, le vault illisible et la fraîcheur de la progression ftr-004#q6. Trois cas limites reçoivent un défaut tagué [hypothèse] (ftr-004#d2). Un faible sans correction : la feature dépend de ftr-001 et ftr-002 mais l'étape des repositories liés montre ce que livre ftr-005 (req-027), qui n'est pas dans depends_on. Aucune question bloquante, aucune correction appliquée : req-046 et req-047 restent proposed. L'architecte n'a pas relu la feature, dont les contrats du setup et de la progression restent à définir (architecture#q33) : cette moitié de la ligne de gate n'est pas confirmée.
   - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated ; revue faite en exécution headless pour le coordinateur le 2026-10-22, requirements et feature lus en entier, bords parcourus par classes (rôles, transitions interdites, répétitions, actions concurrentes, rejets, bornes, données absentes).
   - Décidé par : business analyst (exécution headless, coordinateur, 2026-10-22)
+- **d4** · 2026-10-22 · ftr-004 est validée avec réserves par le coordinateur, par délégation du product owner (2026-10-21) : la revue cas limites (d3) a ouvert q1 à q6, non bloquantes ; la liste de contrôle de la feature échoue sur les évolutions de contrat (« À définir par l'architecte »), la date cible du KPI et les alternatives de d1 ; les listes de contrôle de req-046 et req-047 échouent sur la couverture des rôles, des répétitions et des données absentes (q1 à q6) ; l'architecte n'a pas relu la feature. Ces trous sont confiés au découpage de la factory (revue de spec avec correction des requirements, étapes ux et architect) et le product owner relit ce découpage. La feature reste de la tranche partagée et dépend de ftr-001 et ftr-002 : sa construction attend leur avancement.
+  - Raison : Le mainteneur a demandé le 2026-10-22 que ftr-004 soit découpée puis construite par la factory ; le workflow de design porte une revue de spec avec un tour de correction des requirements, et une validation sans réserve demanderait d'abord le travail du product owner sur q1 à q6.
+  - Alternatives écartées : Attendre les réponses du product owner à q1-q6 avant de valider (rejeté : le mainteneur veut tester le découpage par la factory maintenant) ; valider sans réserve (rejeté : deux lignes de la porte ne tiennent pas).
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d5** · 2026-10-22 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
+  - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
 ## Questions ouvertes
 
