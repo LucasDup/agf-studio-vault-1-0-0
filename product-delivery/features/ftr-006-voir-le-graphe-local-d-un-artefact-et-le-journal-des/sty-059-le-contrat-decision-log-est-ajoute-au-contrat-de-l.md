@@ -2,7 +2,7 @@
 id: sty-059
 type: story
 title: "Le contrat decision-log est ajouté au contrat de l'API"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
@@ -48,13 +48,11 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `dec
 - **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d3** · 2026-10-23 · La cause de l'échec du stage contract est le fichier de contrat decision-log.yaml de ftr-006, qui était un document OpenAPI complet pour une évolution compatible ; il est maintenant un fichier partiel (ftr-006#d14). Le code du builder était juste : on relance le build de la story sans le modifier.
+  - Raison : Les deux échecs de la CI avaient la même empreinte contract : le script ci/contract prenait le fichier complet pour un nouveau contrat et remplaçait la base du back end (même cause que sty-033#d10). Décision prise par le coordinateur par délégation du product owner.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-23 · open · the CI step failed twice in a row with the same fingerprint (contract)
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
