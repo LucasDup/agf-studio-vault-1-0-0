@@ -2,7 +2,7 @@
 id: sty-036
 type: story
 title: "Chaque repository lié montre son rôle ou dit que l'architecture ne le décrit pas"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-034]
@@ -67,5 +67,11 @@ _2 décisions remplacées, voir l'historique._
   - Remplace : sty-036#d7
   - Décidé par : reviewer
 - **d9** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d10** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-e68a8787) : Réussite : aucun retour. Le front affiche le rôle, ou la mention de sc-009#st2 avec ses data-testid, sans toucher au nom, au remote ni à la branche. Les tests back (rôles, kind absent, nul, vide ou illisible) et front couvrent req-027#ac5, req-027#ac6 et sty-036#c1, et les trois captures sont conformes à sc-009#st2.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d11** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
