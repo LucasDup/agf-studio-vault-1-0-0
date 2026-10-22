@@ -2,7 +2,7 @@
 id: ftr-005
 type: feature
 title: Entrer dans son espace et voir ses repositories liés
-status: validated
+status: ready
 template_version: 5
 kpis: []
 depends_on: []
@@ -131,5 +131,8 @@ _8 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@6b7cd6bd11372b9c9e909e7358ad67c373fb1679
+- **d26** · 2026-10-22 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par product
+  - Décidé par : product
 
 ## Questions ouvertes

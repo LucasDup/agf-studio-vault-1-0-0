@@ -2,7 +2,7 @@
 id: sty-037
 type: story
 title: "L'application s'ouvre sur l'espace déclaré avec son aperçu"
-status: draft
+status: ready
 template_version: 3
 requirements: [req-028]
 depends_on: [sty-034]
@@ -73,3 +73,7 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
   - Remplace : sty-037#d5
   - Décidé par : reviewer
 _1 décision remplacée, voir l'historique._
+
+- **d7** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

@@ -2,7 +2,7 @@
 id: sty-034
 type: story
 title: "L'affichage liste les repositories liés avec leur nom, leur remote et leur branche"
-status: draft
+status: ready
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-033]
@@ -60,3 +60,7 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
   - Remplace : sty-034#d6
   - Décidé par : reviewer
 _1 décision remplacée, voir l'historique._
+
+- **d8** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

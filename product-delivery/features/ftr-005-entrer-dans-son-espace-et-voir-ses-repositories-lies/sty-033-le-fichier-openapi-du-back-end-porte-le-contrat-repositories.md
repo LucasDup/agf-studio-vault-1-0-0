@@ -2,7 +2,7 @@
 id: sty-033
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat repositories"
-status: draft
+status: ready
 template_version: 3
 requirements: []
 depends_on: []
@@ -62,4 +62,7 @@ _2 décisions remplacées, voir l'historique._
 - **d8** · 2026-10-22 · Verdict global : excellent. Revue de conception ftr-005#d24 : story inchangée depuis sty-033#d7 ; c1 vérifie que la description du champ role suit le champ kind et vaut null sans artefact ou sans kind. Le retard de la description du champ remote du contrat sur ftr-005#d20 relève de agf-architecture (ftr-005#d24), pas de la story, qui recopie le contrat.
   - Raison : Revue de conception de la factory avant l'Accept, cinquième passe.
   - Remplace : sty-033#d7
+  - Décidé par : reviewer
+- **d9** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
