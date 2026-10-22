@@ -36,6 +36,11 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
    **Quand** le graphe local est livré
    **Alors** une décision de la story nomme la bibliothèque retenue et pourquoi
    **Et** le nœud, le trait de 1,5 px et la flèche suivent le design
+3. **Un voisin écran ou capability n'ouvre pas d'erreur** (`sty-061#c3`)
+   **Étant donné** le graphe local de la page d'un artefact A, relié à un écran ou à une capability
+   **Quand** l'utilisateur choisit ce point
+   **Alors** la page de A reste affichée
+   **Et** le système dit que la page de ce point n'est pas encore disponible, sans message d'erreur
 
 ## Limites
 
@@ -56,10 +61,11 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 - **d1** · 2026-10-22 · Verdict global : faible. La dimension des hypothèses est cassée : q1 garde l'hypothèse « la page est dans src/app/artifacts/ » comme question ouverte, ce qui bloque ready (D110). Moyenne : req-022#ac2 reste sans issue pour un voisin écran ou capability tant que ftr-006#q1 est ouverte ; la story la cite sans dire ce qu'elle fait d'un tel point. Correction : garder l'hypothèse comme décision [hypothèse] et fermer q1 ; dire dans la story le comportement d'un point sc- ou cap- en attendant ftr-006#q1.
   - Raison : Revue de conception de ftr-006 (ftr-006#d7).
   - Décidé par : reviewer
+- **d2** · 2026-10-22 · [hypothèse] La page d'un artefact est supposée dans src/app/artifacts/ de agf-studio-front : le clone est absent du vault, son état n'a pas pu être lu ; la story en vérifie l'emplacement avant de livrer.
+  - Raison : Le clone de agf-studio-front n'est pas dans le vault ; l'hypothèse est gardée comme décision plutôt que comme question ouverte (D110).
+  - Décidé par : analyst
+- **d3** · 2026-10-22 · [hypothèse] Tant que ftr-006#q1 est ouverte, un voisin de type écran ou capability s'affiche dans le graphe comme les autres points, mais le choisir ne mène pas à une erreur : la page de A reste affichée et le système dit que la page de ce point n'est pas encore disponible (sty-061#c3) ; la story ne dépend pas de la réponse de l'architecte.
+  - Raison : req-022#ac2 n'a pas d'issue pour ces points tant que le contrat artifact de ftr-003 refuse leurs clés (revue sty-061#d1) ; le comportement est écrit pour que la story soit livrable, et il se remplace quand ftr-006#q1 est tranchée.
+  - Décidé par : analyst
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Le clone de agf-studio-front est absent du vault : son état est inconnu. La page d'un artefact est supposée dans src/app/artifacts/ [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non

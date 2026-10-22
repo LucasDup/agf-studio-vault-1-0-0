@@ -36,6 +36,11 @@ Un écran, ouvert depuis la navigation, affiche le journal des décisions de l'e
    **Étant donné** une entrée datée du 2026-10-12
    **Quand** le journal s'affiche
    **Alors** sa ligne montre la date 12/10/2026
+2. **La navigation ouvre le journal des décisions** (`sty-064#c2`)
+   **Étant donné** la navigation du vault
+   **Quand** l'utilisateur choisit l'entrée `decision-log-nav-link`
+   **Alors** l'écran du journal des décisions s'affiche
+   **Et** le reste de la navigation est inchangé
 
 ## Limites
 
