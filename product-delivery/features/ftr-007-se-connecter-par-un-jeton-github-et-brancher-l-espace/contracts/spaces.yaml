@@ -3,7 +3,7 @@ info:
   title: agf-studio · contrat spaces
   version: 0.1.0
   description: |
-    Contrat `spaces` de ftr-007 (req-042) : les espaces que le compte connecté peut ouvrir. Sur le poste, un espace est un trigramme déclaré dans la configuration avec son vault et la liste des logins GitHub autorisés ; seul le trigramme démo en a une (prd#d41). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
+    Contrat `spaces` de ftr-007 (req-042) : les espaces que le compte connecté peut ouvrir. Sur le poste, un espace est un trigramme déclaré dans la configuration avec son vault et la liste des logins GitHub autorisés ; seul le trigramme démo en a une (prd#d41, adr-064). Connexion éteinte, cette liste répond 404 `login-disabled` et les autres routes servent l'espace déclaré (adr-072). Source de agf-studio-back:contracts/openapi.yaml (adr-058).
 paths:
   /api/v1/spaces:
     get:
@@ -23,13 +23,23 @@ paths:
                     items:
                       $ref: "#/components/schemas/Space"
         "404":
-          description: Connexion désactivée (`login-disabled`, req-058#ac12, adr-065).
+          description: Connexion désactivée (`login-disabled`, req-058#ac12, adr-072).
           content:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
         "401":
-          description: Aucune session (`session-required`).
+          description: Aucune session (`session-required`), ou session expirée ou fermée par une revérification (`session-expired`, req-058#ac7, req-058#ac8).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: GitHub injoignable à une revérification (`github-unavailable`, req-058#ac13) ; la session reste ouverte.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
           content:
             application/problem+json:
               schema:
