@@ -1,0 +1,77 @@
+---
+id: req-071
+type: requirement
+title: Dire en place tout état sans contenu d'un écran
+status: proposed
+template_version: 4
+kind: functional
+provenance: null
+slice: null
+opportunities: []
+features: []
+replaces: null
+adrs: []
+---
+
+# req-071 · Dire en place tout état sans contenu d'un écran
+
+## Requirement
+
+Quand un écran n'a pas de contenu à montrer (chargement, artefact introuvable, adresse inconnue), le système doit le dire à l'emplacement du contenu, par un message d'état qui donne une phrase et une sortie, et ne doit jamais laisser une page blanche.
+
+## Critères d'acceptation
+
+### ac1 · Le chargement montre une forme
+
+```gherkin
+Étant donné l'aperçu d'un espace dont la lecture dure quelques secondes
+Quand l'écran s'ouvre et que le contenu n'est pas encore arrivé
+Alors des blocs sur fond `surface`, aux dimensions des tuiles et des lignes qui vont arriver, occupent leur emplacement
+Et la phrase « Chargement… » est présente pour le lecteur d'écran
+Et aucun indicateur qui tourne n'est affiché
+```
+
+### ac2 · L'arrivée du contenu ne décale rien
+
+```gherkin
+Étant donné l'aperçu d'un espace dont le squelette de chargement est affiché
+Quand le contenu arrive
+Alors le titre et le bandeau n'ont pas bougé
+Et le décalage cumulé de la mise en page mesuré à l'arrivée du contenu est de 0,1 au plus (seuil de `req-037`)
+```
+
+### ac3 · Un artefact introuvable
+
+```gherkin
+Étant donné l'adresse de la page d'un artefact dont l'ID n'existe pas dans l'espace
+Quand l'utilisateur ouvre cette adresse
+Alors un message d'état s'affiche à la place de la page, avec un titre en `h2`, la phrase de `req-016#ac2` et un lien de sortie vers la liste des artefacts
+Et le message tient dans le contenu borné de l'écran, et n'est pas un panneau sur toute la largeur de la fenêtre
+```
+
+### ac4 · Une adresse inconnue
+
+```gherkin
+Étant donné une adresse de l'application qu'aucun écran ne traite
+Quand l'utilisateur l'ouvre
+Alors un message d'état dit que cette page n'existe pas et propose de revenir à l'aperçu de l'espace
+Et la page n'est pas vide
+```
+
+### ac5 · Un seul message d'état
+
+```gherkin
+Étant donné les écrans qui montrent un message d'état
+Quand on cherche le code qui dessine un message d'état
+Alors un seul composant le dessine, avec le même titre, la même phrase et la même sortie sur tous les écrans
+```
+
+## Sources
+
+- Retour du product owner sur l'interface et audit de l'interface construite, 2026-10-23 (`src-009`) [observé] : une route inconnue donne une page blanche, le chargement est un texte seul
+- Design : cp8, cp29, `design#d12` [hypothèse] ; experience : règles « Une attente montre ce qui charge, à sa place » et « Un état vide dit ce que l'écran montrera » [hypothèse]
+
+## Hors périmètre
+
+- Les phrases que d'autres requirements fixent : `req-016#ac2`, `req-015#ac3`, `req-028#ac3` à `req-028#ac5`.
+- Le temps de réponse de l'API et les seuils de chargement : `req-037`.
