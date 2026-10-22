@@ -75,3 +75,7 @@ _2 décisions remplacées, voir l'historique._
 - **d11** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-22 · sandbox-product-20261022t220938z-ftr-005-build-sty-036/build-4 · agf-studio-back@80126012968a8f995da2999cbcb32219b92dd84f, agf-studio-front@1d1f2342d549da9668f5cb1d00fd3e21de9b2c21 · build passed, unit passed, contract passed, accessibility passed, acceptance passed
