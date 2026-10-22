@@ -30,7 +30,7 @@ La progression guide et ne bloque rien : tant qu'un type est à faire, un membre
 3. **Un type à faire ouvre une conversation sur ce type** (`sty-041#c3`)
    **Étant donné** l'espace « ABC » dont le type journey est à faire
    **Quand** un membre de l'espace choisit le type journey dans la progression
-   **Alors** une conversation avec le super agent s'ouvre pour ce type
+   **Alors** une conversation avec le super agent s'ouvre, dont le sujet nomme le type journey (`[hypothèse]`)
 
 ## Limites
 
@@ -56,3 +56,6 @@ La progression guide et ne bloque rien : tant qu'un type est à faire, un membre
 - **d4** · 2026-10-22 · Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.
   - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
   - Décidé par : reviewer
+- **d5** · 2026-10-22 · [déclaré] Le critère sty-041#c3 est reformulé : ni la story ni sc-015#st4 ne disent ce qui montre qu une conversation est ouverte « pour ce type », et le test vérifie seulement qu une nouvelle conversation s ouvre.
+  - Raison : Le juge de test marque sty-041#c3 à clarifier : ni la story ni sc-015#st4 ne disent ce qui montre qu une conversation est ouverte « pour ce type », et le test vérifie seulement qu une nouvelle conversation s ouvre ; faire préciser l observable attendu (premier message, sujet ou champ de la conversation), puis l asserter.
+  - Décidé par : analyst
