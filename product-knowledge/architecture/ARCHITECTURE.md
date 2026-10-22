@@ -95,7 +95,7 @@ Une ligne par route, nommée court ; la route et les requirements qu'elle sert s
 | `space-gitlab-tokens` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
 | Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
 
-- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` (`req-028#ac3`) ou `422` (`req-028#ac4`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche et rôle du repository, lu dans la section « Repositories » de cette architecture, `null` quand elle ne le décrit pas (`req-027`) ; quand l'architecture n'a pas de section « Repositories » ou ne se lit pas, chaque repository est renvoyé avec `role: null` et la réponse dit que la section manque `[hypothèse]` (`ftr-005#q6`).
+- `vaults` : `GET /api/v1/vaults`, les vaults configurés par leur clé ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` (`req-028#ac3`) ou `422` (`req-028#ac4`). `repositories` : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche et rôle du repository ; le rôle est le `kind` de l'artefact `repository` dont l'identifiant est le nom déclaré (`product-knowledge/architecture/repositories/<name>.md`), envoyé tel qu'il est écrit, `null` quand cet artefact manque, ne se lit pas ou n'a pas de `kind`, sans autre champ pour ces cas (`req-027`, `req-027#d2`, `architecture#d3`) ; aucun script d'agf-method ne renvoie ce champ, sa lecture est provisoire au sens d'`adr-018`. Écrit dans le dossier `contracts/` de `ftr-005` (`adr-058`).
 - `artifact-list` : `GET …/vaults/{vault}/artifacts`, avec `?type=` et `?status=` ; clé, type, titre, statut, famille, fichier source (`req-015`, `req-019`, `req-030`). `vault-overview` : `GET …/vaults/{vault}/overview`, les comptes par type et par statut et les trois groupes de `req-030` (`[hypothèse]`, `experience#q17`).
 - `artifact` : `GET …/artifacts/{key}`, frontmatter typé, corps markdown, statut, famille et fichier source (`req-016` à `req-019`). `artifact-links` : `…/links`, liens sortants et entrants (`req-020`, `req-021`).
 - `artifact-graph` : `…/artifacts/{key}/graph`, et `vault-graph` : `GET …/vaults/{vault}/graph` ; nœuds (clé, type, statut, titre) et liens (source, cible, champ), nœud introuvable compris (`req-022`, `req-023`).
@@ -300,6 +300,10 @@ Un emplacement lu dans le code est `[observé]` ; un emplacement à créer est `
 - **q37** · 2026-10-22 · open · adr-065 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-053. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?
   - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
   - Responsable : Architect
+  - Bloquante : non
+- **q38** · 2026-10-22 · open · Comment l'écran des repositories liés (sc-009) montre-t-il un `kind` que le contrat repositories envoie tel qu'il est écrit, en particulier la valeur machine `acceptance` d'agf-studio-acceptance ? [hypothèse] : le back end ne traduit pas le kind, l'experience dit le libellé affiché (par exemple « tests d'acceptation »), sans changer le contrat.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
   - Bloquante : non
 
 ## Décisions
