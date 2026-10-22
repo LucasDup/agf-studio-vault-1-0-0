@@ -42,9 +42,8 @@ Le product owner lit les différences entre deux versions d'un artefact comme le
   - Décidé par : reviewer
 _1 décision remplacée, voir l'historique._
 
-## Questions ouvertes
+- **d3** · 2026-10-23 · [hypothèse] Le front peut rendre req-075#ac2 et req-075#ac3 sur les segments au mot que renvoie le contrat artifact-diff, même quand un segment coupe un « ** » ou une clôture de bloc de code ; le contrat artifact-diff reste inchangé.
+  - Raison : Hypothèse retenue par la question sty-072#q1, gardée comme décision étiquetée (D110) : le front reconstruit le texte rendu en recollant les segments avant de le rendre, ce que ftr-010#d2 envisage. Ce qui la renverserait : si les segments au mot ne suffisent pas, le back doit envoyer des limites de bloc, une évolution du contrat artifact-diff que l'Architect écrit alors, hors de ftr-010.
+  - Décidé par : Architect
 
-- **q1** · 2026-10-22 · open · Le contrat artifact-diff renvoie des segments au mot qui peuvent couper un « ** » ou une clôture de bloc de code (ftr-010#d2). Le front peut-il rendre req-075#ac2 et req-075#ac3 sur ces segments ? Hypothèse retenue : oui. Sinon le back doit envoyer des limites de bloc, ce qui est une évolution de contrat à écrire par l'architecte.
-  - Posée par : exécution headless
-  - Responsable : architecte
-  - Bloquante : non
+## Questions ouvertes

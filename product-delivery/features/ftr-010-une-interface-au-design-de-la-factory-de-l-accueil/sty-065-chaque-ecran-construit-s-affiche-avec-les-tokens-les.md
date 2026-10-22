@@ -43,9 +43,8 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
   - Décidé par : reviewer
 _1 décision remplacée, voir l'historique._
 
-## Questions ouvertes
+- **d3** · 2026-10-23 · [hypothèse] L'état du front agf-studio-front (feuille de style globale, polices, structure des écrans) est celui que décrit l'audit src-009 ; le clone n'a pas été lu. Le builder le vérifie avant de commencer et, s'il diffère, le dit dans une question de la story.
+  - Raison : Le clone de agf-studio-front est absent du poste, et le découpage de ftr-010 repose sur l'audit src-009. L'hypothèse est gardée comme décision étiquetée plutôt que comme question ouverte (D110). Ce qui la renverserait : un front dont la feuille de style, les polices ou la structure des écrans diffèrent de l'audit.
+  - Décidé par : business analyst
 
-- **q1** · 2026-10-22 · open · Le clone de agf-studio-front est absent du poste : son état (feuille de style globale, polices, structure des écrans) n'a pas été lu, et le découpage de ftr-010 repose sur l'audit src-009. Le builder confirme-t-il l'état du front avant de commencer ?
-  - Posée par : exécution headless
-  - Responsable : analyste
-  - Bloquante : non
+## Questions ouvertes
