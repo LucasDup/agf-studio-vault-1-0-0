@@ -1,0 +1,44 @@
+---
+id: sty-060
+type: story
+title: "Le back end sert le graphe local d'un artefact"
+status: draft
+template_version: 4
+requirements: [req-022]
+depends_on: [sty-058]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-060 · Le back end sert le graphe local d'un artefact
+
+## Description
+
+La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans les deux sens, lus par `links.py`, pour que la page d'un artefact puisse afficher son graphe local (`req-022`) ; c'est la tranche traceur de la feature.
+
+## Critères d'acceptation
+
+- `req-022#ac1 « L'artefact et ses voisins »`
+  Partie livrée : la réponse du back end (points et traits dans le sens du lien) ; l'affichage est dans `sty-061`.
+- `req-022#ac3 « Un artefact sans lien »`
+- `req-022#ac4 « Un lien vers un ID absent du vault `[hypothèse]` »`
+  Partie livrée : le point marqué introuvable et son trait dans la réponse.
+- `req-022#ac5 « Deux champs qui lient la même paire »`
+- `req-022#ac6 « Des liens indisponibles »`
+  Partie livrée : l'erreur de lecture ou de délai est renvoyée comme indisponibilité, jamais comme un graphe d'un seul point ; l'affichage est dans `sty-061`.
+- `req-022#ac8 « Deux artefacts qui se citent l'un l'autre »`
+- `req-022#ac9 « Un artefact qui se cite lui-même »`
+
+## Limites
+
+- À ne pas modifier : la route `artifact-links` et la lecture des liens de `ftr-003`.
+- Hors périmètre : les voisins des voisins.
+
+## Références
+
+- contrat `artifact-graph` (`artifact-graph.yaml`) — route de lecture du graphe d'un artefact
+- `adr-018` — le vault se lit par les scripts d'agf-method
+- `adr-031` — lecture des liens
+- `adr-043` — délais
+- `adr-058` — schéma Problem
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` — les routes de lecture existantes

@@ -47,8 +47,8 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
 
 | Contrat | Fichier | Nature | Story |
 |---|---|---|---|
-| `artifact-graph` | `artifact-graph.yaml` | compatible | |
-| `decision-log` | `decision-log.yaml` | compatible | |
+| `artifact-graph` | `artifact-graph.yaml` | compatible | sty-058 |
+| `decision-log` | `decision-log.yaml` | compatible | sty-059 |
 
 ## Terminé quand
 
@@ -81,6 +81,10 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
   - Remplace : ftr-006#d2
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
 _1 décision remplacée, voir l'historique._
+
+- **d6** · 2026-10-22 · Découpage de ftr-006 en 7 stories : 2 stories de contrat (sty-058 artifact-graph, sty-059 decision-log), puis 5 stories de comportement. Tracer bullet : sty-060 (route du graphe local du back end) avec sty-061 (affichage dans le front). Séquence : sty-060 et sty-061 en parallèle (back et front), puis sty-062, sty-063 (journal, back) et sty-064 (écran du journal, front) ; sty-063 suit sty-062 (même zone). Aucun spike : la bibliothèque de graphe (architecture#q21) est tranchée dans sty-061, critère c2. Portée différée : graphe global, graphe du code, voisins des voisins, filtre du journal, écriture depuis le journal, comme dans la feature. Les repositories de rôle et de dépôt sont déduits de la feature et des repositories déclarés [hypothèse].
+  - Raison : Une tranche par repository et par route ou écran permet de travailler en parallèle sans collision ; les stories de contrat passent avant, comme la règle du découpage le demande ; le journal est scindé car plus de 8 critères dépassent une session.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 

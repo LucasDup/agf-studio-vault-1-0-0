@@ -1,0 +1,59 @@
+---
+id: sty-061
+type: story
+title: "La page d'un artefact montre son graphe local"
+status: draft
+template_version: 4
+requirements: [req-022]
+depends_on: [sty-058]
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-061 · La page d'un artefact montre son graphe local
+
+## Description
+
+La page d'un artefact affiche dans son panneau latéral le graphe local de l'artefact, avec l'accès à un voisin à la souris et au clavier, pour les product owners et les business analysts (`req-022`).
+
+## Critères d'acceptation
+
+- `req-022#ac1 « L'artefact et ses voisins »`
+  Partie livrée : l'affichage des points et des traits dans le sens du lien ; la réponse est dans `sty-060`.
+- `req-022#ac2 « Aller à un voisin »`
+- `req-022#ac6 « Des liens indisponibles »`
+  Partie livrée : le message d'indisponibilité à la place du graphe, le corps de la page restant affiché.
+- `req-022#ac7 « Aller à un voisin au clavier »`
+- `req-022#ac10 « Choisir un point introuvable »`
+
+1. **Les listes de liens restent l'équivalent texte du graphe** (`sty-061#c1`)
+   **Étant donné** la page d'un artefact relié à d'autres artefacts
+   **Quand** la page s'affiche avec son graphe local
+   **Alors** les listes de liens sortants et entrants sont toujours affichées
+   **Et** chaque voisin du graphe s'y retrouve
+2. **Le choix de la bibliothèque de graphe est tranché dans la story** (`sty-061#c2`)
+   **Étant donné** que le code du front n'a aucune bibliothèque de graphe
+   **Quand** le graphe local est livré
+   **Alors** une décision de la story nomme la bibliothèque retenue et pourquoi
+   **Et** le nœud, le trait de 1,5 px et la flèche suivent le design
+
+## Limites
+
+- À ne pas modifier : l'affichage du corps de la page, des liens et de l'historique de `ftr-003`.
+- Hors périmètre : le graphe global (`req-023`).
+
+## Références
+
+- `sc-005` — le panneau latéral de la page d'un artefact
+- `design#cp5` — nœud, trait et flèche du graphe
+- `architecture#q21` — la question de la bibliothèque de graphe
+- `ftr-006#q1` — les clés d'écran et de capability que le contrat `artifact` refuse
+- contrat `artifact-graph` (`artifact-graph.yaml`) — route de lecture du graphe d'un artefact
+- `agf-studio-front:src/app/artifacts/` — la page, les liens et l'historique d'un artefact
+
+## Questions ouvertes
+
+- **q1** · 2026-10-22 · open · Le clone de agf-studio-front est absent du vault : son état est inconnu. La page d'un artefact est supposée dans src/app/artifacts/ [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non

@@ -1,0 +1,50 @@
+---
+id: sty-064
+type: story
+title: "L'écran du journal des décisions liste les entrées du vault"
+status: draft
+template_version: 4
+requirements: [req-026]
+depends_on: [sty-059]
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-064 · L'écran du journal des décisions liste les entrées du vault
+
+## Description
+
+Un écran, ouvert depuis la navigation, affiche le journal des décisions de l'espace avec l'accès à l'artefact d'origine de chaque entrée (`req-026`).
+
+## Critères d'acceptation
+
+- `req-026#ac1 « Une décision remplacée »`
+  Partie livrée : l'affichage de la ligne ; la réponse est dans `sty-062`.
+- `req-026#ac4 « Un journal vide »`
+  Partie livrée : le message « le journal est vide ».
+- `req-026#ac7 « Aller à l'artefact d'origine »`
+- `req-026#ac8 « Un journal indisponible »`
+  Partie livrée : le message « le journal est indisponible », jamais « vide ».
+- `req-026#ac9 « Une question déplacée montre sa destination »`
+  Partie livrée : l'affichage de l'état et de la destination.
+- `req-026#ac10 « Une entrée sans date ou sans rôle »`
+  Partie livrée : l'affichage des valeurs « inconnue » et « inconnu ».
+- `req-026#ac11 « Une entrée dont l'artefact d'origine n'existe plus »`
+  Partie livrée : la clé marquée introuvable, sans lien.
+
+1. **Une date s'affiche en JJ/MM/AAAA** (`sty-064#c1`)
+   **Étant donné** une entrée datée du 2026-10-12
+   **Quand** le journal s'affiche
+   **Alors** sa ligne montre la date 12/10/2026
+
+## Limites
+
+- À ne pas modifier : la navigation existante, hors l'entrée qui ouvre le journal.
+- Hors périmètre : le filtre, la recherche, la pagination et l'écriture d'une entrée.
+
+## Références
+
+- `sc-007` — l'écran du journal des décisions
+- `experience#d7` — format des dates
+- contrat `decision-log` (`decision-log.yaml`) — route de lecture du journal des décisions d'un vault
+- `agf-studio-front:src/app/artifacts/` — la page et l'historique d'un artefact

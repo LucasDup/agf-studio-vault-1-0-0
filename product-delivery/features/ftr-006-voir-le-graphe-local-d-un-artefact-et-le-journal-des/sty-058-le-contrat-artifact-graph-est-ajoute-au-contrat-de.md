@@ -1,0 +1,46 @@
+---
+id: sty-058
+type: story
+title: "Le contrat artifact-graph est ajouté au contrat de l'API"
+status: draft
+template_version: 4
+requirements: []
+depends_on: []
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-058 · Le contrat artifact-graph est ajouté au contrat de l'API
+
+## Description
+
+Story de livraison seule : elle applique l'évolution compatible du contrat `artifact-graph` de `ftr-006` dans le contrat de l'API du back end, pour que le back end et le front l'implémentent à partir du même texte ; aucun critère de requirement n'est cité, le comportement vient des stories qui en dépendent.
+
+## Critères d'acceptation
+
+1. **La route du graphe local est décrite** (`sty-058#c1`)
+   **Étant donné** le contrat de l'API du back end sans la route du graphe d'un artefact
+   **Quand** l'évolution du contrat `artifact-graph` est appliquée
+   **Alors** le contrat décrit la route de lecture du graphe d'un artefact, sa réponse faite de points et de traits, le point introuvable et l'erreur du schéma Problem
+   **Et** le contrat reste valide et les routes existantes ne changent pas
+2. **Un trait porte la liste de ses champs** (`sty-058#c2`)
+   **Étant donné** le contrat appliqué
+   **Quand** on lit la description d'un trait du graphe
+   **Alors** le trait porte le sens du lien et la liste des champs qui le portent
+
+## Limites
+
+- À ne pas modifier : les routes `artifact`, `artifact-links` et `artifact-history` et leur comportement.
+
+## Références
+
+- contrat `artifact-graph` (`artifact-graph.yaml`) — route de lecture du graphe d'un artefact
+- `adr-058` — schéma Problem pour les erreurs
+- `agf-studio-back:contracts/openapi.yaml` — le contrat de l'API à compléter
+
+## Questions ouvertes
+
+- **q1** · 2026-10-22 · open · Le clone de agf-studio-back est absent du vault : son état est inconnu. L'ajout au contrat de l'API suppose que contracts/openapi.yaml existe [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
