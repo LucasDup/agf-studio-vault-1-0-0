@@ -45,3 +45,18 @@ Un product owner ou un business analyst lit le rôle de chaque repository lié, 
   - Posée par : exécution headless
   - Responsable : UX designer
   - Bloquante : non
+
+## Décisions
+
+- **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
+  - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
+  - Décidé par : reviewer
+- **d2** · 2026-10-22 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
+  - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
+  - Décidé par : reviewer
+- **d3** · 2026-10-22 · Acceptance criteria are cited as `req-<nnn>#acN` (they resolve in the linked requirements, none is copied) or are story-only checks written in French Gherkin; at least one of the two exists.
+  - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
+  - Décidé par : reviewer
+- **d4** · 2026-10-22 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
+  - Raison : Revue de conception ftr-005#d8 : ligne vérifiée sur la story.
+  - Décidé par : reviewer
