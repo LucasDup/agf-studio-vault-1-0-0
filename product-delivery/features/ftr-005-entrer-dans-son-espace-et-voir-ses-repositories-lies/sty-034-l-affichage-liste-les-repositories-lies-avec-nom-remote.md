@@ -2,7 +2,7 @@
 id: sty-034
 type: story
 title: "L'affichage liste les repositories liés avec leur nom, leur remote et leur branche"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-027]
 depends_on: [sty-033]
@@ -67,6 +67,12 @@ _1 décision remplacée, voir l'historique._
 - **d9** · 2026-10-23 · Le blocage de sty-034#q3 est un faux positif du contrôle des parties figées de la factory : la base de comparaison était l'étiquette d'acceptation de ftr-005 au lieu de main, la branche de la story n'existant pas encore, et les deux stubs de ftr-006 sont sur main depuis son étape devops ; le correctif du tri, le commit 0d60eb9 de agf-studio-acceptance (branche sty-034, une ligne de RepositoriesSteps.java), est gardé et la construction reprend.
   - Raison : Analyse de la cause : le tri n'a touché aucun fichier de stubs ; revenir sur 0d60eb9 annulerait un correctif juste sans rien changer à la cause.
   - Décidé par : coordinateur
+- **d10** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-0191f405) : Réussite : aucun blocker ni major, 1 minor (au dépassement du délai, seul le processus `uv` est arrêté, pas le processus python qu'il lance). Le vault est validé avant tout appel de script (adr-043), le credential est retiré dès la construction du modèle et ne finit dans aucun journal (ftr-005#d20, d21), req-027#ac1 à ac4 sont testés, et la capture de sc-009#st1 correspond à la phrase et au message d'état cp8.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d11** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Trace
 
