@@ -2,7 +2,7 @@
 id: sty-070
 type: story
 title: "La liste des artefacts montre un groupe replié par type, qui s'ouvre au clic ou au clavier"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-073]
 depends_on: [sty-065, sty-067, sty-069]
