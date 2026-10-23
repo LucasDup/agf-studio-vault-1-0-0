@@ -2,7 +2,7 @@
 id: sty-026
 type: story
 title: "Un agent qui fait attendre s'interrompt sans rien fusionner"
-status: draft
+status: ready
 template_version: 3
 requirements: [req-051]
 depends_on: [sty-020, sty-023]
@@ -62,4 +62,7 @@ L'utilisateur voit une indication de progression et un bouton « Interrompre » 
   - Décidé par : reviewer
 - **d7** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 (ftr-002#d23) : la story tient, ses critères se vérifient sans le code et suivent le contrat conversations ; il ne reste que des références périmées, constat faible.
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer
+- **d8** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

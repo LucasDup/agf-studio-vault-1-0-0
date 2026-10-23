@@ -2,7 +2,7 @@
 id: sty-024
 type: story
 title: "« OK » fusionne les changements dans la branche principale du vault avec l'identité de celui qui clique"
-status: draft
+status: ready
 template_version: 3
 requirements: [req-049]
 depends_on: [sty-023]
@@ -89,4 +89,7 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
   - Décidé par : reviewer
 - **d9** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 : sty-024#c5 contrôle désormais le diff contre le jeton de la session et les motifs de secrets d'adr-051 avant le commit, refuse un tel diff et le dit dans la conversation (ftr-002#d18), constat critique de sty-024#d8 corrigé ; reste sty-024#c2 « aucun push » qui ne tient pas compte d'un jeton du vault (ftr-002#d21, req-059#ac12) (moyen) ; adr-053 et ftr-002#q1 sont des références périmées (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer
+- **d10** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

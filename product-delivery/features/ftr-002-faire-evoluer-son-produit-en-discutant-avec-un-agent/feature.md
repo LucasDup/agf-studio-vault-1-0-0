@@ -2,7 +2,7 @@
 id: ftr-002
 type: feature
 title: Faire évoluer son produit en discutant avec un agent
-status: validated
+status: ready
 template_version: 5
 kpis: [kpi-001]
 depends_on: []
@@ -155,6 +155,9 @@ _3 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@c89b32425a9da574c8383d94fe99b742482e51f4
+- **d31** · 2026-10-23 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par product
+  - Décidé par : product
 
 ## Questions ouvertes
 

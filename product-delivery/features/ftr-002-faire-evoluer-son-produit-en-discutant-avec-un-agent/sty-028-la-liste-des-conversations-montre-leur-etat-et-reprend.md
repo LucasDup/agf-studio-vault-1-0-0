@@ -2,7 +2,7 @@
 id: sty-028
 type: story
 title: "La liste des conversations montre leur état et reprend une conversation abandonnée dont la rétention n'est pas échue"
-status: draft
+status: ready
 template_version: 3
 requirements: [req-053]
 depends_on: [sty-023]
@@ -75,4 +75,7 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
   - Décidé par : exécution headless
 - **d9** · 2026-10-23 · Verdict global : excellent — seconde passe de la revue de spécification de ftr-002, sur la correction sty-028#d8 : req-053#ac4 (abandon explicite, route PATCH de conversations.yaml) et req-053#ac5 (passage à abandonnée après la rétention d'inactivité) sont cités, une story produit donc la conversation abandonnée dont partent req-053#ac2, req-053#ac3 et sty-028#c2 ; le constat élevé est levé. Restent des constats faibles : la description dit « les trois critères de req-053 » alors que cinq sont cités et ne nomme ni l'abandon explicite ni le passage après inactivité ; jrn-013#q1 et ftr-002#q3, répondues, sont à remplacer par jrn-013#d2 et ftr-002#d14 ; sty-028#c1 dit « configuration du poste » là où req-053 dit « configuration de la plateforme » ; la section « Questions ouvertes », vide, précède « Décisions ».
   - Raison : Revue de spécification de l'usine, seconde passe après la correction, exécution headless par le rôle reviewer, le 2026-10-23 (lentilles critique et cas limites).
+  - Décidé par : reviewer
+- **d10** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

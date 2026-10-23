@@ -2,7 +2,7 @@
 id: sty-020
 type: story
 title: "Un message envoyé au super agent reçoit une réponse d'un Copilot CLI lancé dans un conteneur de session"
-status: draft
+status: ready
 template_version: 3
 requirements: [req-029, req-056]
 depends_on: [sty-017, sty-018]
@@ -111,3 +111,6 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d10** · 2026-10-23 · [déclaré] Le critère sty-020#c5 est reformulé : son titre et sa dernière ligne ne portent plus que le worktree et le journal, où le jeton n'apparaît pas une fois que le CLI répond ; la part que seul le moteur de conteneurs laisse lire (environnement, étiquettes, montage du dossier de gh) n'est plus dans ce critère et reste à scinder dans le vault.
   - Raison : Le jugement d'essai a rendu sty-020#c5 to-clarify : la déclaration ajoutée dans coverage/white-box.md n'est pas valable, elle ne parle pas du worktree que la pile montre et s'appuie sur le test d'un autre critère pour la réponse du CLI ; il faut retirer la déclaration, remettre sous la règle du critère le scénario qui montre la réponse du CLI à un message et l'absence du jeton dans le worktree et le journal, et scinder dans le vault la partie que seul le moteur de conteneurs laisse lire.
   - Décidé par : analyst
+- **d11** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
