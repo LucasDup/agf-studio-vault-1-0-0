@@ -38,11 +38,11 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Étant donné** une conversation ouverte
    **Quand** le super agent répond
    **Alors** les fragments de la réponse apparaissent dans la conversation avant la fin de la réponse
-5. **Le jeton Copilot n'est lisible ni dans la configuration du conteneur, ni dans ses montages, ni dans le worktree** (`sty-020#c5`)
+5. **Le jeton Copilot n'est lisible ni dans le worktree, ni dans le journal** (`sty-020#c5`)
    **Étant donné** une session ouverte à connexion éteinte, avec le jeton Copilot dans la variable `COPILOT_GITHUB_TOKEN` du back end
    **Quand** le conteneur de session se lance et que le CLI répond à un message
    **Alors** le CLI du conteneur s'authentifie auprès de Copilot
-   **Et** le jeton n'apparaît ni dans l'environnement ni dans les étiquettes de la configuration du conteneur (`docker inspect`), ni dans un montage du dossier de `gh`, ni dans le worktree
+   **Et** le jeton n'apparaît ni dans le worktree ni dans le journal
 6. **Le CLI en conteneur est piloté à distance par le SDK** (`sty-020#c6`)
    **Étant donné** un Copilot CLI lancé en serveur dans un conteneur de session
    **Quand** le back end le pilote par setCliUrl
@@ -108,3 +108,6 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d9** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 (sixième passe), après sty-020#d8 : sty-020#c5 garde la part observable (le CLI s'authentifie, le jeton absent de l'environnement et des étiquettes du conteneur, du montage du dossier de gh et du worktree) et sty-020#c9 porte le passage par l'entrée standard et l'export limité au processus du CLI (ftr-002#d18, adr-064, adr-065). Restent : la story porte neuf critères, et sty-020#c8 exerce l'écriture d'un artefact par un skill, livrée par sty-022 qui dépend d'elle (moyen) ; sty-020#c5 ne lit pas les arguments de la commande du conteneur, laissés à sty-020#c9, et adr-053 est encore cité à côté d'adr-065 (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d10** · 2026-10-23 · [déclaré] Le critère sty-020#c5 est reformulé : son titre et sa dernière ligne ne portent plus que le worktree et le journal, où le jeton n'apparaît pas une fois que le CLI répond ; la part que seul le moteur de conteneurs laisse lire (environnement, étiquettes, montage du dossier de gh) n'est plus dans ce critère et reste à scinder dans le vault.
+  - Raison : Le jugement d'essai a rendu sty-020#c5 to-clarify : la déclaration ajoutée dans coverage/white-box.md n'est pas valable, elle ne parle pas du worktree que la pile montre et s'appuie sur le test d'un autre critère pour la réponse du CLI ; il faut retirer la déclaration, remettre sous la règle du critère le scénario qui montre la réponse du CLI à un message et l'absence du jeton dans le worktree et le journal, et scinder dans le vault la partie que seul le moteur de conteneurs laisse lire.
+  - Décidé par : analyst
