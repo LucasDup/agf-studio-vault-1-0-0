@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -76,13 +76,13 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 - **d6** · 2026-10-23 · Le blocage de sty-061#q3 (« the triage changed the frozen part of agf-studio-acceptance » : sty-058.feature, sty-059.feature et sty-061.feature, « commit none ») venait du contrôle de la partie gelée, qui comparait le triage à l'étiquette d'acceptation de la feature : les commits d'autres features sur main comptaient contre la story. La fabrique est corrigée : agf-orchestrator G-092, fusionné dans `0aca589` (`fix(build): compare a triage with the story's base, not the accepted tag`), déjà sur le worker en cours d'exécution. Le contrôle compare désormais le triage à la base de la story. Les citations des critères de sty-061 ont aussi été rendues lisibles par `links.py` (commit du vault `c5f2744`). Le front et les scénarios ne changent pas pour cela ; la relance reprend le build de sty-061.
   - Raison : Le blocage venait d'un défaut du contrôle de la fabrique, corrigé par G-092 ; il n'y a rien à annuler dans les scénarios.
   - Décidé par : coordinateur
+- **d8** · 2026-10-23 · Le conflit de fusion de `main` dans sty-061 est résolu à la main : agf-studio-front, branche `sty-061`, commit `cf5652e` « Merge main into sty-061 » (trailers `AGF-Story: sty-061` et `AGF-Feature: ftr-006`). Le seul conflit était le tableau `imports` de `src/app/artifacts/artifact-page.component.ts` ; il garde les deux côtés, soit `ArtifactLocalGraphComponent` de sty-061 et `LoadingSkeletonComponent`, `StateMessageComponent` de la refonte de ftr-010. Le gabarit fusionné garde le squelette de chargement, les messages d'état, la grille `layout` et tous les identifiants de test de ftr-010, avec le graphe local de sty-061 au-dessus des liens dans un conteneur `side`, dont les règles de colonne collante passent de `app-artifact-links` à `.side`. `ci/build` et `ci/unit` passent (131 sur 131), et les 5 scénarios `@sty-066` passent sur le front fusionné. Il reste, en acceptation réelle, 7 scénarios de sty-061 en échec, avant et après la fusion : le graphe montre 2 points au lieu de 3 (`[points du graphe local, trouvés : 2]` ; le message « un point du graphe local pour « Export » » du rapport 47, dont l'identifiant de fixture est 903 : le voisin entrant « Export » manque), et, après la fusion seulement, « le graphe en échec de lecture → le corps reste affiché » échoue sur `[corps de la page affiché]`. Ce sont des travaux propres à la story, pour le builder. Les pistes du rapport 47 (point d'accès du graphe du back end, fixture, code du graphe du front) sont des pistes, pas des constats : aucune n'est vérifiée.
+  - Raison : Le conflit est résolu et la fusion est faite ; les échecs d'acceptation restants sont le travail de la story elle-même, à reprendre par le builder. Remplace d7, qui citait par erreur un identifiant de fixture comme un artefact.
+  - Remplace : sty-061#d7
+  - Décidé par : coordinateur
+_1 décision remplacée, voir l'historique._
 
 ## Questions ouvertes
-
-- **q4** · 2026-10-23 · open · agf-studio-front: merging main into sty-061 conflicts in src/app/artifacts/artifact-page.component.ts
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
