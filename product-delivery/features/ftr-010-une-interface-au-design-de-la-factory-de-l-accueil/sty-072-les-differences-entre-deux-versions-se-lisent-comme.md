@@ -2,7 +2,7 @@
 id: sty-072
 type: story
 title: "Les différences entre deux versions se lisent comme du texte rendu, sous une phrase qui date les changements"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-075]
 depends_on: [sty-065, sty-066, sty-067]
@@ -51,13 +51,11 @@ _2 décisions remplacées, voir l'historique._
 - **d6** · 2026-10-23 · L'étape devops de sty-072 a échoué pour une raison d'infrastructure, pas à cause de la story ni de son code : le disque de l'hôte était plein (290 Mio libres, les dossiers d'exécution de la fabrique avaient atteint 58 Gio), si bien que le système de fichiers de Docker est passé en lecture seule (`docker network create` : `write /var/lib/docker/network/files/local-kv.db: read-only file system`, d'où `EgressProxyUnavailable`). Le coordinateur a libéré le disque avec l'accord du mainteneur (42 Gio libres), redémarré Docker Desktop et vérifié qu'un réseau Docker se crée de nouveau. La fabrique cessera de garder les dépendances du CI dans ses dossiers d'exécution (agf-orchestrator G-097). Rien ne change dans la story, son code ni ses critères ; la relance reprend le build de sty-072.
   - Raison : Le blocage vient d'un disque plein sur l'hôte, réparé ; aucun défaut de la story, de son code ou des scénarios.
   - Décidé par : coordinateur
+- **d7** · 2026-10-23 · Le blocage de l'étape devops de sty-072 (« EgressProxyUnavailable : docker network create a échoué : network with name agf-ci-ci-2 already exists ») vient d'un réseau Docker laissé par l'exécution qui s'est arrêtée quand le disque était plein (sty-072#d6). Le nom du réseau du CI est construit à partir du nom de l'étape (`ci-2`), donc il n'est pas unique d'une exécution à l'autre, et `ci/build` n'a jamais démarré. Le réseau n'existe plus : `docker network ls` ne liste aucun réseau `agf-`. La fabrique nommera le réseau par exécution (agf-orchestrator G-098). Rien n'est en cause dans la story ni dans son code ; l'audit du contrat `ci/*` et des fichiers `.agf/` par l'étape devops n'a trouvé aucun écart, et ce qu'elle n'a pas pu vérifier (shellcheck, exécution des scripts, construction des images) revient à l'étape CI de la relance, qui reprend le build de sty-072.
+  - Raison : Le blocage vient d'un réseau Docker résiduel d'une exécution interrompue, supprimé ; aucun défaut de la story, de son code ou des scénarios.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q3** · 2026-10-23 · open · the devops step reported blocked: L'échec de l'étape build n'est pas un défaut du dépôt agf-studio-front, c'est une panne de l'orchestrateur. Le log dit « EgressProxyUnavailable : docker network create a échoué : network with name agf-ci-ci-2 already exists ». Le réseau Docker `agf-ci-ci-2` d'un run précédent n'a pas été nettoyé, et le script `ci/build` n'a jamais démarré. Je n'ai rien modifié dans le dépôt. J'ai audité les fichiers du contrat D17 et ils sont conformes. Je n'ai pas pu exécuter `ci/*` ni construire les images : il n'y a pas de Docker ici et le proxy refuse l'installation de shellcheck. | Cause de l'échec : le réseau Docker `agf-ci-ci-2` existe déjà sur l'hôte. Il faut le supprimer (`docker network rm agf-ci-ci-2`) ou rendre la création idempotente côté orchestrateur, puis relancer l'étape. Devops n'a pas Docker et ne peut pas le faire. | Fichiers du contrat présents et audités, sans écart à corriger : `ci/build`, `ci/unit` et `ci/accessibility` (100755, garde `AGF_REPORTS_DIR` avec sortie 2, distinction 1/2, rapports JUnit sous `$AGF_REPORTS_DIR/junit`). `ci/accessibility` lance un vrai contrôle axe avec puppeteer-core sur `dist/`. Vérifié par `bash -n` seulement. | `.agf/runner.Dockerfile` : un seul `FROM ${AGF_BASE_IMAGE}` après `ARG AGF_BASE_IMAGE`. Node 22.20.0 vient de nodejs.org avec contrôle de la somme SHA256, Chromium est installé et `CHROME_BIN` exporté, le Dockerfile repasse à `USER agf` et ne contient aucun cache ni secret. Il n'y a pas de JDK ni de Maven, ce qui est normal pour un front. | `.agf/app.Dockerfile` : nginx:1.27-alpine (image Docker Hub), copie de `dist/` et du gabarit `nginx-default.conf.template` vers le back `agf-studio-back`. Aucune correction nécessaire. | `package.json` : pas de `@axe-core/cli` ni de chromedriver (`axe-core` et `puppeteer-core` seulement). `.gitignore` liste `node_modules/` et `.npm/`. Aucun paquet `@bpifrance/*`, donc pas de `.npmrc` Artifactory. | Aucun `.gitlab-ci.yml`, workflow GitHub ni Jenkinsfile dans le dépôt, et aucun script hérité à supprimer. `origin` est sur github.com. Pas de `ci/contract` : un front ne fournit pas de contrat. | Non vérifié : `shellcheck` (installation refusée par le proxy, 403), exécution des scripts, build des images et `hadolint`. Ils restent à valider par l'étape CI une fois le réseau Docker libéré.
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
