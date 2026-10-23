@@ -2,7 +2,7 @@
 id: req-072
 type: requirement
 title: Montrer l'aperçu de l'espace en chiffres, avec le statut choisi par sa pastille
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -75,3 +75,12 @@ Et aucune tuile, aucun compte et aucun groupe ne sont affichés
 
 - Les groupes « en cours », « prévu » et « en vigueur », leur compte et la liste d'un statut : `req-030`.
 - La liste elle-même, groupée par type : `req-073`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-e65a5301) : Réussi : 0 blocker, 0 major, 2 minors (tuiles en trois colonnes fixes sans repli à 320 px ; le nom de groupe « Lister les artefacts d'un statut » a disparu avec l'ancienne rangée de boutons). Les captures de l'aperçu montrent ce que demandent req-072#ac1 à ac5 et req-070#ac1 : trois tuiles pleine largeur, des pastilles suivies de leur compte en mono, un contour ink d'un pixel sur la pastille pressée et aucune seconde rangée de boutons.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
