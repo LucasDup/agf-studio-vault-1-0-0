@@ -2,7 +2,7 @@
 id: sty-067
 type: story
 title: "Un statut a la même pastille, avec son mot et sa marque, dans tous les écrans"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-070]
 depends_on: [sty-065]
@@ -45,4 +45,10 @@ _3 décisions remplacées, voir l'historique._
 - **d6** · 2026-10-23 · Verdict global : bon. Troisième revue de spécification, story inchangée depuis sty-067#d4 : req-070#ac2 et req-070#ac3 cités, décidables et vérifiables à sa fin. Constat moyen toujours ouvert, accepté avec risque par ftr-010#d10 : le statut absent ou illisible, reporté par ftr-010#d3, n'a aucune vérification. Constat faible : la description promet la pastille dans la liste, les liens et la comparaison, vérifiée par req-070#ac1 de sty-069.
   - Raison : Aucun constat élevé ni critique ; une lacune de cas moyenne.
   - Remplace : sty-067#d4
+  - Décidé par : reviewer
+- **d7** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-b98c83d8) : Validé : aucun retour. La liste reprend le composant unique app-status-badge, dont les règles suivent les familles de pastilles de design#cp1 (req-070#ac2 et #ac3 couverts par le nouveau test), et les cinq captures draft, done, blocked, retired et accepted sont conformes au design.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d8** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
