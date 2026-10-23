@@ -59,3 +59,6 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 - **d7** · 2026-10-21 · La page d'un artefact (sc-004) est livrée par ftr-003 avant le panneau (sty-010 est done) ; le panneau de conversation se construit sur cette page [déclaré] (product owner d'agf-studio, 2026-10-21)
   - Raison : Répond à sty-027#q1.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d8** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 (ftr-002#d23) : la story tient, ses critères se vérifient sans le code et suivent le contrat conversations ; il ne reste que des références périmées, constat faible.
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer

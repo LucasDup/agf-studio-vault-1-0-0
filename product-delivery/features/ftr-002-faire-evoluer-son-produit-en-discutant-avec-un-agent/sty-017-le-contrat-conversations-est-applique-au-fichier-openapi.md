@@ -60,3 +60,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
   - Remplace : sty-017#d6
   - Décidé par : analyst
 _1 décision remplacée, voir l'historique._
+
+- **d8** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 (ftr-002#d23) : la story tient, ses critères se vérifient sans le code et suivent le contrat conversations ; il ne reste que des références périmées, constat faible.
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer

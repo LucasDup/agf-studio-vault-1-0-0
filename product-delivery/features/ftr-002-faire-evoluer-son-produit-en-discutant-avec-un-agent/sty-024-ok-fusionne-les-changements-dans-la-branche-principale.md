@@ -75,3 +75,6 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
 - **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d7** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d23) : aucun critère ne contrôle le diff contre le jeton de la session et les motifs de secrets d'adr-051 avant chaque commit, ni ne refuse un diff qui en contient un en le disant dans la conversation, exigé par ftr-002#d18 (critique) ; sty-024#c2 « aucun push » ne dit pas que, avec un jeton du vault, « OK » relit la branche distante et pousse (ftr-002#d21, req-059#ac12) (moyen) ; adr-053 et ftr-002#q1 sont des références périmées (faible).
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer

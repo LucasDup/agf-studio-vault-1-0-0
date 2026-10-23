@@ -59,3 +59,6 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 - **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d5** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d23) : la story ne cite pas req-053#ac4 (abandon explicite), critère de son propre requirement, et aucune story ne livre l'abandon explicite ni le passage à abandonnee après inactivité, alors que req-053#ac2, req-053#ac3 et sty-028#c2 partent d'une conversation abandonnée (critique) ; jrn-013#q1 et ftr-002#q3 sont des références périmées (faible).
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23 ; transition.py rend req-053#ac4 sans story.
+  - Décidé par : reviewer

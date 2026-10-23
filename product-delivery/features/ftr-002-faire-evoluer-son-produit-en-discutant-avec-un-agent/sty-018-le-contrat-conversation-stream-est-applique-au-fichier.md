@@ -58,3 +58,6 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 - **d6** · 2026-10-21 · [déclaré] Le critère sty-018#c1 est reformulé : il omettait les événements voice, state et merge du flux et la cause typée de l'événement error (ftr-002#q9, ftr-002#d6).
   - Raison : ftr-002#q9 : le contrat conversations a gagné les événements state et merge et la cause typée d'une erreur ; le critère cite maintenant tous les événements du flux, sans changer ce qu'il prouve (le fichier OpenAPI décrit la route en flux et ses événements).
   - Décidé par : analyst
+- **d7** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 (ftr-002#d23) : la story tient, ses critères se vérifient sans le code et suivent le contrat conversations ; il ne reste que des références périmées, constat faible.
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer

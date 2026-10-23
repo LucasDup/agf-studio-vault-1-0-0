@@ -59,3 +59,6 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d5** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d23) : la story ne cite pas req-050#ac4, critère de son propre requirement, et sty-025#c1 fait résoudre le conflit par l'agent sans dire que la fusion s'arrête avec conflict-resolved et attend un nouveau « OK » (ftr-002#d10) : un contenu non relu pourrait être fusionné (critique) ; ftr-002#q1, répondue par ftr-002#d10, est encore citée (faible).
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23 ; transition.py rend req-050#ac4 sans story.
+  - Décidé par : reviewer

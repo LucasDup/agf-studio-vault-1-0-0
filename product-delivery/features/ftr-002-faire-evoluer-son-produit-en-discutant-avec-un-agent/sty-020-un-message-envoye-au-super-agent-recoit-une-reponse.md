@@ -70,3 +70,6 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d4** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
   - Raison : Revue de spécification de ftr-002 (ftr-002#d6) : ligne de gate confirmée par le rôle reviewer.
   - Décidé par : reviewer
+- **d5** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d23) : aucun critère ne fait passer le jeton Copilot, lu dans COPILOT_GITHUB_TOKEN, au conteneur de session par son entrée standard, exigé avant la construction par ftr-002#d18 (critique) ; les conséquences de ftr-002#d17 manquent : setCliUrl vers un CLI serveur en conteneur, règle headless en instruction de session, contrôle du fichier écrit et de check.py (élevé) ; le partage des points de req-056 avec sty-022 ne suit pas la numérotation de ftr-002#d17 (moyen) ; adr-053 est cité au lieu d'adr-065 (faible).
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer
