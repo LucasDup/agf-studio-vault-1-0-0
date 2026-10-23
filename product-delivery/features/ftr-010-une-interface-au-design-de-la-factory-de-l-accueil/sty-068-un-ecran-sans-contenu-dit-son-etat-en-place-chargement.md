@@ -2,7 +2,7 @@
 id: sty-068
 type: story
 title: "Un écran sans contenu dit son état en place : chargement, artefact introuvable, adresse inconnue, lecture en échec"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-071]
 depends_on: [sty-065, sty-066]
@@ -45,4 +45,10 @@ _2 décisions remplacées, voir l'historique._
 - **d4** · 2026-10-23 · Verdict global : excellent. Troisième revue de spécification, story inchangée : critères req-071#ac1 à ac6 cités et décidables, dépendances à sty-065 et sty-066 justes. Constat faible : le squelette de req-071#ac1 suit les dimensions des tuiles et des lignes d'avant sty-069 et sty-070, qui devront le reprendre.
   - Raison : Aucun constat élevé ni moyen.
   - Remplace : sty-068#d2
+  - Décidé par : reviewer
+- **d5** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-deb0d8c3) : Passé : aucun blocker ni major, 2 minors (le titre du message d'état change d'un cas à l'autre alors que req-071#ac5 ne laisse varier que la phrase et la sortie ; la constante de délai de 10 s est dupliquée dans deux services). Les sept captures sont conformes à cp8 et cp29, et le diff n'introduit aucun problème de sécurité.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d6** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
