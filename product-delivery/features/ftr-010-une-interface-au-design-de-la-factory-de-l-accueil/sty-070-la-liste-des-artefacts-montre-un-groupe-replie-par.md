@@ -37,12 +37,12 @@ Le product owner lit la liste d'un espace en groupes repliés par type, ouvre ce
 
 ## Décisions
 
-- **d2** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification, story inchangée : critères req-073#ac1 à ac5 cités et décidables, dépendance à sty-069 justifiée par req-073#ac5. Constat moyen toujours ouvert : les groupes repliés font échouer les scénarios d'acceptation existants de req-015#ac1, ac2, ac4, req-016#ac1 et req-030#ac2, et désormais celui de req-070#ac1 écrit par sty-069, tant qu'ils n'ouvrent pas le groupe (ftr-010#d1) ; la story ne dit pas qui met ces scénarios à jour.
-  - Raison : Aucun constat élevé ; un risque de régression des tests existants sans responsable.
-  - Remplace : sty-070#d1
-  - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d3** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-010 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d4** · 2026-10-23 · Verdict global : bon. Troisième revue de spécification, story inchangée : critères req-073#ac1 à ac5 cités et décidables, dépendance à sty-069 justifiée par req-073#ac5. Constat moyen toujours ouvert : les groupes repliés font échouer les scénarios existants de req-015#ac1, ac2, ac4, req-016#ac1, req-030#ac2 et celui de req-070#ac1 tant qu'ils n'ouvrent pas le groupe ; ftr-010#d10 les confie au testeur, mais les limites de la story ne nomment pas req-070#ac1.
+  - Raison : Aucun constat élevé ; un risque de régression des tests existants, avec un responsable désormais nommé par ftr-010#d10.
+  - Remplace : sty-070#d2
+  - Décidé par : reviewer

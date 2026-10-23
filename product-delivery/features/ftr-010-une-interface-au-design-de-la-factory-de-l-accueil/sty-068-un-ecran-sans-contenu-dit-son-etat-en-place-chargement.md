@@ -37,12 +37,12 @@ Le product owner ne voit jamais une page blanche : un chargement montre des bloc
 
 ## Décisions
 
-- **d2** · 2026-10-22 · Verdict global : excellent. Seconde revue de spécification, story inchangée : critères req-071#ac1 à ac6 cités et décidables, dépendances à sty-065 et sty-066 justes. Constat faible : le squelette de req-071#ac1 suit les dimensions des tuiles et des lignes d'avant sty-069 et sty-070, qui devront le reprendre.
-  - Raison : Aucun constat élevé ni moyen.
-  - Remplace : sty-068#d1
-  - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d3** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-010 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d4** · 2026-10-23 · Verdict global : excellent. Troisième revue de spécification, story inchangée : critères req-071#ac1 à ac6 cités et décidables, dépendances à sty-065 et sty-066 justes. Constat faible : le squelette de req-071#ac1 suit les dimensions des tuiles et des lignes d'avant sty-069 et sty-070, qui devront le reprendre.
+  - Raison : Aucun constat élevé ni moyen.
+  - Remplace : sty-068#d2
+  - Décidé par : reviewer

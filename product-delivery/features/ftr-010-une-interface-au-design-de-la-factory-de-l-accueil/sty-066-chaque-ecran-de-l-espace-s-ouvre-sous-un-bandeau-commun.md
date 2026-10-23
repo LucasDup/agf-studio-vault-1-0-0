@@ -35,12 +35,12 @@ Le product owner voit, sur chaque écran construit de l'espace, le même bandeau
 
 ## Décisions
 
-- **d2** · 2026-10-22 · Verdict global : excellent. Seconde revue de spécification, story inchangée : critères req-069#ac1 à ac4 cités et décidables, dépendance à sty-065 juste, une tranche ; aucun constat.
-  - Raison : Toutes les dimensions tiennent, aucun constat.
-  - Remplace : sty-066#d1
-  - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d3** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-010 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d4** · 2026-10-23 · Verdict global : excellent. Troisième revue de spécification, story inchangée : critères req-069#ac1 à ac4 cités et décidables, dépendance à sty-065 juste, une tranche ; aucun constat.
+  - Raison : Toutes les dimensions tiennent, aucun constat.
+  - Remplace : sty-066#d2
+  - Décidé par : reviewer

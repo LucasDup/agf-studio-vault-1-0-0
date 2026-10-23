@@ -37,11 +37,7 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
 
 ## Décisions
 
-- **d2** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification, story inchangée : critères req-068#ac1 à ac5 cités et décidables, une tranche. Constat moyen toujours ouvert : l'état du front n'a pas été lu (sty-065#q1, clone absent), la référence agf-studio-front:src/app repose sur l'audit src-009.
-  - Raison : Aucun constat élevé ni critique ; une réserve moyenne portée par la question ouverte.
-  - Remplace : sty-065#d1
-  - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d3** · 2026-10-23 · [hypothèse] L'état du front agf-studio-front (feuille de style globale, polices, structure des écrans) est celui que décrit l'audit src-009 ; le clone n'a pas été lu. Le builder le vérifie avant de commencer et, s'il diffère, le dit dans une question de la story.
   - Raison : Le clone de agf-studio-front est absent du poste, et le découpage de ftr-010 repose sur l'audit src-009. L'hypothèse est gardée comme décision étiquetée plutôt que comme question ouverte (D110). Ce qui la renverserait : un front dont la feuille de style, les polices ou la structure des écrans diffèrent de l'audit.
@@ -49,5 +45,9 @@ _1 décision remplacée, voir l'historique._
 - **d4** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-010 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d5** · 2026-10-23 · Verdict global : excellent. Troisième revue de spécification : critères req-068#ac1 à ac5 cités et décidables, une tranche, socle des autres stories. Constat faible : l'état du front n'est pas lu, gardé en hypothèse que le builder vérifie avant de commencer (sty-065#d3).
+  - Raison : Aucun constat critique, élevé ni moyen ; la réserve de sty-065#d2 est tranchée par l'hypothèse étiquetée.
+  - Remplace : sty-065#d2
+  - Décidé par : reviewer
 
 ## Questions ouvertes

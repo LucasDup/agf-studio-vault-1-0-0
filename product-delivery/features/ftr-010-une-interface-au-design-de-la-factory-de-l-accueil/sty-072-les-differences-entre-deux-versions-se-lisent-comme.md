@@ -36,11 +36,7 @@ Le product owner lit les différences entre deux versions d'un artefact comme le
 
 ## Décisions
 
-- **d2** · 2026-10-22 · Verdict global : bon. Seconde revue de spécification, story inchangée : critères req-075#ac1 à ac5 cités et décidables, dépendances justes. Constats moyens toujours ouverts : la faisabilité du rendu sur les segments au mot reste ouverte (sty-072#q1), sans spike, et son repli serait une évolution de contrat hors de ftr-010 ; le passage ajouté de req-075#ac3 n'est marqué que par la couleur (navy-tint), cas reporté par ftr-010#d3 et repris par aucun critère de story.
-  - Raison : Aucun constat élevé ; un risque technique suivi par une question à l'architecte et une lacune d'accessibilité.
-  - Remplace : sty-072#d1
-  - Décidé par : reviewer
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
 
 - **d3** · 2026-10-23 · [hypothèse] Le front peut rendre req-075#ac2 et req-075#ac3 sur les segments au mot que renvoie le contrat artifact-diff, même quand un segment coupe un « ** » ou une clôture de bloc de code ; le contrat artifact-diff reste inchangé.
   - Raison : Hypothèse retenue par la question sty-072#q1, gardée comme décision étiquetée (D110) : le front reconstruit le texte rendu en recollant les segments avant de le rendre, ce que ftr-010#d2 envisage. Ce qui la renverserait : si les segments au mot ne suffisent pas, le back doit envoyer des limites de bloc, une évolution du contrat artifact-diff que l'Architect écrit alors, hors de ftr-010.
@@ -48,5 +44,9 @@ _1 décision remplacée, voir l'historique._
 - **d4** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-010 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d5** · 2026-10-23 · Verdict global : bon. Troisième revue de spécification : critères req-075#ac1 à ac5 cités et décidables, dépendances justes ; sty-072#q1 est tranchée en hypothèse (sty-072#d3). Constats moyens toujours ouverts : le rendu sur les segments au mot reste une hypothèse sans spike, dont le repli serait une évolution du contrat artifact-diff hors de ftr-010 ; le passage ajouté de req-075#ac3 n'est marqué que par la couleur, cas reporté par ftr-010#d3 et repris par aucun critère (accepté avec risque par ftr-010#d10).
+  - Raison : Aucun constat élevé ; un risque technique porté par une hypothèse étiquetée et une lacune d'accessibilité.
+  - Remplace : sty-072#d2
+  - Décidé par : reviewer
 
 ## Questions ouvertes
