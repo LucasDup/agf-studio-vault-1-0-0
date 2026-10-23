@@ -2,7 +2,7 @@
 id: sty-072
 type: story
 title: "Les différences entre deux versions se lisent comme du texte rendu, sous une phrase qui date les changements"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-075]
 depends_on: [sty-065, sty-066, sty-067]
@@ -48,13 +48,11 @@ _2 décisions remplacées, voir l'historique._
   - Raison : Aucun constat élevé ; un risque technique porté par une hypothèse étiquetée et une lacune d'accessibilité.
   - Remplace : sty-072#d2
   - Décidé par : reviewer
+- **d6** · 2026-10-23 · L'étape devops de sty-072 a échoué pour une raison d'infrastructure, pas à cause de la story ni de son code : le disque de l'hôte était plein (290 Mio libres, les dossiers d'exécution de la fabrique avaient atteint 58 Gio), si bien que le système de fichiers de Docker est passé en lecture seule (`docker network create` : `write /var/lib/docker/network/files/local-kv.db: read-only file system`, d'où `EgressProxyUnavailable`). Le coordinateur a libéré le disque avec l'accord du mainteneur (42 Gio libres), redémarré Docker Desktop et vérifié qu'un réseau Docker se crée de nouveau. La fabrique cessera de garder les dépendances du CI dans ses dossiers d'exécution (agf-orchestrator G-097). Rien ne change dans la story, son code ni ses critères ; la relance reprend le build de sty-072.
+  - Raison : Le blocage vient d'un disque plein sur l'hôte, réparé ; aucun défaut de la story, de son code ou des scénarios.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-23 · open · the devops step failed: EgressProxyUnavailable: the egress proxy could not be set up: docker network create failed (exit code 1): Error response from daemon: failed to update bridge store for object type *bridge.networkConfiguration: write /var/lib/docker/network/files/local-kv.db: read-only file system; exit code -1; container log tail:
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
