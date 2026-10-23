@@ -38,11 +38,11 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Étant donné** une conversation ouverte
    **Quand** le super agent répond
    **Alors** les fragments de la réponse apparaissent dans la conversation avant la fin de la réponse
-5. **Le jeton Copilot passe au conteneur par son entrée standard** (`sty-020#c5`)
+5. **Le jeton Copilot n'est lisible ni dans la configuration du conteneur, ni dans ses montages, ni dans le worktree** (`sty-020#c5`)
    **Étant donné** une session ouverte à connexion éteinte, avec le jeton Copilot dans la variable `COPILOT_GITHUB_TOKEN` du back end
-   **Quand** le conteneur de session se lance
-   **Alors** le jeton est écrit sur l'entrée standard du conteneur, et l'entrypoint ne l'exporte que dans le processus du CLI
-   **Et** le jeton n'apparaît ni dans la configuration du conteneur, ni dans un montage du dossier de `gh`, ni dans le worktree
+   **Quand** le conteneur de session se lance et que le CLI répond à un message
+   **Alors** le CLI du conteneur s'authentifie auprès de Copilot
+   **Et** le jeton n'apparaît ni dans l'environnement ni dans les étiquettes de la configuration du conteneur (`docker inspect`), ni dans un montage du dossier de `gh`, ni dans le worktree
 6. **Le CLI en conteneur est piloté à distance par le SDK** (`sty-020#c6`)
    **Étant donné** un Copilot CLI lancé en serveur dans un conteneur de session
    **Quand** le back end le pilote par setCliUrl
@@ -55,6 +55,11 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Étant donné** un skill qui écrit un artefact dans la session
    **Quand** la réponse du super agent est terminée
    **Alors** le contenu du fichier écrit est lu, et `check.py` lancé sur ce fichier ne rend aucune erreur
+9. **L'entrypoint reçoit le jeton Copilot par l'entrée standard et ne l'exporte que dans le processus du CLI** (`sty-020#c9`)
+   **Étant donné** l'entrypoint du conteneur de session, lancé avec le jeton Copilot écrit sur son entrée standard
+   **Quand** l'entrypoint démarre le CLI
+   **Alors** le jeton est lu depuis l'entrée standard, sans argument ni variable posée avant le lancement
+   **Et** le jeton n'est exporté que dans l'environnement du processus du CLI, pas dans celui de l'entrypoint ni d'un autre processus du conteneur
 
 ## Limites
 
@@ -97,3 +102,6 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d7** · 2026-10-23 · Verdict global : bon — revue de spécification de ftr-002 (ftr-002#d25) : sty-020#c5 fait passer le jeton Copilot par l'entrée standard du conteneur (ftr-002#d18, adr-065) et sty-020#c6 à sty-020#c8 portent les conséquences de ftr-002#d17, constats critique et élevé de ftr-002#d23 corrigés ; le partage des points de req-056 avec sty-022 suit le seuil de req-056. Restent : la story grossit à huit critères, et sty-020#c8 exerce l'écriture d'un artefact par un skill, livrée par sty-022 qui dépend d'elle (moyen) ; adr-053 est encore cité à côté d'adr-065 (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d8** · 2026-10-23 · [déclaré] Le critère sty-020#c5 est scindé : il garde la part observable de l'extérieur (le CLI du conteneur s'authentifie, et le jeton n'apparaît ni dans l'environnement et les étiquettes de la configuration du conteneur, ni dans un montage du dossier de `gh`, ni dans le worktree), et le nouveau critère sty-020#c9 porte le mécanisme (le jeton arrive par l'entrée standard de l'entrypoint, qui ne l'exporte que dans le processus du CLI), prouvé au niveau du code de l'entrypoint et non par un essai d'acceptation. Sources inchangées : ftr-002#d18, adr-064, adr-065, sty-020#d6.
+  - Raison : Le jugement d'essai a rendu sty-020#c5 to-clarify : « seule l'absence du jeton dans le worktree et le journal est démontrée ; le passage du jeton par l'entrée standard, son export limité au processus du CLI et son absence de la configuration du conteneur et du montage du dossier de gh ne se lisent que par le moteur de conteneurs ; faire trancher s'il faut scinder le critère (part observable testée, part moteur déclarée en boîte blanche) ou fournir un moyen d'observation, en conservant le scénario actuel ». La méthode n'a pas de marque de boîte blanche à poser dans une story : le jugement d'essai la déduit du critère, qui doit seulement porter un comportement à la fois.
+  - Décidé par : analyst
