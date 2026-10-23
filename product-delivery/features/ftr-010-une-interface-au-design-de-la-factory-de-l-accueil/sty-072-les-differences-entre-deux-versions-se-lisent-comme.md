@@ -70,3 +70,4 @@ _2 décisions remplacées, voir l'historique._
 
 - 2026-10-23 · sandbox-product-20261023t073215z-ftr-010-build-sty-072/build-3 · agf-studio-front@00ac9e95be00d212ee2613a2524d126209baf5b7 · build error, unit skipped, contract skipped, accessibility skipped, acceptance skipped
 - 2026-10-23 · sandbox-product-20261023t092721z-ftr-010-build-sty-072/build-10 · agf-studio-acceptance@23097651437ef042d7653f6fdecea6a3d1cf2a29, agf-studio-front@c4b1bcca7b245a984ab46b3d2bf8a0e03d23988c · build passed, unit passed, contract skipped, accessibility passed, acceptance failed
+- 2026-10-23 · sandbox-product-20261023t104212z-ftr-010-build-sty-072/build-8 · agf-studio-acceptance@b04d2eb50644301da4b64d0105bd69ee0b8091ad, agf-studio-front@eacb516c3cf29efc06a11529bb0d4bac4dc8c869 · build passed, unit passed, contract skipped, accessibility passed, acceptance passed
