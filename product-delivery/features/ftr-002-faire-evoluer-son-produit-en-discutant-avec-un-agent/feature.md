@@ -152,3 +152,7 @@ _3 décisions remplacées, voir l'historique._
   - Posée par : exécution headless
   - Responsable : product
   - Bloquante : non
+- **q13** · 2026-10-23 · open · l'étape business-analyst est bloquée : sty-020#c5 n'est pas reformulé : le jugement d'essai demande soit de scinder le critère (ce qui crée un critère et change le jeu de critères de la story), soit de fournir un moyen d'observation (une décision de test qui n'est pas dans le vault). Une reformulation des seuls mots ne lève pas le motif sans changer ce que le critère prouve ; rien n'est écrit.
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : non
