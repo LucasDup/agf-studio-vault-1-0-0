@@ -65,3 +65,6 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - **d6** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d25), story inchangée depuis sty-025#d5 : req-050#ac4, critère de son propre requirement, n'est pas cité, et sty-025#c1 fait résoudre le conflit par l'agent sans dire que la fusion s'arrête avec conflict-resolved et attend un nouveau « OK » sur le contenu résolu (ftr-002#d10) (élevé) ; ftr-002#q1, répondue par ftr-002#d10, est encore citée (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d7** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002, story inchangée depuis sty-025#d6 : req-050#ac4, critère de son propre requirement, n'est pas cité, et sty-025#c1 fait résoudre le conflit par l'agent sans dire que la fusion s'arrête avec conflict-resolved et attend un nouveau « OK » sur le contenu résolu (ftr-002#d10) (élevé) ; ftr-002#q1, répondue par ftr-002#d10, est encore citée (faible).
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer
