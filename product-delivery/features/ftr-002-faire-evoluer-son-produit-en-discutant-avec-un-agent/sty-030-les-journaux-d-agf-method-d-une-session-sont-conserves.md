@@ -31,7 +31,7 @@ Les responsables de la méthode retrouvent les journaux qu'agf-method a écrits 
 ## Références
 
 - adr-054 — les journaux sont copiés tels quels dans MongoDB
-- adr-046 — le conteneur est détruit à la fin de la conversation
+- adr-067 — le conteneur est détruit à la fin de la conversation
 - ftr-002#q3 — ce qu'est la fin d'une conversation
 
 ## Décisions

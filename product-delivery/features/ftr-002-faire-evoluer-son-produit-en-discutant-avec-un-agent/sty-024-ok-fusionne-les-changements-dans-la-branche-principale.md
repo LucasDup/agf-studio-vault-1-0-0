@@ -55,7 +55,7 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
 
 - adr-048 — seul le back end fait les commits et fusionne
 - adr-049 — la branche principale est ramenée avant chaque fusion
-- adr-053 — fusion dans le clone du poste, sans push
+- adr-072 — sans aucun credential qui ouvre le remote du vault, fusion dans le clone du poste, sans push
 - contrat conversation-review (`conversations.yaml`) — route de « OK »
 - `sc-014`
 - ftr-002#q2 — preuve de l'identité avec un participant invité

@@ -39,7 +39,7 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 ## Références
 
 - adr-048 — une branche abandonnée vit jusqu'à la fin de sa rétention
-- adr-046 — le conteneur est détruit à la fin de la conversation
+- adr-067 — le conteneur est détruit à la fin de la conversation
 - contrat conversations (`conversations.yaml`) — liste et état d'une conversation
 - `sc-016`
 - jrn-013#q1 — durée de rétention non fixée

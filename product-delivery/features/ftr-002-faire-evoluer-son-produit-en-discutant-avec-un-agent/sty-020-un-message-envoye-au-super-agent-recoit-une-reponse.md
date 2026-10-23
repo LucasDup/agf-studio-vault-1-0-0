@@ -67,11 +67,10 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 
 ## Références
 
-- adr-046 — un conteneur par session d'agent
+- adr-067 — un conteneur par session d'agent
 - adr-055 — la réponse arrive en flux
 - adr-056 — la session démarre sur le super agent
-- adr-053 — le profil local, sans connexion
-- adr-065 — le profil local : le jeton Copilot passe par l'entrée standard du conteneur, le diff est contrôlé contre les secrets
+- adr-072 — le profil local, connexion éteinte : le jeton Copilot passe par l'entrée standard du conteneur, le diff est contrôlé contre les secrets
 - contrat conversations (`conversations.yaml`) — création d'une conversation et envoi d'un message
 - contrat conversation-stream (`conversations.yaml`) — flux des événements
 - `sc-010`

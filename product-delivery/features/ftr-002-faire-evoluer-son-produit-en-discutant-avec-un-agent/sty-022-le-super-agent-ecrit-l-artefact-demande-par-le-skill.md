@@ -42,9 +42,9 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 
 ## Références
 
-- adr-042 — le code d'agf-studio n'écrit jamais un artefact
+- adr-073 — le code d'agf-studio n'écrit jamais un artefact
 - adr-048 — le back end fait les commits
-- adr-053 — l'identité des commits en profil local
+- adr-072 — l'identité des commits en profil local
 - adr-056 — le super agent prend la voix des autres agents
 - spk-001 — la politique d'approbation des outils retenue
 - ftr-002#q4 — politique d'approbation automatique des outils

@@ -34,7 +34,7 @@ Quand le harnais ne peut pas ouvrir une session, l'utilisateur lit la cause dans
 
 ## Références
 
-- adr-046 — un conteneur par session d'agent
+- adr-067 — un conteneur par session d'agent
 - `sc-010`
 - `sc-001#st4` — lecture en échec, hors cas décrits (formulation non décrite par les sources)
 
