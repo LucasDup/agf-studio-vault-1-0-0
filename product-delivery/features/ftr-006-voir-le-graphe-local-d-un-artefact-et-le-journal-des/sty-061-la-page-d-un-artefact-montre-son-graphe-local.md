@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -70,13 +70,11 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 - **d4** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+- **d5** · 2026-10-23 · Le trait du graphe local a maintenant un identifiant de test, `artifact-local-graph-edge`, défini sur sc-005 (sc-005#d1) : un par trait, avec `data-source` (ID de l'artefact qui cite) et `data-target` (ID de l'artefact cité) pour le sens. Le tester peut asserter les traits de req-022#ac1. Le build reprend : le front pose cet identifiant et ces deux attributs sur chaque trait du graphe local.
+  - Raison : sty-061#q2 bloquait la story faute d'identifiant de test pour les traits (étape tester partielle). Les autres points de la question (scénarios sty-058, sty-059 et sty-061 corrigés, TC-sty-061-07 et TC-sty-061-10 attendus rouges tant que le front n'affiche pas le message « pas encore disponible ») sont des suites pour le builder. Décision prise par le coordinateur par délégation du product owner.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-23 · open · return 1 to design ended blocked: l'étape tester est partielle : J'ai corrigé les scénarios de sty-058, sty-059 et sty-061, et `ci/dry-run` passe (271 scénarios, steps définis). Les traits du graphe (req-022#ac1) restent sans assertion à l'écran, faute de test ID de trait dans le catalogue. | sty-058 TC-sty-058-01 et sty-059 TC-sty-059-01 : j'ai ajouté le step « le document servi est un contrat OpenAPI valide ». Il passe le document servi au validateur swagger-parser-v3 (2.1.31, test scope, ajouté à pom.xml) et exige zéro erreur. J'ai aussi remplacé la simple présence des chemins existants par leurs paramètres et leurs réponses (200/400/404/422, schéma Problem, paramètres from/to du diff), recopiés des features des stories qui les livrent (ftr-003 sty-004 à sty-007). | sty-061 TC-sty-061-10 (nouveau, @sty-061-c3) : le voisin écran est couvert. La fixture existante suffisait (`screen` est déjà un type connu, `sc-901` est donné en ID explicite). La page du parcours jrn-901 est ouverte et l'écran sc-901 le cite par son champ `journeys`, la méthode stockant le lien côté écran. Choisir ce point laisse la page affichée, avec le message « pas encore disponible » et sans erreur. La question du champ « screens » (ftr-006#q1) est écartée par ce choix. TC-sty-061-07 (voisin capability) est inchangé, sauf l'ancienne mention À CONFIRMER sur l'écran, que j'ai retirée. | TC-sty-061-07 et TC-sty-061-10 sont attendus rouges tant que le front ouvre la page de la capability au lieu d'afficher le message. C'est un défaut du code à renvoyer au builder. | EXPÉRIENCE (à trancher par la conception ou l'expérience, pas devops) : req-022#ac1 reste partielle à l'écran. Le trait du graphe local n'a pas de test ID dans testids.json (sc-005). Il faut un test ID, par exemple `artifact-local-graph-edge`, porteur du sens (source et cible), pour asserter « de l'artefact vers celui qu'il cite » et « du voisin citant vers l'artefact ». Faute de locator légitime, je n'ai écrit aucune assertion sur les traits. Le sens du lien reste prouvé par les listes de liens sortants et entrants (TC-sty-061-08 et 09). Les traits sont exercés côté API par sty-060. Dès que le test ID existe, j'ajoute les deux assertions dans sty-061.feature. | Les scénarios @ecran de sty-061 reconnaissent un point du graphe par son texte et le message « pas encore disponible » par son texte. Aucun test ID ne les désigne (À CONFIRMER, noté dans le .feature).
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
