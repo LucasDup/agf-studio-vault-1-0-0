@@ -2,7 +2,7 @@
 id: req-073
 type: requirement
 title: Lister les artefacts en groupes repliables par type
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -76,3 +76,12 @@ Et la phrase au-dessus des groupes écrit le nombre d'artefacts listés
 
 - La liste elle-même, son tri et son contenu : `req-015` ; l'ouverture d'un artefact depuis une ligne : `req-016` ; le chemin du fichier source : `req-019`.
 - Un tri, une recherche ou une pagination des artefacts : aucune n'est décrite (`experience#d18`).
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-87829fba) : Réussi : aucun blocker ni major ; 3 minors (choix d'ouverture gardés d'un statut à l'autre, aria-controls vers un id absent quand le groupe est replié, test « survol » qui ne vérifie ni survol ni fond). Les huit captures sont conformes à cp3 et à experience#d18 ; les écarts possibles à cp30 (chevron, graisse du type) ne fondent aucun retour car cp30 est une [hypothèse].
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
