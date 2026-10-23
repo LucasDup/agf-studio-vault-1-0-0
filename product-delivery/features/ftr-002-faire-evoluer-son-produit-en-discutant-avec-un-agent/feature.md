@@ -145,3 +145,7 @@ _3 décisions remplacées, voir l'historique._
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
+- **q12** · 2026-10-23 · open · l'étape business-analyst est bloquée : Le constat de revue désigne sty-024 comme artefact à corriger (« ajouter un critère Gherkin dans sty-024 (agf-ticket) »), et non req-032. sty-024 est un ticket (story) : son écriture relève d'agf-ticket, pas d'agf-capability, qui n'écrit que les capabilities et les requirements. req-032 (cap-nfr, active) n'est pas l'artefact nommé par le constat ; le modifier reviendrait à changer un requirement actif que le constat ne vise pas, ce qui exige un nouveau requirement qui le remplace. Rien n'a été écrit. Le constat doit être envoyé à agf-ticket pour sty-024.
+  - Posée par : exécution headless
+  - Responsable : product
+  - Bloquante : non
