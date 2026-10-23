@@ -2,7 +2,7 @@
 id: req-068
 type: requirement
 title: Afficher chaque écran avec les tokens et les trois polices du design
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -76,3 +76,12 @@ Et l'anneau reste visible sur le bouton pressé
 
 - Les composants eux-mêmes (pastille, coque, états) : `req-070`, `req-069`, `req-071`.
 - L'accessibilité au sens de WCAG : `req-038`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-3a0a51aa) : Réussi : aucun blocker ni major. Le diff applique req-068#ac1 à ac5 : les tokens, les trois polices servies en local, les titres d'onglet et l'anneau de focus unique sont conformes au design sur les 10 captures. Restent 4 minors : le libellé de tuile n'a pas le style label, le jeton on-ink n'est pas utilisé, un jeton timeline-pad est inventé, et le test de focus est faible.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
