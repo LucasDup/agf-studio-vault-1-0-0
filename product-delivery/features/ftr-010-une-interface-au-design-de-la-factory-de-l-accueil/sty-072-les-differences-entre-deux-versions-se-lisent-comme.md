@@ -57,6 +57,11 @@ _2 décisions remplacées, voir l'historique._
 
 ## Questions ouvertes
 
+- **q4** · 2026-10-23 · open · the cap of 2 quick fixes is reached; the last diagnosis: code-bug: Critère req-075#ac4 / req-075#ac3: les passages changés sont marqués en place, et « Passage suivant » mène de l'un au suivant. Deux versions de req-017 ne diffèrent que par trois mots (« un », « deux
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
+
 ## Trace
 
 - 2026-10-23 · sandbox-product-20261023t073215z-ftr-010-build-sty-072/build-3 · agf-studio-front@00ac9e95be00d212ee2613a2524d126209baf5b7 · build error, unit skipped, contract skipped, accessibility skipped, acceptance skipped
