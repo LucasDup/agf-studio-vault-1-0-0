@@ -2,7 +2,7 @@
 id: sty-066
 type: story
 title: "Chaque écran de l'espace s'ouvre sous un bandeau commun, dans un contenu centré et borné"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-069]
 depends_on: [sty-065]
@@ -50,6 +50,12 @@ _2 décisions remplacées, voir l'historique._
 - **d6** · 2026-10-23 · La branche de sty-066 n'a pas été fusionnée parce que le commit 22e139cf8459 de agf-studio-acceptance, la correction à la main des deux étapes de TC-sty-066-01 (sty-066#d5), n'avait pas le trailer `AGF-Story: sty-066`. Le CI et la revue de code de sty-066 étaient passés. Le coordinateur a remplacé ce commit sur la branche par `3a1a8f2`, au contenu identique (même arbre), avec les trailers `AGF-Story: sty-066` et `AGF-Feature: ftr-010`, et l'a poussé. Le front et les étapes ne changent pas ; la relance peut fusionner la branche.
   - Raison : Le commit fait à la main n'avait pas les trailers que la fusion exige ; il est remplacé par un commit de même contenu qui les porte.
   - Décidé par : coordinateur
+- **d7** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-fdd21477) : Réussi : aucun blocker ni major, 1 minor (startWith redondant avec initialValue dans le signal de l'espace). Le bandeau de cp12 (logotype et photon, espace en label, liens navy, lien courant en ink souligné, filet line, contenu de 1200 px centré) se retrouve sur les cinq captures, et aucune faille de sécurité n'a été relevée.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d8** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 
