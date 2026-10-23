@@ -62,3 +62,6 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 - **d5** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d23) : la story ne cite pas req-053#ac4 (abandon explicite), critère de son propre requirement, et aucune story ne livre l'abandon explicite ni le passage à abandonnee après inactivité, alors que req-053#ac2, req-053#ac3 et sty-028#c2 partent d'une conversation abandonnée (critique) ; jrn-013#q1 et ftr-002#q3 sont des références périmées (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23 ; transition.py rend req-053#ac4 sans story.
   - Décidé par : reviewer
+- **d6** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d25), story inchangée depuis sty-028#d5 : req-053#ac4 (abandon explicite), critère de son propre requirement, n'est pas cité, et aucune story ne produit une conversation abandonnée (ni abandon explicite ni passage à abandonnee après la rétention, ftr-002#d14), alors que req-053#ac2, req-053#ac3 et sty-028#c2 en partent (élevé) ; jrn-013#q1 et ftr-002#q3 sont des références périmées (faible).
+  - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
+  - Décidé par : reviewer
