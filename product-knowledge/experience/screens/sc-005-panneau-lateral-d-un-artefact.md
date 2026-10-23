@@ -44,5 +44,12 @@ Voir les liens sortants et entrants et le graphe local
 | Message d'absence de lien entrant | `artifact-links-incoming-empty-message` |
 | Graphe local | `artifact-local-graph` |
 | Nœud du graphe local | `artifact-local-graph-node` |
+| Trait du graphe local, porteur de son sens : `data-source` donne l'ID de l'artefact qui cite, `data-target` l'ID de l'artefact cité | `artifact-local-graph-edge` |
 | Message de liens indisponibles du graphe local | `artifact-local-graph-unavailable-message` |
 | Message d'un point introuvable choisi | `artifact-local-graph-missing-message` |
+
+## Décisions
+
+- **d1** · 2026-10-23 · Le trait du graphe local a un identifiant de test, `artifact-local-graph-edge`, un par trait. Le sens du lien se lit sur le trait par deux attributs : `data-source` porte l'ID de l'artefact qui cite et `data-target` l'ID de l'artefact cité. Pour req-022#ac1, un trait relie A à B quand `data-source` vaut l'ID de A et `data-target` celui de B, et un trait relie C à A quand `data-source` vaut l'ID de C et `data-target` celui de A.
+  - Raison : L'étape tester de sty-061 n'avait aucun repère pour asserter les traits de req-022#ac1 (« dans le sens du lien ») : le catalogue ne donnait que les nœuds (sty-061#q2). Un seul identifiant avec deux attributs évite un identifiant par sens. Unicité vérifiée sur tous les écrans par `links.py testids`.
+  - Décidé par : UX designer
