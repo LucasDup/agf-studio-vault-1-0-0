@@ -2,7 +2,7 @@
 id: sty-037
 type: story
 title: "L'application s'ouvre sur l'espace déclaré avec son aperçu"
-status: blocked
+status: in-progress
 template_version: 3
 requirements: [req-028]
 depends_on: [sty-034]
@@ -54,11 +54,6 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
 
 ## Questions ouvertes
 
-- **q2** · 2026-10-23 · open · the cap of 2 quick fixes is reached
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -82,6 +77,9 @@ _1 décision remplacée, voir l'historique._
 - **d7** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d8** · 2026-10-23 · Le plafond de 2 corrections rapides vient de la pile d'acceptation, pas du front : les fronts `-no-space`, `-two-spaces` et `-missing-folder` relayaient `/api/` vers `agf-studio-back`, parce que l'image du front régénère sa configuration nginx depuis son modèle. Le `main` de agf-studio-acceptance au commit `34a1ea4` fixe `AGF_STUDIO_BACK_URL` sur chacun d'eux, validé en réel : chaque front répond depuis son propre back end, et avec le front de sty-037 les scénarios c3 et c4 n'échouent plus. Le build fusionne `main` dans la branche de la story, qui porte déjà les deux corrections de test `c6bfb1b` et `fc8d3f8`. Le front n'est pas modifié pour cela.
+  - Raison : Le plafond a été atteint à cause d'un défaut de la pile d'acceptation, corrigé sur le main de agf-studio-acceptance ; la relance peut repartir sans changer le front.
+  - Décidé par : coordinateur
 
 ## Trace
 
