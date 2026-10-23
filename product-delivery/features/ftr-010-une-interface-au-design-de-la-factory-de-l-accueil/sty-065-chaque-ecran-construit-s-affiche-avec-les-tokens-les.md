@@ -2,7 +2,7 @@
 id: sty-065
 type: story
 title: "Chaque écran construit s'affiche avec les tokens, les trois polices, un titre d'onglet et un focus du design"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-068]
 depends_on: []
@@ -49,13 +49,11 @@ _2 décisions remplacées, voir l'historique._
   - Raison : Aucun constat critique, élevé ni moyen ; la réserve de sty-065#d2 est tranchée par l'hypothèse étiquetée.
   - Remplace : sty-065#d2
   - Décidé par : reviewer
+- **d6** · 2026-10-23 · Les corrections de scénarios du testeur sont gardées : TC-sty-065-01 remplacé par TC-sty-065-10 (l'ID lu dans la ligne de la liste, `artifact-list-row-id`), TC-sty-065-09 sur `vault-home-status-filter`, le motif `\d+$` des nombres de l'aperçu et la couleur du corps lue avec normalisation. TC-sty-065-05 (req-068#ac3) reste rouge et c'est un défaut du front, pour le builder : les titres du corps rendu, h3 compris, prennent leur taille des tokens (le h3 s'affiche à 18,72 px). Les deux hypothèses marquées « À CONFIRMER » dans le fichier de scénarios sont acceptées telles que le testeur les a écrites : l'ID de req-068#ac1 se lit dans la ligne de la liste, et le bouton pressé de req-068#ac5 se cherche par `[aria-pressed='true']` dans toute la page [hypothèse]. Le build reprend.
+  - Raison : Le retour à la conception du testeur a fini partiel (sty-065#q2). Les scénarios corrigés tiennent ; la taille du h3 est un défaut du code et non du test. Les fichiers criteria-*.json vides de sty-065 à sty-072 sont une affaire de la factory, à signaler au mainteneur, et non une décision du vault. Ce qui renverserait les deux hypothèses : un écran qui déclare l'ID de la page d'un artefact, ou un bouton pressé hors de l'aperçu que la recherche dans la page ne désigne pas. Décision prise par le coordinateur par délégation du product owner.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-23 · open · return 1 to design ended blocked: l'étape tester est partielle : J'ai corrigé les cinq constats de sty-065 sur le dépôt d'acceptation. Deux scénarios sont réécrits, deux steps sont corrigés, et le constat sur la taille du h3 est un défaut du front, pas du test. Le dry-run compile et définit tous les steps (272 tests, aucun échec). Les 8 fichiers `/agf/inputs/criteria-*.json` ont une liste de critères vide. Je n'ai donc pas régénéré les autres stories, et je n'ai touché ni aux critères, ni aux tags, ni aux autres fichiers. | req-068#ac1, ID affiché: l'écran sc-004 ne déclare aucun ID, donc TC-sty-065-01 ne le vérifie plus sur la page de l'artefact. Un nouveau scénario TC-sty-065-10 (tag @req-068-ac1) lit la police de l'ID dans la ligne de la liste (`artifact-list-row-id`) avec le nouveau step « l'ID de la ligne de {string} est en {string} ». Hypothèse marquée À CONFIRMER dans le fichier. | req-068#ac5, bouton pressé: TC-sty-065-09 presse désormais le filtre de statut existant (`vault-home-status-filter`, step « l'utilisateur choisit le statut active ») au lieu de la pastille de req-072. Le step du bouton pressé cherche `[aria-pressed='true']` dans toute la page, car je n'ai pas pu confirmer que le filtre est dans l'aperçu. À confirmer par le juge ou à l'exécution. | req-068#ac3, h3 (corps rendu de req-017 à 18,72 px): le scénario TC-sty-065-05 est correct et reste inchangé. C'est un défaut du code, à renvoyer au builder: donner aux titres du corps rendu (h3 compris) une taille issue des tokens. | req-068#ac1, nombres de l'aperçu: le motif du step est maintenant `\d+$`, la police est toujours comparée à JetBrains Mono. | req-068#ac2, couleur du corps: le step lit la couleur avec `design().normalize` avant la comparaison, qui reste une égalité stricte. | Les `criteria-sty-0NN.json` de sty-065 à sty-072 sont vides, alors que les fichiers .feature de ftr-010 existent déjà. Je n'ai pas pu vérifier les critères contre le vault: à vérifier côté orchestrateur.
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
