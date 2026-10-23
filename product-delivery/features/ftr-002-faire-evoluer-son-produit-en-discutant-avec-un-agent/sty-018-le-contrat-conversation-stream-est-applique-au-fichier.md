@@ -70,3 +70,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 - **d10** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-23 · sandbox-product-20261023t140533z-ftr-002-build-sty-018/build-3 · agf-studio-back@42cafba0bf35aca44c071b3198d3b2facd983ede · build passed, unit passed, contract passed, accessibility skipped, acceptance passed
