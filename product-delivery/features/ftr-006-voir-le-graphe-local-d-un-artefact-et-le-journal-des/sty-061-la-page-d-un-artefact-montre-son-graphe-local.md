@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -82,12 +82,15 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
   - Décidé par : coordinateur
 _1 décision remplacée, voir l'historique._
 
-## Questions ouvertes
+- **d9** · 2026-10-23 · Le graphe local n'utilise aucune bibliothèque de graphe : c'est un SVG dessiné par le composant `artifact-local-graph`, avec une mise en page écrite à la main dans `src/app/artifacts/artifact-graph-layout.ts`. Le graphe local ne montre que l'artefact et ses voisins directs, répartis en trois bandes (ceux qui citent l'artefact au-dessus, l'artefact au milieu, les autres voisins dessous) sur deux colonnes au plus, dans le panneau latéral. Le nœud, le trait de 1,5 px et la flèche suivent le design (design#cp5) et sont dessinés exactement avec les jetons du design. Aucune dépendance n'est ajoutée à `package.json`. Cela répond à architecture#q21 pour cette story.
+  - Raison : Peu de points à placer, un seul saut, et un dessin qui doit suivre le design à la lettre : un calcul fixe suffit, sans dépendance, sans moteur de mise en page ni code de bibliothèque dans le bundle. Le graphe global (req-023), avec beaucoup de points, pourra demander une bibliothèque : ce choix ne le préjuge pas.
+  - Alternatives écartées : Une bibliothèque de graphe comme Cytoscape.js ou D3 : écartée, car elle ajoute une dépendance lourde pour un graphe d'un saut et quelques points, impose son propre rendu qu'il faudrait plier au nœud, au trait de 1,5 px et à la flèche du design, et rend le clavier et l'accessibilité du panneau plus difficiles à tenir. Un placement automatique (par forces ou par couches) : écarté, car la position des points changerait d'un affichage à l'autre, sans intérêt pour si peu de points.
+  - Décidé par : Architect
+- **d10** · 2026-10-23 · Le plafond de 5 itérations de build (sty-061#q5) vient d'une décision manquante, que le builder ne peut pas écrire : la revue de code a refusé quatre fois parce que la story ne nommait aucune bibliothèque de graphe (sty-061#c2). La décision est écrite : sty-061#d9, aucune bibliothèque, un SVG dessiné par le composant avec une mise en page à la main. Les quatre points mineurs restants de la revue (jetons CSS, zone live, test des traits opposés, largeur du SVG) restent pour le builder de la prochaine exécution, qui reprend le build de sty-061.
+  - Raison : Le plafond a été atteint sur un point que seul le vault pouvait lever ; le dernier tour du builder était vide faute de décision à citer.
+  - Décidé par : coordinateur
 
-- **q5** · 2026-10-23 · open · the cap of 5 build iterations is reached
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
+## Questions ouvertes
 
 ## Trace
 
