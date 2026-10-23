@@ -162,13 +162,12 @@ _5 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@caf65fc38990b211fac3e01b9aee3b548df13104
+- **d35** · 2026-10-23 · Les conditions d'utilisation ne bloquent pas le mode d'usage d'agf-studio : l'entreprise détient des licences GitHub Copilot Enterprise, et une session d'agf-studio n'est qu'un autre accès à la licence de l'utilisateur qui demande, avec son propre jeton (prd#d30, adr-046). Restent du ressort de l'administration de l'organisation GitHub, hors des conditions d'utilisation : l'autorisation du CLI, des modèles et des fonctions en préversion comme le SDK Java, à prouver depuis EKS (architecture#q28).
+  - Raison : Réponse du product owner le 2026-10-23 : « But we have Copilot Entreprise licences, it's just another way to access them ».
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
-- **q11** · 2026-10-21 · open · Les conditions d'utilisation de GitHub Copilot permettent-elles le mode d'usage d'agf-studio : un Copilot CLI lancé en serveur dans un conteneur de session, piloté par le SDK Java du back end, avec le jeton et la licence Copilot de l'utilisateur qui demande (prd#d30, adr-046) ? Point 4 de req-056 et de spk-001, que le spike ne peut pas trancher.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
 - **q12** · 2026-10-23 · open · l'étape business-analyst est bloquée : Le constat de revue désigne sty-024 comme artefact à corriger (« ajouter un critère Gherkin dans sty-024 (agf-ticket) »), et non req-032. sty-024 est un ticket (story) : son écriture relève d'agf-ticket, pas d'agf-capability, qui n'écrit que les capabilities et les requirements. req-032 (cap-nfr, active) n'est pas l'artefact nommé par le constat ; le modifier reviendrait à changer un requirement actif que le constat ne vise pas, ce qui exige un nouveau requirement qui le remplace. Rien n'a été écrit. Le constat doit être envoyé à agf-ticket pour sty-024.
   - Posée par : exécution headless
   - Responsable : product
