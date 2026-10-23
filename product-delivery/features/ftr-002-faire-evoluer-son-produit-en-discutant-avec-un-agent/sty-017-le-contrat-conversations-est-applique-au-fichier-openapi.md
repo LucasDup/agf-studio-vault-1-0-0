@@ -2,7 +2,7 @@
 id: sty-017
 type: story
 title: "Le contrat conversations est appliqué au fichier OpenAPI du back end"
-status: in-progress
+status: done
 template_version: 3
 requirements: []
 depends_on: [spk-001]
@@ -65,5 +65,11 @@ _1 décision remplacée, voir l'historique._
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
 - **d9** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d10** · 2026-10-23 · Verdict global : bon (revue du code, tour 2, run code-reviewer-e1d1237d) : Réussite, tour 2. F1 non corrigé mais caduc : le delta retire puis remet les mêmes routes, sans changement au final, et ci/contract les exige parce que le contrat de la feature conversations.yaml, seul fichier de contrat, contient aussi /stream, /review et /merges. F1 passe donc en minor. F2 non corrigé, il reste minor. Bilan : 2 minors (découpage du contrat entre sty-017, sty-018 et sty-019 ; forme des réponses non testée).
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d11** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
