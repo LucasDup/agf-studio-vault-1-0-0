@@ -2,7 +2,7 @@
 id: sty-038
 type: story
 title: "Un espace qui ne s'ouvre pas est nommé dans le message de l'application"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-028]
 depends_on: [sty-037]
