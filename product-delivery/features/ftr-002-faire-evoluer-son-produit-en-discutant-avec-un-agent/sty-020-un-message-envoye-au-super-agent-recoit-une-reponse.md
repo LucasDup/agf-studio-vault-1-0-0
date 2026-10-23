@@ -121,3 +121,7 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d12** · 2026-10-23 · Verdict global : bon — septième revue de spécification de ftr-002 (ftr-002#d32), après le passage des références à adr-067 et adr-072 : les références se résolvent sur des adr accepted ; sty-020 porte neuf critères et sty-020#c8 exerce l'écriture livrée par sty-022 (moyen, accepté par ftr-002#d30) ; la référence à adr-072 ne vaut pour l'entrée standard du jeton Copilot et le contrôle des secrets que par « reprend adr-070 en entier » (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-23 · sandbox-product-20261023t140533z-ftr-002-build-sty-020/build-13 · agf-studio-acceptance@4600795b42b9fc1affe3f73f34b7650f01ecd7a6, agf-studio-back@9e6c0517b3bd1178784bb05a3e72490fa497b89c, agf-studio-front@1a8ec490639117141b4ae1b9b691d41d2f70460e · build passed, unit passed, contract passed, accessibility passed, acceptance failed
