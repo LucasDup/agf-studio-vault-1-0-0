@@ -33,6 +33,7 @@ Voir les liens sortants et entrants et le graphe local
 
 | Élément | data-testid |
 |---|---|
+| Panneau des liens, à côté de la colonne de lecture | `artifact-links-panel` |
 | Liste des liens sortants | `artifact-links-outgoing` |
 | Liste des liens entrants | `artifact-links-incoming` |
 | Une ligne de lien | `artifact-links-item` |
@@ -52,4 +53,7 @@ Voir les liens sortants et entrants et le graphe local
 
 - **d1** · 2026-10-23 · Le trait du graphe local a un identifiant de test, `artifact-local-graph-edge`, un par trait. Le sens du lien se lit sur le trait par deux attributs : `data-source` porte l'ID de l'artefact qui cite et `data-target` l'ID de l'artefact cité. Pour req-022#ac1, un trait relie A à B quand `data-source` vaut l'ID de A et `data-target` celui de B, et un trait relie C à A quand `data-source` vaut l'ID de C et `data-target` celui de A.
   - Raison : L'étape tester de sty-061 n'avait aucun repère pour asserter les traits de req-022#ac1 (« dans le sens du lien ») : le catalogue ne donnait que les nœuds (sty-061#q2). Un seul identifiant avec deux attributs évite un identifiant par sens. Unicité vérifiée sur tous les écrans par `links.py testids`.
+  - Décidé par : UX designer
+- **d2** · 2026-10-23 · Le panneau des liens, que la page d'un artefact place à côté de sa colonne de lecture, a un identifiant de test, `artifact-links-panel` ; il contient les listes de liens sortants et entrants et le graphe local, qui gardent les leurs.
+  - Raison : Le juge de test de ftr-010 a marqué à clarifier req-074#ac3 et req-074#ac4, dont les scénarios mesurent le panneau entier (req-074#ac3). Les deux listes déclarées en sont des parties, pas le panneau.
   - Décidé par : UX designer

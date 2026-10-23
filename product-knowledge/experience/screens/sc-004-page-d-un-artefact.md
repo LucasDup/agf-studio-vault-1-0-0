@@ -33,9 +33,16 @@ Une ligne de sc-003, un point de sc-005 ou de sc-008, ou son adresse
 |---|---|
 | Titre de l'artefact | `artifact-page-title` |
 | Pastille de statut de l'artefact | `artifact-page-status-badge` |
+| Ligne de repères sous le titre | `artifact-page-meta` |
 | Tag de frontmatter | `artifact-page-tag` |
 | Corps rendu | `artifact-page-body` |
 | Chemin du fichier source | `artifact-page-source-path` |
 | Lien vers l'historique | `artifact-page-history-link` |
 | Message d'artefact introuvable | `artifact-page-not-found-message` |
 | Message de propriétés illisibles | `artifact-page-frontmatter-unreadable-message` |
+
+## Décisions
+
+- **d1** · 2026-10-23 · La ligne de repères que la page d'un artefact montre sous son titre a un identifiant de test, `artifact-page-meta` ; elle contient la pastille, les tags et le chemin du fichier source, qui gardent chacun le leur (`artifact-page-status-badge`, `artifact-page-tag`, `artifact-page-source-path`).
+  - Raison : Le juge de test de ftr-010 a marqué à clarifier req-074#ac1 et req-074#ac2, dont les scénarios trouvent la ligne de repères (req-074#ac1) par un identifiant que le catalogue ne déclarait pas. Les trois identifiants existants désignent ses éléments, pas la ligne elle-même.
+  - Décidé par : UX designer

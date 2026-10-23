@@ -41,8 +41,18 @@ La page d'un artefact (sc-004)
 | Message de vault sans repository git | `artifact-history-no-git-message` |
 | Message de première version | `artifact-history-first-version-message` |
 | Diff en ligne | `artifact-history-diff` |
+| Phrase qui date les changements, au-dessus du diff | `artifact-history-diff-heading` |
+| Commande Passage suivant | `artifact-history-diff-next` |
 | Passage ajouté | `artifact-history-diff-added` |
 | Passage retiré | `artifact-history-diff-removed` |
 | Changement de statut (groupe des deux pastilles) | `artifact-history-diff-status` |
 | Pastille d'un changement de statut | `artifact-history-diff-status-badge` |
 | Message d'absence de différence | `artifact-history-no-difference-message` |
+
+## Décisions
+
+- **d2** · 2026-10-23 · La phrase qui date les changements au-dessus du diff a un identifiant de test, `artifact-history-diff-heading`, et la commande « Passage suivant » un autre, `artifact-history-diff-next`.
+  - Raison : Le juge de test de ftr-010 a marqué à clarifier req-075#ac1 et req-075#ac4, dont les scénarios trouvent la phrase (req-075#ac1) et la commande (req-075#ac4) par des identifiants que le catalogue ne déclarait pas. Les deux éléments sont ajoutés par le nouveau design du diff (design#cp6). Remplace sc-006#d1, dont la raison citait par erreur design#cp16.
+  - Remplace : sc-006#d1
+  - Décidé par : UX designer
+_1 décision remplacée, voir l'historique._

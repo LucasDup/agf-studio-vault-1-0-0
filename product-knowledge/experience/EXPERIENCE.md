@@ -39,6 +39,7 @@ Accessibilité, RGAA et ton des messages : non documenté dans les contraintes d
 | sc-014 | Relecture des changements |
 | sc-015 | Progression de l'espace |
 | sc-016 | Mes conversations |
+| sc-017 | Coque commune et composants partagés de l'espace |
 
 - Dans la tranche locale (`prd#d41`), l'application ouvre l'espace déclaré directement sur sc-002, sans écran de choix (`req-028#ac2`) : connexion éteinte, dès l'ouverture (`req-058#ac12`) ; connexion allumée, après la connexion par un jeton GitHub collé (sc-011#st6), dans l'espace du trigramme démo (`adr-064`, `adr-065`) ; la navigation du vault, présente sur tous ses écrans, mène à sc-002, sc-007, sc-008 et sc-009 (`experience#q14`).
 - sc-005 et sc-010 en panneau se posent à côté de sc-004 et ne la remplacent pas (`req-022`, `req-029#ac1`) ; sc-006 la remplace, avec un retour à l'artefact.
