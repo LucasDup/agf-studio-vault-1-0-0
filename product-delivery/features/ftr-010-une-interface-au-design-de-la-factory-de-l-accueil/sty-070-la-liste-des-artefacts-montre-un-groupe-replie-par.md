@@ -2,7 +2,7 @@
 id: sty-070
 type: story
 title: "La liste des artefacts montre un groupe replié par type, qui s'ouvre au clic ou au clavier"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-073]
 depends_on: [sty-065, sty-067, sty-069]
@@ -45,4 +45,10 @@ _2 décisions remplacées, voir l'historique._
 - **d4** · 2026-10-23 · Verdict global : bon. Troisième revue de spécification, story inchangée : critères req-073#ac1 à ac5 cités et décidables, dépendance à sty-069 justifiée par req-073#ac5. Constat moyen toujours ouvert : les groupes repliés font échouer les scénarios existants de req-015#ac1, ac2, ac4, req-016#ac1, req-030#ac2 et celui de req-070#ac1 tant qu'ils n'ouvrent pas le groupe ; ftr-010#d10 les confie au testeur, mais les limites de la story ne nomment pas req-070#ac1.
   - Raison : Aucun constat élevé ; un risque de régression des tests existants, avec un responsable désormais nommé par ftr-010#d10.
   - Remplace : sty-070#d2
+  - Décidé par : reviewer
+- **d5** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-87829fba) : Réussi : aucun blocker ni major ; 3 minors (choix d'ouverture gardés d'un statut à l'autre, aria-controls vers un id absent quand le groupe est replié, test « survol » qui ne vérifie ni survol ni fond). Les huit captures sont conformes à cp3 et à experience#d18 ; les écarts possibles à cp30 (chevron, graisse du type) ne fondent aucun retour car cp30 est une [hypothèse].
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d6** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
