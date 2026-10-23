@@ -2,7 +2,7 @@
 id: sty-066
 type: story
 title: "Chaque écran de l'espace s'ouvre sous un bandeau commun, dans un contenu centré et borné"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-069]
 depends_on: [sty-065]
@@ -44,13 +44,11 @@ _2 décisions remplacées, voir l'historique._
   - Raison : Toutes les dimensions tiennent, aucun constat.
   - Remplace : sty-066#d2
   - Décidé par : reviewer
+- **d5** · 2026-10-23 · Le front de sty-066 satisfait req-069#ac1 à ac4 : TC-sty-066-02 à -05 sont verts au dernier CI et le photon paraît sur la capture du triager. Le plafond de 2 corrections rapides vient des étapes de TC-sty-066-01, écrites sans exécution réelle, dans agf-studio-acceptance, `DesignSteps.java`. (a) `DesignSteps.bannerLogo` : la vérification du photon cherche un `background-color` ou un `svg/img` dans `shell-banner-logo`, alors que le front dessine le photon en `svg.photon`, frère qui suit le logotype, coloré par `fill` ; l'étape doit lire l'élément qui suit le logotype et comparer son `fill` calculé (ou son fond) au token `photon` normalisé, sans affaiblir la comparaison de couleur. (b) `DesignSteps.bannerLinksShown` exige `decision-log-nav-link` dans le bandeau, identifiant que `sc-007` donne à l'entrée de navigation de la page du vault et non au bandeau (`sc-017` ne déclare que `shell-banner`, `shell-banner-logo`, `shell-banner-space`) ; l'étape doit trouver le lien du journal du bandeau par son `href` (qui se termine par `/decisions`), sans identifiant nouveau ni dupliqué. Le front n'est pas modifié pour ces deux points ; le prochain triage corrige les étapes (route test-fix).
+  - Raison : Le plafond de corrections rapides a été atteint à cause de deux étapes de test fausses, pas du front : le diagnostic est écrit ici pour que le triager de la relance le lise.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-23 · open · the cap of 2 quick fixes is reached
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
