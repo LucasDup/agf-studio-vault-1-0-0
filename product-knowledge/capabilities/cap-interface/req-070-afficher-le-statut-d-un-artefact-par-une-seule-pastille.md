@@ -2,7 +2,7 @@
 id: req-070
 type: requirement
 title: Afficher le statut d'un artefact par une seule pastille
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -64,3 +64,12 @@ Alors toutes les pastilles `in-progress` et `active` des quatre écrans ont le n
 
 - Le code couleur par statut et son égalité d'un type à l'autre : `req-017#ac3`, `req-017#ac4`, `req-017#ac5`.
 - La famille de `accepted` et de `superseded`, que le design ne range pas : elle reste neutre tant que `design#q10` est ouverte.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-b98c83d8) : Validé : aucun retour. La liste reprend le composant unique app-status-badge, dont les règles suivent les familles de pastilles de design#cp1 (req-070#ac2 et #ac3 couverts par le nouveau test), et les cinq captures draft, done, blocked, retired et accepted sont conformes au design.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
