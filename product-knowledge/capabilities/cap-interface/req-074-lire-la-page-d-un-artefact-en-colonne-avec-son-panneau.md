@@ -2,7 +2,7 @@
 id: req-074
 type: requirement
 title: Lire la page d'un artefact en colonne, avec son panneau de liens à côté
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -85,3 +85,12 @@ Et les titres de troisième niveau sont en gras, plus petits que `h2` et plus gr
 - Le contenu de la page : tags, pastilles, corps rendu et fichier source (`req-017`, `req-018`, `req-019`), liens sortants et entrants (`req-020`, `req-021`).
 - Ouvrir l'artefact lié depuis une ligne de lien : une ligne de lien ne s'ouvre pas (`experience#d10`).
 - Le graphe local dans le panneau : `req-022`, `ftr-006`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 2, run code-reviewer-cfe1f4e4) : Réussi. Retours du tour 1 : F1 corrigé (la ligne `# …` n'est retirée que si elle répète le titre ou l'ID ; « # Besoin » reste en h2, et le test req-017#ac6 est revenu à `# Besoin`), F2 corrigé (libellé « Fichier source : » rétabli, visible sur la capture), F3 non corrigé (minor). Il reste 2 minors : les jetons h3 hors du tableau de DESIGN.md, et un libellé en `<small>` qui n'utilise pas le jeton `--small-size`.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
