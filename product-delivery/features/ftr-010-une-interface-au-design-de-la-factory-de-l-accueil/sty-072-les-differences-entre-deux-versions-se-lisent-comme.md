@@ -2,7 +2,7 @@
 id: sty-072
 type: story
 title: "Les différences entre deux versions se lisent comme du texte rendu, sous une phrase qui date les changements"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-075]
 depends_on: [sty-065, sty-066, sty-067]
@@ -45,5 +45,8 @@ _1 décision remplacée, voir l'historique._
 - **d3** · 2026-10-23 · [hypothèse] Le front peut rendre req-075#ac2 et req-075#ac3 sur les segments au mot que renvoie le contrat artifact-diff, même quand un segment coupe un « ** » ou une clôture de bloc de code ; le contrat artifact-diff reste inchangé.
   - Raison : Hypothèse retenue par la question sty-072#q1, gardée comme décision étiquetée (D110) : le front reconstruit le texte rendu en recollant les segments avant de le rendre, ce que ftr-010#d2 envisage. Ce qui la renverserait : si les segments au mot ne suffisent pas, le back doit envoyer des limites de bloc, une évolution du contrat artifact-diff que l'Architect écrit alors, hors de ftr-010.
   - Décidé par : Architect
+- **d4** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-010 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par coordinateur
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
