@@ -2,7 +2,7 @@
 id: sty-072
 type: story
 title: "Les différences entre deux versions se lisent comme du texte rendu, sous une phrase qui date les changements"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-075]
 depends_on: [sty-065, sty-066, sty-067]
@@ -54,13 +54,11 @@ _2 décisions remplacées, voir l'historique._
 - **d7** · 2026-10-23 · Le blocage de l'étape devops de sty-072 (« EgressProxyUnavailable : docker network create a échoué : network with name agf-ci-ci-2 already exists ») vient d'un réseau Docker laissé par l'exécution qui s'est arrêtée quand le disque était plein (sty-072#d6). Le nom du réseau du CI est construit à partir du nom de l'étape (`ci-2`), donc il n'est pas unique d'une exécution à l'autre, et `ci/build` n'a jamais démarré. Le réseau n'existe plus : `docker network ls` ne liste aucun réseau `agf-`. La fabrique nommera le réseau par exécution (agf-orchestrator G-098). Rien n'est en cause dans la story ni dans son code ; l'audit du contrat `ci/*` et des fichiers `.agf/` par l'étape devops n'a trouvé aucun écart, et ce qu'elle n'a pas pu vérifier (shellcheck, exécution des scripts, construction des images) revient à l'étape CI de la relance, qui reprend le build de sty-072.
   - Raison : Le blocage vient d'un réseau Docker résiduel d'une exécution interrompue, supprimé ; aucun défaut de la story, de son code ou des scénarios.
   - Décidé par : coordinateur
+- **d8** · 2026-10-23 · Le plafond de 2 corrections rapides venait de trois défauts empilés, dont le premier cachait les deux autres ; le coordinateur les a corrigés directement sur les branches de la story, avec les trailers `AGF-Story: sty-072` et `AGF-Feature: ftr-010`. (1) La fixture des scénarios dépassait le budget de comparaison mot à mot du back end (`WordDiff.MAX_CELLS`, 4 millions de cases) : le back renvoyait alors toute la zone comme un seul bloc retiré et un seul bloc ajouté, et le front dessinait à juste titre 83 marques au lieu de 3 ; ni le front ni le back n'étaient en cause, et les deux durcissements de `diff-render.ts` des builders ne touchaient pas la cause. (2) La règle de focus du test était trop étroite : un passage changé est un passage retiré suivi du passage ajouté qui le touche, le front donne le focus au retiré, le test n'acceptait que l'ajouté. (3) Un vrai défaut du front : après le premier « Passage suivant », le contrôle sort de la fenêtre ; en y revenant, le défilement ramène le premier passage dans la fenêtre et `next()`, qui repart de la visibilité, retournait au passage 2 sans jamais atteindre le 3 ni se désactiver. Correctifs : agf-studio-acceptance, branche `sty-072`, commit `90abc2a` (fixture à lignes courtes, dans le budget du back, et focus accepté sur le passage retiré ou ajouté, sans affaiblir les assertions) ; agf-studio-front, branche `sty-072`, commit `450784f` (« Passage suivant » garde sa place quand la page défile en arrière, avec une spec). En réel : `@sty-072` 10 sur 10 et `@sty-066` 5 sur 5, `ci/unit` 135 sur 135. Une limite du produit reste, hors de cette story : au-delà d'environ 2 000 mots entre la première et la dernière modification, le back marque toute la zone comme retirée puis ajoutée ; c'est à l'architecte d'en décider. La relance reprend le build de sty-072.
+  - Raison : Trois défauts de la fixture, du test et du front, corrigés à la main en deux commits ; plus aucun échec en acceptation réelle.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q4** · 2026-10-23 · open · the cap of 2 quick fixes is reached; the last diagnosis: code-bug: Critère req-075#ac4 / req-075#ac3: les passages changés sont marqués en place, et « Passage suivant » mène de l'un au suivant. Deux versions de req-017 ne diffèrent que par trois mots (« un », « deux
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
