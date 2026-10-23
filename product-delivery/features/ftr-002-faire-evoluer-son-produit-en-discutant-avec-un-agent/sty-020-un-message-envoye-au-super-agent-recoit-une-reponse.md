@@ -38,6 +38,23 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Étant donné** une conversation ouverte
    **Quand** le super agent répond
    **Alors** les fragments de la réponse apparaissent dans la conversation avant la fin de la réponse
+5. **Le jeton Copilot passe au conteneur par son entrée standard** (`sty-020#c5`)
+   **Étant donné** une session ouverte à connexion éteinte, avec le jeton Copilot dans la variable `COPILOT_GITHUB_TOKEN` du back end
+   **Quand** le conteneur de session se lance
+   **Alors** le jeton est écrit sur l'entrée standard du conteneur, et l'entrypoint ne l'exporte que dans le processus du CLI
+   **Et** le jeton n'apparaît ni dans la configuration du conteneur, ni dans un montage du dossier de `gh`, ni dans le worktree
+6. **Le CLI en conteneur est piloté à distance par le SDK** (`sty-020#c6`)
+   **Étant donné** un Copilot CLI lancé en serveur dans un conteneur de session
+   **Quand** le back end le pilote par setCliUrl
+   **Alors** le SDK Java envoie le message à ce CLI, et la réponse revient par le flux de la conversation
+7. **La règle headless est dans l'instruction de session** (`sty-020#c7`)
+   **Étant donné** une session ouverte sur le super agent
+   **Quand** la session démarre
+   **Alors** son instruction de session dit de ne jamais demander d'approbation d'outil à l'utilisateur, avec la politique d'adr-063 (read, write, shell(uv:*))
+8. **Le fichier écrit et check.py sont contrôlés** (`sty-020#c8`)
+   **Étant donné** un skill qui écrit un artefact dans la session
+   **Quand** la réponse du super agent est terminée
+   **Alors** le contenu du fichier écrit est lu, et `check.py` lancé sur ce fichier ne rend aucune erreur
 
 ## Limites
 
@@ -49,6 +66,7 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - adr-055 — la réponse arrive en flux
 - adr-056 — la session démarre sur le super agent
 - adr-053 — le profil local, sans connexion
+- adr-065 — le profil local : le jeton Copilot passe par l'entrée standard du conteneur, le diff est contrôlé contre les secrets
 - contrat conversations (`conversations.yaml`) — création d'une conversation et envoi d'un message
 - contrat conversation-stream (`conversations.yaml`) — flux des événements
 - `sc-010`
@@ -73,3 +91,6 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d5** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002 (ftr-002#d23) : aucun critère ne fait passer le jeton Copilot, lu dans COPILOT_GITHUB_TOKEN, au conteneur de session par son entrée standard, exigé avant la construction par ftr-002#d18 (critique) ; les conséquences de ftr-002#d17 manquent : setCliUrl vers un CLI serveur en conteneur, règle headless en instruction de session, contrôle du fichier écrit et de check.py (élevé) ; le partage des points de req-056 avec sty-022 ne suit pas la numérotation de ftr-002#d17 (moyen) ; adr-053 est cité au lieu d'adr-065 (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d6** · 2026-10-23 · [déclaré] Les critères sty-020#c5 à sty-020#c8 sont ajoutés, et adr-065 est cité en Références : sty-020#c5 fait passer le jeton Copilot au conteneur par son entrée standard (ftr-002#d18, adr-064, adr-065) ; sty-020#c6 exerce setCliUrl vers un CLI serveur en conteneur ; sty-020#c7 porte la règle headless en instruction de session ; sty-020#c8 contrôle le fichier écrit et check.py (ftr-002#d17). Réponse aux constats élevés de la revue de spécification ftr-002#d23.
+  - Raison : Revue de spécification de ftr-002 (ftr-002#d23) : le jeton Copilot n'a aucun critère qui le fait passer par l'entrée standard, et les conséquences de ftr-002#d17 manquent dans sty-020.
+  - Décidé par : exécution headless
