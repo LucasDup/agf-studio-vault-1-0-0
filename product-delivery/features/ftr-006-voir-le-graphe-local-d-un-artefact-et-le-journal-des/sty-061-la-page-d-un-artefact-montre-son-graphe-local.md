@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -89,6 +89,12 @@ _1 décision remplacée, voir l'historique._
 - **d10** · 2026-10-23 · Le plafond de 5 itérations de build (sty-061#q5) vient d'une décision manquante, que le builder ne peut pas écrire : la revue de code a refusé quatre fois parce que la story ne nommait aucune bibliothèque de graphe (sty-061#c2). La décision est écrite : sty-061#d9, aucune bibliothèque, un SVG dessiné par le composant avec une mise en page à la main. Les quatre points mineurs restants de la revue (jetons CSS, zone live, test des traits opposés, largeur du SVG) restent pour le builder de la prochaine exécution, qui reprend le build de sty-061.
   - Raison : Le plafond a été atteint sur un point que seul le vault pouvait lever ; le dernier tour du builder était vide faute de décision à citer.
   - Décidé par : coordinateur
+- **d11** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-abcc6ab2) : Passé : aucun blocker ni major ; 3 minors (géométrie SVG écrite hors des jetons, identifiant artifact-links-panel qui n'englobe plus le graphe, identifiant du message « pas encore disponible » absent du catalogue de sc-005). Les captures suivent cp4, cp5 et les états st5 et st6 de sc-005.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d12** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 
