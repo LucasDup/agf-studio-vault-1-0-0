@@ -2,7 +2,7 @@
 id: req-071
 type: requirement
 title: Dire en place tout état sans contenu d'un écran
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -85,3 +85,12 @@ Et aucun squelette ne reste à l'écran
 
 - Les phrases que d'autres requirements fixent : `req-016#ac2`, `req-015#ac3`, `req-028#ac3` à `req-028#ac5`.
 - Le temps de réponse de l'API et les seuils de chargement : `req-037`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-deb0d8c3) : Passé : aucun blocker ni major, 2 minors (le titre du message d'état change d'un cas à l'autre alors que req-071#ac5 ne laisse varier que la phrase et la sortie ; la constante de délai de 10 s est dupliquée dans deux services). Les sept captures sont conformes à cp8 et cp29, et le diff n'introduit aucun problème de sécurité.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
