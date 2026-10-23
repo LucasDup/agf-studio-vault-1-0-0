@@ -2,7 +2,7 @@
 id: sty-065
 type: story
 title: "Chaque écran construit s'affiche avec les tokens, les trois polices, un titre d'onglet et un focus du design"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-068]
 depends_on: []
@@ -52,6 +52,12 @@ _2 décisions remplacées, voir l'historique._
 - **d6** · 2026-10-23 · Les corrections de scénarios du testeur sont gardées : TC-sty-065-01 remplacé par TC-sty-065-10 (l'ID lu dans la ligne de la liste, `artifact-list-row-id`), TC-sty-065-09 sur `vault-home-status-filter`, le motif `\d+$` des nombres de l'aperçu et la couleur du corps lue avec normalisation. TC-sty-065-05 (req-068#ac3) reste rouge et c'est un défaut du front, pour le builder : les titres du corps rendu, h3 compris, prennent leur taille des tokens (le h3 s'affiche à 18,72 px). Les deux hypothèses marquées « À CONFIRMER » dans le fichier de scénarios sont acceptées telles que le testeur les a écrites : l'ID de req-068#ac1 se lit dans la ligne de la liste, et le bouton pressé de req-068#ac5 se cherche par `[aria-pressed='true']` dans toute la page [hypothèse]. Le build reprend.
   - Raison : Le retour à la conception du testeur a fini partiel (sty-065#q2). Les scénarios corrigés tiennent ; la taille du h3 est un défaut du code et non du test. Les fichiers criteria-*.json vides de sty-065 à sty-072 sont une affaire de la factory, à signaler au mainteneur, et non une décision du vault. Ce qui renverserait les deux hypothèses : un écran qui déclare l'ID de la page d'un artefact, ou un bouton pressé hors de l'aperçu que la recherche dans la page ne désigne pas. Décision prise par le coordinateur par délégation du product owner.
   - Décidé par : coordinateur
+- **d7** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-3a0a51aa) : Réussi : aucun blocker ni major. Le diff applique req-068#ac1 à ac5 : les tokens, les trois polices servies en local, les titres d'onglet et l'anneau de focus unique sont conformes au design sur les 10 captures. Restent 4 minors : le libellé de tuile n'a pas le style label, le jeton on-ink n'est pas utilisé, un jeton timeline-pad est inventé, et le test de focus est faible.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d8** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 
