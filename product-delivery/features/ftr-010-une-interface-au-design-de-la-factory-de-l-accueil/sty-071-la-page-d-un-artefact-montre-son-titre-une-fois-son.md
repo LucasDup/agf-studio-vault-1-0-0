@@ -2,7 +2,7 @@
 id: sty-071
 type: story
 title: "La page d'un artefact montre son titre une fois, son corps en colonne et son panneau de liens à côté"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-074]
 depends_on: [sty-065, sty-066, sty-067]
@@ -45,4 +45,10 @@ _2 décisions remplacées, voir l'historique._
 - **d4** · 2026-10-23 · Verdict global : bon. Troisième revue de spécification, story inchangée : critères req-074#ac1 à ac6 cités et décidables, dépendances justes. Constat moyen toujours ouvert, accepté avec risque par ftr-010#d10 : le corps sans titre ou l'artefact sans ID (req-074#ac1, ac2) et le panneau de liens plus haut que la fenêtre (req-074#ac4), reportés par ftr-010#d3, n'ont aucune vérification.
   - Raison : Aucun constat élevé ; une lacune de cas moyenne.
   - Remplace : sty-071#d2
+  - Décidé par : reviewer
+- **d5** · 2026-10-23 · Verdict global : bon (revue du code, tour 2, run code-reviewer-cfe1f4e4) : Réussi. Retours du tour 1 : F1 corrigé (la ligne `# …` n'est retirée que si elle répète le titre ou l'ID ; « # Besoin » reste en h2, et le test req-017#ac6 est revenu à `# Besoin`), F2 corrigé (libellé « Fichier source : » rétabli, visible sur la capture), F3 non corrigé (minor). Il reste 2 minors : les jetons h3 hors du tableau de DESIGN.md, et un libellé en `<small>` qui n'utilise pas le jeton `--small-size`.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d6** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
