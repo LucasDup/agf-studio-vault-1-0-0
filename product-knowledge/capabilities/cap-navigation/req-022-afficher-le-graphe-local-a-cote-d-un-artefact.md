@@ -2,7 +2,7 @@
 id: req-022
 type: requirement
 title: Afficher le graphe local à côté d'un artefact
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -113,3 +113,12 @@ Et le système dit que l'artefact ftr-901 est introuvable dans le vault
 
 - Les voisins des voisins : le graphe local montre les artefacts directement reliés `[hypothèse]`.
 - Le graphe de tous les artefacts du vault (voir le requirement du graphe global de `cap-navigation`).
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-abcc6ab2) : Passé : aucun blocker ni major ; 3 minors (géométrie SVG écrite hors des jetons, identifiant artifact-links-panel qui n'englobe plus le graphe, identifiant du message « pas encore disponible » absent du catalogue de sc-005). Les captures suivent cp4, cp5 et les états st5 et st6 de sc-005.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
