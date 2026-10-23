@@ -89,13 +89,8 @@ Aucune.
 - **d8** · 2026-10-22 · The breakdown workflow has cut the feature's stories.
   - Raison : Huit stories sty-065 à sty-072 découpées (ftr-010#d6), couverture des critères vérifiée par transition.py ; le découpage existe, la revue relève seulement l'ordre de sty-067.
   - Décidé par : reviewer
-_3 décisions remplacées, voir l'historique._
+_4 décisions remplacées, voir l'historique._
 
-- **d10** · 2026-10-22 · Verdict : acceptée. Acceptation de ftr-010 et de ses huit stories sty-065 à sty-072 pour le build, avec les tests d'acceptation agf-studio-acceptance@693982f274575be76b84c4638b4b46efe35b38a2. Verdict global : bon. Dimensions : valeur et résultat attendu solide ; couverture des critères solide ; découpage correcte ; cas limites mince ; évolutions de contrat sans objet (Aucune., confirmé par ftr-010#d4). Décisions revues depuis validated : ftr-010#d6 (découpage), ftr-010#d8 (stories coupées), ftr-010#d9 (seconde revue, bon), sty-067#d3 et sty-069#d2 (req-070#ac1 et ac4 passent à sty-069), et q1 (devops, non bloquante).
-  - Raison : transition.py vérifie la couverture : chaque critère de req-068 à req-075 est cité par une story. La seconde revue (ftr-010#d9) rend bon, sans constat critique ni élevé ; aucune question bloquante (sty-065#q1, sty-072#q1, ftr-010#q1 non bloquantes). Constats moyens acceptés avec risque, à suivre au build : les cas reportés par ftr-010#d3 (statut absent, clavier et conservation du choix des pastilles, corps sans titre, panneau plus haut que la fenêtre, passage ajouté marqué par la seule couleur) ne sont vérifiés par aucune story, Correction : les reprendre en bugs ou en story de suite si la démonstration les montre ; les scénarios existants de req-015#ac1, ac2, ac4, req-016#ac1, req-030#ac2 et req-070#ac1 doivent ouvrir le groupe du type une fois sty-070 livrée (ftr-010#d1), Correction : le testeur les tient à jour dans le dépôt d'acceptation ; la faisabilité du rendu sur les segments au mot (sty-072#q1) reste une hypothèse, Correction : un repli serait une évolution de contrat qui renvoie la feature en conception. Constat faible : le squelette de sty-068 suit les tuiles et les lignes d'avant sty-069 et sty-070. La valeur pour le product owner (le design reconnu sur chaque écran construit) est portée de bout en bout par les huit stories.
-  - Décidé par : product
-  - Verdict : acceptée
-  - Tests d'acceptation : agf-studio-acceptance@693982f274575be76b84c4638b4b46efe35b38a2
 - **d11** · 2026-10-23 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par product
   - Décidé par : product
@@ -106,6 +101,12 @@ _3 décisions remplacées, voir l'historique._
   - Raison : Revue de spécification de la factory sur la feature prête après l'ajout des identifiants de test ; une seule dimension mince et aucun constat critique ni élevé donnent bon (findings.md). Les changements depuis ftr-010#d12 ne touchent aucun critère ni aucune story.
   - Remplace : ftr-010#d12
   - Décidé par : reviewer
+- **d15** · 2026-10-23 · Verdict : acceptée. Acceptation de ftr-010 et de ses huit stories sty-065 à sty-072 pour le build, avec les tests d'acceptation agf-studio-acceptance@b1312da6facc6a30fb6006dbac3d52f4803660cc. Verdict global : bon. Dimensions : valeur et résultat attendu solide ; couverture des critères solide ; découpage correcte ; cas limites mince ; évolutions de contrat sans objet (Aucune., confirmé par ftr-010#d4). Décisions revues depuis le verdict précédent ftr-010#d10 : ftr-010#d11 (passage à ready), ftr-010#d13 (identifiants de test déclarés sur sc-017, sc-002 à sc-006), ftr-010#d14 (quatrième revue, bon), et q1 (devops, non bloquante).
+  - Raison : Le périmètre, les critères et les stories n'ont pas changé depuis ftr-010#d10 : ftr-010#d13 ajoute seulement des identifiants de test au catalogue (links.py testids rend problems: []) et ftr-010#d14 rend bon sans constat critique ni élevé. Constats moyens acceptés avec risque, à suivre au build : sc-003#st1 dit encore « Chargement… » alors que req-071#ac1 et sc-017#st1 demandent le squelette, le critère prévaut, Correction : l'UX Designer remplace sc-003#st1 par un renvoi à sc-017#st1 ; aucune story de sty-065 à sty-072 ne cite sc-017 ni les écrans qui portent les nouveaux identifiants, Correction : l'analyste ajoute sc-017 et l'écran concerné aux références des stories, le builder lisant d'ici là les identifiants dans les scénarios du dépôt d'acceptation ; les cas reportés par ftr-010#d3 sans story, req-070#ac1 hors de ftr-010#d1 et le rendu sur les segments au mot sans spike (sty-072#d3) restent acceptés avec risque comme dans ftr-010#d10. Constat faible : la règle de l'identifiant sur l'élément qui entoure vaut aussi pour artifact-list-row-status, artifact-links-item-status et artifact-history-diff-status-badge. La valeur pour le product owner, le design reconnu sur chaque écran construit, reste portée de bout en bout par les huit stories.
+  - Remplace : ftr-010#d10
+  - Décidé par : product
+  - Verdict : acceptée
+  - Tests d'acceptation : agf-studio-acceptance@b1312da6facc6a30fb6006dbac3d52f4803660cc
 
 ## Questions ouvertes
 
