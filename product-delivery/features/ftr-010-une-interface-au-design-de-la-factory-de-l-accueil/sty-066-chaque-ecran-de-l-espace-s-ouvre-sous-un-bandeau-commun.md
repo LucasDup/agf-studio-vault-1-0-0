@@ -44,3 +44,10 @@ _2 décisions remplacées, voir l'historique._
   - Raison : Toutes les dimensions tiennent, aucun constat.
   - Remplace : sty-066#d2
   - Décidé par : reviewer
+
+## Questions ouvertes
+
+- **q1** · 2026-10-23 · open · the cap of 2 quick fixes is reached
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
