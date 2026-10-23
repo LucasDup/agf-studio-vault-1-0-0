@@ -21,12 +21,16 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - `req-050#ac1`
 - `req-050#ac2`
 - `req-050#ac3`
+- `req-050#ac4`
 
 1. **L'agent tente de résoudre le conflit avant de bloquer** (`sty-025#c1`)
    **Étant donné** une conversation en conflit avec la branche principale du vault
    **Quand** un participant clique « OK »
    **Alors** l'agent tente de résoudre le conflit dans le worktree de la conversation
    **Et** le blocage n'est dit qu'après cet essai
+   **Et** si l'agent a résolu le conflit, la fusion s'arrête `bloquee` avec la cause `conflict-resolved` : rien n'est fusionné
+   **Et** la conversation montre en diff le contenu résolu, à relire
+   **Et** les changements ne sont fusionnés qu'après un nouveau « OK » sur ce contenu
 2. **Une conversation bloquée reste ouverte et corrigeable** (`sty-025#c2`)
    **Étant donné** une fusion bloquée par un identifiant en double
    **Quand** le participant demande à l'agent de corriger l'identifiant
@@ -68,3 +72,6 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - **d7** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002, story inchangée depuis sty-025#d6 : req-050#ac4, critère de son propre requirement, n'est pas cité, et sty-025#c1 fait résoudre le conflit par l'agent sans dire que la fusion s'arrête avec conflict-resolved et attend un nouveau « OK » sur le contenu résolu (ftr-002#d10) (élevé) ; ftr-002#q1, répondue par ftr-002#d10, est encore citée (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d8** · 2026-10-23 · [déclaré] req-050#ac4 (un nouveau « OK » après une résolution de conflit par l'agent) est cité par la story, et sty-025#c1 dit que la fusion s'arrête `bloquee` avec la cause `conflict-resolved`, que le contenu résolu est montré en diff à relire, et que rien n'est fusionné avant un nouveau « OK » sur ce contenu (ftr-002#d10).
+  - Raison : Correction de la revue de spécification de ftr-002 (ftr-002#d25 et ftr-002#d26) : req-050#ac4 n'est cité par aucune story et sty-025#c1 ne dit pas l'arrêt conflict-resolved.
+  - Décidé par : exécution headless
