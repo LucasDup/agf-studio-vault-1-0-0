@@ -40,6 +40,12 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
    **Quand** les deux fusions démarrent
    **Alors** une seule fusion tourne à la fois dans l'espace
    **Et** l'autre attend puis se fait avec la branche principale mise à jour
+5. **Un diff qui contient un secret n'est pas commité et la conversation le dit** (`sty-024#c5`)
+   **Étant donné** une conversation dont le diff contient le jeton de la session ou une valeur qui suit un motif de secret d'adr-051
+   **Quand** le back end prépare le commit de la conversation
+   **Alors** le diff est contrôlé contre le jeton de la session et les motifs de secrets d'adr-051 avant le commit
+   **Et** le commit est refusé, sans fusion de ce diff
+   **Et** la conversation dit quel fichier a été refusé et quel contrôle l'a refusé, sans afficher la valeur du secret
 
 ## Limites
 
