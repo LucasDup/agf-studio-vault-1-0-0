@@ -2,12 +2,12 @@
 id: sty-038
 type: story
 title: "Un espace qui ne s'ouvre pas est nommé dans le message de l'application"
-status: blocked
+status: in-progress
 template_version: 3
 requirements: [req-028]
 depends_on: [sty-037]
 role: builder
-repositories: [agf-studio-front]
+repositories: [agf-studio-front, agf-studio-back]
 ---
 
 # sty-038 · Un espace qui ne s'ouvre pas est nommé dans le message de l'application
@@ -33,11 +33,6 @@ Un product owner ou un business analyst lit quel espace ne s'ouvre pas et pourqu
 - `sc-001#st3`, `sc-001#st4`
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-23 · open · the cap of 2 quick fixes is reached
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Décisions
 
@@ -66,6 +61,12 @@ _1 décision remplacée, voir l'historique._
 - **d8** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-005 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d9** · 2026-10-23 · [déclaré] La story change deux repositories : agf-studio-back est ajouté à agf-studio-front dans `repositories`. Le délai de 10 secondes de la lecture de la liste (req-028#ac5, sty-038#d5) est tenu par le back end : sans lui, aucun builder de la story ne pouvait écrire le 503 attendu.
+  - Raison : Le délai de req-028#ac5 est celui du back end (`ListArtifactsService` et `GetVaultOverviewService` répondent 503 `artifact-list-unavailable` et `vault-overview-unavailable` au-delà de 10 secondes, sty-038#d5), alors que la story ne nommait que agf-studio-front : le plafond de 2 correctifs rapides a été atteint sur un manque que le front ne pouvait pas combler.
+  - Décidé par : business analyst
+- **d10** · 2026-10-23 · [déclaré] Le plafond de 2 correctifs rapides (sty-038#q2) vient de deux causes que le front n'avait pas : la fixture de TC-sty-038-03 ne touchait pas le back end (elle cassait les scripts d'agf-method alors que le back lit lui-même les fichiers du vault), corrigée dans l'acceptation (`3df83ed`) ; et TC-sty-038-04 demandait un délai de 10 secondes (req-028#ac5, sty-038#d5) que le back end n'avait pas, qu'aucun builder ne pouvait écrire puisque la story ne nommait que agf-studio-front. Le coordinateur l'a écrit : agf-studio-back `69df116` (lecture de la liste et du résumé de l'espace bornée à 10 secondes, 503 `artifact-list-unavailable` ou `vault-overview-unavailable`) et acceptance `759aabd` (un vault qui grossit jusqu'à ce que le back réponde 503). Trailers `AGF-Story: sty-038` et `AGF-Feature: ftr-005`. En direct, `@sty-038 or @sty-037` passe 9 sur 9, trois fois de suite. Le front était correct. La story reprend avec agf-studio-back dans ses repositories (sty-038#d9).
+  - Raison : Le plafond a été atteint sur un manque de back end et de fixture que seul le coordinateur pouvait combler hors de la story ; les trois commits le comblent.
+  - Décidé par : coordinateur
 
 ## Trace
 
