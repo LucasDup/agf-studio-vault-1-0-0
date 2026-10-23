@@ -2,7 +2,7 @@
 id: sty-071
 type: story
 title: "La page d'un artefact montre son titre une fois, son corps en colonne et son panneau de liens à côté"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-074]
 depends_on: [sty-065, sty-066, sty-067]
