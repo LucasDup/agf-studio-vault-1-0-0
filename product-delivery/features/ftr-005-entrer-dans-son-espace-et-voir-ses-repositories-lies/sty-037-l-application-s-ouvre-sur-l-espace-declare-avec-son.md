@@ -2,7 +2,7 @@
 id: sty-037
 type: story
 title: "L'application s'ouvre sur l'espace déclaré avec son aperçu"
-status: in-progress
+status: done
 template_version: 3
 requirements: [req-028]
 depends_on: [sty-034]
@@ -80,6 +80,12 @@ _1 décision remplacée, voir l'historique._
 - **d8** · 2026-10-23 · Le plafond de 2 corrections rapides vient de la pile d'acceptation, pas du front : les fronts `-no-space`, `-two-spaces` et `-missing-folder` relayaient `/api/` vers `agf-studio-back`, parce que l'image du front régénère sa configuration nginx depuis son modèle. Le `main` de agf-studio-acceptance au commit `34a1ea4` fixe `AGF_STUDIO_BACK_URL` sur chacun d'eux, validé en réel : chaque front répond depuis son propre back end, et avec le front de sty-037 les scénarios c3 et c4 n'échouent plus. Le build fusionne `main` dans la branche de la story, qui porte déjà les deux corrections de test `c6bfb1b` et `fc8d3f8`. Le front n'est pas modifié pour cela.
   - Raison : Le plafond a été atteint à cause d'un défaut de la pile d'acceptation, corrigé sur le main de agf-studio-acceptance ; la relance peut repartir sans changer le front.
   - Décidé par : coordinateur
+- **d9** · 2026-10-23 · Revue du code : passed au tour 1 (run code-reviewer-cc684199) : Validé : 0 blocker, 0 major, 2 minors (VaultPickerComponent devenu inatteignable, data-testid de la tranche partagée réutilisé pour l'erreur d'entrée). Les captures sont conformes à sc-001 et sc-002, sans écart de design certain.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d10** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Trace
 
