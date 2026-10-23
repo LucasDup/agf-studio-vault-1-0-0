@@ -50,6 +50,11 @@ _2 décisions remplacées, voir l'historique._
 
 ## Questions ouvertes
 
+- **q2** · 2026-10-23 · open · the branch of sty-066 is not merged: agf-studio-acceptance: commit 22e139cf8459 on branch sty-066 lacks the trailer `AGF-Story: sty-066`, so the branch is not merged
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
+
 ## Trace
 
 - 2026-10-23 · sandbox-product-20261023t005900z-ftr-010-build-sty-066/build-6 · agf-studio-acceptance@9e2745f1ac5f2b10ec5352a799fe7a009c6530e5, agf-studio-front@d545c39f465f9e80826153ce58efb7510950a104 · build passed, unit passed, contract skipped, accessibility passed, acceptance failed
