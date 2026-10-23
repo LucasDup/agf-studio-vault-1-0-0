@@ -2,7 +2,7 @@
 id: req-075
 type: requirement
 title: Lire les différences entre deux versions comme du texte rendu
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -78,3 +78,12 @@ Et l'entrée choisie est cernée d'un contour `ink` d'un pixel
 - Le diff en ligne lui-même, ses deux pastilles de changement de statut et le cas sans différence : `req-025`.
 - Les dates de la frise en JJ/MM/AAAA : `req-064`.
 - Le sujet de chaque modification, en attente de `experience#q33`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 2, run code-reviewer-43487412) : Réussi : aucun blocker ni major. Retours du tour 1 : F1 corrigé (la bordure de .next est en line-strong et le focus est navy, avec des jetons qui existent), F2 non traité, F3 non traité, F4 non traité, F5 non traité, F6 hors périmètre (ce sont des minors déjà enregistrés). Le delta n'apporte aucun nouveau retour.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
