@@ -57,3 +57,7 @@ La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans
 - **d4** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Trace
+
+- 2026-10-23 · sandbox-product-20261022t235725z-ftr-006-build-sty-060/build-8 · agf-studio-acceptance@bfd58319747c2a23ad547c830cdf677dcff1b2d7, agf-studio-back@05eabb96a4d344ab794f55fcc6a5882ab8b11922 · build passed, unit passed, contract passed, accessibility skipped, acceptance passed
