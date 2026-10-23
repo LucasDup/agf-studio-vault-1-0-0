@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
@@ -73,13 +73,11 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 - **d5** · 2026-10-23 · Le trait du graphe local a maintenant un identifiant de test, `artifact-local-graph-edge`, défini sur sc-005 (sc-005#d1) : un par trait, avec `data-source` (ID de l'artefact qui cite) et `data-target` (ID de l'artefact cité) pour le sens. Le tester peut asserter les traits de req-022#ac1. Le build reprend : le front pose cet identifiant et ces deux attributs sur chaque trait du graphe local.
   - Raison : sty-061#q2 bloquait la story faute d'identifiant de test pour les traits (étape tester partielle). Les autres points de la question (scénarios sty-058, sty-059 et sty-061 corrigés, TC-sty-061-07 et TC-sty-061-10 attendus rouges tant que le front n'affiche pas le message « pas encore disponible ») sont des suites pour le builder. Décision prise par le coordinateur par délégation du product owner.
   - Décidé par : coordinateur
+- **d6** · 2026-10-23 · Le blocage de sty-061#q3 (« the triage changed the frozen part of agf-studio-acceptance » : sty-058.feature, sty-059.feature et sty-061.feature, « commit none ») venait du contrôle de la partie gelée, qui comparait le triage à l'étiquette d'acceptation de la feature : les commits d'autres features sur main comptaient contre la story. La fabrique est corrigée : agf-orchestrator G-092, fusionné dans `0aca589` (`fix(build): compare a triage with the story's base, not the accepted tag`), déjà sur le worker en cours d'exécution. Le contrôle compare désormais le triage à la base de la story. Les citations des critères de sty-061 ont aussi été rendues lisibles par `links.py` (commit du vault `c5f2744`). Le front et les scénarios ne changent pas pour cela ; la relance reprend le build de sty-061.
+  - Raison : Le blocage venait d'un défaut du contrôle de la fabrique, corrigé par G-092 ; il n'y a rien à annuler dans les scénarios.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q3** · 2026-10-23 · open · the triage changed the frozen part of agf-studio-acceptance: src/test/resources/features/ftr-006/sty-058.feature, src/test/resources/features/ftr-006/sty-059.feature, src/test/resources/features/ftr-006/sty-061.feature (commit none, to revert)
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
