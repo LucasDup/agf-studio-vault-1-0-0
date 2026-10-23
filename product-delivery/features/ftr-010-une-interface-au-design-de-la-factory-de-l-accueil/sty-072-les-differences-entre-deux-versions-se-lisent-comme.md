@@ -50,3 +50,8 @@ _2 décisions remplacées, voir l'historique._
   - Décidé par : reviewer
 
 ## Questions ouvertes
+
+- **q2** · 2026-10-23 · open · the devops step failed: EgressProxyUnavailable: the egress proxy could not be set up: docker network create failed (exit code 1): Error response from daemon: failed to update bridge store for object type *bridge.networkConfiguration: write /var/lib/docker/network/files/local-kv.db: read-only file system; exit code -1; container log tail:
+  - Posée par : exécution headless
+  - Responsable : pilote métier
+  - Bloquante : oui
