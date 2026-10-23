@@ -2,7 +2,7 @@
 id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
-status: in-progress
+status: blocked
 template_version: 4
 requirements: [req-022]
 depends_on: [sty-058]
