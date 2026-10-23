@@ -21,6 +21,8 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 - `req-053#ac1`
 - `req-053#ac2`
 - `req-053#ac3`
+- `req-053#ac4`
+- `req-053#ac5`
 
 1. **La durée de rétention est une valeur de configuration** (`sty-028#c1`)
    **Étant donné** une durée de rétention réglée dans la configuration du poste
@@ -68,3 +70,6 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 - **d7** · 2026-10-23 · Verdict global : faible — revue de spécification de ftr-002, story inchangée depuis sty-028#d6 : req-053#ac4 (abandon explicite), critère de son propre requirement, n'est pas cité, et aucune story ne produit une conversation abandonnée (ni abandon explicite ni passage à abandonnee après la rétention, ftr-002#d14), alors que req-053#ac2, req-053#ac3 et sty-028#c2 en partent (élevé) ; jrn-013#q1 et ftr-002#q3 sont des références périmées (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d8** · 2026-10-23 · [déclaré] Le constat de la revue de spécification de ftr-002 (élevé) est traité : sty-028 cite req-053#ac4 (abandon explicite) et req-053#ac5 (passage à abandonnée après la rétention d'inactivité, ftr-002#d14), ajoutés à la liste des critères d'acceptation après req-053#ac3. Les critères sty-028#c1 et sty-028#c2 restent inchangés.
+  - Raison : Constat de la revue de spécification de ftr-002 (ftr-002#d26) : aucune story ne produit une conversation abandonnée ; correction demandée à agf-ticket en exécution headless.
+  - Décidé par : exécution headless
