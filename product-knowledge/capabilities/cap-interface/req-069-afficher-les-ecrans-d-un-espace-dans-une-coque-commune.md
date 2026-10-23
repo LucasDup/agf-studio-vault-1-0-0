@@ -2,7 +2,7 @@
 id: req-069
 type: requirement
 title: Afficher les écrans d'un espace dans une coque commune
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -66,3 +66,12 @@ Alors la page n'est pas rechargée et le bandeau n'est ni retiré ni redessiné
 - La progression de l'espace dans le bandeau (`req-047`) : elle s'y ajoute quand sa feature la livre.
 - Les liens vers les écrans qui ne sont pas construits (journal, graphe, conversation) : leur feature les ajoute au bandeau.
 - L'ouverture de l'espace et son message d'erreur : `req-028`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-fdd21477) : Réussi : aucun blocker ni major, 1 minor (startWith redondant avec initialValue dans le signal de l'espace). Le bandeau de cp12 (logotype et photon, espace en label, liens navy, lien courant en ink souligné, filet line, contenu de 1200 px centré) se retrouve sur les cinq captures, et aucune faille de sécurité n'a été relevée.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d2** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
