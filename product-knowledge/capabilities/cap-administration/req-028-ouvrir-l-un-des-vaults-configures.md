@@ -2,7 +2,7 @@
 id: req-028
 type: requirement
 title: Ouvrir l'espace déclaré dans la configuration
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -81,3 +81,10 @@ Le délai de 10 secondes est une `[hypothèse]` que le product owner confirme ; 
   - Remplace : req-028#d1
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 _1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-10-23 · Verdict global : bon (revue du code, tour 2, run code-reviewer-f866e71f) : Réussite au tour 2. Corrections des retours précédents : F1 corrigé, F2 corrigé, F3 non corrigé (minor, reporté ici en F1). Deux minors : la lecture bornée est toujours en double, et le contrat ne nomme plus le nouveau code `vault-folder-not-found`.
+  - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
+  - Décidé par : reviewer
+- **d4** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
