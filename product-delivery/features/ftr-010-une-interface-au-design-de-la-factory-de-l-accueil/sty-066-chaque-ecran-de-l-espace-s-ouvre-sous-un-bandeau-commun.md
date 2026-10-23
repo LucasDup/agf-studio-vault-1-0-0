@@ -2,7 +2,7 @@
 id: sty-066
 type: story
 title: "Chaque écran de l'espace s'ouvre sous un bandeau commun, dans un contenu centré et borné"
-status: blocked
+status: in-progress
 template_version: 4
 requirements: [req-069]
 depends_on: [sty-065]
@@ -47,13 +47,11 @@ _2 décisions remplacées, voir l'historique._
 - **d5** · 2026-10-23 · Le front de sty-066 satisfait req-069#ac1 à ac4 : TC-sty-066-02 à -05 sont verts au dernier CI et le photon paraît sur la capture du triager. Le plafond de 2 corrections rapides vient des étapes de TC-sty-066-01, écrites sans exécution réelle, dans agf-studio-acceptance, `DesignSteps.java`. (a) `DesignSteps.bannerLogo` : la vérification du photon cherche un `background-color` ou un `svg/img` dans `shell-banner-logo`, alors que le front dessine le photon en `svg.photon`, frère qui suit le logotype, coloré par `fill` ; l'étape doit lire l'élément qui suit le logotype et comparer son `fill` calculé (ou son fond) au token `photon` normalisé, sans affaiblir la comparaison de couleur. (b) `DesignSteps.bannerLinksShown` exige `decision-log-nav-link` dans le bandeau, identifiant que `sc-007` donne à l'entrée de navigation de la page du vault et non au bandeau (`sc-017` ne déclare que `shell-banner`, `shell-banner-logo`, `shell-banner-space`) ; l'étape doit trouver le lien du journal du bandeau par son `href` (qui se termine par `/decisions`), sans identifiant nouveau ni dupliqué. Le front n'est pas modifié pour ces deux points ; le prochain triage corrige les étapes (route test-fix).
   - Raison : Le plafond de corrections rapides a été atteint à cause de deux étapes de test fausses, pas du front : le diagnostic est écrit ici pour que le triager de la relance le lise.
   - Décidé par : coordinateur
+- **d6** · 2026-10-23 · La branche de sty-066 n'a pas été fusionnée parce que le commit 22e139cf8459 de agf-studio-acceptance, la correction à la main des deux étapes de TC-sty-066-01 (sty-066#d5), n'avait pas le trailer `AGF-Story: sty-066`. Le CI et la revue de code de sty-066 étaient passés. Le coordinateur a remplacé ce commit sur la branche par `3a1a8f2`, au contenu identique (même arbre), avec les trailers `AGF-Story: sty-066` et `AGF-Feature: ftr-010`, et l'a poussé. Le front et les étapes ne changent pas ; la relance peut fusionner la branche.
+  - Raison : Le commit fait à la main n'avait pas les trailers que la fusion exige ; il est remplacé par un commit de même contenu qui les porte.
+  - Décidé par : coordinateur
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-23 · open · the branch of sty-066 is not merged: agf-studio-acceptance: commit 22e139cf8459 on branch sty-066 lacks the trailer `AGF-Story: sty-066`, so the branch is not merged
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Trace
 
