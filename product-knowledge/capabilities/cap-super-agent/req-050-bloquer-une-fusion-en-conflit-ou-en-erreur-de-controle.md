@@ -68,3 +68,9 @@ Et les changements ne sont fusionnés qu'après un nouveau « OK » sur ce conte
 
 - La fusion nominale après « OK » (voir req-049).
 - Le nouveau « OK » après une résolution de conflit est la décision `ftr-002#d10`.
+
+## Décisions
+
+- **d1** · 2026-10-23 · Verdict global : excellent — seconde passe de la revue de spécification de ftr-002 : req-050#ac4 (nouveau « OK » après une résolution de conflit) est cité par sty-025, et la phrase EARS le porte. Un constat faible : la section « Hors périmètre » range encore le nouveau « OK » après résolution (ftr-002#d10), que req-050#ac4 met dans le périmètre ; la ligne est à retirer.
+  - Raison : Revue de spécification de l'usine, seconde passe après la correction, exécution headless par le rôle reviewer, le 2026-10-23 (lentilles critique et cas limites).
+  - Décidé par : reviewer
