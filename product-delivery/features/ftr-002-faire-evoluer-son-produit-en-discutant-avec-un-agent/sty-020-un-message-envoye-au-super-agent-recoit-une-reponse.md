@@ -2,7 +2,7 @@
 id: sty-020
 type: story
 title: "Un message envoyé au super agent reçoit une réponse d'un Copilot CLI lancé dans un conteneur de session"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-029, req-056]
 depends_on: [sty-017, sty-018]
