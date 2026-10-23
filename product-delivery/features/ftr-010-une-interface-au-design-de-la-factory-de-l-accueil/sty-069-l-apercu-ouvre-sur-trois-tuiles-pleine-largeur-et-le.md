@@ -2,7 +2,7 @@
 id: sty-069
 type: story
 title: "L'aperçu ouvre sur trois tuiles pleine largeur et le statut se choisit par sa pastille"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-070, req-072]
 depends_on: [sty-065, sty-066, sty-067, sty-068]
@@ -49,4 +49,10 @@ _2 décisions remplacées, voir l'historique._
 - **d5** · 2026-10-23 · Verdict global : bon. Troisième revue de spécification, story inchangée depuis sty-069#d3 : req-072#ac1 à ac5, req-070#ac1 et req-070#ac4 cités et décidables, vérifiables à sa fin grâce à la dépendance à sty-067. Constats moyens toujours ouverts : le clavier des pastilles de statut et la conservation du choix, reportés par ftr-010#d3, n'ont aucune vérification (acceptés avec risque par ftr-010#d10) ; le scénario de req-070#ac1 lit une ligne de la liste à plat que sty-070 replie, et ftr-010#d1 ne couvre pas req-070 : dire dans les limites que ce scénario ouvre le groupe du type une fois sty-070 livrée.
   - Raison : Aucun constat élevé ni critique ; deux constats moyens.
   - Remplace : sty-069#d3
+  - Décidé par : reviewer
+- **d6** · 2026-10-23 · Verdict global : bon (revue du code, tour 1, run code-reviewer-e65a5301) : Réussi : 0 blocker, 0 major, 2 minors (tuiles en trois colonnes fixes sans repli à 320 px ; le nom de groupe « Lister les artefacts d'un statut » a disparu avec l'ancienne rangée de boutons). Les captures de l'aperçu montrent ce que demandent req-072#ac1 à ac5 et req-070#ac1 : trois tuiles pleine largeur, des pastilles suivies de leur compte en mono, un contour ink d'un pixel sur la pastille pressée et aucune seconde rangée de boutons.
+  - Raison : Every cited criterion and every story-only check has been verified, or an accepted exception is recorded as a decision. | The story is never reshaped to a newer template once `done`.
+  - Décidé par : reviewer
+- **d7** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
