@@ -3,6 +3,21 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.9.2] - 2026-10-23
+
+A ticket's recorded decisions may name the ADRs they were made under.
+
+### Fixed
+
+- **check**: a ticket's decisions may name replaced ADRs (G-223)
+
+### Changed
+
+- **delivery**: plan 0.9.2, decisions may name replaced ADRs (G-223)
+- **delivery**: the 0.9.2 backlog is done
+- **check**: a citation after a ticket decision is an error (G-223)
+- **check**: the help names G-223 and the decision exception
+
 ## [0.9.1] - 2026-10-22
 
 A vault from 0.3.x updates to the current version.

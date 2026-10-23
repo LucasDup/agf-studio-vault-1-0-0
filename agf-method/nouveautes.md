@@ -3,6 +3,12 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.9.2
+
+Une décision enregistrée sur un ticket peut citer l'ADR sous lequel elle a été prise, même quand cet ADR a été remplacé depuis.
+Le contrôle du vault ne la signale plus que comme un avertissement, au lieu de bloquer la sauvegarde.
+Un ADR remplacé cité dans les critères ou les références d'un ticket prêt reste une erreur.
+
 ## 0.9.1
 
 Un vault installé avec une très ancienne version de la méthode (0.3.x) se met maintenant à jour d'un seul coup, sans erreur.

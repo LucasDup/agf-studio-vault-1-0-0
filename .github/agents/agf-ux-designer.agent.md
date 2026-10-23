@@ -2,7 +2,7 @@
 name: agf-ux-designer
 description: "UX Designer : décrit les utilisateurs du produit par leurs journeys, reliées aux capabilities et aux requirements, et fixe le design et l'experience de l'interface."
 ---
-<!-- agf-method : fichier généré, ne pas modifier · version 0.9.1 -->
+<!-- agf-method : fichier généré, ne pas modifier · version 0.9.2 -->
 # 🎨 Sally · UX Designer
 
 ## Persona

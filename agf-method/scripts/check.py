@@ -9,8 +9,8 @@ Commande :
 
 Erreurs : liens qui ne mènent à rien ou vers le mauvais type (entrées comprises), identifiants en double, nom ou dossier qui ne
 correspond pas au type, frontmatter manquant, type ou statut inconnu, requirement hors d'un dossier de capability, marqueurs de conflit,
-entrées mal formées ou à identifiant local en double, statuts incohérents, ticket `ready`, `in-progress` ou `blocked` qui cite un ADR `superseded` (un ticket `done` ou `dropped` est de l'historique) (`ticket-cites-replaced-adr`, G-120).
-Avertissements : mots que le product glossary donne à éviter (sauf les mots de la méthode, `METHOD_TERMS` : ticket, story, spike, bug, feature, PRD, KPI, opportunity, capability, requirement, journey, architecture… ; un terme composé s'admet par sa propre entrée du glossaire ; le texte entre accents graves, les chemins, les citations et les noms exacts comme `PATCH` ne comptent pas, et l'avertissement porte la ligne dans `context`, G-134), taille dépassée, ticket ouvert qui cite un requirement remplacé, ticket `draft`, ou feature ouverte, qui cite un ADR `superseded` (`ticket-cites-replaced-adr`, G-120, G-173), feature `ready` sans story dans son dossier ou dont la décision en vigueur ne porte pas `Verdict : acceptée`.
+entrées mal formées ou à identifiant local en double, statuts incohérents, ticket `ready`, `in-progress` ou `blocked` qui cite un ADR `superseded` (un ticket `done` ou `dropped` est de l'historique, et une citation dans une entrée de ses décisions n'est qu'un avertissement) (`ticket-cites-replaced-adr`, G-120, G-223).
+Avertissements : mots que le product glossary donne à éviter (sauf les mots de la méthode, `METHOD_TERMS` : ticket, story, spike, bug, feature, PRD, KPI, opportunity, capability, requirement, journey, architecture… ; un terme composé s'admet par sa propre entrée du glossaire ; le texte entre accents graves, les chemins, les citations et les noms exacts comme `PATCH` ne comptent pas, et l'avertissement porte la ligne dans `context`, G-134), taille dépassée, ticket ouvert qui cite un requirement remplacé, ticket `draft`, ou feature ouverte, qui cite un ADR `superseded` (`ticket-cites-replaced-adr`, G-120, G-173, G-223), feature `ready` sans story dans son dossier ou dont la décision en vigueur ne porte pas `Verdict : acceptée`.
 Question d'un ticket `ready` : l'avertissement `ready-open-question` (G-196), une question encore ouverte, datée du 2026-10-21 ou avant (D110).
 Dépendance d'une story : l'avertissement `story-depends-on-draft` (G-126), une story `ready` ou `in-progress` dont `depends_on` nomme un ticket `draft`.
 Champs d'une story : erreur `story-role` (`role` autre que `builder` ou `devops`), erreur `story-repositories` (`repositories` qui n'est pas une liste de noms, un nom que `agf-method/config.toml` ne déclare pas, ou déclaré `readonly = true`) et l'avertissement `story-repositories` (le dépôt d'acceptation, celui dont le fichier porte `kind: acceptance`, ou à défaut le nom qui finit par `-acceptance`, listé par une story, D106) ; les deux champs sont facultatifs, mais l'avertissement `story-fields-missing` signale une story ni `done` ni `dropped` à laquelle il en manque un (agf-ticket les ajoute).
@@ -636,28 +636,33 @@ def adr_replacements(vault: vl.Vault) -> dict[str, str]:
 
 
 def check_replaced_adr_citations(vault: vl.Vault, art: vl.Artefact, kind: vl.ArtefactType) -> list[dict[str, Any]]:
-    """`ticket-cites-replaced-adr` (G-120, G-173): an error on an open ticket past `draft`, a warning on a `draft` ticket and on an open feature (a feature's decisions cite the ADRs they were made under), nothing on a `done` or `dropped` one (history), for each ADR a later ADR replaces."""
+    """`ticket-cites-replaced-adr` (G-120, G-173, G-223): for each ADR a later ADR replaces, an error on an open ticket past `draft`, a warning on a `draft` ticket and on an open feature, nothing on a `done` or `dropped` one (history).
+
+    A feature's decisions, and a ticket's, cite the ADRs they were made under: a link inside a decision entry of a ticket is a warning, and the error stays for the same ADR cited anywhere else.
+    """
     if art.status not in OPEN_TICKET_STATUSES + ("validated",):
         return []
     replaced = adr_replacements(vault)
-    severity = "warning" if art.status == "draft" or kind.name == "feature" else "error"
-    found: list[dict[str, Any]] = []
-    seen: set[str] = set()
+    is_feature = kind.name == "feature"
+    lenient = art.status == "draft" or is_feature
+    decisions = [(d.line, d.end) for d in vl.decisions_of(art.text)]
+    found: dict[str, dict[str, Any]] = {}
     for link in vl.all_links(art, kind):
-        if link.id not in replaced or link.id in seen:
+        if link.id not in replaced:
             continue
-        seen.add(link.id)
-        found.append(
-            finding(
-                "ticket-cites-replaced-adr",
-                severity,
-                art.rel,
-                link.line,
-                f"{'feature' if kind.name == 'feature' else 'ticket'} `{art.status}` qui cite {link.id} (ligne {link.line or 'frontmatter'}), remplacé par {replaced[link.id]}",
-                f"relire {'la feature' if kind.name == 'feature' else 'le ticket'} et citer {replaced[link.id]}, ou ce qui le remplace à son tour",
-            )
+        in_decision = any(first <= link.line < end for first, end in decisions)
+        severity = "warning" if lenient or in_decision else "error"
+        if link.id in found and (severity == "warning" or found[link.id]["severity"] == "error"):
+            continue
+        found[link.id] = finding(
+            "ticket-cites-replaced-adr",
+            severity,
+            art.rel,
+            link.line,
+            f"{'feature' if is_feature else 'ticket'} `{art.status}` qui cite {link.id} (ligne {link.line or 'frontmatter'}), remplacé par {replaced[link.id]}",
+            f"relire {'la feature' if is_feature else 'le ticket'} et citer {replaced[link.id]}, ou ce qui le remplace à son tour",
         )
-    return found
+    return list(found.values())
 
 
 def check_pre_d110_questions(art: vl.Artefact) -> list[dict[str, Any]]:
