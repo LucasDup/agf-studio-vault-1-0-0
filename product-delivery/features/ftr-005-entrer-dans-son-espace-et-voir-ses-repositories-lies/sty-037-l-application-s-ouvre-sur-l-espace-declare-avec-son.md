@@ -90,3 +90,4 @@ _1 décision remplacée, voir l'historique._
 ## Trace
 
 - 2026-10-22 · sandbox-product-20261022t220938z-ftr-005-build-sty-037/build-8 · agf-studio-acceptance@c6bfb1be07d5632c0320cb0a0e335525978022a7, agf-studio-front@77fe44de7aac478933e79ef269804acb3515830b · build passed, unit passed, contract skipped, accessibility passed, acceptance failed
+- 2026-10-23 · sandbox-product-20261023t064336z-ftr-005-build-sty-037/build-3 · agf-studio-front@bd479706920dc4f91a9f66eaf9274c83734674ba · build passed, unit passed, contract skipped, accessibility passed, acceptance passed
