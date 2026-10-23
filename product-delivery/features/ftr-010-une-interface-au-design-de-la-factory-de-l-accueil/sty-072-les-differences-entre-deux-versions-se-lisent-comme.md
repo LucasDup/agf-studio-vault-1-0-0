@@ -18,11 +18,11 @@ Le product owner lit les différences entre deux versions d'un artefact comme le
 
 ## Critères d'acceptation
 
-- `req-075#ac1 « La phrase qui date les changements »`
-- `req-075#ac2 « Du texte rendu, sans syntaxe »`
-- `req-075#ac3 « Les passages changés sont marqués en place »`
-- `req-075#ac4 « Aller au passage changé suivant »`
-- `req-075#ac5 « La frise garde le design »`
+- `req-075#ac1` « La phrase qui date les changements »
+- `req-075#ac2` « Du texte rendu, sans syntaxe »
+- `req-075#ac3` « Les passages changés sont marqués en place »
+- `req-075#ac4` « Aller au passage changé suivant »
+- `req-075#ac5` « La frise garde le design »
 
 ## Limites
 

@@ -18,16 +18,16 @@ La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans
 
 ## Critères d'acceptation
 
-- `req-022#ac1 « L'artefact et ses voisins »`
+- `req-022#ac1` « L'artefact et ses voisins »
   Partie livrée : la réponse du back end (points et traits dans le sens du lien) ; l'affichage est dans `sty-061`.
-- `req-022#ac3 « Un artefact sans lien »`
-- `req-022#ac4 « Un lien vers un ID absent du vault `[hypothèse]` »`
+- `req-022#ac3` « Un artefact sans lien »
+- `req-022#ac4` « Un lien vers un ID absent du vault `[hypothèse]` »
   Partie livrée : le point marqué introuvable et son trait dans la réponse.
-- `req-022#ac5 « Deux champs qui lient la même paire »`
-- `req-022#ac6 « Des liens indisponibles »`
+- `req-022#ac5` « Deux champs qui lient la même paire »
+- `req-022#ac6` « Des liens indisponibles »
   Partie livrée : l'erreur de lecture ou de délai est renvoyée comme indisponibilité, jamais comme un graphe d'un seul point ; l'affichage est dans `sty-061`.
-- `req-022#ac8 « Deux artefacts qui se citent l'un l'autre »`
-- `req-022#ac9 « Un artefact qui se cite lui-même »`
+- `req-022#ac8` « Deux artefacts qui se citent l'un l'autre »
+- `req-022#ac9` « Un artefact qui se cite lui-même »
 
 ## Limites
 

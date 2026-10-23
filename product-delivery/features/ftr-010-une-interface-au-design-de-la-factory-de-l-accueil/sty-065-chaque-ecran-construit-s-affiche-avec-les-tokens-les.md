@@ -18,11 +18,11 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
 
 ## Critères d'acceptation
 
-- `req-068#ac1 « Les trois polices, servies par l'application »`
-- `req-068#ac2 « Les styles de texte du design »`
-- `req-068#ac3 « Aucune valeur en dur hors du fichier de tokens »`
-- `req-068#ac4 « Un titre d'onglet par écran »`
-- `req-068#ac5 « Un seul anneau de focus »`
+- `req-068#ac1` « Les trois polices, servies par l'application »
+- `req-068#ac2` « Les styles de texte du design »
+- `req-068#ac3` « Aucune valeur en dur hors du fichier de tokens »
+- `req-068#ac4` « Un titre d'onglet par écran »
+- `req-068#ac5` « Un seul anneau de focus »
 
 ## Limites
 

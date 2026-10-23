@@ -18,11 +18,11 @@ Le product owner lit la liste d'un espace en groupes repliés par type, ouvre ce
 
 ## Critères d'acceptation
 
-- `req-073#ac1 « Les groupes sont repliés à l'ouverture »`
-- `req-073#ac2 « Ouvrir et replier un groupe »`
-- `req-073#ac3 « Une ligne d'artefact »`
-- `req-073#ac4 « Survol et focus d'une ligne »`
-- `req-073#ac5 « Un statut choisi réduit la liste »`
+- `req-073#ac1` « Les groupes sont repliés à l'ouverture »
+- `req-073#ac2` « Ouvrir et replier un groupe »
+- `req-073#ac3` « Une ligne d'artefact »
+- `req-073#ac4` « Survol et focus d'une ligne »
+- `req-073#ac5` « Un statut choisi réduit la liste »
 
 ## Limites
 

@@ -18,13 +18,13 @@ La route du journal renvoie les décisions et les questions encore dans les arte
 
 ## Critères d'acceptation
 
-- `req-026#ac1 « Une décision remplacée »`
+- `req-026#ac1` « Une décision remplacée »
   Partie livrée : les champs de la ligne dans la réponse ; l'affichage est dans `sty-064`.
-- `req-026#ac2 « Du plus récent au plus ancien »`
-- `req-026#ac3 « Une question qui a reçu une réponse »`
-- `req-026#ac5 « Une entrée encore dans son artefact »`
-- `req-026#ac6 « Une question abandonnée ou déplacée »`
-- `req-026#ac12 « Deux entrées de même ID dans un même artefact »`
+- `req-026#ac2` « Du plus récent au plus ancien »
+- `req-026#ac3` « Une question qui a reçu une réponse »
+- `req-026#ac5` « Une entrée encore dans son artefact »
+- `req-026#ac6` « Une question abandonnée ou déplacée »
+- `req-026#ac12` « Deux entrées de même ID dans un même artefact »
 
 1. **La lecture qui liste toutes les entrées est provisoire et nommée telle** (`sty-062#c1`)
    **Étant donné** qu'aucun script d'agf-method ne liste toutes les entrées d'un vault

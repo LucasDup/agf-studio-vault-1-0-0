@@ -18,8 +18,8 @@ Le product owner lit un statut sous la même pastille, avec son mot et la marque
 
 ## Critères d'acceptation
 
-- `req-070#ac2 « La marque de chaque famille »`
-- `req-070#ac3 « Un statut qui n'est dans aucune famille »`
+- `req-070#ac2` « La marque de chaque famille »
+- `req-070#ac3` « Un statut qui n'est dans aucune famille »
 
 ## Limites
 

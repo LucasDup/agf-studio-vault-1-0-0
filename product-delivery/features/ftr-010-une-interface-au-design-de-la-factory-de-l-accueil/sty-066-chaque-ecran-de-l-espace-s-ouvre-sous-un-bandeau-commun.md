@@ -18,10 +18,10 @@ Le product owner voit, sur chaque écran construit de l'espace, le même bandeau
 
 ## Critères d'acceptation
 
-- `req-069#ac1 « Le bandeau »`
-- `req-069#ac2 « L'écran courant est marqué »`
-- `req-069#ac3 « Un contenu centré et borné »`
-- `req-069#ac4 « Le bandeau reste en place d'un écran à l'autre »`
+- `req-069#ac1` « Le bandeau »
+- `req-069#ac2` « L'écran courant est marqué »
+- `req-069#ac3` « Un contenu centré et borné »
+- `req-069#ac4` « Le bandeau reste en place d'un écran à l'autre »
 
 ## Limites
 

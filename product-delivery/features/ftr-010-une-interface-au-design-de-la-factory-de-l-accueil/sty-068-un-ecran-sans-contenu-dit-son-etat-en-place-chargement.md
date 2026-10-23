@@ -18,12 +18,12 @@ Le product owner ne voit jamais une page blanche : un chargement montre des bloc
 
 ## Critères d'acceptation
 
-- `req-071#ac1 « Le chargement montre une forme »`
-- `req-071#ac2 « L'arrivée du contenu ne décale rien »`
-- `req-071#ac3 « Un artefact introuvable »`
-- `req-071#ac4 « Une adresse inconnue »`
-- `req-071#ac5 « Un seul message d'état »`
-- `req-071#ac6 « La lecture échoue »`
+- `req-071#ac1` « Le chargement montre une forme »
+- `req-071#ac2` « L'arrivée du contenu ne décale rien »
+- `req-071#ac3` « Un artefact introuvable »
+- `req-071#ac4` « Une adresse inconnue »
+- `req-071#ac5` « Un seul message d'état »
+- `req-071#ac6` « La lecture échoue »
 
 ## Limites
 

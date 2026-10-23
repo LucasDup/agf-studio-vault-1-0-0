@@ -18,13 +18,13 @@ Le product owner ouvre l'aperçu d'un espace sur trois tuiles de chiffres, lit l
 
 ## Critères d'acceptation
 
-- `req-072#ac1 « Les trois tuiles ouvrent l'écran »`
-- `req-072#ac2 « Le décompte par type, en pastilles »`
-- `req-072#ac3 « Le statut se choisit par sa pastille »`
-- `req-072#ac4 « Lever le choix »`
-- `req-072#ac5 « Un espace sans artefact »`
-- `req-070#ac1 « La même pastille partout »`
-- `req-070#ac4 « Un seul composant »`
+- `req-072#ac1` « Les trois tuiles ouvrent l'écran »
+- `req-072#ac2` « Le décompte par type, en pastilles »
+- `req-072#ac3` « Le statut se choisit par sa pastille »
+- `req-072#ac4` « Lever le choix »
+- `req-072#ac5` « Un espace sans artefact »
+- `req-070#ac1` « La même pastille partout »
+- `req-070#ac4` « Un seul composant »
 
 ## Limites
 

@@ -18,12 +18,12 @@ Le product owner lit la page d'un artefact avec son titre une seule fois, une li
 
 ## Critères d'acceptation
 
-- `req-074#ac1 « Le titre n'apparaît qu'une fois »`
-- `req-074#ac2 « La ligne de repères »`
-- `req-074#ac3 « La colonne de lecture et le panneau forment un groupe »`
-- `req-074#ac4 « Le panneau reste en vue »`
-- `req-074#ac5 « Les blocs de code se lisent en entier »`
-- `req-074#ac6 « La hiérarchie des titres du corps »`
+- `req-074#ac1` « Le titre n'apparaît qu'une fois »
+- `req-074#ac2` « La ligne de repères »
+- `req-074#ac3` « La colonne de lecture et le panneau forment un groupe »
+- `req-074#ac4` « Le panneau reste en vue »
+- `req-074#ac5` « Les blocs de code se lisent en entier »
+- `req-074#ac6` « La hiérarchie des titres du corps »
 
 ## Limites
 

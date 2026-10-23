@@ -18,18 +18,18 @@ Un écran, ouvert depuis la navigation, affiche le journal des décisions de l'e
 
 ## Critères d'acceptation
 
-- `req-026#ac1 « Une décision remplacée »`
+- `req-026#ac1` « Une décision remplacée »
   Partie livrée : l'affichage de la ligne ; la réponse est dans `sty-062`.
-- `req-026#ac4 « Un journal vide »`
+- `req-026#ac4` « Un journal vide »
   Partie livrée : le message « le journal est vide ».
-- `req-026#ac7 « Aller à l'artefact d'origine »`
-- `req-026#ac8 « Un journal indisponible »`
+- `req-026#ac7` « Aller à l'artefact d'origine »
+- `req-026#ac8` « Un journal indisponible »
   Partie livrée : le message « le journal est indisponible », jamais « vide ».
-- `req-026#ac9 « Une question déplacée montre sa destination »`
+- `req-026#ac9` « Une question déplacée montre sa destination »
   Partie livrée : l'affichage de l'état et de la destination.
-- `req-026#ac10 « Une entrée sans date ou sans rôle »`
+- `req-026#ac10` « Une entrée sans date ou sans rôle »
   Partie livrée : l'affichage des valeurs « inconnue » et « inconnu ».
-- `req-026#ac11 « Une entrée dont l'artefact d'origine n'existe plus »`
+- `req-026#ac11` « Une entrée dont l'artefact d'origine n'existe plus »
   Partie livrée : la clé marquée introuvable, sans lien.
 
 1. **Une date s'affiche en JJ/MM/AAAA** (`sty-064#c1`)

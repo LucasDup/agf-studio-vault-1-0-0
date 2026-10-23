@@ -18,13 +18,13 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
 
 ## Critères d'acceptation
 
-- `req-022#ac1 « L'artefact et ses voisins »`
+- `req-022#ac1` « L'artefact et ses voisins »
   Partie livrée : l'affichage des points et des traits dans le sens du lien ; la réponse est dans `sty-060`.
-- `req-022#ac2 « Aller à un voisin »`
-- `req-022#ac6 « Des liens indisponibles »`
+- `req-022#ac2` « Aller à un voisin »
+- `req-022#ac6` « Des liens indisponibles »
   Partie livrée : le message d'indisponibilité à la place du graphe, le corps de la page restant affiché.
-- `req-022#ac7 « Aller à un voisin au clavier »`
-- `req-022#ac10 « Choisir un point introuvable »`
+- `req-022#ac7` « Aller à un voisin au clavier »
+- `req-022#ac10` « Choisir un point introuvable »
 
 1. **Les listes de liens restent l'équivalent texte du graphe** (`sty-061#c1`)
    **Étant donné** la page d'un artefact relié à d'autres artefacts

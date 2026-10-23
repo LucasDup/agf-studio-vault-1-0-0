@@ -18,15 +18,15 @@ La route du journal couvre les cas limites : vault sans entrée, entrée sans da
 
 ## Critères d'acceptation
 
-- `req-026#ac4 « Un journal vide »`
+- `req-026#ac4` « Un journal vide »
   Partie livrée : la réponse d'un journal sans entrée ; le message est dans `sty-064`.
-- `req-026#ac8 « Un journal indisponible »`
+- `req-026#ac8` « Un journal indisponible »
   Partie livrée : l'erreur de lecture ou de délai est renvoyée comme indisponibilité, jamais comme un journal vide.
-- `req-026#ac9 « Une question déplacée montre sa destination »`
+- `req-026#ac9` « Une question déplacée montre sa destination »
   Partie livrée : l'état et la destination dans la réponse.
-- `req-026#ac10 « Une entrée sans date ou sans rôle »`
+- `req-026#ac10` « Une entrée sans date ou sans rôle »
   Partie livrée : la réponse porte l'absence de date ou de rôle, rangée après les entrées datées.
-- `req-026#ac11 « Une entrée dont l'artefact d'origine n'existe plus »`
+- `req-026#ac11` « Une entrée dont l'artefact d'origine n'existe plus »
   Partie livrée : l'indication d'origine introuvable dans la réponse.
 
 ## Limites
