@@ -178,7 +178,7 @@ Le front n'emploie pas de bibliothèque de composants : il écrit les composants
 | cp32 | Onglets d'artefacts | Barre au-dessus de cp9 ; titre en `body`, clé en `code`, fermeture distincte avec nom accessible. Sélection soulignée par `navy`, bordure `line`, focus `focus`. Menu « Tous les onglets » reprend cp8 pour son état vide ; aucune couleur de statut ne sert à la sélection. | Sélectionné ; non sélectionné ; focus ; débordement en menu |
 | cp33 | Recherche d'artefacts | Champ de la navigation et liste de résultats sous le champ ; reprend cp3 pour titre, clé, type et pastille ; en-têtes Product Knowledge puis Product Delivery. Aide, attente, erreur et absence utilisent cp8 ; les résultats restent séparés de l'arbre. | Saisie vide ; résultats ; aucun résultat ; attente ; erreur avec Réessayer |
 | cp34 | Accès de réouverture du panneau de conversation | Bouton fixe en bas à droite « Ouvrir la conversation », reprenant cp17 ; sans badge ni notification. Réservé à ftr-011. | Panneau de conversation masqué ; focus |
-| cp35 | Diff Git de relecture | Diff source unifié, noms de fichiers, lignes ajoutées et supprimées avec marques textuelles Git ; aucune proposition dans la prose rendue. Le visualiseur existant à réutiliser et les couleurs restent à choisir dans ftr-011 (design#q27). | Diff d'un commit ; diff cumulé ; indisponible ; aucun changement |
+| cp35 | Diff Git de relecture | Diff source unifié, noms de fichiers, lignes ajoutées et supprimées avec marques textuelles Git ; aucune proposition dans la prose rendue. cp35 emploie diff2html 3.4.56 core unifié selon adr-080, avec fichiers et commandes natifs accessibles. Les ajouts sont marqués + et un fond navy-tint ; les retraits sont marqués − et un texte barré sur surface, sans couleur signifiant un jugement métier. Le patch original reste accessible. Retour à la lecture et navigation de fichiers selon sc-014 ; aucune extension à sc-006. | Diff d'un commit ; diff cumulé ; indisponible ; aucun changement |
 
 **Familles de pastilles.** Les statuts de la méthode sont des états de cycle de vie, pas une santé de projet : le design system réserve ses couleurs `status-*` à la santé d'une feuille de route `[document]` (même copie, section Color).
 Seul `blocked` a le même sens que `status-blocked` (« a besoin d'une décision ») et prend `red` ; les autres statuts prennent des fonds neutres `[hypothèse]`.
@@ -286,11 +286,6 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
   - Responsable : UX Designer
   - Bloquante : non
   - Réponse partielle : design#d15
-- **q27** · 2026-10-29 · open · Quel visualiseur Git existant réutiliser pour sc-014 et cp35, en mode unifié ou côte à côte, avec quels états accessibles et quel traitement visuel des ajouts et suppressions ? Préciser le retour à la lecture et la navigation entre fichiers sans inventer un format de proposition. L’extension éventuelle de ce rendu à sc-006 demande une réconciliation avec req-025.
-  - Posée par : UX Designer
-  - Responsable : UX Designer et Architect
-  - Bloquante : non
-  - Réponse partielle : design#d16
 
 ## Décisions
 
@@ -348,4 +343,7 @@ _1 décision remplacée, voir l'historique._
   - Décidé par : UX et produit, délégation du product owner
 - **d17** · 2026-10-29 · [déclaré] Pour la cible d’accueil ftr-013, l’identité et le travail à reprendre précèdent cp15 ; une seule action principale, comptes de groupes informatifs et filtre par statut conservé. La photo guide la hiérarchie, sans reprendre ses chiffres ni sa marque.
   - Raison : La tranche navigation reste inchangée. Le vocabulaire et les tokens existants suffisent ; aucun tableau de bord ou composant de chat supplémentaire.
+  - Décidé par : UX designer
+- **d18** · 2026-10-29 · cp35 emploie diff2html 3.4.56 core unifié selon adr-080, avec fichiers et commandes natifs accessibles. Les ajouts sont marqués + et un fond navy-tint ; les retraits sont marqués − et un texte barré sur surface, sans couleur signifiant un jugement métier. Le patch original reste accessible. Retour à la lecture et navigation de fichiers selon sc-014 ; aucune extension à sc-006.
+  - Raison : Choix délégué sur l’évaluation source du rapport 18 ; tokens existants, pas de nouvelle couleur.
   - Décidé par : UX designer

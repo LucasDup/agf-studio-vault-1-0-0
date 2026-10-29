@@ -41,21 +41,22 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 **Contraintes**
 
 - Les choix retenus sont `experience#d19`, `experience#d20`, `experience#d21`, `experience#d22` et `design#d14`, `design#d15` [document].
-- `req-015`, `req-016`, `req-018` et `req-030` restent applicables : la refonte ajoute des accès sans retirer la lecture, les comptes ou le filtre existants ; leur placement reste à préciser.
+- `req-015`, `req-016`, `req-018` et `req-030` restent applicables : la refonte ajoute des accès sans retirer la lecture, les comptes ou le filtre existants ; leur placement est fixé par sc-017 et la décision utilisateur de ftr-012 : repositories sous Méthode, journal par artefact, comptes et filtre conservés sans accès global Tous les artefacts.
 - La conversation et son cycle de validation restent ceux de `ftr-002` et `ftr-008` ; un commit par tour modificateur selon `adr-048`, puis intégration de l'ensemble par OK. La disponibilité de ces fonctions sera vérifiée au découpage, sans présumer les features terminées.
 - La lecture courante de sc-004 reste rendue ; le diff source est réservé ici à sc-014.
 - Les contraintes d'accessibilité existantes de `req-038` s'appliquent aux nouveaux contrôles.
 
 ## Évolutions d'interface
 
-Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est établi ; les données et révisions à exposer restent à préciser avant de figer les contrats.
+Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 restent proposées, en attente de revue indépendante.
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| vault-overview | ftr-013:vault-overview.yaml | compatible | |
-| conversations | à décrire | compatible | |
-| conversation-stream | à décrire | compatible | |
-| conversation-review | à décrire | compatible | |
+| vault-overview | ftr-013:vault-overview.yaml | compatible | sty-080 |
+| method-help | method-help.yaml | compatible | sty-077 |
+| conversations | conversations.yaml | compatible | sty-078, sty-079, sty-080 |
+| conversation-stream | conversation-stream.yaml | compatible | sty-078 |
+| conversation-review | conversation-review.yaml | compatible | sty-081, sty-082 |
 
 ## Terminé quand
 
@@ -86,32 +87,26 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
 - **d6** · 2026-10-29 · [déclaré] Mission 11 : req-082 et ses six critères passent entièrement à ftr-013, tranche reprise ; ftr-011 dépend désormais aussi de ftr-013. Les critères d’intégration de req-078 à req-081 et req-083 à req-085 restent tous ici. Le point 4 de Terminé quand reste une preuve de composition avec la reprise livrée ; il ne duplique pas sa construction. La demande libre et les raccourcis de sc-002 restent une cible de conversation, sans faux champ dans ftr-013.
   - Raison : Découpage minimal demandé : réutiliser ftr-012 et livrer un accueil utile sans dépendre de toute la collaboration. Aucun critère de req-082 ni décision antérieure n’est supprimé.
   - Décidé par : product manager, délégation du product owner
+- **d7** · 2026-10-29 · L'aperçu conserve la composition acceptée de ftr-013 : question principale et au plus deux suivantes, ordre et indisponibilité selon son contrat. Après ouverture, Travailler sur cet artefact demande le changement de contexte explicite ; une question ciblée prépare un brouillon « Poursuivre la question qN de [titre] » sans envoi. L’agent traite cette question puis propose la suivante encore ouverte après relecture des entrées ; aucune résolution ni activation automatique. La demande libre de l’accueil ouvre ou restaure la conversation en préparant le texte, sans effacer un brouillon existant : proposer Ajouter ou Annuler. Les volumes et le filtre restent au centre.
+  - Raison : Choix UX délégués ; conserve req-082 entier dans ftr-013 et les quatre accès dans ftr-011.
+  - Décidé par : product manager, délégation du product owner
+- **d8** · 2026-10-29 · Méthode affiche les agents réellement installés (catalogue agents, agents d’équipe compris), les types, statuts, transitions et gates de resolve --artefact lus sous values, puis l’aide installée de personnalisation. method-help.yaml fixe projection publique, sources nommées, cache par empreinte, limites et indisponibilité explicite. sc-017 fixe listes et détails au centre, sans éditeur de configuration.
+  - Raison : Sources méthode 0.11 vérifiées, pas de contenu générique substitué.
+  - Décidé par : product manager, délégation du product owner
+- **d9** · 2026-10-29 · Les contrats conversations.yaml, conversation-stream.yaml et conversation-review.yaml complètent les routes de 00ede80 ; adr-077 fixe contexte CAS, messages/événements durables et références worktree, adr-078 fixe commits backend, double tête/génération et reprise idempotente. Les interfaces restent additives et les anciens champs sont conservés. Le prototype e76f2c4 fournit le moteur SDK/conteneur à réutiliser ; son store mémoire, sa finalisation et sa relecture vide restent à construire. Les règles MongoDB/chiffrement, OK global et credentials restent acceptées. adr-079 est le successeur proposé d’adr-063 pour la méthode 0.11, sans modifier les ADR acceptées.
+  - Raison : Contrats réconciliés avec source réelle, pas de preuve runtime inventée.
+  - Décidé par : product manager, délégation du product owner
+- **d10** · 2026-10-29 · Le bouton fixe Ouvrir la conversation garde cp34 et sc-017#d2 : sans notification ni ouverture automatique, démarrage sans envoi si aucune conversation. Le diff unifié cp35 emploie diff2html 3.4.56 core selon adr-080, contrôles natifs, sanitisation Angular, manifeste complet et patch original. Retour à la lecture par l’onglet canonique sans changer le contexte ; sc-006 reste inchangé.
+  - Raison : Choix du rapport 18 retenu, aucune dépendance installée.
+  - Décidé par : product manager, délégation du product owner
+- **d11** · 2026-10-29 · Aucun KPI nouveau dans cette tranche : la démonstration complète des six points Terminé quand reste la preuve du résultat. La mesure de reprise sera réexaminée lors d’une demande de mesure dédiée, sans bloquer ni réduire cette composition.
+  - Raison : Choix produit courant délégué ; aucune cible chiffrée ou instrumentation inventée.
+  - Décidé par : product manager, délégation du product owner
+- **d12** · 2026-10-29 · Le découpage conserve intégralement req-078 à req-081 et req-083 à req-085 : aide, état/contexte, références, composition, finalisation et rendu source. Les six stories sont draft ; les quatre ADR sont proposed. Le contrôle auteur et la couverture ne constituent ni revue indépendante ni acceptation PM.
+  - Raison : Mission 24 bornée ; préparer une relecture indépendante sur un paquet cohérent.
+  - Décidé par : product manager, délégation du product owner
+- **d13** · 2026-10-29 · Autocontrôle auteur de mission 24 : 30 critères sur 30 cités, aucune lacune retournée par uncovered pour ftr-011 et ftr-012, quatre contrats à références locales résolues et champs historiques conservés. Les règles de contexte, reprise, source Git et navigation ont été confrontées aux sources citées. Les avertissements de vocabulaire technique et de taille restent visibles dans le rapport ; aucune revue indépendante ni acceptation PM n’est enregistrée ici. Le check-only validated est refusé par les quatre ADR proposées non relues, comme attendu.
+  - Raison : Checkpoint documentaire vérifiable pour relecture indépendante ; ne pas confondre contrôle auteur et passage de gate.
+  - Décidé par : product manager et architecte, autocontrôle auteur
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-29 · open · Quelle composition de l'aperçu et quelle sélection des invitations (ordre, nombre, absence de questions, données indisponibles), en conservant les comptes et le filtre de req-030 ? Décrire le guidage point par point après ouverture de l'artefact ; experience#d20 en fixe le but, sc-002#q1 et sc-010#q1 en portent les choix UX.
-  - Posée par : product manager
-  - Responsable : product owner et UX Designer
-  - Bloquante : oui
-  - Réponse partielle : ftr-011#d5, ftr-011#d6
-- **q3** · 2026-10-29 · open · Comment présenter les rubriques Méthode et leurs interactions pédagogiques, avec quelle source de contenu correspondant à la méthode de l'espace ? Fixer le détail des explications et l'accès à la personnalisation sans présumer un éditeur de configuration ; experience#d19 et req-083 donnent la cible.
-  - Posée par : product manager
-  - Responsable : UX Designer et architecte
-  - Bloquante : oui
-  - Réponse partielle : ftr-011#d5
-- **q4** · 2026-10-29 · open · Le contrat existant agf-studio-back:contracts/openapi.yaml et les contrôleurs de liste, détail, aperçu, liens et historique ont été lus lors de mission 01. artifact-list ne nécessite aucune évolution pour ftr-012. Restent à définir dans ftr-011 : données des invitations et des explications Méthode, contexte et références de conversation, identité de chaque commit et révisions du cumul, refus d'un OK devenu périmé, erreurs et fichiers créés, supprimés, renommés ou non textuels. Réconcilier les contrats de ftr-002 avec les contrôleurs réellement présents ; une déclaration YAML ne vaut pas implémentation.
-  - Posée par : product manager
-  - Responsable : architecte
-  - Bloquante : oui
-  - Réponse partielle : ftr-013#d1
-- **q5** · 2026-10-29 · open · Choisir l'apparence de l'accès à la conversation en bas à droite et ses éventuels états de notification (sc-017#q2), ainsi que le composant existant de diff Git, sa disposition et ses états accessibles (design#q27).
-  - Posée par : product manager
-  - Responsable : UX Designer et développeur
-  - Bloquante : non
-  - À revoir le : 2026-11-05
-  - Réponse partielle : ftr-011#d5
-- **q6** · 2026-10-29 · open · Souhaite-t-on mesurer la reprise effective du travail après l'arrivée sur l'aperçu ? Aucun KPI spécifique, niveau de référence ni cible datée n'est fixé pour cette feature ; la démonstration du résultat reste le critère à ce stade.
-  - Posée par : product manager
-  - Responsable : product manager
-  - Bloquante : non
-  - À revoir le : 2026-11-05

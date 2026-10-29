@@ -135,3 +135,12 @@ Origine : design · corrected · 2026-10-29 · UX Designer · r1
   - Posée par : UX Designer
   - Responsable : UX Designer
   - Bloquante : non
+
+Origine : design · answered · 2026-10-29 · UX designer · r1
+- **q27** · 2026-10-29 · answered · Quel visualiseur Git existant réutiliser pour sc-014 et cp35, en mode unifié ou côte à côte, avec quels états accessibles et quel traitement visuel des ajouts et suppressions ? Préciser le retour à la lecture et la navigation entre fichiers sans inventer un format de proposition. L’extension éventuelle de ce rendu à sc-006 demande une réconciliation avec req-025.
+  - Posée par : UX Designer
+  - Responsable : UX Designer et Architect
+  - Bloquante : non
+  - Réponse partielle : design#d16
+  - Réponse : design#d18
+  - Texte de la réponse : cp35 emploie diff2html 3.4.56 core unifié selon adr-080, avec fichiers et commandes natifs accessibles. Les ajouts sont marqués + et un fond navy-tint ; les retraits sont marqués − et un texte barré sur surface, sans couleur signifiant un jugement métier. Le patch original reste accessible. Retour à la lecture et navigation de fichiers selon sc-014 ; aucune extension à sc-006.

@@ -26,7 +26,7 @@ Un membre retrouve un artefact dans l'arbre ou par son titre ou son ID, le lit e
 - Arbre Méthode / Product Knowledge / Product Delivery, regroupement des artefacts et recherche locale sur titre ou ID.
 - Lecture rendue, onglets uniques par espace et clé, adresses directes, précédent/suivant, fermeture et débordement des onglets.
 - Masquage et restauration du panneau central, positions de lecture et isolation entre espaces.
-- Aperçu conservé avec comptes et filtre par statut ; liste filtrée accessible au centre ; accès existants aux repositories, au journal et à l'historique conservés.
+- Aperçu conservé avec comptes et filtre par statut ; liste filtrée accessible au centre ; repositories sous Méthode, journal dans le contexte de l’artefact, historique dans la lecture ; aucun accès global Tous les artefacts ni journal.
 
 **Hors périmètre**
 
@@ -89,4 +89,7 @@ Aucune. Les interfaces artifact-list, artifact, vault-overview et artifact-histo
   - Verdict : acceptée
 - **d12** · 2026-10-29 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par product manager, délégation du product owner
+  - Décidé par : product manager, délégation du product owner
+- **d13** · 2026-10-29 · Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
+  - Raison : Correction utilisateur après démarrage. req-076#ac5 est rattaché à sty-073 ; les stories restent in-progress, aucune nouvelle acceptation indépendante prétendue.
   - Décidé par : product manager, délégation du product owner

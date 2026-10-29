@@ -3,7 +3,7 @@ id: sc-007
 type: screen
 title: "Journal des décisions"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-008]
 prototype: null
 ---
@@ -16,7 +16,7 @@ Lire les décisions et les questions du vault, du plus récent au plus ancien, c
 
 ## Accès depuis
 
-La navigation du vault `[hypothèse]`
+La lecture de l'artefact qui possède des entrées courantes ou historiques. Le titre précise sa clé ; filtrer les entrées de l'API existante par origin, sans perdre celles dont source vaut history. Aucun accès générique dans la navigation. En cas d'erreur, présenter l'indisponibilité et Réessayer ; ne pas conclure à un journal vide.
 
 ## États
 
@@ -34,7 +34,7 @@ La navigation du vault `[hypothèse]`
 
 | Élément | data-testid |
 |---|---|
-| Entrée de la navigation qui ouvre le journal des décisions | `decision-log-nav-link` |
+| Accès au journal dans le contexte de l’artefact | `decision-log-nav-link` |
 | Liste du journal des décisions | `decision-log-list` |
 | Une entrée du journal | `decision-log-entry` |
 | Date d'une entrée | `decision-log-entry-date` |
@@ -52,4 +52,7 @@ La navigation du vault `[hypothèse]`
 
 - **d1** · 2026-10-22 · L'entrée de la navigation qui ouvre le journal porte l'identifiant de test decision-log-nav-link, et st5 dit « inconnue » pour la date, comme req-026#ac10.
   - Raison : Constats de la revue de conception de ftr-006 (ftr-006#d7, sty-064#d1) : aucun identifiant ne désignait l'entrée de navigation, et st5 disait « inconnu » pour la date.
+  - Décidé par : UX designer
+- **d2** · 2026-10-29 · Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
+  - Raison : Le contexte est porté par origin dans le contrat existant, historique compris.
   - Décidé par : UX designer

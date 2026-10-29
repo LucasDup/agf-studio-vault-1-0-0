@@ -105,6 +105,8 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 
 ## Interactions
 
+Travailler sur cet artefact change explicitement le contexte, null affichant Espace entier ; la confirmation de req-080 garde le brouillon de A et attend le CAS avant de montrer B. Un tour en cours interdit ce changement. Une invitation ouvre d’abord la question puis propose un brouillon à envoyer explicitement. Les références et les cibles qN proviennent des entrées validées, avec source worktree visible. Le cumul de toutes les questions et modifications reste dans la même conversation ; un seul contexte actif, aucune sélection multi-artefacts.
+
 Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne change pas le contexte du panneau de conversation (`experience#d21`).
 Dans ftr-011, « Travailler sur cet artefact » demande explicitement le changement ; le repère désigne l'artefact ou « Espace entier ». Un brouillon est conservé par conversation et contexte. Si A contient un brouillon non vide, une confirmation explique qu'il reste avec A : Annuler conserve A et son brouillon ; Confirmer sélectionne B avec son propre brouillon. Changer de contexte ne change jamais le cumul Git de la conversation ni les questions de A.
 La fermeture du panneau est un masquage ; les commandes « Interrompre » et « Abandonner » gardent leurs effets propres.
@@ -120,11 +122,8 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 - **d2** · 2026-10-29 · [déclaré] Travailler sur cet artefact change explicitement le contexte ; sans artefact le contexte est Espace entier. Les brouillons sont propres à conversation+contexte. Un brouillon non vide exige confirmation : annuler préserve A ; confirmer conserve son brouillon et ouvre B avec le sien. Aucun changement de contexte ne modifie la portée cumulative Git ni les questions. Le contexte multi-artefacts est exclu.
   - Raison : Mission 01 ; req-080 empêche de diriger vers B une demande préparée pour A.
   - Décidé par : UX et produit, délégation du product owner
+- **d3** · 2026-10-29 · Travailler sur cet artefact change explicitement le contexte, null affichant Espace entier ; la confirmation de req-080 garde le brouillon de A et attend le CAS avant de montrer B. Un tour en cours interdit ce changement. Une invitation ouvre d’abord la question puis propose un brouillon à envoyer explicitement. Les références et les cibles qN proviennent des entrées validées, avec source worktree visible. Le cumul de toutes les questions et modifications reste dans la même conversation ; un seul contexte actif, aucune sélection multi-artefacts.
+  - Raison : Choix UX de composition et contrat adr-077.
+  - Décidé par : UX designer
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-29 · open · Quel geste change explicitement le contexte de travail et que deviennent alors les questions en cours et les modifications non confirmées ? Préciser la conversation sans artefact de départ, le travail sur plusieurs artefacts, le passage depuis une question du document et la relecture dans la composition à trois zones.
-  - Posée par : UX Designer
-  - Responsable : product owner d’agf-studio
-  - Bloquante : non
-  - Réponse partielle : experience#d22, sc-010#d2

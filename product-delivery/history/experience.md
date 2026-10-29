@@ -55,6 +55,12 @@ Origine : experience · corrected · 2026-10-29 · UX Designer · r1
   - Remplace : experience#d8
   - Décidé par : product owner d’agf-studio
 
+Origine : experience · replaced · 2026-10-29 · UX designer, délégation du product owner · r1
+- **d24** · 2026-10-29 · [déclaré] Mission 01 : ftr-012 livre seulement la navigation sur les API existantes ; ftr-011 conserve la cible conversationnelle. Navigation commune : Aperçu, Tous les artefacts, Repositories liés, Journal des décisions, historique depuis la lecture. Le filtre reste sous les comptes au centre. La mémoire de navigation est limitée au seul espace ouvert ; changement d'espace ou rechargement la réinitialisent hors cible explicite de l'adresse.
+  - Raison : Choix réversibles délégués ; préserver les accès actuels et isoler les espaces sans dépendre de la conversation.
+  - Décidé par : UX et produit, délégation du product owner
+  - Remplacée par : experience#d26
+
 ## Questions ouvertes
 
 Origine : experience · corrected · - · - · r1

@@ -1,0 +1,593 @@
+{
+  "x-agf-change": {
+    "feature": "ftr-011",
+    "nature": "compatible",
+    "baseline": "agf-studio-back@00ede80df4bfbcf921799826307c723942670a78",
+    "merge": "Fusionner les opérations nommées et schémas associés ; conserver toutes les autres routes. Aucun en-tête OpenAPI de remplacement. Les nouveaux champs de réponse restent optionnels pour les anciens producteurs ; obligatoires au comportement ftr-011.",
+    "rules": [
+      "adr-078 et adr-080 ; propriétaire backend sty-081, rendu sty-082. Les anciens Review.changes, revision, Merge.state et leurs enums restent inchangés.",
+      "ftr-011 exige sourceDiff et mergeReady. Aucune modification connue = files vide, complete true, mergeReady false ; échec ou limitation ne prend jamais cette forme.",
+      "Manifeste maximal 500 fichiers et patch maximal 2 Mio UTF-8. Au-delà du manifeste : 503 review-limit ; au-delà du patch : manifeste entier, complete false et incompleteReason patch-limit, sans patch tronqué présenté complet. OK refusé 409 review-incomplete.",
+      "Diff calculé pendant finalisation, cache lié aux deux SHA et génération. GET sert en <= 1 s ou répond 503 review-not-ready. Même limite et preuve de complétude pour un ancien commit. Raw patch toujours disponible quand complete true, y compris renommages purs et marqueurs No newline.",
+      "POST merges idempotent par conversation+revision ; même demande retrouve l’opération persistée. Pendant récupération publication aucune nouvelle révision ne fusionne. Main avancée après file => incorporation+check puis nouveau revision et nouveau OK, même sans conflit.",
+      "Publication rejetée : respecter req-059 rollback local sûr ; résultat et intention restent durables. Publication ambiguë : vérifier remote avant rollback ou retry. Ne jamais annuler une tête locale avancée par une autre opération. Serialization espace conservée tant que résultat ambigu. Les nouveaux détails restent dans phase/publicationOutcome/recoverable, sans élargir silencieusement Merge.code."
+    ]
+  },
+  "paths": {
+    "/api/v1/conversations/{id}/review": {
+      "get": {
+        "operationId": "getReview",
+        "summary": "Les changements proposés, un diff en ligne par artefact touché, à la révision relue (req-049#ac1)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Les changements proposés ; `changes` est vide tant que l'agent n'a rien écrit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Review"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "agent-busy ou finalization-pending ; aucun faux diff vide.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "review-not-ready ou source-unavailable ; aucun faux diff vide.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Secondes avant un nouvel essai."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/merges": {
+      "post": {
+        "operationId": "approveAndMerge",
+        "summary": "« OK » sur la révision relue : contrôles puis fusion dans la branche principale, avec l'identité de celui qui clique (req-049#ac2, req-049#ac3, req-050)",
+        "description": "Asynchrone : les fusions d'un espace passent une à la fois (sty-024#c4) et check.py peut dépasser une seconde. Le résultat se lit sur getMerge et arrive sur le flux en événement `merge`.\nLa fusion ne porte que sur la révision envoyée, celle que l'utilisateur a relue (ftr-002#d10). Quand l'agent résout un conflit avec la branche principale (sty-025#c1), la fusion s'arrête `bloquee` avec le code `conflict-resolved` : la révision résolue est proposée en relecture, et seul un nouveau « OK » sur elle la fusionne.\n",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "description": "La `revision` de getReview que l'utilisateur a relue."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "La fusion est demandée.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`/api/v1/conversations/{id}/merges/{mergeId}`"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Merge"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rien n'est fusionné. `code` : `review-outdated` (la révision a changé depuis la relecture : relire puis « OK » de nouveau), `nothing-to-merge` (aucun changement proposé), `conversation-merged` (déjà fusionnée), `conversation-abandoned`, `conversation-expired`, `agent-busy` (l'agent écrit encore). review-incomplete, finalization-pending ou publication-recovery-pending : aucun nouveau résultat fusionné.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/merges/{mergeId}": {
+      "get": {
+        "operationId": "getMerge",
+        "summary": "L'état d'une fusion demandée et, si elle est bloquée, ce qui la bloque (req-050)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mergeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "La fusion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Merge"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found` ou `merge-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/commits/{commit}/diff": {
+      "get": {
+        "operationId": "getConversationCommitDiff",
+        "description": "SHA complet associé à un tour de cette conversation ; compare son parent exact, pas main courant ; 404 commit-not-found sinon. Aucun OK sur cette route.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "commit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SourceDiff"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found ou commit-not-found : SHA absent des tours de cette conversation.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "agent-busy, conversation-expired, conversation-merged ou conversation-abandoned",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "source-unavailable ; aucun résultat vide substitué",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Secondes avant un nouvel essai."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ArtifactChange": {
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "segments"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "text"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "added",
+                    "removed",
+                    "kept"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Merge": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "description": "La révision relue sur laquelle « OK » a été donné."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "en-attente",
+              "en-cours",
+              "fusionnee",
+              "bloquee"
+            ],
+            "description": "`en-attente` tant qu'une autre fusion de l'espace tourne (sty-024#c4)."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "conflict-resolved",
+              "duplicate-id",
+              "check-error",
+              "review-outdated"
+            ],
+            "description": "Cause d'une fusion `bloquee` (req-050) : `conflict` (conflit que l'agent n'a pas résolu), `conflict-resolved` (l'agent a résolu le conflit : relire la nouvelle révision et donner un nouveau « OK », ftr-002#d10), `duplicate-id` (identifiant en double), `check-error` (autre erreur de check.py), `review-outdated` (la révision a changé avant la fusion)."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui dit ce qui bloque, sans trace technique."
+          },
+          "findings": {
+            "type": "array",
+            "description": "Les constats de check.py qui bloquent (`duplicate-id`, `check-error`).",
+            "items": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "mergedBy": {
+            "type": "string",
+            "description": "Identité git de celui qui a cliqué « OK », portée par le commit de fusion (`fusionnee`, req-049#ac2)."
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "checking",
+              "integrating",
+              "publishing",
+              "complete",
+              "blocked"
+            ]
+          },
+          "recoverable": {
+            "type": "boolean"
+          },
+          "publicationOutcome": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "published",
+              "local-only",
+              "rejected",
+              "unknown"
+            ]
+          },
+          "resultCommit": {
+            "type": "string"
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "description": "Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code applicatif de l'erreur (`vault-not-found`…)."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Référence de log."
+          }
+        }
+      },
+      "Review": {
+        "type": "object",
+        "required": [
+          "revision",
+          "changes"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "description": "Identifiant opaque de l'état relu des changements ; il change à chaque écriture de l'agent, résolution de conflit comprise."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtifactChange"
+            }
+          },
+          "sourceDiff": {
+            "$ref": "#/components/schemas/SourceDiff"
+          },
+          "generation": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mergeReady": {
+            "type": "boolean"
+          },
+          "unavailableReason": {
+            "type": "string"
+          }
+        }
+      },
+      "SourceDiff": {
+        "type": "object",
+        "required": [
+          "scope",
+          "baseCommit",
+          "headCommit",
+          "files",
+          "complete"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "cumulative",
+              "commit"
+            ]
+          },
+          "baseCommit": {
+            "type": "string"
+          },
+          "headCommit": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceFile"
+            }
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "incompleteReason": {
+            "type": "string"
+          },
+          "rawPatch": {
+            "type": "string",
+            "description": "Patch Git original complet, jamais reconstruit depuis HTML ou segments."
+          }
+        },
+        "description": "complete=true exige rawPatch original et un manifeste entier ; binaire peut avoir seulement ses marqueurs Git. complete=false exige incompleteReason et interdit OK. Une création compare au tree vide si le commit n’a pas de parent."
+      },
+      "SourceFile": {
+        "type": "object",
+        "required": [
+          "changeKind",
+          "binary"
+        ],
+        "properties": {
+          "oldPath": {
+            "type": "string"
+          },
+          "newPath": {
+            "type": "string"
+          },
+          "changeKind": {
+            "type": "string",
+            "enum": [
+              "added",
+              "modified",
+              "deleted",
+              "renamed",
+              "copied",
+              "type-changed"
+            ]
+          },
+          "binary": {
+            "type": "boolean"
+          },
+          "patch": {
+            "type": "string",
+            "description": "Patch Git original de ce fichier, absent si binaire ; marqueurs de fin de ligne conservés."
+          }
+        },
+        "description": "added exige newPath ; deleted exige oldPath ; modified, renamed, copied et type-changed exigent oldPath et newPath. Chemins relatifs Git, jamais interprétés comme HTML ou chemins locaux du client."
+      }
+    }
+  }
+}

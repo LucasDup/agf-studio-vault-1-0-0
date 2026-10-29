@@ -1,0 +1,349 @@
+{
+  "x-agf-change": {
+    "feature": "ftr-011",
+    "nature": "compatible",
+    "baseline": "agf-studio-back@00ede80df4bfbcf921799826307c723942670a78",
+    "merge": "Fusionner les opérations nommées et schémas associés ; conserver toutes les autres routes. Aucun en-tête OpenAPI de remplacement. Les nouveaux champs de réponse restent optionnels pour les anciens producteurs ; obligatoires au comportement ftr-011.",
+    "rules": [
+      "adr-077 ; propriétaire sty-078. Les IDs sont persistés, monotones par conversation, et ne redémarrent pas avec le processus.",
+      "start/text/voice/tool/changes/end/error portent turnId ; text porte messageId ; start porte contexte immuable. changes porte SHA seulement si commit et revision après finalisation. end est terminal exactement une fois ; doublons réseau dédupliqués par id.",
+      "Snapshot messages+cursor atomique, replay strictement après Last-Event-ID. Persister avant émission ; masquer puis chiffrer les payloads persistés. Déconnexion et masquage ne terminent pas le tour.",
+      "Événement <= 64 Kio après sérialisation ; fragments textuels découpés avant persistance ; limites de l’agrégat conversations applicables. Référence et état terminaux ne sont jamais coupés arbitrairement."
+    ]
+  },
+  "paths": {
+    "/api/v1/conversations/{id}/stream": {
+      "get": {
+        "operationId": "streamConversation",
+        "summary": "Les événements de la session, en flux (adr-055)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Reprise après le dernier événement reçu."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Flux `text/event-stream`, `Cache-Control: no-store` ; chaque événement est une ligne JSON de type `StreamEvent`.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "cursor-unavailable : curseur étranger, inconnu ou hors rétention ; recharger getConversation puis reprendre après son cursor.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ArtifactReference": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "resolved"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "string",
+            "pattern": "^[qd][1-9][0-9]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "description": "artifact-not-found, entry-not-found ou source-unavailable ; pas de suppression silencieuse des erreurs inconnues."
+          }
+        }
+      },
+      "ConversationContext": {
+        "type": "object",
+        "required": [
+          "artifact",
+          "version"
+        ],
+        "properties": {
+          "artifact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Clé canonique validée selon adr-074 ; null = Espace entier."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "Merge": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "description": "La révision relue sur laquelle « OK » a été donné."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "en-attente",
+              "en-cours",
+              "fusionnee",
+              "bloquee"
+            ],
+            "description": "`en-attente` tant qu'une autre fusion de l'espace tourne (sty-024#c4)."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "conflict-resolved",
+              "duplicate-id",
+              "check-error",
+              "review-outdated"
+            ],
+            "description": "Cause d'une fusion `bloquee` (req-050) : `conflict` (conflit que l'agent n'a pas résolu), `conflict-resolved` (l'agent a résolu le conflit : relire la nouvelle révision et donner un nouveau « OK », ftr-002#d10), `duplicate-id` (identifiant en double), `check-error` (autre erreur de check.py), `review-outdated` (la révision a changé avant la fusion)."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui dit ce qui bloque, sans trace technique."
+          },
+          "findings": {
+            "type": "array",
+            "description": "Les constats de check.py qui bloquent (`duplicate-id`, `check-error`).",
+            "items": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "mergedBy": {
+            "type": "string",
+            "description": "Identité git de celui qui a cliqué « OK », portée par le commit de fusion (`fusionnee`, req-049#ac2)."
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "checking",
+              "integrating",
+              "publishing",
+              "complete",
+              "blocked"
+            ]
+          },
+          "recoverable": {
+            "type": "boolean"
+          },
+          "publicationOutcome": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "published",
+              "local-only",
+              "rejected",
+              "unknown"
+            ]
+          },
+          "resultCommit": {
+            "type": "string"
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "description": "Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code applicatif de l'erreur (`vault-not-found`…)."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Référence de log."
+          }
+        }
+      },
+      "StreamEvent": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "start",
+              "text",
+              "voice",
+              "tool",
+              "changes",
+              "end",
+              "error",
+              "state",
+              "merge"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "description": "Fragment de la réponse (`text`), ou message d'erreur en français, sans trace technique (`error`)."
+          },
+          "voice": {
+            "type": "string",
+            "description": "Voix prise par le super agent (`voice`) : pm, analyst, architect, ux."
+          },
+          "tool": {
+            "type": "string",
+            "description": "Résumé d'un appel d'outil, sans secret (`tool`)."
+          },
+          "revision": {
+            "type": "string",
+            "description": "Nouvelle révision des changements proposés (`changes`), à relire par getReview."
+          },
+          "interrupted": {
+            "type": "boolean",
+            "description": "Vrai quand la réponse s'arrête sur une interruption (`end`, req-051#ac3)."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "org-policy",
+              "model-refused",
+              "cli-missing",
+              "session-failed",
+              "agent-failed"
+            ],
+            "description": "Cause d'une erreur (`error`) : `org-policy` (politique de l'organisation GitHub), `model-refused` (modèle refusé), `cli-missing` (Copilot CLI absent), `session-failed` (autre échec d'ouverture de session), `agent-failed` (la session s'arrête en cours de réponse) (sty-021#c1, req-056). Aucun conteneur ne reste lancé après une erreur d'ouverture (sty-021#c2)."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "en-cours",
+              "en-attente-ok",
+              "abandonnee",
+              "fusionnee",
+              "expiree"
+            ],
+            "description": "Nouvel état de la conversation (`state`)."
+          },
+          "merge": {
+            "$ref": "#/components/schemas/Merge"
+          },
+          "turnId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ConversationContext"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "interrupted",
+              "failed",
+              "finalization-failed"
+            ]
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtifactReference"
+            }
+          }
+        }
+      }
+    }
+  }
+}

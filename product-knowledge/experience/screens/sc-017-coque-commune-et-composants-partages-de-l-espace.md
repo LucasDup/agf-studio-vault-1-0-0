@@ -79,6 +79,10 @@ Chaque identifiant de ce tableau est porté par le composant lui-même, une seul
 
 ## Interactions
 
+Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
+
+Les trois rubriques pédagogiques de Méthode ouvrent au centre une liste de rôles, une liste de types dépliables avec statuts et transitions expliquées, ou le texte de personnalisation. Chaque rubrique montre la version installée et distingue chargement, contenu, indisponibilité avec Réessayer. Repositories liés reste une entrée distincte, sans prétendre être une explication pédagogique.
+
 Les règles d'ouverture commune, d'onglets et de restauration sont celles de l'experience ; les identifiants ci-dessus sont proposés pour la cible, pas constatés dans le code.
 Le bandeau conserve l'identité de l'espace ; l'arbre porte la navigation de la cible.
 La tranche ftr-012 applique req-076, req-077, req-086 et req-087 ; ftr-011 ajoute la conversation. La recherche utilise toute la liste même si un filtre de statut est actif. La conservation est en mémoire dans le seul espace courant ; changer d'espace réinitialise cet état, recharger ne restaure que la cible de l'adresse.
@@ -92,5 +96,8 @@ Les sections et dossiers sont des boutons repliables avec état annoncé ; les f
 - **d2** · 2026-10-29 · [déclaré] Les règles de recherche, onglets, focus, restauration et changement d'espace sont celles de req-077, req-086, req-087 et des interactions de cet écran. Les deux panneaux masqués gardent les commandes de restauration. Le bouton de conversation est fixe en bas à droite, sans notification ni ouverture automatique ; sans conversation il ouvre le démarrage sans envoyer. La conversation reste hors ftr-012.
   - Raison : Mission 01 : décisions UX déléguées, conservation en mémoire seulement et absence de fausse conversation.
   - Décidé par : UX et produit, délégation du product owner
+- **d3** · 2026-10-29 · Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
+  - Raison : Direction explicite mission 24, implémentation frontend 25 ; aucune nouvelle API.
+  - Décidé par : UX designer
 
 ## Questions ouvertes

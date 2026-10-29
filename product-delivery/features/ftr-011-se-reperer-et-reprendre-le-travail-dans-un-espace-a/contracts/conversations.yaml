@@ -1,0 +1,856 @@
+{
+  "x-agf-change": {
+    "feature": "ftr-011",
+    "nature": "compatible",
+    "baseline": "agf-studio-back@00ede80df4bfbcf921799826307c723942670a78",
+    "merge": "Fusionner les opérations nommées et schémas associés ; conserver toutes les autres routes. Aucun en-tête OpenAPI de remplacement. Les nouveaux champs de réponse restent optionnels pour les anciens producteurs ; obligatoires au comportement ftr-011.",
+    "rules": [
+      "adr-077, adr-079 ; propriétaires sty-078, sty-079 ; composition sty-080.",
+      "Toutes les opérations restent limitées à l’utilisateur et à l’espace autorisés. Les contrôles existants d’accès et de rétention restent applicables.",
+      "Avant admission, document chiffré BSON projeté <= 12 Mio ; réserver 2 Mio par tour. À la borne des événements : arrêter proprement le tour avec terminal failed, conserver le partiel, aucun tronquage silencieux. Conserver le verrou jusqu’à finalisation.",
+      "Références agf explicites validées côté serveur, entrée facultative qN/dN ; traiter les types sans entrées selon les définitions installées sans appeler entries à l’aveugle. Toute autre erreur reste visible.",
+      "GET worktree : sortie maximale 2 Mio, 413 artifact-limit sinon ; délai de lecture 1 s puis 503. Commandes méthode via AgfMethodProcessLimiter accepté, sans pool privé. Aucune exception homepage étendue."
+    ]
+  },
+  "paths": {
+    "/api/v1/conversations/{id}": {
+      "get": {
+        "operationId": "getConversation",
+        "summary": "Une conversation, ses messages et son état, pour l'ouvrir ou la reprendre depuis la liste (req-053#ac2)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "La conversation et ses messages, dans l'ordre.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ConversationDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateConversation",
+        "summary": "Abandonner une conversation, ou reprendre une conversation abandonnée (ftr-002#d11, req-053#ac2, req-053#ac3)",
+        "description": "`abandonnee` : abandon explicite depuis `en-cours` ou `en-attente-ok` ; l'agent est arrêté, rien n'est fusionné, le conteneur de session est détruit après la copie des journaux (adr-046, adr-054) ; la branche vit jusqu'à `keptUntil` (adr-048).\n`en-cours` : reprise d'une conversation `abandonnee` dont la rétention n'est pas échue ; une nouvelle session s'ouvre sur le worktree de la conversation, et les messages et les changements proposés se relisent par getConversation et getReview (sty-028#c2).\n",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "state"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "abandonnee",
+                      "en-cours"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "La conversation dans son nouvel état.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Conversation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rien ne change. `code` : `conversation-merged` (déjà fusionnée), `conversation-expired` (rétention échue : elle ne peut plus être reprise, req-053#ac3), `transition-not-allowed` (abandon d'une conversation déjà abandonnée, reprise d'une conversation qui n'est pas abandonnée).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/messages": {
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "Envoyer un message au super agent (req-029#ac2)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000
+                  },
+                  "contextVersion": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "description": "Toujours fourni par ftr-011. Absent : contexte courant capturé atomiquement pour compatibilité."
+                  },
+                  "clientMessageId": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "description": "Identifiant opaque de retry, toujours fourni par ftr-011. Même ID et contenu = même tour ; contenu différent = 409 message-conflict."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Message pris en compte ; la réponse arrive sur conversation-stream (req-039). Une conversation `en-attente-ok` repasse `en-cours`.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`/api/v1/conversations/{id}/stream`"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "messageId",
+                        "turnId",
+                        "context"
+                      ],
+                      "properties": {
+                        "messageId": {
+                          "type": "string"
+                        },
+                        "turnId": {
+                          "type": "string"
+                        },
+                        "context": {
+                          "$ref": "#/components/schemas/ConversationContext"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`conversation-not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Message refusé. `code` : `conversation-merged`, `conversation-abandoned` (à reprendre d'abord par updateConversation), `conversation-expired` (req-053#ac3), `agent-busy` (l'agent répond encore : attendre l'événement `end` ou interrompre). context-outdated (relire le contexte, conserver le brouillon), message-conflict, finalization-pending ; aucune mutation lors du refus.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "conversation-limit : agrégat durable proche de sa borne ; aucun tour accepté, proposer une nouvelle conversation en conservant le brouillon.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "runtime-unavailable ou persistence-unavailable ; aucun 202 avant persistance du message et acquisition atomique du tour.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Secondes avant un nouvel essai."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/context": {
+      "put": {
+        "operationId": "setConversationContext",
+        "description": "CAS hors activité ; même clé = aucune nouvelle version ; changement accepté incrémente exactement de 1. Valider la clé dans la source de conversation.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ConversationContext"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found ou artifact-not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "context-outdated, agent-busy, finalization-pending ou état de conversation incompatible ; aucun changement.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "source-unavailable ; aucun résultat vide substitué",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Secondes avant un nouvel essai."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "artifact",
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "artifact": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/artifacts/{key}": {
+      "get": {
+        "operationId": "getConversationArtifact",
+        "description": "Lecture cohérente du worktree quand agent arrêté, mêmes clés que le lecteur principal (adr-074). Retourne aussi les entrées historiques rattachées à cette clé. Une entrée de liste est ciblable. Aucun chemin arbitraire. Cache interdit entre sources. Pendant écriture/finalisation : 409 agent-busy ; réessayer après end.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ConversationArtifact"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found ou artifact-not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "agent-busy, conversation-expired, conversation-merged ou conversation-abandoned",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "source-unavailable ; aucun résultat vide substitué",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Secondes avant un nouvel essai."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Artifact": {
+        "type": "object",
+        "required": [
+          "key",
+          "type",
+          "title",
+          "status",
+          "family",
+          "sourcePath",
+          "frontmatterReadable",
+          "fields",
+          "body"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "Nom de type de la méthode ; le front le montre en tag (req-017#ac1)."
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "Valeur du statut telle que la méthode l'écrit."
+          },
+          "family": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Famille de la pastille (adr-035) ; nulle quand le statut est inconnu (req-017#ac5). Valeurs à préciser avec le design (design#q10)."
+          },
+          "sourcePath": {
+            "type": "string",
+            "description": "Chemin du fichier source dans le vault (req-019#ac2)."
+          },
+          "frontmatterReadable": {
+            "type": "boolean",
+            "description": "Faux quand le frontmatter n'est pas du YAML valide ; `fields` est alors vide et `body` est renvoyé quand même (req-017#ac6)."
+          },
+          "fields": {
+            "type": "array",
+            "description": "Champs du frontmatter, typés (adr-035). Les champs de lien y figurent avec le genre `link` mais ne se rendent pas en tags (req-017#ac2) ; ils se lisent sur la route artifact-links. Quels champs se rendent en tags est à préciser (cap-consultation#q4).",
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            }
+          },
+          "body": {
+            "type": "string",
+            "description": "Corps markdown brut, sans le frontmatter."
+          }
+        }
+      },
+      "ArtifactReference": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "resolved"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "string",
+            "pattern": "^[qd][1-9][0-9]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "description": "artifact-not-found, entry-not-found ou source-unavailable ; pas de suppression silencieuse des erreurs inconnues."
+          }
+        }
+      },
+      "Conversation": {
+        "type": "object",
+        "required": [
+          "id",
+          "trigramme",
+          "state",
+          "createdAt",
+          "lastActivityAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "trigramme": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string",
+            "description": "Clé de l'artefact de départ, si la conversation est ouverte à côté d'un artefact."
+          },
+          "subject": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "en-cours",
+              "en-attente-ok",
+              "abandonnee",
+              "fusionnee",
+              "expiree"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastActivityAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Dernier message ou dernier événement de l'agent ; sert la durée d'inactivité qui fait passer à `abandonnee` (ftr-002#d11)."
+          },
+          "keptUntil": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fin de la rétention d'une conversation `abandonnee` (jrn-013#q1) ; absent dans les autres états."
+          },
+          "context": {
+            "$ref": "#/components/schemas/ConversationContext"
+          },
+          "activity": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "running",
+              "finalizing",
+              "merging"
+            ]
+          },
+          "reviewGeneration": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "ConversationArtifact": {
+        "type": "object",
+        "required": [
+          "artifact",
+          "source",
+          "entryTargets"
+        ],
+        "properties": {
+          "artifact": {
+            "$ref": "#/components/schemas/Artifact"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "kind",
+              "conversationId",
+              "headCommit",
+              "worktreeVersion",
+              "dirty"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "conversation"
+                ]
+              },
+              "conversationId": {
+                "type": "string"
+              },
+              "headCommit": {
+                "type": "string"
+              },
+              "worktreeVersion": {
+                "type": "string"
+              },
+              "dirty": {
+                "type": "boolean"
+              }
+            }
+          },
+          "entryTargets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "source",
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[qd][1-9][0-9]*$"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "artifact",
+                    "history"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "description": "Pour qN/dN : cible en vigueur prioritaire, sinon dernière révision historique rN pour cet identifiant. Les anciennes révisions restent lisibles dans le journal, sans plusieurs ancres identiques."
+      },
+      "ConversationContext": {
+        "type": "object",
+        "required": [
+          "artifact",
+          "version"
+        ],
+        "properties": {
+          "artifact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Clé canonique validée selon adr-074 ; null = Espace entier."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "ConversationDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Conversation"
+          },
+          {
+            "type": "object",
+            "required": [
+              "messages"
+            ],
+            "properties": {
+              "messages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "role",
+                    "text",
+                    "at"
+                  ],
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "user",
+                        "agent"
+                      ]
+                    },
+                    "voice": {
+                      "type": "string",
+                      "description": "Voix prise par le super agent pour ce message (`agent`) : pm, analyst, architect, ux (adr-056)."
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "messageId": {
+                      "type": "string"
+                    },
+                    "turnId": {
+                      "type": "string"
+                    },
+                    "context": {
+                      "$ref": "#/components/schemas/ConversationContext"
+                    },
+                    "references": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ArtifactReference"
+                      }
+                    },
+                    "commit": {
+                      "type": "string",
+                      "description": "SHA immuable, absent sans commit ; jamais un nom de branche."
+                    },
+                    "terminal": {
+                      "type": "string",
+                      "enum": [
+                        "complete",
+                        "interrupted",
+                        "failed",
+                        "finalization-failed"
+                      ]
+                    }
+                  }
+                }
+              },
+              "cursor": {
+                "type": "string",
+                "description": "Snapshot atomique des messages et événements persistés ; chaîne opaque, 0 avant le premier événement."
+              }
+            }
+          }
+        ]
+      },
+      "Field": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "list",
+              "link"
+            ],
+            "description": "Genre du champ, d'après les champs de lien que resolve.py --artefact nomme pour le type."
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "description": "Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code applicatif de l'erreur (`vault-not-found`…)."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Référence de log."
+          }
+        }
+      }
+    }
+  }
+}

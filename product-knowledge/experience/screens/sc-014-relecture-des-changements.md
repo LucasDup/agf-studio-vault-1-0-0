@@ -65,13 +65,13 @@ Ces accès rouvrent le panneau central s'il est masqué, en gardant la conversat
 La relecture se fonde sur les commits et les différences Git existants, sans modèle de proposition propre au produit (`experience#d22`).
 Une correction se demande à l'agent ; elle est sauvegardée dans un nouveau commit à la fin du tour qui modifie les fichiers (`adr-048`).
 Le commit sauvegarde le travail de la conversation ; « OK » conserve l'intégration globale de req-049, jamais l'intégration du seul fichier affiché.
-La base du diff cumulé, son actualisation si la branche principale ou la conversation évolue pendant la relecture, et la garantie que « OK » porte sur le contenu relu doivent être précisés avant réalisation.
-Le rendu des fichiers non textuels, du frontmatter, des suppressions et des renommages doit également être précisé ; la liste de relecture ne doit pas omettre un fichier concerné par l'intégration.
-Le comportement du profil connexion éteinte suit adr-070 ; les états existants sur le push décrivent les cas où celui-ci est requis.
+La relecture suit adr-078 et adr-080 : un commit est comparé à son parent, le cumul aux deux têtes et à sa génération. Liste native des fichiers et portée au-dessus du diff unifié ; texte source original échappé et téléchargement accessibles. Création, suppression, renommage pur et binaire ont des libellés explicites. Erreur, chargement, incomplet ou finalisation empêchent OK ; aucun changement complet est distinct. Une révision périmée invite à relire puis confirmer le cumul. Retour à la lecture par l’onglet canonique, focus rendu à la commande d’ouverture ; conversation conservée.
+Le comportement du profil connexion éteinte suit adr-072 sous ses conditions d’activation avec ftr-004 ; les états existants sur le push décrivent les cas où celui-ci est requis.
+
+## Décisions
+
+- **d1** · 2026-10-29 · La relecture suit adr-078 et adr-080 : un commit est comparé à son parent, le cumul aux deux têtes et à sa génération. Liste native des fichiers et portée au-dessus du diff unifié ; texte source original échappé et téléchargement accessibles. Création, suppression, renommage pur et binaire ont des libellés explicites. Erreur, chargement, incomplet ou finalisation empêchent OK ; aucun changement complet est distinct. Une révision périmée invite à relire puis confirmer le cumul. Retour à la lecture par l’onglet canonique, focus rendu à la commande d’ouverture ; conversation conservée.
+  - Raison : Évite de valider un diff incomplet ou un seul commit.
+  - Décidé par : UX designer
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-29 · open · Quelle base et quelles révisions exactes définissent le diff cumulé avant OK, et comment garantir que l’intégration porte sur le contenu relu si la branche principale ou la conversation change pendant la relecture ? Préciser les cas sans changement, d’échec de lecture du diff, de création, suppression, renommage, frontmatter et fichiers non textuels ; ne pas masquer de changement qui sera intégré.
-  - Posée par : UX Designer
-  - Responsable : Architect et Business Analyst
-  - Bloquante : non

@@ -1,0 +1,59 @@
+---
+id: sty-081
+type: story
+title: "Finaliser les tours et fusionner le cumul relu sans doublon"
+status: draft
+template_version: 4
+requirements: [req-085]
+depends_on: [sty-078]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-081 · Finaliser les tours et fusionner le cumul relu sans doublon
+
+## Description
+
+Rendre durables la finalisation backend et la validation de la révision entière, avec reprise après arrêt ou erreur réseau.
+
+## Critères d'acceptation
+
+- `req-085#ac1` — Relire tous les changements.
+- `req-085#ac2` — Ne pas valider seulement le commit consulté.
+- `req-085#ac3` — Relire une correction.
+
+### c1 · Révision périmée
+
+```gherkin
+Étant donné une relecture suivie d’une avance de main pendant la file de fusion
+Quand OK est traité
+Alors une nouvelle relecture est requise même sans conflit et rien de périmé n’est accepté
+```
+
+### c2 · Reprise idempotente
+
+```gherkin
+Étant donné un arrêt entre commit, persistance et publication
+Quand le traitement reprend
+Alors le même tour ou la même opération de fusion ne crée pas un second commit ni une seconde intégration
+```
+
+### c3 · Diff incomplet
+
+```gherkin
+Étant donné un manifeste ou un patch dépasse les limites ou échoue
+Quand la relecture est demandée
+Alors l’indisponibilité est explicite et OK reste interdit
+```
+
+## Limites
+
+Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
+
+## Références
+
+- sc-014
+- adr-048
+- adr-049
+- adr-078
+- ftr-011 — conversation-review.yaml

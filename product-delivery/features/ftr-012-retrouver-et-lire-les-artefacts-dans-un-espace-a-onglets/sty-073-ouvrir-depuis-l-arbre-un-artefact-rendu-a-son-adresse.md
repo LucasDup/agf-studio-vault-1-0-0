@@ -18,6 +18,8 @@ Un membre parcourt l'arbre alimenté par le back end existant et ouvre une lectu
 
 ## Critères d'acceptation
 
+- `req-076#ac5` — Placement demandé par le product owner après le démarrage, sans modifier les anciens critères.
+
 - `req-076#ac1` « Les trois sections »
 - `req-076#ac2` « Replier puis déplier une section »
 - `req-076#ac3` « Regrouper les seuls artefacts »

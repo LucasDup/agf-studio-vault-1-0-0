@@ -63,12 +63,24 @@ Et les sections, la recherche et le retour à l'aperçu restent accessibles
 Et un échec ne présente pas les artefacts d'un autre espace
 ```
 
+### ac5 · Placer les accès dans leur contexte
+
+```gherkin
+Étant donné un espace et un artefact possédant des entrées courantes ou historiques
+Quand l'utilisateur parcourt la navigation et ouvre cet artefact
+Alors Repositories liés est accessible sous Méthode
+Et aucun accès global Tous les artefacts ou Journal des décisions n'est affiché
+Et le journal de cet artefact présente ses seules entrées, historiques comprises
+Et les comptes et le filtre de statut ouvrent encore la liste filtrée
+Et les artefacts restent accessibles par arbre et recherche
+```
+
 ## Sources
 
 - Navigation retenue le 2026-10-29, `experience#d19`, coque `sc-017` [document].
 
 ## Hors périmètre
 
-- Les chemins source déterminent la racine puis les dossiers sous le type ; un type inconnu reste affiché sous son libellé. Les accès aux repositories et au journal restent dans la navigation d'espace, l'historique dans la lecture ; aucun nouveau graphe n'est requis ici.
+- Les chemins source déterminent la racine puis les dossiers sous le type ; un type inconnu reste affiché sous son libellé. Repositories liés est sous Méthode et le journal est dans le contexte de son artefact ; l’historique reste dans la lecture ; aucun nouveau graphe n'est requis ici.
 - Le contenu explicatif de Méthode est un comportement distinct.
 

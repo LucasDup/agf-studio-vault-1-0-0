@@ -1,0 +1,261 @@
+{
+  "x-agf-change": {
+    "feature": "ftr-011",
+    "nature": "compatible",
+    "baseline": "agf-studio-back@00ede80df4bfbcf921799826307c723942670a78",
+    "merge": "Fusionner les opérations nommées et schémas associés ; conserver toutes les autres routes. Aucun en-tête OpenAPI de remplacement. Les nouveaux champs de réponse restent optionnels pour les anciens producteurs ; obligatoires au comportement ftr-011.",
+    "rules": [
+      "Propriétaire sty-077. agents : agf-method catalogue agents, tous les agents installés y compris équipe, sans liste fixe de six. Projeter name/icon/title/description/supervisor/shipped ; ne pas exposer file ou problèmes bruts.",
+      "lifecycles : ids patterns donne les types ; resolve --artefact <type> donne values.type/owner/skill/statuses/initial_status/transitions/gates/gates_fr. Lire values directement, jamais values.artefact ni --key artefact. Normaliser chaque transition en from/to/gates, utiliser les explications gates_fr disponibles sinon identifiant explicite de gate, sans invention.",
+      "customization : aide installée agf-method/help/customization.md ; agents.md, artefacts.md et cycles-de-vie.md sont des références pédagogiques installées, pas des substituts aux définitions courantes. Liste fixe de topics, aucun chemin fourni par client. Markdown assaini, aucune édition de configuration.",
+      "Toute source manquante, illisible, problems non vide ou forme non reconnue rend la rubrique indisponible. Ne pas traiter un problème inconnu comme absence normale.",
+      "Préparer un snapshot cohérent hors requête par AgfMethodProcessLimiter partagé accepté ; invalider sur empreinte de sources installées/custom et après synchronisation du vault. Réponse <=1 s depuis snapshot exact ; cold/mismatch =503 et refresh coalescé, sans servir un cache antérieur comme courant. Maximum 1 Mio sérialisé par rubrique ; au-delà 503 method-help-limit. Pas d’extension de l’exception homepage."
+    ]
+  },
+  "paths": {
+    "/api/v1/spaces/{trigramme}/method-help/{topic}": {
+      "get": {
+        "operationId": "getMethodHelp",
+        "description": "Projection en lecture seule de la méthode installée. agents exige agents ; lifecycles exige types ; customization exige markdown. Les autres champs de contenu sont absents. Aucun contenu générique de secours.",
+        "parameters": [
+          {
+            "name": "trigramme",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{3}$"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "agents",
+                "lifecycles",
+                "customization"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rubrique cohérente avec les sources installées.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MethodHelp"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "space-not-found ou method-topic-not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "method-help-unavailable, method-help-invalid ou method-help-limit ; Réessayer, sans configuration brute ni trace exposée.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Secondes avant un nouvel essai."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MethodAgent": {
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "description",
+          "supervisor",
+          "shipped"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "supervisor": {
+            "type": "boolean"
+          },
+          "shipped": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MethodHelp": {
+        "type": "object",
+        "required": [
+          "topic",
+          "methodVersion",
+          "sourceRevision"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "agents",
+              "lifecycles",
+              "customization"
+            ]
+          },
+          "methodVersion": {
+            "type": "string"
+          },
+          "sourceRevision": {
+            "type": "string",
+            "description": "Empreinte des seuls fichiers installés et personnalisations lus ; pas uniquement version du paquet."
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodAgent"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodType"
+            }
+          },
+          "markdown": {
+            "type": "string"
+          }
+        }
+      },
+      "MethodTransition": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "gates"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MethodType": {
+        "type": "object",
+        "required": [
+          "type",
+          "owner",
+          "skill",
+          "statuses",
+          "initialStatus",
+          "transitions"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "skill": {
+            "type": "string"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initialStatus": {
+            "type": "string"
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodTransition"
+            }
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "description": "Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code applicatif de l'erreur (`vault-not-found`…)."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Référence de log."
+          }
+        }
+      }
+    }
+  }
+}

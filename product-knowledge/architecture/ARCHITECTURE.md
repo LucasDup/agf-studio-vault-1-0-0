@@ -91,6 +91,7 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 | `decision-log` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `repositories` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `refresh` | fournie | API | back end | à écrire par la feature qui le porte (`adr-058`) | — | — | — |
+| `method-help` | fournie | API | back end | ftr-011:method-help.yaml | — | accès de l’espace | fixtures des définitions installées |
 | `conversations` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `conversation-stream` | fournie | API (SSE) | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `conversation-review` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
@@ -116,7 +117,9 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 - `runs` `[hypothèse]` (`adr-062`) : lancer un run de la factory pour une feature d'un espace, lire son état et lister les runs de l'espace ; aucun détail de route avant la feature qui le porte (`architecture#q39`).
 - `session`, `spaces`, `space-gitlab-tokens` (`ftr-007`) : la connexion par un jeton GitHub fine-grained collé (`adr-064`, `req-058`) ; connexion allumée, toute route sous `/api/v1/vaults` et `/api/v1/spaces` répond `401` (`session-required`) sans session et `403` (`space-forbidden`) hors de la liste de l'espace (`req-042`) ; les espaces du compte (`prd#d41`) ; l'état des deux jetons GitLab sans leur valeur et leur saisie (`req-043`, `req-045`) ; connexion éteinte, `session`, la liste `GET /api/v1/spaces` et `space-gitlab-tokens` répondent `404` `login-disabled`, les autres routes servent l'espace déclaré par son trigramme (`adr-070`, `adr-072`).
 - `neurones-token`, `neurones-links` (`ftr-009`) : le token Neurones du membre, sans sa valeur (`req-061`) ; les pages racines liées et leur lisibilité pour le membre (`req-060`) ; lier, délier et importer passent par `conversations` ; le token passe au conteneur de session et se range dans le document du membre (`adr-066`, `adr-067`, `adr-068`, proposed).
-- Le back end appelle `check.py` avant chaque fusion (`adr-049`) ; il n'appelle ni `entries.py verdict`, ni `catalogue.py` ni `vault_git.py` ; `adr-018` reste.
+- Le back end appelle `agf-method check` avant chaque fusion (`adr-049`) ; method-help dans ftr-011 ajoute `catalogue agents`, `ids patterns` et `resolve --artefact` en lecture. Il n’appelle ni `entries verdict` ni `vault-git` ; `adr-018` reste.
+
+- `method-help` et les compléments compatibles de conversations, conversation-stream et conversation-review sont spécifiés dans ftr-011 ; sources et limites dans ses quatre contrats. adr-077 à adr-080 sont proposées, sans acceptation indépendante. Les normes API, chiffrement et isolement déjà héritées restent applicables.
 
 ## Pile technique
 
@@ -183,18 +186,18 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `adr-018` | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/FileSystemArtifactReaderAdapter.java` lit lui-même le frontmatter, faute de script d'agf-method qui liste les artefacts (lecture provisoire). | Remplacé par le script quand agf-method l'aura ; lacune remontée. |
 | `adr-023` | Ni relecture du HEAD au démarrage ou à intervalle, ni route `refresh` dans `agf-studio-back` (`architecture#q22`). | La feature qui porte `refresh`, ou `ftr-004` pour la relecture après fusion. |
 | `adr-025` | `agf-studio-front` n'a ni fichier de tokens du design system ni polices sous `public/fonts/` (`agf-studio-front:src/styles.css`, `architecture#q20`). | Écran par écran. |
-| `adr-034` | Aucun journal des décisions dans `agf-studio-back`. | `ftr-006`. |
+| `adr-034` | Le journal possède un handler dans backend 00ede80 (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DecisionLogController.java`), avec origin et source historique ; présence source vérifiée, pas acceptation runtime. | ftr-012 utilise cette API existante pour le journal par artefact. |
 | `adr-037` | Aucun des cinq ports dans `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/port/outbound/`. | Chaque port à la première story qui l'utilise (`ftr-002`, `ftr-007`). |
-| `adr-038`, `adr-048`, `adr-049`, `adr-051`, `adr-054`, `adr-055`, `adr-056` | Aucune dépendance MongoDB dans `agf-studio-back:pom.xml`, accord d'ABD non obtenu (`architecture#q29`) ; rien n'est écrit dans git ; aucune fusion ni appel de `check.py` ; aucun masquage ni chiffrement des conversations ; aucune collection des journaux de session ; aucune route en flux ; aucune configuration `custom/` du super agent dans le vault. | `ftr-002`, dès sa première story pour `adr-038`. |
+| `adr-038`, `adr-048`, `adr-049`, `adr-051`, `adr-054`, `adr-055`, `adr-056` | Le prototype e76f2c4 possède une session et un flux, mais son store reste en mémoire, la fin de tour libère seulement le verrou et la relecture retourne Review.empty ; cela ne prouve ni persistance chiffrée, ni commit/fusion/reprise durables. L’accord ABD reste architecture#q29. | sty-078 et sty-081 complètent les invariants dans le moteur existant ; essai réel et revue indépendants requis. |
 | `adr-041`, `adr-047` | Aucune connexion GitHub OAuth ; aucun pod ni volume d'espace. | Tranche partagée. |
 | `adr-074` | Délai des scripts de 5 s par défaut (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodIncomingLinksAdapter.java`) et aucun `server.address` (`agf-studio-back:src/main/resources/application-local.yaml`) ; aucun déploiement EKS. | 10 s et 127.0.0.1 par la prochaine story du back end ; EKS avec la tranche partagée. |
 | `adr-074` | Le validateur partagé de 00ede80 accepte encore un préfixe arbitraire de trois lettres ; les formes cap-* et sc-* sont déjà prises en charge. | `sty-076` : aligner le validateur et les cinq schémas OpenAPI existants sur les types enregistrés, avec les preuves 400 avant processus et 404 pour une forme connue absente. |
 | `adr-075`, `adr-076` | Les deux lectures de reprise et AgfMethodProcessLimiter restent à construire ; aucun résultat de concurrence, de nettoyage ou d'interface utilisateur n'est acquis par leur acceptation documentaire. | `sty-076` : matrice 13+2+2, plafond partagé, échéances, mutualisation, annulation/récolte et parcours local ; fournir les preuves contractuelles et runtime avant livraison. Exception à revoir avant partage ou le 2026-11-15. |
-| `adr-046`, `adr-063` | Ni conteneur ni image de session ; aucun gestionnaire de permissions du Copilot SDK. | `sty-020` (`ftr-002`). |
+| `adr-067`, `adr-063` | Le prototype non intégré e76f2c4 possède conteneur, SDK et permissions uv ; son image auditée ne contient pas agf-method 0.11 et sa configuration ne prouve pas la désactivation effective d’agf-git. | sty-078 réutilise ce moteur et applique le successeur proposé adr-079 après revue. |
 | `adr-050` | Aucun agrégat ni pseudonyme. | `ftr-002`, `ftr-005`. |
 | `adr-052` | Aucun SecretCipherPort. | `ftr-002` (clé exigée au démarrage, `adr-065`), `ftr-007`. |
-| `adr-058` | `agf-studio-back:contracts/openapi.yaml` décrit les sept routes de ftr-003 `[observé]`, `getArtifactDiff` sans controller. | Les fichiers des features suivantes y entrent par leur première story ; le diff, par `adr-060`. |
-| `adr-060` | Aucun adapter de diff : seul l'historique est lu (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java`). | La story du diff de `ftr-003`. |
+| `adr-058` | Le contrat 00ede80 et les handlers de repositories, journal, graphes et diff historique sont présents ; les contrats de conversation ne prouvent pas leur intégration runtime. | ftr-011 complète les interfaces de conversation et l’aide Méthode ; revue et implémentation restent à faire. |
+| `adr-060` | Le diff historique a un handler dans backend 00ede80 (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ArtifactDiffController.java`) ; sa preuve runtime demeure distincte. | sc-006 inchangé ; ne pas réutiliser ses segments comme source Git de ftr-011. |
 | `adr-062` | Aucun FactoryRunPort. | La feature qui porte `runs` (`architecture#q39`). |
 | `adr-064`, `adr-065` | Aucune route `session` ; `agf-studio-back:src/main/resources/application-local.yaml` cite encore `adr-053` ; aucun réglage de connexion ni contrôle des secrets du diff. | `ftr-007` ; pour `adr-065`, aussi `ftr-002` (connexion éteinte, `architecture#d10`) et `ftr-008`. |
 
@@ -340,3 +343,9 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **d24** · 2026-10-29 · Passage de adr-076 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d25** · 2026-10-29 · Mission 24 : adr-077 à adr-080 proposées et contrats ftr-011 rédigés sur backend 00ede80, prototype e76f2c4 inspecté. Les handlers repositories, journal, graphes et diff historique existent sur main distant ; aucune absence générale de ces handlers n’est affirmée. Les conversations y ont des contrats ; le prototype SDK/conteneur réutilisable n’est pas intégré et son stockage, contexte par tour, finalisation et relecture restent incomplets. Les nouvelles propositions attendent une revue indépendante.
+  - Raison : Autocontrôle de source, aucune validation runtime ou acceptation ADR prétendue.
+  - Décidé par : architecte
+- **d26** · 2026-10-29 · Les tests runtime doivent exercer la frontière SDK acceptée, avec fixtures déterministes séparées d’un vrai aller-retour fournisseur. Le dry-run de 283 scénarios du repository acceptance à 0d0dd39 prouve compilation et bindings seulement ; /agent-script/{conversation}/{turn} de AgentStub reste une hypothèse non confirmée de spk-001. Aucun faux transport de production ne sera ajouté pour satisfaire cette hypothèse ; les assertions shell(uv:*) et check.py seront réconciliées avec adr-079 et la méthode actuelle.
+  - Raison : Preuve en lecture seule du rapport 26 ; ne change ni le fournisseur ni les choix du rapport 18.
+  - Décidé par : architecte
