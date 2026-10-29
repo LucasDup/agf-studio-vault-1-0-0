@@ -61,6 +61,8 @@ Et le masquage ou la déconnexion du client ne termine pas le tour
 
 ## Limites
 
+Le tour écrit dans la branche/worktree dédiés et termine sans commit automatique selon adr-082 ; contexte et rejeu restent ceux de cette story. L’approbation indexée appartient à sty-085.
+
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 
 ## Références
@@ -83,3 +85,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d3** · 2026-10-29 · Phase locale mission 44 : c2 reste textuellement conservé et différé, non testé/non réussi ; c4 vérifie la reconnexion dans le même processus. Les quatre critères req-080 et c1/c3 restent entiers. Dépendance sty-084 pour la liaison explicite. La fermeture locale ne pourra pas prétendre une reprise persistante et devra porter la dérogation de phase relue.
   - Raison : Choix utilisateur explicite sans base ; aucun nouveau verdict indépendant ni preuve SDK/fournisseur.
   - Décidé par : analyste, auteur mission 44
+- **d4** · 2026-10-29 · Mission47 : fin de tour sans commit automatique. Cette tranche conserve conversation réelle, contexte et rejeu en mémoire ; l’accord exact sur l’index appartient à sty-085. c2 reste différé et non réussi, c3 garde les permissions effectives ADR079 ; ADR081 borne l’état technique CLI volatile.
+  - Raison : Amendement utilisateur prioritaire ; aucun changement d’identité ou de persistance.
+  - Décidé par : analyste, auteur mission 47

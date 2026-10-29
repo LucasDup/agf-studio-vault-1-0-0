@@ -42,6 +42,8 @@ Alors le contenu reste inerte, les commandes sont accessibles et les marqueurs r
 
 ## Limites
 
+Les commits consultés sont ceux approuvés après relecture indexée, pas des commits automatiques par tour. La première vue d’approbation indexée est livrée par sty-085 ; cette story conserve la consultation historique et cumulée.
+
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 
 ## Références
@@ -59,3 +61,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d2** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-10-29 · Mission47 : les commits historiques consultés ont été approuvés après relecture indexée ; le cumul précède Terminer et publier. La première vue d’approbation est dans sty-085. Critères de lecture et contrôle du rendu conservés, sans commit automatique.
+  - Raison : Réconciliation des citations req-084/085 après changement explicite du cycle Git.
+  - Décidé par : analyste, auteur mission 47

@@ -1,0 +1,828 @@
+{
+  "x-agf-change": {
+    "feature": "ftr-011",
+    "nature": "compatible",
+    "baseline": "agf-studio-back@ce6431fe7283306588747981c70787788cc683a5",
+    "merge": "Opérations additives ; conserver les opérations historiques pour leurs profils. En local-ephemeral, POST merges est refusé explicitement. Aucun changement de Problem ni de local-spaces.",
+    "rules": [
+      "adr-082 prioritaire sur commit par tour et publication locale-only ; adr-081 corrigée pour état CLI volatile.",
+      "Toutes les opérations sont limitées à la conversation de l’espace lié ; jamais de chemin, commande shell ou remote arbitraire fourni par le client. Réponses sensibles no-store.",
+      "GET et préparation synchrones bornés à 1 s ou 503, fin de workflow asynchrone 202+Location ; aucun faux succès après timeout.",
+      "Les mutations partagent le même verrou avec sendMessage et setConversationContext ; rejeter pendant tour/finalisation/fusion. Le commit exact utilise l’arbre relu ; la branche ne peut avancer que depuis le parent attendu.",
+      "Une même clé de requête réutilisée avec autre payload donne request-conflict ; la table de déduplication ne survit pas au backend.",
+      "Conflit : arrêter, abandonner seulement la tentative possédée, ouvrir point via PM/agf-prd puis entries question prd ; la question reste non committée et empêche une nouvelle fin avant revue.",
+      "Push inconnu : vérifier le remote avant répétition ; conserver les SHA de la même opération et le verrou de publication. Aucune reprise automatique après restart, aucun force/reset.",
+      "Tester d’abord la publication contre un remote local jetable ; ne pas utiliser un remote utilisateur pour la première preuve.",
+      "Diff natif sans external diff ni textconv du worktree. Après publication prouvée : arrêter le conteneur et détruire son tmpfs ; retirer uniquement le worktree propriétaire propre dont les commits sont publiés, garder branche/historique. Nettoyage refusé ou en échec explicitement signalé."
+    ]
+  },
+  "paths": {
+    "/api/v1/conversations/{id}/staged-reviews": {
+      "post": {
+        "operationId": "prepareStagedReview",
+        "summary": "Indexer le travail de l’évolution et préparer sa relecture sans commit",
+        "description": "Agent arrêté, verrou détenu, contrôle des secrets puis stage des fichiers du worktree uniquement. expectedHead périmé => 409 branch-outdated. Même requestId/contenu => même instantané si déjà créé. Pas de stage sur copie principale ni de fichier ignoré ajouté implicitement. Snapshot complet borné à 500 fichiers/2 Mio ; pas de faux diff vide.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "expectedHead",
+                  "requestId"
+                ],
+                "properties": {
+                  "expectedHead": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40,64}$"
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Instantané indexé sans commit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/StagedReview"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                },
+                "description": "/api/v1/conversations/{id}/staged-reviews/{reviewId}"
+              }
+            }
+          },
+          "400": {
+            "description": "invalid-request : corps invalide ; aucun effet Git.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found, review-not-found ou completion-not-found ; notamment après redémarrage, aucune reconstruction.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "agent-busy, request-conflict, review-outdated, branch-outdated, unapproved-changes, no-changes, review-incomplete, secret-found, main-dirty ou workflow-blocked. Aucun commit ni intégration non approuvé.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture Git/méthode indisponible ou délai dépassé ; jamais présentée comme absence de changement.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "review-limit : limite du manifeste/diff ; aucune approbation possible.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/staged-reviews/{reviewId}": {
+      "get": {
+        "operationId": "getStagedReview",
+        "summary": "Lire l’instantané indexé relu et son admissibilité actuelle",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Diff figé, état courant approvalAllowed ; ne remplace jamais son contenu par de nouveaux fichiers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/StagedReview"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found, review-not-found ou completion-not-found ; notamment après redémarrage, aucune reconstruction.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture Git/méthode indisponible ou délai dépassé ; jamais présentée comme absence de changement.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/commits": {
+      "post": {
+        "operationId": "approveStagedCommit",
+        "summary": "Approuver explicitement et committer exactement l’arbre relu",
+        "description": "Aucune fusion ni push. Revalider atomiquement HEAD/index/worktree/génération/runtime sous verrou et contrôler secrets/méthode ; toute mutation => 409 review-outdated sans commit. Le résultat tree doit égaler indexTree et le parent parentCommit. Même requestId et corps : résultat antérieur ; autre corps : 409 request-conflict. Réessai avec nouvelle clé du même review déjà approuvé : même commit, jamais nouveau commit.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reviewId",
+                  "revision",
+                  "requestId"
+                ],
+                "properties": {
+                  "reviewId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "revision": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Commit créé sur la branche d’évolution, ni fusionné ni poussé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ApprovedCommit"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Résultat déjà créé, aucun second commit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ApprovedCommit"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid-request : corps invalide ; aucun effet Git.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found, review-not-found ou completion-not-found ; notamment après redémarrage, aucune reconstruction.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "agent-busy, request-conflict, review-outdated, branch-outdated, unapproved-changes, no-changes, review-incomplete, secret-found, main-dirty ou workflow-blocked. Aucun commit ni intégration non approuvé.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture Git/méthode indisponible ou délai dépassé ; jamais présentée comme absence de changement.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/completions": {
+      "post": {
+        "operationId": "completeEvolution",
+        "summary": "Terminer explicitement le workflow, synchroniser main, fusionner et pousser",
+        "description": "Index/worktree propres sans changement non approuvé, agent arrêté, HEAD exact et verrou d’espace. Origin/main configurés ; fetch puis FF-only, merge sans résolution automatique, check méthode et push. Aucun fallback local-only. Répéter requestId/corps retrouve/reprend explicitement la phase sûre de la même opération ; jamais une deuxième intégration. L’ancien POST merges ne permet pas cette action dans le mode local.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "expectedHead",
+                  "requestId"
+                ],
+                "properties": {
+                  "expectedHead": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40,64}$"
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Opération admise, pas encore publiée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EvolutionCompletion"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                },
+                "description": "/api/v1/conversations/{id}/completions/{completionId}"
+              }
+            }
+          },
+          "400": {
+            "description": "invalid-request : corps invalide ; aucun effet Git.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found, review-not-found ou completion-not-found ; notamment après redémarrage, aucune reconstruction.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "agent-busy, request-conflict, review-outdated, branch-outdated, unapproved-changes, no-changes, review-incomplete, secret-found, main-dirty ou workflow-blocked. Aucun commit ni intégration non approuvé.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture Git/méthode indisponible ou délai dépassé ; jamais présentée comme absence de changement.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/completions/{completionId}": {
+      "get": {
+        "operationId": "getEvolutionCompletion",
+        "summary": "Suivre la synchronisation, la publication et le point produit éventuel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "completionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "État réel, SHA et erreur sans secret ; résultat non durable après redémarrage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EvolutionCompletion"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "conversation-not-found, review-not-found ou completion-not-found ; notamment après redémarrage, aucune reconstruction.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code"
+        ],
+        "description": "Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code applicatif de l'erreur (`vault-not-found`…)."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Référence de log."
+          }
+        }
+      },
+      "SourceFile": {
+        "type": "object",
+        "required": [
+          "changeKind",
+          "binary"
+        ],
+        "properties": {
+          "oldPath": {
+            "type": "string"
+          },
+          "newPath": {
+            "type": "string"
+          },
+          "changeKind": {
+            "type": "string",
+            "enum": [
+              "added",
+              "modified",
+              "deleted",
+              "renamed",
+              "copied",
+              "type-changed"
+            ]
+          },
+          "binary": {
+            "type": "boolean"
+          },
+          "patch": {
+            "type": "string",
+            "description": "Patch Git original de ce fichier, absent si binaire ; marqueurs de fin de ligne conservés."
+          }
+        },
+        "description": "added exige newPath ; deleted exige oldPath ; modified, renamed, copied et type-changed exigent oldPath et newPath. Chemins relatifs Git, jamais interprétés comme HTML ou chemins locaux du client."
+      },
+      "StagedReview": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "runtimeId",
+          "branch",
+          "parentCommit",
+          "indexTree",
+          "worktreeFingerprint",
+          "generation",
+          "complete",
+          "hasChanges",
+          "approvalAllowed",
+          "files"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtimeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parentCommit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "indexTree": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "worktreeFingerprint": {
+            "type": "string",
+            "minLength": 1
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "hasChanges": {
+            "type": "boolean"
+          },
+          "approvalAllowed": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceFile"
+            }
+          },
+          "rawPatch": {
+            "type": "string"
+          },
+          "unavailableReason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Instantané figé du diff natif HEAD/index. complete=true exige rawPatch complet ; complete=false exige unavailableReason et approvalAllowed=false. hasChanges=false => approvalAllowed=false. GET retourne cet instantané, jamais un diff recalculé sous la même revision ; approvalAllowed devient false si HEAD/index/worktree/génération/runtime change. Arbre et parent du futur commit sont exactement indexTree et parentCommit."
+      },
+      "ApprovedCommit": {
+        "type": "object",
+        "required": [
+          "reviewId",
+          "revision",
+          "commit",
+          "tree",
+          "parentCommit",
+          "branch",
+          "state"
+        ],
+        "properties": {
+          "reviewId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "tree": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "parentCommit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "committed"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConflictPoint": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "not-required",
+              "pending",
+              "created",
+              "failed"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^prd#q[1-9][0-9]*$"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "created exige une vraie ref retournée par agf-method entries question prd via rôle PM/agf-prd ; failed exige detail, aucune ref inventée. Le fichier modifié reste à relire/committer ; pas de résolution du conflit."
+      },
+      "EvolutionCompletion": {
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "phase",
+          "branch",
+          "expectedHead",
+          "publicationOutcome",
+          "point"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "published",
+              "blocked",
+              "unknown"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "synchronizing",
+              "merging",
+              "checking",
+              "publishing",
+              "finished",
+              "blocked"
+            ]
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expectedHead": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "mainBefore": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "remoteMain": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "resultCommit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "publicationOutcome": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "published",
+              "rejected",
+              "unknown",
+              "not-attempted"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "main-dirty",
+              "main-diverged",
+              "branch-outdated",
+              "conflict",
+              "check-error",
+              "secret-found",
+              "remote-unavailable",
+              "credentials-required",
+              "push-rejected",
+              "push-unknown",
+              "point-creation-failed",
+              "cleanup-failed"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "conflictPaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "point": {
+            "$ref": "#/components/schemas/ConflictPoint"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Mémoire du processus uniquement. published exige phase=finished, publicationOutcome=published et resultCommit vérifié sur origin/main. blocked/unknown ne signifient jamais publié ; erreurs explicites, aucun reset/force-push. Conflit => point pending/created/failed. Résultat local conservé après push refusé ; ne pas présenter un rollback ou une publication non prouvée. Après publication prouvée, cleanup-failed peut signaler un nettoyage non terminé sans retirer published ; aucun worktree sale/non publié n’est supprimé."
+      }
+    }
+  }
+}

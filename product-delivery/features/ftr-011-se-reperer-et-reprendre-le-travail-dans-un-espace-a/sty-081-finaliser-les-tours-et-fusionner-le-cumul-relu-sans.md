@@ -5,7 +5,7 @@ title: "Finaliser les tours et fusionner le cumul relu sans doublon"
 status: draft
 template_version: 4
 requirements: [req-085]
-depends_on: [sty-078]
+depends_on: [sty-085]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -14,7 +14,7 @@ repositories: [agf-studio-back, agf-studio-front]
 
 ## Description
 
-Finaliser les tours et faire approuver le cumul entier dans le processus local, avec commits sur disque et répétitions idempotentes tant que ce processus vit.
+Terminer explicitement le workflow approuvé en synchronisant main, fusionnant et publiant, avec arrêt explicite sur conflit ou échec.
 
 ## Critères d'acceptation
 
@@ -25,9 +25,10 @@ Finaliser les tours et faire approuver le cumul entier dans le processus local, 
 ### c1 · Révision périmée
 
 ```gherkin
-Étant donné une relecture suivie d’une avance de main pendant la file de fusion
-Quand OK est traité
-Alors une nouvelle relecture est requise même sans conflit et rien de périmé n’est accepté
+Étant donné une fin de workflow demandée sur un HEAD attendu
+Quand le HEAD de l’évolution change avant son traitement
+Alors la demande est refusée sans intégration
+Et une avance distante de main est synchronisée seulement en fast-forward propre, jamais par rebase, stash ou écrasement
 ```
 
 ### c2 · Reprise idempotente
@@ -52,10 +53,11 @@ Alors l’indisponibilité est explicite et OK reste interdit
 ### c4 · Répétition dans le même processus
 
 ```gherkin
-Étant donné un callback terminal répété ou deux OK sur la même révision dans le même processus
-Quand la finalisation ou la fusion locale est traitée
-Alors le backend conserve un seul commit par tour modificateur et une seule opération de fusion
-Et le résultat indique local-only après réussite, jamais avant le contrôle des secrets et de Git
+Étant donné une fin de workflow explicitement demandée puis répétée dans le même processus
+Quand la synchronisation, fusion et publication sont traitées
+Alors une seule opération est conservée et published exige la preuve du résultat distant
+Et un conflit arrête sans résolution automatique et ouvre un vrai point produit par le rôle propriétaire
+Et push rejeté ou sans réponse reste un échec ou une issue inconnue, jamais un succès local-only
 ```
 
 ### c5 · Arrêt sans reprise inventée
@@ -74,7 +76,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 
 ## Références
 
-- adr-081 — limite locale explicite ; c2 différé et non réussi.
+- adr-081 — mémoire locale ; c2 différé et non réussi.
+- adr-082 — publication explicite, prioritaire sur les clauses historiques de commit automatique.
+- ftr-011 — evolution-workflow.yaml, opérations completeEvolution et getEvolutionCompletion.
 - sc-014
 - adr-048
 - adr-049
@@ -92,3 +96,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d3** · 2026-10-29 · Phase locale mission 44 : c2 reste textuellement conservé et différé, non testé/non réussi ; c4 garde l’idempotence dans le processus, c5 interdit une reprise inventée et protège les fichiers au redémarrage. Les trois critères req-085 et c1/c3 restent entiers. Publication locale annoncée après réussite Git ; aucun push ou état durable simulé.
   - Raison : Choix utilisateur explicite sans base ; nouvelle portée à revoir indépendamment avant ready et toute exception de clôture.
   - Décidé par : analyste, auteur mission 44
+- **d4** · 2026-10-29 · Mission47 : dépend de sty-085 pour des commits approuvés ; finalisation explicite synchronise main en FF-only propre, fusionne et pousse. c1 vérifie la tête d’évolution attendue et une synchronisation non destructive ; c4 vérifie opération répétée, preuve distante et arrêt sur conflit avec vrai point produit. c2 reste intact, différé/non réussi ; c3/c5 conservés. Aucune résolution automatique, publication locale-only ou réussite de push inventée.
+  - Raison : Même tranche d’intégration, nouvelle portée utilisateur ; ancien verdict historique inchangé et recontrôle ciblé requis.
+  - Décidé par : analyste, auteur mission 47

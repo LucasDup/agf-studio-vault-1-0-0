@@ -17,15 +17,19 @@ Les product owners et business analysts se perdent entre l'arbre, l'artefact con
 
 ## Résultat attendu
 
-Depuis l'aperçu de son produit, l'utilisateur retrouve un point à poursuivre, ouvre l'artefact concerné, échange avec l'agent sans perdre son contexte de travail et relit les changements dans un diff Git avant OK.
+Depuis le panneau latéral, l’utilisateur échange avec le véritable agent Copilot Docker sur une branche d’évolution dédiée, relit le diff Git indexé avant de valider son commit, puis termine explicitement le workflow pour synchroniser main, fusionner et publier ; conflit et échec restent visibles.
 
 L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré ni délai de livraison n'est établi.
 
 ## Périmètre
 
-### Première version locale, choix utilisateur du 2026-10-29
+### Première version locale, amendement utilisateur prioritaire du 2026-10-29
 
 Le périmètre courant est Docker local, conversations et exécution en mémoire, fichiers et Git sur disque ; la formalisation adr-081 est soumise à revue indépendante. Les paragraphes MongoDB et récupération durable décrivent la phase ultérieure, pas un prérequis de cette première version. Liaison explicite espace/vault, découverte `local-spaces`, aucune activation de ftr-004 ni d'authentification. Le choix utilisateur ne vaut ni validation technique ni résultat runtime ; les décisions de revue 40 portent sur le périmètre antérieur.
+
+**Priorité de livraison**
+
+Le raccordement conversation réel est prioritaire, puis sty-085 (req-088 : relecture indexée et approbation exacte), puis sty-081 (fin de workflow et publication). Les explications Méthode et le polissage historique suivent la tranche utilisable ; les travaux UI déjà lancés restent indépendants. Le premier nom de branche est feat/test ; une branche occupée n’est jamais réutilisée implicitement. Les ADR081/082 restent proposed, les anciens verdicts ne prouvent pas ce nouveau flux.
 
 **Dans le périmètre**
 
@@ -33,12 +37,12 @@ Le périmètre courant est Docker local, conversations et exécution en mémoire
 - Compréhension de la méthode : équipe des agents, types d'artefacts et transitions, personnalisation.
 - Intégration de la reprise de ftr-013 à la conversation sans perdre contexte ni brouillon. Les six critères de req-082 passent ensemble à ftr-013 ; req-078 et req-080 restent ici avec tous leurs critères, dont l’accès depuis une invitation.
 - Interaction : contexte de conversation affiché et stable, références cliquables vers les artefacts.
-- Relecture : diff source d'un commit depuis la conversation et diff cumulé avant OK.
+- Relecture : index natif avant approbation du commit, commits approuvés consultables et cumul avant « Terminer et publier ».
 
 **Différé explicitement après cette version locale**
 
 - MongoDB, chiffrement des conversations en base, rétention persistante, récupération de messages/événements après redémarrage, verrous durables et reprise d'une finalisation/fusion interrompue. sty-078#c2 et sty-081#c2 sont conservés comme critères de la phase persistante, non exécutés et non réussis ici ; leur dérogation de phase doit être relue avant toute clôture locale.
-- Publication distante et sa récupération ; le mode local annonce `local-only` après OK et fusion locale. Pas de provisionnement ftr-004, de connexion utilisateur ni de récupération de conversations depuis les fichiers.
+- Récupération durable des opérations seulement ; la publication est désormais demandée par la fin explicite du workflow selon adr-082. Pas de provisionnement ftr-004, de connexion utilisateur ni de récupération de conversations depuis les fichiers.
 
 **Hors périmètre**
 
@@ -51,7 +55,7 @@ Le périmètre courant est Docker local, conversations et exécution en mémoire
 
 - Les choix retenus sont `experience#d19`, `experience#d20`, `experience#d21`, `experience#d22` et `design#d14`, `design#d15` [document].
 - `req-015`, `req-016`, `req-018` et `req-030` restent applicables : la refonte ajoute des accès sans retirer la lecture, les comptes ou le filtre existants ; leur placement est fixé par sc-017 et la décision utilisateur de ftr-012 : repositories sous Méthode, journal par artefact, comptes et filtre conservés sans accès global Tous les artefacts.
-- La conversation et son cycle de validation restent ceux de `ftr-002` et `ftr-008` ; un commit par tour modificateur selon `adr-048`, puis intégration de l'ensemble par OK. La disponibilité de ces fonctions sera vérifiée au découpage, sans présumer les features terminées.
+- La conversation et son cycle de validation restent ceux de `ftr-002` et `ftr-008` ; pour le flux local courant, adr-082 remplace le commit automatique par tour : index relu, commit explicitement approuvé, puis fin explicite synchronisant main, fusionnant et poussant l’ensemble. La disponibilité de ces fonctions sera vérifiée au découpage, sans présumer les features terminées.
 - La lecture courante de sc-004 reste rendue ; le diff source est réservé ici à sc-014.
 - Les contraintes d'accessibilité existantes de `req-038` s'appliquent aux nouveaux contrôles.
 
@@ -62,6 +66,7 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
 | vault-overview | ftr-013:vault-overview.yaml | compatible | sty-080 |
+| evolution-workflow | evolution-workflow.yaml | compatible, ancien POST merges refusé dans le nouveau mode | sty-085, sty-081, sty-082 |
 | local-spaces | local-spaces.yaml | compatible | sty-084, sty-077, sty-078 |
 | method-help | method-help.yaml | compatible | sty-077 |
 | conversations | conversations.yaml | compatible | sty-078, sty-079, sty-080, sty-083 |
@@ -70,7 +75,7 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 
 ## Terminé quand
 
-Ces six démonstrations restent entières dans la vie du serveur. La recette locale doit en plus vérifier le démarrage sans base, la liaison et découverte de sty-084, la perte annoncée des conversations au redémarrage et la conservation des fichiers/Git. Aucune recette locale ne passe les deux critères persistants différés.
+Ces six démonstrations restent entières dans la vie du serveur. La recette locale doit vérifier les quatre critères de req-088, la fin explicite synchronisant/fusionnant/publiant et le refus de résolution automatique des conflits, en plus de vérifier le démarrage sans base, la liaison et découverte de sty-084, la perte annoncée des conversations au redémarrage et la conservation des fichiers/Git. Aucune recette locale ne passe les deux critères persistants différés.
 
 1. Depuis les trois sections de ftr-012, l'utilisateur consulte les explications : `req-083#ac1` « Comprendre le rôle d'un agent », `req-083#ac2` « Comprendre le cycle d'un artefact », `req-083#ac3` « Comprendre la personnalisation ».
 2. Il réutilise le même onglet depuis les quatre accès, dont la conversation et l'invitation : `req-078#ac1` « Même ouverture depuis quatre accès », `req-078#ac4` « Artefact devenu introuvable ». L'arbre et la recherche sont livrés et contrôlés par ftr-012, sans retirer leurs critères.
@@ -208,5 +213,14 @@ Ces six démonstrations restent entières dans la vie du serveur. La recette loc
 - **d42** · 2026-10-29 · Mission 46, revue indépendante ciblée : verdict global passable, structure correcte, contenu local cohérent, porte technique non passée. F1 élevé dans adr-081 : promesse absolue sans transcript en cache/fichier/journal non conciliée avec l’état de session du CLI épinglé ; formaliser l’exception technique volatile et ses contrôles, sans transcript persistant ni secrets dans les logs. La liaison local-spaces, les six interfaces déclarées, le découpage de huit stories et les garanties conservées dans le processus sont cohérents. sty-078#c2 et sty-081#c2 restent différés, non exécutés et non réussis. Aucun verdict PM de build du nouveau périmètre ni promotion ready n’est émis tant que F1 n’est pas corrigé et revu.
   - Raison : [document/mesure] Auteur44 arrêté à 4f86bc4, chemins propres avant écriture. Contrats parsés : 55 références locales, Problem commun, anciens paths/components/rules identiques ; lints architecture/ADR sans constat, check 0 erreur/12 avertissements. Les confirmations et acceptation de mission40 sont préservées pour leur périmètre historique, pas réutilisées comme acceptation actuelle. Après correction : gate ADR réel, validation feature, confirmations des quatre rôles incluant local-spaces, acceptation PM distincte et gates ready ; sty-084 sera le premier raccordement, sous contrôle réel. Runtime45, preuve fournisseur, transport backend39, sty-020 et dépendances ftr-012/013 restent ouverts.
   - Décidé par : reviewer
+- **d43** · 2026-10-29 · Mission 47 — le but utilisateur courant remplace les deux choix antérieurs commit par tour et publication local-only. La première tranche utile est conversation réelle, relecture indexée, commit exact approuvé puis fin de workflow explicite synchronisant main, fusionnant et poussant. Conflit : arrêt sans résolution automatique et point produit réel par le propriétaire. ADR081 corrigée et ADR082 proposed portent ce delta ; identité/local-spaces, mémoire/rejeu et ADR079 sont conservés. Les décisions30/40/46 restent historiques, sans nouvelle acceptation.
+  - Raison : [déclaré] Amendement du brief47 et priorities-current-goal, priorité sur les consignes de publication anciennes. Le vrai probe fournisseur existant de backend ce6431f n’est ni répété ni transformé en validation UI/HTTP/publication.
+  - Décidé par : product manager, auteur mission 47
+- **d44** · 2026-10-29 · Découpage borné : ajout de sty-085 pour les quatre critères req-088 et deux contrôles locaux, après sty-078 ; sty-081 dépend désormais de sty-085 et porte la fin explicite publiée, sty-082 conserve la lecture des commits approuvés/cumul. Huit stories de comportement plus sty-084 de livraison/interface. Aucune reconstruction durable ni critère persistant passé ; les anciens c2 de sty-078/081 restent différés. Méthode et polissage historique suivent le raccordement conversation prioritaire.
+  - Raison : Le changement demandé exige un accord de commit distinct de l’intégration ; six contrôles dans la nouvelle tranche. Les anciens tests conditionnés à des commits désormais approuvés gardent leur objet ; références et portée sont réconciliées. Tous les statuts restent draft, aucune gate forcée.
+  - Décidé par : analyste et product manager, auteurs mission 47
+- **d45** · 2026-10-29 · Contrôle auteur mission47 : critères conservés et complétés, 34 critères de requirements couverts ; nouveaux contrats à références locales résolues. F1 CLI corrigé en rédaction, preuve de confinement encore due. Le contrôle validated refuse ADR081/082 proposed sans verdict reviewer positif, tickets next reste vide. Aucun statut ni verdict de revue modifié ; aucun résultat runtime/UI/publication inventé.
+  - Raison : La relecture ciblée doit couvrir la correction CLI et le nouveau cycle index/commit/completion. Le probe fournisseur existant est réutilisable ; le défaut TCP reste ouvert. Documentation directement exploitable par les auteurs après le recontrôle ciblé, pas une permission de contourner les gates.
+  - Décidé par : product manager et architecte, autocontrôle auteur mission47
 
 ## Questions ouvertes

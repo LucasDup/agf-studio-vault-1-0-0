@@ -472,6 +472,165 @@
           }
         }
       }
+    },
+    "/api/v1/spaces/{trigramme}/conversations": {
+      "get": {
+        "operationId": "listConversations",
+        "summary": "Mes conversations de l'espace, avec leur état (req-053#ac1)",
+        "description": "Liste non paginée, la plus récente activité d'abord ; la tranche locale n'a qu'un utilisateur et peu de conversations [hypothèse].",
+        "parameters": [
+          {
+            "name": "trigramme",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{3}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Les conversations de l'utilisateur, expirées comprises, pour dire qu'elles ne peuvent plus être reprises (req-053#ac3).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Conversation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Trigramme inconnu de la configuration du poste (`space-not-found`).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createConversation",
+        "summary": "Ouvrir une conversation avec le super agent, à côté d'un artefact ou en page entière (req-029#ac1, req-048)",
+        "parameters": [
+          {
+            "name": "trigramme",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{3}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "artifact": {
+                    "type": "string",
+                    "description": "Clé de l'artefact lu, donné à l'agent comme contexte ; absent en page entière."
+                  },
+                  "branch": {
+                    "type": "string",
+                    "default": "feat/test",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "Branche d’évolution explicitement demandée ; absence = feat/test. Référence Git valide, ni main ni nom d’option ; collision => branch-in-use, jamais adoption du travail existant."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "La conversation créée, état `en-cours` ; la session d'agent s'ouvre ensuite, et un échec d'ouverture arrive sur le flux en événement `error` (sty-021).",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`/api/v1/conversations/{id}`"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Conversation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Trigramme inconnu (`space-not-found`) ou artefact introuvable dans le vault (`artifact-not-found`).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "branch-in-use ou workspace-busy : aucun checkout existant adopté ni écrasé.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid-branch : référence interdite/invalide.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "worktree-unavailable : création non effectuée ; aucun faux succès.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "description": "Créer une évolution dans un worktree dédié du vault lié, sur la branche demandée, initialement feat/test. Le backend décide le chemin ; un conflit de branche/dossier ou une exclusivité non prouvée refuse sans écraser. Le contexte initial et les règles mémoire/runtimeId restent inchangés."
+      }
     }
   },
   "components": {
@@ -622,6 +781,18 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "headCommit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "runtimeId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -866,13 +1037,15 @@
   },
   "x-agf-runtime-scope": {
     "selector": "agf-studio.runtime=local-ephemeral ; incompatible avec authentification ou profil partagé",
-    "precedence": "En local-ephemeral uniquement, les mots persister/durable, BSON/chiffrement en base et reprise après redémarrage des règles historiques ci-dessous décrivent la phase persistante différée. Les formes HTTP restent identiques ; les garanties en cours de processus restent obligatoires. Aucun client ne doit déduire une durée inter-processus de ces formes.",
+    "precedence": "En local-ephemeral, adr-081 corrigée borne la mémoire/CLI et adr-082 remplace les clauses historiques de commit par tour, publication local-only, OK-merges et résolution automatique ci-dessous. Les autres formes/contextes/IDs/rejeu restent compatibles ; aucune garantie durable après restart.",
     "discovery": "GET /api/v1/local-spaces : liaison exacte trigram/vault et runtimeId neuf ; jamais de déduction depuis vault. Les routes /spaces existantes ne changent pas.",
-    "memory": "Messages, événements, snapshot/cursor, contexte/version, IDs, verrous et opérations en mémoire. Masque avant stockage/émission ; 12 Mio UTF-8 sérialisés par conversation, réserve 2 Mio/tour, événement <=64 Kio. Pas de base ni transcript sur disque.",
+    "memory": "Catalogue backend uniquement en mémoire, masqué avant stockage/émission ; bornes existantes conservées. État technique CLI séparé selon cliVolatileState.",
     "restart": "Conversations absentes après redémarrage ; tout ancien id donne 404 conversation-not-found. Invalider le cache de conversation si runtimeId change ; pas de réenvoi/reprise automatique. Fichiers et Git conservés ; aucun nettoyage/reconstruction de chat.",
-    "retained": "CAS/contexte immuable du tour, snapshot et rejeu dans le processus, IDs stables et déduplication, SDK réel et adr-079, worktree isolé, commit backend par tour modificateur, deux têtes/relecture complète et OK du cumul.",
-    "localPublication": "Pas de push dans cette phase. Après fusion locale réussie, publicationOutcome=local-only, phase=complete. Aucun succès déclaré avant résultat Git ; résultat perdu au redémarrage non reconstructible comme opération.",
-    "safety": "Un processus écrivain par clone ; anciens conteneurs de session arrêtés et arrêt vérifié avant nouvelles écritures. Répétition de callbacks ou POST même revision idempotente dans ce processus. Échec de contrôle des secrets ou finalisation garde OK interdit.",
-    "persistentPhase": "adr-077 et adr-078 restent intactes pour la phase durable. sty-078#c2 et sty-081#c2 sont différés, pas passés."
+    "retained": "CAS/contexte immuable, snapshot et rejeu dans le processus, IDs stables, SDK réel/ADR079, worktree isolé, secret controls et diff source complet. Le cycle Git est désormais adr-082 : aucun commit par tour ; approbation de l’index puis fin de workflow distincte.",
+    "safety": "Verrou exclusif, aucun ancien conteneur écrivain, commit exact de l’arbre relu seulement après approbation ; requêtes idempotentes dans le processus, secrets et méthode contrôlés. Après arrêt : pas de reconstruction ni publication automatique.",
+    "persistentPhase": "adr-077 et adr-078 restent intactes pour la phase durable. sty-078#c2 et sty-081#c2 sont différés, pas passés.",
+    "cliVolatileState": "Le catalogue de conversations du backend reste uniquement en mémoire, masqué avant stockage et émission. Les fichiers techniques nécessaires au CLI 1.0.102 sont distincts : `HOME=/tmp`, `COPILOT_HOME=/tmp/.copilot`, `--log-dir /tmp/.copilot/logs --log-level none`, dans le tmpfs privé du seul conteneur propriétaire, rootfs en lecture seule. Sa destruction à l’arrêt/suppression détruit cet état ; aucun montage persistant de ce répertoire. La configuration effective ne peut hériter d’un chemin du vault ou du poste qui sorte de cette frontière ; caches, sessions et mémoire du CLI restent sous cette racine volatile. Aucun export/autosave de session vers le worktree, montage persistant, couche d’image ou journaux applicatifs/exportés n’est configuré ou autorisé. Les artefacts produit explicitement demandés via les skills restent du travail produit, pas un export automatique de conversation. Aucun secret en clair dans les logs ni credential hôte dans le conteneur. Il n’existe ici aucune promesse de CLI sans fichiers ni de flag SDK qui les désactive tous. L’inspection du conteneur réel et des montages persistants/hôte après sa destruction reste une preuve à fournir ; tmpfs seul ne la prouve pas. Le parseur shell d’adr-079 ne prétend pas confiner le code arbitraire exécuté par uv.",
+    "workflowPublication": "adr-082 et evolution-workflow.yaml priment sur les anciennes règles par tour/local-only. Commit seulement sur reviewId+revision approuvés ; fin explicite synchronise main en FF-only, fusionne sans résolution automatique, pousse et prouve le résultat distant. Conflit => arrêt+point produit ; refus/ambiguïté push jamais succès.",
+    "creation": "createConversation retourne obligatoirement branch, headCommit et runtimeId pour le nouveau flux, bien que ces champs soient optionnels dans le schéma historique pour compatibilité. Chaque détail retourne HEAD actuel ; aucune branche inventée par le front."
   }
 }

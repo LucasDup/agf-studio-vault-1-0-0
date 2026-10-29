@@ -60,7 +60,7 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st32 | Panneau de conversation masqué puis restauré | Conversation, position de lecture et brouillon sont conservés ; masquer ne déclenche ni abandon ni interruption (`experience#d21`) |
 | st33 | Artefact consulté différent du sujet de travail | Le repère de contexte du panneau de conversation continue de désigner son sujet de travail ; la consultation d'un autre onglet ne le change pas. Le repère permet de revenir à l'artefact de travail (`experience#d21`). |
 | st34 | Lien d'artefact dans un message | Un clic ouvre ou sélectionne l'onglet de l'artefact au centre, en rouvrant le panneau si nécessaire ; l'onglet n'est pas dupliqué (`experience#d19`) |
-| st35 | Tour ayant modifié des fichiers | Après le commit du back end, le résumé du changement donne accès au diff de ce commit dans sc-014 ; la sauvegarde dans la conversation est distincte de l'intégration au produit par « OK » (`adr-048`, `experience#d22`). |
+| st35 | Tour ayant modifié des fichiers | La fin du tour donne accès au diff indexé avant commit. Après approbation explicite seulement, le résumé expose le SHA approuvé et sa consultation ; la fin du workflow est distincte (adr-082). |
 | st36 | Conversation locale éphémère | Avant le premier envoi, annoncer que le redémarrage du serveur efface les conversations mais conserve fichiers et commits ; aucun indicateur de sauvegarde durable du conversation. |
 | st37 | Serveur local redémarré | Ancienne conversation indisponible ; ne pas récupérer, réenvoyer ni rattacher ses fichiers à une nouvelle conversation. Proposer une nouvelle conversation ; anciennes données de conversation invalidées. |
 
@@ -120,7 +120,7 @@ Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne c
 Dans ftr-011, « Travailler sur cet artefact » demande explicitement le changement ; le repère désigne l'artefact ou « Espace entier ». Un brouillon est conservé par conversation et contexte. Si A contient un brouillon non vide, une confirmation explique qu'il reste avec A : Annuler conserve A et son brouillon ; Confirmer sélectionne B avec son propre brouillon. Changer de contexte ne change jamais le cumul Git de la conversation ni les questions de A.
 La fermeture du panneau est un masquage ; les commandes « Interrompre » et « Abandonner » gardent leurs effets propres.
 La réouverture utilise le bouton fixe en bas à droite « Ouvrir la conversation », sans notification ni ouverture automatique ; sans conversation existante il ouvre la surface de démarrage sans envoyer de message. Cette fonction est hors ftr-012.
-Un tour qui produit des modifications correspond au point de sauvegarde existant d'adr-048, éventuellement sur plusieurs fichiers ; aucune carte de commit n'est annoncée pour un simple échange sans modification ni avant la réussite du commit.
+Un tour modificateur ne crée aucun commit automatique. « Relire les changements » prépare le diff indexé dans sc-014 ; « Valider et enregistrer le commit » approuve son seul instantané. D’autres tours peuvent continuer dans la même branche, initialement feat/test. « Terminer et publier » déclenche séparément synchronisation main, fusion et push ; aucun succès avant preuve distante. Aucun SHA n’est annoncé avant approbation réussie, ni pour un échange sans modification.
 Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvre sa lecture normale dans sc-004. Dans les deux cas, le contexte de travail reste stable.
 
 ## Décisions
@@ -137,5 +137,8 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 - **d4** · 2026-10-29 · Phase locale mission 44 : avis de durée avant envoi et état de serveur redémarré, st36/st37, avec identifiants proposés conversation-memory-notice, conversation-runtime-changed et conversation-new-local. Les états authentifiés/partagés restent la cible ultérieure ; aucune connexion ni reprise persistante activée. Un redémarrage ne doit jamais réenvoyer le brouillon.
   - Raison : Choix utilisateur sans base ; préserver les fichiers/Git sans présenter leur présence comme une conversation récupérable.
   - Décidé par : UX designer, auteur mission 44
+- **d5** · 2026-10-29 · Mission47 : aucun SHA ou commit annoncé à la simple fin d’un tour. La conversation propose de relire l’index puis d’approuver son commit exact ; les tours suivants restent sur la branche. Terminer et publier est séparé, avec état réel de synchronisation/fusion/push. La perte des conversations au redémarrage et la conservation Git restent explicites.
+  - Raison : But utilisateur prioritaire, sans faux statut de publication ni modification de contexte implicite.
+  - Décidé par : UX designer, auteur mission47
 
 ## Questions ouvertes
