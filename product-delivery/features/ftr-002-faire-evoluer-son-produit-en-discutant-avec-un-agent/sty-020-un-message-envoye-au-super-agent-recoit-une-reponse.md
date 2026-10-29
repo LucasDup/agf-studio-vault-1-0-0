@@ -3,7 +3,7 @@ id: sty-020
 type: story
 title: "Un message envoyé au super agent reçoit une réponse d'un Copilot CLI lancé dans un conteneur de session"
 status: blocked
-template_version: 3
+template_version: 4
 requirements: [req-029, req-056]
 depends_on: [sty-017, sty-018]
 role: builder
@@ -47,14 +47,18 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Étant donné** un Copilot CLI lancé en serveur dans un conteneur de session
    **Quand** le back end le pilote par setCliUrl
    **Alors** le SDK Java envoie le message à ce CLI, et la réponse revient par le flux de la conversation
-7. **La règle headless est dans l'instruction de session** (`sty-020#c7`)
-   **Étant donné** une session ouverte sur le super agent
-   **Quand** la session démarre
-   **Alors** son instruction de session dit de ne jamais demander d'approbation d'outil à l'utilisateur, avec la politique d'adr-063 (read, write, shell(uv:*))
-8. **Le fichier écrit et check.py sont contrôlés** (`sty-020#c8`)
-   **Étant donné** un skill qui écrit un artefact dans la session
+7. **La politique headless est effective dans la session** (`sty-020#c7`)
+   **Étant donné** une session ouverte sur le super agent avec la configuration d’adr-079
+   **Quand** les outils natifs et les commandes de la méthode sont demandés à la frontière SDK
+   **Alors** les lectures natives restent dans le worktree ou les montages de code en lecture seule et les écritures natives dans le seul worktree
+   **Et** seules les invocations des exécutables exacts agf-method ou uv épinglés sont permises, avec entrée standard littérale citée autorisée
+   **Et** préfixes trompeurs, commandes composées, substitutions, shell imbriqué et redirections vers un fichier sont refusés avec une raison lisible, sans approbation interactive ni allow-all
+   **Et** agf-git est désactivé dans la configuration effective, absent des skills chargeables et ses commandes de sauvegarde refusées ; une instruction de prompt seule ne suffit pas
+8. **Le fichier écrit et la méthode installée sont contrôlés** (`sty-020#c8`)
+   **Étant donné** une image contenant réellement agf-method 0.11.0 et les versions épinglées par adr-079, vérifiées au démarrage, puis un skill qui écrit un artefact dans la session
    **Quand** la réponse du super agent est terminée
-   **Alors** le contenu du fichier écrit est lu, et `check.py` lancé sur ce fichier ne rend aucune erreur
+   **Alors** le contenu du fichier écrit est lu et `agf-method check --paths` appliqué à ce fichier ne rend aucune erreur
+   **Et** une version absente ou divergente refuse explicitement le démarrage, sans installation flottante
 9. **L'entrypoint reçoit le jeton Copilot par l'entrée standard et ne l'exporte que dans le processus du CLI** (`sty-020#c9`)
    **Étant donné** l'entrypoint du conteneur de session, lancé avec le jeton Copilot écrit sur son entrée standard
    **Quand** l'entrypoint démarre le CLI
@@ -62,6 +66,8 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Et** le jeton n'est exporté que dans l'environnement du processus du CLI, pas dans celui de l'entrypoint ni d'un autre processus du conteneur
 
 ## Limites
+
+La story reste blocked par q2. Le prototype e76f2c4 est une base de réutilisation, pas une intégration acceptée. Les fixtures déterministes doivent exercer la frontière du SDK réel ; un aller-retour auprès du fournisseur authentique est une preuve séparée. Le transport /agent-script de l’ancien harnais reste non confirmé et ne justifie aucun adaptateur factice en production. Les observations historiques de q2 sont conservées, mais son hypothèse de transport ne prescrit pas une nouvelle route de production.
 
 - À ne pas modifier : les fichiers du vault, que le code d'agf-studio n'écrit jamais.
 
@@ -74,7 +80,9 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - contrat conversations (`conversations.yaml`) — création d'une conversation et envoi d'un message
 - contrat conversation-stream (`conversations.yaml`) — flux des événements
 - `sc-010`
-- spk-001 — le harnais prouvé
+- spk-001 — preuve historique partielle, sans transport AgentStub confirmé
+- adr-079 — politique effective et runtime méthode 0.11 acceptés
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/SessionConfigFactory.java — prototype e76f2c4 à réconcilier, pas preuve de configuration effective
 
 ## Questions ouvertes
 
@@ -121,6 +129,9 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - **d12** · 2026-10-23 · Verdict global : bon — septième revue de spécification de ftr-002 (ftr-002#d32), après le passage des références à adr-067 et adr-072 : les références se résolvent sur des adr accepted ; sty-020 porte neuf critères et sty-020#c8 exerce l'écriture livrée par sty-022 (moyen, accepté par ftr-002#d30) ; la référence à adr-072 ne vaut pour l'entrée standard du jeton Copilot et le contrôle des secrets que par « reprend adr-070 en entier » (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d13** · 2026-10-29 · Suivi de revue 30 et d’adr-079 : c7 vérifie maintenant la politique effective (exécutables exacts, stdin littéral cité, outils natifs bornés, exclusion effective d’agf-git), c8 le CLI agf-method 0.11.0 installé et sa commande check. Les IDs c7/c8, les autres critères, le blocage q2, les verdicts et la trace existante sont conservés. Les fixtures à la frontière SDK et un véritable aller-retour fournisseur restent deux preuves distinctes ; aucun transport /agent-script de production n’est prescrit.
+  - Raison : Reconciliation documentaire seulement. Le statut reste blocked ; aucune reprise d’implémentation, levée du blocage ou validation d’exécution. Le dimensionnement historique et le chevauchement d’écriture avec sty-022 ne sont pas réouverts dans ce correctif borné.
+  - Décidé par : analyste, correction auteur de mission 36
 
 ## Trace
 

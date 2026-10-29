@@ -1,20 +1,20 @@
 ---
 id: sty-080
 type: story
-title: "Retrouver les quatre accès et les panneaux sans perdre le travail"
+title: "Retrouver les quatre accès dans les onglets restaurés"
 status: draft
 template_version: 4
 requirements: [req-078, req-079]
-depends_on: [sty-074, sty-075, sty-076, sty-079]
+depends_on: [sty-074, sty-075, sty-076, sty-079, sty-083]
 role: builder
-repositories: [agf-studio-back, agf-studio-front]
+repositories: [agf-studio-front]
 ---
 
-# sty-080 · Retrouver les quatre accès et les panneaux sans perdre le travail
+# sty-080 · Retrouver les quatre accès dans les onglets restaurés
 
 ## Description
 
-Composer arbre, recherche, invitation et conversation dans le même espace à onglets avec conservation des panneaux et brouillons.
+Composer les quatre accès dans les mêmes onglets, avec restauration de la lecture et priorité à la question ciblée, sur les panneaux et brouillons déjà conservés.
 
 ## Critères d'acceptation
 
@@ -24,14 +24,7 @@ Composer arbre, recherche, invitation et conversation dans le même espace à on
 - `req-078#ac4` — Artefact devenu introuvable.
 - `req-078#ac5` — Document vivant.
 - `req-079#ac1` — Retrouver les onglets et leur lecture.
-- `req-079#ac2` — Retrouver la conversation et le brouillon.
-- `req-079#ac3` — L'agent continue pendant le masquage.
-- `req-079#ac4` — Utiliser l'espace libéré.
-- `req-079#ac5` — Artefact supprimé pendant le masquage.
 - `req-079#ac6` — Une section ciblée prime sur la position restaurée.
-- `req-079#ac7` — Retrouver les commandes avec deux panneaux masqués.
-- `req-079#ac8` — Rouvrir sans notification automatique.
-- `req-079#ac9` — Rechercher pendant que seule la conversation est visible.
 
 ### c1 · Invitation puis guidage
 
@@ -58,3 +51,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d1** · 2026-10-29 · Verdict global : faible pour la porte ready de mission 30. Structure et traçabilité correctes ; checklist de taille non satisfaite : les 14 critères cités de req-078 et req-079, plus c1, font 15 critères, au-delà des 3 à 8 prévus. La couverture complète ne suffit pas à confirmer une seule tranche de travail. Aucun critère n'est retiré et la story reste draft.
   - Raison : [document] Revue indépendante avant promotion. Le propriétaire du découpage doit résoudre le dimensionnement en préservant tous les critères et la preuve de composition des quatre accès et panneaux, puis faire recontrôler la porte. L'acceptation PM de ftr-011 reste également absente ; aucun statut ni contenu auteur n'est corrigé pour fabriquer un résultat positif.
   - Décidé par : reviewer
+- **d2** · 2026-10-29 · F3 de revue 30 : l’identité, le fichier canonique, c1 et le verdict indépendant d1 sont conservés. La story garde les cinq critères de req-078, req-079#ac1 et ac6, puis c1 : huit contrôles. Les sept autres critères entiers de req-079 sont livrés par sty-083, désormais prérequis. La preuve finale des quatre accès, de l’invitation puis du contexte et de la restauration reste ici.
+  - Raison : Découpage par responsabilité : commandes et état des panneaux avant la composition des accès ; aucun critère supprimé, aucun done ou nouveau verdict indépendant.
+  - Décidé par : analyste, correction auteur de mission 36
+- **d3** · 2026-10-29 · Autocontrôle auteur du redécoupage : huit contrôles, références et prérequis résolus, composition des quatre accès conservée après sty-083. La tranche n’écrit que le front end et consomme les contrats existants ; aucun nouveau comportement backend ne lui est ajouté. Le verdict indépendant d1 est conservé et attend son recontrôle, la story reste draft.
+  - Raison : F3 : borner la session de composition aux ouvertures d’onglets et à la restauration/section ciblée sur des panneaux déjà opérationnels ; ce contrôle auteur n’est pas la porte reviewer.
+  - Décidé par : analyste, autocontrôle auteur

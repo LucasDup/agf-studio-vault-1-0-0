@@ -54,8 +54,8 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 |---|---|---|---|
 | vault-overview | ftr-013:vault-overview.yaml | compatible | sty-080 |
 | method-help | method-help.yaml | compatible | sty-077 |
-| conversations | conversations.yaml | compatible | sty-078, sty-079, sty-080 |
-| conversation-stream | conversation-stream.yaml | compatible | sty-078 |
+| conversations | conversations.yaml | compatible | sty-078, sty-079, sty-080, sty-083 |
+| conversation-stream | conversation-stream.yaml | compatible | sty-078, sty-083 |
 | conversation-review | conversation-review.yaml | compatible | sty-081, sty-082 |
 
 ## Terminé quand
@@ -138,5 +138,14 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 - **d23** · 2026-10-29 · Complément des portes de mission 30 : la checklist de sty-080 ne peut pas être confirmée en l'état. Elle contient 14 critères cités et c1, soit 15, alors que la checklist story installée en demande 3 à 8 et une tranche réalisable en une session. Les 30 critères restent couverts ; cette couverture ne prouve pas le bon dimensionnement. La promotion de l'ensemble des stories attend la résolution de cette porte par le propriétaire du découpage, sans supprimer de critère ni perdre la composition des quatre accès et panneaux.
   - Raison : [document] Constat F3 de méthode, distinct du défaut d'interface F1 : contrôle réel de la checklist avant ready, pas nouveau besoin produit. Par ailleurs le complément navigation maintient les cinq living, leur casse, la largeur du corps et les liens/graphe, mais l'empilement sur largeur étroite demandé n'est pas réconcilié avec experience, Support, qui affirme encore aucune adaptation sous 1280 px : clarification ciblée par le propriétaire UX avant clôture de ftr-012 (F2), sans réouverture du contrat homepage.
   - Décidé par : reviewer
+- **d24** · 2026-10-29 · F1 corrigé par l’auteur : GET conversation artifact déclare désormais 413 artifact-limit avec application/problem+json et le Problem existant. La limite de 2 Mio, les opérations existantes et tous les schémas sont conservés. Confirmation d’interface et acceptation PM toujours réservées au recontrôle indépendant.
+  - Raison : Correction bornée de la table de réponses, aucune révision des ADR acceptées.
+  - Décidé par : architecte, correction auteur de mission 36
+- **d25** · 2026-10-29 · F3 corrigé par le propriétaire du découpage : sty-083 livre sept critères de panneaux, après sty-075 et sty-078 ; sty-080 conserve cinq critères de req-078, req-079#ac1/ac6 et son c1, et attend sty-083 pour la composition finale. Sept stories de comportement au total, trente critères uniques toujours à prouver. Les verdicts et décisions de revue 30 restent intacts ; ftr-011 reste validated et les stories draft. Aucun périmètre n’est différé ou retiré.
+  - Raison : Découpage autorisé ; le traceur de conversation sty-078 et les autres stories restent inchangés. L’aide Méthode reste indépendante ; les travaux de lecture/contextes ne sont pas présentés comme des écritures parallèles sans coordination.
+  - Décidé par : analyste, correction auteur de mission 36
+- **d26** · 2026-10-29 · F2 de revue 30 est corrigé dans EXPERIENCE Support, DESIGN cp4/cp9 et les écrans : composition lecture/navigation compacte explicite, contexte de liens à gauche, footer courant et espacements 24/16 selon les tokens existants. design#q16 a une réponse propriétaire. Le modèle futur d’historique reste une proposition non bloquante dans sc-006, sans changement de req-024 à req-026.
+  - Raison : Réconciliation UX bornée de mission 36 ; les verdicts indépendants de mission 30 restent inchangés. Cette correction auteur appelle un recontrôle, pas une acceptation PM automatique.
+  - Décidé par : UX designer, correction auteur de mission 36
 
 ## Questions ouvertes

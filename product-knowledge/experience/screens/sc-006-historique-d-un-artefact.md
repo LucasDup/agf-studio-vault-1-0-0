@@ -3,7 +3,7 @@ id: sc-006
 type: screen
 title: "Historique d'un artefact"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-008]
 prototype: null
 ---
@@ -16,7 +16,7 @@ Lire les modifications avec leur date, leur auteur et leur résumé, et le diff 
 
 ## Accès depuis
 
-La page d'un artefact (sc-004)
+Le lien Historique situé après le corps Markdown complet de la page de l’artefact (sc-004). La proposition de chronologie décrite en question ouverte ne change pas cette vue existante.
 
 ## États
 
@@ -56,3 +56,15 @@ La page d'un artefact (sc-004)
   - Remplace : sc-006#d1
   - Décidé par : UX designer
 _1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-10-29 · [proposition, non adoptée] La coordination recommande un seul accès Historique en pied de lecture, ouvrant au centre une chronologie filtrable : modifications Git avec date/auteur/sujet puis diff ; décisions de méthode, remplacements et questions résolues vers leur détail. Le retour conserverait la position de lecture. Git resterait la source des versions et aucun lien commit–décision ne serait déduit. Les questions ouvertes et toutes les entrées historiques resteraient accessibles. Le choix entre cette chronologie unifiée et deux vues distinctes reste à confirmer ; les contrôles actuels Historique et Journal sont conservés en attendant.
+  - Raison : Provenance : proposition de la coordination après les demandes utilisateur « repenser l’historique » et « Et pour historique ». Aucune préférence explicite n’a confirmé le modèle ; ni nouveau requirement ni feature ni changement de req-024 à req-026.
+  - Décidé par : UX designer, correction auteur de mission 36
+
+## Questions ouvertes
+
+- **q1** · 2026-10-29 · open · Préférez-vous la proposition de chronologie filtrable commune Git/méthode derrière un accès Historique, ou conserver deux vues distinctes Historique et Journal ? Les questions ouvertes doivent rester accessibles, Git reste la source des versions, sans correspondance commit–décision inventée. Ce choix ne bloque ni le footer actuel ni les liens à gauche et les espacements explicitement demandés.
+  - Posée par : UX designer, proposition de la coordination
+  - Responsable : product owner
+  - Bloquante : non
+  - À revoir le : 2026-11-05

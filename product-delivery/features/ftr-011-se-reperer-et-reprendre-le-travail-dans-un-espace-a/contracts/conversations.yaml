@@ -458,6 +458,16 @@
                 "description": "Secondes avant un nouvel essai."
               }
             }
+          },
+          "413": {
+            "description": "artifact-limit : la sortie de lecture du worktree dépasse 2 Mio ; aucun artefact tronqué n’est présenté comme complet.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       }
