@@ -6,11 +6,11 @@ status: proposed
 template_version: 4
 kind: functional
 provenance: null
-slice: null
+slice: reprise
 opportunities: []
-features: [ftr-011]
+features: [ftr-013]
 replaces: null
-adrs: []
+adrs: [adr-074, adr-075]
 ---
 
 # req-082 · Reprendre le travail sur un artefact depuis l'aperçu du produit
@@ -19,6 +19,8 @@ adrs: []
 
 Quand l'utilisateur ouvre l'aperçu du produit, le système doit lui proposer de reprendre le travail sur des artefacts comportant des questions ouvertes, chaque invitation identifiant l'artefact et le point à poursuivre et ouvrant d'abord l'artefact concerné sans assimiler la résolution des questions à son passage au statut active.
 Si la question d'une invitation a été résolue avant son ouverture, alors le système doit en montrer l'état résolu dans l'artefact plutôt que la présenter comme encore ouverte.
+
+La reprise porte sur les questions documentaires ouvertes des artefacts courants, sans attribution personnelle déduite de Responsable. La référence est résolue à nouveau à l’ouverture ; son état réel et son texte restent visibles dans le même onglet, y compris depuis l’historique si elle est répondue, abandonnée ou déplacée. Question introuvable et lecture indisponible sont annoncées comme telles. La sélection est complète ou indisponible, jamais un résultat partiel présenté comme complet. À date égale, clés et identifiants de question sont comparés lexicographiquement.
 
 ## Critères d'acceptation
 

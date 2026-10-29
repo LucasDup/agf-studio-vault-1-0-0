@@ -1,0 +1,200 @@
+x-agf-change:
+  title: Ajouts de reprise du travail — ftr-013
+  version: 0.1.0
+  description: |
+    Changement partiel compatible à superposer au contrat courant (adr-058).
+    Aucun en-tête openapi/info : ci/contract doit fusionner les ajouts, pas remplacer la base.
+    Les comptes de getVaultOverview ne changent pas.
+    Source : entries list, links artefacts et links resolve de la méthode installée.
+    Budget d'agrégation total : 10 secondes, file d'attente comprise ; au plus 500 clés,
+    4 lectures simultanées et toujours le pool global existant comme plafond.
+    Une agrégation active au plus par vault ; les demandes simultanées partagent son résultat.
+    Pas de cache entre agrégations ; observedAt date la fin de la lecture, sans garantie de snapshot atomique.
+    Au clic, résolution fraîche obligatoire. Une incohérence détectée est une erreur, jamais un état inventé.
+    Au-delà des limites, 503 avec Retry-After, aucun tableau partiel.
+    Coût maximal : une liste puis 500 lectures d'entrées ; aucune lecture par clé côté navigateur.
+    Chaque processus est interrompu à l'expiration du budget restant ; aucun travail orphelin.
+    Les clés sont validées selon ids patterns avant lecture, et leur existence vérifiée séparément.
+    Les champs de texte sont du texte documentaire non fiable : rendu échappé, aucun HTML actif.
+paths:
+  /api/v1/vaults/{vault}/overview/resumption:
+    get:
+      operationId: getVaultResumption
+      summary: Trois questions à poursuivre au plus, sélectionnées côté serveur
+      description: |
+        req-082#ac5 « Choisir trois invitations au plus ».
+        Questions ouvertes, emplacement artefact seulement. Bloquantes avant non bloquantes,
+        date ascendante, puis key et questionId dans l'ordre lexicographique Unicode.
+        Garder la première question de chaque artefact puis les trois premiers artefacts.
+        Date, champ Bloquante (oui/non) ou entrée malformés : lecture indisponible, pas de tri implicite.
+        Responsable est libre, pas une attribution personnelle ; il n'entre pas dans la sélection.
+        Un vault réellement vide donne items vide. Les comptes sont une requête indépendante.
+      parameters:
+        - name: vault
+          in: path
+          required: true
+          schema: {type: string}
+          description: Nom validé contre la configuration avant toute lecture.
+      responses:
+        '200':
+          description: Lecture complète disponible, zéro à trois invitations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [state, observedAt, items]
+                    properties:
+                      state: {type: string, enum: [available]}
+                      observedAt: {type: string, format: date-time}
+                      items:
+                        type: array
+                        maxItems: 3
+                        items: {$ref: '#/components/schemas/ResumeInvitation'}
+        '404':
+          description: vault-not-found.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '422':
+          description: not-a-vault.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '503':
+          description: |
+            resumption-unavailable : délai, pool saturé, lecture échouée ou structure incohérente.
+            resumption-limit-exceeded : plus de 500 clés. Aucun résultat partiel.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+              description: Secondes avant nouvelle tentative.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+  /api/v1/vaults/{vault}/artifacts/{key}/questions/{questionId}:
+    get:
+      operationId: getArtifactQuestion
+      summary: Résoudre une question dans son état actuel, courant ou historique
+      description: |
+        req-082#ac4 « Question résolue depuis l'affichage de l'invitation ».
+        Lire entries list et links resolve, budget total 10 secondes, pool global borné.
+        Identifier l'entrée canonique par la localisation retournée par links resolve,
+        non la première copie historique ; aucune révision corrigée ne remplace l'entrée actuelle.
+        L'artefact courant s'ouvre via getArtifact ; l'encart structuré suffit si la question est archivée.
+        La réponse n'envoie aucun message et ne suit pas automatiquement une destination déplacée.
+        Le client ignore toute réponse dépassée après nouvelle sélection ou changement d'espace.
+      parameters:
+        - name: vault
+          in: path
+          required: true
+          schema: {type: string}
+          description: Nom validé contre la configuration.
+        - name: key
+          in: path
+          required: true
+          schema: {$ref: '#/components/schemas/ResumeArtifactKey'}
+        - name: questionId
+          in: path
+          required: true
+          schema: {type: string, pattern: '^q\d+$'}
+      responses:
+        '200':
+          description: Question canonique, y compris quand elle n'est plus ouverte.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/ResolvedQuestion'}
+        '400':
+          description: invalid-artifact-key ou invalid-question-id, avant tout processus.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '404':
+          description: vault-not-found, artifact-not-found ou question-not-found ; distinguer par code.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '422':
+          description: not-a-vault.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '503':
+          description: question-unavailable ; échec, délai ou incohérence entre localisation et entrée.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+components:
+  schemas:
+    ResumeArtifactKey:
+      type: string
+      description: |
+        Union stricte des motifs ids patterns version 1 observés le 2026-10-29.
+        Le builder régénère et vérifie cette union contre la méthode installée (adr-074 proposé).
+        La validation de forme n'est jamais une preuve d'existence.
+      pattern: '^(?:(?:adr|bug|ftr|jrn|kpi|opp|req|sc|src|spk|sty)-\d{3,}|cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*|architecture|design|experience|prd|product-glossary)$'
+    ResumeInvitation:
+      type: object
+      required: [key, title, type, ref, questionId, date, text, blocking]
+      properties:
+        key: {$ref: '#/components/schemas/ResumeArtifactKey'}
+        title: {type: string}
+        type: {type: string}
+        ref:
+          type: string
+          description: Concaténation exacte key + '#' + questionId, stable dans le vault.
+        questionId: {type: string, pattern: '^q\d+$'}
+        date: {type: string, format: date}
+        text: {type: string}
+        blocking: {type: boolean}
+    ResolvedQuestion:
+      type: object
+      required: [key, title, ref, questionId, date, text, state, location, observedAt, fields]
+      properties:
+        key: {$ref: '#/components/schemas/ResumeArtifactKey'}
+        title: {type: string}
+        ref: {type: string}
+        questionId: {type: string, pattern: '^q\d+$'}
+        date: {type: string, format: date}
+        text: {type: string}
+        state: {type: string, enum: [open, answered, dropped, moved]}
+        location: {type: string, enum: [artefact, history]}
+        observedAt: {type: string, format: date-time}
+        fields:
+          type: object
+          additionalProperties: {type: string}
+          description: |
+            Champs textuels de l'entrée canonique, notamment Réponse, Texte de la réponse,
+            Raison et Déplacée vers si présents. Ne pas inventer un champ absent.
+            Les références affichées restent du texte tant qu'elles ne sont pas validées.
+    Problem:
+      type: object
+      required: [title, status, code]
+      description: Erreur `application/problem+json`, la même dans tous les contrats de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Message en français qui nomme le vault concerné, jamais un chemin hors du vault ni une trace d'exécution.
+        code:
+          type: string
+          description: Code applicatif de l'erreur (`vault-not-found`…).
+        reference:
+          type: string
+          description: Référence de log.
+

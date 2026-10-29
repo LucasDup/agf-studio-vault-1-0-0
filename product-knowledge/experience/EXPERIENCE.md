@@ -95,7 +95,7 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | Tag de frontmatter | sc-004 | Un tag pour le type (`req-017#ac1`) ; les champs de lien ne sont pas des tags, ils sont dans la liste des liens de sc-005 (`req-017#ac2`) ; un tag ne s'ouvre pas `[observé]` (`experience#d10`) ; aucune ligne `clé: valeur` ni `---` n'est visible |
 | Ligne d'artefact | sc-003 | Un clic ou Entrée ouvre l'artefact dans un onglet central (`req-016#ac1`, `experience#d19`) ; sc-003 conserve la consultation par type, titre et statut et le chemin source (`req-015`, `req-019#ac1`). La cible de navigation est l'arbre, et non une liste exhaustive sous l'accueil ; la place des filtres existants reste à préciser. |
 | Tuile d'indicateur | sc-002 | Lecture seule ; une tuile par groupe, en cours, prévu et en vigueur, avec son compte (`req-030#ac4`, groupes à confirmer, `experience#d2`) |
-| Aperçu du vault | sc-002 | Résume où en est le produit et donne accès au travail à reprendre ; l'invitation mène à l'artefact (`experience#d20`). Les comptes de req-030 restent la référence existante ; la composition du récapitulatif, le choix des invitations et l'emplacement du filtre par statut sont à préciser avant réalisation. |
+| Aperçu du vault | sc-002 | Identité du produit, une question principale et au plus deux suivantes, puis volumes et filtre par statut. ftr-013 livre la reprise sans conversation. « Questions à poursuivre » ne suppose aucune attribution personnelle. La demande libre de ftr-011 prépare un brouillon dans le panneau droit. |
 | Chemin du fichier source | sc-003, sc-004 | Lecture seule ; introduit par « Fichier source : » (`req-019#ac1`, `req-019#ac2`) |
 | Sélecteur d'espace | sc-001 | Tranche partagée seulement : propose les espaces des trigrammes de l'utilisateur par leur trigramme et leur nom (`prd#d28`) ; un clic ou Entrée ouvre l'espace ; un espace qui ne s'ouvre pas est nommé dans un message d'état au-dessus de la liste. Tranche locale : aucun sélecteur, l'espace déclaré s'ouvre seul, et s'il ne s'ouvre pas le message d'état le nomme à la place de l'aperçu (`req-028#ac2` à `req-028#ac5`) |
 | Navigation de l'espace | sc-002 à sc-010, sc-012 à sc-016 | Présente sur chaque écran d'un espace ouvert ; mène à sc-002, sc-007, sc-008, sc-009, sc-013 et sc-016, et ouvre sc-010 ; montre la progression de l'espace (sc-015) ; reprend le guide de premier usage d'un membre qui l'a sauté (`req-046#ac4`) ; marque l'écran courant (`experience#q14`) |
@@ -126,7 +126,7 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 
 ## Interactions
 
-La tranche ftr-012 livre l'arbre, la recherche et la lecture à onglets de sc-017/sc-004. Les explications Méthode, invitations, conversation et relecture Git restent la cible de ftr-011. Les trois entrées Méthode sont visibles mais explicitement indisponibles dans ftr-012 ; aucune page technique n'est inventée.
+La tranche ftr-012 livre l'arbre, la recherche et la lecture à onglets de sc-017/sc-004. ftr-013 ajoute les invitations et leur résolution courante ou historique. Les explications Méthode, conversation et relecture Git restent la cible de ftr-011. Les trois entrées Méthode sont visibles mais explicitement indisponibles dans ftr-012 ; aucune page technique n'est inventée.
 
 Les règles détaillées de recherche sont req-077 ; les onglets et adresses sont req-086 ; la restauration en mémoire et l'isolation entre espaces sont req-087. Le centre montre l'aperçu initial et ses comptes ; son filtre affiche sc-003. La navigation commune conserve Aperçu, Tous les artefacts, Repositories liés et Journal des décisions ; l'historique reste accessible depuis l'artefact. Aucun nouveau graphe n'est requis par ftr-012.
 
@@ -241,6 +241,9 @@ _6 décisions remplacées, voir l'historique._
   - Décidé par : UX Designer
 - **d24** · 2026-10-29 · [déclaré] Mission 01 : ftr-012 livre seulement la navigation sur les API existantes ; ftr-011 conserve la cible conversationnelle. Navigation commune : Aperçu, Tous les artefacts, Repositories liés, Journal des décisions, historique depuis la lecture. Le filtre reste sous les comptes au centre. La mémoire de navigation est limitée au seul espace ouvert ; changement d'espace ou rechargement la réinitialisent hors cible explicite de l'adresse.
   - Raison : Choix réversibles délégués ; préserver les accès actuels et isoler les espaces sans dépendre de la conversation.
+  - Décidé par : UX et produit, délégation du product owner
+- **d25** · 2026-10-29 · [déclaré] ftr-013 livre indépendamment la reprise de req-082 sur ftr-012. sc-002 fixe la composition, les états et la distinction entre questions documentaires, volumes et future conversation. L’ouverture ne répond jamais à la place de l’utilisateur et ne déplace pas le contexte conversationnel.
+  - Raison : Mission 11 : donner un point concret à poursuivre sans attendre toutes les interactions de ftr-011.
   - Décidé par : UX et produit, délégation du product owner
 
 ## Questions ouvertes

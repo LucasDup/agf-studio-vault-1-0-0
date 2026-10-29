@@ -37,7 +37,7 @@ Il nomme quatre qualités et un refus, ni les moyens ni ce qu'il juge « vu part
 
 Six principes s'y ajoutent `[hypothèse]` (`design#d8`, d'après l'audit de l'interface construite, `src-009`) :
 - **Le système se charge avant tout écran :** un fichier de tokens et les trois polices servis par le front (`design#d10`, `design#d11`) ; aucune couleur, taille, espacement ni rayon écrit en dur dans un composant.
-- **Les chiffres d'abord, en `mono` :** les tuiles de l'aperçu ouvrent l'écran, puis les comptes par type, alignés, avec leurs pastilles (cp15) ; jamais un compte écrit comme une ligne de journal.
+- **Les chiffres en `mono` :** dans ftr-013, identité et question à poursuivre précèdent les volumes ; les comptes restent alignés avec leurs pastilles (cp15), sans devenir un taux de réalisation. La tranche navigation conserve ses comptes existants.
 - **Filets et panneaux, avec un rythme :** `space-lg` entre groupes, `space-xl` entre sections d'un écran, et le contenu dans `content-max-w` centré ; un écran qui court d'un bord à l'autre ou dont les sections se touchent est un défaut.
 - **Un composant par chose :** une seule pastille (cp1), une seule ligne d'artefact (cp3), un seul message d'état (cp8) pour tous les écrans ; une même chose écrite deux fois avec deux styles est un défaut.
 - **Lecture rendue, relecture Git :** le corps d'un artefact se lit comme de la prose (cp9) ; sc-014 montre le diff Git des fichiers sources (cp35). Le diff historique cp6 reste soumis à req-025 tant que son alignement n'est pas décidé (`design#d15`).
@@ -134,6 +134,8 @@ Une infobulle ou un menu, que le design system ne définit pas, suit la même r�
 Le design system donne `radius-sm` aux badges dans son tableau de rayons et `radius-full` aux pastilles de statut dans son code : le tag prend `radius-sm` pour se distinguer d'une pastille, et la construction de `ftr-003` l'a livré ainsi `[observé]` (`design#d4`).
 
 ## Composants
+
+Dans ftr-013, cp15 suit le bloc unique de reprise de sc-002 : fond `surface`, écart `space-lg`, titre `h2`, texte `body`, référence `code` ; cp17 pour la seule invitation principale, liens pour les suivantes. Les tuiles de groupe sont informatives, les pastilles de statut filtrent. Chargement, absence et erreur de reprise sont indépendants des comptes. Sur petite largeur, les blocs s’empilent. La demande libre de ftr-011 rejoint cp18 ; aucun champ inactif au centre.
 
 Repris du socle sans changement : bouton secondaire (`.af-btn`, hauteur 36 px, bordure `line-strong`, focus `focus` en `navy`) ; bouton principal (`.af-btn--primary`, fond et bordure `sun`, texte `ink`, un seul par vue, libellé qui commence par un verbe ; survol, appui et désactivé non définis) `[document]` (même copie, section Buttons) ; barre de progression de la ligne de flux (`.af-progress`, 8 px de haut, fond `line`, `radius-full`, barre de la couleur du statut, « jalons faits sur total ») pour la seule progression de l'espace (cp24) ; illustration d'agent (capsule, œil `photon`, humeurs rest, hello, thinking, happy, oops…), au plus une par vue, en haut à droite, hors de la zone de données `[document]` (même copie, section Illustration) ; tuile d'indicateur (KpiTile) pour le compte d'un groupe de statuts dans l'aperçu, sur `surface`, avec `kpi-value` (une tuile par groupe : en cours, prévu, en vigueur, voir cp15) ; icônes en traits de 1,5 px (famille proche de Lucide, 16, 20 ou 24 px, en `ink` ou `ink-muted`, jamais pleines, jamais d'émoji) `[document]` (même copie, section Iconography).
 Non employés : le nœud d'architecture (ArchNode), dont les six genres ne correspondent pas aux types d'artefacts, la ligne de flux (StreamRow) en dehors de sa barre de progression, le style de graphique (ChartStyle), car aucun graphique de données n'est prévu.
@@ -344,3 +346,6 @@ _1 décision remplacée, voir l'historique._
 - **d16** · 2026-10-29 · [déclaré] cp31, cp32 et cp33 réutilisent les composants et tokens existants pour la tranche navigation ; cp34 est un bouton fixe sans notification ; cp35 montre un diff source unifié dans ftr-011. Le choix de bibliothèque du visualiseur reste à faire avant cette dernière tranche.
   - Raison : Mission 01 : choix ordinaires délégués ; aucune nouvelle fondation graphique ni nouvelle valeur de token.
   - Décidé par : UX et produit, délégation du product owner
+- **d17** · 2026-10-29 · [déclaré] Pour la cible d’accueil ftr-013, l’identité et le travail à reprendre précèdent cp15 ; une seule action principale, comptes de groupes informatifs et filtre par statut conservé. La photo guide la hiérarchie, sans reprendre ses chiffres ni sa marque.
+  - Raison : La tranche navigation reste inchangée. Le vocabulaire et les tokens existants suffisent ; aucun tableau de bord ou composant de chat supplémentaire.
+  - Décidé par : UX designer

@@ -6,7 +6,7 @@ status: draft
 template_version: 7
 slice: collaboration
 kpis: []
-depends_on: [ftr-012]
+depends_on: [ftr-012, ftr-013]
 ---
 
 # ftr-011 · Se repérer et reprendre le travail dans un espace à trois panneaux
@@ -27,7 +27,7 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 
 - Intégration de la navigation livrée par ftr-012 avec la conversation, les invitations et le masquage des deux panneaux ; les quatre accès de req-078 et tous les critères de req-079 restent à livrer ici.
 - Compréhension de la méthode : équipe des agents, types d'artefacts et transitions, personnalisation.
-- Reprise depuis l'aperçu sur un artefact comportant une question ouverte.
+- Intégration de la reprise de ftr-013 à la conversation sans perdre contexte ni brouillon. Les six critères de req-082 passent ensemble à ftr-013 ; req-078 et req-080 restent ici avec tous leurs critères, dont l’accès depuis une invitation.
 - Interaction : contexte de conversation affiché et stable, références cliquables vers les artefacts.
 - Relecture : diff source d'un commit depuis la conversation et diff cumulé avant OK.
 
@@ -52,7 +52,7 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| vault-overview | à décrire | compatible | |
+| vault-overview | ftr-013:vault-overview.yaml | compatible | |
 | conversations | à décrire | compatible | |
 | conversation-stream | à décrire | compatible | |
 | conversation-review | à décrire | compatible | |
@@ -83,6 +83,9 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
 - **d5** · 2026-10-29 · [déclaré] Les choix UX de mission 01 sont appliqués : recherche et onglets dans ftr-012 ; brouillons par conversation+contexte avec confirmation et annulation préservant A (req-080) ; trois invitations au plus selon req-082 ; Méthode issue des définitions installées selon req-083 ; restauration sans notifications selon req-079 ; diff source unifié, commit distinct du cumul et jamais de OK partiel. Les contrats de conversation, reprise et Méthode ainsi que la fraîcheur du cumul restent à préciser avant validation.
   - Raison : Les décisions réversibles sont déléguées. Les critères existants demeurent ; seul le socle navigation est séparé, sans déclarer la conversation implémentée.
   - Décidé par : UX et produit, délégation du product owner
+- **d6** · 2026-10-29 · [déclaré] Mission 11 : req-082 et ses six critères passent entièrement à ftr-013, tranche reprise ; ftr-011 dépend désormais aussi de ftr-013. Les critères d’intégration de req-078 à req-081 et req-083 à req-085 restent tous ici. Le point 4 de Terminé quand reste une preuve de composition avec la reprise livrée ; il ne duplique pas sa construction. La demande libre et les raccourcis de sc-002 restent une cible de conversation, sans faux champ dans ftr-013.
+  - Raison : Découpage minimal demandé : réutiliser ftr-012 et livrer un accueil utile sans dépendre de toute la collaboration. Aucun critère de req-082 ni décision antérieure n’est supprimé.
+  - Décidé par : product manager, délégation du product owner
 
 ## Questions ouvertes
 
@@ -90,7 +93,7 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
   - Posée par : product manager
   - Responsable : product owner et UX Designer
   - Bloquante : oui
-  - Réponse partielle : ftr-011#d5
+  - Réponse partielle : ftr-011#d5, ftr-011#d6
 - **q3** · 2026-10-29 · open · Comment présenter les rubriques Méthode et leurs interactions pédagogiques, avec quelle source de contenu correspondant à la méthode de l'espace ? Fixer le détail des explications et l'accès à la personnalisation sans présumer un éditeur de configuration ; experience#d19 et req-083 donnent la cible.
   - Posée par : product manager
   - Responsable : UX Designer et architecte
@@ -100,6 +103,7 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
   - Posée par : product manager
   - Responsable : architecte
   - Bloquante : oui
+  - Réponse partielle : ftr-013#d1
 - **q5** · 2026-10-29 · open · Choisir l'apparence de l'accès à la conversation en bas à droite et ses éventuels états de notification (sc-017#q2), ainsi que le composant existant de diff Git, sa disposition et ses états accessibles (design#q27).
   - Posée par : product manager
   - Responsable : UX Designer et développeur
