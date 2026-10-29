@@ -2,7 +2,7 @@
 id: sty-079
 type: story
 title: "Ouvrir les références de conversation dans leur source"
-status: ready
+status: draft
 template_version: 4
 requirements: [req-081]
 depends_on: [sty-078]

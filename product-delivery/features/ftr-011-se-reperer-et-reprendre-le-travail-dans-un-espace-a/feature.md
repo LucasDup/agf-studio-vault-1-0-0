@@ -2,7 +2,7 @@
 id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
-status: ready
+status: draft
 template_version: 7
 slice: collaboration
 kpis: []
@@ -23,6 +23,10 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 
 ## Périmètre
 
+### Première version locale, choix utilisateur du 2026-10-29
+
+Le périmètre courant est Docker local, conversations et exécution en mémoire, fichiers et Git sur disque ; la formalisation adr-081 est soumise à revue indépendante. Les paragraphes MongoDB et récupération durable décrivent la phase ultérieure, pas un prérequis de cette première version. Liaison explicite espace/vault, découverte `local-spaces`, aucune activation de ftr-004 ni d'authentification. Le choix utilisateur ne vaut ni validation technique ni résultat runtime ; les décisions de revue 40 portent sur le périmètre antérieur.
+
 **Dans le périmètre**
 
 - Intégration de la navigation livrée par ftr-012 avec la conversation, les invitations et le masquage des deux panneaux ; les quatre accès de req-078 et tous les critères de req-079 restent à livrer ici.
@@ -30,6 +34,11 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 - Intégration de la reprise de ftr-013 à la conversation sans perdre contexte ni brouillon. Les six critères de req-082 passent ensemble à ftr-013 ; req-078 et req-080 restent ici avec tous leurs critères, dont l’accès depuis une invitation.
 - Interaction : contexte de conversation affiché et stable, références cliquables vers les artefacts.
 - Relecture : diff source d'un commit depuis la conversation et diff cumulé avant OK.
+
+**Différé explicitement après cette version locale**
+
+- MongoDB, chiffrement des conversations en base, rétention persistante, récupération de messages/événements après redémarrage, verrous durables et reprise d'une finalisation/fusion interrompue. sty-078#c2 et sty-081#c2 sont conservés comme critères de la phase persistante, non exécutés et non réussis ici ; leur dérogation de phase doit être relue avant toute clôture locale.
+- Publication distante et sa récupération ; le mode local annonce `local-only` après OK et fusion locale. Pas de provisionnement ftr-004, de connexion utilisateur ni de récupération de conversations depuis les fichiers.
 
 **Hors périmètre**
 
@@ -48,17 +57,20 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 
 ## Évolutions d'interface
 
-Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 sont acceptées après la revue indépendante de mission 30. Les corrections et confirmations d'interface sont vérifiées en mission 40 ; l'acceptation PM pour le build est enregistrée ci-dessous, sans acceptation de livraison.
+Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 sont acceptées après la revue indépendante de mission 30. Les corrections et confirmations d’interface de la phase persistante sont vérifiées en mission 40. La modification de phase locale et local-spaces exigent une nouvelle revue ciblée et des confirmations ; aucune acceptation de build du nouveau périmètre n’est déduite de cette ancienne acceptation.
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
 | vault-overview | ftr-013:vault-overview.yaml | compatible | sty-080 |
+| local-spaces | local-spaces.yaml | compatible | sty-084, sty-077, sty-078 |
 | method-help | method-help.yaml | compatible | sty-077 |
 | conversations | conversations.yaml | compatible | sty-078, sty-079, sty-080, sty-083 |
 | conversation-stream | conversation-stream.yaml | compatible | sty-078, sty-083 |
 | conversation-review | conversation-review.yaml | compatible | sty-081, sty-082 |
 
 ## Terminé quand
+
+Ces six démonstrations restent entières dans la vie du serveur. La recette locale doit en plus vérifier le démarrage sans base, la liaison et découverte de sty-084, la perte annoncée des conversations au redémarrage et la conservation des fichiers/Git. Aucune recette locale ne passe les deux critères persistants différés.
 
 1. Depuis les trois sections de ftr-012, l'utilisateur consulte les explications : `req-083#ac1` « Comprendre le rôle d'un agent », `req-083#ac2` « Comprendre le cycle d'un artefact », `req-083#ac3` « Comprendre la personnalisation ».
 2. Il réutilise le même onglet depuis les quatre accès, dont la conversation et l'invitation : `req-078#ac1` « Même ouverture depuis quatre accès », `req-078#ac4` « Artefact devenu introuvable ». L'arbre et la recherche sont livrés et contrôlés par ftr-012, sans retirer leurs critères.
@@ -181,5 +193,17 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 - **d37** · 2026-10-29 · Point de passage de mission 40 : ftr-011 et sty-077 à sty-083 sont ready après leurs portes réelles. Le contrôle in-progress sans écriture autorise sty-077 et sty-078 ; leur démarrage appartient à l'implémenteur désigné. Celui de la feature reste refusé : ftr-012 n'est pas done, ftr-013 n'est pas done et aucun ticket n'est encore commencé. Les autres stories attendent leurs prérequis selon les résultats du contrôle ; aucun démarrage ni done n'est écrit ici.
   - Raison : [mesure] transition --check-only et tickets next exécutés après promotion. Les tickets acceptent un prédécesseur done ou in-progress, alors que les dépendances de la feature doivent être done. Ces règles distinctes sont conservées. Les preuves runtime, la frontière SDK réelle, le vrai aller-retour fournisseur, le blocage transport et les suites UI ne sont pas levés par ready.
   - Décidé par : reviewer
+- **d38** · 2026-10-29 · Retour de ftr-011 au statut draft : Changement explicite de périmètre utilisateur en mission 44 : Docker local sans base, garantie de durée modifiée et interface local-spaces additive. Les revues et acceptation de mission 40 restent l’historique exact du périmètre persistant ; le delta exige sa propre relecture et ne reprend pas automatiquement cette acceptation.
+  - Raison : Changement explicite de périmètre utilisateur en mission 44 : Docker local sans base, garantie de durée modifiée et interface local-spaces additive. Les revues et acceptation de mission 40 restent l’historique exact du périmètre persistant ; le delta exige sa propre relecture et ne reprend pas automatiquement cette acceptation.
+  - Décidé par : product manager, propriétaire du périmètre
+- **d39** · 2026-10-29 · Mission 44 — périmètre utilisateur adopté pour la première version : Docker local sans base ; conversations, exécution et rejeu en mémoire du serveur, fichiers et Git persistants. La liaison déclarée agf vers agf-studio et local-spaces remplacent toute déduction de trigramme. Aucun ftr-004 ni profil authentifié/partagé activé. Les trente critères de requirements restent entiers ; seuls sty-078#c2 et sty-081#c2 de reprise inter-processus sont explicitement différés et non vérifiés, pas réussis. La publication de cette phase est locale après OK explicite du cumul ; publication distante et récupération durable restent différées.
+  - Raison : [déclaré] Choix utilisateur Docker local puis abandon de persistance. Les invariants SDK réel/adr-079, worktree isolé, contexte versionné, streaming, commit backend par tour et diff source restent requis. adr-081 formalise la frontière ; elle attend la revue indépendante. Aucun résultat de code ou fournisseur n’est revendiqué.
+  - Décidé par : product manager, propriétaire mission 44
+- **d40** · 2026-10-29 · Découpage de la phase locale : sty-084 applique la découverte et le lien explicite sans base ; sty-077 et sty-078 en dépendent. sty-078 conserve le contexte et le flux dans le processus ; sty-081 conserve la finalisation et la fusion locale, sans reprise inventée après arrêt ; sty-079/080/082/083 gardent leurs critères et dépendances. Sept stories de comportement et une story de livraison/interface, aucune réduction des requirements. Retour à draft du périmètre modifié par la commande de méthode ; celle-ci a réinitialisé mécaniquement les stories ready. Les décisions et acceptation de mission 40 restent intactes pour leur ancien périmètre et ne constituent pas une acceptation du delta.
+  - Raison : Relecture ciblée requise sur adr-081, garanties par mode et local-spaces, puis confirmations d’interface et nouvelle acceptation PM. Le défaut TCP backend39, sty-020 blocked et les dépendances ftr-012/ftr-013 restent ouverts. Backend45 peut poursuivre son runtime épinglé et sa vraie preuve fournisseur indépendamment, sans déclarer une story livrée.
+  - Décidé par : analyste et product manager, auteurs mission 44
+- **d41** · 2026-10-29 · Point de passage auteur mission 44 : les contrôles de validation refusent adr-081 proposed sans verdict reviewer ; tickets next ne propose aucun démarrage. Aucune confirmation ready ni acceptation nouvelle n’est écrite. Après relecture ciblée de l’exception et de local-spaces puis acceptation PM, sty-084 est la première tranche de raccordement ; sty-077 et sty-078 la suivent selon leurs gates, les autres dépendances restent inchangées.
+  - Raison : [mesure] Contrôles réels après retour draft mécanique ; le verdict accepted encore lisible par entries verdict est celui de mission 40 et ne vaut pas acceptation du périmètre amendé. Le runtime épinglé backend45 est indépendant de ce raccordement documentaire.
+  - Décidé par : product manager, point auteur sans acceptation indépendante
 
 ## Questions ouvertes

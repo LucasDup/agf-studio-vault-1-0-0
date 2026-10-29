@@ -12,6 +12,8 @@ prototype: null
 
 ## Rôle
 
+La première version ftr-011 est locale et éphémère selon adr-081 : les descriptions partagées, authentifiées et persistantes ci-dessous restent la cible ultérieure, pas des fonctions activées par ce mode.
+
 Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée ; dans la cible, le panneau de conversation occupe le panneau droit de sc-017 et peut récupérer l'espace du panneau artefact masqué ; suivre la réponse au fil de l'eau et ouvrir la relecture sc-014 (`experience#d21`).
 Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`) ; joindre un fichier ou une archive ZIP, déposé dans `inbox/` du worktree de la conversation et qui n'entre dans la branche principale que par « OK » (`req-067`, `adr-072`)
 
@@ -59,6 +61,8 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st33 | Artefact consulté différent du sujet de travail | Le repère de contexte du panneau de conversation continue de désigner son sujet de travail ; la consultation d'un autre onglet ne le change pas. Le repère permet de revenir à l'artefact de travail (`experience#d21`). |
 | st34 | Lien d'artefact dans un message | Un clic ouvre ou sélectionne l'onglet de l'artefact au centre, en rouvrant le panneau si nécessaire ; l'onglet n'est pas dupliqué (`experience#d19`) |
 | st35 | Tour ayant modifié des fichiers | Après le commit du back end, le résumé du changement donne accès au diff de ce commit dans sc-014 ; la sauvegarde dans la conversation est distincte de l'intégration au produit par « OK » (`adr-048`, `experience#d22`). |
+| st36 | Conversation locale éphémère | Avant le premier envoi, annoncer que le redémarrage du serveur efface les conversations mais conserve fichiers et commits ; aucun indicateur de sauvegarde durable du conversation. |
+| st37 | Serveur local redémarré | Ancienne conversation indisponible ; ne pas récupérer, réenvoyer ni rattacher ses fichiers à une nouvelle conversation. Proposer une nouvelle conversation ; anciennes données de conversation invalidées. |
 
 ## Éléments et identifiants de test
 
@@ -102,8 +106,13 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | Mention d'un fichier sauté dans une archive | `conversation-archive-skipped-entry` |
 | Mention du dossier de l'archive renommé | `conversation-archive-renamed-notice` |
 | Bouton Retirer un fichier joint | `conversation-attachment-remove-button` |
+| Avis de durée de conversation locale (proposé) | `conversation-memory-notice` |
+| Message de serveur redémarré (proposé) | `conversation-runtime-changed` |
+| Ouvrir une nouvelle conversation locale (proposé) | `conversation-new-local` |
 
 ## Interactions
+
+En mode local éphémère uniquement, la découverte local-spaces fournit le runtimeId. Son changement efface l’état client des anciennes conversations et leurs brouillons, sans toucher les onglets de lecture du vault. Le message distingue perte des conversations et conservation des fichiers/Git. Masquer, restaurer ou reconnecter dans le même processus garde la conversation ; redémarrer ne la garde pas. Pas d’écran de récupération ou de rétention ajouté.
 
 Travailler sur cet artefact change explicitement le contexte, null affichant Espace entier ; la confirmation de req-080 garde le brouillon de A et attend le CAS avant de montrer B. Un tour en cours interdit ce changement. Une invitation ouvre d’abord la question puis propose un brouillon à envoyer explicitement. Les références et les cibles qN proviennent des entrées validées, avec source worktree visible. Le cumul de toutes les questions et modifications reste dans la même conversation ; un seul contexte actif, aucune sélection multi-artefacts.
 
@@ -125,5 +134,8 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 - **d3** · 2026-10-29 · Travailler sur cet artefact change explicitement le contexte, null affichant Espace entier ; la confirmation de req-080 garde le brouillon de A et attend le CAS avant de montrer B. Un tour en cours interdit ce changement. Une invitation ouvre d’abord la question puis propose un brouillon à envoyer explicitement. Les références et les cibles qN proviennent des entrées validées, avec source worktree visible. Le cumul de toutes les questions et modifications reste dans la même conversation ; un seul contexte actif, aucune sélection multi-artefacts.
   - Raison : Choix UX de composition et contrat adr-077.
   - Décidé par : UX designer
+- **d4** · 2026-10-29 · Phase locale mission 44 : avis de durée avant envoi et état de serveur redémarré, st36/st37, avec identifiants proposés conversation-memory-notice, conversation-runtime-changed et conversation-new-local. Les états authentifiés/partagés restent la cible ultérieure ; aucune connexion ni reprise persistante activée. Un redémarrage ne doit jamais réenvoyer le brouillon.
+  - Raison : Choix utilisateur sans base ; préserver les fichiers/Git sans présenter leur présence comme une conversation récupérable.
+  - Décidé par : UX designer, auteur mission 44
 
 ## Questions ouvertes

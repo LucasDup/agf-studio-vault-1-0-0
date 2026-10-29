@@ -9,7 +9,8 @@
       "start/text/voice/tool/changes/end/error portent turnId ; text porte messageId ; start porte contexte immuable. changes porte SHA seulement si commit et revision après finalisation. end est terminal exactement une fois ; doublons réseau dédupliqués par id.",
       "Snapshot messages+cursor atomique, replay strictement après Last-Event-ID. Persister avant émission ; masquer puis chiffrer les payloads persistés. Déconnexion et masquage ne terminent pas le tour.",
       "Événement <= 64 Kio après sérialisation ; fragments textuels découpés avant persistance ; limites de l’agrégat conversations applicables. Référence et état terminaux ne sont jamais coupés arbitrairement."
-    ]
+    ],
+    "phase": "local-ephemeral : décision utilisateur de mission 44, adr-081 proposed ; confirmations indépendantes à renouveler pour ce delta."
   },
   "paths": {
     "/api/v1/conversations/{id}/stream": {
@@ -345,5 +346,16 @@
         }
       }
     }
+  },
+  "x-agf-runtime-scope": {
+    "selector": "agf-studio.runtime=local-ephemeral ; incompatible avec authentification ou profil partagé",
+    "precedence": "En local-ephemeral uniquement, les mots persister/durable, BSON/chiffrement en base et reprise après redémarrage des règles historiques ci-dessous décrivent la phase persistante différée. Les formes HTTP restent identiques ; les garanties en cours de processus restent obligatoires. Aucun client ne doit déduire une durée inter-processus de ces formes.",
+    "discovery": "GET /api/v1/local-spaces : liaison exacte trigram/vault et runtimeId neuf ; jamais de déduction depuis vault. Les routes /spaces existantes ne changent pas.",
+    "memory": "Messages, événements, snapshot/cursor, contexte/version, IDs, verrous et opérations en mémoire. Masque avant stockage/émission ; 12 Mio UTF-8 sérialisés par conversation, réserve 2 Mio/tour, événement <=64 Kio. Pas de base ni transcript sur disque.",
+    "restart": "Conversations absentes après redémarrage ; tout ancien id donne 404 conversation-not-found. Invalider le cache de conversation si runtimeId change ; pas de réenvoi/reprise automatique. Fichiers et Git conservés ; aucun nettoyage/reconstruction de chat.",
+    "retained": "CAS/contexte immuable du tour, snapshot et rejeu dans le processus, IDs stables et déduplication, SDK réel et adr-079, worktree isolé, commit backend par tour modificateur, deux têtes/relecture complète et OK du cumul.",
+    "localPublication": "Pas de push dans cette phase. Après fusion locale réussie, publicationOutcome=local-only, phase=complete. Aucun succès déclaré avant résultat Git ; résultat perdu au redémarrage non reconstructible comme opération.",
+    "safety": "Un processus écrivain par clone ; anciens conteneurs de session arrêtés et arrêt vérifié avant nouvelles écritures. Répétition de callbacks ou POST même revision idempotente dans ce processus. Échec de contrôle des secrets ou finalisation garde OK interdit.",
+    "persistentPhase": "adr-077 et adr-078 restent intactes pour la phase durable. sty-078#c2 et sty-081#c2 sont différés, pas passés."
   }
 }

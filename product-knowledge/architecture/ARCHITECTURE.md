@@ -9,6 +9,10 @@ template_version: 7
 
 ## Paradigme
 
+### Première version locale, choix utilisateur du 2026-10-29
+
+Le périmètre courant est Docker local, conversations et exécution en mémoire, fichiers et Git sur disque ; la formalisation adr-081 est soumise à revue indépendante. Les paragraphes MongoDB et récupération durable décrivent la phase ultérieure, pas un prérequis de cette première version. Liaison explicite espace/vault, découverte `local-spaces`, aucune activation de ftr-004 ni d'authentification. Le choix utilisateur ne vaut ni validation technique ni résultat runtime ; les décisions de revue 40 portent sur le périmètre antérieur.
+
 Architecture hexagonale (ports et adapters) en back end Spring Boot qui sert un front Angular : le domaine ne dépend d'aucun framework, les services d'application orchestrent, les adapters branchent le vault (scripts d'agf-method, fichiers, git) `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/`) ; les adapters de la plateforme (agents, MongoDB, espaces git) restent à créer.
 Le produit est une plateforme : il garde l'état des espaces, des conversations et de l'usage dans MongoDB (`adr-038`), fait tourner le super agent de la méthode par le Copilot SDK, une session par conversation dans son propre conteneur (`adr-046`, `adr-056`), et n'écrit un artefact dans le vault que par les skills d'agf-method que cet agent exécute, le back end ne déposant lui-même que les fichiers joints, dans `inbox/` du worktree, après ses contrôles (`adr-042`, `adr-073` proposed) ; le vault reste la seule source des artefacts.
 Le même back end tourne sous un profil local et un profil partagé ; le profil local a deux réglages, connexion éteinte par défaut, ou connexion allumée par un jeton GitHub fine-grained collé sur le poste (`adr-065`, `adr-064`).
@@ -91,6 +95,7 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 | `decision-log` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `repositories` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `refresh` | fournie | API | back end | à écrire par la feature qui le porte (`adr-058`) | — | — | — |
+| `local-spaces` | fournie | API | back end | ftr-011:local-spaces.yaml | — | mode local explicite uniquement | liaison exacte et refus de mode |
 | `method-help` | fournie | API | back end | ftr-011:method-help.yaml | — | accès de l’espace | fixtures des définitions installées |
 | `conversations` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `conversation-stream` | fournie | API (SSE) | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
@@ -374,3 +379,9 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **d34** · 2026-10-29 · Passage de adr-080 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d35** · 2026-10-29 · Mission 44 — choix utilisateur de phase explicite : Docker local sans MongoDB ; conversations et exécution en mémoire, fichiers et Git conservés. adr-081 formalise une exception locale bornée, proposed et non acceptée par l’auteur : liaison configurée trois lettres vers nom de vault existant, découverte local-spaces, aucune activation de ftr-004 ni d’authentification. Les ADR acceptées restent intactes et gardent la phase durable/partagée ; la revue 40 reste celle du périmètre antérieur.
+  - Raison : [déclaré] Choix utilisateur local Docker puis abandon de la persistance ; [document] catalogue VaultEntry(name,path) lu à 15c4d2e et Space{trigram,vault} distincts. Aucun code, essai fournisseur ou preuve de redémarrage ; backend39 F1 TCP reste ouvert.
+  - Décidé par : architecte, auteur mission 44
+- **d36** · 2026-10-29 · Autocontrôle auteur de mission 44, distinct du reviewer gate : lint d’architecture et lint adr-081 sans constat ; frontières locale/persistante, liaison explicite et absence d’auth/provisionnement décrites. Aucun verdict d’acceptation de l’ADR n’est émis. Les risques de reprise durable sont différés explicitement, le défaut de transport backend39 reste à résoudre et les preuves runtime/provider restent aux implémenteurs.
+  - Raison : [mesure] Scripts installés exécutés hors réseau avec cache temporaire autorisé. Préparation de la revue indépendante, pas simulation de cette revue.
+  - Décidé par : architecte, autocontrôle auteur mission 44

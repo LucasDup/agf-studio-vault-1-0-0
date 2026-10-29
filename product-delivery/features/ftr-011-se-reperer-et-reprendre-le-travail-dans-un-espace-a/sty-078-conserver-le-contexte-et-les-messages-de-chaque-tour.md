@@ -2,10 +2,10 @@
 id: sty-078
 type: story
 title: "Conserver le contexte et les messages de chaque tour"
-status: ready
+status: draft
 template_version: 4
 requirements: [req-080]
-depends_on: []
+depends_on: [sty-084]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -14,7 +14,7 @@ repositories: [agf-studio-back, agf-studio-front]
 
 ## Description
 
-Faire reprendre une conversation persistée avec son contexte explicite, ses messages et ses événements, en réutilisant le moteur de session du prototype.
+Conserver pendant la vie du serveur le contexte explicite, les messages et le rejeu des événements d’une conversation locale, en réutilisant le moteur de session du prototype.
 
 ## Critères d'acceptation
 
@@ -39,6 +39,9 @@ Quand la conversation est rouverte
 Alors les messages et leurs IDs restent stables et les événements reprennent sans doublon ni perte silencieuse
 ```
 
+**Différé — phase persistante uniquement.** Ce critère reste non vérifié ; il ne passe pas grâce à un test en mémoire et ne fait pas partie de la recette locale autorisée par le choix utilisateur.
+
+
 ### c3 · Runtime compatible
 
 ```gherkin
@@ -47,12 +50,22 @@ Quand elle invoque la méthode et tente une sauvegarde Git
 Alors la méthode est disponible et la sauvegarde par agent est refusée selon adr-079
 ```
 
+### c4 · Reconnexion dans le même processus
+
+```gherkin
+Étant donné une conversation locale et un flux coupé sans redémarrage du serveur
+Quand le client relit le snapshot puis reprend après son curseur
+Alors les IDs et le contexte restent stables sans doublon ni perte silencieuse
+Et le masquage ou la déconnexion du client ne termine pas le tour
+```
+
 ## Limites
 
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 
 ## Références
 
+- adr-081 — limite locale explicite ; c2 différé et non réussi.
 - sc-010
 - adr-077
 - adr-079
@@ -67,3 +80,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d2** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-10-29 · Phase locale mission 44 : c2 reste textuellement conservé et différé, non testé/non réussi ; c4 vérifie la reconnexion dans le même processus. Les quatre critères req-080 et c1/c3 restent entiers. Dépendance sty-084 pour la liaison explicite. La fermeture locale ne pourra pas prétendre une reprise persistante et devra porter la dérogation de phase relue.
+  - Raison : Choix utilisateur explicite sans base ; aucun nouveau verdict indépendant ni preuve SDK/fournisseur.
+  - Décidé par : analyste, auteur mission 44
