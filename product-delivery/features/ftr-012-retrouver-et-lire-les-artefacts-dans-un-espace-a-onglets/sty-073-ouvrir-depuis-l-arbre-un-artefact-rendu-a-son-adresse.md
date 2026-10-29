@@ -1,0 +1,53 @@
+---
+id: sty-073
+type: story
+title: Ouvrir depuis l'arbre un artefact rendu à son adresse
+status: ready
+template_version: 4
+requirements: [req-076, req-086]
+depends_on: []
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-073 · Ouvrir depuis l'arbre un artefact rendu à son adresse
+
+## Description
+
+Un membre parcourt l'arbre alimenté par le back end existant et ouvre une lecture rendue à son adresse dans un onglet unique ; cette première tranche verticale installe la coque commune en reprenant les tokens et la typographie déjà présents.
+
+## Critères d'acceptation
+
+- `req-076#ac1` « Les trois sections »
+- `req-076#ac2` « Replier puis déplier une section »
+- `req-076#ac3` « Regrouper les seuls artefacts »
+- `req-076#ac4` « Distinguer attente, erreur et absence »
+- `req-086#ac1` « Ouvrir et réutiliser un onglet »
+  L'arbre et la liste sont prouvés ici ; la recherche complète le même critère dans sty-074.
+- `req-086#ac2` « Lire le document rendu »
+- `req-086#ac3` « Suivre une adresse et revenir »
+- `req-086#ac4` « Traiter la cible absente »
+
+Vérifier : tests front avec réponses liste/détail contrôlées pour erreurs, absence et ordre ; démonstration intégrée sur le back end et un vault de test avec document vivant, liens et ancre. Vérifier précédent/suivant et une adresse rechargée ; ne pas déclarer la preuve intégrée acquise sur des réponses simulées seules.
+
+## Limites
+
+- Conserver les accès existants à l'aperçu, à la liste filtrée, aux repositories, au journal et à l'historique ; ne pas introduire de conversation factice.
+
+## Références
+
+- ftr-012 ; sc-017 ; sc-003 ; sc-004 ; design#cp31 ; design#cp32 ; design#cp9.
+- agf-studio-front:src/app/artifacts/artifact-list.model.ts — métadonnées déjà reçues.
+- agf-studio-front:src/app/artifacts/artifact-page.component.ts — lecture rendue existante.
+- agf-studio-front:src/app/app.routes.ts — adresses à conserver.
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ArtifactListController.java — liste implémentée.
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ArtifactController.java — détail implémenté.
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : excellent — revue indépendante de spécification ID04, structure, tranche verticale, références, critères et vérification conformes pour la partie annoncée. Aucune confirmation de tests exécutés ni de mise à disposition.
+  - Raison : [document] Lecture de req-076, req-086, sc-003/sc-004/sc-017, des modèles, services et contrôleurs cités. Huit critères, lecture rendue et adresses conservées ; tests contrôlés distingués de la démonstration intégrée. La précision arbre/liste sur req-086#ac1 est autorisée par le template story ; sty-074 complète la recherche. La feature doit encore être validée puis acceptée par le PM.
+  - Décidé par : reviewer
+- **d2** · 2026-10-29 · Passage au statut ready confirmé pour les stories de ftr-012 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

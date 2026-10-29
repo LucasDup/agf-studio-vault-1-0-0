@@ -17,7 +17,7 @@ Parcourir les artefacts par type, titre et statut, chacun avec le chemin de son 
 ## Accès depuis
 
 La liste sous l'aperçu de sc-002 est l'organisation antérieure ; la cible utilise l'arbre et la recherche de sc-017 pour retrouver les artefacts (`experience#d19`).
-La place de la consultation filtrée de req-030 dans la cible reste à préciser ; les identifiants existants sont conservés pour les stories qui les citent.
+Le filtre de statut reste dans sc-002 et affiche sc-003 au centre sous les comptes ; un accès « Tous les artefacts » ouvre la liste complète au centre sans la rétablir systématiquement sous l'accueil. Les identifiants existants sont conservés.
 
 ## États
 

@@ -27,6 +27,8 @@ L'arbre ou la recherche de sc-017, un lien d'artefact du panneau de conversation
 | st2 | Artefact introuvable | Message d'état « Aucun artefact ne correspond à » suivi du titre choisi, avec un retour à la liste ; aucune page vide (`req-016#ac2`) |
 | st3 | Propriétés de l'artefact illisibles | Message d'état « Les propriétés de cet artefact sont illisibles. » au-dessus du corps, qui s'affiche quand même (`req-017#ac6`) `[hypothèse]` pour la phrase |
 | st4 | Statut sans couleur définie | Pastille de couleur neutre qui écrit le mot du statut (`req-017#ac5`) |
+| st5 | Section absente | Haut du document et « Section introuvable ; début du document affiché. » (req-086#ac4). |
+| st6 | Erreur de lecture | Message d'erreur avec Réessayer ; aucun ancien corps présenté comme courant (req-086#ac4). |
 
 ## Éléments et identifiants de test
 
@@ -41,11 +43,14 @@ L'arbre ou la recherche de sc-017, un lien d'artefact du panneau de conversation
 | Lien vers l'historique | `artifact-page-history-link` |
 | Message d'artefact introuvable | `artifact-page-not-found-message` |
 | Message de propriétés illisibles | `artifact-page-frontmatter-unreadable-message` |
+| Section absente (proposé) | `artifact-page-anchor-missing` |
+| Erreur de lecture (proposé) | `artifact-page-error` |
+| Réessayer la lecture (proposé) | `artifact-page-retry` |
 
 ## Interactions
 
 L'arbre, la recherche et le panneau de conversation sélectionnent l'onglet déjà ouvert ou en ouvrent un sans doublon ; si le panneau est masqué, ils le rouvrent sur l'artefact demandé (`experience#d19`).
-Un lien qui désigne une section ouvre le passage concerné ; le cas d'un passage disparu reste à préciser.
+Un lien qui désigne une section prime sur la position mémorisée et ouvre le passage après rendu ; une section absente ouvre st5. Une lecture restaurée relit le détail ; absence et échec ne montrent jamais un ancien corps comme courant.
 Consulter cet artefact ne change pas implicitement le contexte de travail du panneau de conversation (`experience#d21`).
 Les gestes pour répondre à une question depuis l'artefact et pour relire une proposition dans ce panneau restent à préciser ; sc-014 conserve la relecture avant « OK ».
 

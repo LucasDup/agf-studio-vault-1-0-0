@@ -126,6 +126,12 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 
 ## Interactions
 
+La tranche ftr-012 livre l'arbre, la recherche et la lecture à onglets de sc-017/sc-004. Les explications Méthode, invitations, conversation et relecture Git restent la cible de ftr-011. Les trois entrées Méthode sont visibles mais explicitement indisponibles dans ftr-012 ; aucune page technique n'est inventée.
+
+Les règles détaillées de recherche sont req-077 ; les onglets et adresses sont req-086 ; la restauration en mémoire et l'isolation entre espaces sont req-087. Le centre montre l'aperçu initial et ses comptes ; son filtre affiche sc-003. La navigation commune conserve Aperçu, Tous les artefacts, Repositories liés et Journal des décisions ; l'historique reste accessible depuis l'artefact. Aucun nouveau graphe n'est requis par ftr-012.
+
+Quand les deux panneaux sont masqués dans la cible ftr-011, l'arbre, la recherche, « Afficher la lecture » et le bouton fixe « Ouvrir la conversation » restent accessibles ; la zone libérée propose de choisir un artefact ou d'afficher la lecture. Aucun masquage ne déclenche une conversation ou un envoi.
+
 - Un clic ou Entrée sur une ligne d'artefact ou sur un nœud ouvre la page visée (`req-016#ac1`, `req-022#ac2`, `req-023#ac3`) ; il n'y a pas de double clic.
 - Chaque ouverture d'un écran relit le vault : un lien retiré ou un repository ajouté apparaît à l'ouverture suivante (`req-021#ac2`, `req-027#ac3`).
 - Les changements de l'agent sont committés par le back end à la fin du tour dans la branche de conversation ; « OK » dans sc-014 les intègre au produit après relecture. Un commit de conversation n'est pas une intégration dans la branche principale (`adr-048`, `experience#d22`).
@@ -233,6 +239,9 @@ _6 décisions remplacées, voir l'historique._
 - **d23** · 2026-10-29 · La traduction des choix de navigation, de reprise et de conversation est portée par ftr-011 et req-076 à req-085, tous nouveaux et proposés. Les requirements existants req-015, req-016, req-029 et req-030 restent applicables ; les nouveaux critères les complètent. La relecture Git de d22 est également comprise. Les choix UX détaillés et les contrats restent à résoudre dans les questions de ftr-011 avant validation.
   - Raison : Répond à experience#q35 après formalisation par agf-feature et agf-capability. Les frontières de cap-navigation et cap-consultation sont alignées ; aucune fonctionnalité n'est déclarée livrée.
   - Décidé par : UX Designer
+- **d24** · 2026-10-29 · [déclaré] Mission 01 : ftr-012 livre seulement la navigation sur les API existantes ; ftr-011 conserve la cible conversationnelle. Navigation commune : Aperçu, Tous les artefacts, Repositories liés, Journal des décisions, historique depuis la lecture. Le filtre reste sous les comptes au centre. La mémoire de navigation est limitée au seul espace ouvert ; changement d'espace ou rechargement la réinitialisent hors cible explicite de l'adresse.
+  - Raison : Choix réversibles délégués ; préserver les accès actuels et isoler les espaces sans dépendre de la conversation.
+  - Décidé par : UX et produit, délégation du product owner
 
 ## Questions ouvertes
 
@@ -240,7 +249,7 @@ _6 décisions remplacées, voir l'historique._
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
-  - Réponse partielle : experience#d19
+  - Réponse partielle : experience#d19, experience#d24
 - **q15** · 2026-10-20 · open · Quels requirements décrivent les comportements que l'experience pose sans en avoir : l'écran sans vault configuré, la lecture de l'historique d'un fichier qui échoue, et le chargement ou l'échec de lecture d'un écran ? Ce sont des constats pour agf-capability ; l'experience ne les invente pas, ses états `sc-001#st2`, `sc-006#st3` et `sc-001#st4` les marquent non décrits. L'aperçu du vault est décrit par req-030, qui répond à cette partie de la question.
   - Posée par : exécution headless
   - Responsable : business analyst

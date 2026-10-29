@@ -4,9 +4,9 @@ type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
 status: draft
 template_version: 7
-slice: null
+slice: collaboration
 kpis: []
-depends_on: []
+depends_on: [ftr-012]
 ---
 
 # ftr-011 · Se repérer et reprendre le travail dans un espace à trois panneaux
@@ -25,7 +25,7 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 
 **Dans le périmètre**
 
-- Navigation de l'espace : arbre Méthode / Product Knowledge / Product Delivery, recherche par titre ou ID, onglets centraux et panneaux masquables.
+- Intégration de la navigation livrée par ftr-012 avec la conversation, les invitations et le masquage des deux panneaux ; les quatre accès de req-078 et tous les critères de req-079 restent à livrer ici.
 - Compréhension de la méthode : équipe des agents, types d'artefacts et transitions, personnalisation.
 - Reprise depuis l'aperçu sur un artefact comportant une question ouverte.
 - Interaction : contexte de conversation affiché et stable, références cliquables vers les artefacts.
@@ -53,15 +53,14 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
 | vault-overview | à décrire | compatible | |
-| artifact-list | à décrire | compatible | |
 | conversations | à décrire | compatible | |
 | conversation-stream | à décrire | compatible | |
 | conversation-review | à décrire | compatible | |
 
 ## Terminé quand
 
-1. L'utilisateur retrouve les trois sections et consulte leurs explications : `req-076#ac1` « Les trois sections », `req-083#ac1` « Comprendre le rôle d'un agent », `req-083#ac2` « Comprendre le cycle d'un artefact », `req-083#ac3` « Comprendre la personnalisation ».
-2. Il retrouve un artefact par titre ou ID et réutilise le même onglet depuis les différents accès : `req-077#ac1` « Trouver par fragment de titre », `req-077#ac2` « Trouver par fragment d'ID », `req-077#ac3` « Ne pas rechercher dans le corps », `req-077#ac4` « Aucun résultat », `req-078#ac1` « Même ouverture depuis quatre accès », `req-078#ac4` « Artefact devenu introuvable ».
+1. Depuis les trois sections de ftr-012, l'utilisateur consulte les explications : `req-083#ac1` « Comprendre le rôle d'un agent », `req-083#ac2` « Comprendre le cycle d'un artefact », `req-083#ac3` « Comprendre la personnalisation ».
+2. Il réutilise le même onglet depuis les quatre accès, dont la conversation et l'invitation : `req-078#ac1` « Même ouverture depuis quatre accès », `req-078#ac4` « Artefact devenu introuvable ». L'arbre et la recherche sont livrés et contrôlés par ftr-012, sans retirer leurs critères.
 3. Masquer et rouvrir conserve le travail : `req-079#ac1` « Retrouver les onglets et leur lecture », `req-079#ac2` « Retrouver la conversation et le brouillon », `req-079#ac3` « L'agent continue pendant le masquage », `req-079#ac4` « Utiliser l'espace libéré ».
 4. Une invitation ouvre l'artefact avant l'échange, sans confondre résolution des questions et activation : `req-082#ac1` « Reprendre une question ouverte », `req-082#ac2` « Ouvrir avant d'interagir », `req-082#ac3` « Ne pas confondre questions et activation ».
 5. Les liens de conversation ouvrent l'artefact et sa section sans changer silencieusement le sujet de travail : `req-081#ac1` « Suivre une référence », `req-081#ac2` « Suivre une référence à une question », `req-080#ac1` « Consulter sans déplacer le contexte », `req-080#ac2` « Changer explicitement de contexte ».
@@ -78,6 +77,12 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
 - **d3** · 2026-10-29 · Revue edge-case-hunter : verdict global passable, dimension cas limites mince tant que les décisions ouvertes ne sont pas tranchées. Trois constats corrigés : question résolue depuis l'invitation (req-082#ac4), artefact supprimé pendant le masquage (req-079#ac5), priorité à la section ciblée (req-079#ac6). Le changement de contexte avec un brouillon reste bloquant dans ftr-011#q7.
   - Raison : Revue indépendante sur la feature et ses dix requirements. Le risque de diriger vers B un message destiné à A est de gravité élevée ; le choix de conserver, séparer ou confirmer le brouillon appartient au produit. Les questions déjà ouvertes sur l'aperçu, les panneaux et les contrats empêchent aussi le découpage définitif. Les contrôles structurels ne valent pas validation fonctionnelle.
   - Décidé par : product manager
+- **d4** · 2026-10-29 · [déclaré] La mission 01 sépare ftr-012 (navigation) de ftr-011 (collaboration). req-076 et req-077 passent entièrement à ftr-012 ; aucun critère n'est supprimé. req-078 à req-085 restent entièrement dans ftr-011. req-086 et req-087 décrivent le socle autonome sans conversation ; ils ne remplacent pas la preuve des quatre accès, des brouillons ou du cumul Git. ftr-011 dépend de ftr-012.
+  - Raison : Livrer arbre, recherche, onglets et lecture sur les API existantes sans prétendre la conversation disponible. Le contrôleur de liste et le modèle front exposent déjà key, type, title, status, family et sourcePath : aucune évolution artifact-list nécessaire. La question q4 reste pertinente pour les autres interfaces.
+  - Décidé par : product manager, délégation du product owner
+- **d5** · 2026-10-29 · [déclaré] Les choix UX de mission 01 sont appliqués : recherche et onglets dans ftr-012 ; brouillons par conversation+contexte avec confirmation et annulation préservant A (req-080) ; trois invitations au plus selon req-082 ; Méthode issue des définitions installées selon req-083 ; restauration sans notifications selon req-079 ; diff source unifié, commit distinct du cumul et jamais de OK partiel. Les contrats de conversation, reprise et Méthode ainsi que la fraîcheur du cumul restent à préciser avant validation.
+  - Raison : Les décisions réversibles sont déléguées. Les critères existants demeurent ; seul le socle navigation est séparé, sans déclarer la conversation implémentée.
+  - Décidé par : UX et produit, délégation du product owner
 
 ## Questions ouvertes
 
@@ -85,15 +90,13 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
   - Posée par : product manager
   - Responsable : product owner et UX Designer
   - Bloquante : oui
-- **q2** · 2026-10-29 · open · Quels comportements pour fermer et sélectionner les onglets, fermer le dernier, masquer les deux panneaux, retrouver une ancre absente et restaurer le focus ? Préciser aussi saisie vide, casse/accents, classement, chargement et échec de recherche, et changement explicite de contexte avec des modifications en attente. Références : sc-017#q1, sc-010#q1. La persistance au rechargement reste à décider, distincte du masquage.
-  - Posée par : product manager
-  - Responsable : UX Designer
-  - Bloquante : oui
+  - Réponse partielle : ftr-011#d5
 - **q3** · 2026-10-29 · open · Comment présenter les rubriques Méthode et leurs interactions pédagogiques, avec quelle source de contenu correspondant à la méthode de l'espace ? Fixer le détail des explications et l'accès à la personnalisation sans présumer un éditeur de configuration ; experience#d19 et req-083 donnent la cible.
   - Posée par : product manager
   - Responsable : UX Designer et architecte
   - Bloquante : oui
-- **q4** · 2026-10-29 · open · Décrire les évolutions de vault-overview, artifact-list, conversations, conversation-stream et conversation-review à partir du contrat du back end : données pour les invitations et la recherche, références cliquables, contexte de conversation, identité de chaque commit et révisions du cumul. Fixer le traitement d'un diff devenu périmé avant OK, des erreurs et des fichiers créés, supprimés, renommés ou non textuels (sc-014#q1). Aucun contrat OpenAPI trouvé dans les fichiers locaux de ~/dev/agentic-factory lors de cette passe ; les lignes « à décrire » ne sont pas des contrats approuvés.
+  - Réponse partielle : ftr-011#d5
+- **q4** · 2026-10-29 · open · Le contrat existant agf-studio-back:contracts/openapi.yaml et les contrôleurs de liste, détail, aperçu, liens et historique ont été lus lors de mission 01. artifact-list ne nécessite aucune évolution pour ftr-012. Restent à définir dans ftr-011 : données des invitations et des explications Méthode, contexte et références de conversation, identité de chaque commit et révisions du cumul, refus d'un OK devenu périmé, erreurs et fichiers créés, supprimés, renommés ou non textuels. Réconcilier les contrats de ftr-002 avec les contrôleurs réellement présents ; une déclaration YAML ne vaut pas implémentation.
   - Posée par : product manager
   - Responsable : architecte
   - Bloquante : oui
@@ -102,12 +105,9 @@ Les noms ci-dessous sont ceux de l'architecture. Le besoin fonctionnel est étab
   - Responsable : UX Designer et développeur
   - Bloquante : non
   - À revoir le : 2026-11-05
+  - Réponse partielle : ftr-011#d5
 - **q6** · 2026-10-29 · open · Souhaite-t-on mesurer la reprise effective du travail après l'arrivée sur l'aperçu ? Aucun KPI spécifique, niveau de référence ni cible datée n'est fixé pour cette feature ; la démonstration du résultat reste le critère à ce stade.
   - Posée par : product manager
   - Responsable : product manager
   - Bloquante : non
   - À revoir le : 2026-11-05
-- **q7** · 2026-10-29 · open · Que devient un brouillon rédigé pour l'artefact A lorsque l'utilisateur change explicitement le contexte vers B ? Préciser l'action et son résultat pour éviter d'envoyer à B une demande destinée à A, sans confondre ce changement avec le simple masquage (req-080, req-079).
-  - Posée par : product manager
-  - Responsable : product owner et UX Designer
-  - Bloquante : oui

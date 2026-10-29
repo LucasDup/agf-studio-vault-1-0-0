@@ -28,10 +28,16 @@ Tout écran de l'espace : le bandeau `design#cp12` s'ouvre en tête de chacun, e
 | st3 | Artefact et panneau de conversation visibles | Arbre à gauche, onglets d'artefacts au centre et panneau de conversation à droite (`experience#d21`) |
 | st4 | Panneau artefact masqué | Le panneau de conversation récupère l'espace ; l'arbre, un lien du panneau de conversation ou un résultat de recherche rouvre le panneau sur l'artefact choisi, sans doublonner son onglet (`experience#d19`) |
 | st5 | Panneau de conversation masqué | Le contenu central récupère l'espace ; un accès en bas à droite permet de restaurer la conversation et le brouillon sans nouvelle conversation (`experience#d21`) |
-| st6 | Deux panneaux masqués | L'arbre et la recherche restent accessibles pour ouvrir un artefact ; l'accès en bas à droite permet de rouvrir le panneau de conversation. Le contenu de la zone libérée reste à préciser. |
+| st6 | Deux panneaux masqués | Arbre, recherche et « Afficher la lecture » restent accessibles ; la zone centrale montre « Choisissez un artefact ou affichez la lecture ». Dans ftr-011, « Ouvrir la conversation » reste en bas à droite. Dans ftr-012, la conversation n'est pas disponible et aucun faux contrôle de conversation n'est affiché. |
 | st7 | Résultats de recherche | Recherche sur le titre ou l'ID, même partiel ; titre, type et statut, regroupés entre Product Knowledge et Product Delivery ; un résultat ouvre ou sélectionne l'onglet central (`experience#d19`) |
 | st8 | Recherche sans résultat | Un message dit qu'aucun artefact ne correspond ; la saisie reste disponible pour être corrigée. Proposition de texte `[hypothèse]` : « Aucun artefact ne correspond à cette recherche. » |
 | st9 | Panneau artefact restauré | Les onglets conservés retrouvent leur position de lecture ; si la restauration vient d'un lien, de l'arbre ou de la recherche, l'artefact demandé est sélectionné (`experience#d21`) |
+| st10 | Recherche vide | « Rechercher par titre ou ID », sans résultats avant saisie utile (req-077#ac6). |
+| st11 | Recherche en attente | « Chargement des artefacts… » ; saisie conservée (req-077#ac8). |
+| st12 | Recherche en erreur | « Impossible de charger les artefacts » et Réessayer ; aucun faux résultat vide (req-077#ac8). |
+| st13 | Onglets nombreux | Menu « Tous les onglets » listant les onglets et leur fermeture ; actif indiqué (req-086#ac6). |
+| st14 | Méthode non disponible dans la tranche navigation | Trois entrées visibles, chacune avec « Explications à venir » ; pas de lien mort ni de faux document (req-076#ac3). |
+| st15 | Arbre vide ou indisponible | Section vide après succès ; attente ou erreur réessayable avant succès, distinctes de l'absence (req-076#ac4). |
 
 ## Éléments et identifiants de test
 
@@ -63,26 +69,28 @@ Chaque identifiant de ce tableau est porté par le composant lui-même, une seul
 | Résultat de recherche (proposé) | `shell-artifact-search-result` |
 | Message de recherche sans résultat (proposé) | `shell-artifact-search-empty` |
 | Accès de réouverture du panneau de conversation (proposé) | `shell-chat-reopen` |
+| Aide de recherche vide (proposé) | `shell-artifact-search-help` |
+| Recherche en chargement (proposé) | `shell-artifact-search-loading` |
+| Erreur de recherche (proposé) | `shell-artifact-search-error` |
+| Réessayer la liste (proposé) | `shell-artifact-list-retry` |
+| Menu de tous les onglets (proposé) | `shell-artifact-tabs-overflow` |
+| Indisponibilité des explications Méthode (proposé) | `shell-method-unavailable` |
+| Attente ou erreur de l'arbre (proposé) | `shell-tree-state` |
 
 ## Interactions
 
 Les règles d'ouverture commune, d'onglets et de restauration sont celles de l'experience ; les identifiants ci-dessus sont proposés pour la cible, pas constatés dans le code.
 Le bandeau conserve l'identité de l'espace ; l'arbre porte la navigation de la cible.
-Les largeurs, les raccourcis, le traitement des onglets nombreux et la conservation après rechargement ou reconnexion restent à préciser.
+La tranche ftr-012 applique req-076, req-077, req-086 et req-087 ; ftr-011 ajoute la conversation. La recherche utilise toute la liste même si un filtre de statut est actif. La conservation est en mémoire dans le seul espace courant ; changer d'espace réinitialise cet état, recharger ne restaure que la cible de l'adresse.
+Les sections et dossiers sont des boutons repliables avec état annoncé ; les feuilles sont des liens. Tab parcourt les contrôles, Entrée active, Espace replie/déplie. La barre utilise les rôles onglets, flèches gauche/droite et Début/Fin déplacent le focus, Entrée sélectionne ; Suppr ferme l'onglet focalisé. Le menu de débordement est utilisable par Tab/Entrée et Échap le referme en rendant le focus à son déclencheur. La fermeture et la restauration suivent req-086 et req-087.
 
 ## Décisions
 
 - **d1** · 2026-10-23 · Les éléments communs que ftr-010 introduit (le bandeau de design#cp12, la pastille de design#cp1, le message d'état de design#cp8 et le squelette de design#cp29) sont déclarés une seule fois, sur cet écran : le catalogue refuse le même identifiant sur deux écrans, et ces éléments sont un composant unique (req-070#ac4). L'écran qui emploie un composant garde son identifiant sur l'élément qui l'entoure, le composant porte le sien à l'intérieur.
   - Raison : Le juge de test de ftr-010 a marqué à clarifier 18 critères (req-068#ac2, req-069#ac1, ac2, ac4, req-070#ac1 à ac4, req-071#ac1 à ac6) dont les scénarios lisent shell-banner, status-badge, state-message et loading-skeleton sans que rien ne les déclare. Un identifiant par écran obligerait chaque écran à renommer un même composant et le tester à écrire un repère par écran. Alternative écartée : un identifiant préfixé par écran, soit une dizaine par écran.
   - Décidé par : UX designer
+- **d2** · 2026-10-29 · [déclaré] Les règles de recherche, onglets, focus, restauration et changement d'espace sont celles de req-077, req-086, req-087 et des interactions de cet écran. Les deux panneaux masqués gardent les commandes de restauration. Le bouton de conversation est fixe en bas à droite, sans notification ni ouverture automatique ; sans conversation il ouvre le démarrage sans envoyer. La conversation reste hors ftr-012.
+  - Raison : Mission 01 : décisions UX déléguées, conservation en mémoire seulement et absence de fausse conversation.
+  - Décidé par : UX et produit, délégation du product owner
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-29 · open · Comment se comportent les onglets nombreux, la fermeture du dernier onglet, la recherche en cours ou en échec, la saisie vide et le classement des résultats ? Préciser aussi le retour du focus, l’accès générique de réouverture du panneau artefact, le contenu quand les deux panneaux sont masqués et la conservation après rechargement ou reconnexion. Seule la conservation lors du masquage dans la session est retenue.
-  - Posée par : UX Designer
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q2** · 2026-10-29 · open · L’accès en bas à droite qui rouvre le panneau de conversation masqué prend-il la forme du bouton flottant restaurant le panneau proposé par l’UX Designer ? Son libellé, ses notifications (agent en cours, réponse disponible ou réponse attendue), son comportement sans conversation existante et l’absence de réouverture automatique restent à confirmer.
-  - Posée par : UX Designer
-  - Responsable : product owner d’agf-studio
-  - Bloquante : non

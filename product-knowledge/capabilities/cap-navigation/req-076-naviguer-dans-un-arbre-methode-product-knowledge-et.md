@@ -6,9 +6,9 @@ status: proposed
 template_version: 4
 kind: functional
 provenance: null
-slice: null
+slice: navigation
 opportunities: []
-features: [ftr-011]
+features: [ftr-012]
 replaces: null
 adrs: []
 ---
@@ -41,12 +41,34 @@ Alors ses artefacts sont à nouveau accessibles dans l'arbre
 Et les sections Méthode et Product Delivery restent accessibles
 ```
 
+### ac3 · Regrouper les seuls artefacts
+
+```gherkin
+Étant donné la liste des artefacts avec leur type et leur chemin source
+Quand l'arbre est affiché
+Alors Product Knowledge précède Product Delivery après Méthode
+Et chaque artefact apparaît dans la racine indiquée par son chemin source, puis sous son type
+Et les dossiers intermédiaires sont des groupes non ouvrables comme artefacts
+Et aucun fichier technique absent de la liste ne devient un artefact
+Et les trois entrées Méthode indiquent « Explications à venir » sans simuler leur contenu
+```
+
+### ac4 · Distinguer attente, erreur et absence
+
+```gherkin
+Étant donné une liste en chargement, en échec ou chargée sans artefact
+Quand l'utilisateur consulte l'arbre
+Alors ces états portent respectivement une attente, une erreur avec Réessayer ou une indication de section vide
+Et les sections, la recherche et le retour à l'aperçu restent accessibles
+Et un échec ne présente pas les artefacts d'un autre espace
+```
+
 ## Sources
 
 - Navigation retenue le 2026-10-29, `experience#d19`, coque `sc-017` [document].
 
 ## Hors périmètre
 
-- Hiérarchie interne détaillée et place des accès au graphe, à l'historique et aux repositories : `experience#q14`.
+- Les chemins source déterminent la racine puis les dossiers sous le type ; un type inconnu reste affiché sous son libellé. Les accès aux repositories et au journal restent dans la navigation d'espace, l'historique dans la lecture ; aucun nouveau graphe n'est requis ici.
 - Le contenu explicatif de Méthode est un comportement distinct.
 

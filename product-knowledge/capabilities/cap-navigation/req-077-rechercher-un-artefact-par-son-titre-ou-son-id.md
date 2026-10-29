@@ -6,9 +6,9 @@ status: proposed
 template_version: 4
 kind: functional
 provenance: null
-slice: null
+slice: navigation
 opportunities: []
-features: [ftr-011]
+features: [ftr-012]
 replaces: null
 adrs: []
 ---
@@ -59,9 +59,40 @@ Et la saisie « zzzintrouvable » est conservée
 ### ac5 · Recherche avec le panneau central masqué
 
 ```gherkin
-Étant donné le panneau central masqué et la conversation visible
+Étant donné le panneau central masqué
 Quand l'utilisateur accède à la recherche
 Alors il peut saisir un titre ou un ID sans afficher préalablement le panneau central
+```
+
+### ac6 · Normaliser et guider la saisie
+
+```gherkin
+Étant donné un artefact intitulé « Évolution du produit »
+Quand l'utilisateur recherche «  EVOLUTION  »
+Alors cet artefact correspond après retrait des espaces aux extrémités et neutralisation de la casse et des accents
+Et une saisie vide ou faite seulement d'espaces affiche « Rechercher par titre ou ID » sans liste exhaustive de résultats
+```
+
+### ac7 · Classer les résultats
+
+```gherkin
+Étant donné plusieurs titres ou clés contenant le texte recherché
+Quand les résultats s'affichent
+Alors Product Knowledge précède Product Delivery
+Et chaque groupe classe ID exact, préfixe d'ID, titre exact, préfixe de titre puis autres correspondances
+Et les égalités sont départagées par titre normalisé puis clé, dans un ordre stable indépendant de l'ordre reçu
+Et un document vivant est recherchable par sa clé même sans champ ID
+```
+
+### ac8 · Attendre et réessayer
+
+```gherkin
+Étant donné une liste d'artefacts non encore disponible ou en échec
+Quand l'utilisateur saisit une recherche
+Alors un état de chargement ou d'erreur avec Réessayer apparaît, jamais « Aucun artefact »
+Et la saisie reste conservée et est appliquée lorsque la liste devient disponible
+Et la recherche utilise la liste complète de l'espace courant sans appel de recherche serveur ni lecture des corps
+Et un filtre de statut de l'aperçu ne limite pas cette recherche
 ```
 
 ## Sources
@@ -70,5 +101,10 @@ Alors il peut saisir un titre ou un ID sans afficher préalablement le panneau c
 
 ## Hors périmètre
 
-- Normalisation de la casse et des accents, classement, saisie vide, chargement et échec : sc-017#q1.
+- Recherche dans le corps et recherche distante ; rechargement et reconnexion ne conservent pas la saisie.
 
+## Décisions
+
+- **d1** · 2026-10-29 · [déclaré] ac5 conserve la recherche quand la lecture est masquée, sans exiger la présence d'une conversation dans son état initial. La preuve spécifique conversation visible est conservée dans req-079#ac9 pour ftr-011 ; aucun comportement de cette intégration n'est déclaré livré par ftr-012.
+  - Raison : Le contrôle du découpage a trouvé une dépendance cachée à la conversation absente du code. Généraliser la recherche à tout masquage évite cette dépendance sans supprimer le scénario original, désormais explicite dans la tranche collaboration.
+  - Décidé par : analyste, délégation du product owner

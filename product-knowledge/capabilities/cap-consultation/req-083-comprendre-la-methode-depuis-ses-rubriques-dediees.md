@@ -45,7 +45,19 @@ Quand l'utilisateur l'ouvre
 Alors une explication indique ce que la personnalisation de la méthode permet de modifier
 ```
 
+### ac4 · Expliquer la méthode installée
+
+```gherkin
+Étant donné la méthode installée dans l'espace
+Quand l'utilisateur ouvre une explication Méthode
+Alors les rôles correspondent aux définitions installées des agents, les cycles aux définitions des types d'artefacts et la personnalisation à l'aide installée
+Et une source absente ou illisible est indiquée indisponible sans contenu générique présenté comme celui de l'espace
+Et aucune configuration n'est éditée depuis ces explications
+```
+
 ## Sources
+
+- Mission 01 du 2026-10-29 [déclaré] : fichiers installés `.github/agents`, définitions `artefact.toml` et `agf-method/help` ; leur exposition serveur reste à spécifier dans ftr-011.
 
 - Choix du 2026-10-29 : `experience#d19` [document].
 

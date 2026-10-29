@@ -13,7 +13,7 @@ prototype: null
 ## Rôle
 
 Relire très simplement les changements proposés, puis cliquer sur « OK » (`cap-super-agent#d4`) ; connexion allumée, « OK » relit la branche principale distante, fusionne et pousse le vault avec le jeton du vault, et la fusion n'est dite faite qu'après le push (`req-059#ac3`, `adr-065`)
-La cible montre un diff Git des fichiers sources au centre : le diff d'un commit pour comprendre un changement, ou le cumul à relire avant « OK » (`experience#d22`).
+La cible de ftr-011 montre un diff Git unifié des fichiers sources au centre : le diff d'un commit pour comprendre un changement, ou le cumul à relire avant « OK » (`experience#d22`). Aucun de ces comportements n'est annoncé livré par ftr-012.
 
 ## Accès depuis
 

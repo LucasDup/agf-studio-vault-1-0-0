@@ -72,5 +72,5 @@ Alors un seul onglet du PRD est ouvert
 
 ## Hors périmètre
 
-- La lecture du titre, du type et du corps reste couverte par req-016, req-017 et req-018. Fermer le dernier onglet et traiter une ancre absente : sc-017#q1.
+- La lecture du titre, du type et du corps reste couverte par req-016, req-017 et req-018. Fermeture, ancre absente, adresses et débordement suivent req-086 ; les quatre accès et les liens de conversation restent à vérifier dans ftr-011.
 

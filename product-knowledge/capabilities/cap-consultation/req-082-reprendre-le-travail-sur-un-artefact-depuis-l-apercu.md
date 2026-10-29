@@ -56,11 +56,30 @@ Alors l'artefact s'ouvre avec l'état résolu de la question
 Et aucune réponse n'est envoyée à l'agent par cette seule ouverture
 ```
 
+### ac5 · Choisir trois invitations au plus
+
+```gherkin
+Étant donné plusieurs artefacts possédant des questions ouvertes
+Quand l'aperçu choisit les invitations
+Alors il trie les questions bloquantes avant les autres, puis de la plus ancienne à la plus récente, puis par clé d'artefact et identifiant de question
+Et il retient la première question de chaque artefact dans cet ordre et s'arrête à trois invitations
+Et chaque invitation montre titre, clé, question et indication bloquante
+```
+
+### ac6 · Distinguer aucune question et indisponibilité
+
+```gherkin
+Étant donné les données des questions en chargement, indisponibles ou disponibles sans question ouverte
+Quand l'aperçu affiche la reprise du travail
+Alors il distingue attente, erreur avec Réessayer et « Aucune question ouverte »
+Et les comptes et le filtre par statut restent accessibles indépendamment de ces données
+```
+
 ## Sources
 
 - Choix du 2026-10-29 : `experience#d20` [document].
 
 ## Hors périmètre
 
-- Ce comportement complète les comptes de req-030. Sélection, ordre, nombre d'invitations, cas sans question ouverte, filtre existant et guidage point par point : sc-002#q1 et sc-010#q1.
+- Ce comportement complète les comptes de req-030 ; leur filtre ouvre sc-003 au centre. Le guidage conversationnel point par point reste dans sc-010 et ftr-011 ; aucun envoi n'est déclenché par l'ouverture.
 

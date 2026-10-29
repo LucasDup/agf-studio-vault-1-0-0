@@ -74,11 +74,40 @@ Alors le panneau central est restauré sur la question q1
 Et les positions de lecture des autres onglets sont conservées
 ```
 
+### ac7 · Retrouver les commandes avec deux panneaux masqués
+
+```gherkin
+Étant donné le panneau central et la conversation masqués
+Quand l'utilisateur consulte l'espace
+Alors arbre, recherche, « Afficher la lecture » et « Ouvrir la conversation » restent accessibles
+Et la zone centrale propose de choisir un artefact ou d'afficher la lecture
+Et aucune conversation ni aucun envoi n'est lancé par le masquage
+```
+
+### ac8 · Rouvrir sans notification automatique
+
+```gherkin
+Étant donné une conversation masquée
+Quand une réponse de l'agent arrive
+Alors le bouton fixe « Ouvrir la conversation » reste en bas à droite sans notification
+Et le panneau ne se rouvre pas automatiquement
+Et activer le bouton sans conversation existante ouvre son démarrage sans envoyer de message
+```
+
+### ac9 · Rechercher pendant que seule la conversation est visible
+
+```gherkin
+Étant donné le panneau central masqué et la conversation visible
+Quand l'utilisateur accède à la recherche
+Alors il peut saisir un titre ou un ID sans afficher préalablement le panneau central
+Et l'ouverture d'un résultat sélectionne sa lecture sans changer le contexte de la conversation
+```
+
 ## Sources
 
 - Choix du 2026-10-29 : `experience#d21` [document].
 
 ## Hors périmètre
 
-- Conservation limitée au masquage dans l'espace ouvert ; rechargement et reconnexion, fermeture des deux panneaux, apparence et notifications du contrôle : sc-017#q1 et sc-017#q2.
+- Conservation limitée au masquage dans l'espace ouvert ; rechargement et reconnexion restent exclus. La restauration de lecture suit req-087 et le brouillon suit req-080.
 

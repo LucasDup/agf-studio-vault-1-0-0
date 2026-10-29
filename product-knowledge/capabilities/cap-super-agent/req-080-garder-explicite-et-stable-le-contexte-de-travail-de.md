@@ -37,11 +37,31 @@ Quand l'utilisateur demande explicitement de travailler sur la capability B
 Alors le contexte affiché de la conversation devient la capability B
 ```
 
+### ac3 · Confirmer un changement avec brouillon
+
+```gherkin
+Étant donné un brouillon non vide dans la conversation au contexte A
+Quand l'utilisateur demande explicitement de travailler sur B
+Alors une confirmation explique que le brouillon reste attaché à A
+Et Annuler conserve A et son brouillon sans envoi
+Et Confirmer sélectionne B avec le brouillon propre à B, vide s'il n'en existe pas
+Et revenir à A retrouve son brouillon inchangé
+```
+
+### ac4 · Garder le cumul de la conversation
+
+```gherkin
+Étant donné une conversation avec des changements de A et un brouillon dans un autre contexte
+Quand l'utilisateur change explicitement de contexte vers B
+Alors aucun changement Git ni question de A n'est supprimé, validé ou exclu du cumul
+Et le brouillon est isolé par conversation et contexte, jamais envoyé automatiquement
+```
+
 ## Sources
 
 - Choix du 2026-10-29 : `experience#d21` [document].
 
 ## Hors périmètre
 
-- Geste de changement, conversation sans artefact, contexte multi-artefacts et changement avec des modifications en attente : sc-010#q1.
+- Le contexte initial sans artefact est « Espace entier » ; « Travailler sur cet artefact » désigne un artefact unique. Le contexte multi-artefacts reste hors périmètre. Le masquage n'est pas un changement de contexte.
 

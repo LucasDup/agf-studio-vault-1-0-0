@@ -106,9 +106,9 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 ## Interactions
 
 Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne change pas le contexte du panneau de conversation (`experience#d21`).
-Le changement explicite de contexte est retenu, mais le geste précis et son effet sur une proposition non confirmée restent à définir.
+Dans ftr-011, « Travailler sur cet artefact » demande explicitement le changement ; le repère désigne l'artefact ou « Espace entier ». Un brouillon est conservé par conversation et contexte. Si A contient un brouillon non vide, une confirmation explique qu'il reste avec A : Annuler conserve A et son brouillon ; Confirmer sélectionne B avec son propre brouillon. Changer de contexte ne change jamais le cumul Git de la conversation ni les questions de A.
 La fermeture du panneau est un masquage ; les commandes « Interrompre » et « Abandonner » gardent leurs effets propres.
-La réouverture en bas à droite restaure ce panneau ; le bouton flottant et les indications de réponse disponible restent une proposition UX `[hypothèse]`.
+La réouverture utilise le bouton fixe en bas à droite « Ouvrir la conversation », sans notification ni ouverture automatique ; sans conversation existante il ouvre la surface de démarrage sans envoyer de message. Cette fonction est hors ftr-012.
 Un tour qui produit des modifications correspond au point de sauvegarde existant d'adr-048, éventuellement sur plusieurs fichiers ; aucune carte de commit n'est annoncée pour un simple échange sans modification ni avant la réussite du commit.
 Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvre sa lecture normale dans sc-004. Dans les deux cas, le contexte de travail reste stable.
 
@@ -117,6 +117,9 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 - **d1** · 2026-10-22 · La conversation permet de joindre un fichier ou une archive ZIP, déposé dans inbox/ du worktree jusqu'au « OK » : sc-010#st16 à st25 et cinq identifiants de test disent le fichier joint, ses refus (format, taille, archive trop grande, chemin hors du dossier, archive chiffrée ou illisible), le document de même nom, l'abandon et le secret.
   - Raison : ftr-004#d25 et réponse du product owner d'agf-studio du 2026-10-22 sur les archives ZIP ; req-067, adr-072. Les bornes et les phrases restent des [hypothèse].
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
+- **d2** · 2026-10-29 · [déclaré] Travailler sur cet artefact change explicitement le contexte ; sans artefact le contexte est Espace entier. Les brouillons sont propres à conversation+contexte. Un brouillon non vide exige confirmation : annuler préserve A ; confirmer conserve son brouillon et ouvre B avec le sien. Aucun changement de contexte ne modifie la portée cumulative Git ni les questions. Le contexte multi-artefacts est exclu.
+  - Raison : Mission 01 ; req-080 empêche de diriger vers B une demande préparée pour A.
+  - Décidé par : UX et produit, délégation du product owner
 
 ## Questions ouvertes
 
@@ -124,4 +127,4 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
   - Posée par : UX Designer
   - Responsable : product owner d’agf-studio
   - Bloquante : non
-  - Réponse partielle : experience#d22
+  - Réponse partielle : experience#d22, sc-010#d2
