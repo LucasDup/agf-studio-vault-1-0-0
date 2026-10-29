@@ -23,6 +23,38 @@ Origine : experience · replaced · 2026-10-23 · UX Designer · r1
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
   - Remplacée par : experience#d18
 
+Origine : experience · replaced · 2026-10-29 · product owner d’agf-studio · r1
+- **d18** · 2026-10-23 · La liste des artefacts (sc-003) est groupée par type, un groupe repliable par type (design#cp30) : à l'ouverture de l'aperçu tous les groupes sont repliés, chacun montre son type et son nombre d'artefacts, et un clic, Entrée ou Espace sur son en-tête l'ouvre ou le replie ; les lignes d'un groupe gardent l'ordre du back end, par titre, avec le type, le titre, l'ID, la pastille de statut et le chemin du fichier source ; quand un statut est choisi dans l'aperçu, la liste ne montre que les groupes qui ont des artefacts de ce statut, ouverts ; une phrase donne le nombre d'artefacts listés (« 308 artefacts ») au-dessus des groupes ; la liste reste sans tri ni recherche `[hypothèse]` (design#d12).
+  - Raison : experience#d9 fixait la liste plate parce que la construction de ftr-003 l'avait livrée ainsi, sans en faire un choix de conception ; le 2026-10-23 le product owner juge l'interface « horrible » (src-009) et l'audit mesure 308 lignes sur 21 934 px à 1440 px, sans titre de section, la page la plus longue du produit. Les groupes ne changent ni req-015 (lister par type, titre et statut) ni req-016 (ouvrir un artefact depuis la liste). Ce qui renverserait la décision : le product owner veut la liste plate et complète, ou une recherche et un tri à la place des groupes, ou des essais d'usage montrent qu'on retrouve moins vite un artefact replié.
+  - Alternatives écartées : Garder la liste plate : écarté, 22 000 px sans repère. Paginer : écarté, un artefact est retrouvé par son type plus facilement que par une page, et le design n'a pas de pagination (design#q15). Ajouter une recherche : hors périmètre de req-015.
+  - Remplace : experience#d9
+  - Décidé par : UX Designer
+  - Remplacée par : experience#d19
+
+Origine : experience · replaced · 2026-10-29 · product owner d’agf-studio · r1
+- **d11** · 2026-10-21 · Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : dans l'aperçu du vault, le statut se choisit par une rangée de boutons, un par statut présent dans le vault, dans l'ordre d'apparition ; le bouton choisi est marqué comme pressé, un nouveau clic sur lui lève le choix, et la liste des artefacts du statut s'affiche sous l'aperçu à la place de la liste entière `[observé]` (agf-studio-front:src/app/artifacts/vault-overview.component.html, groupe « Lister les artefacts d'un statut » ; agf-studio-front:src/app/artifacts/vault-overview.component.ts, `toggle` ; agf-studio-front:src/app/artifacts/vault-page.component.ts)
+  - Raison : Réponse à experience#q27 : req-030#ac2 dit que l'utilisateur choisit un statut sans dire le geste ; le build a livré des boutons à bascule
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+  - Remplacée par : experience#d20
+
+Origine : experience · replaced · 2026-10-29 · product owner d’agf-studio · r1
+- **d8** · 2026-10-21 · Pour le premier écran de conversation (sty-020), sc-010 est une page entière provisoire (sc-010 en mode page entière) ; le panneau à côté de l'artefact arrive avec sty-027 `[déclaré]` (product owner d'agf-studio, 2026-10-21)
+  - Raison : Réponse à la question sty-020#q1 adressée à l'UX Designer : le premier écran de conversation est-il une page entière provisoire ou le panneau ?
+  - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+  - Remplacée par : experience#d21
+
+Origine : experience · corrected · 2026-10-29 · UX Designer · r1
+- **d19** · 2026-10-29 · [déclaré] La navigation de l’espace est un arbre à gauche avec trois sections : Méthode (équipe des agents, artefacts et cycles de vie expliqués de manière interactive, personnalisation), Product Knowledge et Product Delivery. Les artefacts du produit se retrouvent dans cet arbre et par une recherche sur leur titre ou leur ID, même partiel ; le contenu des documents n’est pas recherché. Un lien d’artefact du chat, l’arbre et un résultat de recherche ouvrent le même panneau central : sélectionner l’onglet existant ou en ouvrir un sans doublon, et rouvrir le panneau s’il est masqué. La liste sous l’aperçu n’est plus l’entrée de navigation de la cible.
+  - Raison : Choix du product owner dans la séance du 2026-10-29 : les artefacts dispersés en bas de l’accueil rendent la méthode difficile à comprendre ; la recherche est limitée au titre et à l’ID. Le détail de la hiérarchie de l’arbre et des pages Méthode reste à préciser.
+  - Remplace : experience#d18
+  - Décidé par : product owner d’agf-studio
+
+Origine : experience · corrected · 2026-10-29 · UX Designer · r1
+- **d21** · 2026-10-29 · [déclaré] L’espace de travail comporte l’arbre à gauche, les artefacts dans des onglets au centre et le chat à droite. Le panneau artefact et le chat se masquent puis se rouvrent à la demande ; le panneau restant récupère l’espace. Masquer conserve les onglets, leurs positions de lecture, la conversation, sa position et le brouillon du message ; cela n’abandonne pas la conversation et n’interrompt pas l’agent. Le contexte de travail du chat reste explicite et stable pendant la consultation d’autres artefacts ; le changer demande une action explicite. Les références cliquables du chat ouvrent l’artefact au centre. Le product owner demande un accès de réouverture du chat en bas à droite ; le bouton flottant restaurant le même panneau est la proposition UX, dont les états de notification restent à préciser.
+  - Raison : Le product owner décrit la confusion dans VS Code entre arbre, mauvais fichier ouvert et chat. Il retient une disposition flexible à trois zones, approuve les onglets sans doublon et la séparation entre artefact consulté et sujet du chat, puis demande de rouvrir les panneaux par les liens, l’arbre, la recherche et un accès de chat en bas à droite.
+  - Remplace : experience#d8
+  - Décidé par : product owner d’agf-studio
+
 ## Questions ouvertes
 
 Origine : experience · corrected · - · - · r1
@@ -226,3 +258,25 @@ Origine : experience · answered · - · - · r1
   - À revoir le : 2026-11-20
   - Réponse : experience#d17
   - Texte de la réponse : Un jeton GitLab prévient les membres de l'espace dès que son échéance est à 14 jours ou moins, à l'ouverture de l'espace et dans l'administration de l'espace (sc-013#st3, sc-013#st16), avec un accès direct à son remplacement.
+
+Origine : experience · answered · 2026-10-29 · product owner · r1
+- **q31** · 2026-10-21 · answered · Que voit l'utilisateur en premier à l'ouverture de son espace : l'aperçu du produit (les comptes par type et par statut, sc-002), la progression de l'espace (sc-015), ses dernières conversations (sc-016), ou la conversation avec le super agent ? Les journeys jrn-013 et jrn-014 commencent par l'aperçu (jrn-013#s1), le cadrage veut « se retrouver sans effort dans les artefacts » (prd, Utilisateurs). Proposition : l'accueil reste l'aperçu de sc-002, avec en haut la reprise de la dernière conversation en cours quand il y en a une, et la progression en version courte dans la navigation (cp12) ; rien d'autre n'est ajouté à l'accueil [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : experience#d20
+  - Texte de la réponse : [déclaré] L’espace s’ouvre sur un aperçu du produit qui résume où en est le travail et incite à le reprendre. Une invitation à reprendre mène d’abord à l’artefact concerné, où l’utilisateur peut ensuite interagir avec le super agent. L’exemple retenu est de continuer à répondre aux questions ouvertes d’une capability, sérieusement et point par point. La résolution des questions et les conditions de passage au statut active restent deux informations distinctes ; la composition détaillée du récapitulatif et le devenir de son filtre par statut restent à préciser.
+
+Origine : experience · answered · 2026-10-29 · product owner · r1
+- **q32** · 2026-10-21 · answered · La conversation avec le super agent est-elle l'entrée principale du produit, ou un panneau à côté de l'artefact parmi d'autres entrées ? experience#d8 fixe seulement que le premier écran de conversation est une page entière provisoire et que le panneau arrive avec sty-027 ; le product owner dit que le produit offre « une toute nouvelle façon de travailler », ce qui peut vouloir dire que la demande à l'agent passe avant la navigation. Proposition : la lecture reste l'entrée de l'utilisateur, et la conversation est toujours à portée : un champ de message ou un bouton dans la navigation de l'espace, présent sur chaque écran, qui ouvre le panneau à côté de l'artefact lu (sc-010) ; la page entière sert aux sessions longues (setup, documentation) [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - Réponse : experience#d21
+  - Texte de la réponse : [déclaré] L’espace de travail comporte l’arbre à gauche, les artefacts dans des onglets au centre et le chat à droite. Le panneau artefact et le chat se masquent puis se rouvrent à la demande ; le panneau restant récupère l’espace. Masquer conserve les onglets, leurs positions de lecture, la conversation, sa position et le brouillon du message ; cela n’abandonne pas la conversation et n’interrompt pas l’agent. Le contexte de travail du chat reste explicite et stable pendant la consultation d’autres artefacts ; le changer demande une action explicite. Les références cliquables du chat ouvrent l’artefact au centre. Le product owner demande un accès de réouverture du chat en bas à droite ; le bouton flottant restaurant le même panneau est la proposition UX, dont les états de notification restent à préciser.
+
+Origine : experience · corrected · 2026-10-29 · UX Designer · r1
+- **q35** · 2026-10-29 · open · Quels requirements et quelle feature portent la navigation en arbre, les onglets, la recherche par titre ou ID, la reprise depuis l’aperçu et le contexte stable du chat retenus par experience#d19, experience#d20 et experience#d21 ? Réconcilier notamment req-015, req-016, req-029 et req-030 avec cette cible avant réalisation ; les choix UX ne valent pas critères d’acceptation.
+  - Posée par : UX Designer
+  - Responsable : Business Analyst
+  - Bloquante : non

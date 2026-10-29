@@ -3,7 +3,7 @@ id: sc-004
 type: screen
 title: "Page d'un artefact"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-007, jrn-008, jrn-009]
 prototype: null
 ---
@@ -13,10 +13,11 @@ prototype: null
 ## Rôle
 
 Lire le frontmatter en tags et en pastille de statut, le corps rendu et le chemin du fichier source
+L'artefact s'ouvre dans un onglet du panneau central de sc-017 ; sa lecture peut accompagner le travail avec le super agent (`experience#d21`).
 
 ## Accès depuis
 
-Une ligne de sc-003, un point de sc-005 ou de sc-008, ou son adresse
+L'arbre ou la recherche de sc-017, un lien d'artefact du panneau de conversation sc-010, une invitation de sc-002, une ligne de sc-003, un point de sc-005 ou de sc-008, ou son adresse.
 
 ## États
 
@@ -40,6 +41,13 @@ Une ligne de sc-003, un point de sc-005 ou de sc-008, ou son adresse
 | Lien vers l'historique | `artifact-page-history-link` |
 | Message d'artefact introuvable | `artifact-page-not-found-message` |
 | Message de propriétés illisibles | `artifact-page-frontmatter-unreadable-message` |
+
+## Interactions
+
+L'arbre, la recherche et le panneau de conversation sélectionnent l'onglet déjà ouvert ou en ouvrent un sans doublon ; si le panneau est masqué, ils le rouvrent sur l'artefact demandé (`experience#d19`).
+Un lien qui désigne une section ouvre le passage concerné ; le cas d'un passage disparu reste à préciser.
+Consulter cet artefact ne change pas implicitement le contexte de travail du panneau de conversation (`experience#d21`).
+Les gestes pour répondre à une question depuis l'artefact et pour relire une proposition dans ce panneau restent à préciser ; sc-014 conserve la relecture avant « OK ».
 
 ## Décisions
 

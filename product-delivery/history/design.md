@@ -5,6 +5,18 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 ## Décisions
 
+Origine : design · replaced · 2026-10-29 · product owner d’agf-studio · r1
+- **d13** · 2026-10-23 · La coque de l'application est un bandeau en tête de chaque écran d'un espace `[hypothèse]` : à gauche le lockup « Agentic Factory » en Bricolage Grotesque 700 suivi du photon, puis le trigramme de l'espace en `label` (`ink-muted`) ; la navigation de l'espace de cp12 en `body-strong` ; à droite la progression en version courte quand elle existe (cp24) ; le bandeau est séparé du contenu par un filet `line` et le contenu tient dans `content-max-w` centré ; la coque garde le point de sortie du routeur, donc rien ne se redessine d'un écran à l'autre. Elle n'a aucune barre latérale, et le lockup et le photon suivent src-005 (section Brand architecture : le photon ne change jamais de couleur et ne s'anime pas). La largeur du panneau latéral (design#q16) et le mode sombre (design#q17) restent ouverts.
+  - Raison : cp12 dit déjà « bande de liens au-dessus du contenu » et laisse la forme ouverte (experience#q14) ; le changement 2 de l'audit en a besoin pour ne plus avoir d'écran sans repère. Ce qui renverserait la décision : le product owner qui préfère une barre latérale, ou une navigation de plus de six liens (sc-013, sc-016) que la bande ne tient pas à 1280 px.
+  - Décidé par : UX Designer
+  - Remplacée par : design#d14
+
+Origine : design · corrected · 2026-10-29 · UX Designer · r1
+- **d14** · 2026-10-29 · [déclaré] La cible visuelle répartit l’espace entre un arbre à gauche, les artefacts à onglets au centre et le chat à droite, avec possibilité de masquer puis rouvrir les deux derniers panneaux. La navigation distingue Méthode, Product Knowledge et Product Delivery et rend la recherche accessible. Un accès en bas à droite permet de rouvrir le chat masqué. Cette composition remplace l’hypothèse sans barre latérale ; la marque et les tokens existants sont conservés. Les dimensions, l’apparence des nouveaux contrôles et leur disposition détaillée restent à concevoir.
+  - Raison : Direction et comportement choisis par le product owner le 2026-10-29 pour retrouver les artefacts et garder le fil du travail avec l’agent. Aucun nouveau token ni dimension n’a été choisi pendant cette séance.
+  - Remplace : design#d13
+  - Décidé par : product owner d’agf-studio
+
 ## Questions ouvertes
 
 Origine : design · answered · - · - · r1
@@ -117,3 +129,9 @@ Origine : design · answered · 2026-10-23 · UX Designer · r1
   - Bloquante : non
   - Réponse : design#d11
   - Texte de la réponse : Réponse à design#q18 `[hypothèse]` : le front sert lui-même, sans chargement tiers, trois fichiers de police variables au format woff2 pour les trois familles de src-005 (section Font files) : `BricolageGrotesque-Variable.woff2`, `HankenGrotesk-Variable.woff2` et `JetBrainsMono-Variable.woff2`, sous `public/fonts/` avec le fichier de licence de chaque police (adr-025), déclarés par des règles `@font-face` du fichier de tokens. Les trois polices sont sous licence SIL Open Font License 1.1 `[observé]` (fichiers OFL.txt lus le 2026-10-23 : Bricolage Grotesque, © 2022 The Bricolage Grotesque Project Authors, github.com/ateliertriay/bricolage ; Hanken Grotesk, © 2021 The Hanken Grotesk Project Authors, github.com/marcologous/hanken-grotesk ; JetBrains Mono, © 2020 The JetBrains Mono Project Authors, github.com/JetBrains/JetBrainsMono) ; la licence autorise l'usage et la redistribution de la police avec une application, à condition de garder la notice et la licence avec les fichiers.
+
+Origine : design · corrected · 2026-10-29 · UX Designer · r1
+- **q26** · 2026-10-29 · open · Quelle composition visuelle pour les trois zones, l’arbre cp31, les onglets cp32, la recherche cp33 et l’accès de réouverture du chat cp34 ? Définir leurs largeurs, contrôles et états avec les tokens existants, sans réintroduire un fichier lu déconnecté du sujet du chat. Préciser aussi la place du graphe local, de l’historique et de la relecture ; design#q15 et design#q16 restent pertinents.
+  - Posée par : UX Designer
+  - Responsable : UX Designer
+  - Bloquante : non

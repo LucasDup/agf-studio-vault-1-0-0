@@ -16,7 +16,8 @@ Parcourir les artefacts par type, titre et statut, chacun avec le chemin de son 
 
 ## Accès depuis
 
-Sous l'aperçu de sc-002 `[hypothèse]`
+La liste sous l'aperçu de sc-002 est l'organisation antérieure ; la cible utilise l'arbre et la recherche de sc-017 pour retrouver les artefacts (`experience#d19`).
+La place de la consultation filtrée de req-030 dans la cible reste à préciser ; les identifiants existants sont conservés pour les stories qui les citent.
 
 ## États
 
@@ -40,6 +41,11 @@ Sous l'aperçu de sc-002 `[hypothèse]`
 | Pastille de statut d'une ligne | `artifact-list-row-status` |
 | Chemin du fichier source d'une ligne | `artifact-list-row-source-path` |
 | Message d'un vault sans artefact | `artifact-list-empty-message` |
+
+## Interactions
+
+Un artefact ouvert depuis la liste rejoint les onglets centraux de sc-017 selon la même règle que l'arbre et la recherche.
+La recherche par titre et ID est portée par sc-017 ; la liste n'est plus la navigation exhaustive au bas de l'accueil (`experience#d19`).
 
 ## Décisions
 

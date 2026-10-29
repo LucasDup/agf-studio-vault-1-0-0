@@ -3,7 +3,7 @@ id: sc-010
 type: screen
 title: "Conversation avec le super agent"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-012, jrn-013, jrn-014]
 prototype: null
 ---
@@ -12,12 +12,13 @@ prototype: null
 
 ## Rôle
 
-Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée, en panneau à côté de l'artefact ou en page entière ; suivre la réponse au fil de l'eau ; ouvrir la relecture (sc-014).
+Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée ; dans la cible, le panneau de conversation occupe le panneau droit de sc-017 et peut récupérer l'espace du panneau artefact masqué ; suivre la réponse au fil de l'eau et ouvrir la relecture sc-014 (`experience#d21`).
 Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`) ; joindre un fichier ou une archive ZIP, déposé dans `inbox/` du worktree de la conversation et qui n'entre dans la branche principale que par « OK » (`req-067`, `adr-072`)
 
 ## Accès depuis
 
 Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) ; une ligne de sc-016 ; une étape de sc-012 ou de sc-015 ; lier, délier ou importer une page Neurones dans sc-013 (sc-013#st12)
+Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-017 restaure la conversation en cours (`experience#d21`).
 
 ## États
 
@@ -54,6 +55,9 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | st29 | Deux fichiers joints de même nom | La conversation dit que le premier fichier joint est remplacé par le second ; un seul « inbox/<nom> » est proposé (`req-067#ac16`) |
 | st30 | Fichier joint retiré avant « OK » | Le membre retire un fichier joint ; le fichier et son résumé disparaissent des changements proposés, les autres restent (`req-067#ac17`) |
 | st31 | Secret dans un document bureautique | Comme st21, pour un secret trouvé dans le texte extrait d'un `.docx`, `.xlsx`, `.pptx` ou `.pdf` ; le fichier n'est pas proposé (`req-067#ac19`, `adr-073`) |
+| st32 | Panneau de conversation masqué puis restauré | Conversation, position de lecture et brouillon sont conservés ; masquer ne déclenche ni abandon ni interruption (`experience#d21`) |
+| st33 | Artefact consulté différent du sujet de travail | Le repère de contexte du panneau de conversation continue de désigner son sujet de travail ; la consultation d'un autre onglet ne le change pas. Le repère permet de revenir à l'artefact de travail (`experience#d21`). |
+| st34 | Lien d'artefact dans un message | Un clic ouvre ou sélectionne l'onglet de l'artefact au centre, en rouvrant le panneau si nécessaire ; l'onglet n'est pas dupliqué (`experience#d19`) |
 
 ## Éléments et identifiants de test
 
@@ -71,6 +75,11 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | Message de jeton refusé par Copilot | `conversation-copilot-refused-message` |
 | Message de tour interrompu par la fermeture de la session | `conversation-session-closed-message` |
 | Message de secret trouvé dans les changements | `conversation-secret-found-message` |
+| Masquer le panneau de conversation (proposé) | `conversation-hide-button` |
+| Contexte de travail du panneau de conversation (proposé) | `conversation-work-context` |
+| Revenir à l'artefact de travail (proposé) | `conversation-work-context-link` |
+| Changer explicitement le contexte de travail (proposé) | `conversation-work-context-change` |
+| Lien d'artefact dans un message (proposé) | `conversation-artifact-link` |
 | Page Neurones citée dans une réponse | `conversation-neurones-source` |
 | Message de token Neurones manquant | `conversation-neurones-token-missing-message` |
 | Accès direct à la saisie du token Neurones | `conversation-neurones-token-link` |
@@ -91,8 +100,22 @@ Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) 
 | Mention du dossier de l'archive renommé | `conversation-archive-renamed-notice` |
 | Bouton Retirer un fichier joint | `conversation-attachment-remove-button` |
 
+## Interactions
+
+Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne change pas le contexte du panneau de conversation (`experience#d21`).
+Le changement explicite de contexte est retenu, mais le geste précis et son effet sur une proposition non confirmée restent à définir.
+La fermeture du panneau est un masquage ; les commandes « Interrompre » et « Abandonner » gardent leurs effets propres.
+La réouverture en bas à droite restaure ce panneau ; le bouton flottant et les indications de réponse disponible restent une proposition UX `[hypothèse]`.
+
 ## Décisions
 
 - **d1** · 2026-10-22 · La conversation permet de joindre un fichier ou une archive ZIP, déposé dans inbox/ du worktree jusqu'au « OK » : sc-010#st16 à st25 et cinq identifiants de test disent le fichier joint, ses refus (format, taille, archive trop grande, chemin hors du dossier, archive chiffrée ou illisible), le document de même nom, l'abandon et le secret.
   - Raison : ftr-004#d25 et réponse du product owner d'agf-studio du 2026-10-22 sur les archives ZIP ; req-067, adr-072. Les bornes et les phrases restent des [hypothèse].
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
+
+## Questions ouvertes
+
+- **q1** · 2026-10-29 · open · Quel geste change explicitement le contexte de travail et que deviennent alors les questions en cours et les modifications non confirmées ? Préciser la conversation sans artefact de départ, le travail sur plusieurs artefacts, le passage depuis une question du document et la relecture dans la composition à trois zones.
+  - Posée par : UX Designer
+  - Responsable : product owner d’agf-studio
+  - Bloquante : non
