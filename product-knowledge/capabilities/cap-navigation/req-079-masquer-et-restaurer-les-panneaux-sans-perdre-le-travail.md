@@ -1,0 +1,84 @@
+---
+id: req-079
+type: requirement
+title: Masquer et restaurer les panneaux sans perdre le travail
+status: proposed
+template_version: 4
+kind: functional
+provenance: null
+slice: null
+opportunities: []
+features: [ftr-011]
+replaces: null
+adrs: []
+---
+
+# req-079 · Masquer et restaurer les panneaux sans perdre le travail
+
+## Requirement
+
+Quand l'utilisateur masque puis restaure le panneau central ou le panneau de conversation, le système doit rétablir ses onglets, positions de lecture, conversation et brouillon de message, sans abandonner la conversation ni interrompre l'agent, le panneau restant occupant l'espace libéré et l'accès de réouverture de la conversation restant disponible en bas à droite ; une section explicitement ciblée prime sur l'ancienne position de lecture de l'onglet concerné.
+Si un artefact ouvert a été supprimé pendant le masquage, alors le système doit indiquer qu'il est introuvable à la restauration de son onglet.
+
+## Critères d'acceptation
+
+### ac1 · Retrouver les onglets et leur lecture
+
+```gherkin
+Étant donné deux onglets centraux ouverts à des passages différents
+Quand l'utilisateur masque le panneau central puis le restaure en ouvrant un de ces artefacts dans l'arbre
+Alors les deux onglets sont conservés avec leur position de lecture
+Et l'onglet demandé est sélectionné
+```
+
+### ac2 · Retrouver la conversation et le brouillon
+
+```gherkin
+Étant donné une conversation positionnée sur un message et le brouillon « Préciser ce point » saisi
+Quand l'utilisateur masque la conversation puis active son accès en bas à droite
+Alors la même conversation revient à cette position
+Et le brouillon « Préciser ce point » est conservé
+```
+
+### ac3 · L'agent continue pendant le masquage
+
+```gherkin
+Étant donné un agent en cours de réponse
+Quand l'utilisateur masque la conversation
+Alors le masquage ne déclenche ni interruption de l'agent ni abandon de la conversation
+```
+
+### ac4 · Utiliser l'espace libéré
+
+```gherkin
+Étant donné le panneau central et la conversation visibles
+Quand l'utilisateur masque l'un des deux panneaux
+Alors l'autre panneau utilise l'espace libéré
+```
+
+### ac5 · Artefact supprimé pendant le masquage
+
+```gherkin
+Étant donné un artefact ouvert puis supprimé pendant que le panneau central est masqué
+Quand l'utilisateur restaure cet onglet
+Alors l'artefact est indiqué comme introuvable
+Et son ancien contenu n'est pas présenté comme une lecture courante du vault
+```
+
+### ac6 · Une section ciblée prime sur la position restaurée
+
+```gherkin
+Étant donné une capability ouverte au début du document puis le panneau central masqué
+Quand l'utilisateur suit dans la conversation un lien vers sa question q1 située plus bas
+Alors le panneau central est restauré sur la question q1
+Et les positions de lecture des autres onglets sont conservées
+```
+
+## Sources
+
+- Choix du 2026-10-29 : `experience#d21` [document].
+
+## Hors périmètre
+
+- Conservation limitée au masquage dans l'espace ouvert ; rechargement et reconnexion, fermeture des deux panneaux, apparence et notifications du contrôle : sc-017#q1 et sc-017#q2.
+

@@ -1,0 +1,55 @@
+---
+id: req-081
+type: requirement
+title: Ouvrir les références aux artefacts depuis la conversation
+status: proposed
+template_version: 4
+kind: functional
+provenance: null
+slice: null
+opportunities: []
+features: [ftr-011]
+replaces: null
+adrs: []
+---
+
+# req-081 · Ouvrir les références aux artefacts depuis la conversation
+
+## Requirement
+
+Quand un agent fournit une référence à un artefact du vault dans un message, le système doit la présenter comme un lien ouvrant l'artefact et, le cas échéant, sa section cible dans le panneau central.
+
+## Critères d'acceptation
+
+### ac1 · Suivre une référence
+
+```gherkin
+Étant donné un message de l'agent contenant une référence à une capability du vault
+Quand l'utilisateur active cette référence
+Alors la capability s'ouvre dans le panneau central
+```
+
+### ac2 · Suivre une référence à une question
+
+```gherkin
+Étant donné un message de l'agent contenant une référence à la question q1 d'une capability
+Quand l'utilisateur active cette référence
+Alors la capability s'ouvre à la question q1
+```
+
+### ac3 · Référence qui ne se résout plus
+
+```gherkin
+Étant donné un message contenant une référence à un artefact supprimé depuis ce message
+Quand l'utilisateur active cette référence
+Alors le panneau central indique l'artefact introuvable
+```
+
+## Sources
+
+- Choix du 2026-10-29 : `experience#d21` [document].
+
+## Hors périmètre
+
+- Le format de référence produit par l'agent et sa résolution sont à préciser par l'architecture ; une simple occurrence textuelle n'est pas nécessairement une référence.
+

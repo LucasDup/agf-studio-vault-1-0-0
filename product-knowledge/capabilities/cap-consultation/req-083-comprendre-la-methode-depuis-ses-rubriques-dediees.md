@@ -1,0 +1,55 @@
+---
+id: req-083
+type: requirement
+title: Comprendre la méthode depuis ses rubriques dédiées
+status: proposed
+template_version: 4
+kind: functional
+provenance: null
+slice: null
+opportunities: []
+features: [ftr-011]
+replaces: null
+adrs: []
+---
+
+# req-083 · Comprendre la méthode depuis ses rubriques dédiées
+
+## Requirement
+
+Quand l'utilisateur consulte une rubrique Méthode, le système doit présenter les explications correspondantes sur les rôles des agents, les types d'artefacts et leurs transitions de statut, ou la personnalisation de la méthode, conformément à la méthode de l'espace.
+
+## Critères d'acceptation
+
+### ac1 · Comprendre le rôle d'un agent
+
+```gherkin
+Étant donné la rubrique Équipe des agents
+Quand l'utilisateur consulte un agent de la méthode de l'espace
+Alors il peut lire le rôle de cet agent
+```
+
+### ac2 · Comprendre le cycle d'un artefact
+
+```gherkin
+Étant donné la rubrique Artefacts et cycles de vie
+Quand l'utilisateur consulte le type capability
+Alors les statuts et transitions expliqués correspondent à ceux de la méthode de l'espace
+```
+
+### ac3 · Comprendre la personnalisation
+
+```gherkin
+Étant donné la rubrique Personnalisation
+Quand l'utilisateur l'ouvre
+Alors une explication indique ce que la personnalisation de la méthode permet de modifier
+```
+
+## Sources
+
+- Choix du 2026-10-29 : `experience#d19` [document].
+
+## Hors périmètre
+
+- Hiérarchie, détail des interactions pédagogiques et accès aux réglages à préciser ; aucun éditeur de configuration n'est prescrit par ce requirement.
+

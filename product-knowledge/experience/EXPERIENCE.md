@@ -230,6 +230,9 @@ _6 décisions remplacées, voir l'historique._
 - **d22** · 2026-10-29 · [déclaré] La relecture sc-014 utilise un diff Git des fichiers sources dans le panneau central, avec les lignes ajoutées et supprimées, plutôt qu’un système de propositions dans la prose rendue. Les commits sont les points de sauvegarde ; un résumé du changement dans la conversation ouvre son diff. Le modèle existant est conservé [document] (adr-048) : le back end committe les fichiers modifiés à la fin d’un tour de l’agent sur la branche de conversation, puis OK intègre le travail dans la branche principale. La relecture distingue le diff d’un commit et l’ensemble des changements à intégrer ; consulter un commit ne limite pas la portée de OK à ce commit. La lecture courante de sc-004 reste rendue.
   - Raison : Le product owner demande une relecture de type git diff et un commit après chaque change pour ne pas réinventer un fonctionnement existant, puis demande de poursuivre. La granularité retenue reprend le tour de l’agent prévu par adr-048 ; aucun nouveau mécanisme de commit ou de fusion n’est introduit.
   - Décidé par : UX Designer, d’après la demande du product owner et adr-048
+- **d23** · 2026-10-29 · La traduction des choix de navigation, de reprise et de conversation est portée par ftr-011 et req-076 à req-085, tous nouveaux et proposés. Les requirements existants req-015, req-016, req-029 et req-030 restent applicables ; les nouveaux critères les complètent. La relecture Git de d22 est également comprise. Les choix UX détaillés et les contrats restent à résoudre dans les questions de ftr-011 avant validation.
+  - Raison : Répond à experience#q35 après formalisation par agf-feature et agf-capability. Les frontières de cap-navigation et cap-consultation sont alignées ; aucune fonctionnalité n'est déclarée livrée.
+  - Décidé par : UX Designer
 
 ## Questions ouvertes
 
@@ -269,8 +272,4 @@ _6 décisions remplacées, voir l'historique._
 - **q34** · 2026-10-22 · open · Quelle journey suit un membre qui lie une page Neurones à l'espace, saisit son token Neurones, fait lire la page par le super agent puis l'importe dans l'inbox (ftr-009, req-060 à req-063) ? Les requirements disent chaque comportement, aucune source ne raconte une session vécue (qui, dans quelle situation, dans quel ordre) ; sc-010 et sc-013 portent les états, et aucune journey n'est écrite tant que la session n'est pas racontée.
   - Posée par : UX designer (agf-ux, séance du product owner d'agf-studio)
   - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q35** · 2026-10-29 · open · Quels requirements et quelle feature portent la navigation en arbre, les onglets, la recherche par titre ou ID, la reprise depuis l’aperçu et le contexte stable du panneau de conversation retenus par experience#d19, experience#d20 et experience#d21 ? Réconcilier notamment req-015, req-016, req-029 et req-030 avec cette cible avant réalisation ; les choix UX ne valent pas critères d’acceptation.
-  - Posée par : UX Designer
-  - Responsable : Business Analyst
   - Bloquante : non

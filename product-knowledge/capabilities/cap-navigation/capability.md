@@ -3,14 +3,15 @@ id: cap-navigation
 type: capability
 title: Navigation entre les artefacts
 status: active
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-navigation · Navigation entre les artefacts
 
 ## Finalité
 
-**Intention :** Un product owner ou un business analyst qui lit un artefact peut voir les artefacts qui lui sont reliés, dans les deux sens, dans un graphe local à côté de lui et parcourir tous les artefacts du vault dans un graphe global.
+**Intention :** Un product owner ou un business analyst peut retrouver un artefact, parcourir ses liens et organiser son espace de consultation sans perdre le travail en cours.
 
 **Réussite :** Pour un artefact qui a des liens, la page montre chacun de ses liens sortants et entrants, et le graphe local le relie à chacun d'eux.
 
@@ -22,6 +23,8 @@ template_version: 3
 
 **Inclut :**
 
+- Le repérage dans l'arbre Méthode, Product Knowledge et Product Delivery et la recherche par titre ou ID.
+- Le masquage et la restauration des panneaux avec conservation de leur état de travail.
 - Les liens sortants d'un artefact, lus dans ses champs de lien.
 - Les liens entrants, calculés à la lecture.
 - Le graphe local, à côté de l'artefact lu.
@@ -31,6 +34,8 @@ template_version: 3
 
 - L'aperçu de ce qui existe, de ce qui est en cours et de ce qui est prévu, par type et par statut (voir `cap-consultation`).
 - Le rendu du contenu d'un artefact et de son frontmatter (voir `cap-consultation`).
+- Les explications de la méthode et la lecture en onglets (voir `cap-consultation`).
+- Le sujet de travail et les messages de la conversation (voir `cap-super-agent`).
 - L'historique d'un artefact et le journal des décisions (voir `cap-historique`).
 - Créer, modifier ou supprimer un lien à la main : ce sont les agents qui écrivent les artefacts (voir `cap-super-agent`, `prd#d12`).
 
@@ -53,3 +58,9 @@ template_version: 3
 - **d2** · 2026-10-20 · Passage au statut active confirmé : la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71). ; L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier. ; Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d3** · 2026-10-29 · La frontière inclut désormais le repérage par arbre et recherche, ainsi que la conservation de l'état lors du masquage des panneaux. La lecture en onglets et les explications de la méthode restent dans cap-consultation ; le sujet de travail appartient à cap-super-agent.
+  - Raison : Répartition du besoin autorisé par experience#d19, experience#d20 et experience#d21 pour spécifier ftr-011 ; les requirements nouveaux restent proposed et aucun comportement existant n'est retiré.
+  - Décidé par : business analyst
+- **d4** · 2026-10-29 · Revue adversarial de l'extension de frontière : verdict global excellent ; frontière et cohérence avec experience#d19, experience#d20 et experience#d21 solides, aucun constat.
+  - Raison : Revue indépendante des modifications du squelette seulement ; ne vaut ni activation des nouveaux requirements ni preuve de réalisation.
+  - Décidé par : business analyst

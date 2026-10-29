@@ -280,3 +280,11 @@ Origine : experience · corrected · 2026-10-29 · UX Designer · r1
   - Posée par : UX Designer
   - Responsable : Business Analyst
   - Bloquante : non
+
+Origine : experience · answered · 2026-10-29 · UX Designer · r2
+- **q35** · 2026-10-29 · answered · Quels requirements et quelle feature portent la navigation en arbre, les onglets, la recherche par titre ou ID, la reprise depuis l’aperçu et le contexte stable du panneau de conversation retenus par experience#d19, experience#d20 et experience#d21 ? Réconcilier notamment req-015, req-016, req-029 et req-030 avec cette cible avant réalisation ; les choix UX ne valent pas critères d’acceptation.
+  - Posée par : UX Designer
+  - Responsable : Business Analyst
+  - Bloquante : non
+  - Réponse : experience#d23
+  - Texte de la réponse : La traduction des choix de navigation, de reprise et de conversation est portée par ftr-011 et req-076 à req-085, tous nouveaux et proposés. Les requirements existants req-015, req-016, req-029 et req-030 restent applicables ; les nouveaux critères les complètent. La relecture Git de d22 est également comprise. Les choix UX détaillés et les contrats restent à résoudre dans les questions de ftr-011 avant validation.
