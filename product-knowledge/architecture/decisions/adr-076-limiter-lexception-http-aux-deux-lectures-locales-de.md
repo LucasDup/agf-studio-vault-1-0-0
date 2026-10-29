@@ -2,7 +2,7 @@
 id: adr-076
 type: adr
 title: Limiter l’exception HTTP aux deux lectures locales de reprise
-status: proposed
+status: accepted
 template_version: 1
 kind: exception
 supersedes: null

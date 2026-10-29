@@ -2,7 +2,7 @@
 id: sty-076
 type: story
 title: Lire les invitations et ouvrir leur question dans son état actuel
-status: draft
+status: ready
 template_version: 4
 requirements: [req-082]
 depends_on: [sty-075]
@@ -63,12 +63,12 @@ Le builder remplace la validation générale des préfixes par les motifs connus
 
 - Aucune modification des critères acceptés de navigation, aucun envoi de message ni activation de capability.
 - Les comptes et leur filtre restent indépendants ; les tuiles de groupe ne deviennent pas des filtres.
-- Les trois propositions d’architecture attendent leur relecture et leur acceptation ; la story reste draft. Les contrôles ci-dessus sont à exécuter sur l’implémentation, pas réputés passés par cette correction documentaire.
+- Les trois ADR ont passé leur revue indépendante et leur acceptation en mission 21. Le démarrage de la story dépend de sty-075 ; les contrôles ci-dessus restent à exécuter sur l’implémentation et ne sont pas réputés passés par la revue documentaire.
 - La cible de demande libre et ses raccourcis reste dans ftr-011, sans composant interactif factice.
 
 ## Références
 
-- sc-002, design#cp15, sc-017, req-087 ; adr-058 accepté, adr-074, adr-075 et adr-076 proposés.
+- sc-002, design#cp15, sc-017, req-087 ; adr-058, adr-074, adr-075 et adr-076 acceptés.
 - Interface vault-overview (`vault-overview.yaml`) — getVaultResumption ; interface artifact (même fichier) — getArtifactQuestion, GET /api/v1/vaults/{vault}/questions/{questionId}?artifactKey={key}.
 - `agf-studio-back:contracts/openapi.yaml` — contrat courant auquel intégrer les seuls ajouts.
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — comptes actuels sans questions.
@@ -79,3 +79,9 @@ Le builder remplace la validation générale des préfixes par les motifs connus
 - **d1** · 2026-10-29 · Mission 19 conserve une story verticale avec six citations de req-082 et quatre contrôles locaux. Les contrôles locaux couvrent les types éligibles, les clés et réponses dépassées, la mutualisation d’un vault et la saturation entre vaults. Ce total de dix est retenu pour garder ensemble les preuves des invariants communs au parcours minimal, sans nouvelle fonctionnalité.
   - Raison : Les constats F1 à F4 demandent des preuves croisées sur le même contrat et le même limiteur. La mesure CLI de revue 17 n’est pas une preuve d’exécution de cette story ; ces contrôles et leur appréciation restent à la relecture puis à la réalisation.
   - Décidé par : business analyst, délégation du product owner
+- **d2** · 2026-10-29 · Verdict global : bon. Revue indépendante mission 21 : structure et références solides, contenu et périmètre corrects, critères vérifiables par un tiers. La story verticale reste une seule livraison de reprise ; les dix vérifications motivées par d1 sont retenues, sans fonctionnalité supplémentaire.
+  - Raison : Six critères cités et quatre contrôles locaux couvrent éligibilité, erreurs, clés, réponses dépassées, mutualisation et saturation. Les réparations F1 à F4 sont spécifiées ; le limiteur et la validation stricte restent à implémenter. Dépendance sty-075 conservée ; aucun test runtime ni statut done n’est revendiqué. Les portes de feature et PM doivent précéder ready.
+  - Décidé par : reviewer
+- **d3** · 2026-10-29 · Passage au statut ready confirmé pour les stories de ftr-013 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

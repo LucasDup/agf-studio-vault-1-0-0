@@ -2,7 +2,7 @@
 id: adr-074
 type: adr
 title: Valider les clés selon les schémas de la méthode installée
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: adr-043

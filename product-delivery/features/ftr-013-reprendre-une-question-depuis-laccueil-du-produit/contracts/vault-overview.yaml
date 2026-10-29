@@ -50,7 +50,7 @@ x-agf-change:
     Coût : une liste typée puis N lectures éligibles, N <= total <= 500 ; aucune lecture par clé côté navigateur.
     Au clic : recherche typée d'existence, puis deux lectures seulement si le type porte des questions.
     Les dix secondes sont une borne d'échec honnête, pas un SLA de succès ; mesurer le parcours complet.
-    Exception locale proposée adr-076 : identifiants fonctionnels et lecture synchrone, revue avant partage ou 2026-11-15.
+    Exception locale acceptée adr-076 : identifiants fonctionnels et lecture synchrone, revue avant partage ou 2026-11-15.
     Chaque processus est interrompu à l'expiration du budget restant ; aucun travail orphelin.
     Les clés sont validées selon ids patterns avant lecture, et leur existence vérifiée séparément.
     Les champs de texte sont du texte documentaire non fiable : rendu échappé, aucun HTML actif.

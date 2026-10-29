@@ -85,3 +85,8 @@ Et les comptes et le filtre par statut restent accessibles indépendamment de ce
 
 - Ce comportement complète les comptes de req-030 ; leur filtre ouvre sc-003 au centre. Le guidage conversationnel point par point reste dans sc-010 et ftr-011 ; aucun envoi n'est déclenché par l'ouverture.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante mission 21 : verdict global bon. Structure solide ; comportement, périmètre et critères corrects ; six critères ac1 à ac6 conservés et décidables. Validation du requirement proposed pour ftr-013, sans preuve de réalisation ni passage active.
+  - Raison : Énoncé EARS de reprise documentaire ; ouverture sans envoi ni activation ; état courant ou historique, ordre déterministe et indisponibilité distincte. Les obligations techniques restent dans les ADR074/075/076 et sty-076. Couverture calculée complète ; aucune régression de critère.
+  - Décidé par : reviewer

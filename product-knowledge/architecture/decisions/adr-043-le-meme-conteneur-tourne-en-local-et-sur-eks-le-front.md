@@ -2,7 +2,7 @@
 id: adr-043
 type: adr
 title: "Le même conteneur tourne en local et sur EKS, le front derrière CloudFront ; les appels de scripts restent bornés et validés"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-033

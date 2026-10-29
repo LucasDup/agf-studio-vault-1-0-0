@@ -43,7 +43,7 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 | Standard | Version | S'applique à | Suivi par |
 |---|---|---|---|
 | `ck:2-architecture#2-1-architecture-hexagonale-java` | `4853a77` | Paradigme du back end (l'application ne dépend que du domaine, tout accès externe passe par un port) | Paradigme et `adr-013`, suivi en partie (`architecture#q1`) ; `adr-037` cite la sous-section des règles non négociables (`…/regles-non-negociables@336af2a`) |
-| `ck:2-architecture#2-3-conception-d-api-rest` | `a02aa42` | Conventions de l'API HTTP (noms, enveloppe `data`, erreurs, pagination, OpenAPI) | Conventions, `[hypothèse]` ; identifiant dans les URI non suivi (`architecture#q19`)  Pour les seules lectures locales de ftr-013 : exception proposée `adr-076` (UUID et délai synchrone), à revoir avant partage ou le 2026-11-15 ; aucune acceptation enregistrée. |
+| `ck:2-architecture#2-3-conception-d-api-rest` | `a02aa42` | Conventions de l'API HTTP (noms, enveloppe `data`, erreurs, pagination, OpenAPI) | Conventions, `[hypothèse]` ; identifiant dans les URI non suivi (`architecture#q19`)  Pour les seules lectures locales de ftr-013 : exception acceptée `adr-076` (UUID et délai synchrone), à revoir avant partage ou le 2026-11-15 ; revue indépendante mission 21, sans conformité globale ni preuve de réalisation. |
 | `ck:3-developpement-backend-java#3-1-stack-technique` | `636d758` | Versions du back end (Java 25, Spring Boot 4.x) | non suivi : exception `adr-032` (Java 21, Spring Boot 3.5) |
 | `ck:6-developpement-frontend-angular` | `7599d1c` | Version d'Angular (19.x) et design system de l'entreprise | non suivi : exception `adr-032` (Angular 20) ; design system : exception du PRD `prd#d6`, `adr-025` |
 | `ck:7-securite#7-5-securite-frontend-typescript` | `43cd2ce` | Rendu d'un corps markdown sans HTML actif (`req-018#ac4`) | `[hypothèse]` : assainissement par le front (`EXPERIENCE.md`), à fixer dans le fichier OpenAPI (`adr-058`) |
@@ -187,7 +187,9 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `adr-037` | Aucun des cinq ports dans `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/port/outbound/`. | Chaque port à la première story qui l'utilise (`ftr-002`, `ftr-007`). |
 | `adr-038`, `adr-048`, `adr-049`, `adr-051`, `adr-054`, `adr-055`, `adr-056` | Aucune dépendance MongoDB dans `agf-studio-back:pom.xml`, accord d'ABD non obtenu (`architecture#q29`) ; rien n'est écrit dans git ; aucune fusion ni appel de `check.py` ; aucun masquage ni chiffrement des conversations ; aucune collection des journaux de session ; aucune route en flux ; aucune configuration `custom/` du super agent dans le vault. | `ftr-002`, dès sa première story pour `adr-038`. |
 | `adr-041`, `adr-047` | Aucune connexion GitHub OAuth ; aucun pod ni volume d'espace. | Tranche partagée. |
-| `adr-043` | Délai des scripts de 5 s par défaut (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodIncomingLinksAdapter.java`) et aucun `server.address` (`agf-studio-back:src/main/resources/application-local.yaml`) ; aucun déploiement EKS. | 10 s et 127.0.0.1 par la prochaine story du back end ; EKS avec la tranche partagée. |
+| `adr-074` | Délai des scripts de 5 s par défaut (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodIncomingLinksAdapter.java`) et aucun `server.address` (`agf-studio-back:src/main/resources/application-local.yaml`) ; aucun déploiement EKS. | 10 s et 127.0.0.1 par la prochaine story du back end ; EKS avec la tranche partagée. |
+| `adr-074` | Le validateur partagé de 00ede80 accepte encore un préfixe arbitraire de trois lettres ; les formes cap-* et sc-* sont déjà prises en charge. | `sty-076` : aligner le validateur et les cinq schémas OpenAPI existants sur les types enregistrés, avec les preuves 400 avant processus et 404 pour une forme connue absente. |
+| `adr-075`, `adr-076` | Les deux lectures de reprise et AgfMethodProcessLimiter restent à construire ; aucun résultat de concurrence, de nettoyage ou d'interface utilisateur n'est acquis par leur acceptation documentaire. | `sty-076` : matrice 13+2+2, plafond partagé, échéances, mutualisation, annulation/récolte et parcours local ; fournir les preuves contractuelles et runtime avant livraison. Exception à revoir avant partage ou le 2026-11-15. |
 | `adr-046`, `adr-063` | Ni conteneur ni image de session ; aucun gestionnaire de permissions du Copilot SDK. | `sty-020` (`ftr-002`). |
 | `adr-050` | Aucun agrégat ni pseudonyme. | `ftr-002`, `ftr-005`. |
 | `adr-052` | Aucun SecretCipherPort. | `ftr-002` (clé exigée au démarrage, `adr-065`), `ftr-007`. |
@@ -320,3 +322,21 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **d18** · 2026-10-22 · Passage de adr-072 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par product owner d'agf-studio
   - Décidé par : product owner d'agf-studio
+- **d19** · 2026-10-29 · Porte indépendante mission21 sur adr-074 : acceptée. Verdict global : bon. Checklist, vérification et adversarial exécutés séquentiellement sur a7156b4, indépendamment des auteurs11/19.
+  - Raison : F4 corrigé : validation stricte des types enregistrés, adoption du validateur partagé et des cinq opérations OpenAPI explicitement confiée à sty-076 ; compatibilité cap/sc conservée. Méthode0.11.0 et motifs vérifiés. Les choix de déploiement et de borne d’adr-043 sont conservés ; adoption non déclarée réalisée.
+  - Décidé par : reviewer
+- **d20** · 2026-10-29 · Porte indépendante mission21 sur adr-075 : acceptée. Verdict global : bon. Checklist, vérification et adversarial exécutés séquentiellement sur a7156b4, indépendamment des auteurs11/19.
+  - Raison : F1/F2 corrigés : matrice13+2+2 vérifiée dans le package0.11.0,500clés totales avant filtrage, erreurs distinctes ; AgfMethodProcessLimiter partagé quatre processus/FIFO16, coordination hors feuilles, admission8vaults/16clients, échéance absolue, annulation/récolte/quarantaine. Deux implémentations ne peuvent plus choisir un coordinateur bloquant les feuilles. Preuves runtime exigées de sty-076.
+  - Décidé par : reviewer
+- **d21** · 2026-10-29 · Porte indépendante mission21 sur adr-076 : acceptée. Verdict global : bon. Checklist, vérification et adversarial exécutés séquentiellement sur a7156b4, indépendamment des auteurs11/19.
+  - Raison : F3 corrigé : source REST a02aa42 relue, route à deux collections et artifactKey obligatoire ; exception uniquement aux deux lectures GET locales pour identifiants fonctionnels et délai synchrone, risques/parades et réexamen avant partage ou2026-11-15. Aucune conformité globale ni activation partagée accordée.
+  - Décidé par : reviewer
+- **d22** · 2026-10-29 · Passage de adr-074 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d23** · 2026-10-29 · Passage de adr-075 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d24** · 2026-10-29 · Passage de adr-076 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
