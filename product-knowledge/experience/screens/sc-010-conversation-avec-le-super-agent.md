@@ -58,6 +58,7 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st32 | Panneau de conversation masqué puis restauré | Conversation, position de lecture et brouillon sont conservés ; masquer ne déclenche ni abandon ni interruption (`experience#d21`) |
 | st33 | Artefact consulté différent du sujet de travail | Le repère de contexte du panneau de conversation continue de désigner son sujet de travail ; la consultation d'un autre onglet ne le change pas. Le repère permet de revenir à l'artefact de travail (`experience#d21`). |
 | st34 | Lien d'artefact dans un message | Un clic ouvre ou sélectionne l'onglet de l'artefact au centre, en rouvrant le panneau si nécessaire ; l'onglet n'est pas dupliqué (`experience#d19`) |
+| st35 | Tour ayant modifié des fichiers | Après le commit du back end, le résumé du changement donne accès au diff de ce commit dans sc-014 ; la sauvegarde dans la conversation est distincte de l'intégration au produit par « OK » (`adr-048`, `experience#d22`). |
 
 ## Éléments et identifiants de test
 
@@ -80,6 +81,8 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | Revenir à l'artefact de travail (proposé) | `conversation-work-context-link` |
 | Changer explicitement le contexte de travail (proposé) | `conversation-work-context-change` |
 | Lien d'artefact dans un message (proposé) | `conversation-artifact-link` |
+| Résumé d'un changement committé (proposé) | `conversation-change-summary` |
+| Lien vers le diff du commit (proposé) | `conversation-change-diff-link` |
 | Page Neurones citée dans une réponse | `conversation-neurones-source` |
 | Message de token Neurones manquant | `conversation-neurones-token-missing-message` |
 | Accès direct à la saisie du token Neurones | `conversation-neurones-token-link` |
@@ -106,6 +109,8 @@ Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne c
 Le changement explicite de contexte est retenu, mais le geste précis et son effet sur une proposition non confirmée restent à définir.
 La fermeture du panneau est un masquage ; les commandes « Interrompre » et « Abandonner » gardent leurs effets propres.
 La réouverture en bas à droite restaure ce panneau ; le bouton flottant et les indications de réponse disponible restent une proposition UX `[hypothèse]`.
+Un tour qui produit des modifications correspond au point de sauvegarde existant d'adr-048, éventuellement sur plusieurs fichiers ; aucune carte de commit n'est annoncée pour un simple échange sans modification ni avant la réussite du commit.
+Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvre sa lecture normale dans sc-004. Dans les deux cas, le contexte de travail reste stable.
 
 ## Décisions
 
@@ -119,3 +124,4 @@ La réouverture en bas à droite restaure ce panneau ; le bouton flottant et les
   - Posée par : UX Designer
   - Responsable : product owner d’agf-studio
   - Bloquante : non
+  - Réponse partielle : experience#d22

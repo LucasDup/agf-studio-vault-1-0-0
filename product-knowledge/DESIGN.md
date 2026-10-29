@@ -15,7 +15,7 @@ template_version: 3
 agf-studio est la plateforme où l'on travaille la méthode avec ses agents : il montre des artefacts, leurs liens et leur histoire, et les agents les écrivent dans une conversation, après une relecture et « OK » (`prd#d12`, `experience#d3`).
 Il hérite de quatre principes du design system `[document]` (même copie, section Principles) : chaque couleur a un seul rôle, les chiffres passent en premier, une seule chose est mise en valeur par vue, et la structure vient de filets et de panneaux, jamais d'ombres.
 Il doit donner une impression de calme : un fond blanc, des panneaux chauds, un texte taupe, et de la couleur seulement là où elle dit quelque chose.
-Il n'est ni un tableau de bord de santé de projet, ni un éditeur : aucune pastille ne juge un artefact, et aucun élément n'invite à éditer un artefact à la main ; la seule action qui écrit est « OK », le bouton principal de la relecture.
+Il n'est ni un tableau de bord de santé de projet, ni un éditeur : aucune pastille ne juge un artefact, et aucun élément n'invite à éditer un artefact à la main. Les changements de l'agent sont sauvegardés dans la conversation ; « OK » est l'action d'intégration au produit (`experience#d22`).
 Le design est celui du design system, sans son vocabulaire de feuille de route : les statuts de la méthode sont des états de cycle de vie, pas une santé (voir « Composants », cp1).
 Le design ne reprend plus les tokens du code hérité : le code n'est plus sa source.
 
@@ -40,7 +40,7 @@ Six principes s'y ajoutent `[hypothèse]` (`design#d8`, d'après l'audit de l'in
 - **Les chiffres d'abord, en `mono` :** les tuiles de l'aperçu ouvrent l'écran, puis les comptes par type, alignés, avec leurs pastilles (cp15) ; jamais un compte écrit comme une ligne de journal.
 - **Filets et panneaux, avec un rythme :** `space-lg` entre groupes, `space-xl` entre sections d'un écran, et le contenu dans `content-max-w` centré ; un écran qui court d'un bord à l'autre ou dont les sections se touchent est un défaut.
 - **Un composant par chose :** une seule pastille (cp1), une seule ligne d'artefact (cp3), un seul message d'état (cp8) pour tous les écrans ; une même chose écrite deux fois avec deux styles est un défaut.
-- **Se lit comme de la prose, jamais comme une source :** le diff et le corps d'un artefact se rendent ; on n'y voit ni `#`, ni barre oblique de code, ni syntaxe de git, et le passage changé est annoncé dans une phrase (cp6, cp14).
+- **Lecture rendue, relecture Git :** le corps d'un artefact se lit comme de la prose (cp9) ; sc-014 montre le diff Git des fichiers sources (cp35). Le diff historique cp6 reste soumis à req-025 tant que son alignement n'est pas décidé (`design#d15`).
 - **Chaque état est dessiné en place :** chargement (cp29), vide, introuvable, erreur et route inconnue disent une phrase et donnent une sortie (cp8) ; une page blanche n'est jamais un état.
 
 Les signatures qui rendent le produit reconnaissable (`design#q24`) et la liberté prise sur les composants du design system (`design#q25`) restent à trancher ; le mode sombre reste dans `design#q17`.
@@ -167,7 +167,7 @@ Le front n'emploie pas de bibliothèque de composants : il écrit les composants
 | cp23 | Étape du setup | Ligne comme cp3 : marque à gauche (anneau creux `line-strong` à faire, ✓ en `ink` faite, glyphes du design system), titre de l'étape en `body-strong`, explication en `small` (`ink-muted`) ; l'étape courante est la seule mise en valeur de la vue, sur fond `sun-tint` `[hypothèse]` | À faire ; courante ; faite ; passée |
 | cp24 | Progression de l'espace | Liste des types de la connaissance produit, chacun avec la marque de cp23, puis la barre de progression du design system (`.af-progress`, 8 px, fond `line`, `radius-full`) dont la longueur est « types faits sur total » et dont le compte s'écrit en `code` (« 5 types sur 10 ») ; barre en `photon` tant qu'elle n'est pas complète, en `ink` (`status-done`) une fois complète, avec ✓ et « Documentation complète » en `body-strong` `[document]` (même copie, sections StreamRow et Color) | En cours ; complète |
 | cp25 | Ligne de conversation | Ligne comme cp3 : sujet en `body-strong`, artefact de départ en `code`, participants en `small` (`ink-muted`), état écrit en mots en `label` (`ink-muted`), sans pastille de couleur, car les états d'une conversation ne sont pas des statuts du design system `[hypothèse]` | Normale ; survol et focus : fond `surface` ; abandonnée : date de fin de rétention en `small` |
-| cp26 | Relecture des changements | Pour chaque artefact touché, son titre en `h2`, son ID en `code` et son diff en ligne cp6 ; le bouton principal cp17 « OK » sous la liste ; un conflit ou un contrôle en échec s'affiche en message d'état cp8 au-dessus du bouton, avec l'illustration « oops » de cp20 | Prête ; conflit ; contrôle en échec ; fusionnée |
+| cp26 | Relecture des changements | Visualiseur de diff Git cp35 dans le panneau central, liste des fichiers touchés et portée explicite : commit sélectionné ou ensemble des changements à intégrer. Le bouton principal cp17 « OK » accompagne le cumul ; message d'état cp8 pour le résultat ou le blocage. Composition détaillée à préciser (`design#d15`). | Diff d'un commit ; diff cumulé ; conflit ; contrôle en échec ; intégré |
 | cp27 | Choix des repositories | Liste de lignes comme cp10, chacune précédée d'une case cp22, avec le rôle du repository en `small` (`ink-muted`) sous son nom | Non choisi ; choisi |
 | cp28 | Inviter un membre | Bouton `.af-btn` « Inviter un membre » dans l'en-tête de cp18 ; la liste des membres de l'espace qu'il ouvre n'est pas définie par le design system (`design#q15`) | Non défini |
 | cp29 | Squelette de chargement | Remplace le contenu attendu par des blocs `surface` de `radius-md`, aux dimensions de ce qui arrive : une tuile cp15 par tuile, une ligne cp3 par ligne, des lignes de `body` pour un texte ; sans ombre, sans dégradé ; le texte « Chargement… » reste présent pour le lecteur d'écran, dans un message annoncé poliment `[hypothèse]` (`design#d12`) | Un seul état, fixe ; aucun mouvement défini (`design#q23`) |
@@ -176,6 +176,7 @@ Le front n'emploie pas de bibliothèque de composants : il écrit les composants
 | cp32 | Onglets d'artefacts | Onglets dans le panneau central, chacun désignant un artefact ; aspect du titre et du contrôle de fermeture à définir (`design#d14`). | Sélectionné ; non sélectionné ; focus ; débordement à définir |
 | cp33 | Recherche d'artefacts | Champ accessible depuis la navigation ; résultats avec titre, type et statut, regroupés entre Product Knowledge et Product Delivery. Composition détaillée à définir (`experience#d19`). | Saisie ; résultats ; aucun résultat ; attente et échec à définir |
 | cp34 | Accès de réouverture du panneau de conversation | Accès en bas à droite lorsque le panneau de conversation est masqué ; proposition de bouton flottant `[hypothèse]`. Forme, libellé et notifications à définir (`experience#d21`). | Panneau de conversation masqué ; focus ; autres états à préciser |
+| cp35 | Diff Git de relecture | Diff des fichiers sources : noms de fichiers, lignes ajoutées et supprimées, marques Git. Le choix du visualiseur existant, du mode unifié ou côte à côte et des couleurs reste à préciser ; aucun nouveau système de propositions dans la prose rendue (`design#d15`). | Diff d'un commit ; diff cumulé ; indisponible ; aucun changement |
 
 **Familles de pastilles.** Les statuts de la méthode sont des états de cycle de vie, pas une santé de projet : le design system réserve ses couleurs `status-*` à la santé d'une feuille de route `[document]` (même copie, section Color).
 Seul `blocked` a le même sens que `status-blocked` (« a besoin d'une décision ») et prend `red` ; les autres statuts prennent des fonds neutres `[hypothèse]`.
@@ -215,7 +216,7 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
 | Des comptes alignés en `mono`, avec leurs pastilles (cp15) | Des comptes écrits comme les lignes d'un journal (`accepted : 35`) |
 | La case à cocher cp22, dans les tokens du design system | La case à cocher bleue du navigateur |
 | Un message d'état cp8 pour toute route, y compris une route inconnue | Une page blanche |
-| Le diff et le corps rendus, avec une phrase « Changements entre le… et le… » (cp6, cp14) | Du markdown, des barres de code ou la syntaxe de git à l'écran |
+| Le corps rendu pour lire ; un diff Git identifié pour relire les changements de l'agent (cp35) | Une proposition confondue avec le contenu intégré, ou un diff sans indication de sa portée |
 | Le texte de l'artefact en vue principale, avec ses liens et son histoire à côté (cp9, cp4) | Un tableau dense de lignes et de colonnes comme vue principale |
 | Un panneau `surface` avec un filet `hairline` `line` (cp4, cp18) | Une carte avec une ombre portée |
 | Un arbre à gauche avec les trois sections et des titres lisibles (cp31, `design#d14`) | Une barre latérale d'icônes sans libellé |
@@ -282,6 +283,11 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
   - Posée par : UX Designer
   - Responsable : UX Designer
   - Bloquante : non
+  - Réponse partielle : design#d15
+- **q27** · 2026-10-29 · open · Quel visualiseur Git existant réutiliser pour sc-014 et cp35, en mode unifié ou côte à côte, avec quels états accessibles et quel traitement visuel des ajouts et suppressions ? Préciser le retour à la lecture et la navigation entre fichiers sans inventer un format de proposition. L’extension éventuelle de ce rendu à sc-006 demande une réconciliation avec req-025.
+  - Posée par : UX Designer
+  - Responsable : UX Designer et Architect
+  - Bloquante : non
 
 ## Décisions
 
@@ -330,3 +336,7 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
   - Remplace : design#d13
   - Décidé par : product owner d’agf-studio
 _1 décision remplacée, voir l'historique._
+
+- **d15** · 2026-10-29 · [déclaré] La relecture des changements de l’agent (sc-014, cp26) présente un diff Git des fichiers sources ; le markdown, les ajouts et les suppressions y sont visibles. La règle de prose rendue reste celle de la lecture normale des artefacts (sc-004). Les règles antérieures interdisant toute syntaxe Git dans la relecture ne s’appliquent plus à sc-014 ; le comportement de l’historique sc-006 reste à réconcilier avec req-025 avant de le modifier. Le diff de relecture s’appuie sur les commits existants, sans format de proposition propre au produit.
+  - Raison : Préférence explicite du product owner le 2026-10-29 : conserver le côté git diff et committer après chaque change. Cette précision porte sur la relecture étudiée dans cette séance, sans changer les tokens de marque ni choisir une bibliothèque de diff.
+  - Décidé par : product owner d’agf-studio

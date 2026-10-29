@@ -3,7 +3,7 @@ id: sc-014
 type: screen
 title: "Relecture des changements"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-013, jrn-014]
 prototype: null
 ---
@@ -13,10 +13,12 @@ prototype: null
 ## Rôle
 
 Relire très simplement les changements proposés, puis cliquer sur « OK » (`cap-super-agent#d4`) ; connexion allumée, « OK » relit la branche principale distante, fusionne et pousse le vault avec le jeton du vault, et la fusion n'est dite faite qu'après le push (`req-059#ac3`, `adr-065`)
+La cible montre un diff Git des fichiers sources au centre : le diff d'un commit pour comprendre un changement, ou le cumul à relire avant « OK » (`experience#d22`).
 
 ## Accès depuis
 
-La conversation (sc-010), quand l'agent propose des changements
+Le lien du résumé d'un changement dans sc-010 ouvre son commit ; l'action de relecture de la conversation ouvre le cumul avant « OK » (`experience#d22`).
+Ces accès rouvrent le panneau central s'il est masqué, en gardant la conversation disponible à droite.
 
 ## États
 
@@ -33,6 +35,9 @@ La conversation (sc-010), quand l'agent propose des changements
 | st9 | Conflit résolu par l'agent | Après « OK », quand l'agent a résolu un conflit, rien n'est encore fusionné : la relecture montre de nouveau le contenu résolu, et un nouveau « OK » sur ce contenu fusionne (`req-050#ac4`, `ftr-002#d10`) |
 | st10 | Page Neurones liée entre-temps | Au « OK » d'un lien vers une page qu'un autre membre vient de lier, « OK » est refusé par un message d'état qui dit que la page est déjà liée ; la configuration ne la déclare qu'une fois (`req-060#ac9`) |
 | st11 | Import d'une page que d'autres membres ne peuvent pas lire | La description du changement proposé dit que le contenu importé sera lisible dans le vault par des membres qui ne peuvent pas lire la page dans Neurones (`req-063#ac11`) |
+| st12 | Diff d'un commit | Le commit sélectionné est identifié ; ses fichiers sources sont comparés à son parent. Cette vue permet de comprendre un changement ; elle donne accès à la relecture du cumul, qui seule porte « OK » (`experience#d22`). |
+| st13 | Diff cumulé à intégrer | Tous les fichiers concernés par l'intégration sont listés et accessibles ; la portée globale de « OK » est explicite, quel que soit le fichier consulté (`req-049`, `experience#d22`). |
+| st14 | Correction ajoutée | La correction de l'agent produit un nouveau commit ; son résumé mène à ce nouveau diff et le cumul tient compte de la correction. Un lien vers un ancien commit reste une consultation de ce commit, pas une validation des seuls changements de ce commit (`experience#d22`). |
 
 ## Éléments et identifiants de test
 
@@ -50,3 +55,23 @@ La conversation (sc-010), quand l'agent propose des changements
 | Message de branche distante illisible | `change-review-remote-error-message` |
 | Message d'accès retiré à l'espace | `change-review-access-denied-message` |
 | Description du changement proposé | `change-review-description` |
+| Portée du diff affiché (proposé) | `change-review-scope` |
+| Commit consulté (proposé) | `change-review-commit` |
+| Ouvrir le diff cumulé (proposé) | `change-review-cumulative-button` |
+| Fichier du diff sélectionné (proposé) | `change-review-file` |
+
+## Interactions
+
+La relecture se fonde sur les commits et les différences Git existants, sans modèle de proposition propre au produit (`experience#d22`).
+Une correction se demande à l'agent ; elle est sauvegardée dans un nouveau commit à la fin du tour qui modifie les fichiers (`adr-048`).
+Le commit sauvegarde le travail de la conversation ; « OK » conserve l'intégration globale de req-049, jamais l'intégration du seul fichier affiché.
+La base du diff cumulé, son actualisation si la branche principale ou la conversation évolue pendant la relecture, et la garantie que « OK » porte sur le contenu relu doivent être précisés avant réalisation.
+Le rendu des fichiers non textuels, du frontmatter, des suppressions et des renommages doit également être précisé ; la liste de relecture ne doit pas omettre un fichier concerné par l'intégration.
+Le comportement du profil connexion éteinte suit adr-070 ; les états existants sur le push décrivent les cas où celui-ci est requis.
+
+## Questions ouvertes
+
+- **q1** · 2026-10-29 · open · Quelle base et quelles révisions exactes définissent le diff cumulé avant OK, et comment garantir que l’intégration porte sur le contenu relu si la branche principale ou la conversation change pendant la relecture ? Préciser les cas sans changement, d’échec de lecture du diff, de création, suppression, renommage, frontmatter et fichiers non textuels ; ne pas masquer de changement qui sera intégré.
+  - Posée par : UX Designer
+  - Responsable : Architect et Business Analyst
+  - Bloquante : non
