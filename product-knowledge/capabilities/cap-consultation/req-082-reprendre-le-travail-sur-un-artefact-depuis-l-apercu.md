@@ -10,7 +10,7 @@ slice: reprise
 opportunities: []
 features: [ftr-013]
 replaces: null
-adrs: [adr-074, adr-075]
+adrs: [adr-074, adr-075, adr-076]
 ---
 
 # req-082 · Reprendre le travail sur un artefact depuis l'aperçu du produit

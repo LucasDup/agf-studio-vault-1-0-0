@@ -1,18 +1,56 @@
 x-agf-change:
   title: Ajouts de reprise du travail — ftr-013
-  version: 0.1.0
+  version: 0.2.0
+  questionEligibility:
+    methodVersion: 0.11.0
+    source: agf_method/entries.py#QUESTION_TYPES
+    questionTypes: [architecture, bug, capability, design, experience, feature, journey, kpi, opportunity, prd, screen, spike, story]
+    decisionOnlyTypes: [requirement, product-glossary]
+    noEntryTypes: [adr, source]
+    maxTotalKeysBeforeFiltering: 500
+    unknownTypeOrRegistryMismatch: unavailable
+  adoption:
+    baseline: agf-studio-back@00ede80df4bfbcf921799826307c723942670a78
+    sharedValidator: ArtifactKey
+    existingOperations: [getArtifact, getArtifactLinks, getArtifactGraph, getArtifactHistory, getArtifactDiff]
+    obligation: Aligner les paramètres de clé de ces opérations et le validateur partagé sur ResumeArtifactKey ; ne pas conserver la branche générale de trois lettres.
+    historicalAliases: []
+    invalidForm: 400 avant processus
+    knownFormAbsentArtifact: 404
   description: |
     Changement partiel compatible à superposer au contrat courant (adr-058).
     Aucun en-tête openapi/info : ci/contract doit fusionner les ajouts, pas remplacer la base.
     Les comptes de getVaultOverview ne changent pas.
     Source : entries list, links artefacts et links resolve de la méthode installée.
-    Budget d'agrégation total : 10 secondes, file d'attente comprise ; au plus 500 clés,
-    4 lectures simultanées et toujours le pool global existant comme plafond.
-    Une agrégation active au plus par vault ; les demandes simultanées partagent son résultat.
+    Méthode épinglée : agf-method 0.11.0, agf_method/entries.py QUESTION_TYPES (13 types).
+    Question-bearing : architecture, bug, capability, design, experience, feature, journey,
+    kpi, opportunity, prd, screen, spike, story.
+    Non-question : requirement et product-glossary (décisions seulement), adr et source (aucune entrée).
+    Énumérer tous les artefacts avec leur type ; refuser au-delà de 500 clés TOTALES avant filtrage.
+    Vérifier version et égalité du registre installé avec cette matrice au chargement et à son changement.
+    Une divergence, un type inconnu/personnalisé ou une définition manquante donne 503, jamais une omission.
+    Lire uniquement les clés des 13 types à questions. Ne jamais ignorer un échec de lecture éligible.
+    AgfMethodProcessLimiter est À INTRODUIRE par sty-076, singleton du processus serveur pour tous les vaults.
+    Il couvre chaque lancement CLI de la méthode, existant ou nouveau, y compris liens entrants et repositories.
+    Les executors existants restent distincts ; les lectures fichiers/JGit sans CLI ne prennent pas de place.
+    Plafond partagé : 4 processus actifs, file FIFO de 16 lancements ; file pleine donne indisponible.
+    Une agrégation soumet au plus 4 lectures non terminées à la fois, sans pool qui contourne ce plafond.
+    Coordination hors des workers feuilles : jamais de worker/permit CLI détenu en attendant ses enfants.
+    Admission hors du pool : au plus 8 agrégations distinctes, une par vault, sans file supplémentaire.
+    Au plus 16 clients, initial compris, partagent une agrégation et son échéance initiale ; excès donne 503.
+    Budget absolu monotone de 10 secondes depuis l'arrivée HTTP, admission et nettoyage compris.
+    Les clients rejoignant une agrégation ne réinitialisent pas l'échéance. Aucun sous-appel ne la prolonge.
+    À 9,5 secondes au plus, ou dès erreur/annulation, retirer les demandes en file et terminer les enfants.
+    Réserver les 0,5 seconde restantes à leur terminaison forcée et récolte ; libérer après récolte seulement.
+    Une récolte OS retardée garde sa place en quarantaine jusqu'à confirmation, sans autoriser un dépassement.
+    Le dernier client parti annule l'agrégation ; le départ d'un seul ne pénalise pas les autres clients.
     Pas de cache entre agrégations ; observedAt date la fin de la lecture, sans garantie de snapshot atomique.
     Au clic, résolution fraîche obligatoire. Une incohérence détectée est une erreur, jamais un état inventé.
     Au-delà des limites, 503 avec Retry-After, aucun tableau partiel.
-    Coût maximal : une liste puis 500 lectures d'entrées ; aucune lecture par clé côté navigateur.
+    Coût : une liste typée puis N lectures éligibles, N <= total <= 500 ; aucune lecture par clé côté navigateur.
+    Au clic : recherche typée d'existence, puis deux lectures seulement si le type porte des questions.
+    Les dix secondes sont une borne d'échec honnête, pas un SLA de succès ; mesurer le parcours complet.
+    Exception locale proposée adr-076 : identifiants fonctionnels et lecture synchrone, revue avant partage ou 2026-11-15.
     Chaque processus est interrompu à l'expiration du budget restant ; aucun travail orphelin.
     Les clés sont validées selon ids patterns avant lecture, et leur existence vérifiée séparément.
     Les champs de texte sont du texte documentaire non fiable : rendu échappé, aucun HTML actif.
@@ -66,7 +104,8 @@ paths:
               schema: {$ref: '#/components/schemas/Problem'}
         '503':
           description: |
-            resumption-unavailable : délai, pool saturé, lecture échouée ou structure incohérente.
+            resumption-unavailable : délai, admission/file saturée, lecture éligible échouée,
+            registre/version incompatible, type inconnu ou structure incohérente.
             resumption-limit-exceeded : plus de 500 clés. Aucun résultat partiel.
           headers:
             Retry-After:
@@ -75,13 +114,18 @@ paths:
           content:
             application/problem+json:
               schema: {$ref: '#/components/schemas/Problem'}
-  /api/v1/vaults/{vault}/artifacts/{key}/questions/{questionId}:
+  /api/v1/vaults/{vault}/questions/{questionId}:
     get:
       operationId: getArtifactQuestion
       summary: Résoudre une question dans son état actuel, courant ou historique
       description: |
         req-082#ac4 « Question résolue depuis l'affichage de l'invitation ».
-        Lire entries list et links resolve, budget total 10 secondes, pool global borné.
+        Lire entries list et links resolve uniquement pour un type éligible, dans AgfMethodProcessLimiter.
+        Budget total 10 secondes depuis l'arrivée HTTP, vérification d'existence et nettoyage compris.
+        Une clé valide existante de type connu sans questions donne 404 question-not-found,
+        sans appeler entries list ou links resolve. Une clé valide absente donne artifact-not-found.
+        Un type inconnu ou un registre incompatible donne 503 question-unavailable.
+        artifactKey identifie l'artefact ; questionId est local à celui-ci et ne se résout jamais seul.
         Identifier l'entrée canonique par la localisation retournée par links resolve,
         non la première copie historique ; aucune révision corrigée ne remplace l'entrée actuelle.
         L'artefact courant s'ouvre via getArtifact ; l'encart structuré suffit si la question est archivée.
@@ -93,8 +137,8 @@ paths:
           required: true
           schema: {type: string}
           description: Nom validé contre la configuration.
-        - name: key
-          in: path
+        - name: artifactKey
+          in: query
           required: true
           schema: {$ref: '#/components/schemas/ResumeArtifactKey'}
         - name: questionId
@@ -117,7 +161,7 @@ paths:
             application/problem+json:
               schema: {$ref: '#/components/schemas/Problem'}
         '404':
-          description: vault-not-found, artifact-not-found ou question-not-found ; distinguer par code.
+          description: vault-not-found, artifact-not-found ou question-not-found (dont artefact connu sans questions) ; distinguer par code.
           content:
             application/problem+json:
               schema: {$ref: '#/components/schemas/Problem'}
@@ -197,4 +241,3 @@ components:
         reference:
           type: string
           description: Référence de log.
-
