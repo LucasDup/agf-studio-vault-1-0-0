@@ -2,7 +2,7 @@
 id: sty-076
 type: story
 title: Lire les invitations et ouvrir leur question dans son état actuel
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-082]
 depends_on: [sty-075]

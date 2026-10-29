@@ -2,7 +2,7 @@
 id: sty-074
 type: story
 title: Retrouver un artefact par son titre ou sa clé
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-077, req-086]
 depends_on: [sty-073]
