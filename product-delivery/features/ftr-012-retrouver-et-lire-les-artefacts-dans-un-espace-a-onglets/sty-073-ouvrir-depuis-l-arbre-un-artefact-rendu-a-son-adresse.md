@@ -2,7 +2,7 @@
 id: sty-073
 type: story
 title: Ouvrir depuis l'arbre un artefact rendu à son adresse
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-076, req-086]
 depends_on: []

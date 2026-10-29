@@ -2,7 +2,7 @@
 id: ftr-012
 type: feature
 title: Retrouver et lire les artefacts dans un espace à onglets
-status: ready
+status: in-progress
 template_version: 7
 slice: navigation
 kpis: []
