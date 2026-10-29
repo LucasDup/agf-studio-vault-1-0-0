@@ -53,3 +53,8 @@ Alors le panneau central indique l'artefact introuvable
 
 - Le format de référence produit par l'agent et sa résolution sont à préciser par l'architecture ; une simple occurrence textuelle n'est pas nécessairement une référence.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Trois critères observables distinguent artefact, question réelle et référence devenue introuvable ; le format et la source sont portés par adr-077 et sty-079, sans transformer toute mention en lien. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer

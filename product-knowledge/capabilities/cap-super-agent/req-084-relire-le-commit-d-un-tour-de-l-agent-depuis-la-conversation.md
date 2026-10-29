@@ -47,3 +47,8 @@ Et ne le présente pas comme le cumul des deux tours
 
 - La production des commits reste celle d'adr-048 ; aucun nouveau moteur de commit. Référence du commit indisponible et lecture du diff en échec : sc-014#q1.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Deux critères distinguent parent–commit d'un tour et choix d'un commit antérieur ; aucune extension au diff historique sc-006. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer

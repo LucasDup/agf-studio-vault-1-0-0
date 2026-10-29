@@ -65,3 +65,8 @@ Et aucune configuration n'est éditée depuis ces explications
 
 - Hiérarchie, détail des interactions pédagogiques et accès aux réglages à préciser ; aucun éditeur de configuration n'est prescrit par ce requirement.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Quatre critères portent sur les définitions installées, l'aide et l'indisponibilité honnête ; catalogue, resolve et ids réellement exécutés. Aucune configuration éditable ni source générique substituée. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer

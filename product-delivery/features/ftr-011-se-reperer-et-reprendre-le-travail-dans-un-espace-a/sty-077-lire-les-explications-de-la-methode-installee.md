@@ -39,3 +39,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 
 - sc-017
 - ftr-011 — contrat method-help.yaml
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : bon pour la revue de spécification de mission 30. Structure correcte, tranche cohérente, critères cités ou vérifications propres décidables, références résolues et hypothèses couvertes par les choix explicites. La checklist documentaire passe ; statut draft conservé tant que la feature n'est pas acceptée.
+  - Raison : [document] Cinq critères et vérifications ; explications Méthode et indisponibilité, sources installées vérifiées. Dépend de sty-073 ; aucune exécution de l'aide HTTP revendiquée. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
+  - Décidé par : reviewer

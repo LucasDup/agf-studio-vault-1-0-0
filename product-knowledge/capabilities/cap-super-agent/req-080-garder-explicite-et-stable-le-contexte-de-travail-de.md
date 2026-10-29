@@ -65,3 +65,8 @@ Et le brouillon est isolé par conversation et contexte, jamais envoyé automati
 
 - Le contexte initial sans artefact est « Espace entier » ; « Travailler sur cet artefact » désigne un artefact unique. Le contexte multi-artefacts reste hors périmètre. Le masquage n'est pas un changement de contexte.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Quatre critères couvrent consultation indépendante, changement explicite, confirmation/annulation et cumul conservé ; CAS et concurrence sont précisés par adr-077 et sty-078#c1. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer

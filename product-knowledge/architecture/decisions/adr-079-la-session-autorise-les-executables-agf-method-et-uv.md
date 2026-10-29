@@ -2,7 +2,7 @@
 id: adr-079
 type: adr
 title: "La session autorise les exécutables agf-method et uv épinglés sans autorisation globale"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: adr-063

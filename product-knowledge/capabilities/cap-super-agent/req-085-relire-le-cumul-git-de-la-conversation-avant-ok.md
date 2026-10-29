@@ -56,3 +56,8 @@ Et le premier diff ne remplace pas ce cumul
 
 - Complète req-049 et req-050 sans changer leur portée de fusion. Révisions comparées, changements survenus après la relecture, fichiers supprimés, renommés ou binaires et échecs de lecture : sc-014#q1.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Trois critères conservent le cumul entier et ses corrections ; adr-078 fixe fraîcheur et nouveau OK, adr-080 distingue source et rendu. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer

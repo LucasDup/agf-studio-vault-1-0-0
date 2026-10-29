@@ -52,3 +52,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - sc-017
 - adr-077
 - ftr-011
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : faible pour la porte ready de mission 30. Structure et traçabilité correctes ; checklist de taille non satisfaite : les 14 critères cités de req-078 et req-079, plus c1, font 15 critères, au-delà des 3 à 8 prévus. La couverture complète ne suffit pas à confirmer une seule tranche de travail. Aucun critère n'est retiré et la story reste draft.
+  - Raison : [document] Revue indépendante avant promotion. Le propriétaire du découpage doit résoudre le dimensionnement en préservant tous les critères et la preuve de composition des quatre accès et panneaux, puis faire recontrôler la porte. L'acceptation PM de ftr-011 reste également absente ; aucun statut ni contenu auteur n'est corrigé pour fabriquer un résultat positif.
+  - Décidé par : reviewer

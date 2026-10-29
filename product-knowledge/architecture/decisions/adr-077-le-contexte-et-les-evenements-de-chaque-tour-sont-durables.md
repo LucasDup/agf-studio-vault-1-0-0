@@ -2,7 +2,7 @@
 id: adr-077
 type: adr
 title: "Le contexte et les événements de chaque tour sont durables et versionnés"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: null

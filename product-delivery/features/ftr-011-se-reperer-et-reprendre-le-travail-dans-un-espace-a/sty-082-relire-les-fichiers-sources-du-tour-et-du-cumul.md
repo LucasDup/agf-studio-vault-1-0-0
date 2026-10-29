@@ -50,3 +50,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - adr-080
 - adr-078
 - ftr-011 — conversation-review.yaml
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : bon pour la revue de spécification de mission 30. Structure correcte, tranche cohérente, critères cités ou vérifications propres décidables, références résolues et hypothèses couvertes par les choix explicites. La checklist documentaire passe ; statut draft conservé tant que la feature n'est pas acceptée.
+  - Raison : [document] Sept critères et vérifications ; source de tour/cumul, binaires, renommages, accessibilité et contenu hostile selon adr-080. Dépend de sty-081 ; les essais du paquet ne prouvent pas le rendu Angular du produit. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
+  - Décidé par : reviewer

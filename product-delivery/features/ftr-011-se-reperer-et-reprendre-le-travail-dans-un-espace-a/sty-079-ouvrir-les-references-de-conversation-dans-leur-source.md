@@ -48,3 +48,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - sc-017
 - adr-077
 - ftr-011 — conversations.yaml
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : bon pour la revue de spécification de mission 30. Structure correcte, tranche cohérente, critères cités ou vérifications propres décidables, références résolues et hypothèses couvertes par les choix explicites. La checklist documentaire passe ; statut draft conservé tant que la feature n'est pas acceptée.
+  - Raison : [document] Cinq critères et vérifications ; référence canonique, qN réel et source worktree. La règle 413 est explicite mais sa déclaration HTTP reste F1 ; confirmation de conversations et acceptation PM restent en attente. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
+  - Décidé par : reviewer

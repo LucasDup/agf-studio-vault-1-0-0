@@ -2,7 +2,7 @@
 id: adr-063
 type: adr
 title: "Une session d'agent ne demande jamais d'approuver un outil : le gestionnaire de permissions approuve la lecture, l'écriture et les commandes uv, refuse le reste avec une raison lisible, et l'isolation du conteneur reste le filet"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-059

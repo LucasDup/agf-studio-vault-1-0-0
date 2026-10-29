@@ -2,7 +2,7 @@
 id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
-status: draft
+status: validated
 template_version: 7
 slice: collaboration
 kpis: []
@@ -108,5 +108,35 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 - **d13** · 2026-10-29 · Autocontrôle auteur de mission 24 : 30 critères sur 30 cités, aucune lacune retournée par uncovered pour ftr-011 et ftr-012, quatre contrats à références locales résolues et champs historiques conservés. Les règles de contexte, reprise, source Git et navigation ont été confrontées aux sources citées. Les avertissements de vocabulaire technique et de taille restent visibles dans le rapport ; aucune revue indépendante ni acceptation PM n’est enregistrée ici. Le check-only validated est refusé par les quatre ADR proposées non relues, comme attendu.
   - Raison : Checkpoint documentaire vérifiable pour relecture indépendante ; ne pas confondre contrôle auteur et passage de gate.
   - Décidé par : product manager et architecte, autocontrôle auteur
+- **d14** · 2026-10-29 · Revue indépendante edge-case-hunter de mission 30 : verdict global passable. Structure et résultat corrects, critères et composition solides ; aucun critère supprimé, trente critères couverts par six stories. Les branches contexte/brouillon, concurrence/reprise, références historiques et source worktree, finalisation, cumul et publication sont traitées. Un constat moyen F1 subsiste dans conversations.yaml : la règle de getConversationArtifact annonce 413 artifact-limit au-delà de 2 Mio, mais sa table responses ne déclare pas 413. La confirmation de cette interface et l'acceptation PM pour le build restent différées ; corriger seulement cette réponse et recontrôler le contrat.
+  - Raison : [document] Relecture distincte de l'auteur arrêté à 9bd24c0, règles et critères effectivement lus ; contrôles de références et compatibilité sur 00ede80. La checklist de la feature et les sept checklists des requirements sont satisfaites pour la validation de spécification. F1 concerne la confirmation d'interface exigée avant ready, pas une nouvelle décision d'architecture. Aucune acceptation fonctionnelle, aucun faux transport AgentStub, aucun résultat fournisseur ni preuve de navigation/homepage déduit.
+  - Décidé par : reviewer
+- **d15** · 2026-10-29 · Revue d'architecture indépendante de mission 30 : adr-077 à adr-080 acceptées après checklist, vérification des interfaces réelles et lentille adversaire ; adr-063 remplacée mécaniquement par adr-079. method-help, conversation-stream et conversation-review sont cohérents ; conversations conserve le constat F1 de réponse 413 à déclarer avant confirmation complète de cette interface.
+  - Raison : [document] Les quatre contrats ont 52 références locales résolues, des schémas partagés identiques et Problem inchangé ; sept opérations historiques et leurs champs obligatoires sont préservés. SDK, méthode installée et paquet diff2html vérifiés. sty-020 reste bloquée et son ancien critère adr-063 doit être réconcilié avant reprise ; ses données historiques ne sont pas modifiées ici.
+  - Décidé par : architecte
+- **d16** · 2026-10-29 · The feature checklist passes.
+  - Raison : [document] Porte de validation vérifiée indépendamment en mission 30, détails dans ftr-011#d14 et ftr-011#d15 et les décisions de revue des sept requirements. Le constat F1 maintient la confirmation de conversations et l'acceptation PM de build en attente ; cette porte ne les remplace pas.
+  - Décidé par : reviewer
+- **d17** · 2026-10-29 · Every requirement that names this feature in its `features` passes the requirement checklist.
+  - Raison : [document] Porte de validation vérifiée indépendamment en mission 30, détails dans ftr-011#d14 et ftr-011#d15 et les décisions de revue des sept requirements. Le constat F1 maintient la confirmation de conversations et l'acceptation PM de build en attente ; cette porte ne les remplace pas.
+  - Décidé par : reviewer
+- **d18** · 2026-10-29 · The `edge-case-hunter` lens of `agf-review` has run on the feature and its requirements and its verdict is recorded in the decisions.
+  - Raison : [document] Porte de validation vérifiée indépendamment en mission 30, détails dans ftr-011#d14 et ftr-011#d15 et les décisions de revue des sept requirements. Le constat F1 maintient la confirmation de conversations et l'acceptation PM de build en attente ; cette porte ne les remplace pas.
+  - Décidé par : reviewer
+- **d19** · 2026-10-29 · The architect has also reviewed the feature, because it touches the architecture (it changes an interface, or it or a requirement naming it cites an adr).
+  - Raison : [document] Porte de validation vérifiée indépendamment en mission 30, détails dans ftr-011#d14 et ftr-011#d15 et les décisions de revue des sept requirements. Le constat F1 maintient la confirmation de conversations et l'acceptation PM de build en attente ; cette porte ne les remplace pas.
+  - Décidé par : reviewer
+- **d20** · 2026-10-29 · Passage au statut validated confirmé : La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. ; L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change une interface, ou elle ou un requirement qui la nomme cite un adr).
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d21** · 2026-10-29 · The breakdown workflow has cut the feature's stories.
+  - Raison : [document] Mission 30 : six stories relues, 30 critères uniques couverts ; le contrôle ready confirme la couverture sans lacune. req-083 : sty-077 ; req-080 : sty-078 ; req-081 : sty-079 ; req-078 et req-079 entiers : sty-080 ; req-085 : sty-081 et sty-082 ; req-084 : sty-082. La composition avec ftr-012 et ftr-013 demeure requise. Cette porte ne confirme ni les interfaces ni le verdict PM.
+  - Décidé par : reviewer
+- **d22** · 2026-10-29 · Mission 30, porte PM déléguée laissée en attente : aucune acceptation de build n'est prononcée tant que F1 n'est pas corrigé et que les confirmations d'interface requises ne sont pas enregistrées. ftr-011 reste validated ; sty-077 à sty-082 restent draft. Aucun acceptance_tests n'est attribué au dry-run des 283 scénarios.
+  - Raison : [document] Le contrôle ready retourne feature-not-accepted et la confirmation des évolutions d'interface reste ouverte. La correction minimale est la déclaration de 413 artifact-limit, au format Problem existant, pour getConversationArtifact ; un recontrôle ciblé suffit ensuite avant les confirmations Developer/UX/PM/Architect et le verdict PM distinct. La revue documentaire ne clôt ni les dépendances de réalisation, ni l'essai fournisseur, ni la navigation ou la reprise.
+  - Décidé par : product
+- **d23** · 2026-10-29 · Complément des portes de mission 30 : la checklist de sty-080 ne peut pas être confirmée en l'état. Elle contient 14 critères cités et c1, soit 15, alors que la checklist story installée en demande 3 à 8 et une tranche réalisable en une session. Les 30 critères restent couverts ; cette couverture ne prouve pas le bon dimensionnement. La promotion de l'ensemble des stories attend la résolution de cette porte par le propriétaire du découpage, sans supprimer de critère ni perdre la composition des quatre accès et panneaux.
+  - Raison : [document] Constat F3 de méthode, distinct du défaut d'interface F1 : contrôle réel de la checklist avant ready, pas nouveau besoin produit. Par ailleurs le complément navigation maintient les cinq living, leur casse, la largeur du corps et les liens/graphe, mais l'empilement sur largeur étroite demandé n'est pas réconcilié avec experience, Support, qui affirme encore aucune adaptation sous 1280 px : clarification ciblée par le propriétaire UX avant clôture de ftr-012 (F2), sans réouverture du contrat homepage.
+  - Décidé par : reviewer
 
 ## Questions ouvertes

@@ -57,3 +57,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - adr-049
 - adr-078
 - ftr-011 — conversation-review.yaml
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : bon pour la revue de spécification de mission 30. Structure correcte, tranche cohérente, critères cités ou vérifications propres décidables, références résolues et hypothèses couvertes par les choix explicites. La checklist documentaire passe ; statut draft conservé tant que la feature n'est pas acceptée.
+  - Raison : [document] Six critères et vérifications ; cumul, crash et file de fusion selon adr-078. Publication ambiguë et rollback sûr sont explicités ; aucun test Git/runtime déduit. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
+  - Décidé par : reviewer

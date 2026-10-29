@@ -58,3 +58,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - adr-079
 - ftr-011 — conversations.yaml et conversation-stream.yaml
 - agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/SendMessageService.java — prototype à compléter
+
+## Décisions
+
+- **d1** · 2026-10-29 · Verdict global : bon pour la revue de spécification de mission 30. Structure correcte, tranche cohérente, critères cités ou vérifications propres décidables, références résolues et hypothèses couvertes par les choix explicites. La checklist documentaire passe ; statut draft conservé tant que la feature n'est pas acceptée.
+  - Raison : [document] Sept critères et vérifications ; contexte/brouillon et reprise durable, moteur existant à compléter selon adr-077/079. Les interfaces SDK nécessaires sont vérifiées ; les tests réels restent à produire. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
+  - Décidé par : reviewer

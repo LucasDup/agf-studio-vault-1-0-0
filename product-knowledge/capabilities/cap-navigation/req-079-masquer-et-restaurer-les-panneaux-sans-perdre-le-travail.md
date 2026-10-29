@@ -111,3 +111,8 @@ Et l'ouverture d'un résultat sélectionne sa lecture sans changer le contexte d
 
 - Conservation limitée au masquage dans l'espace ouvert ; rechargement et reconnexion restent exclus. La restauration de lecture suit req-087 et le brouillon suit req-080.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Neuf critères couvrent restauration, position, brouillon, agent continuant, largeur, suppression, priorité d'ancre, double masquage et accès recherche ; conservation bornée au masquage, sans promesse de restauration du brouillon après rechargement. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer

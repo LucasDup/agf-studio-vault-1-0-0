@@ -74,3 +74,8 @@ Alors un seul onglet du PRD est ouvert
 
 - La lecture du titre, du type et du corps reste couverte par req-016, req-017 et req-018. Fermeture, ancre absente, adresses et débordement suivent req-086 ; les quatre accès et les liens de conversation restent à vérifier dans ftr-011.
 
+## Décisions
+
+- **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
+  - Raison : [document] Ouverture depuis quatre accès, onglet canonique, cible qN, introuvable et document vivant : cinq critères observables ; source worktree et retour à main précisés par adr-077, sans changement implicite de contexte. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Décidé par : reviewer
