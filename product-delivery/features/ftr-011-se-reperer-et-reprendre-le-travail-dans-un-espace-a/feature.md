@@ -2,7 +2,7 @@
 id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
-status: validated
+status: ready
 template_version: 7
 slice: collaboration
 kpis: []
@@ -48,7 +48,7 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 
 ## Évolutions d'interface
 
-Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 sont acceptées après la revue indépendante de mission 30. La confirmation de conversations et l'acceptation PM de build restent en attente des corrections et portes consignées ci-dessous.
+Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 sont acceptées après la revue indépendante de mission 30. Les corrections et confirmations d'interface sont vérifiées en mission 40 ; l'acceptation PM pour le build est enregistrée ci-dessous, sans acceptation de livraison.
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
@@ -147,5 +147,39 @@ Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes d
 - **d26** · 2026-10-29 · F2 de revue 30 est corrigé dans EXPERIENCE Support, DESIGN cp4/cp9 et les écrans : composition lecture/navigation compacte explicite, contexte de liens à gauche, footer courant et espacements 24/16 selon les tokens existants. design#q16 a une réponse propriétaire. Le modèle futur d’historique reste une proposition non bloquante dans sc-006, sans changement de req-024 à req-026.
   - Raison : Réconciliation UX bornée de mission 36 ; les verdicts indépendants de mission 30 restent inchangés. Cette correction auteur appelle un recontrôle, pas une acceptation PM automatique.
   - Décidé par : UX designer, correction auteur de mission 36
+- **d27** · 2026-10-29 · Recontrôle indépendant de mission 40 : F1, F2 et F3 de revue 30 corrigés, verdict global bon. F1 : retirer la seule nouvelle réponse 413 de getConversationArtifact rend le contrat identique au précédent. F2 : Support, DESIGN et écrans concordent sur le contexte à gauche, la navigation compacte à 700 px et les espacements réels 24/16 à 800 px ; sc-006#q1 reste une proposition non adoptée. F3 : sty-080 garde huit contrôles et la composition finale, sty-083 porte les sept contrôles de panneaux ; les trente critères restent couverts et les dépendances sont sans cycle. La réconciliation c7/c8 de sty-020 est conforme à adr-079, sans lever q2 ni changer sa Trace ou son statut blocked.
+  - Raison : [document] Revue indépendante du delta exact eac57b9..246a709 après arrêt auteur ; 53 références locales résolues, schémas partagés inchangés, contrôle méthode 0 erreur, lints architecture/ADR sans constat. Les preuves acceptées de mission 30 restent en vigueur ; aucune correction de conception par le reviewer. Les suites UI de frontend42, la préférence de chronologie et le blocage transport de backend39 restent séparés et ne sont pas déclarés terminés.
+  - Décidé par : reviewer
+- **d28** · 2026-10-29 · Mission 40 — confirmation Developer des évolutions compatibles de vault-overview (ftr-013:vault-overview.yaml, sty-080), method-help (method-help.yaml, sty-077), conversations (conversations.yaml, sty-078/079/080/083), conversation-stream (conversation-stream.yaml, sty-078/083) et conversation-review (conversation-review.yaml, sty-081/082).
+  - Raison : [document] Les contrats sont implémentables à partir des décisions déjà vérifiées en mission 30 : ajout compatible du seul 413, 53 références résolues, frontières SDK réelles et méthode installée conservées. La source figée 00ede80 reste la référence de compatibilité ; aucun handler ni test fournisseur n'est prétendu exécuté. Le découpage identifie les producteurs/consommateurs ; sty-083 consomme conversations et conversation-stream sans nouveau comportement backend. Examen de ce rôle exécuté séquentiellement par le reviewer indépendant, sous délégation explicite ; aucune approbation externe inventée.
+  - Décidé par : Developer
+- **d29** · 2026-10-29 · Mission 40 — confirmation UX designer des évolutions compatibles de vault-overview (ftr-013:vault-overview.yaml, sty-080), method-help (method-help.yaml, sty-077), conversations (conversations.yaml, sty-078/079/080/083), conversation-stream (conversation-stream.yaml, sty-078/083) et conversation-review (conversation-review.yaml, sty-081/082).
+  - Raison : [document] Les cinq interfaces couvrent invitation avant interaction, contexte explicite, références ciblées, continuité de panneau, explications installées et relecture du cumul distincte d'un commit. Les erreurs et indisponibilités restent visibles. F2 est réconcilié ; la chronologie unifiée reste non adoptée. Le retour utilisateur ultérieur sur les commandes d'onglets relève de frontend42 et de sa réconciliation UX, sans modifier les contrats ni supprimer les critères de panneaux. Examen de ce rôle exécuté séquentiellement par le reviewer indépendant, sous délégation explicite ; aucune approbation externe inventée.
+  - Décidé par : UX designer
+- **d30** · 2026-10-29 · Mission 40 — confirmation PM des évolutions compatibles de vault-overview (ftr-013:vault-overview.yaml, sty-080), method-help (method-help.yaml, sty-077), conversations (conversations.yaml, sty-078/079/080/083), conversation-stream (conversation-stream.yaml, sty-078/083) et conversation-review (conversation-review.yaml, sty-081/082).
+  - Raison : [document] La confirmation porte sur le périmètre déjà validé : trente critères, quatre accès, sept stories cohérentes et composition complète. req-082 reste dans ftr-013 ; aucune réduction du résultat attendu ni nouvelle fonction d'historique. Il s'agit de la confirmation des interfaces avant le verdict distinct d'acceptation pour construire, pas de l'acceptation fonctionnelle du produit. Examen de ce rôle exécuté séquentiellement par le reviewer indépendant, sous délégation explicite ; aucune approbation externe inventée.
+  - Décidé par : PM
+- **d31** · 2026-10-29 · Mission 40 — confirmation Architect des évolutions compatibles de vault-overview (ftr-013:vault-overview.yaml, sty-080), method-help (method-help.yaml, sty-077), conversations (conversations.yaml, sty-078/079/080/083), conversation-stream (conversation-stream.yaml, sty-078/083) et conversation-review (conversation-review.yaml, sty-081/082).
+  - Raison : [document] Le delta de conversations ne modifie aucune règle acceptée : 413 artifact-limit reprend Problem et la borne de 2 Mio. method-help, conversation-stream, conversation-review et vault-overview restent ceux des revues 30 et 21. Les limites, la source worktree, la révision à deux têtes, le commit backend et le confinement SDK restent contraignants. ADR077–080 et ADR063 sont inchangées ; aucun contournement du blocage transport n'est adopté. Examen de ce rôle exécuté séquentiellement par le reviewer indépendant, sous délégation explicite ; aucune approbation externe inventée.
+  - Décidé par : Architect
+- **d32** · 2026-10-29 · Acceptation PM déléguée pour le build, mission 40 : verdict global bon, feature acceptée. Structure et couverture solides, résultat et découpage corrects, interfaces confirmées par les quatre rôles. Les trente critères restent entiers dans sept stories ; F1/F2/F3 sont résolus par le recontrôle indépendant. Les décisions depuis validated ont été relues : d21 couverture, d22 attente PM, d23 constats, d24 à d26 corrections auteur, d27 recontrôle, d28 à d31 confirmations d'interface. L'attente de d22 est levée pour la préparation au build, sans modifier son historique.
+  - Raison : [document] Les portes documentaires sont satisfaites sous la délégation explicite du brief40. Aucun commit acceptance_tests n'est associé : le dry-run de 283 scénarios n'est pas une preuve fonctionnelle et aucun commit de tests nouveau n'a été accepté dans cette revue. Cette acceptation autorise ready, pas done ni un démarrage automatique. Les dépendances ftr-012/ftr-013, sty-020#q2, les preuves SDK/fournisseur, le blocage transport backend39 et les suites UI frontend42 restent requis à leur étape ; sc-006#q1 reste non bloquante et non tranchée.
+  - Décidé par : product
+  - Verdict : acceptée
+- **d33** · 2026-10-29 · The breakdown workflow has cut the feature's stories.
+  - Raison : [document] Mission 40 : recontrôle d27, confirmations Developer/UX/PM/Architect d28 à d31 et verdict PM d32. Sept stories, trente critères, aucun cycle. La porte ne remplace aucune preuve d'exécution ni condition de démarrage.
+  - Décidé par : reviewer
+- **d34** · 2026-10-29 · Each interface change in « Évolutions d'interface » is confirmed by the developer, the UX designer, the PM and the architect, and each confirmation is recorded in the decisions.
+  - Raison : [document] Mission 40 : recontrôle d27, confirmations Developer/UX/PM/Architect d28 à d31 et verdict PM d32. Sept stories, trente critères, aucun cycle. La porte ne remplace aucune preuve d'exécution ni condition de démarrage.
+  - Décidé par : reviewer
+- **d35** · 2026-10-29 · Every decision recorded since the feature became `validated`, the breakdown's scope changes included, is reviewed in the acceptance verdict.
+  - Raison : [document] Mission 40 : recontrôle d27, confirmations Developer/UX/PM/Architect d28 à d31 et verdict PM d32. Sept stories, trente critères, aucun cycle. La porte ne remplace aucune preuve d'exécution ni condition de démarrage.
+  - Décidé par : reviewer
+- **d36** · 2026-10-29 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d37** · 2026-10-29 · Point de passage de mission 40 : ftr-011 et sty-077 à sty-083 sont ready après leurs portes réelles. Le contrôle in-progress sans écriture autorise sty-077 et sty-078 ; leur démarrage appartient à l'implémenteur désigné. Celui de la feature reste refusé : ftr-012 n'est pas done, ftr-013 n'est pas done et aucun ticket n'est encore commencé. Les autres stories attendent leurs prérequis selon les résultats du contrôle ; aucun démarrage ni done n'est écrit ici.
+  - Raison : [mesure] transition --check-only et tickets next exécutés après promotion. Les tickets acceptent un prédécesseur done ou in-progress, alors que les dépendances de la feature doivent être done. Ces règles distinctes sont conservées. Les preuves runtime, la frontière SDK réelle, le vrai aller-retour fournisseur, le blocage transport et les suites UI ne sont pas levés par ready.
+  - Décidé par : reviewer
 
 ## Questions ouvertes

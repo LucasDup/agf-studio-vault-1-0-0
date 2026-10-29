@@ -2,7 +2,7 @@
 id: sty-080
 type: story
 title: "Retrouver les quatre accès dans les onglets restaurés"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-078, req-079]
 depends_on: [sty-074, sty-075, sty-076, sty-079, sty-083]
@@ -57,3 +57,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d3** · 2026-10-29 · Autocontrôle auteur du redécoupage : huit contrôles, références et prérequis résolus, composition des quatre accès conservée après sty-083. La tranche n’écrit que le front end et consomme les contrats existants ; aucun nouveau comportement backend ne lui est ajouté. Le verdict indépendant d1 est conservé et attend son recontrôle, la story reste draft.
   - Raison : F3 : borner la session de composition aux ouvertures d’onglets et à la restauration/section ciblée sur des panneaux déjà opérationnels ; ce contrôle auteur n’est pas la porte reviewer.
   - Décidé par : analyste, autocontrôle auteur
+- **d4** · 2026-10-29 · Verdict global : bon. Recontrôle indépendant F3 de mission 40 : la checklist est satisfaite après découpage, avec cinq critères de req-078, req-079#ac1/ac6 et c1, soit huit contrôles. La tranche front end compose les quatre accès sur les panneaux déjà livrés par sty-083 ; dépendance ajoutée, c1 et identité canonique inchangés. Le constat de taille de d1 est résolu, son texte historique reste conservé.
+  - Raison : [document] Le résultat final conserve ouverture unique, restauration et priorité à la question, invitation puis contexte explicite sans envoi automatique. Références et prérequis résolus, aucun cycle ni critère perdu. Revue de préparation au build seulement ; aucun critère exécuté ou done revendiqué.
+  - Décidé par : reviewer
+- **d5** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
