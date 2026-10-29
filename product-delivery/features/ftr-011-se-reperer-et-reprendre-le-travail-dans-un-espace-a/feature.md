@@ -48,7 +48,7 @@ L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré n
 
 ## Évolutions d'interface
 
-Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 restent proposées, en attente de revue indépendante.
+Contrats partiels compatibles établis sur agf-studio-back@00ede80. Les routes déclarées ne valent pas preuve de leurs handlers ; adr-077 à adr-080 sont acceptées après la revue indépendante de mission 30. La confirmation de conversations et l'acceptation PM de build restent en attente des corrections et portes consignées ci-dessous.
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
