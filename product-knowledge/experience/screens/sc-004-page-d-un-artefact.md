@@ -49,6 +49,8 @@ L'arbre ou la recherche de sc-017, un lien d'artefact du panneau de conversation
 
 ## Interactions
 
+Le corps Markdown rendu occupe la largeur réellement disponible dans le panneau de lecture, après ses espacements et la place des liens et du graphe associés. La limite de 72 caractères ne s’applique plus à ce lecteur ; élargir seulement sa coque en gardant le corps étroit ne satisfait pas cette direction. Les liens associés et le graphe restent accessibles et conservent leur rôle.
+
 L'arbre, la recherche et le panneau de conversation sélectionnent l'onglet déjà ouvert ou en ouvrent un sans doublon ; si le panneau est masqué, ils le rouvrent sur l'artefact demandé (`experience#d19`).
 Un lien qui désigne une section prime sur la position mémorisée et ouvre le passage après rendu ; une section absente ouvre st5. Une lecture restaurée relit le détail ; absence et échec ne montrent jamais un ancien corps comme courant.
 Consulter cet artefact ne change pas implicitement le contexte de travail du panneau de conversation (`experience#d21`).
@@ -59,3 +61,6 @@ Les gestes pour répondre à une question depuis l'artefact et pour relire une p
 - **d1** · 2026-10-23 · La ligne de repères que la page d'un artefact montre sous son titre a un identifiant de test, `artifact-page-meta` ; elle contient la pastille, les tags et le chemin du fichier source, qui gardent chacun le leur (`artifact-page-status-badge`, `artifact-page-tag`, `artifact-page-source-path`).
   - Raison : Le juge de test de ftr-010 a marqué à clarifier req-074#ac1 et req-074#ac2, dont les scénarios trouvent la ligne de repères (req-074#ac1) par un identifiant que le catalogue ne déclarait pas. Les trois identifiants existants désignent ses éléments, pas la ligne elle-même.
   - Décidé par : UX designer
+- **d2** · 2026-10-29 · [déclaré] Le corps Markdown rendu occupe la largeur réellement disponible dans le panneau de lecture, après ses espacements et la place des liens et du graphe associés. La limite de 72 caractères ne s’applique plus à ce lecteur ; élargir seulement sa coque en gardant le corps étroit ne satisfait pas cette direction. Les liens associés et le graphe restent accessibles et conservent leur rôle.
+  - Raison : Direction explicite du product owner, complément de mission 24 ; frontend28 réalise cet ajustement après frontend25. Supplante seulement le regroupement générique des types living et la restriction 72 caractères du lecteur courant, sans nouvelle fonctionnalité ni modification des décisions de collaboration.
+  - Décidé par : UX designer et produit, instruction du product owner

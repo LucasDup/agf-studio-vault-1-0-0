@@ -47,8 +47,11 @@ Et les sections Méthode et Product Delivery restent accessibles
 Étant donné la liste des artefacts avec leur type et leur chemin source
 Quand l'arbre est affiché
 Alors Product Knowledge précède Product Delivery après Méthode
-Et chaque artefact apparaît dans la racine indiquée par son chemin source, puis sous son type
-Et les dossiers intermédiaires sont des groupes non ouvrables comme artefacts
+Et les artefacts living apparaissent directement dans la racine indiquée par leur chemin source, sans groupe de type ni dossier intermédiaire
+Et leur libellé conserve la casse du nom de fichier source : ARCHITECTURE, DESIGN, EXPERIENCE, PRD, PRODUCT-GLOSSARY
+Et les autres artefacts restent regroupés sous leur type puis leurs dossiers, même si un groupe ne contient qu’un artefact
+Et ces dossiers intermédiaires restent des groupes non ouvrables comme artefacts
+Et les clés canoniques et les chemins source ne changent pas
 Et aucun fichier technique absent de la liste ne devient un artefact
 Et les trois entrées Méthode indiquent « Explications à venir » sans simuler leur contenu
 ```
@@ -77,10 +80,12 @@ Et les artefacts restent accessibles par arbre et recherche
 
 ## Sources
 
+- Direction explicite du product owner du 2026-10-29, complément de mission 24 : feuilles living directement sous leur racine, casse source conservée ; ids patterns et noms source vérifiés, sans déplacement ni changement d’ID.
+
 - Navigation retenue le 2026-10-29, `experience#d19`, coque `sc-017` [document].
 
 ## Hors périmètre
 
-- Les chemins source déterminent la racine puis les dossiers sous le type ; un type inconnu reste affiché sous son libellé. Repositories liés est sous Méthode et le journal est dans le contexte de son artefact ; l’historique reste dans la lecture ; aucun nouveau graphe n'est requis ici.
+- Les chemins source déterminent la racine. Les types living de la méthode installée font exception au regroupement par type et dossiers, selon ac3 ; les autres types gardent ce regroupement, y compris un type inconnu sous son libellé. Repositories liés est sous Méthode et le journal est dans le contexte de son artefact ; l’historique reste dans la lecture ; aucun nouveau graphe n'est requis ici.
 - Le contenu explicatif de Méthode est un comportement distinct.
 
