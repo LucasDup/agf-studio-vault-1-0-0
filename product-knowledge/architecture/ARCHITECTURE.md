@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture d'agf-studio
 status: draft
-template_version: 5
+template_version: 7
 ---
 
 # Architecture d'agf-studio
@@ -43,7 +43,7 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 | Standard | Version | S'applique à | Suivi par |
 |---|---|---|---|
 | `ck:2-architecture#2-1-architecture-hexagonale-java` | `4853a77` | Paradigme du back end (l'application ne dépend que du domaine, tout accès externe passe par un port) | Paradigme et `adr-013`, suivi en partie (`architecture#q1`) ; `adr-037` cite la sous-section des règles non négociables (`…/regles-non-negociables@336af2a`) |
-| `ck:2-architecture#2-3-conception-d-api-rest` | `a02aa42` | Conventions de l'API HTTP (noms, enveloppe `data`, erreurs, pagination, OpenAPI) | Conventions, `[hypothèse]` ; identifiant dans les URI non suivi (`architecture#q19`) |
+| `ck:2-architecture#2-3-conception-d-api-rest` | `a02aa42` | Conventions de l'API HTTP (noms, enveloppe `data`, erreurs, pagination, OpenAPI) | Conventions, `[hypothèse]` ; identifiant dans les URI non suivi (`architecture#q19`)  Pour les seules lectures locales de ftr-013 : exception proposée `adr-076` (UUID et délai synchrone), à revoir avant partage ou le 2026-11-15 ; aucune acceptation enregistrée. |
 | `ck:3-developpement-backend-java#3-1-stack-technique` | `636d758` | Versions du back end (Java 25, Spring Boot 4.x) | non suivi : exception `adr-032` (Java 21, Spring Boot 3.5) |
 | `ck:6-developpement-frontend-angular` | `7599d1c` | Version d'Angular (19.x) et design system de l'entreprise | non suivi : exception `adr-032` (Angular 20) ; design system : exception du PRD `prd#d6`, `adr-025` |
 | `ck:7-securite#7-5-securite-frontend-typescript` | `43cd2ce` | Rendu d'un corps markdown sans HTML actif (`req-018#ac4`) | `[hypothèse]` : assainissement par le front (`EXPERIENCE.md`), à fixer dans le fichier OpenAPI (`adr-058`) |
@@ -64,39 +64,47 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 | Données et formats (identifiants, dates, erreurs, enveloppes) | Erreurs en `application/problem+json` avec `code` et `reference` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ApiExceptionHandler.java`). Préfixe `/api/v1`, ressources au pluriel en minuscules, réponse `{ "data": … }` `[ADOPTÉ]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DataResponse.java`), d'après `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; les formes sont celles du fichier OpenAPI (`adr-058`). La date d'une entrée reste `AAAA-MM-JJ` ; celle de git garde son fuseau ; le format affiché est une question du design (`experience#q20`). |
 | État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Le vault ne change que par les skills d'agf-method exécutés par les agents, et par les fichiers joints que le back end dépose dans `inbox/` du worktree après ses contrôles, puis par les commits et la fusion du back end sur « OK », après `check.py` (`adr-042`, `adr-073`, `adr-048`, `adr-049`) ; sur le poste, le back end relit le remote du vault au moins toutes les 30 s et avance son clone en avance rapide (`adr-071`) ; l'état de la plateforme ne change que dans ses agrégats MongoDB, chacun avec un seul écrivain (`adr-038`, `adr-050`). Un script d'agf-method qui échoue ou dépasse son délai est dit pour la partie concernée, jamais par les artefacts d'un autre vault (`req-028#ac5`, `adr-043`). Aucun secret dans la configuration commitée ; jetons GitLab et conversations chiffrés, jamais renvoyés ni journalisés (`adr-051`, `adr-052`) ; jeton GitHub en mémoire de session, passé au conteneur de session par son entrée standard, et diff contrôlé contre les secrets avant chaque commit, connexion allumée ou éteinte (`adr-064`, `adr-065`, `architecture#d10`). Toute réponse HTTP porte les en-têtes de sécurité obligatoires (CSP `default-src 'self'`, `nosniff`, `X-Frame-Options: DENY`, HSTS, `Cache-Control: no-store` pour les données sensibles) `[document]` (`ck:7-securite#7-4-securite-backend-java/securite-http-en-tetes-obligatoires@265a822`). |
 
-## Contrats
+## Repositories
+
+| Repository | Rôle | Contenu | Intégration continue |
+|---|---|---|---|
+| agf-studio-acceptance | acceptance | Le repository de tests d'acceptation, celui du tester : les scénarios Gherkin des requirements et leurs page objects, lus par la CI de la factory `[déclaré]` ; il ne porte encore qu'un `README.md` `[observé]` (`agf-studio-acceptance:README.md`). Remote `https://github.com/sandbox/agf-studio-acceptance.git`, branche `main` (`agf-method/config.toml`). | — |
+| agf-studio-back | back end | Le back end Spring Boot qui lit le vault et sert l'API HTTP décrite par `contracts/openapi.yaml` (`adr-058`) `[déclaré]` ; il a déjà ses routes de lecture des artefacts `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/`, `agf-studio-back:contracts/openapi.yaml`). Remote `https://github.com/sandbox/agf-studio-back.git`, branche `main` (`agf-method/config.toml`). | — |
+| agf-studio-front | front end | Le front Angular, l'interface web qui appelle l'API du back end et affiche les artefacts du vault `[déclaré]` ; il a déjà l'affichage de la liste, de la page, des liens et de l'historique d'un artefact `[observé]` (`agf-studio-front:src/app/artifacts/`). Remote `https://github.com/sandbox/agf-studio-front.git`, branche `main` (`agf-method/config.toml`). | — |
+
+## Interfaces
 
 Le contrat HTTP est `agf-studio-back:contracts/openapi.yaml`, chemin que le contrôle de contrat attend `[observé]` (`agf-studio-back:ci/contract`) ; il décrit aujourd'hui `listVaults`, `listArtifacts`, `getArtifact`, `getArtifactLinks`, `getArtifactHistory`, `getArtifactDiff` et `getVaultOverview` `[observé]`.
 Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/` de la feature qui la crée, un fichier par contrat, complet, avec un schéma `Problem` identique dans chacun (`adr-058`, `architecture#d11`).
 
-| Contrat | Type | Propriétaire | Emplacement |
-|---|---|---|---|
-| `vaults` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `vault-overview` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `artifact-list` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `artifact` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `artifact-links` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `artifact-history` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `artifact-diff` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `vault-graph` | API | back end | à écrire par la feature qui le porte (`adr-058`) |
-| `artifact-graph` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `decision-log` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `repositories` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `refresh` | API | back end | à écrire par la feature qui le porte (`adr-058`) |
-| `conversations` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `conversation-stream` | API (SSE) | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `conversation-review` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `space-setup` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `space-progress` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `space-code-repositories` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `conversation-attachments` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `runs` | API | back end | à écrire par la feature qui le porte (`adr-058`) |
-| `session` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `spaces` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `space-gitlab-tokens` | API | back end | `agf-studio-back:contracts/openapi.yaml` |
-| `neurones-token` | API | back end | `[hypothèse]` à écrire, `adr-066` proposed |
-| `neurones-links` | API | back end | `[hypothèse]` à écrire, `adr-066` proposed |
-| Sorties JSON de `links.py` et `resolve.py` | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault |
+| Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
+|---|---|---|---|---|---|---|---|
+| `vaults` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `vault-overview` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `artifact-list` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `artifact` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `artifact-links` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `artifact-history` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `artifact-diff` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `vault-graph` | fournie | API | back end | à écrire par la feature qui le porte (`adr-058`) | — | — | — |
+| `artifact-graph` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `decision-log` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `repositories` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `refresh` | fournie | API | back end | à écrire par la feature qui le porte (`adr-058`) | — | — | — |
+| `conversations` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `conversation-stream` | fournie | API (SSE) | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `conversation-review` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `space-setup` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `space-progress` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `space-code-repositories` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `conversation-attachments` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `runs` | fournie | API | back end | à écrire par la feature qui le porte (`adr-058`) | — | — | — |
+| `session` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `spaces` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `space-gitlab-tokens` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
+| `neurones-token` | fournie | API | back end | `[hypothèse]` à écrire, `adr-066` proposed | — | — | — |
+| `neurones-links` | fournie | API | back end | `[hypothèse]` à écrire, `adr-066` proposed | — | — | — |
+| Sorties JSON de `links.py` et `resolve.py` | fournie | données | agf-method (le back end ne les écrit pas) | `agf-method/scripts/` du vault | — | — | — |
 
 - `vaults` : `GET /api/v1/vaults`, les vaults configurés ; un vault qui ne s'ouvre pas le dit sur `artifact-list` et `vault-overview`, en `404` (`req-028#ac3`) ou `422` (`req-028#ac4`) ; `repositories` (`ftr-005`) : `GET …/vaults/{vault}/repositories`, nom, remote sans credential, branche et rôle ; le rôle est le champ `kind` de l'artefact repository de `product-knowledge/architecture/repositories/`, joint par `links.py repositories`, `null` sans artefact ou sans `kind` (`req-027#d2`).
 - `artifact-list` : `GET …/vaults/{vault}/artifacts`, avec `?type=` et `?status=` (`req-015`, `req-019`, `req-030`) ; `vault-overview` : `…/overview`, les comptes par type et par statut (`req-030`, `experience#q17`) ; `artifact` : `…/artifacts/{key}` (`req-016` à `req-019`) ; `artifact-links` : `…/links` (`req-020`, `req-021`).
