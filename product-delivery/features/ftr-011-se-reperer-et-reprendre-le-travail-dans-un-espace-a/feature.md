@@ -2,7 +2,7 @@
 id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
-status: draft
+status: ready
 template_version: 7
 slice: collaboration
 kpis: []
@@ -179,10 +179,6 @@ Ces six démonstrations restent entières dans la vie du serveur. La recette loc
 - **d31** · 2026-10-29 · Mission 40 — confirmation Architect des évolutions compatibles de vault-overview (ftr-013:vault-overview.yaml, sty-080), method-help (method-help.yaml, sty-077), conversations (conversations.yaml, sty-078/079/080/083), conversation-stream (conversation-stream.yaml, sty-078/083) et conversation-review (conversation-review.yaml, sty-081/082).
   - Raison : [document] Le delta de conversations ne modifie aucune règle acceptée : 413 artifact-limit reprend Problem et la borne de 2 Mio. method-help, conversation-stream, conversation-review et vault-overview restent ceux des revues 30 et 21. Les limites, la source worktree, la révision à deux têtes, le commit backend et le confinement SDK restent contraignants. ADR077–080 et ADR063 sont inchangées ; aucun contournement du blocage transport n'est adopté. Examen de ce rôle exécuté séquentiellement par le reviewer indépendant, sous délégation explicite ; aucune approbation externe inventée.
   - Décidé par : Architect
-- **d32** · 2026-10-29 · Acceptation PM déléguée pour le build, mission 40 : verdict global bon, feature acceptée. Structure et couverture solides, résultat et découpage corrects, interfaces confirmées par les quatre rôles. Les trente critères restent entiers dans sept stories ; F1/F2/F3 sont résolus par le recontrôle indépendant. Les décisions depuis validated ont été relues : d21 couverture, d22 attente PM, d23 constats, d24 à d26 corrections auteur, d27 recontrôle, d28 à d31 confirmations d'interface. L'attente de d22 est levée pour la préparation au build, sans modifier son historique.
-  - Raison : [document] Les portes documentaires sont satisfaites sous la délégation explicite du brief40. Aucun commit acceptance_tests n'est associé : le dry-run de 283 scénarios n'est pas une preuve fonctionnelle et aucun commit de tests nouveau n'a été accepté dans cette revue. Cette acceptation autorise ready, pas done ni un démarrage automatique. Les dépendances ftr-012/ftr-013, sty-020#q2, les preuves SDK/fournisseur, le blocage transport backend39 et les suites UI frontend42 restent requis à leur étape ; sc-006#q1 reste non bloquante et non tranchée.
-  - Décidé par : product
-  - Verdict : acceptée
 - **d33** · 2026-10-29 · The breakdown workflow has cut the feature's stories.
   - Raison : [document] Mission 40 : recontrôle d27, confirmations Developer/UX/PM/Architect d28 à d31 et verdict PM d32. Sept stories, trente critères, aucun cycle. La porte ne remplace aucune preuve d'exécution ni condition de démarrage.
   - Décidé par : reviewer
@@ -222,5 +218,39 @@ Ces six démonstrations restent entières dans la vie du serveur. La recette loc
 - **d45** · 2026-10-29 · Contrôle auteur mission47 : critères conservés et complétés, 34 critères de requirements couverts ; nouveaux contrats à références locales résolues. F1 CLI corrigé en rédaction, preuve de confinement encore due. Le contrôle validated refuse ADR081/082 proposed sans verdict reviewer positif, tickets next reste vide. Aucun statut ni verdict de revue modifié ; aucun résultat runtime/UI/publication inventé.
   - Raison : La relecture ciblée doit couvrir la correction CLI et le nouveau cycle index/commit/completion. Le probe fournisseur existant est réutilisable ; le défaut TCP reste ouvert. Documentation directement exploitable par les auteurs après le recontrôle ciblé, pas une permission de contourner les gates.
   - Décidé par : product manager et architecte, autocontrôle auteur mission47
+- **d46** · 2026-10-29 · Mission53 : verdict indépendant global bon ; Structure correcte, Contenu solide, Portes de spécification vérifiées. Lentille edge-case-hunter exécutée sur le delta et ses requirements : branches occupées, agent actif, secret, snapshot périmé, répétitions, absence/incomplétude, conflit, push refusé/inconnu et restart traités. Revue architecte positive ADR081/082 ; F1 de46 fermé. Checklist feature et requirements satisfaite sur le nouveau périmètre, fondations30/40 inchangées réutilisées.
+  - Raison : [document/mesure] 21 chemins aa2f6cb, 86 refs, 34 critères mappés, lints sans constat, check 0 erreur/13 avertissements. Huit stories de comportement plus livraison084 ; 078c2/081c2 toujours différés/non passés. Cet avis ne vaut pas verdict PM de build ni preuve de code.
+  - Décidé par : reviewer
+- **d47** · 2026-10-29 · Passage au statut validated confirmé : La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. ; L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change une interface, ou elle ou un requirement qui la nomme cite un adr).
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d48** · 2026-10-29 · Mission53 : confirmation developer des interfaces vault-overview, local-spaces, method-help, conversations, conversation-stream, conversation-review et evolution-workflow pour le périmètre local amendé et leurs fichiers/stories de la table Évolutions d’interface.
+  - Raison : Contrats composables : HEAD de création/détail requis par annotation locale, cinq opérations avec champs attendus, verrou partagé, exact tree et retries, refus ancien merges. Aucune route fournisseur factice. Confirmation sous délégation explicite, lentille séparée ; spécification seulement, pas validation de handlers ni de livraison.
+  - Décidé par : developer
+- **d49** · 2026-10-29 · Mission53 : confirmation ux designer des interfaces vault-overview, local-spaces, method-help, conversations, conversation-stream, conversation-review et evolution-workflow pour le périmètre local amendé et leurs fichiers/stories de la table Évolutions d’interface.
+  - Raison : Diff indexé avant Valider et enregistrer le commit ; Terminer et publier distinct, périmé/vide/incomplet et conflit/point/échec publication visibles. Onglets/contexte/graph gauche conservés ; aucune preuve UI ajoutée. Confirmation sous délégation explicite, lentille séparée ; spécification seulement, pas validation de handlers ni de livraison.
+  - Décidé par : ux designer
+- **d50** · 2026-10-29 · Mission53 : confirmation product des interfaces vault-overview, local-spaces, method-help, conversations, conversation-stream, conversation-review et evolution-workflow pour le périmètre local amendé et leurs fichiers/stories de la table Évolutions d’interface.
+  - Raison : Périmètre explicitement demandé : conversation réelle prioritaire, branche dédiée, accord exact puis synchronisation/fusion/push à la fin ; Mongo/reprise durable différés et aucun test persistant déclaré passé. Confirmation sous délégation explicite, lentille séparée ; spécification seulement, pas validation de handlers ni de livraison.
+  - Décidé par : product
+- **d51** · 2026-10-29 · Mission53 : confirmation architect des interfaces vault-overview, local-spaces, method-help, conversations, conversation-stream, conversation-review et evolution-workflow pour le périmètre local amendé et leurs fichiers/stories de la table Évolutions d’interface.
+  - Raison : ADR081/082 acceptées après revue indépendante ; annotations de phase préservent identités/contextes/stream, remplacent exactement commit par tour/local-only, frontière du propre secret clarifiée sans prétendre isoler uv de son CLI. Confirmation sous délégation explicite, lentille séparée ; spécification seulement, pas validation de handlers ni de livraison.
+  - Décidé par : architect
+- **d52** · 2026-10-29 · Mission53 — Verdict : acceptée pour le build du périmètre local demandé. Structure correcte, Contenu solide, Portes de spécification satisfaites. ADR081/082, correction F1 de46, clarification47a, requirements084/085/088, découpage et toutes décisions depuis validated examinés ; sept interfaces confirmées séparément.
+  - Raison : Acceptation PM distincte de la revue technique, sous délégation utilisateur. Historique40 préservé par remplacement tracé ; cette acceptation porte sur stage/diff avant commit exact et fin explicite sync/merge/push. Aucun commit de tests accepté inventé : code/runtime/UI et publication jetable à prouver, transport39 reste ouvert. 078c2/081c2 différés/non passés ; aucune feature dépendante done ni réalisation déclarée.
+  - Remplace : ftr-011#d32
+  - Décidé par : product
+  - Verdict : acceptée
+_1 décision remplacée, voir l'historique._
+
+- **d53** · 2026-10-29 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d54** · 2026-10-29 · Mission53 — point de passage après portes réelles : ADR081/082 accepted, ADR048 superseded automatiquement ; ftr-011 et neuf stories077–085 ready. Le seul start check admissible est sty-084. Aucun démarrage effectué. ftr-011 in-progress reste refusé : ftr-012 in-progress et ftr-013 ready doivent être done, aucun enfant commencé. Les autres starts attendent leurs dépendances ; après démarrage/livraison par le writer, relancer la porte réelle plutôt que présumer son résultat.
+  - Raison : [mesure] transition --check-only et tickets next après acceptation. La priorité reste084 puis conversation078, index085 et completion081 ; Méthode et polissage après la tranche utile. Ready est préparation seulement. Code50/52, image effective, UI-provider, exact tree/stale/conflict/push/restart et défaut TCP39 restent hors acceptation ; critères persistants078c2/081c2 toujours différés/non passés.
+  - Décidé par : reviewer
+- **d55** · 2026-10-29 · Mission53 — résultat final qui précise d54 : le contrôle après promotion détecte ticket-cites-replaced-adr dans les Références courantes de sty-081, ligne83 (adr-048 désormais superseded par082). Ready de sty-081 retiré vers draft par la méthode ; les huit autres stories et la feature restent ready. Réparation propriétaire minimale : retirer la ligne courante adr-048 de sty-081, adr-082 étant déjà citée ; garder les décisions historiques. Ensuite check ciblé et vraie porte ready de081, sans nouvelle revue générale ni changement d’API.
+  - Raison : [mesure] Les transitions ready avaient passé leurs propres gates ; le check final distinct a trouvé une erreur après supersession. Elle est conservée dans les preuves, non masquée. Ce défaut de référence ne contredit pas ADR082 ni les cinq opérations gelées et ne retire pas leur acceptation technique/PM. sty-084 reste la première tranche dont le start check passe ; aucun code accepté.
+  - Décidé par : reviewer
 
 ## Questions ouvertes

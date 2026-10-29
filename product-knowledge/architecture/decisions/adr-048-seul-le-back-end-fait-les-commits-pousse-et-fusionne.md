@@ -2,7 +2,7 @@
 id: adr-048
 type: adr
 title: "Seul le back end fait les commits, pousse et fusionne ; la fusion se fait dans le clone de l'espace puis est poussée"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-044

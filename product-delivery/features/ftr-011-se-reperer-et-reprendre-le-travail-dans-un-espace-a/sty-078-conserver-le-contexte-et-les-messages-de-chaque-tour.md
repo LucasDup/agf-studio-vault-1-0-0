@@ -2,7 +2,7 @@
 id: sty-078
 type: story
 title: "Conserver le contexte et les messages de chaque tour"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-080]
 depends_on: [sty-084]
@@ -88,3 +88,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d4** · 2026-10-29 · Mission47 : fin de tour sans commit automatique. Cette tranche conserve conversation réelle, contexte et rejeu en mémoire ; l’accord exact sur l’index appartient à sty-085. c2 reste différé et non réussi, c3 garde les permissions effectives ADR079 ; ADR081 borne l’état technique CLI volatile.
   - Raison : Amendement utilisateur prioritaire ; aucun changement d’identité ou de persistance.
   - Décidé par : analyste, auteur mission 47
+- **d5** · 2026-10-29 · Mission53, revue indépendante du périmètre local : Verdict global : bon. Structure et contenu corrects ; checklist de préparation satisfaite, critères finis/vérifiables et tranche bornée.
+  - Raison : Huit contrôles dont c2 persistant différé/non passé ; contexte/rejeu en processus et SDK réel restent ; aucun commit automatique à la fin du tour. Revue de spécification sous délégation, pas exécution des critères ni clôture.
+  - Décidé par : reviewer
+- **d6** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

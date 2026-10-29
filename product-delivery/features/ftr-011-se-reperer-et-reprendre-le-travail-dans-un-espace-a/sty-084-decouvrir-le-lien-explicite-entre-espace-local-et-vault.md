@@ -2,7 +2,7 @@
 id: sty-084
 type: story
 title: "Découvrir le lien explicite entre espace local et vault sans base de données"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: []
@@ -73,3 +73,9 @@ Pas de ftr-004, clonage, provisionnement, authentification, stockage de conversa
 - **d1** · 2026-10-29 · Tranche de livraison/interface de mission 44, quatre contrôles : démarrage sans base, liaison explicite, refus hors mode et durée de session. Cette configuration autorisée ne prouve aucun runtime ; la story reste draft et attend la revue de la phase locale.
   - Raison : Prérequis concret des appels par trigramme de sty-077 et sty-078 ; conservation du catalogue de vaults et des contrôles de profils.
   - Décidé par : analyste, auteur mission 44
+- **d2** · 2026-10-29 · Mission53, revue indépendante du périmètre local : Verdict global : bon. Structure et contenu corrects ; checklist de préparation satisfaite, critères finis/vérifiables et tranche bornée.
+  - Raison : Quatre contrôles de livraison/interface : sans base, liaison exacte, refus autres profils et durée de session ; prérequis concret077/078. Revue de spécification sous délégation, pas exécution des critères ni clôture.
+  - Décidé par : reviewer
+- **d3** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

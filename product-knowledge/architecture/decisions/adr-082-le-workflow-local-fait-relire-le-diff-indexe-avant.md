@@ -2,7 +2,7 @@
 id: adr-082
 type: adr
 title: "Le workflow local fait relire le diff indexé avant commit puis synchronise fusionne et publie sur demande explicite"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: adr-048

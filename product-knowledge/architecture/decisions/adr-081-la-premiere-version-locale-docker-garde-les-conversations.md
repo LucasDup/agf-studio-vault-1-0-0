@@ -2,7 +2,7 @@
 id: adr-081
 type: adr
 title: "La première version locale Docker garde les conversations en mémoire et lie explicitement espace et vault"
-status: proposed
+status: accepted
 template_version: 1
 kind: exception
 supersedes: null

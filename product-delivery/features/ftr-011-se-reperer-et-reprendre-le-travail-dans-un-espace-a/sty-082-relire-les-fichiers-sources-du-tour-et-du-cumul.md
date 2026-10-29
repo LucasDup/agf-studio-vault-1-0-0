@@ -2,7 +2,7 @@
 id: sty-082
 type: story
 title: "Relire les fichiers sources du tour et du cumul"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-084, req-085]
 depends_on: [sty-081]
@@ -64,3 +64,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d3** · 2026-10-29 · Mission47 : les commits historiques consultés ont été approuvés après relecture indexée ; le cumul précède Terminer et publier. La première vue d’approbation est dans sty-085. Critères de lecture et contrôle du rendu conservés, sans commit automatique.
   - Raison : Réconciliation des citations req-084/085 après changement explicite du cycle Git.
   - Décidé par : analyste, auteur mission 47
+- **d4** · 2026-10-29 · Mission53, revue indépendante du périmètre local : Verdict global : bon. Structure et contenu corrects ; checklist de préparation satisfaite, critères finis/vérifiables et tranche bornée.
+  - Raison : Sept contrôles de diff source, complets et sûrs ; consultation des seuls commits approuvés et cumul, distincte du stage085. Revue de spécification sous délégation, pas exécution des critères ni clôture.
+  - Décidé par : reviewer
+- **d5** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

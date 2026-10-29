@@ -2,7 +2,7 @@
 id: sty-077
 type: story
 title: "Lire les explications de la méthode installée"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-083]
 depends_on: [sty-073, sty-084]
@@ -52,3 +52,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d3** · 2026-10-29 · Dépendance ajoutée à sty-084 : l’aide Méthode reçoit le trigramme par découverte locale de la liaison exacte, sans déduction du nom du vault. Les cinq critères et la revue historique restent inchangés ; retour draft mécanique après amendement de la feature.
   - Raison : L'interface method-help utilise l’espace ; le catalogue existant utilise un nom de vault distinct.
   - Décidé par : analyste, auteur mission 44
+- **d4** · 2026-10-29 · Mission53, revue indépendante du périmètre local : Verdict global : bon. Structure et contenu corrects ; checklist de préparation satisfaite, critères finis/vérifiables et tranche bornée.
+  - Raison : Cinq contrôles Méthode inchangés ; liaison explicite via084, preuve installée réutilisée40. Revue de spécification sous délégation, pas exécution des critères ni clôture.
+  - Décidé par : reviewer
+- **d5** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

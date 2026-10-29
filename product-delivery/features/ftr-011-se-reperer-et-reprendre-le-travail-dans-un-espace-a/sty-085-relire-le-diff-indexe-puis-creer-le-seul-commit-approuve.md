@@ -2,7 +2,7 @@
 id: sty-085
 type: story
 title: "Relire le diff indexé puis créer le seul commit approuvé"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-088]
 depends_on: [sty-078]
@@ -57,3 +57,9 @@ Six contrôles ; une tranche de comportement complète avant la publication de s
 - **d1** · 2026-10-29 · Nouvelle tranche bornée de mission47 : relecture Git indexée puis commit exact, six contrôles, sans fusion ni push. L’API ne reçoit aucun chemin/commande/remote libre ; révision périmée refusée. Le worktree/branche initial feat/test est exclusif, puis continuation sur la même branche après approbation.
   - Raison : Le but utilisateur sépare approbation et fin de workflow ; story draft, pas de preuve d’implémentation ni d’acceptation.
   - Décidé par : analyste, auteur mission 47
+- **d2** · 2026-10-29 · Mission53, revue indépendante du périmètre local : Verdict global : bon. Structure et contenu corrects ; checklist de préparation satisfaite, critères finis/vérifiables et tranche bornée.
+  - Raison : Six contrôles : quatre req088 plus branche/continuation et contrôles effectifs. Exact tree/parent, staleness, idempotence, refus sans commit ; aucune preuve runtime inventée. Revue de spécification sous délégation, pas exécution des critères ni clôture.
+  - Décidé par : reviewer
+- **d3** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
