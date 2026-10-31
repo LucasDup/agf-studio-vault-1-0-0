@@ -38,17 +38,17 @@ Un product owner retrouve un artefact de son espace et le lit avec son frontmatt
 - Le vault se lit par les scripts d'agf-method (`adr-018`) ; le corps est assaini avant affichage (`ck:7-securite#7-5-securite-frontend-typescript` · `43cd2ce`).
 - Performance et accessibilité : `req-037`, `req-038`.
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `vaults` | `vaults.yaml` | compatible | |
-| `artifact-list` | `artifact-list.yaml` | compatible | |
-| `artifact` | `artifact.yaml` | compatible | |
-| `artifact-links` | `artifact-links.yaml` | compatible | |
-| `artifact-history` | `artifact-history.yaml` | compatible | |
-| `artifact-diff` | `artifact-diff.yaml` | compatible | |
-| `vault-overview` | `vault-overview.yaml` | compatible | |
+| `vaults` | `vaults.yaml` | compatible |  |
+| `artifact-list` | `artifact-list.yaml` | compatible |  |
+| `artifact` | `artifact.yaml` | compatible |  |
+| `artifact-links` | `artifact-links.yaml` | compatible |  |
+| `artifact-history` | `artifact-history.yaml` | compatible |  |
+| `artifact-diff` | `artifact-diff.yaml` | compatible |  |
+| `vault-overview` | `vault-overview.yaml` | compatible |  |
 
 Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lecture, supprimée (`prd#d35`) ; `vault-overview` (`req-030`) et `artifact-diff` (`req-025`) sont écrits pour cette feature, sur la route que l'architecture leur donne (« Contrats »).
 

@@ -11,7 +11,7 @@ supersedes: null # adr-<nnn> of the accepted decision this one replaces, or null
 Model guidance (English, removed when the artefact is written). Writing rules: lean, every sentence earns its place, no padding.
 An adr is one architecture decision: a call a future builder cannot read off compliant code. It is the decision, not the discussion that led to it.
 One test decides whether it belongs: if two units one level down built this independently, could they choose incompatibly? Write it only when the answer is yes, AND the call is non-obvious, AND it is a real trade-off. Otherwise it is « Reporté » in the architecture.
-The ID `adr-<nnn>` is allocated by `ids.py next adr`, never invented. The status starts `proposed`: a proposal is reviewed in a merge request and set `accepted` by `transition.py set adr-<nnn> accepted`.
+The ID `adr-<nnn>` is allocated by `agf-method ids next adr`, never invented. The status starts `proposed`: a proposal is reviewed in a merge request and set `accepted` by `agf-method transition set adr-<nnn> accepted`.
 Nobody edits an accepted adr. A change is a new adr whose `supersedes` names the old one; the script sets the old one `superseded` in the call that accepts the new one. Never write the replaced state by hand.
 An adr has no « Décisions » and no « Questions ouvertes »: a question about a decision is asked in the architecture (`architecture#q<n>`), and the reviewer's verdict on it is a decision of the architecture that names the adr (`architecture#d<n>`).
 `kind` is `decision`, or `exception`: a deliberate deviation from another decision or from a company standard, which adds the three sections at the end.

@@ -22,7 +22,7 @@ values = ["decision", "exception"]
 description = "An exception is a deliberate deviation from another decision or from a company standard; it adds three sections."
 
 # An accepted decision is never edited: a change is a new adr that supersedes it.
-# The one write the old file ever gets is its `status` line, set by `transition.py` in the call that accepts the new adr.
+# The one write the old file ever gets is its `status` line, set by `agf-method transition` in the call that accepts the new adr.
 [[artefact.links]]
 field = "supersedes"
 targets = ["adr"]

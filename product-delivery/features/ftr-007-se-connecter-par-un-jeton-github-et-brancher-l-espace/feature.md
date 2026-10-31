@@ -48,9 +48,9 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - Un seul droit dans l'espace démo : tout compte de la liste peut saisir les jetons GitLab (`prd#d29`).
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
 | `session` | `session.yaml` | compatible | sty-047 |
 | `spaces` | `spaces.yaml` | compatible | sty-048 |

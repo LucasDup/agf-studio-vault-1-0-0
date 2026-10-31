@@ -25,7 +25,7 @@ Pick by what the decision needs:
 - **PMI (Plus / Moins / Intéressant)**: when one strong candidate needs pressure-testing before commitment, list its pluses, minuses and the merely interesting, then judge.
 - **MoSCoW**: when scoping a build, sort into « Doit », « Devrait », « Pourrait » and « Ne sera pas fait cette fois ».
 
-Log the surviving directions and the reasoning with `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"text": "<one-line gist>", "type": "decision"}'` (with `by` in Partenaire créatif).
+Log the surviving directions and the reasoning with `agf-method memlog append --session <name> --input '{"text": "<one-line gist>", "type": "decision"}'` (with `by` in Partenaire créatif).
 Two or three convergence moves chained is fine (e.g. cluster, then score the clusters); more than that is usually over-processing.
 
 ## Then wrap up

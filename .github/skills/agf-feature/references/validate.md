@@ -7,8 +7,8 @@ The result is given in the conversation, in the format of `{project-root}/agf-me
 
 1. Read the feature and `{skill-root}/artefacts/feature/checklist.md`.
    The PM's principles add to it: value and priority first, the outcome stated before the solution, the smallest thing that validates the hypothesis.
-2. Run `check.py --paths <file>`: what the script finds (links, IDs, frontmatter, conflict markers) goes into the mechanical notes as it is.
-3. Before a status change, run `transition.py set <id> <status> --check-only` and take over its findings; confirm what it returns as `to_confirm` with the user.
+2. Run `agf-method check --paths <file>`: what the script finds (links, IDs, frontmatter, conflict markers) goes into the mechanical notes as it is.
+3. Before a status change, run `agf-method transition set <id> <status> --check-only` and take over its findings; confirm what it returns as `to_confirm` with the user.
 4. Walk the three parts of the checklist: **Structure** (deterministic), **Contenu** (judgment), **Portes** (what the target status requires).
    Give a verdict per dimension (`solide`, `correcte`, `mince`, `cassée`, `sans objet`), backed by quotes.
 5. Write a finding only when it adds information, with its location (section, check number, `d1`, `q1`), the expression in question, its severity and a proposed fix.
@@ -40,14 +40,14 @@ Constats
 - faible (n)
 
 Notes mécaniques
-- <ce que check.py ou transition.py ont relevé>
+- <ce que agf-method check ou agf-method transition ont relevé>
 ```
 
 Present the overall verdict first, then critical and high findings one by one, the rest as one line (« et N autres »).
-For each, the user chooses: fix (the skill applies it, then revalidates what changed), discuss, defer (an open question through `entries.py question`, with an owner) or ignore (recorded as a decision when it concerned a rule).
+For each, the user chooses: fix (the skill applies it, then revalidates what changed), discuss, defer (an open question through `agf-method entries question`, with an owner) or ignore (recorded as a decision when it concerned a rule).
 A missing KPI is a recommendation, never a blocking finding.
 
 ## Recording
 
-Give the verdict in the conversation, then record it with `entries.py decision <id> --input '<json>'`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
-A status change then goes through `transition.py set`.
+Give the verdict in the conversation, then record it with `agf-method entries decision <id> --input '<json>'`: the overall verdict, the findings fixed, deferred or ignored, and the reason.
+A status change then goes through `agf-method transition set`.

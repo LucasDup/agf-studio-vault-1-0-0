@@ -16,7 +16,7 @@ Everything written into the artefact is French.
 ## Inherit, then differ
 
 1. Name the interface system first.
-   Consult `agf-company-knowledge` (search, then read the useful section) for the company design system; a standard that was read is pinned as `ck:<id>` with its version, and a pin is verified with `company_knowledge.py get <id> --pin <version> --no-text`.
+   Consult `agf-company-knowledge` (search, then read the useful section) for the company design system; a standard that was read is pinned as `ck:<id>` with its version, and a pin is verified with `agf-method company-knowledge get <id> --pin <version> --no-text`.
    A product that does not use a mandatory company design system does not record the deviation here: it is an `exception` adr of the architecture, listed in its « Standards hérités » (`agf-architecture`); the design cites that adr by ID.
    A point the corpus does not cover is « non documenté », never filled from memory.
 2. Record only what the product changes or adds; never restate the system's defaults.
@@ -33,7 +33,7 @@ Everything written into the artefact is French.
 
 ## Never invent a value
 
-- Never propose a colour, a font or a direction the user or a source does not carry; a missing value is an open question (`entries.py question design`).
+- Never propose a colour, a font or a direction the user or a source does not carry; a missing value is an open question (`agf-method entries question design`).
 - A brand guide, mock-up or screenshot is evidence, cited by title, date and place; keep the decisions drawn from it, not the image.
 - Look only: behaviour, states and wording belong to the experience, flows to the journeys.
 - Write the design before the experience when neither exists.

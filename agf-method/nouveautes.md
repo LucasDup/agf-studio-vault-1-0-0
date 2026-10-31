@@ -3,6 +3,25 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.11.0
+
+La méthode est maintenant une commande, `agf-method`, que le programme d'installation met sur le poste ; le vault ne contient plus de dossier `agf-method/scripts/`.
+La mise à jour supprime ce dossier, même les fichiers que l'équipe y aurait ajoutés, et les skills appellent `agf-method <commande>`.
+Dans Copilot, il faut autoriser `shell(agf-method:*)` pour ne pas valider chaque commande.
+
+## 0.10.1
+
+Le contrôle du vault accepte maintenant, dans le tableau « Évolutions d'interface » d'une feature, un fichier écrit `interfaces/<fichier>`.
+Il le cherche dans le dossier `interfaces/` de l'architecture, là où la copie de l'API consommée est gardée.
+
+## 0.10.0
+
+Les repositories sont maintenant un tableau de l'architecture, plus un fichier par repository.
+Les « Contrats » deviennent des « Interfaces », fournies ou consommées par le produit.
+Un dossier garde le fichier d'API complet d'une interface consommée.
+Une opération se cite sous la forme `<interface>#<operationId>`.
+La mise à jour supprime les anciens fichiers de repository, après avoir montré le plan et obtenu votre accord.
+
 ## 0.9.2
 
 Une décision enregistrée sur un ticket peut citer l'ADR sous lequel elle a été prise, même quand cet ADR a été remplacé depuis.

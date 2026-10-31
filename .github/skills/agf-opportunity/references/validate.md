@@ -6,7 +6,7 @@ The result follows the format of `{project-root}/agf-method/findings.md`, writte
 ## Procedure
 
 1. Read the opportunity file, then `{skill-root}/artefacts/opportunity/checklist.md` and the PM's principles, which add to it.
-2. Run `check.py --paths <file>` and take its findings as mechanical notes.
+2. Run `agf-method check --paths <file>` and take its findings as mechanical notes.
 3. Walk the checklist's three dimensions: **Structure** (deterministic checks), **Contenu** (judgment), **Portes** (what the current status requires).
 4. For each unchecked item write a finding: precise location (section, entry of « Demandes »), quoted expression, severity, proposed fix.
 5. Also look, by need and not only by title, for a neighbouring opportunity that should receive these requests.
@@ -31,13 +31,13 @@ Constats
 - faible (n)
 
 Notes mécaniques
-- <ce que check.py ou transition.py ont relevé>
+- <ce que agf-method check ou agf-method transition ont relevé>
 ```
 
 Surface the overall verdict first, then critical and high findings one by one, the rest as a single line.
-For each one the user chooses: fix, discuss, defer (an open question through `entries.py question`) or ignore.
+For each one the user chooses: fix, discuss, defer (an open question through `agf-method entries question`) or ignore.
 
 ## Record
 
-Give the verdict in the conversation, then record it as a decision of the opportunity through `entries.py decision`; no report is written.
-A status change then goes through `transition.py set`, which decides the `[script]` lines and returns in `to_confirm` the part of the gate to confirm with the user.
+Give the verdict in the conversation, then record it as a decision of the opportunity through `agf-method entries decision`; no report is written.
+A status change then goes through `agf-method transition set`, which decides the `[script]` lines and returns in `to_confirm` the part of the gate to confirm with the user.

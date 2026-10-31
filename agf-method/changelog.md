@@ -3,6 +3,85 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.11.0] - 2026-10-24
+
+The method's scripts are one command, `agf-method`, installed on the machine from a wheel the zip carries, and the loop's tools are the package `agf-loop`.
+
+### Added
+
+- **cli**: add the agf-method command over the modules
+- **cli**: add agf-method install, the installers run it
+
+### Fixed
+
+- **cli**: agf-method install --help prints its own usage line
+
+### Changed
+
+- **delivery**: open G-226, the loop's tools are a copy
+- **loop**: install agf-loop from the umbrella, drop the copy
+- **delivery**: close G-226, the loop is the package agf-loop
+- **delivery**: open G-227, the scripts are a copy in each vault
+- **package**: move the scripts into src/agf_method, keep their mains
+- **package**: make the project a wheel, tests import agf_method
+- **zip**: carry the wheel, install it, drop the old scripts
+- **tools**: run validate_skills in the project env
+- **tools**: resolve the skills' script paths to the package modules
+- **tools**: the old script path resolves to a package module
+- **package**: the scripts are the agf-method command (D37)
+- **package**: ignore the wheel folder of an unzipped package
+- **package**: call agf-method <command> from skills and agents
+- **tools**: SCR-01 checks agf-method commands, drop the path bridge
+- **package**: the skills call the command, close G-227
+- **tools**: install the agf-method command in the headless image
+- **package**: the vault readme names the command to promote
+- **delivery**: open the 0.11.0 release, G-226 and G-227 target it
+- **package**: name the command a command, not a script
+
+## [0.10.1] - 2026-10-23
+
+A consumed interface's spec, cited as `interfaces/<file>` in a feature, is a valid file.
+
+### Fixed
+
+- **check**: a consumed spec in interfaces/ is a valid Fichier (G-225)
+
+### Changed
+
+- **delivery**: open G-225, a consumed spec in interfaces/ is refused
+- **check**: interfaces/<file> resolves in the spec folder (G-225)
+- **help**: interfaces/<fichier> is resolved in the architecture's spec folder
+- **delivery**: the 0.10.1 backlog is done
+
+## [0.10.0] - 2026-10-23
+
+The architecture lists its repositories in a table and its interfaces, provided and consumed, with specs.
+
+### Added
+
+- **migrate**: rename-heading, reshape-table and files-to-rows (D112)
+- **vault**: read a spec's operations and an Interfaces table (D112)
+- **architecture**: repositories are a table, the type is retired (D112)
+- **architecture**: Contrats become Interfaces (D112)
+- **check**: consumed specs and checked operation citations (D112)
+- **migrate**: 0.10.0 folds repositories into rows and renames Contrats
+
+### Fixed
+
+- **migrate**: reshape-table keeps an unnamed column and notes it (D112)
+- **migrate**: files-to-rows gives a retired repository no row (D112)
+- **links**: interfaces prints a spec's place, not a resolved path (D112)
+- **vault**: table readers split on unescaped pipes (D112)
+
+### Changed
+
+- **delivery**: G-224, backlog and roadmap of 0.10.0
+- **method**: D112, interfaces and operations in the glossary
+- **method**: help and conventions for interface citations
+- **method**: REQ-07.29 and the old names of D112 swept
+- **scripts**: the operation line scan has known false positives (D112)
+- **delivery**: the 0.10.0 backlog is done
+
 ## [0.9.2] - 2026-10-23
 
 A ticket's recorded decisions may name the ADRs they were made under.

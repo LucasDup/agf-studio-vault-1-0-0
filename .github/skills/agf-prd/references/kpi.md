@@ -25,22 +25,22 @@ Spoken in the PM's voice; use the product glossary's terms verbatim.
    What is not known yet is `à préciser` while the KPI is `draft`; never invent it.
 4. Fill « Cible »: baseline with unit, period and origin tag (say so, and why, when unknown; never invent one), target, target date, one line of justification.
    When optimising the KPI could be gamed, say in « Cible » which KPI must not degrade and why (the counter-metric, named in words).
-5. Get the ID: `ids.py next kpi --input '{"title": "…"}'` returns `{id, slug, file, path}` and creates nothing; write the template right after, with `status: draft`.
-   Then `check.py --paths <file>`; fix the errors.
+5. Get the ID: `agf-method ids next kpi --input '{"title": "…"}'` returns `{id, slug, file, path}` and creates nothing; write the template right after, with `status: draft`.
+   Then `agf-method check --paths <file>`; fix the errors.
 6. Ask whether this KPI feeds another one (`contributes_to`, no self-reference, no cycle); leave `null` otherwise.
 
 ## Update
 
-- Change only what the user asks and keep the history: a formula change starts a new comparable series, so record it as a decision (`entries.py decision <kpi-id> --input '<json>'`) or, if the meaning changes, create a new KPI that cites the old one in a decision.
+- Change only what the user asks and keep the history: a formula change starts a new comparable series, so record it as a decision (`agf-method entries decision <kpi-id> --input '<json>'`) or, if the meaning changes, create a new KPI that cites the old one in a decision.
 - A target change is a decision too (with its reason).
-- Unresolved formula or data issues are questions of the KPI (`entries.py question`), never written by hand.
+- Unresolved formula or data issues are questions of the KPI (`agf-method entries question`), never written by hand.
 
 ## Not measurable
 
 When the KPI cannot be measured yet, set it to `not-measurable` rather than drop it: features can still target it.
 The « Mesurabilité » section states a concrete blocker (missing data, instrumentation or access), the role who unblocks it and the next review date.
 No baseline or reading is invented; baseline and target may be `inconnue` with the decision needed.
-Set the status with `transition.py set <id> not-measurable`; confirm with the user what it returns as `to_confirm`.
+Set the status with `agf-method transition set <id> not-measurable`; confirm with the user what it returns as `to_confirm`.
 Remove the section when the status leaves `not-measurable`.
 
 ## Review
@@ -52,11 +52,11 @@ A KPI that is only an activity count, a vague source or a missing counter-metric
 ## Activate and retire
 
 - `active`: every « Formule » line is filled and unambiguous, baseline (with its origin), target and target date are set, the source is reachable and the data owner is named by role.
-  Use `transition.py set <id> active` and confirm the `to_confirm` part with the user.
+  Use `agf-method transition set <id> active` and confirm the `to_confirm` part with the user.
 - `retired` (final): no feature that is `draft`, `validated`, `ready` or `in-progress` still lists it as an expected outcome, and active KPIs that point to it through `contributes_to` are changed in the same move.
   To revive a retired KPI, create a new one that cites the old one.
 - The PM approves an activation, including when the skill runs during onboarding.
 
 ## Close
 
-Log the outcome (`logs.py event`, type `outcome`, the KPI's ID as `artefact`) and name the next step: features that target the KPI (`agf-feature`).
+Log the outcome (`agf-method logs event`, type `outcome`, the KPI's ID as `artefact`) and name the next step: features that target the KPI (`agf-feature`).

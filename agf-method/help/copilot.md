@@ -21,19 +21,20 @@ La méthode n'installe aucun réglage : c'est vous qui les posez dans VS Code, s
 
 ## Copilot CLI : éviter une validation par commande
 
-Copilot CLI demande votre accord avant chaque commande, y compris celles des scripts de la méthode.
+Copilot CLI demande votre accord avant chaque commande, y compris celles de la commande `agf-method`.
 La méthode n'installe aucun réglage : c'est vous qui lancez Copilot CLI avec les autorisations que vous choisissez.
 
 Réglage conseillé :
 
 ```sh
-copilot --allow-tool 'shell(uv:*)' --allow-tool 'write'
+copilot --allow-tool 'shell(agf-method:*)' --allow-tool 'shell(uv:*)' --allow-tool 'write'
 ```
 
-- `shell(uv:*)` autorise toute commande qui commence par `uv`, donc les scripts de la méthode (`uv run agf-method/scripts/…`).
+- `shell(agf-method:*)` autorise toute commande qui commence par `agf-method`, donc les commandes de la méthode (`agf-method entries …`).
+- `shell(uv:*)` autorise `uv`, pour les scripts propres à un skill (`uv run .github/skills/…/scripts/…`).
   Le risque : `uv` peut lancer n'importe quel script Python, pas seulement ceux de la méthode.
   Toute autre commande du terminal (`python3`, `cd`, `cat`, `sed`, `grep`, un pipe ou `&&`) n'est pas couverte : Copilot la demande ou la refuse.
-  Les agents s'en tiennent à ce réglage : une commande `uv run …` par appel, la lecture et la recherche par les outils de Copilot.
+  Les agents s'en tiennent à ce réglage : une commande `agf-method …` ou `uv run …` par appel, la lecture et la recherche par les outils de Copilot.
 - `write` autorise l'outil de modification à écrire des fichiers, sans vous demander à chaque fois.
   Le risque : une modification fausse est écrite sans que vous la voyiez avant.
   Cette autorisation ne couvre pas les écritures faites depuis une commande du terminal.
@@ -42,18 +43,18 @@ Les options `--allow-all-tools` et `--allow-all` (`--yolo`) autorisent tout, san
 Le risque : n'importe quelle commande peut s'exécuter sans vous demander, y compris supprimer des fichiers.
 Les règles d'interdiction (`--deny-tool`) l'emportent sur les autorisations.
 
-Le plugin de l'entreprise interdit d'écrire un fichier depuis le terminal (redirection `>` ou `>>`, `tee`, `cat <<`, `cp`, `mv`) : les skills de la méthode écrivent donc toujours avec un script ou avec l'outil de modification, jamais avec une commande du terminal.
+Le plugin de l'entreprise interdit d'écrire un fichier depuis le terminal (redirection `>` ou `>>`, `tee`, `cat <<`, `cp`, `mv`) : les skills de la méthode écrivent donc toujours avec une commande de la méthode ou avec l'outil de modification, jamais avec une commande du terminal.
 
-## Un script qui reçoit du texte
+## Une commande qui reçoit du texte
 
-Les scripts de la méthode qui reçoivent du texte (`--input -`) le lisent en JSON sur l'entrée standard.
+Les commandes de la méthode qui reçoivent du texte (`--input -`) le lisent en JSON sur l'entrée standard.
 Un agent qui n'a que le terminal le donne dans un here-document entre guillemets, jamais avec `echo '…' |`, car une apostrophe française ferme la chaîne et coupe le texte :
 
 ```sh
-uv run agf-method/scripts/entries.py decision prd --input - <<'EOF'
+agf-method entries decision prd --input - <<'EOF'
 {"text": "L'équipe garde l'export.", "reason": "…", "by": "…"}
 EOF
 ```
 
-Lancé sans rien d'envoyé, le script s'arrête aussitôt avec le code 2 et le dit.
+Lancé sans rien d'envoyé, la commande s'arrête aussitôt avec le code 2 et le dit.
 Sous le SDK, chaque lecture est une autorisation à part : les agents lisent avec l'outil de lecture, et non avec `find … | head` ou `cat`.

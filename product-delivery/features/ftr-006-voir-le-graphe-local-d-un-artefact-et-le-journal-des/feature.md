@@ -43,9 +43,9 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
 - Une date s'affiche en JJ/MM/AAAA, comme partout dans l'interface (`experience#d7`).
 - Accessibilité : `req-038` ; le graphe local se parcourt au clavier, et les listes de liens de `sc-005` en restent l'équivalent texte.
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
 | `artifact-graph` | `artifact-graph.yaml` | compatible | sty-058 |
 | `decision-log` | `decision-log.yaml` | compatible | sty-059 |

@@ -21,7 +21,7 @@ The UX designer's principles add to this list.
 ## Content (judgment: strong, adequate, thin or broken, with findings only where they add information)
 
 - [ ] **Inherit, then differ.** The interface system is named and the design records only what the product changes or adds; nothing restates the system's defaults.
-- [ ] **Company standard followed.** When the company knowledge names a mandatory design system, the product uses it, or an `exception` adr of the architecture, listed in its « Standards hérités », names the deviation and why, and the design cites it; the standard was read through `agf-company-knowledge`, not recalled, and a pin is verified with `company_knowledge.py get <id> --pin <version> --no-text`.
+- [ ] **Company standard followed.** When the company knowledge names a mandatory design system, the product uses it, or an `exception` adr of the architecture, listed in its « Standards hérités », names the deviation and why, and the design cites it; the standard was read through `agf-company-knowledge`, not recalled, and a pin is verified with `agf-method company-knowledge get <id> --pin <version> --no-text`.
 - [ ] **Brownfield names kept.** A token that exists in the code keeps its name (`md-sys-color-primary`); the group prefixes apply only to a token the product creates.
 - [ ] **Meaning held.** Each brand colour has one meaning, and « Jamais pour » stops it being used for another; when the sources do not say, the cell reads « non précisé par les sources », never an invented `[hypothèse]`.
 - [ ] **Contrast stated.** Every colour pair that carries text has a target ratio.

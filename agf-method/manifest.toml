@@ -1,5 +1,5 @@
 # Version du paquet et skills livrés (un nom par ligne, triés).
-version = "0.9.2"
+version = "0.11.0"
 
 skills = [
   "agf-architecture",
@@ -32,5 +32,6 @@ paths = [
   ".github/copilot-instructions.md",
   ".github/hooks/agf-usage.json",
   ".github/skills/agf-*",
+  ".vscode/settings.json",
   "agf-method",
 ]

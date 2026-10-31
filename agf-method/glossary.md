@@ -78,8 +78,8 @@ Statuses are written as their English values, in files and in sentences (« la s
 | `proposed` | requirement, adr |
 | `accepted` | adr |
 | `superseded` | adr (set by the script when the adr that supersedes it is accepted) |
-| `active` | prd, kpi, product glossary, capability, requirement, journey, screen, repository, architecture, design, experience |
-| `retired` | kpi, capability, requirement, journey, screen, repository |
+| `active` | prd, kpi, product glossary, capability, requirement, journey, screen, architecture, design, experience |
+| `retired` | kpi, capability, requirement, journey, screen |
 | `dropped` | opportunity, feature, tickets |
 
 Question states (REQ-16.7) are `open`, `answered`, `dropped` and `moved`; the reasons of a history entry add `replaced`, `corrected` and `kept` (G-086).
@@ -133,7 +133,9 @@ The act keeps its French word: « découpage » for a breakdown, « revue » for
 | embedded and external mode | le mode embedded ; le mode external | mode intégré, mode embarqué, mode externe, mode séparé | Embedded: the vault lives in the application repository. External: it is its own repository. |
 | package | le package | paquet, kit | |
 | setup, update | le setup ; une update | upgrade | « installation » and « mise à jour » are understood and not checked: they are ordinary nouns (« la mise à jour d'un artefact »). |
-| repository, declared repository | un repository | dépôt, dépôt de code, repo, référentiel | The teams say « repository », never « dépôt de code ». Its file (`architecture/repositories/<name>.md`, D111) says what it holds; the ID is the declared name, and `kind: acceptance` marks the acceptance repository. |
+| repository, declared repository | un repository | dépôt, dépôt de code, repo, référentiel | The teams say « repository », never « dépôt de code ». Its row in the architecture's « Repositories » table (D112) says what it holds, under the name the config declares, and the role `acceptance` marks the acceptance repository. |
+| interface (provided, consumed) | une interface ; fournie, consommée | contrat (for the catalogue's rows), API (when the kind is not an API), service | An external or internal boundary the product serves or calls; the architecture's « Interfaces » table lists them. |
+| operation | une opération | endpoint, route, ressource (for an operationId) | The thing an interface exposes, cited `<interface>#<operationId>`. |
 | git | branch ; commit ; merge ; merge request ; MR ; push ; git conflict | branche, fusion, demande de fusion, pull request, conflit git, conflit de merge | |
 | logs | usage log ; session log | journal, journal d'usage, journal de session, memlog, télémétrie | |
 | session | la session | session de travail | |
@@ -182,7 +184,7 @@ The supervisor's answer from the vault is a « réponse du vault », with « non
 | consistency check | contrôle de cohérence | lint | |
 | history file (`product-delivery/history/`) | historique | | |
 | what the inbox skill writes beside a document | résumé | | |
-| change to a feature's contract (REQ-07.28) | évolution de contrat | | |
+| change to a feature's interface (REQ-07.28) | évolution d'interface | | |
 | headless run (D69) | exécution headless | | As credited in entries. |
 | company knowledge (the default: the enterprise constraints) | connaissances d'entreprise | référentiel d'entreprise, base de connaissances, doctrines | « doctrines », « socles », « cadre d'archi » are understood when pilots say them; the shipped corpus is « les contraintes d'entreprise ». |
 | a rule of the company knowledge an artefact relies on | contrainte d'entreprise ; standard hérité | norme, règle d'entreprise | Cited as `ck:<id>` with its version. |

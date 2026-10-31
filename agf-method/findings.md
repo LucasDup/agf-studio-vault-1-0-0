@@ -63,11 +63,11 @@ Constats
 - faible (n)
 
 Notes mécaniques
-- <ce que `check.py` ou `transition.py` ont relevé, le cas échéant>
+- <ce que `agf-method check` ou `agf-method transition` ont relevé, le cas échéant>
 ```
 
 Un sous-agent revu en parallèle ne renvoie que le résumé compact : verdict global, verdicts par dimension, nombre de constats par gravité, et ses 2 à 5 constats principaux.
-Quand les sous-agents ne sont pas disponibles, les revues se font l'une après l'autre, et chacune est consignée dans le session log (`memlog.py append`) avant la suivante.
+Quand les sous-agents ne sont pas disponibles, les revues se font l'une après l'autre, et chacune est consignée dans le session log (`agf-method memlog append`) avant la suivante.
 Une revue contradictoire garde sa voix : ses constats ne sont pas adoucis.
 
 ## Que faire de chaque constat
@@ -79,10 +79,10 @@ Pour chacun, l'utilisateur choisit :
 |---|---|
 | corriger | Le skill de l'artefact applique la correction, puis revalide ce qui a changé |
 | discuter | On en parle avec l'utilisateur avant de décider |
-| reporter | On l'inscrit comme question ouverte de l'artefact (`entries.py question`), avec un responsable et une date de revue |
+| reporter | On l'inscrit comme question ouverte de l'artefact (`agf-method entries question`), avec un responsable et une date de revue |
 | ignorer | On ne fait rien ; si le constat portait sur une règle, on le consigne comme décision |
 
 ## Consigner le verdict
 
-Le verdict est donné dans la conversation, puis consigné comme une décision de l'artefact validé, par `entries.py decision` : le verdict global, les constats corrigés, reportés ou ignorés, et la raison.
+Le verdict est donné dans la conversation, puis consigné comme une décision de l'artefact validé, par `agf-method entries decision` : le verdict global, les constats corrigés, reportés ou ignorés, et la raison.
 Le rapport lui-même est jetable : il n'est ni écrit dans le vault ni commité.

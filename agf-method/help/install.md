@@ -39,9 +39,10 @@ Avec Copilot CLI, ou sans le programme, en terminal :
 
 1. Décompresser le package n'importe où.
 2. Créer le repository vide du vault sur GitLab et le cloner.
-3. Dans un terminal, à la racine du vault, lancer `uv run <package>/agf-method/scripts/setup.py setup`.
-   Le script montre le plan : prérequis, fichiers à copier, ce qui manque.
-   Le relancer avec `--apply` copie les fichiers, génère les agents et ajoute le fichier de hooks, le bloc de `.github/copilot-instructions.md`, les entrées de `.gitignore` et le bloc de `.gitattributes`.
+3. Dans un terminal, installer la commande `agf-method` : `uv tool install --force --no-index <package>/agf-method/dist/agf_method-*.whl`.
+   Puis, à la racine du vault, lancer `agf-method install --package-root <package>`.
+   La commande montre le plan : prérequis, fichiers à copier, ce qui manque, et l'ancien dossier `agf-method/scripts/` du vault à retirer lors d'une mise à jour.
+   La relancer avec `--apply` copie les fichiers, génère les agents et ajoute le fichier de hooks, le bloc de `.github/copilot-instructions.md`, les entrées de `.gitignore` et le bloc de `.gitattributes`.
 4. Dans Copilot, le Supervisor lance le skill setup : il applique le plan sans poser de question sur les repositories, et ne demande un accord que si le plan retire des fichiers.
 5. Le setup se termine par un état, puis le Supervisor enregistre les fichiers du setup dans git (skill git, voir `git.md`) ; le travail suivant est enregistré de la même façon, sans rien vous demander.
 
@@ -49,16 +50,16 @@ Avec Copilot CLI, ou sans le programme, en terminal :
 
 git, `uv` (il télécharge Python 3.11 ou plus récent au premier usage), jq et un shell pour les hooks d'usage, et Copilot CLI (0.0.422 ou plus) ou VS Code (1.109.3 ou plus).
 Le shell est `sh` sous Windows (Scoop l'apporte avec git : `scoop install git`, `scoop install uv`, `scoop install jq`) et `bash` ailleurs.
-Le script de setup vérifie chaque prérequis et dit comment installer celui qui manque.
+La commande de setup vérifie chaque prérequis et dit comment installer celui qui manque.
 
 ## Un collègue arrive
 
-Il clone le vault avec git : le vault et ses scripts (`agf-method/scripts/`) sont enregistrés dans le vault, il n'y a pas d'autre entrée dans le programme.
+Il clone le vault avec git : le vault est enregistré dans git, mais les scripts ne sont plus dans le vault : ils sont dans la commande `agf-method`, que le programme d'installation met sur son poste.
 Sous Windows (`installer-agf-method-windows.bat`) ou sous macOS (`installer-agf-method-macos.command`), il décompresse le package et double-clique sur le programme, en donnant le dossier cloné : le programme prépare son poste et ne change rien quand la version du package est celle du vault.
 Puis il redémarre VS Code et ouvre le dossier du vault.
 
 Si son package est plus ancien que le vault, le programme le refuse.
-Il lance alors le `setup.py` du vault lui-même (`uv run agf-method/scripts/setup.py setup --apply`), qui garde la version installée et clone les repositories.
+Il lance alors la commande déjà installée sur son poste (`agf-method install --apply`, sans `--package-root`), qui garde la version installée et clone les repositories.
 
 Ailleurs, il clone le vault et parle au Supervisor.
 Le programme de setup clone les repositories déclarés qui manquent ; le Supervisor vérifie l'état et signale un clone qui manquerait encore.
@@ -73,11 +74,11 @@ L'état signale aussi quand la version installée diffère de celle du package.
 1. Décompresser la nouvelle version du package.
    Sous Windows (`installer-agf-method-windows.bat`) ou sous macOS (`installer-agf-method-macos.command`), double-cliquer sur le programme et donner le dossier du vault : il lance les étapes 2 et 3.
    Le programme refuse un package plus ancien que la version installée dans le vault, et liste les fichiers que l'update retire.
-2. Lancer `setup.py setup` depuis ce package : le plan montre le changement de version, les fichiers remplacés, les skills retirés supprimés, les agents régénérés et les nouvelles questions.
+2. Lancer `agf-method install --package-root <package>` à la racine du vault : le plan montre le changement de version, les fichiers remplacés, les skills retirés supprimés, les agents régénérés et les nouvelles questions.
 3. Le relancer avec `--apply`.
 4. Dans Copilot, le Supervisor ne pose que les nouvelles questions.
 5. À l'ouverture de la session suivante, le Supervisor commence par annoncer que la méthode a changé, dit ce que l'update a laissé à refaire et propose de le faire, puis raconte en mots simples ce qui est nouveau depuis la dernière fois, même si plusieurs versions ont été sautées.
 
-Une update remplace seulement ce qui vient de la méthode (les skills et agents préfixés `agf-`, les scripts, l'aide).
+Une update remplace seulement ce qui vient de la méthode (les skills et agents préfixés `agf-`, la commande `agf-method`, l'aide).
 Elle ne modifie jamais les réponses du setup dans `config.toml` (elle y note seulement la dernière version dont les nouveautés vous ont été présentées), ni `custom/`, ni les logs, ni les dossiers du produit, ni `repositories/`, ni les skills et agents de l'équipe.
 Une version majeure peut casser des choses : lire le plan avant d'appliquer.

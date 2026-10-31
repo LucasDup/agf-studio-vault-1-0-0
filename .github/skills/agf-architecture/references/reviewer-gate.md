@@ -7,7 +7,7 @@ It runs per adr: each `proposed` adr is reviewed on its own, with the architectu
 Forked from `bmad-architecture/references/reviewer-gate.md`, without the HTML report and the review files: results are given inline in the format of `{project-root}/agf-method/findings.md`, and no report file is written.
 
 Cheap deterministic pass first: `uv run {skill-root}/scripts/lint_architecture.py product-knowledge/architecture/ARCHITECTURE.md` settles the mechanical misses of the document (unversioned stack rows, an empty or misplaced Mermaid diagram) and `uv run {skill-root}/scripts/lint_adr.py <adr file>` those of one decision (its kind, missing sections, dates, `supersedes`), so reviewers spend judgment on the semantic half.
-Placeholders and size belong to `transition.py`.
+Placeholders and size belong to `agf-method transition`.
 
 ## Assemble the menu
 
@@ -29,19 +29,19 @@ Once the gate runs, the checklist walker and the two named lenses always run; on
 Dispatch every entry as a parallel subagent against the architecture, in a fresh context: an independent reviewer finds the divergences the author talks past.
 Each returns ONLY a compact summary in the format of `{project-root}/agf-method/findings.md` (overall verdict, verdict per dimension, number of findings per severity, its 2 to 5 main findings); the parent never holds a full review.
 An inline self-check does not count.
-Without subagents, run them one after the other and log each result in the session (`memlog.py append`) before the next.
+Without subagents, run them one after the other and log each result in the session (`agf-method memlog append`) before the next.
 
 ## What to do with the findings
 
 Give a one-sentence verdict, then the critical and high findings one by one; medium and low roll into one tail line (« et N autres »).
 For each finding the user chooses: fix, discuss, defer (« Reporté » or an open question of the architecture) or ignore.
 **At Finalize this is your own gate**: apply the clear fixes rather than handing over a list, and surface only what genuinely needs the user.
-A hole found by the adversarial lens is closed with a new adr (`ids.py next adr`, then the adr template), never by editing an `accepted` or `superseded` one; a `proposed` adr under review is fixed in place.
-Record the verdict with `entries.py decision architecture --input '<json>'`, one decision per adr, whose text names the `adr-<nnn>` and says accepted or refused: in a factory vault `transition.py set adr-<nnn> accepted` reads the reviewer's verdict there.
+A hole found by the adversarial lens is closed with a new adr (`agf-method ids next adr`, then the adr template), never by editing an `accepted` or `superseded` one; a `proposed` adr under review is fixed in place.
+Record the verdict with `agf-method entries decision architecture --input '<json>'`, one decision per adr, whose text names the `adr-<nnn>` and says accepted or refused: in a factory vault `agf-method transition set adr-<nnn> accepted` reads the reviewer's verdict there.
 
 ## Headless
 
 A headless run has no user to pick lenses, and often no subagents and no web.
 The checklist walker and the mechanical lints always run, inline.
-A lens that needs a tool the run lacks (the verification lens needs the web or the code, the adversarial lens needs subagents or a fresh context) is not run quietly and not skipped silently: each becomes one non-blocking open question of the architecture (`entries.py question architecture --input '<json>'`) that names the lens and what it lacked, and the run ends `partial`.
+A lens that needs a tool the run lacks (the verification lens needs the web or the code, the adversarial lens needs subagents or a fresh context) is not run quietly and not skipped silently: each becomes one non-blocking open question of the architecture (`agf-method entries question architecture --input '<json>'`) that names the lens and what it lacked, and the run ends `partial`.
 A second headless pass, started where the tools exist and given those questions, runs the missing lens and answers each question with the verdict as a decision of the architecture.

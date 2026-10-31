@@ -14,7 +14,7 @@ replaces: null
 
 <!--
 Lean artefact: a promoted source is the frozen evidence of a file the team dropped in `inbox/`; other artefacts cite it by ID (`src-nnn`), never by its inbox path.
-Written only by the inbox skill, and only by `inbox.py promote` for the frontmatter and the frozen text; the model writes the digest.
+Written only by the inbox skill, and only by `agf-method inbox promote` for the frontmatter and the frozen text; the model writes the digest.
 Frontmatter notes (remove with the comments):
 - origin: how the document knows what it says, one of the five origins of `conventions.md` (`stakeholder-claim`, `document`, `measurement`, `direct-observation`, `inference`); the body tags each finding with the matching tag.
 - dated: the document's own date (YYYY-MM-DD), not the day it was promoted: git has that date.

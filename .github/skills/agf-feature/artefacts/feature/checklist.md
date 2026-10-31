@@ -13,8 +13,8 @@ Gates say what each status requires.
 - [ ] `status` is one of `draft`, `validated`, `ready`, `in-progress`, `done`, `dropped`, and a change follows an allowed transition.
 - [ ] Every ID in `kpis` and `depends_on` resolves to an existing artefact of the right type.
 - [ ] No list of requirements, stories or reverse links is stored in the file.
-- [ ] Sections are present in this order: Pourquoi, Résultat attendu, Périmètre, Évolutions de contrat, Terminé quand, then Hypothèses when not empty, then Décisions and Questions ouvertes (created by `entries.py`, in that order).
-- [ ] « Évolutions de contrat » is « Aucune. » or a table whose every row has a contract named in the architecture's `## Contrats`, a file in `contracts/` and a nature `compatible` or `cassant`, and every file of `contracts/` has a row.
+- [ ] Sections are present in this order: Pourquoi, Résultat attendu, Périmètre, Évolutions d'interface, Terminé quand, then Hypothèses when not empty, then Décisions and Questions ouvertes (created by `agf-method entries`, in that order).
+- [ ] « Évolutions d'interface » is « Aucune. » or a table whose every row has an interface named in the architecture's `## Interfaces` (provided or consumed), a file in `contracts/` (or a `<repo>:<path>`, an `interfaces/<file>`) and a nature `compatible` or `cassant`, and every file of `contracts/` has a row.
 - [ ] No leftover placeholder or guidance comment.
 - [ ] No section for delivery plan, shipping, measurement or evaluation.
 - [ ] Every KPI in `kpis` has a row in the outcome table, and every row names a KPI in `kpis`.
@@ -31,7 +31,7 @@ Gates say what each status requires.
 - [ ] Scope describes WHAT, not HOW: no implementation prescription.
 - [ ] Out of scope is explicit and has at least one entry that a reader might wrongly assume is included.
 - [ ] Every constraint bends a design decision; one that rules nothing out is cut.
-- [ ] Every contract change is `compatible` unless a decision explains why not; a `cassant` row is a whole new contract.
+- [ ] Every interface change is `compatible` unless a decision explains why not; a `cassant` row is a whole new interface.
 - [ ] "Terminé quand" has 3 to 6 checks, each observable without opening a story, each failing today, none of them "all stories closed".
 - [ ] Each check that describes product behaviour cites the requirement criterion it proves; a behaviour with no requirement is reported as a missing requirement.
 - [ ] The checks cover the outcome and the scope, not only the happy path.
@@ -60,7 +60,7 @@ Gates say what each status requires.
 - [ ] The breakdown workflow has cut the feature's stories.
 - [ ] Coverage: every acceptance criterion of the `proposed` functional requirements naming this feature is cited by at least one of its stories, and every `proposed` non-functional requirement naming it is cited by at least one story.
 - [ ] The feature's decision in force carries `Verdict : acceptée`.
-- [ ] Each contract change is confirmed by the developer, the UX designer, the PM and the architect, each confirmation recorded in the decisions.
+- [ ] Each interface change is confirmed by the developer, the UX designer, the PM and the architect, each confirmation recorded in the decisions.
 - [ ] Each breaking change has a decision with the reason and the architect's analysis of the impact on the consumers.
 
 ### Entering `in-progress`

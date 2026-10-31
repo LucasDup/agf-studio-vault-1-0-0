@@ -1,0 +1,76 @@
+# 0.10.0 (G-224, D112): the repositories become a table of the architecture, « Contrats » becomes « Interfaces ».
+# Every operation does nothing when its postcondition already holds; see scripts/migrate.py for the kinds.
+# A vault from before 0.8.0 runs 0.8.0 first (it writes the repository files) and then this one (it folds them back).
+
+[migration]
+version = "0.10.0"
+summary = [
+  "Les repositories deviennent un tableau « Repositories » de ARCHITECTURE.md : chaque fichier de product-knowledge/architecture/repositories/ y devient une ligne, puis le fichier est supprimé (les sections Pile, Contrats et Tests d'un fichier ne passent pas dans le tableau : une note les liste).",
+  "« Contrats » devient « Interfaces » : chaque ligne existante est une interface fournie, et trois colonnes s'ajoutent (Version, Authentification, Double de test).",
+  "Dans les features, « Évolutions de contrat » devient « Évolutions d'interface » (en-tête Interface) ; le dossier contracts/ d'une feature ne change pas.",
+]
+
+[[op]]
+kind = "files-to-rows"
+glob = "product-knowledge/architecture/repositories/*.md"
+when-type = "repository"
+into = "product-knowledge/architecture/ARCHITECTURE.md"
+heading = "Repositories"
+before = ["Contrats", "Interfaces", "Pile technique"]
+columns = ["Repository", "Rôle", "Contenu", "Intégration continue"]
+
+[[op]]
+kind = "rename-heading"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+from = "Contrats"
+to = "Interfaces"
+
+[[op]]
+kind = "reshape-table"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+heading = "Interfaces"
+columns = [
+  { name = "Interface", from = "Contrat" },
+  { name = "Sens", value = "fournie" },
+  { name = "Type" },
+  { name = "Propriétaire" },
+  { name = "Emplacement" },
+  { name = "Version", value = "—" },
+  { name = "Authentification", value = "—" },
+  { name = "Double de test", value = "—" },
+]
+
+[[op]]
+kind = "rename-heading"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+from = "Évolutions de contrat"
+to = "Évolutions d'interface"
+
+[[op]]
+kind = "reshape-table"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+heading = "Évolutions d'interface"
+columns = [
+  { name = "Interface", from = "Contrat" },
+  { name = "Fichier" },
+  { name = "Nature" },
+  { name = "Story", value = "" },
+]
+
+[[op]]
+kind = "add-frontmatter"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+key = "template_version"
+value = "template"
+
+# Only a feature at version 6 moves to 7: an older one still owes the changes of its own versions (`slice` since 6),
+# which its skill makes at its next change, and raising its number here would skip them.
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+key = "template_version"
+from = "6"
+to = "7"

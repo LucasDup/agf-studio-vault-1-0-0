@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture de Factura
 status: active
-template_version: 6
+template_version: 7
 ---
 
 # Architecture de Factura
@@ -41,13 +41,21 @@ flowchart LR
 | Données et formats (identifiants, dates, erreurs, enveloppes) | Identifiants UUID v7 ; dates en UTC au format ISO 8601, converties à l'affichage ; erreurs HTTP au format `application/problem+json`. |
 | État et transverse (mutation, erreurs, journalisation, configuration, authentification) | Une facture émise n'est jamais modifiée : on émet un avoir ; journaux JSON sans donnée client ; configuration par variables d'environnement ; authentification par session, un compte appartient à une seule entreprise. |
 
-## Contrats
+## Repositories
 
-| Contrat | Type | Propriétaire | Emplacement |
+| Repository | Rôle | Contenu | Intégration continue |
 |---|---|---|---|
-| API publique de Factura | API | `factura-api` | `factura-api:openapi/factura.yaml` |
-| Message `email.a-envoyer` | événement | module `cap-relances` | `factura-api:src/adapters/queue/schemas/email-a-envoyer.json` |
-| Format d'export comptable | données | module `cap-export-comptable` | `factura-api:src/modules/export-comptable/format.md` |
+| factura-api | back end | L'API, les modules métier et les adaptateurs. | `ci/build`, `ci/contract` |
+| factura-web | front end | L'interface web en React. | `ci/build` |
+
+## Interfaces
+
+| Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
+|---|---|---|---|---|---|---|---|
+| API publique de Factura | fournie | API | `factura-api` | `factura-api:openapi/factura.yaml` | 1.0 | session | — |
+| Message `email.a-envoyer` | fournie | événement | module `cap-relances` | `factura-api:src/adapters/queue/schemas/email-a-envoyer.json` | — | — | — |
+| Format d'export comptable | fournie | données | module `cap-export-comptable` | `factura-api:src/modules/export-comptable/format.md` | — | — | — |
+| gitlab-api | consommée | API | GitLab | `interfaces/gitlab-api.yaml`, `https://gitlab.example.com/openapi.yaml` | v4 | jeton | sandbox |
 
 ## Pile technique
 

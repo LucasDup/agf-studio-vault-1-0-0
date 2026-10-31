@@ -16,8 +16,8 @@ When the attribute wanted is not offered, say so plainly and invent no field.
 ## Conventions
 
 - `{project-root}` is the nearest folder above the working directory that contains `agf-method/`; `{skill-root}` is this skill's folder.
-- Shared scripts are called as `uv run {project-root}/agf-method/scripts/<x>.py`: `resolve.py` (`--list`, `--skill`, `--artefact`, `--all`) and `agents.py` (`generate --agent`); a script's JSON is told to the user in French.
-  One command per shell call, always `uv run …`: never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
+- Shared commands are called as `agf-method <command>`: `agf-method resolve` (`--list`, `--skill`, `--artefact`, `--all`) and `agf-method agents` (`generate --agent`); a command's JSON is told to the user in French.
+  One command per shell call, always `agf-method …` (or `uv run …` for a script of the skill): never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
   When no search tool exists, the one shell form allowed is a bounded, quoted `grep -rn '<pattern>' <folder>` (`-l` for a listing, at most one folder, never the whole vault), never an unquoted pattern.
 - Never delete a file; no script writes the override: you edit it yourself and keep the team's comments.
 
@@ -28,7 +28,7 @@ Offer to invoke the skill `agf-setup` and stop if the user declines.
 
 ## Activation
 
-1. Run `resolve.py --skill agf-customize`; treat `persistent_facts` as context (entries prefixed `file:` are read).
+1. Run `agf-method resolve --skill agf-customize`; treat `persistent_facts` as context (entries prefixed `file:` are read).
 2. Voice: read the persona section of `.github/agents/agf-super-agent.agent.md` and speak as the supervisor until the skill ends; the return to the previous agent is not announced.
    Each message starts with the active agent's icon.
 3. Greet the user.
@@ -38,13 +38,13 @@ Offer to invoke the skill `agf-setup` and stop if the user declines.
 - **Directed**: a precise surface and a precise change: go to step 3.
 - **Exploratory** ("que puis-je personnaliser ?"): step 2.
 - **Review or iterate**: the user wants to review or change an existing customization: step 2, leading with the surfaces that already have a file in `custom/`; read that file in step 3 before composing.
-- **Fix** ("corrige notre personnalisation", REQ-02.13): run `resolve.py --all` and take the problems it reports (file, key, reason, suggested fix) as the starting point for step 4.
+- **Fix** ("corrige notre personnalisation", REQ-02.13): run `agf-method resolve --all` and take the problems it reports (file, key, reason, suggested fix) as the starting point for step 4.
 - **Cross-cutting**: the request could live on several surfaces: go to step 3 and choose the surface with the user.
 
 ## Step 2: discover
 
 ```bash
-uv run {project-root}/agf-method/scripts/resolve.py --list
+agf-method resolve --list
 ```
 
 It returns each surface (`kind`: `agent`, `skill` or `artefact`; `name`), whether a `custom/` file exists (`has_custom`) and what the team may override (`overridable`: name, merge rule, French description).
@@ -86,10 +86,10 @@ Overrides are sparse: only the fields being changed, never a copy of the shipped
    Never silently overwrite.
 2. Wait for an explicit yes.
 3. Write the file, creating `custom/` if needed.
-4. Check: `resolve.py --all`, then the resolution of the surface (`--skill <skill>` or `--artefact <type>`); show the merged result and point out the changed fields.
+4. Check: `agf-method resolve --all`, then the resolution of the surface (`--skill <skill>` or `--artefact <type>`); show the merged result and point out the changed fields.
    If the check fails, fix the file or revert it: a file is never left invalid.
    If the setting did not land (field unchanged, wrong name, wrong merge rule), go back to step 4 with the output as context.
-5. For an agent, regenerate its file with `agents.py generate --agent <agent>` (the change reaches Copilot only this way) and show the result.
+5. For an agent, regenerate its file with `agf-method agents generate --agent <agent>` (the change reaches Copilot only this way) and show the result.
 6. Summarise in French what changed and where the file lives, and remind the user that `custom/` is shared by the team and saved with the product's vault the next time the work is saved (`agf-git`).
    Never commit or merge yourself.
 
@@ -103,5 +103,5 @@ Then come back to the previous agent, without announcing it.
 
 ## Outcome
 
-At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-customize", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-customize", "detail": "<court>"}`.
+At the end, record the outcome with `agf-method logs event --input '{"type": "outcome", "skill": "agf-customize", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (command error, refusal), `{"type": "friction", "skill": "agf-customize", "detail": "<court>"}`.
 Never record the user's text, a document's content or a path.

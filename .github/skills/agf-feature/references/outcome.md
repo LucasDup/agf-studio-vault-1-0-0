@@ -7,7 +7,7 @@ The KPIs are recommended, never blocking: propose them, and a feature always sta
 
 1. Write one sentence first: for whom, what changes.
    It is a world-change moment, concrete enough to be decided by a measurement or a demonstration; « les utilisateurs adorent » does not qualify.
-2. Look for the KPIs the feature should move: the `kpis` of the opportunities that the grouped requirements list, then `product-knowledge/kpis/` (`links.py index` and the files).
+2. Look for the KPIs the feature should move: the `kpis` of the opportunities that the grouped requirements list, then `product-knowledge/kpis/` (`agf-method links index` and the files).
    Propose one or two; if the user declines, delete the table and record the decline as a decision.
    A KPI that does not exist yet is created by `agf-prd` (the KPIs' only writer, no voice change).
 3. One table row per KPI, and every KPI of the frontmatter `kpis` appears in the table, and the reverse.

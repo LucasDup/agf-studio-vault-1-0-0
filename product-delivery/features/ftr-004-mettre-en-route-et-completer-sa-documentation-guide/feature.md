@@ -45,14 +45,14 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - Chaque étape qui écrit un artefact passe par une conversation et « OK » (feature de la discussion avec un agent, `adr-073`) ; seul un fichier joint est déposé par le back end, dans `inbox/` du worktree, après ses contrôles.
 - Le dossier des données sur le poste, le clone du vault depuis son remote et le nettoyage (`adr-072`) entrent avec cette feature ; d'ici là, `ftr-005` garde le chemin déclaré du clone d'`adr-070` (`ftr-004#d26`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `space-setup` | `space-setup.yaml` | compatible | |
-| `space-progress` | `space-progress.yaml` | compatible | |
-| `space-code-repositories` | `space-code-repositories.yaml` | compatible | |
-| `conversation-attachments` | `conversation-attachments.yaml` | compatible | |
+| `space-setup` | `space-setup.yaml` | compatible |  |
+| `space-progress` | `space-progress.yaml` | compatible |  |
+| `space-code-repositories` | `space-code-repositories.yaml` | compatible |  |
+| `conversation-attachments` | `conversation-attachments.yaml` | compatible |  |
 
 `space-setup`, `space-progress`, `space-code-repositories` et `conversation-attachments` sont de nouvelles routes de la section « Contrats » de l'architecture, écrites en entier dans `contracts/` (`adr-058`).
 

@@ -43,7 +43,7 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - Le jeton GitHub passe au conteneur de session par son entrée standard, jamais par sa configuration ; un conteneur ne porte que le jeton de la session qui l'a lancé (`adr-064`, `adr-046`, `req-032`).
 - Le push suit `adr-065` : relecture de la branche distante, fusion selon `adr-049`, fusion dite faite seulement après le push.
 
-## Évolutions de contrat
+## Évolutions d'interface
 
 Aucune. Les issues de « OK » passent par les contrats `conversation-review` et `conversation-stream` de `ftr-002` ; un champ ou un code d'erreur qui leur manquerait est écrit par l'Architect au découpage `[hypothèse]`.
 

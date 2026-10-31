@@ -6,7 +6,7 @@
 
 Forked from BMAD's lint_spine.py: a script counts IDs and spots missing fields better than a prompt;
 the semantic half (is a rule enforceable? does the boundary make sense?) stays with the reviewer.
-Placeholders (<…>, TBD, TODO) and size are checked by transition.py, not here.
+Placeholders (<…>, TBD, TODO) and size are checked by agf-method transition, not here.
 
 Usage: uv run lint_architecture.py <ARCHITECTURE.md>
 The decisions are ADR files of their own (D111), linted one at a time by `lint_adr.py`.

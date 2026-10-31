@@ -47,13 +47,13 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - Isolation des sessions (`req-031`), aucun secret exposé (`req-032`), conversations chiffrées (`req-033`), aucune fusion en erreur (`req-036`) ; le temps de réponse (`req-039`) se mesure dès cette feature et se juge sur le serveur (`cap-nfr#d5`).
 - L'identité portée par les commits est celle de l'utilisateur du poste, lue dans sa configuration git `[hypothèse]` (`adr-053`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `conversations` | `conversations.yaml` | compatible | |
-| `conversation-stream` | `conversations.yaml` | compatible | |
-| `conversation-review` | `conversations.yaml` | compatible | |
+| `conversations` | `conversations.yaml` | compatible |  |
+| `conversation-stream` | `conversations.yaml` | compatible |  |
+| `conversation-review` | `conversations.yaml` | compatible |  |
 
 ## Terminé quand
 

@@ -16,7 +16,7 @@ Never invent a missing piece to close a gap: put it in "Questions ouvertes".
 A requirement missing for a step is a finding for the capability skill, not something to write here.
 Step IDs (`s1`, `s2`...) never change once other artefacts cite them (`jrn-001#s3`): add new steps at the end of the table or with the next free number, never renumber.
 Omit a section that does not apply only if the template says it may be omitted; otherwise say in one line why it does not apply.
-Update duty (version 4): none for the content of an older artefact. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
+Update duty (version 4): none for the content of an older artefact. `agf-method entries` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 -->
 
 # <jrn-nnn> · <titre>
@@ -59,7 +59,7 @@ Update (template_version 3 to 4): an existing journey gains the « Origine » co
 
 ## Décisions
 
-<!-- Optional: omit when none. Choices that shape the journey, and validation verdicts. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
+<!-- Optional: omit when none. Choices that shape the journey, and validation verdicts. This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
 
 - **d1** · <AAAA-MM-JJ> · <décision en une phrase>
   - Raison : <pourquoi>
@@ -68,7 +68,7 @@ Update (template_version 3 to 4): an existing journey gains the « Origine » co
 
 ## Questions ouvertes
 
-<!-- Optional: omit when none. Unknown steps, protagonist evidence or behaviour. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
+<!-- Optional: omit when none. Unknown steps, protagonist evidence or behaviour. This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question>
   - Posée par : <rôle>

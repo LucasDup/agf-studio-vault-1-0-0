@@ -6,7 +6,7 @@
 
 The ADR half of `lint_architecture.py`, one file at a time since an ADR is an artefact of its own (D111).
 The semantic half (is the rule enforceable? does it prevent what it says?) stays with the reviewer.
-Placeholders (<…>, TBD, TODO) are checked by transition.py, not here; so is the link to the replaced ADR (`supersedes` names an accepted ADR).
+Placeholders (<…>, TBD, TODO) are checked by agf-method transition, not here; so is the link to the replaced ADR (`supersedes` names an accepted ADR).
 
 Usage: uv run lint_adr.py <adr-nnn-slug.md>
 Checks:

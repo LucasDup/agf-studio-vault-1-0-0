@@ -10,7 +10,7 @@ Model-facing: written in English; everything a user reads in an artefact is Fren
 - Model guidance sits in English `<!-- -->` comments and is removed when the artefact is written.
 - The first heading of an artefact with an ID is `# <id> · <titre>` (`# ftr-002 · Relances automatiques des factures impayées`).
   Living documents (PRD, product glossary, architecture, design, experience) have no ID: their first heading is `# <titre>`.
-  An `adr`, a `screen` and a `repository` have one: their first heading is `# <id> · <titre>` (`# adr-004 · Exception : l'export comptable lit la table des factures`, `# factura-api · factura-api`).
+  An `adr` and a `screen` have one: their first heading is `# <id> · <titre>` (`# adr-004 · Exception : l'export comptable lit la table des factures`).
 - An optional section that does not apply is omitted, or says in one line why it does not apply; never "N/A".
 
 ## Frontmatter
@@ -20,7 +20,7 @@ Model-facing: written in English; everything a user reads in an artefact is Fren
 - Every link field of the type is present, empty when unused (`[]` or `null`), so scripts and the model always find it.
 - No dates and no authors: git has them; a view shows the role from the log, never a git author field.
 - Before an artefact skill changes an artefact whose `template_version` is lower than its type's, it brings the artefact up to the current template first: every field and section of the template present, a status or field that no longer exists mapped to its successor or removed with a decision recording it, `template_version` raised.
-  Then it makes its change; `check.py` reports the artefacts still outdated.
+  Then it makes its change; `agf-method check` reports the artefacts still outdated.
 
 ## Origin of evidence
 
@@ -37,7 +37,7 @@ Every fact used as evidence carries its origin.
 An assumption is evidence with the origin `inference`; it is confirmed or replaced before the artefact relies on it.
 
 **Supplied sources** (exports, workshop reports, e-mails, spreadsheets) often hold names and personal data, which the vault records only by role and organisation.
-A source an artefact relies on is first promoted: `inbox.py promote` copies the inbox file into a `source` artefact (`src-<nnn>`, `product-knowledge/sources/`) that holds the anonymised digest and, for a text file, its frozen text, and prose cites the source by that ID (`src-001`), never by an `inbox/` path.
+A source an artefact relies on is first promoted: `agf-method inbox promote` copies the inbox file into a `source` artefact (`src-<nnn>`, `product-knowledge/sources/`) that holds the anonymised digest and, for a text file, its frozen text, and prose cites the source by that ID (`src-001`), never by an `inbox/` path.
 A source that lives elsewhere (a wiki space, a shared folder, a mailbox, named by role) is cited by its title, its date and where it lives, with the short excerpt the artefact relies on, so it stands alone if the source moves.
 A `source` records its author as a role and an organisation and the document's own date (`dated`), the one exception to « No dates and no authors » above, since git cannot know them.
 
@@ -55,20 +55,23 @@ The artefact holds only what is in force: an answered, dropped, moved or replace
 
 | Section | Types |
 |---|---|
-| `## Décisions` | every type (feature, PRD, capability, requirement, KPI, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture, the `adr` and the `repository`, which hold none (an architecture decision is itself an artefact) |
+| `## Décisions` | every type (feature, PRD, capability, requirement, KPI, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture and the `adr`, which hold none (an architecture decision is itself an artefact) |
 | `## Questions ouvertes` | opportunity, feature, PRD, architecture, design, experience, screen, capability, KPI, journey, story, spike, bug |
 
 **IDs and citations**
 
 - Local IDs `d1`, `d2`… and `q1`, `q2`…: the highest in the artefact and its history plus one, never reused or renumbered.
 - Cited as `<artefact id>#d3`, `<artefact id>#q1` (`ftr-002#d3`, `sc-006#d1`); in living documents, `prd#d3`, `architecture#q1`, `design#d1`, `experience#q2`.
-- An architecture decision is an artefact with its own ID, `adr-<nnn>`; a screen is `sc-<nnn>`; a repository is its declared name, which is not a link pattern: it is found in a story's `repositories` field and in `<repo>:<path>` references.
+- An architecture decision is an artefact with its own ID, `adr-<nnn>`; a screen is `sc-<nnn>`; a repository is its declared name (a row of the architecture's `## Repositories`), which is not a link pattern: it is found in a story's `repositories` field and in `<repo>:<path>` references.
+- An interface is a row of the architecture's `## Interfaces`, found by its name, which is not an ID. One of its operations is cited between backticks as `` `<interface>#<operationId>` ``, or `` `<interface>#<METHOD> <path>` `` when the spec has no operationIds (`` `gitlab-api#POST /projects/{id}/merge_requests` ``); the name may hold spaces, and the bare name cites the whole interface.
+  `agf-method check` verifies the operation against the spec (`interface-operation`). The citation belongs in a story, a spike, a bug, a feature or the architecture; a capability and a requirement name an interface and never one of its operations.
+  Read the operations with `agf-method links interfaces --name <interface>`, never from memory.
 - Rows of a table carry an ID in their first column and are cited the same way: a journey's steps `jrn-001#s3`, a screen's states `sc-006#st4` (local to the screen), the design's components `design#cp1`.
   Number in order, add new rows at the end with the next free number, never renumber: a ticket may cite the ID.
   A full rewrite of the design or the experience does not restart the `cp`, `sc` and `st` numbering: new items continue.
 - Test tag of a criterion: its ID with `#` replaced by `-` (`#` starts a comment in Gherkin), prefixed with `@`: `req-014#ac2` gives `@req-014-ac2`, `sty-005#c1` gives `@sty-005-c1`, a requirement cited whole `@req-020`, a story `@sty-005`.
   An acceptance scenario carries its criterion's tag and its story's tag, under one Gherkin `Rule:` per criterion.
-  The tests live in the acceptance repository, never in the vault (D86); `links.py criteria <sty-id>` gives a story's criteria with their tags.
+  The tests live in the acceptance repository, never in the vault (D86); `agf-method links criteria <sty-id>` gives a story's criteria with their tags.
 
 **Decision entry**
 
@@ -84,7 +87,7 @@ The artefact holds only what is in force: an answered, dropped, moved or replace
 ```
 
 `Alternatives écartées`, `Remplace`, `À revoir le`, `Verdict` and `Tests d'acceptation` are optional.
-`Verdict` is allowed only on a decision of a `feature`, after `Décidé par`; the file shows the French words, while `entries.py` takes and returns `accepted` or `refused` (D105); the verdict in force is the latest, since a later decision replaces the earlier one (`Remplace`).
+`Verdict` is allowed only on a decision of a `feature`, after `Décidé par`; the file shows the French words, while `agf-method entries` takes and returns `accepted` or `refused` (D105); the verdict in force is the latest, since a later decision replaces the earlier one (`Remplace`).
 `Tests d'acceptation` is allowed only with a `Verdict`, right after it: the acceptance repository's name (as declared in the vault, lowercase), `@`, and the accepted commit (7 to 40 lowercase hexadecimal characters); no script checks that either exists (D86).
 A decision is in force until a later decision, possibly in another artefact, names it in `Remplace`; the script then moves the replaced entry to the history.
 An override is a decision that replaces another; a review verdict is recorded as a decision.
@@ -109,7 +112,7 @@ Any other choice goes to the history only (`"history_only": true` in the script'
 | moved | `moved` | `Déplacée vers : <id>#q<m>` (the new open question in the target) |
 
 A decision may answer several questions (one `answer` per question).
-A decision that answers only part of a question is recorded with `entries.py answer … --partial`: the question stays `open` and gains `Réponse partielle : <id>#d<n>[, …]`; it is closed by a later `answer` without `--partial`, or dropped.
+A decision that answers only part of a question is recorded with `agf-method entries answer … --partial`: the question stays `open` and gains `Réponse partielle : <id>#d<n>[, …]`; it is closed by a later `answer` without `--partial`, or dropped.
 A moved question is first written in its target as a new open question `q<m>`, with the same date, text and fields and a field `Venue de : <artefact>#q<n>`; the target must take questions.
 The script gives an answered, dropped or moved question its new state and extra line and moves it to the history, so `## Questions ouvertes` holds open questions only.
 The answer becomes a decision of the artefact only if it is load-bearing.
@@ -127,9 +130,9 @@ A question blocks only the artefact it sits in: a question that must hold back a
 - Under `## Décisions` the artefact shows the decision in force and, where decisions were replaced, one line « n décision(s) remplacée(s), voir l'historique ».
 - Entry IDs are unchanged by a move and never reused; citations such as `prd#d3` or `ftr-002#q1` keep resolving, because the consistency check looks in the history too.
   An entry is in exactly one of the artefact and its history.
-- While an artefact is `draft`, its author may correct her own entry's text (`entries.py correct <id>#<entry>`); the earlier text goes to the history as `corrected`.
+- While an artefact is `draft`, its author may correct her own entry's text (`agf-method entries correct <id>#<entry>`); the earlier text goes to the history as `corrected`.
   From `validated`, `ready` or `active` on, an entry changes only by replacement.
-- The promotion audit (REQ-16.8) adds a third outcome for a memlog entry: kept in the history (`memlog.py keep`, reason `kept`).
+- The promotion audit (REQ-16.8) adds a third outcome for a memlog entry: kept in the history (`agf-method memlog keep`, reason `kept`).
 - Gates and the open-question rules read the artefact only.
 
 ## Questions to the user
@@ -150,7 +153,7 @@ Un skill qui finalise un artefact (PRD, feature, capability) le fait en deux tem
 3. Le tri des questions ouvertes (les bloquantes se résolvent une par une, les autres sont reportées avec un responsable et `À revoir le`), des tags `[hypothèse]` et des notes pour le responsable.
 4. L'audit de promotion : chaque entrée du session log est capturée dans un artefact, gardée dans l'historique ou écartée, puis l'événement `captured` est consigné (REQ-16.8).
    Rien d'important ne reste seulement dans le session log.
-5. Le statut (`active` ou `validated`) par `transition.py`, puis `check.py`.
+5. Le statut (`active` ou `validated`) par `agf-method transition`, puis `agf-method check`.
 
 **Passes optionnelles**, proposées une à une après la passe essentielle, chacune un point d'arrêt que l'utilisateur peut sauter : le reste de la revue, la réconciliation des entrées, le product glossary et le KPI (PRD), le polissage.
 
@@ -162,9 +165,9 @@ Sinon, le tri par gravité de `findings.md` s'applique.
 Statuses, transitions and gates are in each type's `artefact.toml`.
 Every gate line starts with `[script]` (a script decides it) or `[review]` (a judgment does, confirmed by a person and recorded as a decision).
 Each type's `artefact.toml` also holds `[artefact.gates_fr]`: the same status keys as `gates`, each a list of the same length and order, with the French sentence of each line, without its tag.
-The English line stays the key everywhere (`to_confirm`, the `confirmed` input of `transition.py`, the script checks); the French text is what the user reads.
-When a transition confirms at least one `[review]` line, `transition.py` records one decision in French that names the target status and lists the French texts of the lines confirmed, in the order of the gates; it records none when no line is confirmed.
+The English line stays the key everywhere (`to_confirm`, the `confirmed` input of `agf-method transition`, the script checks); the French text is what the user reads.
+When a transition confirms at least one `[review]` line, `agf-method transition` records one decision in French that names the target status and lists the French texts of the lines confirmed, in the order of the gates; it records none when no line is confirmed.
 A reviewer's decision in a factory vault confirms a line when it cites the English line or its French text.
-Each status has a `kind` and a French display `label` in `[artefact.status.<status>]`: `initial` (the status a new artefact starts in, exactly one per type), `in-force` (alive and in use, including every working status), `closed` (finished: `done`) and `withdrawn` (given up or replaced: `dropped`, `retired`, `superseded`); a viewer reads them from `resolve.py --artefact`, while files and sentences keep the English value (D92).
+Each status has a `kind` and a French display `label` in `[artefact.status.<status>]`: `initial` (the status a new artefact starts in, exactly one per type), `in-force` (alive and in use, including every working status), `closed` (finished: `done`) and `withdrawn` (given up or replaced: `dropped`, `retired`, `superseded`); a viewer reads them from `agf-method resolve --artefact`, while files and sentences keep the English value (D92).
 `retired` and `dropped` are terminal: to revive something, create a new artefact that cites the old one.
 Files are never deleted.

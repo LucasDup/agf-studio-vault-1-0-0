@@ -19,9 +19,8 @@ Les templates sont verrouillés : un artefact garde la même structure d'un prod
 | design : l'apparence du produit, son socle et ses tokens (document vivant) | aucun | UX Designer | `draft`, `active` | `product-knowledge/DESIGN.md` |
 | experience : l'index des écrans, les formulations, le comportement des composants, l'accessibilité (document vivant) | aucun | UX Designer | `draft`, `active` | `product-knowledge/experience/EXPERIENCE.md` |
 | screen : un écran, ses états, ses éléments et leurs identifiants de test | `sc-<nnn>` | UX Designer | `draft`, `active`, `retired` | `product-knowledge/experience/screens/` |
-| architecture : paradigme, conventions, contrats, pile technique, écarts (document vivant) | aucun | Architect | `draft`, `active` | `product-knowledge/architecture/ARCHITECTURE.md` |
+| architecture : paradigme, repositories, conventions, interfaces (fournies et consommées), pile technique, écarts (document vivant) | aucun | Architect | `draft`, `active` | `product-knowledge/architecture/ARCHITECTURE.md`, les fichiers de description des interfaces consommées dans `product-knowledge/architecture/interfaces/` |
 | adr : une décision d'architecture | `adr-<nnn>` | Architect | `proposed`, `accepted`, `superseded` | `product-knowledge/architecture/decisions/` |
-| repository : un repository déclaré, son contenu, sa pile, ses contrats | le nom déclaré | Architect | `active`, `retired` | `product-knowledge/architecture/repositories/` |
 | feature : l'unité de changement (en Jira, une epic) | `ftr-<nnn>` | PM | `draft`, `validated`, `ready`, `in-progress`, `done`, `dropped` | `product-delivery/features/ftr-<nnn>-<slug>/feature.md` |
 | story : une tranche de la feature qu'une session peut planifier et finir | `sty-<nnn>` | Business Analyst | `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped` | dans le dossier de sa feature, ou `product-delivery/backlog/` |
 | spike : une étude de faisabilité | `spk-<nnn>` | Business Analyst | mêmes statuts | idem |
@@ -37,14 +36,23 @@ Elle cite les capabilities qu'elle traverse, et une étape peut citer une capabi
 Une opportunity est une demande brute : « on nous demande quelque chose ».
 La feature est l'unité de changement : elle dit pourquoi et quel résultat on attend, et les opportunities dont elle vient sont `promoted` (calculé).
 
-### Évolutions de contrat
+### Évolutions d'interface
 
-Une feature qui crée ou change un contrat d'interface (une API, un événement, un schéma) le dit dans son tableau « Évolutions de contrat » : le contrat, le fichier et la nature du changement, `compatible` (par défaut) ou `cassant`.
-L'Architect écrit le changement dans le dossier `contracts/` de la feature, un fichier par contrat, dans le format du contrat : le fichier entier pour un nouveau contrat, seulement les sections qui changent pour un contrat existant.
-Le vault ne garde jamais le contrat lui-même : le repository reste la référence, et le fichier de la feature n'est plus mis à jour une fois la feature `ready`.
-Un changement cassant est un contrat entièrement nouveau, avec une décision qui dit pourquoi un changement compatible n'était pas possible et l'impact pour les consommateurs.
-Le Developer, l'UX Designer, le PM et l'Architect confirment chaque évolution avant que la feature soit `ready`, et le découpage en fait la première story : celles qui fournissent ou consomment le contrat en dépendent.
-Pas de contrat qui change : la feature écrit « Aucune. ».
+Une feature qui crée ou change une interface (une API, un événement, un schéma), fournie ou consommée, le dit dans son tableau « Évolutions d'interface » : l'interface, le fichier et la nature du changement, `compatible` (par défaut) ou `cassant`.
+L'Architect écrit le changement dans le dossier `contracts/` de la feature, un fichier par interface, dans le format de l'interface : le fichier entier pour une nouvelle interface, seulement les sections qui changent pour une interface existante.
+Le vault ne garde jamais une interface fournie elle-même : le repository reste la référence, et le fichier de la feature n'est plus mis à jour une fois la feature `ready`.
+Un changement cassant est une interface entièrement nouvelle, avec une décision qui dit pourquoi un changement compatible n'était pas possible et l'impact pour les consommateurs.
+Le Developer, l'UX Designer, le PM et l'Architect confirment chaque évolution avant que la feature soit `ready`, et le découpage en fait la première story : celles qui fournissent ou consomment l'interface en dépendent.
+Pas d'interface qui change : la feature écrit « Aucune. ».
+
+### Citer une opération
+
+L'architecture liste ses interfaces dans le tableau « Interfaces » : celles que le produit fournit (`fournie`) et celles qu'il appelle (`consommée`, par exemple GitLab ou GitHub).
+Le fichier de description complet (OpenAPI, AsyncAPI) d'une interface consommée est copié, à une version fixée, dans `product-knowledge/architecture/interfaces/` et n'est jamais modifié ; celui d'une interface fournie reste dans son repository.
+Dans le tableau d'une feature, la colonne « Fichier » écrit `interfaces/<fichier>` pour cette copie : le contrôle du vault la cherche dans ce dossier de l'architecture, et non dans le `contracts/` de la feature.
+Une story, une feature ou une décision cite une opération entre accents graves : `` `gitlab-api#createMergeRequest` `` (l'`operationId`), ou `` `gitlab-api#POST /projects/{id}/merge_requests` `` quand le fichier n'en a pas.
+Le contrôle du vault vérifie que l'opération existe dans le fichier ; une capability ou un requirement nomme l'interface seule, jamais une opération.
+Demandez la liste des opérations à l'Architect plutôt que de les écrire de mémoire.
 
 ### Capability ou requirement
 
@@ -52,21 +60,21 @@ Une capability est un ensemble de comportements du produit (par exemple le paiem
 Le PRD ne liste pas les capabilities et les capabilities ne listent pas leurs requirements : les dossiers sont la liste.
 Les non-functional requirements de tout le produit vivent dans `cap-nfr`, y compris un requirement que les sources numérotent comme fonctionnel (« FR-12 ») quand c'est une contrainte de qualité.
 Un requirement `proposed` peut citer, dans sa section facultative « Sources », où le comportement voulu est décrit, chaque source avec son étiquette d'origine.
-Le lien d'une opportunity vers une capability ou un KPI peut être suivi de `# [origine: <étiquette>]` (aucun script ne la lit encore), et le périmètre du PRD d'un produit existant sépare « Livré » et « Visé ».
+Le lien d'une opportunity vers une capability ou un KPI peut être suivi de `# [origine: <étiquette>]` (aucune commande ne la lit encore), et le périmètre du PRD d'un produit existant sépare « Livré » et « Visé ».
 
 ## Les ID
 
-- Forme `<trigramme>-<nnn>` en minuscules (`opp-012`, `req-245`), numérotée par type sur tout le vault : le plus grand numéro existant plus un, attribué par un script, jamais à la main.
+- Forme `<trigramme>-<nnn>` en minuscules (`opp-012`, `req-245`), numérotée par type sur tout le vault : le plus grand numéro existant plus un, attribué par une commande, jamais à la main.
 - Un ID ne change jamais, et un fichier n'est jamais supprimé, seulement retiré.
 - Un fichier s'appelle `<id>-<slug>.md`, le slug étant tiré du titre en ASCII minuscule.
   Les liens utilisent les ID, jamais les chemins : on peut renommer un fichier librement.
-- Dans un fichier : `req-245#ac2` (critère d'acceptation), `jrn-004#s3` (étape), `adr-<nnn>` (décision d'architecture), `sc-006` (écran) et `sc-006#st4` (état d'un écran, dont le numéro est propre à l'écran).
+- Dans un fichier : `` `gitlab-api#createMergeRequest` `` (une opération d'une interface de l'architecture, voir « Citer une opération »), `req-245#ac2` (critère d'acceptation), `jrn-004#s3` (étape), `adr-<nnn>` (décision d'architecture), `sc-006` (écran) et `sc-006#st4` (état d'un écran, dont le numéro est propre à l'écran).
 - Un repository n'a pas de numéro : son ID est le nom déclaré dans `agf-method/config.toml` (`factura-api`).
 
 ## Les liens
 
 Un lien est écrit une seule fois, du côté qui dépend de l'autre.
-Les liens inverses (les requirements d'une capability, les opportunities d'une feature) sont calculés à la lecture par un script ; la vue d'ensemble des capabilities s'affiche à la demande.
+Les liens inverses (les requirements d'une capability, les opportunities d'une feature) sont calculés à la lecture par une commande ; la vue d'ensemble des capabilities s'affiche à la demande.
 Un lien vers du code s'écrit `<repository>:<chemin>` (voir `code.md`).
 
 ## Les statuts
@@ -97,7 +105,7 @@ Le PRD, le product glossary, le design, l'experience et l'architecture n'ont pas
 Ils n'ont pas d'état `proposed` : ce qui est merged est en vigueur.
 Seul le skill du responsable les écrit (PM pour le PRD et le product glossary, UX Designer pour le design et l'experience, Architect pour l'architecture).
 L'experience n'a pas de journeys : elle cite les journeys par leur ID.
-L'architecture et l'experience sont des dossiers : chaque décision (`adr`), chaque repository et chaque écran (`screen`) est un fichier à part, avec son propre cycle de vie, à côté du document vivant.
+L'architecture et l'experience sont des dossiers : chaque décision (`adr`) et chaque écran (`screen`) est un fichier à part, avec son propre cycle de vie, à côté du document vivant ; les repositories et les interfaces sont des tableaux de l'architecture.
 Une décision `accepted` n'est jamais modifiée : un changement est un nouvel adr qui remplace l'ancien (`supersedes`), et l'écart entre le code et une décision se note dans le tableau « Écarts » de l'architecture.
 Le design reste un seul fichier à la racine de `product-knowledge/`.
 Une merge request qui les touche est approuvée par une personne qui tient le rôle du responsable ; c'est une convention d'équipe, aucun fichier `CODEOWNERS` n'est écrit.
@@ -106,7 +114,7 @@ Un terme renommé dans le product glossary garde l'ancien mot dans « synonymes 
 
 ## Décisions et questions ouvertes
 
-Les décisions et les questions ouvertes sont des entrées dans les sections « Décisions » et « Questions ouvertes » de l'artefact concerné ; on les demande au skill de l'artefact, qui les écrit par un script (jamais à la main).
+Les décisions et les questions ouvertes sont des entrées dans les sections « Décisions » et « Questions ouvertes » de l'artefact concerné ; on les demande au skill de l'artefact, qui les écrit par une commande (jamais à la main).
 
 - **Noter une décision** : une phrase, sa raison, les alternatives écartées si utile, qui a décidé (un rôle).
   Elle reçoit un ID local (`d3`, cité `prd#d3` ou `req-245#d1`).

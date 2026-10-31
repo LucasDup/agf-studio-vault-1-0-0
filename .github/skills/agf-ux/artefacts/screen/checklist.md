@@ -12,7 +12,7 @@ The UX designer's principles add to this list.
 - [ ] `journeys` is a list (possibly empty) of `jrn-<nnn>` that exist and are not `retired`; `prototype` is `null`, a URL or `<repo>:<path>`.
 - [ ] The first heading is `# sc-<nnn> · <titre>`; the sections follow the template order: Rôle, Accès depuis, États, Éléments et identifiants de test (optional), Interactions (optional), Décisions, Questions ouvertes; an omitted section has no empty header.
 - [ ] Every row of « États » has an ID `st<n>` unique in the file, numbered in order, none renumbered once cited.
-- [ ] Every row of « Éléments et identifiants de test » has a `data-testid` in lowercase words separated by dashes, unique in all the screens (`links.py testids` reports the exceptions).
+- [ ] Every row of « Éléments et identifiants de test » has a `data-testid` in lowercase words separated by dashes, unique in all the screens (`agf-method links testids` reports the exceptions).
 - [ ] Every ID cited (`jrn-…`, `req-…`, `sc-…`) exists and is not `retired`; links use IDs, never paths.
 - [ ] Every token or component cited in backticks is defined in `DESIGN.md`.
 - [ ] Decisions and questions follow the entry format of `conventions.md` (`sc-<nnn>#d<n>`, `sc-<nnn>#q<n>`); no person is named.

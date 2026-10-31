@@ -12,5 +12,5 @@ persistent_facts = [
 
 # Sources consulted on demand: the Neurones reader, never a mandatory step.
 external_sources = [
-  "Neurones pages the user points to, read through fetch_confluence.py as evidence.",
+  "Neurones pages the user points to, read through agf-method fetch-confluence as evidence.",
 ]

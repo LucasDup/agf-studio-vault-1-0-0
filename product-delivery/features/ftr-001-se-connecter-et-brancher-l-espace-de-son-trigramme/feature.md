@@ -41,7 +41,7 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 - La connexion GitHub doit respecter la règle OIDC de l'entreprise ou faire l'objet d'une dérogation (`architecture#q31`, `spk-002`).
 - Sur le serveur, la feature suit le profil partagé d'`adr-065` (`adr-041`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
 À définir par l'architecte avant la validation de cette feature : les contrats de la connexion par le SSO et du choix des repositories liés sur le serveur ne sont pas encore listés (`architecture#q33`).
 

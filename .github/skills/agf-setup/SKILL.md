@@ -7,8 +7,8 @@ description: "Termine le setup d'agf-method dans le vault : applique le plan (ap
 ## Overview
 
 This skill asks no repository question and asks the mode only when the folder holds a codebase (D82); it shows the plan and applies it once the user agrees.
-The `setup.py` script never asks a question: this skill writes the answers and passes them to it in a file.
-It owns no artefact, never commits itself (the save of the installation's files goes through `agf-git`) and writes only through `setup.py`.
+The setup command never asks a question: this skill writes the answers and passes them to it in a file.
+It owns no artefact, never commits itself (the save of the installation's files goes through `agf-git`) and writes only through `agf-method setup` and `agf-method install`.
 Everything the user reads is French and follows `{project-root}/agf-method/glossary.md`; these instructions are English because only the model reads them.
 
 ## Activation
@@ -21,7 +21,7 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 
 ### 1. Status
 
-Run `uv run {project-root}/agf-method/scripts/setup.py status`; it writes nothing and prints a JSON object.
+Run `agf-method setup status`; it writes nothing and prints a JSON object.
 Answer in French, in this order: the installed version and the package's, the prerequisites at level `error` or `warning` with their install command (never an `info` one), the missing answers, the agent files to regenerate, the invalid customizations, the repositories to clone or that are behind, the files the installation still has to add, an `agf-method/.env` file tracked by git.
 Read `info` too: when it says `manifest.toml` lists no installed paths (an installation older than G-122), offer the update in French, as the way to give the installation its footprint, and run it only on the user's « oui ».
 A client (VS Code, Copilot CLI) is always at level `info`: never mention it, never ask for it, and never install, update or offer to install either; only the user installs a client, by hand, and a missing one never means the installation is incomplete.
@@ -67,7 +67,7 @@ An answer already given is not asked again and never changes by itself.
 
 ### 3. Plan
 
-Run `uv run {project-root}/agf-method/scripts/setup.py setup --answers {project-root}/agf-method/sessions/setup-answers.json` (without `--answers` when there is no answer to give).
+Run `agf-method setup setup --answers {project-root}/agf-method/sessions/setup-answers.json` (without `--answers` when there is no answer to give).
 Without `--apply` it writes nothing: it prints the plan.
 If the `error` key is present, say it in French, fix the answers with the user and start again.
 Summarize the plan in French:
@@ -77,7 +77,7 @@ Summarize the plan in French:
 - the files added or replaced, as a count, and the agents regenerated;
 - when `skipped` lists `README.md`, a file of the user already holds that name: never overwrite it, and ask in French « Un fichier README.md existe déjà ici : sous quel autre nom voulez-vous que j'écrive la présentation de la méthode ? », then run the command again with `--readme-name <name>` (a file name ending in `.md`, with no folder);
 - each file or skill removed, named one by one, since it is a deletion;
-- on an update, the migrations: the `plan` items whose `op` is `migrate` (`migration`, `kind`, `path`, `changes`) are the operations of each version's migration, in order, and `creates`, `edits` and `hypotheses` (a count) say what each would do to the vault's files; name the operations that change something and give the count of files created and edited, since a migration moves and rewrites the vault's artefacts;
+- on an update, the migrations: the `plan` items whose `op` is `migrate` (`migration`, `kind`, `path`, `changes`) are the operations of each version's migration, in order, and `creates`, `edits`, `removes` and `hypotheses` (a count) say what each would do to the vault's files; name the operations that change something and give the count of files created and edited, and name one by one the files in `removes` (a migration deletes them, and `notes` say what it did not carry over), since a migration moves and rewrites the vault's artefacts;
 - the block of `.github/copilot-instructions.md`, the `.gitignore` entries and the `.gitattributes` block.
 
 On a first installation, nothing is removed and nothing migrates: apply directly, without asking « oui ».
@@ -93,8 +93,8 @@ When `migrated` is in the result (an update that crossed a migration), tell the 
 
 1. What moved and what the migration did: the `summary` of each entry, then in plain words the `operations` (`kind` and `path`) and the count of `files_created` and `files_edited`, with the sentences of `{project-root}/agf-method/changelog.md` for the versions crossed (the sections between the installed version and the package's; read them, never quote a command).
 2. How many lines the migration tagged `[hypothèse]` and in which files: group `hypotheses` (`path`, `text`) by `path`, say the count per file, and say these lines are a guess to confirm, brought up to date the next time the skill of the artefact changes it.
-3. Which artefacts are outdated: run `uv run {project-root}/agf-method/scripts/check.py` and list the artefacts of its `template-outdated` findings; say nothing needs doing now, since the skill of each artefact updates it at its next change.
-4. Two things the migration cannot do, said once, when the 0.8.0 migration is among the entries: a bare mention of a screen number that names no screen (the studio's `sc-017`, for example) is now a checked link, `check.py` reports it, and the owner of the experience (the UX designer) must reword it; and the rows of « Écarts » in the architecture carry the old free text until the architect splits the plan out.
+3. Which artefacts are outdated: run `agf-method check` and list the artefacts of its `template-outdated` findings; say nothing needs doing now, since the skill of each artefact updates it at its next change.
+4. Two things the migration cannot do, said once, when the 0.8.0 migration is among the entries: a bare mention of a screen number that names no screen (the studio's `sc-017`, for example) is now a checked link, `agf-method check` reports it, and the owner of the experience (the UX designer) must reword it; and the rows of « Écarts » in the architecture carry the old free text until the architect splits the plan out.
 
 An entry's `notes` are what the engine dropped or left: say them in one French sentence each; a note that names a file (the personas of a 0.3.x vault, say) is a hand step, so read it to the user as something left for them to do.
 Then delete `{project-root}/agf-method/sessions/setup-answers.json`.
@@ -106,7 +106,7 @@ Once the scripts exist, for each repository declared in this run (the embedded a
 Then, in this order:
 
 1. Case C only (first installation, `content.kind` was `other`): ask in French « La méthode a été installée. Souhaitez-vous déplacer les dossiers déjà existants dans l'inbox ? Cela permettra aux agents de les qualifier puis de les exploiter dans le cadre du projet. ».
-   On yes, run `setup.py move-to-inbox` (a dry run), show the `moves` and the `skipped` ones, and warn in French that the files listed in `ignored_after` are no longer tracked in the inbox, since it keeps only folders and `.md` files; then, once the user agrees, run it again with `--apply`.
+   On yes, run `agf-method setup move-to-inbox` (a dry run), show the `moves` and the `skipped` ones, and warn in French that the files listed in `ignored_after` are no longer tracked in the inbox, since it keeps only folders and `.md` files; then, once the user agrees, run it again with `--apply`.
    Configuration and CI files (`Jenkinsfile`, `LICENSE`, dotfiles) stay where they are.
 2. On a first installation and on an update, never on a status-only check, hand over to `agf-git` for the installation's files without asking, then say in one French line that the installation's files were saved in git.
    Only the files that save leaves out stay with the team (an application's own `.gitignore` or README in embedded mode, for instance): list them in plain words, and never ask the user to commit.
@@ -114,7 +114,7 @@ Then, in this order:
    The help topic `copilot.md` holds the date of this advice, two VS Code settings and the Copilot CLI permissions (`--allow-tool`); offer it only if the user asks, and point to it when the user says Copilot CLI asks before each command.
 
 Then ask one question in French, in the supervisor's voice: « Voulez-vous une présentation de la méthode avec un exemple, ou préférez-vous commencer ? ».
-« Presentation »: answer from the `README.md` at the vault root only (the file `setup.py` places there), the single overview of the method.
+« Presentation »: answer from the `README.md` at the vault root only (the file `agf-method setup` places there), the single overview of the method.
 « Get started »: do not guess the product's state; go straight to the question below.
 Once the presentation has been given, or when the user chose to get started, always ask one question in French, in the supervisor's voice, with three answers: « Quel est votre cas : un nouveau produit, un produit déjà existant, ou en discuter d'abord ? ».
 Route the answer:
@@ -133,9 +133,9 @@ It ends once the repository is cloned and its row recorded; report the result to
 
 ## Special cases
 
-- **Update.** The installer (or `setup.py` run from the unpacked package in a terminal, see `install.md`) refuses a package older than the installed version; this skill asks only the version's new questions, shows the dry run first (the migrations and the files each would create, then the removals), applies only after the user's « oui », tells what moved from `migrated` and `changelog.md` (step 4), then ends with the status.
-  The presentation of what changed is the super-agent's, offered at the start of the next session from `agf-method/nouveautes.md` and recorded by `setup.py briefed --apply`: this skill never runs `briefed`, since an update that finds no `briefed_version` already records the version it replaces.
-- **A colleague joins.** The vault is cloned with git and the installer only prepares the machine; in external mode the installer's `setup.py --apply` clones the missing repositories; the skill only checks the status and reports any clone still missing, and runs the plan only if one is.
+- **Update.** The installer (or `agf-method install` run from the unpacked package in a terminal, see `install.md`) refuses a package older than the installed version; this skill asks only the version's new questions, shows the dry run first (the migrations and the files each would create, then the removals), applies only after the user's « oui », tells what moved from `migrated` and `changelog.md` (step 4), then ends with the status.
+  The presentation of what changed is the super-agent's, offered at the start of the next session from `agf-method/nouveautes.md` and recorded by `agf-method setup briefed --apply`: this skill never runs `briefed`, since an update that finds no `briefed_version` already records the version it replaces.
+- **A colleague joins.** The vault is cloned with git and the installer only prepares the machine; in external mode the installer's `agf-method install --apply` clones the missing repositories; the skill only checks the status and reports any clone still missing, and runs the plan only if one is.
   The mode is never asked.
 - **The Neurones token.** If `agf-method/.env` is tracked by git, tell the user not to save it in git and give the command `git rm --cached agf-method/.env`; never open that file.
 - **Logs saved in git.** When the status says `logs_tracked` is true, the usage logs were committed: tell the user in plain words that they should stop saving the logs in git, and give the command as the `.env` entry does: `git rm --cached -r agf-method/logs`; the logs stay on the machine and are no longer saved in git.
@@ -143,5 +143,5 @@ It ends once the repository is cloned and its row recorded; report the result to
 
 ## Outcome
 
-Record the outcome with `logs.py event --input '{"type": "outcome", "skill": "agf-setup", "agent": "agf-super-agent", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, failed clone, missing prerequisite) `{"type": "friction", "skill": "agf-setup", "detail": "<court>"}`.
+Record the outcome with `agf-method logs event --input '{"type": "outcome", "skill": "agf-setup", "agent": "agf-super-agent", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (command error, failed clone, missing prerequisite) `{"type": "friction", "skill": "agf-setup", "detail": "<court>"}`.
 Never record a path, a URL or the user's text.

@@ -10,8 +10,8 @@ Its dimensions are the verdict dimensions of the report.
 The PM's principles add to the checklist (read them from the persona section of `{project-root}/.github/agents/agf-pm.agent.md`).
 Extract against the session log, the original inputs and the artefact itself; delegate to subagents, the parent assembles from the extracts.
 Calibrate depth to the agreed stakes and the product's shape.
-Run `check.py --paths <file>` for the mechanical part and keep its output as « Notes mécaniques ».
-When the user only asks whether it can go on, run `transition.py set <id> <status> --check-only` and tell the `to_confirm` part in French.
+Run `agf-method check --paths <file>` for the mechanical part and keep its output as « Notes mécaniques ».
+When the user only asks whether it can go on, run `agf-method transition set <id> <status> --check-only` and tell the `to_confirm` part in French.
 
 ## 2. Reviewer gate
 
@@ -26,7 +26,7 @@ Dispatch them as parallel subagents with this prompt for the walker:
 > Severity (`critique`, `élevée`, `moyenne`, `faible`) ranks the impact on the artefact's usefulness, not the ease of the fix.
 > Return ONLY a compact summary in the format of `findings.md`: overall verdict, dimension verdicts, finding counts by severity, and the 2 to 5 main findings.
 
-Without subagents, run them one after the other and log each review with `memlog.py append` before the next.
+Without subagents, run them one after the other and log each review with `agf-method memlog append` before the next.
 An adversarial lens keeps its voice: its findings are not softened.
 
 ## 3. Dimensions to hold in mind
@@ -42,11 +42,11 @@ The KPI north star is a recommendation, never blocking.
 ## 4. Present
 
 Present in French: the overall verdict in one sentence, then critical and high findings one by one, then medium and low as a single tail line (« et N autres »).
-Per finding the user chooses: **corriger** (invoke the update of this skill, then revalidate what changed), **discuter**, **reporter** (a question of the artefact through `entries.py question`, with an owner and `À revoir le`) or **ignorer** (recorded as a decision when the finding was about a rule).
+Per finding the user chooses: **corriger** (invoke the update of this skill, then revalidate what changed), **discuter**, **reporter** (a question of the artefact through `agf-method entries question`, with an owner and `À revoir le`) or **ignorer** (recorded as a decision when the finding was about a rule).
 
 ## 5. Record
 
-Record the overall verdict, the findings fixed, deferred or ignored and the reason as one decision of the validated artefact: `entries.py decision <prd|kpi-nnn> --input '<json>'`.
-The glossary has a `Décisions` section too: record its verdict with `entries.py decision product-glossary --input '<json>'`.
-Log the outcome (`logs.py event`, type `validation`) and offer to roll the findings into an Update.
+Record the overall verdict, the findings fixed, deferred or ignored and the reason as one decision of the validated artefact: `agf-method entries decision <prd|kpi-nnn> --input '<json>'`.
+The glossary has a `Décisions` section too: record its verdict with `agf-method entries decision product-glossary --input '<json>'`.
+Log the outcome (`agf-method logs event`, type `validation`) and offer to roll the findings into an Update.
 Validation ends here; it does not run Finalize.

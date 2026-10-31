@@ -19,7 +19,7 @@ dropped = []
 
 [artefact.frontmatter]
 required = ["id", "type", "title", "status", "template_version", "requirements", "depends_on"]
-optional = ["role", "repositories"]   # role: builder or devops; repositories: declared repository names; an absent field reads as unknown (null) in tickets.py, check.py warns about it on an open story, and agf-ticket gives an old story both fields when asked (D102)
+optional = ["role", "repositories"]   # role: builder or devops; repositories: declared repository names; an absent field reads as unknown (null) in agf-method tickets, agf-method check warns about it on an open story, and agf-ticket gives an old story both fields when asked (D102)
 
 [[artefact.links]]
 field = "requirements"

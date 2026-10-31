@@ -13,7 +13,7 @@ Run it in two moves, in order:
    Let them connect first; their own pattern-recognition is the point.
 2. **Then add the connections they would miss.** Lean in creatively: not new raw ideas, but the non-obvious links (this idea from technique one quietly solves that tension from technique four; these three are one idea wearing three hats; this wildcard is the real breakthrough).
 
-Log the insights and chosen directions: `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"text": "<insights and chosen directions>", "type": "insight"}'`.
+Log the insights and chosen directions: `agf-method memlog append --session <name> --input '{"text": "<insights and chosen directions>", "type": "insight"}'`.
 
 ## Opportunities
 
@@ -28,13 +28,13 @@ Then suggest leads for deeper follow-up sessions.
 
 ## Promotion audit
 
-Before closing, walk the log with the user: each entry that mattered is captured in an artefact (through its skill), kept in the history (`memlog.py keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside, and nothing meaningful stays only in the log.
-Then log the closing: `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"type": "event", "text": "captured"}'`.
+Before closing, walk the log with the user: each entry that mattered is captured in an artefact (through its skill), kept in the history (`agf-method memlog keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside, and nothing meaningful stays only in the log.
+Then log the closing: `agf-method memlog append --session <name> --input '{"type": "event", "text": "captured"}'`.
 Do this even if the user keeps no idea.
 
 ## End
 
-Record the outcome in the usage log: `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-brainstorming", "agent": "<agent>", "outcome": "finished|abandoned", "artefact": "<ID of the last opportunity written, if any>"}'`; on friction (invalid override, script error, misroute), `{"type": "friction", "skill": "agf-brainstorming", "detail": "<short>"}`.
+Record the outcome in the usage log: `agf-method logs event --input '{"type": "outcome", "skill": "agf-brainstorming", "agent": "<agent>", "outcome": "finished|abandoned", "artefact": "<ID of the last opportunity written, if any>"}'`; on friction (invalid override, script error, misroute), `{"type": "friction", "skill": "agf-brainstorming", "detail": "<short>"}`.
 Never record the content of the ideas or the user's text.
 Tell the user in French which opportunities were written, then name the likely next step: `agf-next-opportunity` to rank them, or `agf-forge` to put an idea to the test.
 If the user gives up or leaves the topic midway, log `{"type": "event", "text": "abandoned"}` and say so in one line.

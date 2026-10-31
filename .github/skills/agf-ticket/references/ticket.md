@@ -14,7 +14,7 @@ Its comments say what each section holds; its `example.md` is the level of detai
 - A story is one slice of its feature: one working session, starting from the story, its feature and its requirements, plans and finishes it.
   It need not be user-visible on its own, the feature is the unit of value.
   Several stories can cover one requirement.
-- A story cites a requirement's criterion as `req-<nnn>#ac<n> « <titre du critère> »`, with the criterion's title as it is when the story is written, and never copies it: `check.py` compares the title (`criterion-text-changed`).
+- A story cites a requirement's criterion as `req-<nnn>#ac<n> « <titre du critère> »`, with the criterion's title as it is when the story is written, and never copies it: `agf-method check` compares the title (`criterion-text-changed`).
   When it delivers only part of a criterion, it says which part in plain text, on the line after the citation.
 - Story-only checks (migration, flag, roll-out, a failure path the requirement does not state, a binding decision) are local criteria `c1`, `c2`, cited as `sty-<nnn>#c1`, in French Gherkin.
   A draft with nothing to cite yet carries one `Vérifier :` line.
@@ -28,9 +28,9 @@ Its comments say what each section holds; its `example.md` is the level of detai
   Cover the happy path, the boundaries and the failure cases that matter; usually 3 to 8 in all, more means split.
 - References name the nearest document, not the documents behind it, by ID (`adr-003`, `jrn-001#s3`), never by path.
   Code is the one exception: a ticket may cite what it rests on as `<repo>:<path>`, one line per path saying what it shows, in « Références » only.
-- A ticket that provides, consumes or applies a contract change cites it in References as « contrat <nom> (`<fichier>`) — <opération ou topic> »: the contract's name, the file name in the feature's `contracts/` folder and what it concerns, never a path.
+- A ticket that provides, consumes or applies an interface change cites it in References as « interface <nom> (`<fichier>`) — <opération ou topic> »: the interface's name, the file name in the feature's `contracts/` folder and what it concerns, never a path; an operation of a known interface is also written as a backticked citation `` `<interface>#<operationId>` ``, which `agf-method check` verifies against the spec (D112).
   No script reads this line.
-  When the code cannot match the agreed change, the ticket raises a question on the feature (`agf-feature`, `entries.py question`) instead of deciding alone, and the architect answers it.
+  When the code cannot match the agreed change, the ticket raises a question on the feature (`agf-feature`, `agf-method entries question`) instead of deciding alone, and the architect answers it.
 - No source-code path or snippet in the body: the builder reads the repository.
   A `<repo>:<path>` line in « Références » is not that; it points at the evidence and copies none of it.
   A snippet stays only when it is the decision itself, not an illustration of it.
@@ -44,9 +44,9 @@ Its comments say what each section holds; its `example.md` is the level of detai
   Criteria include the tests for the condition found and fixed, and name the other valid outcome: proof that no change is needed.
 - A spike names the question, who waits on the answer and where it is recorded.
   Its supporting material (what was read, tried or measured) lives in the spike's body.
-  Its answer is recorded as an ADR in the architecture, through `agf-architecture`, or as a decision of the spike (`entries.py decision`).
+  Its answer is recorded as an ADR in the architecture, through `agf-architecture`, or as a decision of the spike (`agf-method entries decision`).
   When tickets of several features wait on the answer, it is a decision that the features adopt: record it in the architecture or the PRD, not inside one feature.
-- Open questions and assumptions are entries written by `entries.py question`, never prose in the body.
+- Open questions and assumptions are entries written by `agf-method entries question`, never prose in the body.
   An assumption is offered to the user; confirmed, it becomes a decision; corrected, the ticket changes.
   A question that gates the start is blocking and is settled with the user before `ready`.
   Never resolve any of them by guessing.
@@ -62,4 +62,4 @@ A `done` ticket is never reshaped to a newer template.
 
 Read it back: size, wording, references that resolve, consistency with the requirements it cites, each fact in one place.
 Fix what you find; mention changes to the user's intent.
-Then run `check.py --paths <file>`.
+Then run `agf-method check --paths <file>`.

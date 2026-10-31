@@ -23,7 +23,7 @@ The owner's principles (analyst: precision) add to this list at creation and val
 ## Content
 
 - [ ] **One behaviour, independently testable.** The statement holds one behaviour (or one quality); an "et" joining two behaviours means it should be split.
-- [ ] **What, not how.** No technology, data model or algorithm in the statement or criteria; such choices are in the architecture and linked through `adrs`.
+- [ ] **What, not how.** No technology, data model or algorithm in the statement or criteria; such choices are in the architecture and linked through `adrs`; an interface may be named by its name in the architecture, an operation of it (`<interface>#<operationId>`, a route) never.
 - [ ] **Load-bearing.** Every sentence would change an implementer's or tester's decision if removed; no restatement of the capability's purpose, no backstory.
 - [ ] **Done-ness clarity.** No unbounded adjective or adverb ("rapide", "convivial", "correctement", "gérer", "raisonnable"); every response is observable from outside the system.
 - [ ] **EARS fit.** The pattern matches the trigger: no `Quand` for a permanent rule, no `Tant que` for a one-off event; the subject is « le système ».
@@ -44,7 +44,7 @@ The owner's principles (analyst: precision) add to this list at creation and val
 
 - [ ] **proposed.** `kind` and body variant match; no feature is needed (`features` is filled when the requirement is grouped); the structure and content items above pass.
 - [ ] **active.** Every acceptance criterion is cited by a `done` ticket (computed by script), or `provenance` is set (existing behaviour, written straight as `active`), or the requirement is a product-wide one in `cap-nfr`, active once merged.
-- [ ] **Correction of an `active` requirement.** A correction that changes no criterion's verdict (typo, clearer wording) is made in place and recorded as a decision through `entries.py`; anything else is a new requirement that `replaces` it.
+- [ ] **Correction of an `active` requirement.** A correction that changes no criterion's verdict (typo, clearer wording) is made in place and recorded as a decision through `agf-method entries`; anything else is a new requirement that `replaces` it.
 - [ ] **active, with `replaces`.** The replaced requirement is `retired` in the same change.
 - [ ] **active, unverified.** If `provenance.verified` is false, the requirement is flagged as unverified in what is shown to the user.
 - [ ] **retired.** One of: replaced by an `active` requirement that names it in `replaces`; every feature in `features` is `dropped`; or a `done` feature removed the behaviour. The file is kept.

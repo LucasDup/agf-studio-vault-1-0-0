@@ -52,12 +52,12 @@ Headless mode starts only on the caller's explicit flag, never from the wording 
 **Calling `search`**: give the JSON in a quoted here-document, never `echo '…' |` (a French apostrophe ends a single-quoted string and cuts the text):
 
 ```
-uv run {project-root}/agf-method/scripts/company_knowledge.py search --input - <<'EOF'
+agf-method company-knowledge search --input - <<'EOF'
 {"query": "…", "limit": 5}
 EOF
 ```
 
-With nothing piped the script refuses at once (exit 2).
+With nothing piped the command refuses at once (exit 2).
 
 **Steps that must run**
 
@@ -76,5 +76,5 @@ With nothing piped the script refuses at once (exit 2).
 
 ## Outcome
 
-At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-company-knowledge", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-company-knowledge", "detail": "<court>"}`.
+At the end, record the outcome with `agf-method logs event --input '{"type": "outcome", "skill": "agf-company-knowledge", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (command error, refusal), `{"type": "friction", "skill": "agf-company-knowledge", "detail": "<court>"}`.
 Never record the user's text, a document's content or a path.

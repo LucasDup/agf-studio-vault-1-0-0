@@ -23,10 +23,10 @@ A caller started this run and reads only your final structured result (`agf-meth
 ## What the caller provides
 
 - The session-level instruction: the run is headless, which is this file, and the request is the one named skill's.
-  The message text alone did not hold in an SDK run (the agent skipped `memlog.py init`), so the caller states it in the system prompt of the session.
-- The allowed tools: the read and edit tools and the shell commands `uv run …` of the vault's scripts; no tool that asks the user a question.
+  The message text alone did not hold in an SDK run (the agent skipped `agf-method memlog init`), so the caller states it in the system prompt of the session.
+- The allowed tools: the read and edit tools and the shell commands `agf-method …` (and `uv run …` for a skill's own scripts); no tool that asks the user a question.
 - The vault at the working directory (the nearest folder above it holding `agf-method/`), and the request piped or written in the prompt.
-- The git save: the run saves nothing, so the caller commits the vault itself with `uv run agf-method/scripts/vault_git.py save --message "<text>"` once it has read the result; the skill `agf-git` is not run.
+- The git save: the run saves nothing, so the caller commits the vault itself with `agf-method vault-git save --message "<text>"` once it has read the result; the skill `agf-git` is not run.
 
 ## What changes
 
@@ -37,11 +37,11 @@ A caller started this run and reads only your final structured result (`agf-meth
 - Read the owning agent's persona principles in `agf-method/agents/` even though no voice change happens.
 - Where the skill tells you to ask the user, decide from the request and the vault:
   - when the vault or the request supports an answer, carry on and tag the inferred value `[hypothèse]` in the artefact;
-  - otherwise record an open question in the artefact with `entries.py question`, and carry on when it does not block the artefact.
+  - otherwise record an open question in the artefact with `agf-method entries question`, and carry on when it does not block the artefact.
 - Record a decision only when the request itself states the choice, and tag it `[déclaré]`.
   Never record your own inference as a decision, and never write that a role decided something when nobody from that role took part.
   The one exception is a review verdict: it is the one decision a headless run may write without a stated choice, in the artefact it reviews, and nowhere else.
-- Credit every entry you write (a decision, a verdict, an open question, an answer) to « exécution headless », in the `by` field of `entries.py`.
+- Credit every entry you write (a decision, a verdict, an open question, an answer) to « exécution headless », in the `by` field of `agf-method entries`.
   The method's own credit forms are « exécution headless » and `reviewer`; `by` is written as given, so a coordinated run that acts on an owner's instruction passes that role (`product`, `analyst`, `architect`) and never repeats the credit in the decision's text.
   Never credit a role, with one exception: in a factory vault (`factory = true`), when the request names the role the run takes (`reviewer` for the spec review, `product` for the Accept, `analyst` for the reword of a story's check), every entry the run writes carries that role in `by`.
 - Headless does not shorten the skill: run every step it lists, including the skills it invokes.
@@ -70,27 +70,27 @@ A check that asks for a reader who did not write the work (the independent reade
 
 ## Scripts
 
-- Use the vault's scripts for identifiers, entries, statuses and the session log: `ids.py`, `entries.py`, `transition.py`, `memlog.py`.
+- Use the vault's scripts for identifiers, entries, statuses and the session log: `agf-method ids`, `agf-method entries`, `agf-method transition`, `agf-method memlog`.
   Never write an ID, an entry or a status by hand.
-- Their calling shapes come from `--help`; `entries.py` and `memlog.py` take their text as JSON through `--input`, never as positional arguments.
-- Give that JSON in a quoted here-document (`uv run … --input - <<'EOF'`), never `echo '…' |`: a French apostrophe ends a single-quoted string.
+- Their calling shapes come from `--help`; `agf-method entries` and `agf-method memlog` take their text as JSON through `--input`, never as positional arguments.
+- Give that JSON in a quoted here-document (`agf-method … --input - <<'EOF'`), never `echo '…' |`: a French apostrophe ends a single-quoted string.
   A script run with nothing piped refuses at once with the exit code 2.
 
 ## Gate lines
 
-- `transition.py set` decides the `[script]` lines of the target status itself and returns the `[review]` lines in `to_confirm`; it writes the status only when none is left.
+- `agf-method transition set` decides the `[script]` lines of the target status itself and returns the `[review]` lines in `to_confirm`; it writes the status only when none is left.
   This includes a status change that is one of the skill's own steps, such as a feature's `validated` change.
 - A headless run never confirms a `to_confirm` line itself.
   Only in a factory vault (`factory = true` in `agf-method/config.toml`) may the reviewer role's recorded verdict confirm it: the artefact already holds a decision by `reviewer` that cites the line, and the run passes it back with `--confirm -` (JSON `{"confirmed": [...], "by": "reviewer"}`).
 - Who confirms a `[review]` line, once and for every artefact: (a) a person, named in `by` (any `by` other than `reviewer` counts as a person); or (b) in a factory vault, a `reviewer` run, with a recorded verdict.
   For a story the verdict is a decision by `reviewer` saying `Verdict global : passable` or better (`bon`, `excellent`): it confirms every `[review]` line of that story at once, the spec reviewer cites no line one by one, and `faible` confirms none.
   For any other artefact the reviewer's decision must cite the line.
-  `transition.py stories <feature> ready` applies this story by story: the stories with a verdict are set `ready` (`ready`), the others stay `draft` and are named (`pending`, with their lines).
+  `agf-method transition stories <feature> ready` applies this story by story: the stories with a verdict are set `ready` (`ready`), the others stay `draft` and are named (`pending`, with their lines).
 - In a factory vault the orchestrator passes only `reviewer`, and only with that verdict.
-  A confirmed line of the architecture leaves no decision, because `entries.py` refuses them there.
+  A confirmed line of the architecture leaves no decision, because `agf-method entries` refuses them there.
 - With no such verdict, do not change the status, copy the lines of `to_confirm` as `{"stories": [], "line": "<the line, verbatim>"}` objects into `manual_gates`, and end with the status `partial`.
 - `manual_gates` holds the lines to confirm by a person or a reviewer's verdict; `blockers` holds only checks that fail, `script_failed` lines included.
-- Each `manual_gates` item is an object `{"stories": ["sty-044", "sty-046"], "line": "<the line, verbatim>"}`: `stories` lists the tickets the line is left open for (one item per line, from `transition.py stories`), and is `[]` when the line concerns the artefact the run names; a bare string is refused by the schema.
+- Each `manual_gates` item is an object `{"stories": ["sty-044", "sty-046"], "line": "<the line, verbatim>"}`: `stories` lists the tickets the line is left open for (one item per line, from `agf-method transition stories`), and is `[]` when the line concerns the artefact the run names; a bare string is refused by the schema.
 
 ## Stop as blocked
 
@@ -112,4 +112,4 @@ The statuses:
 The `intent` says what the run did: `create`, `update`, `validate` (a review recorded as a decision of the reviewed artefact), or `accept` (the Product Manager's acceptance of a feature: the verdict is recorded and changes no status).
 An `accept` also applies to an `in-progress` feature when the request names the accepted tests (`<repository>@<commit>`), after a return to design: it changes no status.
 An `accept` result that is not `blocked` carries `verdict` (`accepted` or `refused`) and, when the request gave the accepted tests, `acceptance_tests` (`<repository>@<commit>`); the model's API does not take the schema's rule that requires `verdict`, so this text states it and `validate_result` checks it.
-The caller sets the statuses with `transition.py`, after reading the verdict in force with `entries.py verdict`.
+The caller sets the statuses with `agf-method transition`, after reading the verdict in force with `agf-method entries verdict`.

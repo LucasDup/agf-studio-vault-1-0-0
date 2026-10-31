@@ -7,27 +7,27 @@ They are checked on every draft set (`validate.md`) and by the scripts after wri
 
 - A ticket is one file `<id>-<slug>.md` in its feature's folder `product-delivery/features/ftr-<nnn>-<slug>/`; a ticket with no feature lives in `product-delivery/backlog/` and is not cut by this workflow.
 - The feature is given by the folder, never by a field.
-- IDs are allocated by `agf-ticket` (`ids.py next`); the breakdown never invents or numbers one.
+- IDs are allocated by `agf-ticket` (`agf-method ids next`); the breakdown never invents or numbers one.
 - A ticket's file is its only record: there is no breakdown file, no plan file and no store.
 
 ## Status
 
-- The six statuses are `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped`, changed only through `agf-ticket` (`transition.py set`).
-- The breakdown leaves stories `draft`: a story becomes `ready` only once its feature is `ready` with an acceptance in force, which the Accept intent of `agf-feature` brings about (`transition.py` refuses it before); it writes spikes and bugs `ready` once their checklist passes; a ticket with a blocking question stays `draft`, and so does one citing a requirement whose `provenance.verified` is false (`transition.py` refuses `ready`: a person confirms the behaviour first).
+- The six statuses are `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped`, changed only through `agf-ticket` (`agf-method transition set`).
+- The breakdown leaves stories `draft`: a story becomes `ready` only once its feature is `ready` with an acceptance in force, which the Accept intent of `agf-feature` brings about (`agf-method transition` refuses it before); it writes spikes and bugs `ready` once their checklist passes; a ticket with a blocking question stays `draft`, and so does one citing a requirement whose `provenance.verified` is false (`agf-method transition` refuses `ready`: a person confirms the behaviour first).
 - The breakdown never sets a ticket `in-progress`, `blocked` or `done`; the feature becomes `ready` through `agf-feature` (Accept), once the coverage check passes and the acceptance is recorded.
 
 ## Prerequisites (`depends_on`)
 
-- Stored on the waiting ticket, listing only tickets of the same feature or of the backlog; the reverse view is computed by `tickets.py status --feature <ftr-nnn>`.
+- Stored on the waiting ticket, listing only tickets of the same feature or of the backlog; the reverse view is computed by `agf-method tickets status --feature <ftr-nnn>`.
 - A ticket can start when every prerequisite is `done` or `in-progress`; a `blocked` prerequisite counts as not started.
-- No cycle, no unknown ID, no prerequisite that is `dropped`: `tickets.py status` reports them in `problems`; fix `depends_on` and run it again.
+- No cycle, no unknown ID, no prerequisite that is `dropped`: `agf-method tickets status` reports them in `problems`; fix `depends_on` and run it again.
 - Write a prerequisite before the ticket that waits on it, so its ID exists.
 
 ## Set check, the rules
 
 A draft set passes when:
 
-1. Its first ticket is the tracer bullet, with no prerequisite other than a spike that gates it, the set-up story of its repository, a contract story (« appliquer l'évolution du contrat ») or a named enabler story; these come ahead of the tracer bullet and the tracer bullet may depend on them.
+1. Its first ticket is the tracer bullet, with no prerequisite other than a spike that gates it, the set-up story of its repository, an interface story (« appliquer l'évolution de l'interface ») or a named enabler story; these come ahead of the tracer bullet and the tracer bullet may depend on them.
    An enabler story is a delivery-only story that names what the tracer bullet cannot run without (a start-up script, a CI service) and says so in its description; it cites no criterion and counts apart from the cap of eight behaviour stories.
 2. Every ticket is one slice that a single session can finish; a ticket with more than about eight criteria is split.
 3. Every acceptance criterion of the feature's functional requirements, and every non-functional requirement naming the feature, is cited by at least one ticket, as `req-<nnn>#ac<n> « <titre du critère> »`.

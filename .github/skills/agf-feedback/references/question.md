@@ -8,7 +8,7 @@ Onboarding asks it only once, at the end of the whole workflow, never after each
 1. Check whether the question should be asked:
 
    ```bash
-   uv run {project-root}/agf-method/scripts/logs.py feedback --should-ask --skill <skill>
+   agf-method logs feedback --should-ask --skill <skill>
    ```
 
    `<skill>` is the name of the skill that is ending.
@@ -16,7 +16,7 @@ Onboarding asks it only once, at the end of the whole workflow, never after each
 3. If `ask` is `true`, record that it was asked, before asking it:
 
    ```bash
-   uv run {project-root}/agf-method/scripts/logs.py event --input - <<'EOF'
+   agf-method logs event --input - <<'EOF'
    {"type": "feedback-asked", "skill": "<skill>", "agent": "<agent>"}
    EOF
    ```
@@ -36,7 +36,7 @@ The question is optional: if the user does not answer or skips it, write nothing
 When the user answers, write a file with:
 
 ```bash
-uv run {project-root}/agf-method/scripts/logs.py feedback --input - <<'EOF'
+agf-method logs feedback --input - <<'EOF'
 {"skill": "<skill>", "agent": "<agent>", "artefact": "<ID of the artefact, or empty>", "utile": "oui", "temps": "pareil", "comment": "<the added word, or empty>"}
 EOF
 ```

@@ -3,7 +3,7 @@ id: ftr-002
 type: feature
 title: Relances automatiques des factures impayées
 status: validated
-template_version: 6
+template_version: 7
 slice: null
 kpis: [kpi-001, kpi-003]
 depends_on: []
@@ -44,9 +44,9 @@ Le gestionnaire n'a plus à relancer lui-même : un rappel part seul après l'é
 - Un rappel ne part jamais pour une facture marquée payée, même si le marquage a lieu le jour de l'envoi.
 - Le texte du rappel respecte les mentions légales d'une relance commerciale entre entreprises.
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
 | Message `email.a-envoyer` | email-a-envoyer.json | compatible | sty-004 |
 

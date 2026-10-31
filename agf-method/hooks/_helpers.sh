@@ -549,7 +549,7 @@ find_vault_root() {
   return 0
 }
 
-# Same rule as `logs.py author`: sha256 of the git email, lowercased and trimmed, 12 characters.
+# Same rule as `agf-method logs author`: sha256 of the git email, lowercased and trimmed, 12 characters.
 # $1 is the vault root (git is asked there); prints "unknown" when there is no email.
 get_author() {
   local email; email=$(git -C "${1:-.}" config user.email 2>/dev/null || true)

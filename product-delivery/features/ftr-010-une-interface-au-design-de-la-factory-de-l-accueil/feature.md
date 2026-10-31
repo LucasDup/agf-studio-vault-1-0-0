@@ -3,7 +3,7 @@ id: ftr-010
 type: feature
 title: Une interface au design de la factory, de l'accueil au diff
 status: ready
-template_version: 6
+template_version: 7
 slice: null
 kpis: []
 depends_on:
@@ -47,7 +47,7 @@ Un product owner ouvre son espace et reconnaît le design de la factory sur chaq
 - Accessibilité et ouverture d'une page : `req-038`, `req-037`.
 - Les critères de `req-015`, `req-016` et `req-030` qui lisent une ligne de la liste s'entendent sur les lignes d'un groupe ouvert (`ftr-010#d1`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
 Aucune.
 

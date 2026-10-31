@@ -9,7 +9,7 @@ This check always runs: no path, mode or setting skips it.
 2. For a feature of more than three tickets, give the corrected draft as text to one subagent that was not in this conversation, with the feature, its requirements and criteria, and the rules; it returns only a compact summary.
    When subagents are unavailable, say so, run the rules again yourself, and flush the first pass from working context before.
    Headless, there is no subagent: the reader is a second headless run of `agf-breakdown` with the intent `validate`, given only the written ticket files, the feature and its requirements (`{project-root}/agf-method/headless.md`, « A run that checks another run's files »); the first run adds `independent reader pending: <ftr-nnn>` to its `assumptions` and does not run the rules a second time itself.
-3. After the tickets are written, `tickets.py status --feature <ftr-nnn>` reports the dependency problems (cycle, unknown ID, `dropped` prerequisite) and `check.py --paths <files written>` the mechanical errors; the coverage is the check of `transition.py set <ftr-nnn> in-progress --check-only`.
+3. After the tickets are written, `agf-method tickets status --feature <ftr-nnn>` reports the dependency problems (cycle, unknown ID, `dropped` prerequisite) and `agf-method check --paths <files written>` the mechanical errors; the coverage is the check of `agf-method transition set <ftr-nnn> in-progress --check-only`.
 
 ## Dimensions
 
@@ -25,4 +25,4 @@ This check always runs: no path, mode or setting skips it.
 Write the result in the format of `{project-root}/agf-method/findings.md`: a verdict per dimension, one line per finding, then the overall verdict.
 Merge findings into fix (mechanical), suggest (a guideline, with its reason) or ask (needs the user); resolve coverage gaps, missing prerequisites and contradictions before the user approves; the user decides suggestions and scope changes.
 A declined suggestion is recorded as a decision of the feature and not raised again unless new evidence changes its basis.
-Record the overall verdict as a decision of the feature with `entries.py decision <ftr-nnn> --input '<json>'`; no report file is written.
+Record the overall verdict as a decision of the feature with `agf-method entries decision <ftr-nnn> --input '<json>'`; no report file is written.

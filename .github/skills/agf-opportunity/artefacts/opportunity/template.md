@@ -23,7 +23,7 @@ Update (template_version 2 to 3): nothing to redo; an existing opportunity keeps
 Status changes follow the transitions of artefact.toml. `promoted` is not a status: it is computed when a requirement that is not `retired` lists this opportunity. `dropped` is terminal: a revival is a new opportunity citing this one.
 Shared conventions (placeholders, titles, origin tags): `conventions.md`.
 Remove all comments when writing the artefact.
-Update duty (version 3): none for the content of an older artefact. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are. An opportunity gains « Questions ouvertes » (G-141): nothing to add to an older one, the first question creates it.
+Update duty (version 3): none for the content of an older artefact. `agf-method entries` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are. An opportunity gains « Questions ouvertes » (G-141): nothing to add to an older one, the first question creates it.
 -->
 
 # <opp-nnn> · <titre>
@@ -67,7 +67,7 @@ One to three lines. Do not write a solution design here.
 
 <!--
 Optional. Omit while the status is `new` or `exploring`. Mandatory from `parked` or `dropped`.
-`transition.py set <id> parked|dropped --confirm -` writes this section and records the decision: never write it by hand.
+`agf-method transition set <id> parked|dropped --confirm -` writes this section and records the decision: never write it by hand.
 `parked`: the reason and the revisit trigger (event or date) when there is one. Do not invent a reason to reopen.
 `dropped`: the reason.
 -->
@@ -76,7 +76,7 @@ Optional. Omit while the status is `new` or `exploring`. Mandatory from `parked`
 
 ## Décisions
 
-<!-- Optional: omit when none. Merges of requests, status choices and validation verdicts. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
+<!-- Optional: omit when none. Merges of requests, status choices and validation verdicts. This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a replaced decision or an answered question moves to the history (`conventions.md`). -->
 
 - **d1** · <AAAA-MM-JJ> · <décision en une phrase>
   - Raison : <pourquoi>
@@ -85,7 +85,7 @@ Optional. Omit while the status is `new` or `exploring`. Mandatory from `parked`
 
 ## Questions ouvertes
 
-<!-- Optional: omit when none. A possible duplicate, a status change the request does not justify, a missing fact about the need. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An open question never blocks a status change of an opportunity. -->
+<!-- Optional: omit when none. A possible duplicate, a status change the request does not justify, a missing fact about the need. This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`. An open question never blocks a status change of an opportunity. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question formulée pour qu'une personne puisse y répondre>
   - Posée par : <rôle>

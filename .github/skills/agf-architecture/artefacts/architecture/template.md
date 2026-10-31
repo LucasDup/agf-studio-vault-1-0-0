@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture de <nom du produit>
 status: draft
-template_version: 6
+template_version: 7
 ---
 
 # Architecture de <nom du produit>
@@ -10,7 +10,7 @@ template_version: 6
 <!--
 TEMPLATE GUIDE. Act on these comments, then delete them: the finished artefact carries no template comment.
 This is a shape, not a script: keep only the sections this architecture needs and cut the rest (no empty headers). A small product may be just a paradigm and a few conventions; a platform earns more.
-This file holds the living parts only. The decisions are `adr` artefacts, one file each in `decisions/` beside this file (written from the adr template, `ids.py next adr`); the repositories are `repository` artefacts, one file each in `repositories/`; a free document (a data model) goes in `documents/`, with no ID and no frontmatter. Cite a decision by ID (`adr-<nnn>`), a repository by its name, a free document by its path in backticks; never copy them here.
+This file holds the living parts only. The decisions are `adr` artefacts, one file each in `decisions/` beside this file (written from the adr template, `agf-method ids next adr`); the repositories are the `## Repositories` table below; a free document (a data model) goes in `documents/`, with no ID and no frontmatter. Cite a decision by ID (`adr-<nnn>`), a repository by its name (its row), a free document by its path in backticks; never copy them here.
 The architecture is a consistency contract, not a description of the code. It fixes only the invariants that keep separately built parts from diverging: the design paradigm, boundary and dependency rules, how state is mutated, who owns shared data. Everything structural (stack, source tree, full data shape) is seed: true at cold start, owned by the code once it exists.
 One test decides what belongs: if two units one level down built this independently, could they choose incompatibly? Fix it here only when the answer is yes, AND the call is non-obvious, AND it is a real trade-off. Otherwise name it under "Reporté" and move on.
 Terse and convergent: record decisions, not the discussion that led to them. Carry shape in diagrams, prose only where it must. Every sentence earns its place; no padding. Aim for under 300 lines.
@@ -19,7 +19,7 @@ Verify every named technology's current version and fit (on the web or in the ex
 Brownfield: investigate before deciding. Read enough of the real code, in every declared repository, to ratify the conventions already there rather than invent new ones; mark them [ADOPTÉ]. Do not re-document what the code already shows.
 Inherit what the PRD and the accepted decisions (`adr` artefacts) already settle: do not re-decide or re-ask it.
 Before binding a paradigm, datastore, API or event convention, authentication or encryption choice, consult the company knowledge for the standard that already settles it (see "Standards hérités").
-Update duty (version 6): none for the content of an older artefact. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
+Update duty (version 7): none for the content of an older artefact; the 0.10.0 migration moves the repository files into the `## Repositories` table and `## Contrats` into `## Interfaces`. `agf-method entries` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 -->
 
 ## Paradigme
@@ -60,13 +60,21 @@ Rows only for standards that bind a decision of this architecture, not the whole
 | Données et formats (identifiants, dates, erreurs, enveloppes) | <convention> |
 | État et transverse (mutation, erreurs, journalisation, configuration, authentification) | <convention> |
 
-## Contrats
+## Repositories
 
-<!-- Interfaces between separately built parts (API, event, data). The contract itself lives in the code repository: point to it as `<repo>:<path>`, never copy it. Verify the location when the repository is reachable. Cut if the product has none. -->
+<!-- One row per repository declared in `agf-method/config.toml`, named as the config names it (the connection stays there: remote, branch, `readonly`). `Rôle`: back end, front end, bibliothèque, batch… free text, `—` when unsaid; `acceptance` is the only value the scripts read (a repository of acceptance tests). `Contenu`: what it holds, in one line. `Intégration continue`: the CI entry points (`ci/build`, `ci/contract`), `—` when none. Written when a repository is declared (agf-architecture, « Record a repository »). The stack is in « Pile technique »; the interfaces a repository owns are the rows of « Interfaces » whose `Emplacement` starts with its name. -->
 
-| Contrat | Type | Propriétaire | Emplacement |
+| Repository | Rôle | Contenu | Intégration continue |
 |---|---|---|---|
-| <nom> | <API | événement | données> | <composant ou équipe> | `<repository>:<chemin>` |
+| <nom déclaré> | <back end, front end, bibliothèque… ou —> | <ce qu'il contient, en une ligne> | <`ci/build`, `ci/contract` ou —> |
+
+## Interfaces
+
+<!-- The boundaries of the product: what it serves (`fournie`) and what it calls (`consommée`: GitLab, GitHub, a vendor SDK, a database). One row per interface, a short name; an API is one row, its operations are cited `` `<interface>#<operationId>` ``, never one row per operation. `Type`: API, événement, données, protocole. `Propriétaire`: the team or the vendor. `Emplacement`, separated by commas: a provided interface's spec stays in its code repository, `<repo>:<path>`, never copied; a consumed interface's spec is copied, pinned, to `interfaces/<file>` beside this document (a raw OpenAPI, AsyncAPI or JSON Schema file, no frontmatter), with its source URL as the second item; a consumed system with no spec points to its documentation URL. `Version`: the API version, or the pinned version of the copied spec, `—` when none. `Authentification`: how the call is authenticated (jeton, mTLS, OAuth…), `—` when none. `Double de test`: stub, sandbox, enregistrement, `—`. Verify a location when the repository is reachable. Cut if the product has none. -->
+
+| Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
+|---|---|---|---|---|---|---|---|
+| <nom> | <fournie ou consommée> | <API, événement, données, protocole> | <composant, équipe ou fournisseur> | `<repository>:<chemin>` ou `interfaces/<fichier>`, `<URL>` | <version ou —> | <jeton, mTLS… ou —> | <stub, sandbox, enregistrement ou —> |
 
 ## Pile technique
 
@@ -109,7 +117,7 @@ flowchart TB
 
 ## Questions ouvertes
 
-<!-- Real gaps, never answers invented to fill them. This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`, cited as `architecture#q<n>`. A blocking question (unsafe for what comes next) is answered before `active`. Cut if none. -->
+<!-- Real gaps, never answers invented to fill them. This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md`, cited as `architecture#q<n>`. A blocking question (unsafe for what comes next) is answered before `active`. Cut if none. -->
 
 - **q1** · <AAAA-MM-JJ> · open · <question>
   - Posée par : <rôle>

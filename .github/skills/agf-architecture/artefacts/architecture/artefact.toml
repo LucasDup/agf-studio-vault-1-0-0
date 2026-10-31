@@ -4,7 +4,7 @@ trigram = ""                          # living document: no ID, fixed name
 owner = "architect"
 skill = "agf-architecture"
 path = "product-knowledge/architecture/ARCHITECTURE.md"
-template_version = 6
+template_version = 7
 statuses = ["draft", "active"]
 initial_status = "draft"
 validators = ["script:scripts/lint_architecture.py"]
@@ -17,7 +17,7 @@ active = []
 required = ["type", "title", "status", "template_version"]
 
 # No link fields: the architecture is linked to, never links out.
-# Its decisions are `adr` artefacts (`decisions/`), its repositories `repository` artefacts (`repositories/`) and its free documents plain files (`documents/`, no ID, no frontmatter).
+# Its decisions are `adr` artefacts (`decisions/`), its repositories a table of this file (`## Repositories`, D112) and its free documents plain files (`documents/`, no ID, no frontmatter).
 # Requirements point to the decisions through their `adrs` field; the capability map in the body names capabilities by ID (a reading aid, not a stored link).
 
 [artefact.gates]

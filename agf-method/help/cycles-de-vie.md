@@ -325,28 +325,6 @@ Aucune gate.
 
 - Un adr `accepted` nomme celui-ci dans `supersedes`. (script)
 
-## Repository
-
-Statuts : active, retired.
-Statut initial : active.
-
-Passages permis :
-
-- active → retired
-
-Gates par statut :
-
-### Repository : active
-
-- `id` est le nom du fichier et un nom `[[repositories]]` de `agf-method/config.toml`. (script)
-- Aucun texte à remplacer ni commentaire de template ne subsiste. (script)
-- Contenu dit en une ligne ce que le repository contient ; chaque chemin de contrat est de la forme `<repository>:<chemin>` et a été vérifié dans le repository quand il est accessible. (confirmée)
-
-### Repository : retired
-
-- Le nom n'est plus déclaré dans `agf-method/config.toml`. (script)
-- Aucune story qui n'est pas `done` ou `dropped` ne le liste. (confirmée)
-
 ## Screen
 
 Statuts : draft, active, retired.
@@ -410,7 +388,7 @@ Aucune gate.
 - Chaque adr que cette feature cite est `accepted`, ou `proposed` avec le verdict du reviewer. (script)
 - Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. (confirmée)
 - La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. (confirmée)
-- L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change un contrat, ou elle ou un requirement qui la nomme cite un adr). (confirmée)
+- L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change une interface, ou elle ou un requirement qui la nomme cite un adr). (confirmée)
 - Aucune question bloquante n'est ouverte. (script)
 
 ### Feature : ready
@@ -418,7 +396,7 @@ Aucune gate.
 - Le skill breakdown a découpé les stories de la feature. (confirmée)
 - Couverture : chaque critère d'acceptation des functional requirements `proposed` qui nomment cette feature est cité par au moins une de ses stories, et chaque non-functional requirement `proposed` qui la nomme est cité par au moins une story ; un requirement dont le `slice` diffère de celui de la feature est ignoré. (script)
 - La décision en vigueur de la feature porte `Verdict : acceptée`. (script)
-- Chaque évolution de contrat de « Évolutions de contrat » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. (confirmée)
+- Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. (confirmée)
 - Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'Architect sur l'impact pour les consommateurs. (confirmée)
 - Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation. (confirmée)
 

@@ -14,8 +14,8 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 ## Conventions
 
 - `{project-root}` is the nearest folder above the working directory that contains `agf-method/`; `{skill-root}` is this skill's folder.
-- Shared scripts are called as `uv run {project-root}/agf-method/scripts/<x>.py`; text goes in as JSON through `--input`: a quoted here-document on `-`, a file path, or an inline JSON string in single quotes; never as positional shell arguments, never an unquoted string; a script's JSON is told to the user in French.
-  One command per shell call, always `uv run …`: never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
+- Shared commands are called as `agf-method <command>`; text goes in as JSON through `--input`: a quoted here-document on `-`, a file path, or an inline JSON string in single quotes; never as positional shell arguments, never an unquoted string; a command's JSON is told to the user in French.
+  One command per shell call, always `agf-method …` (or `uv run …` for a script of the skill): never `python3`, `cd`, `cat`, `sed`, `grep`, `ls`, a pipe or `&&`; read files with the read tool and search with the search tool.
   When no search tool exists, the one shell form allowed is a bounded, quoted `grep -rn '<pattern>' <folder>` (`-l` for a listing, at most one folder, never the whole vault), never an unquoted pattern.
 - Evidence carries its origin tag (`[déclaré]`, `[document]`, `[mesure]`, `[observé]`, `[hypothèse]`).
   People are recorded by role and organisation, never by name.
@@ -24,14 +24,14 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
   Refuse to write a file that holds git conflict markers: the artefact skill says so and offers to help resolve the conflict.
 - A skill calling a skill changes no voice.
   A term missing from the product glossary goes to `agf-prd`, the glossary's only writer.
-- **Every path ends the same way.** When this skill wrote a file, on any path (create, update, validate, finalize, answer, drop or move a question), run `check.py --paths <files written>`, then save by invoking `agf-git` (no voice change) once, without asking, unless another skill called this one, and end the answer with one « Prochaine étape ».
+- **Every path ends the same way.** When this skill wrote a file, on any path (create, update, validate, finalize, answer, drop or move a question), run `agf-method check --paths <files written>`, then save by invoking `agf-git` (no voice change) once, without asking, unless another skill called this one, and end the answer with one « Prochaine étape ».
 
 ## Activation
 
-1. Run `resolve.py --skill agf-onboarding`: the skill's `customize.toml` merged with `agf-method/custom/agf-onboarding.toml`.
+1. Run `agf-method resolve --skill agf-onboarding`: the skill's `customize.toml` merged with `agf-method/custom/agf-onboarding.toml`.
    If the override file is invalid, say in French what the team's settings would have added, then offer to fix it now (`agf-customize`) or to go on with the shipped defaults.
-2. Run `memlog.py list`: resume an open session named `<AAAA-MM-JJ>-onboarding` (read it with `memlog.py show --session <name>`), close a stale one as abandoned, or start one with `memlog.py init --session <AAAA-MM-JJ>-onboarding --input '{"fields": {"topic": "Démarrage du produit"}}'`.
-   The log is working memory only: log what was proposed, validated and set aside with `memlog.py append --session <name> --input '{"type": "<idea|decision|…>", "text": "…"}'`.
+2. Run `agf-method memlog list`: resume an open session named `<AAAA-MM-JJ>-onboarding` (read it with `agf-method memlog show --session <name>`), close a stale one as abandoned, or start one with `agf-method memlog init --session <AAAA-MM-JJ>-onboarding --input '{"fields": {"topic": "Démarrage du produit"}}'`.
+   The log is working memory only: log what was proposed, validated and set aside with `agf-method memlog append --session <name> --input '{"type": "<idea|decision|…>", "text": "…"}'`.
 3. Read `{project-root}/agf-method/conventions.md`, and `{project-root}/agf-method/glossary.md` (the `persistent_facts` entry) (once per session: skip what this session already read, or what the calling skill read).
    Ask the user as `{project-root}/agf-method/conventions.md` (Questions to the user) says.
 4. Read `{project-root}/agf-method/config.toml`: the install mode and the declared repositories.
@@ -57,7 +57,7 @@ This is the only place that says how to stop or pause; no other message repeats 
 
 1. Ask: « Pour commencer, avez-vous déjà des éléments sur ce produit ? Vous pouvez me les donner de trois façons : une page ou un espace Neurones : donnez-moi son lien, je lis les pages ; un repository : donnez-moi son URL, je le récupère pour lire le code ; des documents (notes, exports, présentations) : déposez-les dans le dossier `inbox/`, je les analyse. Vous pouvez aussi simplement me décrire le produit ou votre idée. »
    Then ask for anything else the user knows (paths, pasted text), until they say that is all.
-2. **Neurones.** When the user points to a Neurones page, or when the documentation space holds sources, offer the reader: `fetch_confluence.py fetch <url-or-id>`.
+2. **Neurones.** When the user points to a Neurones page, or when the documentation space holds sources, offer the reader: `agf-method fetch-confluence fetch <url-or-id>`.
    Its output is an index, and the pages are read as evidence from `{project-root}/agf-method/cache/confluence/<root-id>/`.
    On exit code 1, report the `error` message in French, or, when the answer lists `errors`, name the pages that could not be read (the others are in the cache), and offer to take the pasted content instead; the reader is never a mandatory step.
    On `reason: no-token` in the answer, do not relay the error: say « Pour lire Neurones, il faut un token d'accès personnel. Je peux vous guider, cela prend deux minutes. Sinon, vous pouvez coller ici le contenu de la page. », and never name the variable or the file in your own words.
@@ -97,7 +97,7 @@ Because this workflow is in charge, tell `agf-prd` at each call:
 
 A loop with no fixed order; the user may come back to it at any time.
 
-1. Run `uv run {project-root}/agf-method/scripts/links.py index` and tell the user the coverage in French: the total line (« n capabilities décrites sur m ») and, per capability, whether it is described, how many requirements and how many journeys it has.
+1. Run `agf-method links index` and tell the user the coverage in French: the total line (« n capabilities décrites sur m ») and, per capability, whether it is described, how many requirements and how many journeys it has.
 2. Ask « Que voulez-vous faire maintenant ? », offering:
    - **« Compléter le PRD »** (`agf-prd`: vision, differentiation, glossary, KPI);
    - **« Décrire les capabilities »**: propose the list of the product's capabilities, each with a descriptive name and one sentence of description, including the reserved `cap-nfr`; once the business analyst approves the list, invoke `agf-capability` for each one, with its shell only (an intent and at least one line of inclusion or exclusion).
@@ -111,10 +111,10 @@ A loop with no fixed order; the user may come back to it at any time.
 
 ### 6. Close
 
-1. Promotion audit (REQ-16.8): walk the session log with the user; each entry is captured in an artefact (through its skill), kept in the history (`memlog.py keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside; then `memlog.py append` the event `captured`.
+1. Promotion audit (REQ-16.8): walk the session log with the user; each entry is captured in an artefact (through its skill), kept in the history (`agf-method memlog keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside; then `agf-method memlog append` the event `captured`.
 2. Tell the user in French what was written (IDs and paths) and what stays open; name the likely next step: a feature or a bug writes the requirements it touches.
-3. Record the outcome: `logs.py event --input '{"type": "outcome", "skill": "agf-onboarding", "agent": "<agent>", "artefact": "prd", "outcome": "finished|abandoned", "detail": "<short>"}'`; friction (invalid override, missing repository, script error) with type `friction`.
+3. Record the outcome: `agf-method logs event --input '{"type": "outcome", "skill": "agf-onboarding", "agent": "<agent>", "artefact": "prd", "outcome": "finished|abandoned", "detail": "<short>"}'`; friction (invalid override, missing repository, command error) with type `friction`.
    Never record the content of documents or the user's text.
-4. End-of-workflow question, asked once for the whole workflow and never after each step: run `logs.py feedback --should-ask --skill agf-onboarding`; when it answers yes, ask the question and the fixed answers of `{project-root}/.github/skills/agf-feedback/references/question.md` and record the answer through `logs.py feedback --input '<json>'`; when it answers no, ask nothing.
+4. End-of-workflow question, asked once for the whole workflow and never after each step: run `agf-method logs feedback --should-ask --skill agf-onboarding`; when it answers yes, ask the question and the fixed answers of `{project-root}/.github/skills/agf-feedback/references/question.md` and record the answer through `agf-method logs feedback --input '<json>'`; when it answers no, ask nothing.
 5. Save as the closing rule of Conventions says.
 6. Come back to the previous agent, without announcing it.

@@ -3,7 +3,7 @@ id: ftr-<nnn>
 type: feature
 title: <titre court du résultat visé>
 status: draft
-template_version: 6
+template_version: 7
 slice: null
 kpis: []
 depends_on: []
@@ -65,20 +65,21 @@ Name the boundary the feature follows (a capability, a journey, a user-facing ar
 
 - <contrainte non négociable qui oriente la conception (réglementation, plateforme, performance, vie privée)>
 
-## Évolutions de contrat
+## Évolutions d'interface
 
 <!--
-Written by the architect (agf-architecture, which asks agf-feature to write the table). One row per interface contract (API, event, schema) the feature creates or changes; the vault holds the change, never the contract: the code repository stays the reference, and the feature's files are never updated after the feature is `ready`.
-`Contrat` is the exact name of a row of the architecture's `## Contrats`, a short name: one row is one contract, so an API is one row (its routes are described in the file), never one row per route.
-`Fichier` is one or more of, separated by commas: a file of the feature's `contracts/` folder, named `<contract-slug>.<ext>` in lowercase ASCII, in the contract's own format (the whole file for a new contract, only the changed sections for an existing one); `<repo>:<path>`, a file kept in a code repository, such as the product's shared OpenAPI file (never read, no copy in `contracts/`); `ftr-<nnn>:<file>`, a file of another feature's `contracts/` when this feature only reuses the contract; « à décrire » when the contract is not known yet, with an open question of the feature that says what is missing. `Nature` is `compatible` (the default) or `cassant`; a breaking change is a whole new contract and has a decision saying why a compatible change was not possible, with the impact on the consumers.
-`Story` is the ID of the story that applies the row: it stays empty until the breakdown cuts the stories, which then asks agf-feature to fill it (REQ-16.3 brings an older feature's table up to date at its next change); `links.py contracts` reads it.
-A feature that changes no contract writes « Aucune. » and no table.
-Update (template_version 5 to 6): the forms of `Fichier` above are new; a table already written stays valid. `entries.py` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first, and an artefact keeps the sections it has where they are; nothing else to redo.
+Written by the architect (agf-architecture, which asks agf-feature to write the table). One row per interface (API, event, schema) the feature creates or changes, whichever its direction: a provided interface the feature creates or changes, or a consumed one the feature starts to call or whose pinned version it moves. The vault holds the change, never the interface itself: a provided interface's code repository stays the reference, a consumed one's pinned spec is in the architecture's `interfaces/` folder, and the feature's files are never updated after the feature is `ready`.
+`Interface` is the exact name of a row of the architecture's `## Interfaces`, a short name: one row is one interface, so an API is one row (its operations are described in the file), never one row per operation.
+`Fichier` is one or more of, separated by commas: a file of the feature's `contracts/` folder, named `<interface-slug>.<ext>` in lowercase ASCII, in the interface's own format (the whole file for a new interface, only the changed sections for an existing one); `<repo>:<path>`, a file kept in a code repository, such as the product's shared OpenAPI file (never read, no copy in `contracts/`); `interfaces/<file>`, a file of the architecture's spec folder, for a consumed interface (the pinned copy, or the new copy the architect adds when the feature moves the pin; never copied again here); `ftr-<nnn>:<file>`, a file of another feature's `contracts/` when this feature only reuses the interface; « à décrire » when the interface is not known yet, with an open question of the feature that says what is missing. `Nature` is `compatible` (the default) or `cassant`; a breaking change is a whole new interface and has a decision saying why a compatible change was not possible, with the impact on the consumers.
+`Story` is the ID of the story that applies the row: it stays empty until the breakdown cuts the stories, which then asks agf-feature to fill it (REQ-16.3 brings an older feature's table up to date at its next change); `agf-method links contracts` reads it.
+A feature that changes no interface writes « Aucune. » and no table.
+Update (template_version 5 to 6): the forms of `Fichier` above are new; a table already written stays valid.
+Update (template_version 6 to 7): the heading « Évolutions de contrat » and the first header cell `Contrat` are renamed by the 0.10.0 migration; nothing else to redo. `agf-method entries` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first, and an artefact keeps the sections it has where they are.
 -->
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| <nom du contrat, tel que dans l'architecture> | <fichier de contracts/> | <compatible ou cassant> | <sty-nnn, vide jusqu'au découpage> |
+| <nom de l'interface, tel que dans l'architecture> | <fichier de contracts/ ou interfaces/> | <compatible ou cassant> | <sty-nnn, vide jusqu'au découpage> |
 
 ## Terminé quand
 
@@ -98,7 +99,7 @@ Three to six checks a person can run without opening a story: the measures, limi
 ## Décisions
 
 <!--
-This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a later decision replaces an earlier one with `Remplace`, and the replaced entry moves to the history.
+This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format of `conventions.md`, and never edited in place: a later decision replaces an earlier one with `Remplace`, and the replaced entry moves to the history.
 Record here: choices the user made (so they are not asked again, a declined suggestion included), the verdict of the `edge-case-hunter` review lens before `validated`, and the choices made while slicing into stories (tracer path, order, deferred scope).
 A product-wide decision is carried over to the PRD's decisions or to the architecture, as a new `adr` file, before the feature is `done`; the new entry cites this one.
 -->
@@ -112,7 +113,7 @@ A product-wide decision is carried over to the PRD's decisions or to the archite
 
 <!--
 Optional: omit when empty. Gaps the input did not resolve that need a human decision; a recognised domain implication the input leaves unaddressed (payments and card rules, personal data, tax) is a question: flag it, never invent the answer.
-This section is created by `entries.py` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md` (open, answered, dropped, moved).
+This section is created by `agf-method entries` with the first entry: never write its heading, a placeholder or an entry by hand. Entries are written by the entries script, in the format and lifecycle of `conventions.md` (open, answered, dropped, moved).
 The feature cannot be `validated` or `ready` with a blocking question open, and cannot be `done` with any question open.
 -->
 

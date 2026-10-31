@@ -45,12 +45,12 @@ Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-mê
 - Le token Neurones est chiffré selon `adr-052` et ne passe au conteneur de session que par son entrée standard (`adr-066`, `adr-064`, `req-032`).
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `neurones-token` | `neurones-token.yaml` | compatible | |
-| `neurones-links` | `neurones-links.yaml` | compatible | |
+| `neurones-token` | `neurones-token.yaml` | compatible |  |
+| `neurones-links` | `neurones-links.yaml` | compatible |  |
 
 ## Terminé quand
 

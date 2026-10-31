@@ -28,13 +28,13 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 
 ## On activation
 
-1. Run `uv run {project-root}/agf-method/scripts/resolve.py --skill agf-brainstorming`.
+1. Run `agf-method resolve --skill agf-brainstorming`.
    The result holds `values` (the `{workflow.*}` values) and `problems`.
    If `problems` is not empty, an override file is set aside whole: say in French what the team's settings would have added, then offer to fix it now (`agf-customize`) or to go on with the shipped defaults.
 2. Treat each `{workflow.persistent_facts}` entry as foundational context (`file:` loads the file's content, anything else is a fact verbatim).
 3. Greet the user in French, and say that `agf-party-mode` and `agf-elicitation` are available at any point (only those installed).
    If the first message belongs to another agent or skill (a request to write the PRD, say), say so and suggest the right one before going on.
-4. Run `uv run {project-root}/agf-method/scripts/memlog.py list`, read the header of each open session to spot the brainstorming ones (the header holds a `mode` field), and offer to resume one (`## Resuming`; read it with `memlog.py show --session <name>`) or start fresh (`## Run a session`).
+4. Run `agf-method memlog list`, read the header of each open session to spot the brainstorming ones (the header holds a `mode` field), and offer to resume one (`## Resuming`; read it with `agf-method memlog show --session <name>`) or start fresh (`## Run a session`).
    A stale session is resumed or closed as abandoned (an `abandoned` entry, see `references/finalize.md`).
 
 ## Framing: hold this the whole run
@@ -52,20 +52,20 @@ The stance adds one more frame (`references/mode-*.md`).
 **The session log** is the session's memory: the single source everything builds from, and the file a resume reloads.
 Whatever is not in it is gone.
 Log every idea, decision, question and bit of user direction you would regret losing, one line each, the gist in the user's meaning, in time order, never edited or reordered; skip your own prompts and small talk.
-All writes go through `memlog.py`, text in as JSON through `--input` (a quoted here-document on `-`, a file path, or an inline JSON string in single quotes; a text field with an apostrophe goes through the here-document), never as positional shell arguments:
+All writes go through `agf-method memlog`, text in as JSON through `--input` (a quoted here-document on `-`, a file path, or an inline JSON string in single quotes; a text field with an apostrophe goes through the here-document), never as positional shell arguments:
 
-- `uv run {project-root}/agf-method/scripts/memlog.py init --input '{"fields": {"topic": "<topic>", "goal": "<goal>", "mode": "<facilitator|partner|autonomous>"}, "slug": "<slug>"}'`: creates the log `<YYYY-MM-DD>-<slug>` once topic, goal and stance are known.
-- `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"text": "<one-line gist>", "type": "<kind>"}'`: logs one entry.
+- `agf-method memlog init --input '{"fields": {"topic": "<topic>", "goal": "<goal>", "mode": "<facilitator|partner|autonomous>"}, "slug": "<slug>"}'`: creates the log `<YYYY-MM-DD>-<slug>` once topic, goal and stance are known.
+- `agf-method memlog append --session <name> --input '{"text": "<one-line gist>", "type": "<kind>"}'`: logs one entry.
   `type` is one of `idea`, `insight`, `question`, `decision`, `direction`, `technique` (a switch: "début de <name>"); omit it for a plain note.
   Add `"by": "user"` or `"by": "coach"` to mark authorship: **required in Partenaire créatif**, unneeded otherwise.
-- `uv run {project-root}/agf-method/scripts/memlog.py set --session <name> --input '{"key": "mode", "value": "<stance>"}'`: changes a header field (the stance, when it changes mid-session).
+- `agf-method memlog set --session <name> --input '{"key": "mode", "value": "<stance>"}'`: changes a header field (the stance, when it changes mid-session).
 
 ## Run a session
 
 Open with one compound question, in French: what are we brainstorming, and what is the goal or why behind it (also asking whether there are inputs or special requests).
 The why shapes technique choice and synthesis (*apps to play with your kids* and *apps to win market share* point different ways).
 If the kickoff already made both clear, skip the question and confirm; read anything they point you to.
-If the user points to a Neurones page, you may read it with `uv run {project-root}/agf-method/scripts/fetch_confluence.py fetch <url-or-id>`; on exit code 1, tell the `error` message in French, or, when the answer lists `errors`, name the pages that could not be read (the others are in the cache), and offer to take the pasted content instead.
+If the user points to a Neurones page, you may read it with `agf-method fetch-confluence fetch <url-or-id>`; on exit code 1, tell the `error` message in French, or, when the answer lists `errors`, name the pages that could not be read (the others are in the cache), and offer to take the pasted content instead.
 On `reason: no-token` in the answer, do not relay the error: say « Pour lire Neurones, il faut un token d'accès personnel. Je peux vous guider, cela prend deux minutes. Sinon, vous pouvez coller ici le contenu de la page. », and never name the variable or the file in your own words.
 On yes, give the guide of `{project-root}/agf-method/help/neurones.md` (« Créer votre token ») as written there, then rerun the read when the user says it is done.
 Never ask for the token in the conversation; if the user pastes one, tell them to remove it from the conversation and to put it in the file instead.
@@ -103,5 +103,5 @@ Load `references/finalize.md` (after `## Converging`, or directly when the user 
 
 ## Outcome
 
-At the end, record the outcome with `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-brainstorming", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (script error, refusal), `{"type": "friction", "skill": "agf-brainstorming", "detail": "<court>"}`.
+At the end, record the outcome with `agf-method logs event --input '{"type": "outcome", "skill": "agf-brainstorming", "agent": "<agent>", "outcome": "finished|abandoned", "detail": "<court>"}'`; on friction (command error, refusal), `{"type": "friction", "skill": "agf-brainstorming", "detail": "<court>"}`.
 Never record the user's text, a document's content or a path. A session that ends in `references/finalize.md` records its outcome there, once.

@@ -19,7 +19,7 @@ The file is `product-knowledge/PRODUCT-GLOSSARY.md`, a living document with no I
 1. Propose the terms from the PRD, the sources supplied and, for an existing product, the vocabulary the team uses; the user confirms.
 2. Write from `{skill-root}/artefacts/product-glossary/template.md`: one `###` heading per term, singular, the exact word the artefacts use, in alphabetical order, with `status: active`.
    Keep the intro line saying it is a product vocabulary, not a data glossary.
-3. Run `check.py --paths product-knowledge/PRODUCT-GLOSSARY.md`; fix the errors.
+3. Run `agf-method check --paths product-knowledge/PRODUCT-GLOSSARY.md`; fix the errors.
 
 ## Add a term
 
@@ -41,7 +41,7 @@ A term earns its place only if a reader could otherwise use it wrongly or pick a
 2. Update « Voir aussi » entries that name the old word.
 3. Search the vault (PRD, capabilities, requirements, journeys, features) for the old word and list the artefacts that use it with their IDs.
    Do not edit them: each is fixed through its own skill, and the user chooses when.
-4. Record the rename as a decision of the glossary (`entries.py decision product-glossary --input '<json>'`).
+4. Record the rename as a decision of the glossary (`agf-method entries decision product-glossary --input '<json>'`).
 
 ## Check
 
@@ -51,4 +51,4 @@ The gate: at least one term, every definition non-circular, no term twice (as an
 
 ## Close
 
-Log the outcome (`logs.py event`, type `outcome`, `artefact` `product-glossary`) and say which artefacts, if any, should be aligned.
+Log the outcome (`agf-method logs event`, type `outcome`, `artefact` `product-glossary`) and say which artefacts, if any, should be aligned.

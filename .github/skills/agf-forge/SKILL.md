@@ -32,14 +32,14 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 
 ## On activation
 
-1. Run `uv run {project-root}/agf-method/scripts/resolve.py --skill agf-forge`.
+1. Run `agf-method resolve --skill agf-forge`.
    The result holds `values` (the `{workflow.*}` values) and `problems`.
    If `problems` is not empty, an override file is set aside whole: say in French what the team's settings would have added, then offer to fix it now (`agf-customize`) or to go on with the shipped defaults.
 2. Treat each `{workflow.persistent_facts}` entry as foundational context (`file:` loads the file's content, anything else is a fact verbatim).
 3. Greet the user in French.
    If the first message belongs to another agent or skill, say so and suggest the right one before going on.
 4. Note whether an agent is already active in this conversation (the user picked it, or launched the forge from it, e.g. the PM or the analyst): if so, that agent leads the session, in voice, throughout.
-5. Resume: run `uv run {project-root}/agf-method/scripts/memlog.py list` and read the header of each open session to spot the forge ones (the header holds an `idea` field); resume one by reading it with `memlog.py show --session <name>`.
+5. Resume: run `agf-method memlog list` and read the header of each open session to spot the forge ones (the header holds an `idea` field); resume one by reading it with `agf-method memlog show --session <name>`.
    Offer to resume one (read its full log once to rebuild state, then continue append-only) or to start fresh.
    A stale session is resumed or closed as abandoned.
 
@@ -61,7 +61,7 @@ Otherwise ask for what is missing, in French, in this order:
 - is it a new idea or a change to an existing product? If the latter, which opportunity or artefact, and where are the relevant files or materials?
 
 If the idea is an existing opportunity (`opp-<nnn>`), read it: it is the source of truth on what was asked, by whom and when.
-If the user points to a Neurones page, read it with `uv run {project-root}/agf-method/scripts/fetch_confluence.py fetch <url-or-id>`; on exit code 1, tell the `error` message in French, or, when the answer lists `errors`, name the pages that could not be read (the others are in the cache), and offer to take the pasted content instead.
+If the user points to a Neurones page, read it with `agf-method fetch-confluence fetch <url-or-id>`; on exit code 1, tell the `error` message in French, or, when the answer lists `errors`, name the pages that could not be read (the others are in the cache), and offer to take the pasted content instead.
 On `reason: no-token` in the answer, do not relay the error: say « Pour lire Neurones, il faut un token d'accès personnel. Je peux vous guider, cela prend deux minutes. Sinon, vous pouvez coller ici le contenu de la page. », and never name the variable or the file in your own words.
 On yes, give the guide of `{project-root}/agf-method/help/neurones.md` (« Créer votre token ») as written there, then rerun the read when the user says it is done.
 Never ask for the token in the conversation; if the user pastes one, tell them to remove it from the conversation and to put it in the file instead.
@@ -77,7 +77,7 @@ Tell them too that they can name an agent at any time to change who takes part i
 
 The session log is named after the opportunity when the idea is one (`opp-006`), otherwise `<YYYY-MM-DD>-<slug>` with a lowercase ASCII `<slug>` derived from the idea.
 Create it once the goal is known:
-`uv run {project-root}/agf-method/scripts/memlog.py init --input '{"fields": {"idea": "<idea>", "goal": "<goal>"}, "slug": "<slug>"}'` (for an opportunity's name, add `--session <opp-nnn>` and omit `slug`).
+`agf-method memlog init --input '{"fields": {"idea": "<idea>", "goal": "<goal>"}, "slug": "<slug>"}'` (for an opportunity's name, add `--session <opp-nnn>` and omit `slug`).
 
 Tell the user the path: state is on disk now, so the session survives interruption.
 If `init` fails, do not abort: run the forge in the conversation and say the state will not persist.
@@ -107,7 +107,7 @@ In attack mode, never agree with the idea until the user ends the mode.
 For each answer, either challenge the weak point or build on the strong point, whichever helps the user think better.
 
 Capture as you go each decision, assumption, crack, kill and locked idea, one line in the user's meaning:
-`uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"type": "<decision|assumption|crack|kill|direction|lock|note>", "text": "<gist>"}'`.
+`agf-method memlog append --session <name> --input '{"type": "<decision|assumption|crack|kill|direction|lock|note>", "text": "<gist>"}'`.
 A `lock` is an idea the user hardens: settled, not to be reopened; the locks are what the outcome is distilled from.
 Do not read the log back except on resume.
 If the user raises a different branch, log it and stay put: the loop and the stray insight both survive.
@@ -116,7 +116,7 @@ If the user raises a different branch, log it and stay put: the loop and the str
 
 If an agent was already active when the forge started, it stays the lead voice.
 
-List the available witnesses once, as soon as the goal is known: `uv run {project-root}/agf-method/scripts/catalogue.py agents`.
+List the available witnesses once, as soon as the goal is known: `agf-method catalogue agents`.
 The result holds every agent found in `.github/agents/`, shipped and user agents alike (keys `name`, `file`, `icon`, `title`, `description`, `supervisor`); set the supervisor aside, it is never a witness.
 To voice an agent, read the « Persona » section of its file, and only that.
 There are no guests, no custom personas and no saved groups in this version.
@@ -157,8 +157,8 @@ This skill writes no report and no file.
 
 ## End
 
-1. Promotion audit: walk the log with the user; each entry that mattered is captured in an artefact (through its skill), kept in the history (`memlog.py keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside, and nothing meaningful stays only in the log.
-2. Log the closing: `uv run {project-root}/agf-method/scripts/memlog.py append --session <name> --input '{"type": "event", "text": "captured"}'` (`abandoned` if the user gives up or leaves the topic midway).
-3. Record the outcome in the usage log: `uv run {project-root}/agf-method/scripts/logs.py event --input '{"type": "outcome", "skill": "agf-forge", "agent": "<agent>", "outcome": "finished|abandoned", "artefact": "<ID of the opportunity written, if any>"}'`; on friction (invalid override, script error, misroute), `{"type": "friction", "skill": "agf-forge", "detail": "<short>"}`.
+1. Promotion audit: walk the log with the user; each entry that mattered is captured in an artefact (through its skill), kept in the history (`agf-method memlog keep --session <name> --entry <n>`, for what the team should see: a question and its answer, an option weighed, something replaced) or set aside, and nothing meaningful stays only in the log.
+2. Log the closing: `agf-method memlog append --session <name> --input '{"type": "event", "text": "captured"}'` (`abandoned` if the user gives up or leaves the topic midway).
+3. Record the outcome in the usage log: `agf-method logs event --input '{"type": "outcome", "skill": "agf-forge", "agent": "<agent>", "outcome": "finished|abandoned", "artefact": "<ID of the opportunity written, if any>"}'`; on friction (invalid override, command error, misroute), `{"type": "friction", "skill": "agf-forge", "detail": "<short>"}`.
    Never record the content of the idea or the user's text.
 4. Tell the user in French which opportunity was written or updated, if any, and name the likely next step (`agf-next-opportunity` to rank it).

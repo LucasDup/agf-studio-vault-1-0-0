@@ -43,11 +43,11 @@ Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositori
 - Accessibilité de l'écran : `req-038`.
 - Le rôle d'un repository est le champ `kind` de son artefact repository (`product-knowledge/architecture/repositories/<nom>.md`, dont l'identifiant est le nom déclaré), lu par les scripts d'agf-method comme le dit le contrat `repositories`, jamais dans une section de l'architecture (`req-027#d2`, `architecture#d3`, `ftr-005#d16`).
 
-## Évolutions de contrat
+## Évolutions d'interface
 
-| Contrat | Fichier | Nature | Story |
+| Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `repositories` | `repositories.yaml` | compatible | |
+| `repositories` | `repositories.yaml` | compatible |  |
 
 `repositories` est la nouvelle route `GET …/vaults/{vault}/repositories` de la section « Contrats » de l'architecture.
 `vaults` est déjà écrit pour `ftr-003` (`vaults.yaml`) ; `req-028` en réduit l'usage à l'espace déclaré sans en changer la forme, et cette feature n'en écrit donc aucun fichier.
