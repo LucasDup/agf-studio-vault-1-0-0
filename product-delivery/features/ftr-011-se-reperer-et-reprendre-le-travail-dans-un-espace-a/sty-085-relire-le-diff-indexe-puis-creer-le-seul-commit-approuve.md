@@ -2,7 +2,7 @@
 id: sty-085
 type: story
 title: "Relire le diff indexé puis créer le seul commit approuvé"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-088]
 depends_on: [sty-078]

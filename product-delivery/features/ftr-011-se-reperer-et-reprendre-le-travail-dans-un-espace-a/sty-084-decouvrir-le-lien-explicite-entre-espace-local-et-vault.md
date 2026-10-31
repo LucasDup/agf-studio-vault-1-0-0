@@ -2,7 +2,7 @@
 id: sty-084
 type: story
 title: "Découvrir le lien explicite entre espace local et vault sans base de données"
-status: ready
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []

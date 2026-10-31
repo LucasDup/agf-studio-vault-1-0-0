@@ -2,7 +2,7 @@
 id: sty-080
 type: story
 title: "Retrouver les quatre accès dans les onglets restaurés"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-078, req-079]
 depends_on: [sty-074, sty-075, sty-076, sty-079, sty-083]
