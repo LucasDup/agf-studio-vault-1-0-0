@@ -147,6 +147,20 @@ Origine : prd · replaced · - · - · r1
   - Décidé par : product owner d'agf-studio
   - Remplacée par : prd#d44
 
+Origine : prd · replaced · 2026-10-31 · product owner d'agf-studio · r1
+- **d12** · 2026-10-20 · agf-studio devient la plateforme où les product owners et les business analysts travaillent avec agf-method, dimension agentique comprise dès le début : ils se connectent à un espace qui porte les agents, les skills, leur personnalisation, la connaissance produit, la livraison et les liens vers les sources externes ; VS Code disparaît pour ces deux rôles ; la discussion avec les agents n'est plus différée.
+  - Raison : Déclaration du product owner d'agf-studio [déclaré] (2026-10-20) : la méthode s'utilise aujourd'hui dans VS Code, ce qui est lourd et difficile à gérer parce que chacun a sa configuration ; la plateforme doit simplifier cela. La décision remplacée mettait la discussion avec le super agent hors de la première feature.
+  - Alternatives écartées : Garder agf-studio comme simple vue en lecture du vault, avec la discussion plus tard : écarté, car cela ne règle pas le problème de configuration dans VS Code.
+  - Remplace : prd#d7
+  - Décidé par : product owner d'agf-studio
+  - Remplacée par : prd#d45
+
+Origine : prd · replaced · 2026-10-31 · product owner d'agf-studio · r1
+- **d14** · 2026-10-20 · Au départ, seuls les product owners et les business analysts sont utilisateurs d'agf-studio ; l'Architect, l'UX Designer et les développeurs ne sont pas une cible et gardent leurs outils.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q13.
+  - Décidé par : product owner d'agf-studio
+  - Remplacée par : prd#d46
+
 ## Questions ouvertes
 
 Origine : prd · corrected · - · - · r1

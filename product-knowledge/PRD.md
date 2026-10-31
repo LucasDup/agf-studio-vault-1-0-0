@@ -2,19 +2,23 @@
 type: prd
 title: "agf-studio"
 status: active
-template_version: 2
+template_version: 3
 ---
 
 # PRD : agf-studio
 
 ## Finalité
 
-agf-studio est la plateforme où les product owners et les business analysts travaillent avec agf-method, sans VS Code ni configuration propre à chacun `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-Ils se connectent à un espace, qui leur donne les agents de la méthode, les skills et leur personnalisation, la connaissance produit et la livraison de leur produit, et les liens vers les sources externes `[déclaré]` (même source).
-Ils y discutent avec les agents pour faire évoluer le produit ou lui poser des questions, et lisent les artefacts dans un outil convivial : le frontmatter en tags et en pastilles de statut, les artefacts reliés en graphe, l'historique d'un artefact en diff en ligne `[déclaré]` (même source ; Cadrage d'agf-studio, 2026-10-20, `src-001`).
+agf-studio est le support d'agf-method pour les profils fonctionnels, product owners, business analysts et product managers : il porte à leur place ce qui les encombre, git et le partage du vault, la configuration de la méthode et les connexions aux repositories et à Neurones, et applique les garde-fous de la méthode sur un serveur sécurisé `[déclaré]` (product owner d'agf-studio, 2026-10-31).
+Il leur laisse une seule chose à faire : travailler leur produit avec le super agent, relire ce qu'il propose, et dire « OK » `[déclaré]` (même source).
+Ils se connectent à un espace, qui leur donne les agents de la méthode, les skills et leur personnalisation, la connaissance produit et la livraison de leur produit, et les liens vers les sources externes `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+Ils y lisent les artefacts dans un outil convivial : le frontmatter en tags et en pastilles de statut, les artefacts reliés en graphe, l'historique d'un artefact en diff en ligne `[déclaré]` (Cadrage d'agf-studio, 2026-10-20, `src-001`).
+La traçabilité est un plus, pas la raison d'être : le vault dans git fait foi, chaque commit porte le nom de l'utilisateur qui l'a demandé, et l'historique se lit dans le produit `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 
 **Le problème résolu.**
-Aujourd'hui, la méthode s'utilise dans VS Code : c'est lourd, et chaque utilisateur a sa propre configuration, difficile à gérer `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+Aujourd'hui, la méthode s'utilise dans VS Code, avec git et une configuration par poste : pour un profil fonctionnel, c'est lourd, et la complexité de git et de la méthode se met entre lui et son produit `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-10-31).
+Concrètement, il ne doit plus jamais : cloner un repository au bon endroit, voir les fichiers de configuration de la méthode, lire du markdown brut ou naviguer à la main dans les fichiers, configurer lui-même les connexions GitLab ou Neurones, ni déposer des documents « au hasard » `[déclaré]` (product owner d'agf-studio, 2026-10-31).
+Ce qu'il doit toujours voir : l'état de son produit (ses artefacts, leurs statuts, leurs liens), ce que l'agent a changé avant de dire « OK », et qui a changé quoi et quand ; jamais la mécanique, toujours le résultat et la trace `[déclaré]` (même source).
 
 Ce PRD est lu par l'équipe produit et par les agents qui en dérivent les capabilities, l'experience et l'architecture.
 
@@ -24,8 +28,8 @@ Il ouvre le vault que sa configuration déclare et liste ses artefacts par type,
 Il montre l'aperçu du vault par type et par statut `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java`, `agf-studio-front:src/app/artifacts/vault-overview.component.ts`).
 La page d'un artefact montre son frontmatter en tags et en pastille de statut, son corps assaini, ses liens sortants et ses liens entrants `[observé]` (`agf-studio-front:src/app/artifacts/artifact-page.component.html`, `agf-studio-front:src/app/artifacts/markdown.ts`, `agf-studio-front:src/app/artifacts/artifact-links.component.html`).
 Elle donne aussi l'historique git de l'artefact, avec la date et l'auteur de chaque modification `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java`, `agf-studio-front:src/app/artifacts/artifact-history.component.html`).
-Le diff en ligne est en construction : la story sty-016 est en cours `[document]` (`ftr-003`), et le back end n'a pas encore de route pour lui `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web`).
-Aucune discussion avec un agent n'existe encore : les routes du front n'en portent aucune `[observé]` (`agf-studio-front:src/app/app.routes.ts`), donc kpi-001 est à zéro.
+Il montre le graphe local d'un artefact et le journal des décisions, et l'historique d'un artefact en diff `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ArtifactDiffController.java`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DecisionLogController.java`).
+Sur le poste, dans la première version locale, une conversation avec le super agent existe en prototype : le front a sa zone de conversation, le back end lance un Copilot CLI dans un conteneur de session et fait relire l'index puis enregistrer le commit approuvé `[observé]` (`agf-studio-front:src/app/conversation/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/`) ; rien n'est encore fusionné dans un vault par un utilisateur, donc kpi-001 est à zéro.
 
 **D'où vient le code.**
 Le code est né de BMAD-IHM, une surcouche de gouvernance aux artefacts de BMad-Method pour une banque régulée, où un auditeur revoit le travail après coup `[document]` (Product Brief : BMAD-IHM, 2026-05-10, `bmad-ihm:_bmad-output/planning-artifacts/product-brief-ProjetBMADIHM.md` ; PRD BMAD, 2026-10-14, `bmad-ihm:_bmad-output/planning-artifacts/prd.md`).
@@ -33,8 +37,9 @@ C'est l'origine seulement : ces documents ne disent pas la direction du produit,
 
 ## Vision
 
-Pour un product owner ou un business analyst, agf-studio est le seul endroit où travailler son produit avec la méthode, avec une utilisation fluide et la plus agréable possible `[déclaré]` (Cadrage d'agf-studio ; product owner d'agf-studio, 2026-10-20).
-La configuration de la méthode est portée par l'espace, plus par le poste de chacun `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+Pour un product owner, un business analyst ou un product manager, agf-studio est le seul endroit où travailler son produit avec la méthode, avec une utilisation fluide et la plus agréable possible `[déclaré]` (Cadrage d'agf-studio ; product owner d'agf-studio, 2026-10-20).
+Git, le partage, la configuration de la méthode et les connexions sont portés par l'espace et par le serveur, plus par le poste de chacun ; VS Code disparaît pour ces profils comme conséquence, pas comme but `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-10-31).
+Parce que le code tourne sur un serveur sécurisé, les garde-fous de la méthode y sont appliqués plus fermement qu'ils ne le sont sur un poste : le contrôle de cohérence avant toute fusion, l'écriture des artefacts par les seuls skills, l'identité de l'utilisateur sur chaque commit `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 L'expérience doit être fluide, claire et soignée, et paraître vraiment moderne, parce que le produit offre une toute nouvelle façon de travailler, sans tomber dans l'apparence basique que l'on voit partout `[déclaré]` (product owner d'agf-studio, 2026-10-21, `src-003`).
 Le design et l'experience portent le comment (`product-knowledge/DESIGN.md`, `product-knowledge/experience/EXPERIENCE.md`).
 
@@ -59,8 +64,9 @@ Ces sept thèmes décrivent la cible, pas le premier pas : la première étape r
 
 ## Utilisateurs
 
-- **Product owners et business analysts** : les seuls utilisateurs au départ ; ils travaillent la méthode entièrement dans agf-studio, et VS Code disparaît pour eux `[déclaré]` (product owner d'agf-studio, 2026-10-20).
-  Le succès pour eux : se retrouver sans effort dans les artefacts, et gagner beaucoup de temps pour faire évoluer leur produit ou lui poser des questions `[déclaré]` (même source).
+- **Product owners, business analysts et product managers** : les profils fonctionnels qui écrivent avec le super agent ; ils travaillent la méthode entièrement dans agf-studio, et VS Code disparaît pour eux `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-10-31).
+  Le succès pour eux : se retrouver sans effort dans les artefacts, et gagner beaucoup de temps pour faire évoluer leur produit ou lui poser des questions, sans jamais toucher à git, à la configuration de la méthode ni aux connexions `[déclaré]` (même source).
+- **Le sponsor métier et le chef de produit**, ensuite, en mode question seulement : ils lisent le produit et posent des questions au vault par le super agent, sans rien écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 - **Le super agent** : le seul agent avec lequel l'utilisateur discute ; il prend la voix des autres agents de la méthode selon la demande et écrit les artefacts de l'espace pour l'utilisateur `[déclaré]` (product owner d'agf-studio, 2026-10-20, `prd#d34`).
 - **Le tech lead d'un trigramme** : il branche l'espace de son trigramme (jetons GitLab, repositories liés) puis laisse son équipe le mettre en route ; il n'utilise pas la méthode dans agf-studio `[déclaré]` (product owner d'agf-studio, 2026-10-20, `prd#d25`, `cap-administration#d5`).
 
@@ -75,15 +81,24 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 **Dans le périmètre**
 
-- Lire un vault agf-method : les artefacts de `product-knowledge/` et de `product-delivery/`, documents vivants compris, listés par titre, type et statut, chacun montrant son fichier source `[document]` (`src-004`).
-- Rendre le frontmatter en tags et en pastilles de statut à code couleur (`active`, `in-progress`…), et rendre le corps de l'artefact `[déclaré]` (Cadrage d'agf-studio).
-- Montrer les artefacts reliés, dans les deux sens, avec un graphe local à côté de l'artefact, puis un graphe global de tous les artefacts `[déclaré]` (même source) ; les liens se lisent par ID, et les liens inverses se calculent `[document]` (`agf-method/help/artefacts.md`).
-- Montrer l'historique d'un artefact, tiré de git, comme un diff en ligne, lisible sans être technique, avec qui l'a modifié et quand `[déclaré]` (Cadrage d'agf-studio, décision 3).
-- Montrer le journal des décisions : les entrées de `product-delivery/history/` ; si la façon dont la méthode construit cet historique s'y prête mal, un gap est ouvert dans l'inbox de l'umbrella, pas contourné dans le produit `[déclaré]` (même source, décision 3).
-- Montrer les repositories liés au produit `[déclaré]` (même source).
-- Les espaces : les créer, y donner accès, y porter la personnalisation de la méthode, et guider l'équipe par la progression de l'espace, qui suit l'ordre conseillé par la méthode sans rien bloquer `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-administration#d6`).
-- Discuter avec le super agent dès le début, y compris à côté d'un artefact ; il porte la voix des autres agents de la méthode et écrit les artefacts de l'espace, que l'utilisateur relit et valide d'un « OK » `[déclaré]` (même source ; `prd#d34`, `cap-super-agent#d4`).
-- Mesurer l'usage : d'abord `kpi-001` seul, calculé sur les conversations ; puis l'adoption (espaces, connexions), l'usage des fonctions, les irritants et une analyse fine des conversations `[déclaré]` (même source ; `cap-mesure-usage#d2`).
+*Livré*
+
+- Lire un vault agf-method : les artefacts de `product-knowledge/` et de `product-delivery/`, documents vivants compris, listés par titre, type et statut, chacun montrant son fichier source `[document]` (`src-004`) `[observé]` (`agf-studio-front:src/app/artifacts/`).
+- Rendre le frontmatter en tags et en pastilles de statut à code couleur (`active`, `in-progress`…), et rendre le corps de l'artefact `[déclaré]` (Cadrage d'agf-studio) `[observé]` (même emplacement).
+- Montrer les artefacts reliés, dans les deux sens, avec un graphe local à côté de l'artefact `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/`) ; les liens se lisent par ID, et les liens inverses se calculent `[document]` (`agf-method/help/artefacts.md`).
+- Montrer l'historique d'un artefact, tiré de git, comme un diff lisible, avec qui l'a modifié et quand, et le journal des décisions tiré de `product-delivery/history/` `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ArtifactDiffController.java`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DecisionLogController.java`).
+- Montrer les repositories liés au produit `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/ListVaultRepositoriesService.java`).
+
+*Visé*
+
+- Porter git à la place de l'utilisateur : chaque conversation sur sa propre branche, chaque changement relu et approuvé, la fusion dans la branche principale au « OK », les conflits arbitrés en texte et jamais en git `[déclaré]` (product owner d'agf-studio, 2026-10-31 ; `prd#d30`).
+- Porter la configuration de la méthode et les connexions : l'espace porte la personnalisation de la méthode et clone lui-même le vault et les repositories liés ; le tech lead branche une fois les jetons GitLab et les liens Neurones, jamais le profil fonctionnel `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-10-31 ; `prd#d25`).
+- Appliquer les garde-fous de la méthode sur le serveur : le contrôle de cohérence avant toute fusion, l'écriture des artefacts par les seuls skills, l'identité de l'utilisateur sur chaque commit `[déclaré]` (product owner d'agf-studio, 2026-10-31).
+- Les espaces : les créer, y donner accès, et guider l'équipe par la progression de l'espace, qui suit l'ordre conseillé par la méthode sans rien bloquer `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-administration#d6`).
+- Discuter avec le super agent, y compris à côté d'un artefact ; il porte la voix des autres agents de la méthode et écrit les artefacts de l'espace, que l'utilisateur relit et valide d'un « OK » `[déclaré]` (même source ; `prd#d34`, `cap-super-agent#d4`) ; plus tard, un mode question pour le sponsor métier et le chef de produit, qui lisent et interrogent sans écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
+- Le graphe global de tous les artefacts `[déclaré]` (Cadrage d'agf-studio).
+- Recevoir les documents de l'équipe à un endroit prévu, jamais « au hasard » ; la règle de ce dépôt (où, qui range, ce qu'il devient) reste à écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
+- Mesurer l'usage : d'abord `kpi-001` seul, calculé sur les conversations ; puis l'adoption (espaces, connexions), l'usage des fonctions, les irritants et une analyse fine des conversations `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-mesure-usage#d2`).
 
 **Deux tranches** (`prd#d41`). La tranche locale, sur le poste, l'équipe pour utilisateurs : on y lit le vault, avec le graphe local d'un artefact et le journal des décisions, et on y fait écrire le super agent, avec relecture et « OK » ; on peut s'y connecter par un jeton GitHub personnel pour entrer dans l'espace du trigramme « démo », qui ouvre le vault d'agf-studio (`prd#d42`), et y saisir les jetons GitLab de l'espace, chiffrés et suivis jusqu'à leur expiration. La tranche partagée, sur serveur : la connexion GitHub par le SSO de l'entreprise et l'habilitation par l'annuaire, la mesure d'usage complète, le graphe global et les invitations.
 
@@ -94,10 +109,12 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 - Construire un harnais d'agents : agf-studio en réutilise un existant et n'en abstrait que le terminal `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - Lire des artefacts BMAD : agf-studio ne sert que des espaces agf-method `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - Intégrer Jira ou gérer des tickets d'un outil de suivi `[document]` (`src-004`, section Non-goals).
+- Une vue d'équipe (ce qui est en cours, ce qui attend une relecture, qui fait quoi) : le produit montre le produit et sa trace, pas l'équipe `[déclaré]` (product owner d'agf-studio, 2026-10-31).
+- Une piste d'audit à part : la traçabilité est celle de git, l'historique et le journal des décisions ; aucun journal signé ni export forensique `[déclaré]` (même source ; Cadrage d'agf-studio, décision 3).
 
 ## Décisions
 
-_18 décisions remplacées, voir l'historique._
+_20 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -113,17 +130,9 @@ _18 décisions remplacées, voir l'historique._
   - Alternatives écartées : agf-trame et agf-atlas, les deux autres finalistes du brainstorming.
   - Remplace : prd#d3
   - Décidé par : exécution headless
-- **d12** · 2026-10-20 · agf-studio devient la plateforme où les product owners et les business analysts travaillent avec agf-method, dimension agentique comprise dès le début : ils se connectent à un espace qui porte les agents, les skills, leur personnalisation, la connaissance produit, la livraison et les liens vers les sources externes ; VS Code disparaît pour ces deux rôles ; la discussion avec les agents n'est plus différée.
-  - Raison : Déclaration du product owner d'agf-studio [déclaré] (2026-10-20) : la méthode s'utilise aujourd'hui dans VS Code, ce qui est lourd et difficile à gérer parce que chacun a sa configuration ; la plateforme doit simplifier cela. La décision remplacée mettait la discussion avec le super agent hors de la première feature.
-  - Alternatives écartées : Garder agf-studio comme simple vue en lecture du vault, avec la discussion plus tard : écarté, car cela ne règle pas le problème de configuration dans VS Code.
-  - Remplace : prd#d7
-  - Décidé par : product owner d'agf-studio
 - **d13** · 2026-10-20 · agf-studio ne construit pas de harnais d'agents : il réutilise un harnais existant et n'en abstrait que le terminal pour l'utilisateur ; le choix du harnais revient à l'Architect (prd#q10).
   - Raison : Déclaration du product owner d'agf-studio [déclaré] (2026-10-20) : ne pas refaire un harnais.
   - Alternatives écartées : Construire un harnais propre à agf-studio : écarté par le product owner.
-  - Décidé par : product owner d'agf-studio
-- **d14** · 2026-10-20 · Au départ, seuls les product owners et les business analysts sont utilisateurs d'agf-studio ; l'Architect, l'UX Designer et les développeurs ne sont pas une cible et gardent leurs outils.
-  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q13.
   - Décidé par : product owner d'agf-studio
 - **d15** · 2026-10-20 · Le KPI north star d'agf-studio est kpi-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q8 : le succès est que les utilisateurs se retrouvent sans effort et gagnent du temps en travaillant avec la méthode dans agf-studio ; le KPI mesure directement que ce travail quitte VS Code.
@@ -200,6 +209,14 @@ _18 décisions remplacées, voir l'historique._
   - Alternatives écartées : Garder le setup guidé dans la tranche partagée : écarté. Connexion éteinte sans jeton GitLab ni push (adr-065) : écarté.
   - Remplace : prd#d41
   - Décidé par : product owner d'agf-studio
+- **d45** · 2026-10-31 · agf-studio est le support d'agf-method pour les profils fonctionnels : il porte à leur place git et le partage du vault, la configuration de la méthode et les connexions aux repositories et à Neurones, applique les garde-fous de la méthode sur un serveur sécurisé (contrôle de cohérence avant toute fusion, écriture des artefacts par les seuls skills, identité de l'utilisateur sur chaque commit), et leur laisse une seule chose à faire : travailler leur produit avec le super agent, relire, dire « OK ». Un profil fonctionnel ne doit jamais cloner un repository, voir les fichiers de configuration de la méthode, lire du markdown brut ni naviguer dans les fichiers, configurer les connexions GitLab ou Neurones, ni déposer des documents au hasard ; il voit toujours l'état de son produit, ce que l'agent a changé avant le « OK », et qui a changé quoi et quand. La traçabilité est un plus : le vault dans git fait foi, sans piste d'audit à part. VS Code disparaît pour ces profils comme conséquence, pas comme but ; la dimension agentique reste première.
+  - Raison : Déclaration du product owner d'agf-studio [déclaré] (2026-10-31) après dix jours de construction et la revue de la maquette : le problème n'est plus « VS Code est lourd » mais « git et la méthode sont trop complexes pour un fonctionnel » ; les garde-fous renforcés côté serveur deviennent une raison d'être, pas un détail d'architecture. Remplace prd#d12, qui fondait la finalité sur la disparition de VS Code et de la configuration par poste.
+  - Remplace : prd#d12
+  - Décidé par : product owner d'agf-studio
+- **d46** · 2026-10-31 · Les utilisateurs qui écrivent avec le super agent sont les product owners, les business analysts et les product managers ; viendront ensuite le sponsor métier et le chef de produit, en mode question seulement : ils lisent le produit et interrogent le vault par le super agent, sans rien écrire. L'Architect, l'UX Designer et les développeurs ne sont pas une cible et gardent leurs outils ; le tech lead branche l'espace sans utiliser la méthode dans agf-studio (prd#d25).
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-31) : « BA / PM qui écrivent avec l'agent ; viendra ensuite sponsor métier ou chef de produit, uniquement en mode question ». Remplace prd#d14, qui limitait les utilisateurs aux product owners et business analysts.
+  - Remplace : prd#d14
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -215,6 +232,11 @@ _18 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q22** · 2026-10-20 · open · Combien de temps les conversations gardées pour l'analyse (prd#d31) sont-elles conservées, qui peut les lire, et que disent les contraintes de l'entreprise sur les données personnelles et la sécurité pour ce stockage ? La pseudonymisation se lève en rapprochant une conversation des commits de sa branche, qui portent l'identité de l'utilisateur (prd#d30).
   - Posée par : product owner d'agf-studio
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q24** · 2026-10-31 · open · Où un document de l'équipe (compte rendu, export, note) arrive-t-il dans agf-studio, qui le range et ce qu'il devient ? Le product owner veut qu'aucun document ne soit déposé « au hasard » ; aujourd'hui le dépôt se fait dans inbox/ du vault, les fichiers joints d'une conversation (adr-073) sont mis de côté, et une piste est un dépôt dans la conversation puis une conservation hors du vault (S3) avec un résumé. À trancher avant la feature qui portera le dépôt de documents.
+  - Posée par : PM
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
