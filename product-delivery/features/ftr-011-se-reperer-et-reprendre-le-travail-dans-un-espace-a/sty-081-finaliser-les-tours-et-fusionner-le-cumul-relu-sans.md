@@ -77,12 +77,12 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 ## Références
 
 - adr-081 — mémoire locale ; c2 différé et non réussi.
-- adr-082 — publication explicite, prioritaire sur les clauses historiques de commit automatique.
+- adr-084 — publication explicite, prioritaire sur les clauses historiques de commit automatique (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts).
 - ftr-011 — evolution-workflow.yaml, opérations completeEvolution et getEvolutionCompletion.
 - sc-014
-- adr-048
-- adr-049
-- adr-078
+- adr-084 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-086 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-085 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - ftr-011 — conversation-review.yaml
 
 ## Décisions

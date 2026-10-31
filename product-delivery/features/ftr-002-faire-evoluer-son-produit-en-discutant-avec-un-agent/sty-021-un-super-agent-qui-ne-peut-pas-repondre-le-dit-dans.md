@@ -3,7 +3,7 @@ id: sty-021
 type: story
 title: "Un super agent qui ne peut pas répondre le dit dans la conversation en nommant la cause"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-029, req-056]
 depends_on: [sty-020]
 role: builder
@@ -34,7 +34,7 @@ Quand le harnais ne peut pas ouvrir une session, l'utilisateur lit la cause dans
 
 ## Références
 
-- adr-067 — un conteneur par session d'agent
+- adr-083 — un conteneur par session d'agent (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - `sc-010`
 - `sc-001#st4` — lecture en échec, hors cas décrits (formulation non décrite par les sources)
 

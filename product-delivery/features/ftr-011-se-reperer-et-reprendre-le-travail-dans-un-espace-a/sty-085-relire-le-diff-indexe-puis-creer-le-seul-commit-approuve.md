@@ -47,7 +47,7 @@ Six contrôles ; une tranche de comportement complète avant la publication de s
 
 ## Références
 
-- adr-082
+- adr-084 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - sc-010
 - sc-014
 - ftr-011 — interface evolution-workflow (`evolution-workflow.yaml`), opérations prepareStagedReview, getStagedReview, approveStagedCommit.

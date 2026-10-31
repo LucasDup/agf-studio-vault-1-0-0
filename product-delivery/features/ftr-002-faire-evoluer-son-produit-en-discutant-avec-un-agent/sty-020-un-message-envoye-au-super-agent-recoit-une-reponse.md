@@ -73,10 +73,10 @@ La story reste blocked par q2. Le prototype e76f2c4 est une base de réutilisati
 
 ## Références
 
-- adr-067 — un conteneur par session d'agent
+- adr-083 — un conteneur par session d'agent (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - adr-055 — la réponse arrive en flux
 - adr-056 — la session démarre sur le super agent
-- adr-072 — le profil local, connexion éteinte : le jeton Copilot passe par l'entrée standard du conteneur, le diff est contrôlé contre les secrets
+- adr-087 — le profil local, connexion éteinte : le jeton Copilot passe par l'entrée standard du conteneur, le diff est contrôlé contre les secrets (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat conversations (`conversations.yaml`) — création d'une conversation et envoi d'un message
 - contrat conversation-stream (`conversations.yaml`) — flux des événements
 - `sc-010`

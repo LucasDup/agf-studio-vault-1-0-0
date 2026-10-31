@@ -61,7 +61,7 @@ Et le masquage ou la déconnexion du client ne termine pas le tour
 
 ## Limites
 
-Le tour écrit dans la branche/worktree dédiés et termine sans commit automatique selon adr-082 ; contexte et rejeu restent ceux de cette story. L’approbation indexée appartient à sty-085.
+Le tour écrit dans la branche/worktree dédiés et termine sans commit automatique selon adr-084 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts) ; contexte et rejeu restent ceux de cette story. L’approbation indexée appartient à sty-085.
 
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 

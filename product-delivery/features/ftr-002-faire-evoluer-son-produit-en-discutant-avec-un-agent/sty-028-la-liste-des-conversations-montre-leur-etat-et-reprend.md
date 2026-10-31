@@ -3,7 +3,7 @@ id: sty-028
 type: story
 title: "La liste des conversations montre leur état et reprend une conversation abandonnée dont la rétention n'est pas échue"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-053]
 depends_on: [sty-023]
 role: builder
@@ -38,8 +38,8 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 
 ## Références
 
-- adr-048 — une branche abandonnée vit jusqu'à la fin de sa rétention
-- adr-067 — le conteneur est détruit à la fin de la conversation
+- adr-084 — une branche abandonnée vit jusqu'à la fin de sa rétention (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-083 — le conteneur est détruit à la fin de la conversation (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat conversations (`conversations.yaml`) — liste et état d'une conversation
 - `sc-016`
 - jrn-013#q1 — durée de rétention non fixée

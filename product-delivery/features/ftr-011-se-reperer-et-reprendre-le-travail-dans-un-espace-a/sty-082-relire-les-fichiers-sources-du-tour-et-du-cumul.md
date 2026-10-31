@@ -50,7 +50,7 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 
 - sc-014
 - adr-080
-- adr-078
+- adr-085 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - ftr-011 — conversation-review.yaml
 
 ## Décisions

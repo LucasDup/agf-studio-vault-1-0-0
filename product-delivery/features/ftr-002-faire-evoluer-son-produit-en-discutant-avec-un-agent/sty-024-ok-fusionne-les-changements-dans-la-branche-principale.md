@@ -3,7 +3,7 @@ id: sty-024
 type: story
 title: "« OK » fusionne les changements dans la branche principale du vault avec l'identité de celui qui clique"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-049]
 depends_on: [sty-023]
 role: builder
@@ -53,9 +53,9 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
 
 ## Références
 
-- adr-048 — seul le back end fait les commits et fusionne
-- adr-049 — la branche principale est ramenée avant chaque fusion
-- adr-072 — sans aucun credential qui ouvre le remote du vault, fusion dans le clone du poste, sans push
+- adr-084 — seul le back end fait les commits et fusionne (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-086 — la branche principale est ramenée avant chaque fusion (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-087 — sans aucun credential qui ouvre le remote du vault, fusion dans le clone du poste, sans push (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat conversation-review (`conversations.yaml`) — route de « OK »
 - `sc-014`
 - ftr-002#q2 — preuve de l'identité avec un participant invité

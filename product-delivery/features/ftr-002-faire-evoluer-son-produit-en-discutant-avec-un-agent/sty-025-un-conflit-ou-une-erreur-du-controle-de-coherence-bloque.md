@@ -3,7 +3,7 @@ id: sty-025
 type: story
 title: "Un conflit ou une erreur du contrôle de cohérence bloque la fusion et la conversation dit pourquoi"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-050]
 depends_on: [sty-024]
 role: builder
@@ -42,8 +42,8 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 
 ## Références
 
-- adr-049 — un identifiant en double ou une erreur du contrôle bloque la fusion
-- adr-048 — la fusion se fait dans le clone de l'espace
+- adr-086 — un identifiant en double ou une erreur du contrôle bloque la fusion (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-084 — la fusion se fait dans le clone de l'espace (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat conversation-review (`conversations.yaml`) — la réponse de « OK » dit ce qui bloque
 - `sc-014`
 - ftr-002#q1 — nouveau « OK » après une résolution de conflit par l'agent

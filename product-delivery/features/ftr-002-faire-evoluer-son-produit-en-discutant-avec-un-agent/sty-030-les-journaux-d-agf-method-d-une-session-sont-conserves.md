@@ -3,7 +3,7 @@ id: sty-030
 type: story
 title: "Les journaux d'agf-method d'une session sont conservés tels quels à la fin de la conversation"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-055]
 depends_on: [sty-020, sty-024]
 role: builder
@@ -31,7 +31,7 @@ Les responsables de la méthode retrouvent les journaux qu'agf-method a écrits 
 ## Références
 
 - adr-054 — les journaux sont copiés tels quels dans MongoDB
-- adr-067 — le conteneur est détruit à la fin de la conversation
+- adr-083 — le conteneur est détruit à la fin de la conversation (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - ftr-002#q3 — ce qu'est la fin d'une conversation
 
 ## Décisions
