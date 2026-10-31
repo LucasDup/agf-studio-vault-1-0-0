@@ -3,7 +3,7 @@ id: sty-023
 type: story
 title: "Les changements proposés s'affichent en diff en ligne, un par artefact touché"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-049]
 depends_on: [sty-022, sty-019]
 role: builder
@@ -37,7 +37,7 @@ Un product owner ou un business analyst relit, dans l'écran de relecture de la 
 
 ## Références
 
-- adr-048 — la vue d'une conversation lit son worktree
+- adr-084 — la vue d'une conversation lit son worktree (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - adr-060 — le diff est envoyé au front mot à mot
 - contrat conversation-review (`conversations.yaml`) — lecture des changements proposés
 - `sc-014`

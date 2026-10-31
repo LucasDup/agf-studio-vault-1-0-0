@@ -267,3 +267,38 @@ Origine : architecture · answered · 2026-10-31 · - · r1
   - À revoir le : 2026-11-15
   - Réponse : architecture#d59
   - Texte de la réponse : Réponse à architecture#q42 : le pod de session d'adr-083 se transpose sur le poste par adr-087, qui remplace adr-072. Deux conteneurs Docker par conversation, le CLI dans l'espace réseau de l'auxiliaire, sur un réseau Docker propre à la conversation où seul le back end est relié ; volumes nommés vault/, code/, git/ et check/ supprimés avec le pod ; secrets par un seul attach de lancement sur l'entrée standard ; seul le back end atteint le moteur Docker, par sa socket, sur les ressources labellisées de son instance ; un seul jeton du vault en lecture et en écriture, sans repli sur les credentials git du poste ; aucun clone de code chez le back end ; API locale fermée aux sessions par un jeton de lancement. Le profil local entre en vigueur avec la feature qui construit l'auxiliaire sur Docker, sauf le jeton de lancement, en vigueur dès l'acceptation.
+
+Origine : architecture · corrected · 2026-10-31 · Architect · r1
+- **q27** · 2026-10-20 · open · Comment tenir la fusion par le bot (prd#d30) : le jeton de projet GitLab du vault a-t-il le droit de fusionner dans la branche principale malgré sa protection, et avec quel rôle ; comment l'agent résout-il un conflit sur un artefact sans casser son frontmatter ni ses entrées (check.py après résolution) ; et comment deux conversations qui finissent en même temps sont-elles fusionnées l'une après l'autre ?
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+
+Origine : architecture · corrected · 2026-10-31 · Architect · r2
+- **q1** · 2026-10-20 · open · Le test d'architecture doit-il garder plus que la règle du domaine, et quels noms de paquets garder ? Aujourd'hui le seul test de dépendance ne garde que le domaine (bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java), des services d'application importent des classes d'adapter, et le planning et la contrainte ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 nomment la couche externe infrastructure là où le code a adapter/in et adapter/out. La question du JDBC direct tombe avec la base (adr-014).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+
+Origine : architecture · corrected · 2026-10-31 · Architect · r1
+- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-046, adr-057) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés (copilot-subscription, etc.) [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Environment » et « The harness contract »), alors qu'agf-studio prévoit sa propre image de session qui n'existe pas encore (adr-046). Les partager réduirait la duplication d'adr-057 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+
+Origine : architecture · corrected · 2026-10-31 · Architect · r1
+- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-027 la garde comme recalcul forcé du cache, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+
+Origine : architecture · corrected · 2026-10-31 · Architect · r1
+- **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-043, prd#q15).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20

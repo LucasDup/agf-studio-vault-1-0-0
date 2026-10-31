@@ -39,7 +39,7 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
 ## Références
 
 - adr-064 — la liste de logins de la configuration tient lieu d'appartenance à l'organisation sur le poste
-- adr-072 — la configuration du poste fait foi pour les espaces, relue à chaque contrôle d'accès
+- adr-087 — la configuration du poste fait foi pour les espaces, relue à chaque contrôle d'accès (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat spaces (`spaces.yaml`) — liste des espaces du compte connecté
 - contrat session (`session.yaml`) — codes 401 et 403 sous `/api/v1/vaults` et `/api/v1/spaces`
 - `sc-011`, `sc-011#st5`

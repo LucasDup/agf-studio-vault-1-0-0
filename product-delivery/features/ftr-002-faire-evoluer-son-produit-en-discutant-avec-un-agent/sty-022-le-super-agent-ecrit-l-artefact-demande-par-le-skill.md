@@ -3,7 +3,7 @@ id: sty-022
 type: story
 title: "Le super agent écrit l'artefact demandé par le skill d'agf-method dans le worktree de la conversation"
 status: ready
-template_version: 3
+template_version: 4
 requirements: [req-048, req-056]
 depends_on: [sty-020]
 role: builder
@@ -43,8 +43,8 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 ## Références
 
 - adr-073 — le code d'agf-studio n'écrit jamais un artefact
-- adr-048 — le back end fait les commits
-- adr-072 — l'identité des commits en profil local
+- adr-084 — le back end fait les commits (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-087 — l'identité des commits en profil local (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - adr-056 — le super agent prend la voix des autres agents
 - spk-001 — la politique d'approbation des outils retenue
 - ftr-002#q4 — politique d'approbation automatique des outils
