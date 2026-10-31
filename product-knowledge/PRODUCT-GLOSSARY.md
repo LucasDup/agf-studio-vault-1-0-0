@@ -43,6 +43,14 @@ Dans la tranche locale, l'espace est déclaré dans la configuration du poste et
 - **À éviter :** workspace (mot anglais)
 - **Voir aussi :** Super agent (l'agent avec lequel on y discute), Membre de l'espace (qui y entre), Tranche locale (où il est déclaré dans la configuration du poste)
 
+### Garde-fou de la méthode
+
+Règle d'agf-method que le serveur d'agf-studio applique à la place de l'utilisateur : le contrôle de cohérence avant toute fusion, l'écriture des artefacts par les seuls skills, l'identité de l'utilisateur sur chaque commit.
+Il n'a pas à être connu du profil fonctionnel pour s'appliquer.
+
+- **À éviter :** contrôle, règle de sécurité (plus larges)
+- **Voir aussi :** OK (le moment où il s'applique), Profil fonctionnel (qui en est déchargé)
+
 ### Graphe global
 
 Vue de tous les artefacts d'un vault comme un réseau, un point par artefact et un trait par lien.
@@ -94,6 +102,14 @@ agf-studio ne tient pas sa propre liste d'utilisateurs.
 
 - **Voir aussi :** Espace (ce qu'elle ouvre), Trigramme (dont elle a l'habilitation)
 
+### Mode question
+
+Usage d'agf-studio où l'on lit le produit et où l'on interroge le vault par le super agent, sans rien écrire ni valider.
+C'est l'usage prévu pour le sponsor métier et le chef de produit.
+
+- **À éviter :** lecture seule (dit ce qu'on ne peut pas faire, pas ce qu'on fait)
+- **Voir aussi :** Profil fonctionnel (qui l'utilise), Super agent (à qui l'on pose les questions)
+
 ### OK
 
 Clic unique par lequel l'utilisateur valide les changements qu'un agent propose à l'issue d'une conversation.
@@ -105,6 +121,14 @@ Il déclenche leur fusion dans la branche principale du vault.
 
 Étiquette colorée qui montre d'un coup d'œil le statut d'un artefact, par exemple `active` ou `in-progress`.
 Le code couleur est le même pour tous les types d'artefacts.
+
+### Profil fonctionnel
+
+Personne du métier qui travaille le produit sans outil de développeur : product owner, business analyst ou product manager, qui écrivent avec le super agent ; sponsor métier ou chef de produit, en mode question.
+agf-studio existe pour lui porter git, la configuration de la méthode et les connexions.
+
+- **À éviter :** utilisateur métier, fonctionnel (seul)
+- **Voir aussi :** Mode question (l'usage du sponsor et du chef de produit), Garde-fou de la méthode (ce que le serveur applique à sa place)
 
 ### Progression de l'espace
 
@@ -172,3 +196,6 @@ Dans agf-studio, un trigramme a un espace, un vault et un tech lead qui ouvre ce
 - **d3** · 2026-10-21 · Deux termes sont ajoutés au glossaire : Agent de l'équipe (agent de la méthode configuré par et pour l'équipe d'un espace, visible comme un membre) et MCP (protocole par lequel un autre outil ou un autre agent lit ce qu'agf-studio montre). Le mot « insight » n'est pas ajouté : les textes français disent « demande du métier » et « opportunity », termes de la méthode. [déclaré] (product owner d'agf-studio, 2026-10-21, src-002)
   - Raison : Le PRD (prd#d38) et les opportunities opp-025 à opp-028 emploient ces deux mots, que le glossaire ne définissait pas ; un lecteur pourrait les prendre pour un autre sens ou employer un synonyme. Chaque définition vient de la déclaration du product owner, rien n'est inventé.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d4** · 2026-10-31 · Trois termes sont ajoutés au glossaire : Garde-fou de la méthode (règle d'agf-method que le serveur applique à la place de l'utilisateur), Mode question (lire le produit et interroger le vault par le super agent sans écrire) et Profil fonctionnel (product owner, business analyst, product manager, qui écrivent avec le super agent ; sponsor métier et chef de produit, en mode question).
+  - Raison : La finalité réécrite du PRD (prd#d45) et ses utilisateurs (prd#d46) emploient ces trois mots, qu'un lecteur pourrait prendre pour des synonymes de contrôle, de lecture seule ou d'utilisateur métier ; définitions confirmées par le product owner d'agf-studio [déclaré] (2026-10-31).
+  - Décidé par : PM
