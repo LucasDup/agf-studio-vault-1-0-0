@@ -237,3 +237,58 @@ Appliquées dans `maquette/index.html`, vérifiées dans le navigateur sans erre
 - **8.3.6** Le surligneur : à Valider, la ligne de navigation et l'onglet de chaque artefact validé reçoivent `sun-tint` qui s'estompe en `dur` × 4 (`box-shadow` interne, aucune couleur de statut touchée, rien en mouvement réduit).
 
 Non touché, par choix : 8.3.1 à 8.3.5 (amplification, sans décision mais plus structurant), 8.4.1 à 8.4.4 (silhouette, décision PO).
+
+### 8.7 Prototype de l'accueil « produit d'abord » (8.4.1), à comparer
+
+Ajouté à la maquette comme variante commutable, sans retirer l'accueil actuel : lien « Voir « conversation d'abord » / « produit d'abord » » en haut de l'accueil, et deux entrées dans « Maquette · états ». Le choix est mémorisé ; la variante produit est affichée par défaut dans la maquette locale pour la comparaison. Rien de tout cela n'est une décision.
+
+- **Reprises d'abord.** Un titre display « 5 choses vous attendent » (le nombre, pas une salutation), puis une liste calculée depuis les conversations et le vault, dans cet ordre : changements à relire (→ Relire, seul bouton principal), commits à publier (→ Ouvrir), stories bloquées (→ Ouvrir l'artefact), dernière conversation en cours (→ Reprendre), une feature prête sans conversation (→ Lancer, brouillon préparé), une feature dont toutes les stories sont terminées (→ Clore, brouillon préparé). Cinq lignes au plus ; état vide « Rien n'attend votre décision ».
+- **Le champ en second**, à la largeur de la conversation, « Ou demandez autre chose… » ; les pastilles de suggestion disparaissent, remplacées par les reprises.
+- **Le produit en chiffres**, pas l'outil : un seul indicateur kpi (« Features prêtes à livrer : 5 sur 13 »), deux barres empilées features et stories par statut avec légende mono, « 13 features · 85 stories · 260 artefacts ». Couleurs des segments [hypothèse] : terminées/validées `ink`, en cours `navy`, prêtes `navy-tint`, brouillons `line`, bloquées `red`. Les trois tuiles d'activité de l'outil sont masquées dans cette variante ; la bande d'activité reste, relabellisée « Activité du vault · 60 derniers jours ».
+- Vérifié : bascule dans les deux sens, actions Relire (ouvre la relecture) et Lancer (brouillon dans la conversation), vault vide (retombe sur l'accueil conversation), aucune erreur de console.
+- Reste à décider (8.4.1) : laquelle des deux devient l'accueil ; si c'est « produit d'abord », les règles de calcul des reprises deviennent une story (quelles conversations, quels statuts, quel ordre, combien de lignes) et la bande d'activité peut partir dans un écran dédié.
+
+## 9. Polices, tailles et couleurs : revue de cohérence (2026-10-31)
+
+Relevé sur la feuille de style de la maquette (898 règles) et sur les écrans rendus (recensement des styles calculés de chaque nœud texte de l'accueil), avant correction.
+
+### 9.1 Ce que le relevé montre
+
+- **Une échelle fantôme.** Le design system donne 12 (label), 14 (small, code), 16 (body), 22 (h2), 32 (h1), 40 (kpi), 48 (display). La maquette en utilisait quatorze : 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 30, 32, 40, 48. Le 13 px était presque aussi fréquent que le 14 (38 règles contre 40) : boutons, onglets, lignes d'outils, événements, métadonnées, blocs de code. Le 15 servait à la prose de l'agent (le message de l'utilisateur étant en 16), le 17 au champ de l'accueil, 18/20/24 à des titres intermédiaires sans rang défini.
+- **Le style display dilué.** Bricolage Grotesque, réservée au display, au h1 et au h2, portait aussi le nom de l'espace (15 px), le titre d'un formulaire (16), des h3 (18), des titres d'état (20) et d'agents (17). À ces tailles la police perd ce qui la distingue, et la signature des vrais titres s'affaiblit.
+- **Les graisses sont justes** : 400 texte, 500 étiquettes mono, 600 titres et emphase, 700 réservé au display. Rien à changer.
+- **Le mono est le visage du produit** : 80 règles, pour les identifiants, les nombres, les étiquettes, les chemins, les diffs. C'est cohérent avec « numbers first » et c'est ce qui distingue la maquette d'un assistant. À garder, mais le 12 px sans (dates du menu latéral, légendes, drapeaux « à relire », notes de bas de page) brouillait la règle « 12 px = étiquette mono ».
+- **Les couleurs : navy fait trop de métiers.** 78 règles en navy : liens et anneau de focus (son rôle dans le design system), mais aussi soulignement de l'onglet actif, étape courante d'un stepper, carte sélectionnée, roues de chargement, poignée de redimensionnement. `ink` apparaît 72 fois, `ink-muted` 111 : le texte secondaire domine le texte principal, et le nom de l'agent lui-même était en gris. Sun (3), sun-tint (4), photon (3) sont tenus : le bouton principal, le surligneur, la présence de la marque.
+- **Les contrastes tiennent partout** (calcul sur les valeurs du design system) : ink/background 10,4:1 ; ink-muted/background 5,4:1, /surface 4,9:1, /surface-soft 5,2:1 ; navy/background 9,7:1, /navy-tint 7,6:1 ; ink/sun 7,0:1 ; ink/sun-tint 9,3:1 ; red/red-tint 5,3:1 ; photon-strong/photon-tint 4,7:1 ; orange-strong/orange-tint 4,6:1. Seul `line-strong` sur fond (3,7:1) reste sous 4,5:1 : il ne porte que des bordures et des icônes, jamais du texte.
+- **Les hauteurs de commande variaient** : boutons 30 px, boutons de la barre de changements 28, pastilles et boutons-icônes 32, champs 36.
+
+### 9.2 Le système retenu
+
+| Rôle | Police | Taille / interligne | Graisse | Usage |
+|---|---|---|---|---|
+| display | Bricolage | 48 / 1,05 | 700 | Le titre de l'accueil, un par écran |
+| h1 | Bricolage | 32 / 1,15 | 600 | Titre d'un artefact ou d'une vue |
+| h2 | Bricolage | 22 / 1,25 | 600 | Sections d'un artefact, titres d'état, « Le produit », « Activité » |
+| h3 | Hanken | 18 / 1,3 | 600 | Sous-sections, titres de cartes, états vides |
+| body | Hanken | 16 / 1,5 | 400 | Prose, messages des deux voix, champs de saisie, reprises |
+| small | Hanken | 14 / 1,45 | 400 | Boutons, onglets, lignes d'outils, événements, métadonnées lisibles |
+| label | JetBrains | 12 / 1–1,3 | 500 (400 pour les dates) | Étiquettes, dates, compteurs, drapeaux, légendes, notes |
+| code | JetBrains | 14 / 1,5–1,6 | 400 | Blocs de code, lignes de diff, identifiants dans la prose |
+| kpi | JetBrains | 40 / 1 | 500 | Le seul chiffre mis en avant d'une vue |
+
+Règles qui vont avec : Bricolage à partir de 22 px seulement ; aucune taille hors table ; une hauteur de bouton (32 px) pour boutons, pastilles et boutons-icônes, 36 px pour les champs ; `navy` pour les liens, l'anneau de focus et la première série de graphique, rien d'autre ; `ink` pour la sélection, l'onglet actif, l'étape courante, les roues ; `ink-muted` pour la métadonnée seulement, jamais pour le nom de qui parle ni pour un libellé d'action ; `sun` pour le seul bouton principal et le surligneur `sun-tint` ; `photon` pour la présence de la marque et de l'agent, jamais animé ; `red` pour bloqué et les erreurs (et le retrait du diff, décision 5.4).
+
+### 9.3 Corrections appliquées à la maquette
+
+- Suppression des 13, 15, 17, 24 et 30 px : 39 règles sans passent à 14, 10 règles mono à 12, 6 règles de code et de diff à 14 ; la prose de l'agent passe à 16 comme celle de l'utilisateur, le champ de l'accueil à 16, le `.greet` mobile à 32, les sous-listes de la prose reprennent la taille et la couleur du corps.
+- Bricolage retirée sous 22 px : nom de l'espace, sélecteur d'espace, titre de formulaire, h3 de la prose, titres d'agent, de carte et d'état vide passent en Hanken 600 ; les titres d'état et de type passent à 22 ; le titre de la relecture (`.rf .rh`) passe en 600 Hanken.
+- Une hauteur de bouton : `.btn` 32 px, la réduction à 28 px dans la barre de changements est retirée.
+- Rôles de couleur : onglet actif, étape courante, carte sélectionnée, roues de chargement et poignée passent de navy à ink ; le nom « Super agent » passe en ink 600, la voix reste en ink-muted.
+- 12 px = mono : dates et « il y a » des menus et du menu latéral, drapeaux « à relire » / « à publier » (mono 500, capitales), légendes des graphiques, notes de bas de page, chemins, résultats d'outils, « Tout ouvrir », étapes de publication ; le segment de vue passe à 14. Restent en sans 12 px : les initiales de l'avatar, l'infobulle, les libellés verticaux des bandes latérales, la barre mobile et les textes des SVG de graphe, par lisibilité.
+- Vérifié dans le navigateur, sans erreur de console : recensement de l'accueil après correction : sans 14 (387 nœuds), mono 12 (392), sans 16 (16), display 22 (2), display 48 (1), mono 40 (1), sans 18 (1). Plus aucun 13 ni 15.
+
+### 9.4 Ce qui reste au product owner
+
+- **Navy ou sun comme accent de travail** (décision 5.1). Après correction, navy ne porte plus que les liens, le focus, les points de statut « prêt/actif » et les séries de graphique : la question est désormais propre.
+- **La densité de texte secondaire.** `ink-muted` reste très présent (menus, métadonnées, traces). C'est voulu pour une application dense, mais un passage écran par écran pour promouvoir en `ink` ce qui est lu, et pas seulement balayé, reste à faire avec les écrans finaux.
+- **Les couleurs de rôle des agents** (décision 5.5) et **les couleurs git du diff** (5.4) : inchangées, en attente.
