@@ -2,7 +2,7 @@
 type: product-glossary
 title: Product glossary — agf-studio
 status: active
-template_version: 3
+template_version: 4
 ---
 
 # Product glossary — agf-studio
@@ -48,7 +48,7 @@ Dans la tranche locale, l'espace est déclaré dans la configuration du poste et
 Règle d'agf-method que le serveur d'agf-studio applique à la place de l'utilisateur : le contrôle de cohérence avant toute fusion, l'écriture des artefacts par les seuls skills, l'identité de l'utilisateur sur chaque commit.
 Il n'a pas à être connu du profil fonctionnel pour s'appliquer.
 
-- **À éviter :** contrôle, règle de sécurité (plus larges)
+- **À éviter :** règle de sécurité (plus large ; le contrôle de cohérence est l'un des garde-fous, pas un synonyme)
 - **Voir aussi :** OK (le moment où il s'applique), Profil fonctionnel (qui en est déchargé)
 
 ### Graphe global
@@ -107,7 +107,7 @@ agf-studio ne tient pas sa propre liste d'utilisateurs.
 Usage d'agf-studio où l'on lit le produit et où l'on interroge le vault par le super agent, sans rien écrire ni valider.
 C'est l'usage prévu pour le sponsor métier et le chef de produit.
 
-- **À éviter :** lecture seule (dit ce qu'on ne peut pas faire, pas ce qu'on fait)
+- **À éviter :** consultation seule (dit ce qu'on ne peut pas faire, pas ce qu'on fait ; « lecture seule » garde son sens git pour un repository)
 - **Voir aussi :** Profil fonctionnel (qui l'utilise), Super agent (à qui l'on pose les questions)
 
 ### OK
