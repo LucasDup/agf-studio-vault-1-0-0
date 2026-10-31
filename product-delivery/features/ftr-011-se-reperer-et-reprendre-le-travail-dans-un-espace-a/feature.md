@@ -254,3 +254,8 @@ _1 décision remplacée, voir l'historique._
   - Décidé par : reviewer
 
 ## Questions ouvertes
+
+- **q8** · 2026-11-01 · open · Le contrat conversation-review.yaml de la feature doit suivre le code fusionné sur agf-studio-back:main (24aea5e, revue indépendante 03h « mergeable ») ; la feature étant ready, le fichier de contracts/ n'est plus édité et l'architecte répond ici. Écarts à acter, tous compatibles : 1) SourceDiff.incompleteReason admet patch-encoding (diff en ligne qui n'est pas de l'UTF-8 valide ; le manifeste reste entier) à côté de patch-limit (plus de 2 Mio). 2) Nouvelle opération GET /api/v1/conversations/{id}/commits (operationId listConversationCommits) : 200 {data:[{commit, reviewId, revision, tree, parent, approvedAt?}]}, additionalProperties false sur l'enveloppe et l'élément, requis commit, reviewId, revision, tree, parent ; approvedAt date-time toujours présent aujourd'hui ; du plus ancien au plus récent ; data vide sans approbation ; commits approuvés connus de ce processus seulement (liste vide après redémarrage) ; Cache-Control no-store ; 404 conversation-not-found ; le parent du premier élément est la base de la conversation, chaque parent suivant est le commit précédent. 3) GET …/commits/{commit}/diff n'est servi que pour un commit de cette liste ou pour la tête courante quand elle dépasse la base ; sinon 404 commit-not-found, y compris un commit atteignable non approuvé et la tête égale à la base. Faut-il acter ces trois écarts tels quels (la référence restant agf-studio-back:contracts/openapi.yaml) ?
+  - Posée par : coordinateur (sous mandat du product owner)
+  - Responsable : architecte, puis product owner
+  - Bloquante : non
