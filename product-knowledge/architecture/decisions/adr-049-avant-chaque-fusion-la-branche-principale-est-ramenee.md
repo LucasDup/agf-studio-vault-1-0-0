@@ -2,7 +2,7 @@
 id: adr-049
 type: adr
 title: "Avant chaque fusion, la branche principale est ramenée dans la conversation et check.py doit passer, IDs en double compris"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

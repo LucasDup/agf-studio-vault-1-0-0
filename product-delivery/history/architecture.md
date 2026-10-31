@@ -20,6 +20,21 @@ Origine : architecture · kept · - · - · r1
   - Raison : retenu du session log
   - Décidé par : session
 
+Origine : architecture · kept · 2026-10-31 · - · r1
+- **d53** · 2026-10-31 · Cible confirmée par le product owner [déclaré] (2026-10-31) : back end sur Kubernetes (EKS), mémoire persistée dans MongoDB, front sur CloudFront, runtime = images Docker sur EKS avec Copilot CLI et le harnais agf-method injecté, crédits Copilot de l'utilisateur par sa connexion GitHub, GitLab par jetons : lecture sur les repositories cibles, écriture sur le seul repository du vault. La version locale (adr-081) est une étape, pas la cible. Logique à challenger : un clone du vault par espace monté et partagé entre les utilisateurs de l'espace ; une branche feat/{conv-slug} par conversation ; commits validés régulièrement par l'utilisateur sur sa branche, push à la validation finale ; conflit résolu avec l'utilisateur.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
+Origine : architecture · kept · 2026-10-31 · - · r1
+- **d54** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : le clone est coupé en deux. Un clone de lecture de main par espace chez le back end (adr-071, relu toutes les 30 s, sert l'interface) ; un clone frais du vault par conversation dans le conteneur de session, fait depuis GitLab au démarrage avec le jeton de lecture, sur sa branche poussée après chaque commit approuvé. Aucun volume partagé entre le back end et les sessions ; GitLab est la seule vérité. Remplace la lecture d'adr-067 « le seul worktree de sa conversation » comme worktree d'un clone de l'espace.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
+Origine : architecture · kept · 2026-10-31 · - · r1
+- **d55** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : option A. Le pod de session d'une conversation a deux conteneurs sur un volume éphémère commun : le Copilot CLI (jeton GitHub et token Neurones de l'utilisateur, par l'entrée standard) et un auxiliaire git qui porte seul le jeton GitLab et exécute clone, fetch, commit, push sur ordre du back end par une API interne du pod ; aucun espace de processus partagé. Vérifié [document] : Kubernetes ne partage pas l'espace de processus entre conteneurs d'un pod sans shareProcessNamespace ; GitLab protège une branche par motif, restreint push/merge et bloque le push forcé. À écrire : adr-083 remplace adr-067 (pod de session et clones), adr-084 remplace adr-082 (cycle git de la conversation) ; la version locale garde le montage Docker jusqu'à l'auxiliaire : ligne d'Écarts.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1

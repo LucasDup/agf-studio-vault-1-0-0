@@ -2,7 +2,7 @@
 id: adr-078
 type: adr
 title: "La révision relue lie les deux branches et la finalisation durable du tour"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

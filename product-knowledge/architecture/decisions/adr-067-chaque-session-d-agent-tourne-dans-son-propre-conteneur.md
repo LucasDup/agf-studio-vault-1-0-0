@@ -2,7 +2,7 @@
 id: adr-067
 type: adr
 title: "Chaque session d'agent tourne dans son propre conteneur, avec le jeton GitHub et le token Neurones de son seul utilisateur et le seul worktree de sa conversation"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-046
