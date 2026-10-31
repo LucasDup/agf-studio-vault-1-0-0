@@ -174,3 +174,66 @@ Non touché, car à décider ou hors de la maquette : les bulles des messages de
 - Des décisions `design` (bouton principal, `sun-tint`, diff, mouvement, marque) et une extension du design system Agentic Factory (§ 4), à déposer au même endroit que `src-005`.
 - Le fichier `tokens.css` du front (`design#d10`) est le bon endroit pour fixer tout cela avant toute feature d'interface ; le bloc `:root` corrigé de la maquette en est un brouillon utilisable.
 - Les points § 2.6 et § 2.7 (styles nommés, échelle d'espacement) se règlent dans le code Angular, qui lit les tokens, plutôt que dans la maquette.
+
+## 8. Fluidité et signature (second passage, 2026-10-31)
+
+Second passage sur la maquette avec une seule question : qu'est-ce qui rend l'usage fluide, et qu'est-ce qui distingue agf-studio d'une application d'IA générique (accueil vide avec champ de saisie, bulles, avatar, liste d'outils, texte qui s'écrit mot à mot). Constats sur la maquette servie en local, code à l'appui.
+
+### 8.1 Ce qui freine la fluidité
+
+- **8.1.1 Le fil est reconstruit en entier toutes les 45 ms pendant la réponse.** `renderThread()` réécrit `innerHTML` du fil à chaque tic du flux et force `scrollTop = scrollHeight`. Conséquences : impossible de remonter lire pendant que l'agent écrit (la vue est ramenée en bas), la sélection de texte est perdue, les `details` ouverts se referment, les liens survolés perdent leur état. C'est le premier frein ; si le front Angular reproduit le motif, il le reproduira à l'échelle. Correction : rendu additif (on ajoute et on met à jour le dernier bloc seulement), ancrage de défilement conditionnel (coller en bas seulement si l'utilisateur est à moins de 80 px du bas, sinon une pastille « Nouveau message ↓ » en bas du fil), et `overflow-anchor` du navigateur pour le reste.
+- **8.1.2 Le texte s'écrit mot à mot.** Quatre mots par tic, 45 ms : c'est l'effet machine à écrire de tous les assistants, plus lent que le flux réel, et il fait sauter la mise en page à chaque ligne. Proposition : faire paraître le texte par bloc (paragraphe, liste, ligne d'outil) avec un seul fondu d'opacité de `dur-fast`, sans curseur clignotant. Le photon ne s'anime jamais (règle du design system) : aucun indicateur pulsant.
+- **8.1.3 La trace d'outils reste dépliée après le tour.** Sept lignes Read/Grep/Edit par tour, toutes conservées : le fil s'allonge, le défilement devient lourd et la réponse se noie. La trace est pourtant la preuve d'honnêteté du produit. Proposition : pendant le tour, la trace est visible ; une fois le tour fini, elle se replie en une ligne « 7 actions · 3 s · 2 fichiers modifiés » dépliable, et seules les lignes Edit restent visibles sous la réponse. `details` natif, pas d'animation de hauteur.
+- **8.1.4 Les apparitions sont sèches.** La barre « 2 changements » apparaît et disparaît sans transition, l'ouverture d'un onglet et le passage accueil → conversation remplacent le contenu d'un coup, seul le panneau a une translation de 24 px. Proposition : une seule grammaire de mouvement, déjà dans les tokens (`dur`, `dur-fast`, `ease`) : translation de 8 px + opacité pour ce qui apparaît, `document.startViewTransition` pour le changement d'onglet et l'accueil → conversation (même document, dégradation sans effet si l'API manque), hauteur animée de la barre de changements. Rien d'autre ne bouge.
+- **8.1.5 Le brouillon n'est pas conservé.** `store` garde la largeur des panneaux et l'état du menu latéral, pas le texte saisi : changer de conversation ou d'onglet perd le message en cours. Conserver le brouillon par conversation (localStorage dans la maquette, serveur dans le front, cf. sty-078).
+- **8.1.6 Le clavier s'arrête à trois raccourcis.** ⌘K recherche, ⌘B menu latéral, ⌘J conversation. Il manque : `⌘⏎` Valider depuis la relecture, `⌘⇧⏎` Publier, `/` ou `⌘L` pour aller au champ de saisie depuis n'importe où, `⌘1…9` pour les onglets, `⌘W` fermer l'onglet, `⌘[`/`⌘]` onglet précédent/suivant, `Échap` pour interrompre le tour quand le champ a le focus. Les afficher dans l'infobulle de chaque commande (mono, 12 px) et dans une feuille `?`. La fluidité des utilisateurs réguliers passe par là, pas par l'animation.
+- **8.1.7 Les focus sont posés par minuterie.** `setTimeout(..., 300)` après chaque changement de vue : fragile si `dur` change ou vaut 0 (mouvement réduit). Poser le focus sur `transitionend` ou immédiatement quand `dur` est 0.
+- **8.1.8 Le premier retour est un spinner et « Réflexion… ».** Entre l'envoi et la première ligne d'outil, l'utilisateur ne voit qu'une roue. Proposition : afficher dès l'envoi la ligne d'événement « Branche `feat/…` » si elle est créée, puis la première action dès qu'elle est connue ; le spinner ne reste que sur la ligne en cours. Le temps perçu baisse sans accélérer rien.
+
+### 8.2 Ce qui fait ressembler la maquette aux assistants génériques
+
+- Accueil centré sur une salutation et un grand champ de saisie, avec des pastilles de suggestion.
+- Message utilisateur en bulle grise alignée à droite ; réponse sous un en-tête avatar + nom.
+- Liste d'outils en lignes mono sous l'en-tête, texte mot à mot, roue « Réflexion… ».
+- Un bouton d'envoi rond en bas à droite du champ, un trombone à gauche.
+
+Aucun de ces éléments n'est faux ; ensemble ils font « encore un chat ». Le produit n'est pas un chat : c'est un vault d'artefacts versionné, construit par une méthode, avec des décisions tracées. Tout ce qui montre cela différencie.
+
+### 8.3 Ce qui distingue déjà, à amplifier
+
+- **8.3.1 Le diff de sens.** La relecture montre « Statut draft → ready », « Raison : [document] … » et non des lignes de fichier : c'est unique et c'est le cœur du produit. L'amplifier : en tête de chaque changement, une phrase en langage produit (« ftr-011 passe de brouillon à prêt ; sty-055 reçoit la décision d2 »), puis le diff d'en-tête, puis le diff de lignes replié. Même phrase dans la barre « 2 changements » et dans le message de commit proposé.
+- **8.3.2 Les marques de provenance.** `[déclaré]`, `[document]`, `[hypothèse]` en étiquettes mono existent dans les artefacts. Les porter dans les réponses de l'agent : quand il affirme, l'étiquette suit ; quand il suppose, `hypothèse` est visible. Aucun assistant ne fait cela ; c'est la méthode rendue visible.
+- **8.3.3 La méthode comme fil conducteur.** « Skill agf-feature · checklist de passage à ready » est aujourd'hui une ligne d'outil parmi d'autres. En faire une étape : « Passage à ready · 3 critères vérifiés sur 3 », dépliable sur les critères. L'utilisateur voit un processus auditable, pas une improvisation.
+- **8.3.4 Les voix du super agent et les illustrations.** « voix Product Manager » avec l'illustration en 16 px est un signe discret ; le rendre lisible : illustration en 24 px au premier tour d'une voix, nom de la voix en étiquette mono. Les couleurs de rôle restent la décision 5.5.
+- **8.3.5 Les nombres d'abord.** La bande d'activité, les trois indicateurs mono 40 px, les compteurs dans le menu latéral : c'est le design system et c'est rare dans un assistant. Garder le mono pour tout identifiant et tout nombre dans les réponses aussi (`ftr-011`, `+35 −5`, `3 s`).
+- **8.3.6 Le surligneur.** `sun-tint` est « le surligneur » du design system. Lui donner le seul mouvement signature du produit : quand un changement est validé, la ligne de l'artefact dans le menu latéral et son onglet reçoivent un fond `sun-tint` qui s'estompe en `dur` × 4 (≈ 800 ms) ; pareil pour le passage lu dans un artefact ouvert depuis une citation. Un seul geste, reconnaissable, qui ne touche ni le photon ni une couleur de statut.
+
+### 8.4 Propositions qui changent la silhouette (décisions PO)
+
+- **8.4.1 Un accueil qui part du produit, pas d'une page blanche.** Remplacer « Quelle est la suite, Lucas ? » + champ par « Où en est le produit » : en premier les reprises (« 2 changements attendent votre relecture », « q12 bloque ftr-011 », « 3 features prêtes sans conversation »), chacune cliquable et menant à l'endroit exact ; ensuite l'activité et les indicateurs ; le champ de saisie reste présent, en second plan, avec la même largeur que dans une conversation. Les pastilles de suggestion deviennent ces reprises, calculées, et non des exemples. C'est le levier de différenciation le plus fort et le plus visible.
+- **8.4.2 Le message utilisateur sans bulle.** Bloc aligné à gauche comme la réponse, filet gauche `ink` de `stroke`, initiales en étiquette mono (« LD ») ; l'agent garde le photon et sa voix. Le fil devient un journal de travail à deux voix, pas une messagerie. Décision 5.3 de la § 5, reformulée.
+- **8.4.3 Le champ de saisie comme ligne de commande.** Pas de bouton rond : « Envoyer ⏎ » en texte à droite quand il y a du contenu, « Interrompre Échap » pendant un tour, mentions `@` et citations d'artefacts `ftr-011` complétées en ligne (existe déjà en partie). L'envoi en `sun` n'est pas nécessaire : le bouton principal de la vue reste Valider / Publier.
+- **8.4.4 Le titre de la conversation est l'intention, pas le sujet.** « Passer ftr-011 à ready » est déjà une intention : s'y tenir partout (onglet, menu, commit). Quand l'intention est atteinte, le marquer dans l'en-tête (état « atteinte · commit a41f0c2 ») au lieu d'une liste d'onglets neutres.
+
+### 8.5 Ordre proposé
+
+1. 8.1.1, 8.1.2, 8.1.3, 8.1.4, 8.1.5, 8.1.7, 8.1.8 : corrections de fluidité sans décision, applicables à la maquette dès maintenant et à reporter dans le front.
+2. 8.1.6 et 8.3.6 : clavier complet et surligneur signature, sans décision non plus.
+3. 8.3.1 à 8.3.5 : amplification de ce qui distingue, sans écart au design system.
+4. 8.4.1 à 8.4.4 : silhouette, à trancher par le product owner avec la § 5.
+
+### 8.6 Corrections appliquées à la maquette le 2026-10-31 (second passage)
+
+Appliquées dans `maquette/index.html`, vérifiées dans le navigateur sans erreur de console. Copie avant correction conservée hors du vault.
+
+- **8.1.1** Le fil n'est plus reconstruit pendant le tour : `renderLive()` ajoute un bloc ou met à jour le dernier ; `renderThread()` ne sert plus qu'au chargement et à la fin du tour. Ancrage de défilement : le fil ne colle en bas que si le lecteur y est déjà (moins de 80 px) ; sinon une pastille « Nouveau message ↓ » (`#new-pill`, `position: sticky`) ramène en bas. Envoyer un message ou ouvrir une conversation recolle en bas.
+- **8.1.2** Plus de mot à mot : le texte paraît par paragraphe (cadence 160 ms + 14 ms par mot, plafond 900 ms), la réflexion paraît entière avec sa roue, chaque bloc entre par `blk-in` (4 px + opacité, `dur-fast`). `dur-fast` passe à 0 en mouvement réduit.
+- **8.1.3** Après le tour, les actions se replient en `details.trace` : « 8 actions · 3 s · 2 fichiers modifiés » ; les lignes Edit/Write restent visibles sous le résumé, le texte reste en place. Un tour en cours reste à plat.
+- **8.1.4** La barre de changements prend et rend sa hauteur en `dur` (`grid-template-rows` 0fr/1fr, `setChanges()`). Le changement d'onglet du lecteur passe par `document.startViewTransition` limité à `#doc` (`view-transition-name: doc`, racine sans animation), seulement quand le lecteur est visible et que `dur` n'est pas nul ; l'onglet actif défile en douceur.
+- **8.1.5** Brouillon conservé par conversation (`DRAFTS` dans localStorage) et pour l'accueil ; effacé à l'envoi ; restauré par `renderComposer()` sans écraser une saisie en cours.
+- **8.1.6** Raccourcis ajoutés : `⌘⏎` action principale (Relire, puis Valider, puis Publier), `⌘⇧⏎` Publier, `Échap` interrompt le tour, `/` va au champ de saisie, `?` ouvre la feuille des raccourcis (`<dialog>` natif), `⌘⇧←/→` onglet précédent/suivant, `⌘⌫` ferme l'onglet courant, `⌘J` ouvre et focalise la conversation. Infobulles des boutons Relire, Valider, Publier avec leur raccourci ; bouton « ? raccourcis » dans le champ de l'accueil. `⌘1…9` et `⌘W` sont écartés : le navigateur les garde. Entrée seule envoie ; `⌘⏎` n'envoie plus.
+- **8.1.7** `focusAfter()` pose le focus à `transitionend` du panneau (repli à `dur` + 80 ms, immédiat quand `dur` vaut 0) ; les minuteries de 300 ms sont retirées.
+- **8.1.8** Au premier message d'une conversation, l'événement « Branche `feat/…` créée pour cette conversation » paraît aussitôt ; le premier bloc de l'agent arrive à 120 ms au lieu de 300.
+- **8.3.6** Le surligneur : à Valider, la ligne de navigation et l'onglet de chaque artefact validé reçoivent `sun-tint` qui s'estompe en `dur` × 4 (`box-shadow` interne, aucune couleur de statut touchée, rien en mouvement réduit).
+
+Non touché, par choix : 8.3.1 à 8.3.5 (amplification, sans décision mais plus structurant), 8.4.1 à 8.4.4 (silhouette, décision PO).
