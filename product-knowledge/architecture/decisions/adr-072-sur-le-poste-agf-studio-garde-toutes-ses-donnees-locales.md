@@ -2,7 +2,7 @@
 id: adr-072
 type: adr
 title: "Sur le poste, agf-studio garde toutes ses données locales dans un seul dossier hors du vault et des repositories déclarés, et clone le vault depuis son remote"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-070

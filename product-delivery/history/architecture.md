@@ -258,3 +258,12 @@ Origine : architecture · dropped · - · - · r1
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Sa prémisse adr-061 est remplacée par adr-062 ; la question est reposée sur adr-062 et prd#d41 en architecture#q39.
+
+Origine : architecture · answered · 2026-10-31 · - · r1
+- **q42** · 2026-10-31 · answered · Comment le pod de session d'adr-083 se transpose-t-il sur le poste (Docker : réseau partagé entre les deux conteneurs, volumes vault/, code/ et git/, accès du back end au moteur Docker, jetons par un canal équivalent au secret Kubernetes), et quelle ADR remplace adr-072 (worktrees dans ~/.agf-studio/, credentials git du poste jamais passés à un conteneur, push connexion éteinte) pour que la version locale rejoigne la cible ? Jusqu'à cette ADR, la version locale suit adr-067, adr-078, adr-082 et adr-049 telles qu'écrites (ligne d'Écarts).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+  - Réponse : architecture#d59
+  - Texte de la réponse : Réponse à architecture#q42 : le pod de session d'adr-083 se transpose sur le poste par adr-087, qui remplace adr-072. Deux conteneurs Docker par conversation, le CLI dans l'espace réseau de l'auxiliaire, sur un réseau Docker propre à la conversation où seul le back end est relié ; volumes nommés vault/, code/, git/ et check/ supprimés avec le pod ; secrets par un seul attach de lancement sur l'entrée standard ; seul le back end atteint le moteur Docker, par sa socket, sur les ressources labellisées de son instance ; un seul jeton du vault en lecture et en écriture, sans repli sur les credentials git du poste ; aucun clone de code chez le back end ; API locale fermée aux sessions par un jeton de lancement. Le profil local entre en vigueur avec la feature qui construit l'auxiliaire sur Docker, sauf le jeton de lancement, en vigueur dès l'acceptation.
