@@ -2,7 +2,7 @@
 id: req-056
 type: requirement
 title: Faire tourner le super agent par le harnais réutilisé, agents et skills d'agf-method chargés
-status: proposed
+status: active
 template_version: 3
 kind: non-functional
 provenance: null
@@ -34,3 +34,9 @@ Sur un environnement de recette, pour une conversation ouverte dans agf-studio :
 ## Vérification
 
 Spike avant toute story de la feature, puis test automatisé en recette : une conversation ouverte sur le vault de test demande une opportunity ; le test vérifie le processus CLI dans le conteneur, l'agent chargé, l'appel du skill `agf-opportunity` et le fichier `opp-<nnn>` écrit dans le worktree de la conversation par ce skill ; le développeur produit le rapport, et le résultat du spike est consigné en décision de la feature.
+
+## Décisions
+
+- **d1** · 2026-10-31 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par product owner
+  - Décidé par : product owner
