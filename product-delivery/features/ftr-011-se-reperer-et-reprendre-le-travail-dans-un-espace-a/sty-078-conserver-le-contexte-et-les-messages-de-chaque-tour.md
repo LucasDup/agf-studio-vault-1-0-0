@@ -2,7 +2,7 @@
 id: sty-078
 type: story
 title: "Conserver le contexte et les messages de chaque tour"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-080]
 depends_on: [sty-084]
@@ -94,3 +94,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d6** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d7** · 2026-10-31 · Vérification des critères de sty-078 sur le code de main (agf-studio-back 3a0908e, agf-studio-front 3d1e6b1) : req-080#ac1 et ac2 prouvés par side-chat.component.spec « viewing B does not change A… » et LocalChatTest.context_cas_and_no_change_turn ; ac3 par « cancelling the context confirmation keeps draft and context… » et la même spec de confirmation ; ac4 par « a confirmed context change calls only the context operation » ; c1 par LocalChatTest.context_change_racing_a_send_admits_exactly_one et refused_context_change_leaves_context_and_generation_unchanged, et côté front « a refused context change keeps the draft and says so » ; c3 par HeadlessPermissionPolicyTest (agf-git et .git refusés à la session) et RuntimeSdkBoundaryTest, la disponibilité d'agf-method 0.11 dans la session étant la preuve manuelle du 2026-10-29 (rapports 70 et 81) ; c4 par LocalChatLifecycleTest et LocalChatSseHandshakeTest et les specs de rejeu du front. Exception acceptée : c2 (reprise après redémarrage) est différé par ftr-011 (« Différé explicitement après cette version locale ») et adr-081, conservé comme critère de la phase persistante, non exécuté et non réussi ici. Revues indépendantes : rapports 03a et 03b du 2026-10-31.
+  - Raison : Rapports 02, 04, 05, 03a et 03b de .pi/COORDINATION/agf-studio-dev-20261031 ; suites : back 536 tests sans échec, front 320.
+  - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
+- **d8** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (mandat du product owner, 2026-10-31)
+  - Décidé par : coordinateur (mandat du product owner, 2026-10-31)

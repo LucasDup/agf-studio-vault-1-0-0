@@ -2,7 +2,7 @@
 id: req-080
 type: requirement
 title: Garder explicite et stable le contexte de travail de la conversation
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -70,3 +70,6 @@ Et le brouillon est isolé par conversation et contexte, jamais envoyé automati
 - **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
   - Raison : [document] Quatre critères couvrent consultation indépendante, changement explicite, confirmation/annulation et cumul conservé ; CAS et concurrence sont précisés par adr-077 et sty-078#c1. Cette revue de spécification ne vérifie pas l'exécution des critères.
   - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (mandat du product owner, 2026-10-31)
+  - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
