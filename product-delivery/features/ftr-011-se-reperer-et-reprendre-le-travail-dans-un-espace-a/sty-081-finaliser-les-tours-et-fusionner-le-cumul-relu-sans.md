@@ -2,7 +2,7 @@
 id: sty-081
 type: story
 title: "Finaliser les tours et fusionner le cumul relu sans doublon"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-085]
 depends_on: [sty-085]
@@ -108,3 +108,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d7** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par coordinateur (mandat du product owner, 2026-10-31)
   - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
+- **d8** · 2026-11-01 · Passage en cours : le cumul des changements approuvés (GET /conversations/{id}/review, scope cumulative, mergeReady), le diff par commit et la barrière « Terminer et publier » sur mergeReady sont fusionnés sur main du back (234dcec) et du front (1c1ad7a) et poussés, après revues indépendantes « mergeable » (rapports 03e, 03g). c3 et req-085#ac1–ac3 sont couverts par des tests exécutés ; c1, c4, c5 restent à confirmer par une vérification indépendante contre main avant done ; c2 reste différé (d3, d4).
+  - Raison : [observé] suites vertes sur les deux main (570 tests back, 338 specs front) ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)

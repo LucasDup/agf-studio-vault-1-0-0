@@ -2,7 +2,7 @@
 id: sty-082
 type: story
 title: "Relire les fichiers sources du tour et du cumul"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-084, req-085]
 depends_on: [sty-081]
@@ -70,3 +70,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d5** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d6** · 2026-11-01 · Passage en cours : la relecture du cumul et du diff d'un commit approuvé (manifeste par fichier, patch original, nature des fichiers : renommage, binaire, suppression) est fusionnée sur main du back (234dcec) et du front (1c1ad7a) et poussée, après revues indépendantes « mergeable » (rapports 03e, 03g). c1 est couvert sur le manifeste et le patch original ; c2 l'est pour le contenu inerte et les marqueurs de fin de ligne ; l'usage au clavier et au lecteur d'écran reste à vérifier avant done. Écart accepté pour cette tranche : la liste des commits approuvés vit dans la session du navigateur (pas de turnId), une liste côté back est en cours.
+  - Raison : [observé] suites vertes sur les deux main (570 tests back, 338 specs front) ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
