@@ -2,7 +2,7 @@
 id: sty-077
 type: story
 title: "Lire les explications de la méthode installée"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-083]
 depends_on: [sty-073, sty-084]
@@ -58,3 +58,6 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d5** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d6** · 2026-11-01 · Passage en cours : les trois pages Méthode (Équipe des agents, Artefacts et cycles de vie, Personnalisation) remplacent l'entrée « Aide méthode à venir » et sont fusionnées sur main du front (1c5d761) après revue indépendante « mergeable » (rapport 03i) ; la route back GET /api/v1/spaces/{trigramme}/method-help/{topic} (projection du catalogue des agents, des types résolus et de l'aide installée, instantanés par empreinte des sources, 503 explicites, limite 1 Mio) est construite avec ses 13 tests et en revue indépendante (rapport 03k) avant fusion. Reste avant done : la fusion du back, la vérification front contre le vrai back, et les compléments de specs relevés par 03i (ambiguïté de liaison, contrôle du topic et des champs).
+  - Raison : [observé] suites vertes : front 347 specs sur la branche, back 586 tests sur la branche ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
