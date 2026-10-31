@@ -2,7 +2,7 @@
 id: sty-084
 type: story
 title: "Découvrir le lien explicite entre espace local et vault sans base de données"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -79,3 +79,9 @@ Pas de ftr-004, clonage, provisionnement, authentification, stockage de conversa
 - **d3** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d4** · 2026-10-31 · Vérification des critères de sty-084 sur le code de main (agf-studio-back 3a0908e, agf-studio-front 3d1e6b1) : c2 et c3 prouvés par LocalSpaceBindingTest (refus du démarrage sans liaison, à deux liaisons, en double, trigramme invalide, vault inconnu ; space-not-found ; local-mode-disabled ; login-disabled) ; c4 prouvé par side-chat.component.spec « restart discards old conversations/drafts with no resend » (annonce des conversations effacées, fichiers et commits conservés, nouvelle conversation proposée) ; c1 prouvé par le code (LocalChat conditionnel à agf-studio.runtime=local-ephemeral, aucune dépendance MongoDB dans pom.xml) et par la preuve manuelle du 2026-10-29 (rapport 78 : redémarrage avec conservation des fichiers et nouveau runtimeId), sans test automatisé. Revues indépendantes en contexte neuf : rapports 03a et 03b de la coordination du 2026-10-31, mutations tuées.
+  - Raison : Rapports 02 (vérification), 04 et 05 (constructions), 03a et 03b (revues) de .pi/COORDINATION/agf-studio-dev-20261031 ; suites : back 536 tests sans échec, front 316.
+  - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
+- **d5** · 2026-10-31 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (mandat du product owner, 2026-10-31)
+  - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
