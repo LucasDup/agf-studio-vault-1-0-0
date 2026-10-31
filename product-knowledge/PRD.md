@@ -217,6 +217,9 @@ _20 décisions remplacées, voir l'historique._
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-31) : « BA / PM qui écrivent avec l'agent ; viendra ensuite sponsor métier ou chef de produit, uniquement en mode question ». Remplace prd#d14, qui limitait les utilisateurs aux product owners et business analysts.
   - Remplace : prd#d14
   - Décidé par : product owner d'agf-studio
+- **d47** · 2026-10-31 · L'ordre de livraison suit la finalité (prd#d45) : d'abord le cycle complet « conversation → relecture → OK » sur la version locale, porté par ftr-011 puis ftr-002, relues contre adr-083 à adr-086 ; puis l'identité et les connexions qui ouvrent la tranche partagée (ftr-008, ftr-007) ; puis la clôture de la lecture (ftr-006, ftr-003, ftr-012, ftr-005). ftr-004 (guide), ftr-013 (accueil), ftr-010 (design), ftr-009 (Neurones) et ftr-001 (connexion partagée) attendent : aucune ne porte git ni la méthode à la place du profil fonctionnel. Les opportunities de la vision du 21 (opp-022 à opp-028) restent new ; opp-022 et opp-026 sont hors de la finalité d'aujourd'hui, opp-023 et opp-025 la prolongent, opp-028 attend la frontière avec la factory.
+  - Raison : Accord du product owner d'agf-studio [déclaré] (2026-10-31) sur la proposition du PM : ce qui porte git et la méthode à la place du profil fonctionnel passe avant ce qui guide, décore ou relie ; la lecture est déjà largement livrée. Ce qu'on abandonne : livrer le guide, l'accueil et le design avant que le cycle de conversation soit complet.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
