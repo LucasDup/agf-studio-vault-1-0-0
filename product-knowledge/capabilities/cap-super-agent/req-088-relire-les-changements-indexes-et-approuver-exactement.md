@@ -2,7 +2,7 @@
 id: req-088
 type: requirement
 title: Relire les changements indexés et approuver exactement leur commit
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -74,3 +74,6 @@ La fin de workflow et sa publication sont distinctes de cette approbation ; la c
 - **d2** · 2026-10-29 · Mission53, lentille analyste indépendante : verdict global bon. Structure correcte, comportement testable, critères décidables et périmètre borné ; checklist satisfaite, statut proposed conservé.
   - Raison : Quatre critères finis : aucun commit avant accord, arbre/parent exacts et répétition, refus HEAD/index/worktree périmé, vide/incomplet/erreur sans faux commit. Revue de spécification uniquement ; aucun critère exécuté ni requirement active inventé.
   - Décidé par : reviewer
+- **d3** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (mandat du product owner, 2026-10-31)
+  - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
