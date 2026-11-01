@@ -223,6 +223,12 @@ _20 décisions remplacées, voir l'historique._
 - **d48** · 2026-11-01 · Les explications de la section Méthode d'agf-studio viennent toujours de la méthode installée dans le vault (ses agents, ses types d'artefacts, ses statuts, ses transitions et ses gates), jamais d'un contenu générique ou écrit à la main dans le produit. Décision de ftr-011#d8, reprise ici parce qu'elle vaut pour tout le produit. Approuvé par le product owner le 2026-11-01 [déclaré].
   - Raison : Le produit documente la méthode de chaque équipe telle qu'elle est installée ; un contenu générique deviendrait faux dès que la méthode ou sa personnalisation change.
   - Décidé par : PM
+- **d49** · 2026-11-01 · Une conversation avec un agent se termine par la fin de workflow de l'utilisateur (ses changements approuvés sont fusionnés) ou par son abandon explicite ; une conversation sans activité au-delà de la rétention passe à « abandonnée » ; une conversation abandonnée dont la rétention n'est pas finie se reprend depuis la liste des conversations ; la rétention est de 7 jours, valeur de configuration de la plateforme (jrn-013#d2). Décision de ftr-002#d14 [déclaré] (product owner d'agf-studio, 2026-10-21), reprise ici parce qu'elle vaut pour tout le produit. Elle concerne la reprise d'une conversation, pas la durée de conservation du contenu pour l'analyse (prd#d31), qui reste la question prd#q22. La reprise et la rétention sont livrées dans la tranche plateforme (ftr-014).
+  - Raison : Le cycle de vie d'une conversation est une règle du produit entier ; il n'était écrit que dans une décision de feature.
+  - Décidé par : PM
+- **d50** · 2026-11-01 · Les conditions d'utilisation de GitHub Copilot ne bloquent pas le mode d'usage d'agf-studio : l'entreprise détient des licences GitHub Copilot Enterprise et une session d'agf-studio n'est qu'un autre accès à la licence de l'utilisateur qui la demande, avec son propre jeton (prd#d30). Restent du ressort de l'administration de l'organisation GitHub, hors des conditions d'utilisation : l'autorisation du CLI, des modèles et des fonctions en préversion comme le SDK Java, à prouver depuis EKS (architecture#q28). Décision de ftr-002#d35 [déclaré] (product owner d'agf-studio, 2026-10-23), reprise ici parce qu'elle vaut pour tout le produit.
+  - Raison : La base de licence du produit est une règle du produit entier ; elle n'était écrite que dans une décision de feature.
+  - Décidé par : PM
 
 ## Questions ouvertes
 

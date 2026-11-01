@@ -67,9 +67,6 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
 
 ## Décisions
 
-- **d1** · 2026-10-20 · La feature est de la tranche locale, sans dépendance à ftr-001 ; elle ajoute l'historique d'un artefact et le diff en ligne (req-024, req-025) et laisse les graphes et le journal des décisions à la tranche partagée ; ses contrats de lecture reprennent les fichiers écrits pour l'ancienne feature de lecture, supprimée (prd#d35).
-  - Raison : Revue du MVP du 2026-10-20 et décisions du product owner d'agf-studio [déclaré] : prd#d32, prd#d33 ; l'historique avec son auteur est la gouvernance simplifiée du cadrage (décision 3).
-  - Décidé par : product owner d'agf-studio
 - **d2** · 2026-10-20 · Revue cas limites (lentille edge-case-hunter) de la feature et de req-025, req-030, les requirements de lecture restants (req-015 à req-021, req-024, req-028) ayant été revus le matin même pour l'ancienne feature de lecture : verdict passable ; un constat moyen (le diff d'un frontmatter autre que le statut n'est pas défini, ftr-003#q1), et quatre faibles sans correction : deux versions choisies dans le mauvais ordre se remettent dans l'ordre de l'historique avant l'appel du contrat artifact-diff ; un vault dont tous les artefacts sont hors des trois groupes (retired, dropped) montre des groupes à zéro et des comptes par type, ce que req-030#ac1 et le contrat vault-overview permettent ; un statut inconnu de la méthode compte par statut sans groupe, comme le dit req-030 ; le diff d'un document vivant long (ARCHITECTURE.md) relève du délai de req-037. La hypothèse « un espace a un seul vault » (prd#d25) couvre le mot « vault » encore employé par req-030.
   - Raison : Gate de la feature : la lentille edge-case-hunter doit avoir tourné avant validated ; revue faite par le coordinateur le 2026-10-20. La feature ne touche pas l'architecture : ses six contrats suivent les routes de lecture déjà décidées (adr-018, adr-019, adr-033, adr-035, adr-036) ; le contrat vault-overview, que la feature attendait, a été écrit sur la route de la section « Contrats ». Aucune question bloquante.
   - Décidé par : coordinateur
@@ -91,7 +88,7 @@ Les fichiers de lecture reprennent ceux écrits pour l'ancienne feature de lectu
 - **d9** · 2026-10-21 · L'architecture est alignée sur agf-method/config.toml : les repositories du produit sont agf-studio-back et agf-studio-front ; la section Repositories de ARCHITECTURE.md est à corriger par l'architecte à la prochaine conception.
   - Raison : La configuration est la source que le découpage lit ; l'architecture a pris du retard sur le pivot.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-_4 décisions remplacées, voir l'historique._
+_5 décisions remplacées, voir l'historique._
 
 - **d11** · 2026-10-21 · Each contract change in « Évolutions de contrat » is confirmed by the developer, the UX designer, the PM and the architect, and each confirmation is recorded in the decisions.
   - Raison : Revue de conception (ftr-003#d10), angles Developer, UX Designer, Product Manager et Architect : les sept contrats compatibles revus par l architecte portent les réponses et les erreurs que les requirements et les stories attendent ; restent des citations d ADR remplacées, de gravité faible.
@@ -124,5 +121,9 @@ _4 décisions remplacées, voir l'historique._
 - **d21** · 2026-10-22 · Pour la factory, les stories de ftr-003 citent des ADR remplacés et doivent citer leur successeur, sans changer ce qu'elles prouvent : sty-006, sty-007 et sty-015 citent adr-060 au lieu d'adr-019 ; sty-013 et sty-014 citent adr-031 au lieu d'adr-022 ; sty-008 cite adr-035 au lieu d'adr-021. agf-ticket fait ces corrections ; le PM ne touche pas aux stories.
   - Raison : adr-019, adr-022 et adr-021 sont superseded par adr-060, adr-031 et adr-035, accepted ; constat repris de ftr-003#d16 et ftr-003#d19 pour sty-013 et sty-014.
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
+- **d22** · 2026-11-01 · La feature est de la tranche locale, sans dépendance à ftr-001 ; elle ajoute l'historique d'un artefact et le diff en ligne (req-024, req-025). Les graphes et le journal des décisions, d'abord laissés à la tranche partagée, sont dans ftr-006 de la tranche locale (ftr-003#d20, prd#d44) ; ses contrats de lecture reprennent les fichiers écrits pour l'ancienne feature de lecture, supprimée (prd#d35).
+  - Raison : Remplace ftr-003#d1 dont la phrase sur les graphes et le journal était périmée depuis ftr-003#d20 (audit 69).
+  - Remplace : ftr-003#d1
+  - Décidé par : PM
 
 ## Questions ouvertes
