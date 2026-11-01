@@ -2,7 +2,7 @@
 id: sty-090
 type: story
 title: Authentifier les ordres du pod et clore une ancienne génération
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -72,5 +72,11 @@ Cette story de livraison fournit le protocole interne signé réutilisable par l
   - Raison : Les six critères, la checklist et les références ont été relus ; zéro finding et aucune gate script échouée. Les valeurs des limites restent une configuration explicite, non un engagement produit implicite.
   - Décidé par : reviewer
 - **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d3** · 2026-11-01 · Verdict global : excellent. [observé] La revue indépendante du code fff19aa ne relève aucun défaut bloquant ; l'orchestrateur accepte son intégration. [mesure] Les critères c1 à c6 sont vérifiés : vecteurs HMAC indépendants et réponse corrélée ; refus de schémas ambigus et replay concurrent sans effet ; réponse altérée ou incertaine jamais réussie ; fence attend la fin réelle de l'effet ; reprise fermée jusqu'à une génération supérieure ; erreurs et représentations sans corps ni secret. Le contrôle supplémentaire indépendant refuse aussi une propriété dupliquée via échappement Unicode sans consommer le numéro. [observé] Intégration locale au backend 3c4dbde, sans activation du runtime ni modification des routes existantes.
+  - Raison : [mesure] Candidate : 104 tests ciblés et package réussis. Combinaison avec sty-091 : 162 tests dans 12 classes, zéro échec, erreur ou saut, puis package réussi ; rapports /tmp/agf-security-combined-tests/junit et summary.json, logs /tmp/agf-security-combined-tests.log et /tmp/agf-security-combined-build.log, vérification indépendante /tmp/agf-security-review/boundary-result.txt. Chaque vérification propre à la story est prouvée ; le ticket restera inchangé après done. Les garanties Docker, git réel et persistance des compteurs restent hors de cette fondation, comme ses limites l'exigent.
+  - Décidé par : reviewer
+- **d4** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
