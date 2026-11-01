@@ -2,7 +2,7 @@
 id: sty-098
 type: story
 title: "Les intentions de conversation et leurs verrous survivent à la recréation du service"
-status: ready
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-089, sty-091]
