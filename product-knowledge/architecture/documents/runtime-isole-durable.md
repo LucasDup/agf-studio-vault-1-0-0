@@ -138,3 +138,9 @@ Les deux interfaces, l'image/CI et l'enabler de persistance sont des prérequis 
 - Marqueurs de secrets recherchés dans API, logs, volumes, inspect Docker, MongoDB et diff ; aucun secret retourné ni journalisé, tous les champs requis chiffrés (req-032, req-033).
 - Contrôles comparés sur les deux arbres exacts : nouvelle erreur bloquée, erreur préexistante visible, timeout non réussi et aucun exécutable du vault lancé avec un secret (req-101).
 - Activation explicite du profil complet après ces preuves ; l'environnement local actuel reste fonctionnel avant activation. EKS/CloudFront et leurs accords externes restent ftr-014.
+
+## Budget couplé de fraîcheur distante
+
+[déclaré] ftr-027#d19 fixe la configuration de sty-094 pour respecter les 60 secondes de bout en bout : cadence serveur positive au plus 15 s (15 s par défaut), rafraîchissement et admission au plus 10 s, somme au plus 25 s. Chaque espace possède sa tâche et sa capacité de planification ; la progression relit toutes les 20 s, avec un budget unique de cycle navigateur de 10 s comprenant découverte, éventuelle connexion et progression. Ces bornes laissent 5 s au dispatch, au transport et au rendu lorsque les opérations restent dans leurs budgets et que le navigateur est actif.
+
+L'arrivée HTTP est enregistrée avant les gardes. Authentification, résolution du catalogue, attente du bail et lectures asynchrones utilisent cette même échéance ; aucun sous-appel ne la redémarre. La résolution du catalogue est une consultation de métadonnées sans attente ; l'identité et le chemin réels sont vérifiés sous le bail avant accès aux fichiers. Aucun moniteur commun à plusieurs espaces n'est conservé pendant une attente de clone. Une configuration incompatible est refusée ; panne, suspension du navigateur, surcharge ou dépassement restent une indisponibilité, jamais une preuve de fraîcheur. La mesure avec un vrai remote et un navigateur reste sty-093, y compris en phase défavorable.

@@ -207,7 +207,7 @@ paths:
         de features, ainsi que promoted_opportunities de links overview. Aucun Markdown n'est parsé
         par le back end pour réimplémenter la méthode. Les lectures d'une réponse portent sur
         une seule révision cohérente ; en cas de changement concurrent non résolu, répondre 503.
-        La limite de 10 s inclut l'attente d'admission et toutes les lectures nécessaires.
+        La limite de 10 s part de l'arrivée HTTP et inclut authentification, catalogue, admission, baux et toutes les lectures nécessaires.
       parameters:
         - name: trigramme
           in: path
