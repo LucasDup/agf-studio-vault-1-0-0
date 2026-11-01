@@ -2,7 +2,7 @@
 id: adr-095
 type: adr
 title: "Le clone de lecture d'un espace suit la branche principale du remote : relu au démarrage, sur « actualiser » et à intervalle fixe, avancé en avance rapide seule sous son propre verrou, sans webhook"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-071
