@@ -3,12 +3,12 @@ id: req-054
 type: requirement
 title: Calculer chaque semaine les utilisateurs actifs avec un agent
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
-features:
-  - ftr-002
+features: [ftr-002, ftr-014]
 replaces: null
 adrs:
   - adr-018

@@ -3,11 +3,12 @@ id: req-031
 type: requirement
 title: Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session
 status: active
-template_version: 3
+template_version: 4
 kind: non-functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-015]
 replaces: null
 adrs: [adr-024, adr-022]
 ---

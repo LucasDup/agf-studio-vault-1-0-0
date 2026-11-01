@@ -3,12 +3,13 @@ id: req-023
 type: requirement
 title: Afficher le graphe global des artefacts d'un vault
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-015
-features: []
+features: [ftr-016]
 replaces: null
 adrs: []
 ---

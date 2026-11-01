@@ -3,11 +3,12 @@ id: req-038
 type: requirement
 title: L'interface est conforme à WCAG 2.2 niveau AA
 status: active
-template_version: 3
+template_version: 4
 kind: non-functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-018]
 replaces: null
 adrs: []
 ---

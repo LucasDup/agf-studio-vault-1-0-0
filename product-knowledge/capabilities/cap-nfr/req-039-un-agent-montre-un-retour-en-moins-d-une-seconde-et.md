@@ -3,11 +3,12 @@ id: req-039
 type: requirement
 title: Un agent montre un retour en moins d'une seconde et commence à répondre en moins de dix
 status: active
-template_version: 3
+template_version: 4
 kind: non-functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-018]
 replaces: null
 adrs: [adr-024]
 ---

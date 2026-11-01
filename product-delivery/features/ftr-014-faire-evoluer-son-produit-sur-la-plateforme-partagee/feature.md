@@ -6,14 +6,15 @@ status: draft
 template_version: 7
 slice: null
 kpis: [kpi-001]
-depends_on: [ftr-002]
+depends_on: [ftr-001, ftr-015]
 ---
 
 # ftr-014 · Faire évoluer son produit sur la plateforme partagée
 
 ## Pourquoi
 
-ftr-002 livre la conversation avec le super agent sur le poste (tranche locale, `prd#d32`). Ce qui n'a de sens qu'avec des utilisateurs, une persistance et un serveur partagé est séparé d'elle : la liste et la reprise des conversations avec leur rétention, la mesure de `kpi-001`, la conservation des journaux d'agf-method, et le parcours de plateforme d'`adr-024` à `adr-024` (un pod par conversation, une branche poussée après chaque commit approuvé, rebase en avance rapide seule, conflit résolu par le super agent et arbitré par l'utilisateur, contrôle de tout le vault comparé à la branche principale) `[déclaré]` (product owner, 2026-11-01).
+ftr-002 livre la conversation avec le super agent sur le poste (tranche locale, `prd#d32`). Ce qui requiert des utilisateurs, une persistance et un serveur partagé est séparé d'elle : la liste et la reprise des conversations avec leur rétention, la mesure de `kpi-001` et le parcours de plateforme d'`adr-024` [document].
+La conservation des journaux de la méthode est exclue depuis le retrait de req-055 et l'abandon de sty-030.
 
 ## Résultat attendu
 
@@ -28,18 +29,18 @@ Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé
 **Dans le périmètre**
 
 - La liste des conversations avec leur état et la reprise d'une conversation abandonnée dont la rétention n'est pas échue (`req-053`).
-- La mesure de `kpi-001` sur les conversations avec un pseudonyme stable (`req-054`, `cap-mesure-usage#d2`).
-- La conservation des journaux d'agf-method d'une session après la fin de la conversation (`req-055`, `adr-018`).
+- La mesure de `kpi-001` sur les conversations avec un pseudonyme stable, compté une seule fois entre espaces (`req-054`, `req-057`, `cap-mesure-usage#d2`).
 - Le parcours de plateforme de la fin de workflow : pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase et avance rapide seule, résolution de conflit par le super agent, contrôle de tout le vault (`adr-024`) `[hypothèse]`, à découper à l'acceptation.
 
 **Hors périmètre**
 
 - La conversation locale et sa fin de workflow sur le poste : ftr-002.
-- Inviter un membre dans une conversation (`req-052`), la connexion et l'habilitation : tranche partagée (`ftr-001`).
+- Inviter un membre dans une conversation : ftr-017 ; la connexion et l'habilitation : ftr-001 ; les rôles et le changement entre plusieurs espaces : ftr-026.
+- Copier ou conserver les journaux d'agf-method : req-055 est retired et sty-030 dropped.
 
 **Contraintes**
 
-- Elle commence quand l'auxiliaire git et le pod Docker d'`adr-025` existent (`architecture#q43`, `architecture#q44`).
+- Son activation s'appuie sur le runtime isolé et durable de ftr-015 ; sa préparation peut avancer avant sa livraison.
 - Les accords de l'entreprise sur EKS, MongoDB et la sécurité sont attendus (`architecture#q27` à `architecture#q31`).
 
 ## Évolutions d'interface
@@ -49,7 +50,10 @@ Aucune évolution d'interface connue : les contrats de la conversation restent c
 ## Terminé quand
 
 1. Une conversation abandonnée se reprend depuis la liste des conversations tant que sa rétention n'est pas échue (`req-053#ac2`).
-2. `kpi-001` de la semaine compte une fois un utilisateur qui a parlé au super agent, et les journaux d'agf-method de la session sont conservés après la fin de la conversation (`req-054#ac1`, `req-055#ac1`).
+2. La liste, l'abandon, la rétention et le refus de reprise après expiration satisfont req-053#ac1, req-053#ac3, req-053#ac4 et req-053#ac5.
+3. `kpi-001` distingue l'activité avec un agent d'une simple ouverture de l'application (req-054#ac1, req-054#ac2, req-054#ac3).
+4. Un membre actif dans plusieurs espaces compte une seule fois dans la semaine, deux personnes distinctes restent distinctes (req-057#ac1, req-057#ac2).
+5. Le déploiement partagé démontre les garanties de reprise, d'isolation et de cohérence de ftr-015 sur ses pods ; une preuve locale seule ne valide pas la plateforme partagée.
 
 ## Hypothèses
 

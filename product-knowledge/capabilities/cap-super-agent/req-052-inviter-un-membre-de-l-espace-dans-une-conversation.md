@@ -3,11 +3,12 @@ id: req-052
 type: requirement
 title: Inviter un membre de l'espace dans une conversation
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-017]
 replaces: null
 adrs: []
 ---

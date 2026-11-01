@@ -3,11 +3,12 @@ id: req-057
 type: requirement
 title: Compter une fois un utilisateur actif dans plusieurs espaces
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-014]
 replaces: null
 adrs:
   - adr-018

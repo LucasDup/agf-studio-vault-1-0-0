@@ -8,7 +8,7 @@ kind: non-functional
 provenance: null
 slice: null
 opportunities: []
-features: []
+features: [ftr-018]
 replaces: null
 adrs: [adr-015, adr-022]
 ---

@@ -3,11 +3,12 @@ id: req-034
 type: requirement
 title: Toute réponse HTTP porte les en-têtes de sécurité
 status: active
-template_version: 3
+template_version: 4
 kind: non-functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-018]
 replaces: null
 adrs: []
 ---

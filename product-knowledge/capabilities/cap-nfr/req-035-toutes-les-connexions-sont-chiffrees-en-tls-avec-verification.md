@@ -3,11 +3,12 @@ id: req-035
 type: requirement
 title: Toutes les connexions sont chiffrées en TLS avec vérification du certificat
 status: active
-template_version: 3
+template_version: 4
 kind: non-functional
 provenance: null
+slice: null
 opportunities: []
-features: []
+features: [ftr-018]
 replaces: null
 adrs: [adr-018, adr-024]
 ---
