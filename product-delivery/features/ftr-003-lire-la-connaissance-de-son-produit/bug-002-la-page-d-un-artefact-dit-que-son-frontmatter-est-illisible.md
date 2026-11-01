@@ -2,7 +2,7 @@
 id: bug-002
 type: bug
 title: "La page d'un artefact dit que son frontmatter est illisible"
-status: draft
+status: done
 template_version: 2
 severity: P3
 requirements: [req-017]
@@ -52,3 +52,15 @@ Le test existant fige l'ancienne phrase, il est à corriger avec elle.
 - req-017#ac6 — propriétés illisibles ; le requirement emploie le mot de la méthode
 - agf-studio-front:src/app/artifacts/artifact-page.component.html — `[observé]`
 - Rapport de la passe UX du 2026-10-21, constat 3
+
+## Décisions
+
+- **d1** · 2026-11-01 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
+  - Raison : confirmé par analyst (mandat du product owner, bug relu en entier)
+  - Décidé par : analyst (mandat du product owner, bug relu en entier)
+- **d2** · 2026-11-01 · Correction livrée et vérifiée [observé] : la page d'un artefact dit « Les propriétés de cet artefact sont illisibles. » (front a22d9cc spec rouge avant correction, 132a3ff correction ; suite à 426 specs). Aucun texte visible du front ne contient « frontmatter » ou « YAML » : les occurrences restantes sont des commentaires, des identifiants et des noms de tests. Le texte d'origine du code n'était pas « Le frontmatter… » mais « Les métadonnées… » : le signalement décrivait un état déjà modifié, la phrase attendue de l'expérience est maintenant celle de l'écran.
+  - Raison : Preuve des critères 1 et 2 ; le critère 3 ne s'applique pas.
+  - Décidé par : analyst
+- **d3** · 2026-11-01 · Passage au statut done confirmé : Soit les critères 1 et 2 sont tenus, soit le critère 3 est tenu et sa preuve est enregistrée dans une décision.
+  - Raison : confirmé par analyst (mandat du product owner, après revue et suite verte)
+  - Décidé par : analyst (mandat du product owner, après revue et suite verte)
