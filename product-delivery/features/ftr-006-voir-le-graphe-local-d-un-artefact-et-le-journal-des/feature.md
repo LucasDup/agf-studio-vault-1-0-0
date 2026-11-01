@@ -2,7 +2,7 @@
 id: ftr-006
 type: feature
 title: "Voir le graphe local d'un artefact et le journal des décisions"
-status: ready
+status: done
 template_version: 5
 kpis: []
 depends_on: [ftr-003]
@@ -106,10 +106,11 @@ _4 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@9791dc347be042f9b5a5ce17676c5ca6829d3988
+- **d16** · 2026-11-01 · ftr-006#q1 est répondue : le motif de clé d'artefact du back (ArtifactKey.PATTERN, validateur partagé de sty-076#c2) reconnaît désormais les clés d'écran (sc-nnn) et de capability (cap-nom) en plus des types numérotés et des documents vivants ; choisir un tel point du graphe local (req-022#ac2) ne mène plus à une erreur 400. Preuves [observé] : ArtifactKeyValidationTest (formes valides et refus des formes dangereuses) et GetArtifactGraphServiceTest (lecture du graphe pour sc-005 et cap-navigation), back main 57b4744. Ni élargissement du contrat dans ftr-006 ni bug sur ftr-003 ne sont nécessaires.
+  - Raison : Le défaut décrit par la question a été corrigé par le validateur partagé de la lecture de reprise ; la question n'a plus d'objet.
+  - Décidé par : architect
+- **d17** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (clôture demandée le 2026-11-01 ; ftr-006#d5 portée par prd#d41 et prd#d44, les autres décisions sont de tranche, de contrat partiel ou de processus ; req-022 et req-026 actives ; ftr-006#q1 répondue par ftr-006#d16)
+  - Décidé par : product owner d'agf-studio (clôture demandée le 2026-11-01 ; ftr-006#d5 portée par prd#d41 et prd#d44, les autres décisions sont de tranche, de contrat partiel ou de processus ; req-022 et req-026 actives ; ftr-006#q1 répondue par ftr-006#d16)
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Le contrat artifact de ftr-003 n’accepte pas les clés d’écran (sc-005) ni de capability (cap-navigation) : choisir un tel point du graphe local (req-022#ac2) mènerait à une erreur 400. Faut-il élargir ce motif dans ftr-006 (ligne de contrat artifact, compatible) ou ouvrir un bug sur ftr-003 ?
-  - Posée par : revue cas limites (agf-review)
-  - Responsable : Architect
-  - Bloquante : non
