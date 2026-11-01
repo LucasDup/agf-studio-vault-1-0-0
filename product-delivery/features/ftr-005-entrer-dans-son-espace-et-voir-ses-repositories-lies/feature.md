@@ -2,7 +2,7 @@
 id: ftr-005
 type: feature
 title: Entrer dans son espace et voir ses repositories liés
-status: in-progress
+status: done
 template_version: 5
 kpis: []
 depends_on: []
@@ -138,5 +138,8 @@ _9 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@053060103ba1f8587a0a8b135cd92bb9392f42a5
+- **d29** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (d20 et d21 portées par adr-088 acceptée ; d16 et d17 par ARCHITECTURE.md et architecture#d3 ; clôture confirmée le 2026-11-01)
+  - Décidé par : product owner d'agf-studio (d20 et d21 portées par adr-088 acceptée ; d16 et d17 par ARCHITECTURE.md et architecture#d3 ; clôture confirmée le 2026-11-01)
 
 ## Questions ouvertes

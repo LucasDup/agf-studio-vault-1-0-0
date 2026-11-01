@@ -2,7 +2,7 @@
 id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
-status: ready
+status: done
 template_version: 7
 slice: collaboration
 kpis: []
@@ -252,10 +252,11 @@ _1 décision remplacée, voir l'historique._
 - **d55** · 2026-10-29 · Mission53 — résultat final qui précise d54 : le contrôle après promotion détecte ticket-cites-replaced-adr dans les Références courantes de sty-081, ligne83 (adr-048 désormais superseded par082). Ready de sty-081 retiré vers draft par la méthode ; les huit autres stories et la feature restent ready. Réparation propriétaire minimale : retirer la ligne courante adr-048 de sty-081, adr-082 étant déjà citée ; garder les décisions historiques. Ensuite check ciblé et vraie porte ready de081, sans nouvelle revue générale ni changement d’API.
   - Raison : [mesure] Les transitions ready avaient passé leurs propres gates ; le check final distinct a trouvé une erreur après supersession. Elle est conservée dans les preuves, non masquée. Ce défaut de référence ne contredit pas ADR082 ni les cinq opérations gelées et ne retire pas leur acceptation technique/PM. sty-084 reste la première tranche dont le start check passe ; aucun code accepté.
   - Décidé par : reviewer
+- **d56** · 2026-11-01 · Les trois écarts du contrat conversation-review.yaml sont actés tels quels, la référence restant agf-studio-back:contracts/openapi.yaml : (1) SourceDiff.incompleteReason admet patch-encoding (diff en ligne qui n'est pas de l'UTF-8 valide, manifeste entier) à côté de patch-limit ; (2) l'opération GET /conversations/{id}/commits (listConversationCommits) : commits approuvés connus de ce processus, du plus ancien au plus récent, liste vide après redémarrage, Cache-Control no-store, 404 conversation-not-found, le parent du premier élément est la base de la conversation ; (3) GET …/commits/{commit}/diff n'est servi que pour un commit de cette liste ou pour la tête courante quand elle dépasse la base, sinon 404 commit-not-found. Tous compatibles avec les clients existants, testés et relus (revue 03h). Approuvé par le product owner le 2026-11-01 [déclaré].
+  - Raison : Le fichier de contrat de la feature n'est plus édité (feature ready) : l'écart est consigné ici et l'API du back fait foi.
+  - Décidé par : architect
+- **d57** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (d8 portée par prd#d48 ; d9, d10, d38, d39, d43, d48, d51, d54 par adr-077, adr-079, adr-080, adr-081, adr-084, adr-085, adr-086 ; contrat par ftr-011#d56 ; clôture confirmée le 2026-11-01)
+  - Décidé par : product owner d'agf-studio (d8 portée par prd#d48 ; d9, d10, d38, d39, d43, d48, d51, d54 par adr-077, adr-079, adr-080, adr-081, adr-084, adr-085, adr-086 ; contrat par ftr-011#d56 ; clôture confirmée le 2026-11-01)
 
 ## Questions ouvertes
-
-- **q8** · 2026-11-01 · open · Le contrat conversation-review.yaml de la feature doit suivre le code fusionné sur agf-studio-back:main (24aea5e, revue indépendante 03h « mergeable ») ; la feature étant ready, le fichier de contracts/ n'est plus édité et l'architecte répond ici. Écarts à acter, tous compatibles : 1) SourceDiff.incompleteReason admet patch-encoding (diff en ligne qui n'est pas de l'UTF-8 valide ; le manifeste reste entier) à côté de patch-limit (plus de 2 Mio). 2) Nouvelle opération GET /api/v1/conversations/{id}/commits (operationId listConversationCommits) : 200 {data:[{commit, reviewId, revision, tree, parent, approvedAt?}]}, additionalProperties false sur l'enveloppe et l'élément, requis commit, reviewId, revision, tree, parent ; approvedAt date-time toujours présent aujourd'hui ; du plus ancien au plus récent ; data vide sans approbation ; commits approuvés connus de ce processus seulement (liste vide après redémarrage) ; Cache-Control no-store ; 404 conversation-not-found ; le parent du premier élément est la base de la conversation, chaque parent suivant est le commit précédent. 3) GET …/commits/{commit}/diff n'est servi que pour un commit de cette liste ou pour la tête courante quand elle dépasse la base ; sinon 404 commit-not-found, y compris un commit atteignable non approuvé et la tête égale à la base. Faut-il acter ces trois écarts tels quels (la référence restant agf-studio-back:contracts/openapi.yaml) ?
-  - Posée par : coordinateur (sous mandat du product owner)
-  - Responsable : architecte, puis product owner
-  - Bloquante : non

@@ -2,7 +2,7 @@
 id: ftr-012
 type: feature
 title: Retrouver et lire les artefacts dans un espace à onglets
-status: in-progress
+status: done
 template_version: 7
 slice: navigation
 kpis: []
@@ -96,3 +96,6 @@ Aucune. Les interfaces artifact-list, artifact, vault-overview et artifact-histo
 - **d14** · 2026-10-29 · [déclaré] Les artefacts dont le type installé porte id_rule=living (architecture, design, experience, prd, product-glossary) sont des feuilles directement sous leur racine Product Knowledge ou Product Delivery déterminée par sourcePath, sans groupe de type ni dossier intermédiaire propre à ces feuilles. Leur libellé conserve la casse du nom de fichier source : ARCHITECTURE, DESIGN, EXPERIENCE, PRD, PRODUCT-GLOSSARY dans ce vault. Il ne se déduit pas en mettant la clé canonique en minuscules. Un type non living garde son regroupement par type et dossiers, même s’il ne contient qu’un artefact. Aucun fichier n’est déplacé ou renommé et aucune clé canonique ne change. Le corps Markdown rendu occupe la largeur réellement disponible dans le panneau de lecture, après ses espacements et la place des liens et du graphe associés. La limite de 72 caractères ne s’applique plus à ce lecteur ; élargir seulement sa coque en gardant le corps étroit ne satisfait pas cette direction. Les liens associés et le graphe restent accessibles et conservent leur rôle. req-076#ac3 est précisé dans la story existante sty-073 qui le cite déjà ; aucun ticket nouveau, aucune transition ni acceptation supplémentaire.
   - Raison : Direction explicite du product owner, complément de mission 24 ; frontend28 réalise cet ajustement après frontend25. Supplante seulement le regroupement générique des types living et la restriction 72 caractères du lecteur courant, sans nouvelle fonctionnalité ni modification des décisions de collaboration.
   - Décidé par : UX designer et produit, instruction du product owner
+- **d15** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (d13 et d14 portées par experience#d26, experience#d27, DESIGN.md cp9 et cp31 ; clôture confirmée le 2026-11-01)
+  - Décidé par : product owner d'agf-studio (d13 et d14 portées par experience#d26, experience#d27, DESIGN.md cp9 et cp31 ; clôture confirmée le 2026-11-01)

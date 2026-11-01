@@ -2,7 +2,7 @@
 id: ftr-013
 type: feature
 title: Reprendre une question depuis l’accueil du produit
-status: ready
+status: done
 template_version: 7
 slice: reprise
 kpis: []
@@ -113,5 +113,8 @@ Les deux nouvelles opérations sont décrites par le contrat partiel. La validat
 - **d15** · 2026-10-29 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d16** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (d2, d3 portées par adr-076 ; limiteur et agrégation par adr-075 qui cite ftr-013 ; validation stricte des clés par adr-074, sans nouvelle adr ; clôture confirmée le 2026-11-01)
+  - Décidé par : product owner d'agf-studio (d2, d3 portées par adr-076 ; limiteur et agrégation par adr-075 qui cite ftr-013 ; validation stricte des clés par adr-074, sans nouvelle adr ; clôture confirmée le 2026-11-01)
 
 ## Questions ouvertes

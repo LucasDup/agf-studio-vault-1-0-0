@@ -2,7 +2,7 @@
 id: bug-003
 type: bug
 title: "La page d'un artefact change de mise en page sous 800 px"
-status: draft
+status: dropped
 template_version: 2
 severity: P3
 requirements: [req-016]
@@ -50,3 +50,9 @@ Une règle de largeur propre à la page replie la grille sous 800 px, alors que 
 - experience#d6 — navigateurs, poste de travail, 1280 px minimum, rien ne s'adapte en dessous
 - req-016 — ouvrir la page d'un artefact depuis la liste `[hypothèse]`
 - agf-studio-front:src/app/artifacts/artifact-page.component.css — `[observé]`
+
+## Décisions
+
+- **d1** · 2026-11-01 · bug-003 est abandonné : la page d'un artefact adapte sa mise en page sous 1280 px, ce que experience#d28 (2026-10-29) autorise, et le seul reste du code est un ajustement de remplissage à 800 px sans test de rupture. Le signalement décrit un état dépassé par la décision d'expérience. Décidé par le product owner le 2026-11-01 [déclaré].
+  - Raison : Le comportement signalé comme défaut est devenu le comportement voulu (experience#d28).
+  - Décidé par : analyst
