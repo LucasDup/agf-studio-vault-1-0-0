@@ -1,7 +1,7 @@
 ---
 id: sty-024
 type: story
-title: "« OK » fusionne les changements dans la branche principale du vault avec l'identité de celui qui clique"
+title: "« Terminer et publier » fusionne les changements approuvés dans la branche principale du vault, la publie vers origin et porte l'identité configurée"
 status: ready
 template_version: 4
 requirements: [req-049]
@@ -10,42 +10,51 @@ role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
 
-# sty-024 · « OK » fusionne les changements dans la branche principale du vault avec l'identité de celui qui clique
+# sty-024 · « Terminer et publier » fusionne les changements approuvés dans la branche principale du vault, la publie vers origin et porte l'identité configurée
 
 ## Description
 
-Un participant clique « OK » dans l'écran de relecture et retrouve les changements dans le vault de son espace, après le contrôle de cohérence, sans rien fusionner avant ce clic, vers `req-049#ac2` et `req-049#ac3`.
+Un participant demande « Terminer et publier » dans l'écran de relecture et retrouve ses changements approuvés dans la branche principale du vault de son espace, publiée vers origin, après le contrôle de cohérence, sans rien fusionner avant cette demande, vers req-049#ac2 et req-049#ac3.
 
 ## Critères d'acceptation
 
 - `req-049#ac2` — dans la tranche locale, le seul participant est l'utilisateur du poste ; la preuve avec un participant invité attend la tranche partagée (`ftr-002#q2`)
 - `req-049#ac3`
 
-1. **La branche principale est ramenée dans la conversation et le contrôle passe avant la fusion** (`sty-024#c1`)
-   **Étant donné** une conversation aux changements valides, sans conflit ni identifiant en double
-   **Quand** un participant clique « OK »
-   **Alors** la branche principale du vault est ramenée dans la branche de la conversation et le contrôle de cohérence d'agf-method passe
-   **Et** la branche de la conversation est fusionnée dans la branche principale du clone de l'espace
-2. **La fusion se fait dans le clone du poste, sans push** (`sty-024#c2`)
-   **Étant donné** le profil local, sans jeton GitLab
+1. **La branche principale est synchronisée, les changements sont fusionnés et le contrôle passe avant la publication** (`sty-024#c1`)
+   **Étant donné** une conversation dont tous les changements sont approuvés en commits, sans conflit ni identifiant en double
+   **Quand** le participant demande « Terminer et publier » sur la tête de branche qu'il a relue
+   **Alors** le back end synchronise la branche principale du clone sur origin en avance rapide seule
+   **Et** la branche de la conversation est fusionnée dans la branche principale
+   **Et** le contrôle de cohérence d'agf-method passe sur les artefacts concernés
+   **Et** la branche principale n'est poussée vers origin qu'après ce contrôle
+2. **La fin de workflow publie par un push vers origin avec l'identité configurée** (`sty-024#c2`)
+   **Étant donné** un origin et un credential de publication configurés côté back end, jamais dans le conteneur de session
    **Quand** la fusion est faite
-   **Alors** aucune branche ni aucun commit n'est poussé vers un remote
-   **Et** la branche de la conversation est supprimée
+   **Alors** la branche principale est poussée vers origin et le succès n'est annoncé qu'une fois prouvé que origin porte le résultat
+   **Et** les commits portent l'identité configurée de l'utilisateur
+   **Et** un push rejeté laisse le résultat local en place et annonce qu'il n'est pas publié, sans retour arrière destructeur
+   **Et** le worktree propre de la conversation est retiré, sa branche conservée
 3. **La page de l'artefact montre l'artefact fusionné** (`sty-024#c3`)
    **Étant donné** une conversation fusionnée par « OK »
    **Quand** l'utilisateur ouvre la page de l'artefact touché
    **Alors** la page montre le contenu fusionné, sans actualisation manuelle
-4. **Deux « OK » en même temps ne se fusionnent pas ensemble** (`sty-024#c4`)
-   **Étant donné** deux conversations de l'espace dont les participants cliquent « OK » au même moment
-   **Quand** les deux fusions démarrent
-   **Alors** une seule fusion tourne à la fois dans l'espace
-   **Et** l'autre attend puis se fait avec la branche principale mise à jour
+4. **Deux publications en même temps ne se fusionnent pas ensemble** (`sty-024#c4`)
+   **Étant donné** deux conversations de l'espace dont les participants demandent « Terminer et publier » au même moment
+   **Quand** les deux fins de workflow démarrent
+   **Alors** une seule fin de workflow tourne à la fois dans l'espace
+   **Et** l'autre est refusée en disant qu'une publication est en cours, puis peut être redemandée
 5. **Un diff qui contient un secret n'est pas commité et la conversation le dit** (`sty-024#c5`)
    **Étant donné** une conversation dont le diff contient le jeton de la session ou une valeur qui suit un motif de secret d'adr-051
    **Quand** le back end prépare le commit de la conversation
    **Alors** le diff est contrôlé contre le jeton de la session et les motifs de secrets d'adr-051 avant le commit
    **Et** le commit est refusé, sans fusion de ce diff
    **Et** la conversation dit quel fichier a été refusé et quel contrôle l'a refusé, sans afficher la valeur du secret
+6. **Sans origin ou sans credential, la fin est refusée** (`sty-024#c6`)
+   **Étant donné** aucun origin ou aucun credential de publication configuré
+   **Quand** le participant demande « Terminer et publier »
+   **Alors** la demande est refusée en disant ce qui manque
+   **Et** rien n'est fusionné et aucun mode « local seul » n'est activé
 
 ## Limites
 
@@ -96,3 +105,6 @@ Un participant clique « OK » dans l'écran de relecture et retrouve les change
 - **d11** · 2026-10-23 · Verdict global : bon — septième revue de spécification de ftr-002 (ftr-002#d32), après le passage de la référence d'adr-053 à adr-072 : sty-024#c2 « aucun push » se limite au profil « sans jeton GitLab » alors qu'adr-072, sa référence, fait pousser « OK » avec les credentials git du poste et ne garde la fusion sans push que sans aucun credential qui ouvre le remote du vault, dès la livraison de ftr-004 (moyen) ; sty-024#c5 ne contrôle le diff que contre le jeton de la session et les motifs d'adr-051, alors qu'adr-070, repris par adr-072, exige le contrôle contre tous les jetons du poste (moyen) ; ftr-002#q1 est une référence périmée (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d12** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. Titre, description, c1, c2, c4 (la seconde publication est refusée et peut être redemandée, option A), nouveau c6 (sans origin ou credential, refus) ; c3 et c5 inchangés.
+  - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
+  - Décidé par : analyst

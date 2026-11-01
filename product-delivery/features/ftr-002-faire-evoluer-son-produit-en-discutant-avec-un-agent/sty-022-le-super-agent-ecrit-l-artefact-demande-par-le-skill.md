@@ -2,7 +2,7 @@
 id: sty-022
 type: story
 title: "Le super agent écrit l'artefact demandé par le skill d'agf-method dans le worktree de la conversation"
-status: ready
+status: done
 template_version: 4
 requirements: [req-048, req-056]
 depends_on: [sty-020]
@@ -26,10 +26,11 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
    **Quand** sa session s'ouvre
    **Alors** un worktree du vault existe pour cette conversation, sur une branche qui lui est propre
    **Et** la branche principale du vault est inchangée
-2. **L'agent ne commit pas, le back end commit à la fin du tour** (`sty-022#c2`)
+2. **L'agent ne commit pas, le back end ne commit que ce que l'utilisateur approuve** (`sty-022#c2`)
    **Étant donné** un tour de l'agent qui a écrit un artefact dans le worktree
-   **Quand** le tour se termine
-   **Alors** le back end commit les fichiers écrits sur la branche de la conversation, avec l'identité de la configuration git du poste
+   **Quand** le tour se termine, puis que l'utilisateur approuve la relecture des changements indexés
+   **Alors** le tour s'est terminé sans aucun commit et les fichiers écrits attendaient dans le worktree
+   **Et** le back end crée sur la branche de la conversation un seul commit, celui de l'instantané relu, avec l'identité configurée de l'utilisateur
    **Et** l'agent n'a fait aucun commit lui-même
 3. **Aucun appel d'outil n'attend une approbation à la main** (`sty-022#c3`)
    **Étant donné** une demande d'écriture d'artefact
@@ -38,7 +39,7 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 
 ## Limites
 
-- À ne pas modifier : la branche principale du vault, que seule la fusion après « OK » change (sty-024).
+- À ne pas modifier : la branche principale du vault, que seule la fin de workflow « Terminer et publier » change (sty-024).
 
 ## Références
 
@@ -78,3 +79,12 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 - **d9** · 2026-10-23 · Verdict global : bon — septième revue de spécification de ftr-002 (ftr-002#d32), après le passage des références à adr-072 et adr-073 : les références se résolvent sur des adr accepted et sty-022#c2 suit l'identité de la configuration git du poste d'adr-070, reprise par adr-072 ; ftr-002#q4 reste une référence périmée (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
+- **d10** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c2 : l'agent ne commit pas, le back end ne commit que ce que l'utilisateur approuve, avec l'identité configurée ; la Limites suit.
+  - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
+  - Décidé par : analyst
+- **d11** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 : LocalChatTest#real_worktree_no_commit_split_mask_replay_and_retry et LocalGit.create (worktree et branche propres, branche principale inchangée) ; c2 : le tour se termine sans commit (LocalChat.finish vérifie que la tête n'a pas bougé, LocalChatTest) et le commit unique de l'instantané relu est créé à l'approbation avec l'identité configurée (req-088, sty-085 done) ; c3 : HeadlessPermissionPolicyTest. Back main 35c10fd, 688 tests verts. Exception acceptée [déclaré] : req-048#ac1 (le skill écrit un artefact qui passe le contrôle) n'a pas de preuve automatisée en conditions réelles ; elle est portée par sty-086#c4, la démonstration réelle.
+  - Raison : Enregistre les preuves et les exceptions demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d12** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après audit 38 et amendement de la story)
+  - Décidé par : analyst (mandat du product owner, après audit 38 et amendement de la story)

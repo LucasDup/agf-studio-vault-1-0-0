@@ -2,7 +2,7 @@
 id: sty-023
 type: story
 title: "Les changements proposés s'affichent en diff en ligne, un par artefact touché"
-status: ready
+status: done
 template_version: 4
 requirements: [req-049]
 depends_on: [sty-022, sty-019]
@@ -20,20 +20,22 @@ Un product owner ou un business analyst relit, dans l'écran de relecture de la 
 
 - `req-049#ac1`
 
-1. **Le diff se calcule entre la branche de la conversation et la branche principale** (`sty-023#c1`)
+1. **La relecture montre les changements indexés avant tout commit, un diff par artefact touché** (`sty-023#c1`)
    **Étant donné** une conversation dont l'agent a modifié un artefact existant et créé un autre artefact
-   **Quand** la relecture est demandée
-   **Alors** l'artefact modifié montre ses passages ajoutés et retirés
+   **Quand** l'utilisateur demande la relecture
+   **Alors** les changements du worktree sont indexés après le contrôle des secrets et montrés en diff, un par artefact touché
+   **Et** l'artefact modifié montre ses passages ajoutés et retirés
    **Et** l'artefact créé est montré en entier comme ajouté
+   **Et** la branche principale du vault est inchangée
 2. **Une conversation sans changement n'a rien à relire** (`sty-023#c2`)
    **Étant donné** une conversation où l'agent n'a rien écrit
-   **Quand** la relecture est demandée
+   **Quand** l'utilisateur demande la relecture
    **Alors** l'écran dit qu'il n'y a aucun changement à relire
-   **Et** le bouton « OK » n'est pas proposé
+   **Et** ni « Valider et enregistrer le commit » ni « Terminer et publier » ne peuvent être déclenchés
 
 ## Limites
 
-- À ne pas modifier : la branche principale du vault, qui ne change qu'à la fusion (sty-024).
+- À ne pas modifier : la branche principale du vault, qui ne change qu'à « Terminer et publier » (sty-024).
 
 ## Références
 
@@ -68,3 +70,12 @@ Un product owner ou un business analyst relit, dans l'écran de relecture de la 
 - **d8** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d9** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c1 et c2 : relecture des changements indexés, un diff par artefact touché ; aucun geste de commit ou de publication sans changement. Le diff local se calcule depuis le commit de création de la branche.
+  - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
+  - Décidé par : analyst
+- **d10** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 : GET /review et POST /staged-reviews (LocalEvolutionController), LocalCumulativeReviewTest, LocalEvolutionWorkflowTest (changements indexés, instantané relu), specs workflow.spec.ts et cumulative-review.spec.ts du front (un diff par artefact) ; c2 : back, LocalEvolutionGitTest et LocalEvolutionWorkflowTest (relecture vide : hasChanges faux, complete vrai), front change-review.component.html « Aucun changement à enregistrer. » et « Aucun changement approuvé ». Back main 35c10fd, front main a6492d2. Exceptions acceptées [déclaré] : la phrase de l'écran est « Aucun changement à enregistrer. » et non « à relire » ; le blocage des deux gestes sans changement est porté par l'absence de relecture indexée et par la désactivation du bouton de publication, sans spec dédiée à chaque bouton ; le diff local se calcule depuis le commit de création de la branche.
+  - Raison : Enregistre les preuves et les exceptions demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d11** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après audit 38 et amendement de la story)
+  - Décidé par : analyst (mandat du product owner, après audit 38 et amendement de la story)

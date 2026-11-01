@@ -23,18 +23,19 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - `req-050#ac3`
 - `req-050#ac4`
 
-1. **L'agent tente de résoudre le conflit avant de bloquer** (`sty-025#c1`)
-   **Étant donné** une conversation en conflit avec la branche principale du vault
-   **Quand** un participant clique « OK »
-   **Alors** l'agent tente de résoudre le conflit dans le worktree de la conversation
-   **Et** le blocage n'est dit qu'après cet essai
-   **Et** si l'agent a résolu le conflit, la fusion s'arrête `bloquee` avec la cause `conflict-resolved` : rien n'est fusionné
-   **Et** la conversation montre en diff le contenu résolu, à relire
-   **Et** les changements ne sont fusionnés qu'après un nouveau « OK » sur ce contenu
-2. **Une conversation bloquée reste ouverte et corrigeable** (`sty-025#c2`)
-   **Étant donné** une fusion bloquée par un identifiant en double
-   **Quand** le participant demande à l'agent de corriger l'identifiant
-   **Alors** les changements corrigés sont proposés de nouveau et un nouveau « OK » est possible
+1. **Un conflit arrête la fusion sans demander à l'agent de le résoudre** (`sty-025#c1`)
+   **Étant donné** une conversation en conflit avec la branche principale du vault, à la synchronisation ou à la fusion de « Terminer et publier »
+   **Quand** le participant demande « Terminer et publier »
+   **Alors** l'agent n'est pas sollicité pour résoudre le conflit
+   **Et** seule la tentative de fusion en cours est abandonnée, sans supprimer les commits de la conversation
+   **Et** la conversation dit la phase, l'erreur et les chemins en conflit, sans secret
+   **Et** rien n'est fusionné ni poussé
+2. **Une conversation bloquée est libérée et reste corrigeable** (`sty-025#c2`)
+   **Étant donné** une fin de workflow arrêtée par un conflit, ou par un identifiant en double trouvé par le contrôle de cohérence
+   **Quand** l'arrêt est dit dans la conversation
+   **Alors** la conversation est libérée et reste ouverte
+   **Et** le participant peut demander à l'agent de corriger, et les changements corrigés sont à relire et à approuver comme un nouveau commit
+   **Et** « Terminer et publier » est de nouveau possible
 
 ## Limites
 
@@ -75,9 +76,12 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - **d8** · 2026-10-23 · [déclaré] req-050#ac4 (un nouveau « OK » après une résolution de conflit par l'agent) est cité par la story, et sty-025#c1 dit que la fusion s'arrête `bloquee` avec la cause `conflict-resolved`, que le contenu résolu est montré en diff à relire, et que rien n'est fusionné avant un nouveau « OK » sur ce contenu (ftr-002#d10).
   - Raison : Correction de la revue de spécification de ftr-002 (ftr-002#d25 et ftr-002#d26) : req-050#ac4 n'est cité par aucune story et sty-025#c1 ne dit pas l'arrêt conflict-resolved.
   - Décidé par : exécution headless
-- **d9** · 2026-10-23 · Verdict global : excellent — seconde passe de la revue de spécification de ftr-002, sur la correction sty-025#d8 : req-050#ac4 est cité et sty-025#c1 dit l'arrêt `bloquee` avec la cause `conflict-resolved` (présente dans conversations.yaml), le diff du contenu résolu et le nouveau « OK » (ftr-002#d10) ; le constat élevé est levé. Restent deux constats faibles : la description dit « les trois critères de req-050 » alors que quatre sont cités, et la référence ftr-002#q1, répondue, est à remplacer par ftr-002#d10.
+- **d9** · 2026-10-23 · Verdict global : excellent — seconde passe de la revue de spécification de ftr-002, sur la correction sty-025#d8 : req-050#ac4 est cité et sty-025#c1 dit l'arrêt `bloquee` avec la cause `conflict-resolved` (présente dans conversations.yaml), le diff du contenu résolu et le nouveau « OK » (ftr-002#d10) ; le constat élevé est levé. Restent deux constats faibles : la description dit « les quatre critères de req-050 » alors que quatre sont cités, et la référence ftr-002#q1, répondue, est à remplacer par ftr-002#d10.
   - Raison : Revue de spécification de l'usine, seconde passe après la correction, exécution headless par le rôle reviewer, le 2026-10-23 (lentilles critique et cas limites).
   - Décidé par : reviewer
 - **d10** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d11** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c1 et c2 : un conflit arrête la fusion sans solliciter l'agent ; une conversation bloquée est libérée et reste corrigeable ; la description cite les quatre critères de req-050.
+  - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
+  - Décidé par : analyst

@@ -4,7 +4,7 @@ type: feature
 title: Faire évoluer son produit en discutant avec un agent
 status: in-progress
 template_version: 5
-kpis: [kpi-001]
+kpis: []
 depends_on: []
 ---
 
@@ -19,9 +19,7 @@ Elle porte le north star `kpi-001`, qui reste à zéro tant qu'aucune conversati
 
 Un product owner fait écrire un artefact par un agent, le relit, clique sur « OK » et le retrouve dans le vault de son espace, sans avoir ouvert VS Code ni un terminal.
 
-| KPI | Valeur de départ | Cible | Date cible | Garde-fou |
-|---|---|---|---|---|
-| kpi-001 | référence de kpi-001 (0 par semaine) | chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine, pendant quatre semaines consécutives `[déclaré]` (`kpi-001#d1`, réponse à `prd#q23`) | les quatre semaines consécutives comptées à partir de la première semaine entière qui suit le passage de ftr-002 à `done` (`kpi-001#d1`) | taux de bonnes réponses des agents et rétention à 4 semaines, nommés dans kpi-001 |
+`kpi-001` est porté par ftr-014 (tranche plateforme) : il n'a de sens qu'avec des utilisateurs et des conversations conservées sur le serveur partagé (décision du product owner, 2026-11-01).
 
 ## Périmètre
 
@@ -29,9 +27,8 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 
 - La preuve du Copilot SDK comme harnais, première tranche de la feature : un Copilot CLI dans un conteneur de session, piloté par le SDK Java, qui charge les agents et les skills d'agf-method du vault et écrit un artefact par un skill (`req-056`, `architecture#q30`).
 - La conversation avec le super agent, seul agent visible, qui prend la voix des autres agents de la méthode (`prd#d34`, `adr-056`), en panneau à côté de l'artefact ou en page entière, chacune dans son propre conteneur (`cap-super-agent`, `adr-046`), la réponse affichée au fil de l'eau (`adr-055`).
-- La relecture des changements et « OK », cliquable par tout participant, puis la fusion dans le vault après le contrôle de cohérence (`cap-super-agent#d4`, `adr-048`, `adr-049`).
-- Le conflit ou le contrôle en échec signalés sans fusion, l'interruption d'un agent qui fait attendre, la liste « mes conversations » et la reprise d'une conversation abandonnée (`jrn-013`).
-- La mesure de `kpi-001` sur les conversations et la conservation des journaux d'agf-method de chaque session (`cap-mesure-usage#d2`, `adr-054`).
+- La relecture des changements indexés, l'approbation d'un commit, puis « Terminer et publier » : fusion dans le vault après le contrôle de cohérence et publication vers origin, avec l'identité configurée (`cap-super-agent#d4`, `adr-084`, `adr-085`, `adr-086`, `adr-087` ; la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts).
+- Le conflit ou le contrôle en échec signalés sans fusion, l'interruption d'un agent qui fait attendre, et la démonstration réelle du Copilot CLI en conteneur (`sty-086`). La liste « mes conversations » et la reprise d'une conversation abandonnée passent à ftr-014 (`jrn-013`).
 
 **Hors périmètre**
 
@@ -39,13 +36,13 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - Éditer un artefact à la main.
 - L'analyse des conversations, les événements d'usage et les irritants : tranche partagée (`cap-mesure-usage#d2`).
 - Inviter un membre dans une conversation (`req-052`), la connexion et l'habilitation : tranche partagée (`ftr-001`, `prd#d32`).
-- Pousser la branche d'une conversation dans GitLab : en local, le clone du poste suffit (`adr-053`).
+- Pousser la branche de la conversation après chaque commit approuvé, le rebase, la résolution de conflit par le super agent et le pod par conversation : tranche plateforme (ftr-014, `adr-083` à `adr-086`).
 
 **Contraintes**
 
 - Le spike qui prouve le Copilot SDK comme harnais est le premier ticket de la feature et conditionne tous les autres (`req-056`, `architecture#q30`) ; s'il échoue, la feature est bloquée et l'Architect choisit un autre harnais avant toute story.
 - Isolation des sessions (`req-031`), aucun secret exposé (`req-032`), conversations chiffrées (`req-033`), aucune fusion en erreur (`req-036`) ; le temps de réponse (`req-039`) se mesure dès cette feature et se juge sur le serveur (`cap-nfr#d5`).
-- L'identité portée par les commits est celle de l'utilisateur du poste, lue dans sa configuration git `[hypothèse]` (`adr-053`).
+- L'identité portée par les commits est celle de l'utilisateur du poste, lue dans sa configuration git `[hypothèse]` (`adr-087`).
 
 ## Évolutions d'interface
 
@@ -58,11 +55,10 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 ## Terminé quand
 
 1. Une conversation tourne dans un Copilot CLI en conteneur, piloté par le SDK Java, avec le super agent et les skills d'agf-method du vault chargés, et un skill écrit l'artefact demandé sans approbation d'outil à la main (`req-056`, `req-048#ac1`).
-2. Rien n'est fusionné avant « OK », et après « OK » le changement est dans la branche principale du vault avec l'identité de celui qui a cliqué (`req-049#ac3`, `req-049#ac2`).
-3. Deux conversations qui créent le même identifiant ne fusionnent pas toutes les deux, et la conversation bloquée dit pourquoi (`req-050#ac2`).
+2. Rien n'est fusionné avant « Terminer et publier », et après cette fin de workflow le changement approuvé est dans la branche principale du vault, publiée vers origin, avec l'identité configurée de l'utilisateur (`req-049#ac3`, `req-049#ac2`).
+3. Deux conversations qui créent le même identifiant ne fusionnent pas toutes les deux, la fin est arrêtée et la conversation dit pourquoi (`req-050#ac2`).
 4. Au-delà de 10 s sans réponse, « Interrompre » arrête l'agent sans rien fusionner (`req-051#ac2`, `req-051#ac3`).
-5. Une conversation abandonnée se reprend depuis la liste des conversations (`req-053#ac2`).
-6. kpi-001 de la semaine compte une fois un utilisateur qui a parlé au super agent, et les journaux d'agf-method de la session sont conservés après la fin de la conversation (`req-054#ac1`, `req-055#ac1`).
+5. La démonstration réelle passe sur un poste avec Docker, l'image de session et un jeton Copilot (`sty-086`, `req-056`).
 
 ## Décisions
 
@@ -165,6 +161,9 @@ _5 décisions remplacées, voir l'historique._
 - **d35** · 2026-10-23 · Les conditions d'utilisation ne bloquent pas le mode d'usage d'agf-studio : l'entreprise détient des licences GitHub Copilot Enterprise, et une session d'agf-studio n'est qu'un autre accès à la licence de l'utilisateur qui demande, avec son propre jeton (prd#d30, adr-046). Restent du ressort de l'administration de l'organisation GitHub, hors des conditions d'utilisation : l'autorisation du CLI, des modèles et des fonctions en préversion comme le SDK Java, à prouver depuis EKS (architecture#q28).
   - Raison : Réponse du product owner le 2026-10-23 : « But we have Copilot Entreprise licences, it's just another way to access them ».
   - Décidé par : product owner d'agf-studio
+- **d36** · 2026-11-01 · ftr-002 se livre en deux tranches (décision du product owner, 2026-11-01). La tranche locale reste dans ftr-002 : sty-020 restreinte à c1 à c4, sty-021 à sty-027 amendées selon le rapport 50, et la démonstration réelle sty-086 qui porte les anciens sty-020#c5 à c9. Elle suit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste : relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, conflit qui abandonne la fusion et libère la conversation, contrôle avant publication. La tranche plateforme passe à ftr-014 : sty-028 (liste, rétention, reprise), sty-029 (kpi-001 et pseudonyme stable) et sty-030 (journaux conservés) y sont déplacées, ainsi que kpi-001 ; ses autres critères (pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase en avance rapide seule, conflit résolu par le super agent, contrôle de tout le vault) y seront découpés à l'acceptation. Le périmètre, le hors-périmètre, la table des KPI et les conditions « terminé quand » 2, 3 et 5 de ftr-002 suivent ; les anciennes conditions 5 et 6 (reprise, kpi-001 et journaux) vont à ftr-014. La décision ftr-002#d10 (nouveau « OK » après une résolution de conflit par l'agent) ne vaut plus en local et est remplacée sur la plateforme par l'approbation de l'utilisateur (req-050#d2). Le recouvrement avec ftr-011 est gardé : sty-022 c2, sty-023 et sty-024 gardent leurs critères.
+  - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les stories 028 à 030 n'ont pas de sens sans utilisateurs ni persistance.
+  - Décidé par : PM
 
 ## Questions ouvertes
 

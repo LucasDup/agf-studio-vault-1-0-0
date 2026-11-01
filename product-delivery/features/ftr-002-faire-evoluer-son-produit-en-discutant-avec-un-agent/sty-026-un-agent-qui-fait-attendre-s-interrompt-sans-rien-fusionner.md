@@ -22,16 +22,16 @@ L'utilisateur voit une indication de progression et un bouton « Interrompre » 
 - `req-051#ac2`
 - `req-051#ac3`
 
-1. **L'interruption arrête la session de l'agent** (`sty-026#c1`)
+1. **L'interruption ferme la session de l'agent** (`sty-026#c1`)
    **Étant donné** un agent qui travaille depuis plus de 10 s sans début de réponse
    **Quand** l'utilisateur clique « Interrompre »
-   **Alors** la session de l'agent reçoit l'ordre d'arrêt et ne produit plus de réponse pour ce message
+   **Alors** la session de l'agent est fermée et ne produit plus de réponse pour ce message
    **Et** la conversation reste ouverte pour un nouveau message
 2. **Les changements déjà écrits restent à relire** (`sty-026#c2`)
    **Étant donné** une conversation interrompue dont l'agent avait déjà écrit un fichier
    **Quand** l'utilisateur ouvre la relecture
-   **Alors** le fichier écrit est proposé comme les autres changements
-   **Et** rien n'est fusionné sans « OK »
+   **Alors** le fichier écrit est proposé dans les changements indexés comme les autres
+   **Et** rien n'est approuvé, fusionné ni publié sans les gestes explicites de l'utilisateur
 
 ## Références
 
@@ -66,3 +66,6 @@ L'utilisateur voit une indication de progression et un bouton « Interrompre » 
 - **d8** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d9** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c1 (la session est fermée) et c2 (le fichier écrit est listé à la relecture, prouvé par le test du rapport 43).
+  - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
+  - Décidé par : analyst

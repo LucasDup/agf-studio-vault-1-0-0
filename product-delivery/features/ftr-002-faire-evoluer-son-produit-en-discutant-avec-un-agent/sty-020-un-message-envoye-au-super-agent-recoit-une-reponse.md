@@ -2,7 +2,7 @@
 id: sty-020
 type: story
 title: "Un message envoyé au super agent reçoit une réponse d'un Copilot CLI lancé dans un conteneur de session"
-status: blocked
+status: done
 template_version: 4
 requirements: [req-029, req-056]
 depends_on: [sty-017, sty-018]
@@ -21,8 +21,8 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
 - `req-029#ac2` — un message simple reçoit une réponse ; l'écran peut rester minimal, la mise en page à côté de l'artefact est livrée par sty-027
 - `req-056` — les points (1), (2) et (4) du seuil ; le point (3), l'écriture par un skill, est livré par sty-022, et l'échec d'ouverture de session par sty-021
 
-1. **Chaque conversation a son propre conteneur, avec son seul worktree** (`sty-020#c1`)
-   **Étant donné** deux conversations ouvertes dans l'espace
+1. **Chaque session d'une conversation a son propre conteneur, avec le seul worktree de cette conversation** (`sty-020#c1`)
+   **Étant donné** deux conversations de l'espace dont un tour tourne dans chacune
    **Quand** les deux sessions tournent
    **Alors** chaque session est un Copilot CLI dans un conteneur distinct
    **Et** chaque conteneur ne monte que le worktree de sa conversation
@@ -38,36 +38,10 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Étant donné** une conversation ouverte
    **Quand** le super agent répond
    **Alors** les fragments de la réponse apparaissent dans la conversation avant la fin de la réponse
-5. **Le jeton Copilot n'est lisible ni dans le worktree, ni dans le journal** (`sty-020#c5`)
-   **Étant donné** une session ouverte à connexion éteinte, avec le jeton Copilot dans la variable `COPILOT_GITHUB_TOKEN` du back end
-   **Quand** le conteneur de session se lance et que le CLI répond à un message
-   **Alors** le CLI du conteneur s'authentifie auprès de Copilot
-   **Et** le jeton n'apparaît ni dans le worktree ni dans le journal
-6. **Le CLI en conteneur est piloté à distance par le SDK** (`sty-020#c6`)
-   **Étant donné** un Copilot CLI lancé en serveur dans un conteneur de session
-   **Quand** le back end le pilote par setCliUrl
-   **Alors** le SDK Java envoie le message à ce CLI, et la réponse revient par le flux de la conversation
-7. **La politique headless est effective dans la session** (`sty-020#c7`)
-   **Étant donné** une session ouverte sur le super agent avec la configuration d’adr-079
-   **Quand** les outils natifs et les commandes de la méthode sont demandés à la frontière SDK
-   **Alors** les lectures natives restent dans le worktree ou les montages de code en lecture seule et les écritures natives dans le seul worktree
-   **Et** seules les invocations des exécutables exacts agf-method ou uv épinglés sont permises, avec entrée standard littérale citée autorisée
-   **Et** préfixes trompeurs, commandes composées, substitutions, shell imbriqué et redirections vers un fichier sont refusés avec une raison lisible, sans approbation interactive ni allow-all
-   **Et** agf-git est désactivé dans la configuration effective, absent des skills chargeables et ses commandes de sauvegarde refusées ; une instruction de prompt seule ne suffit pas
-8. **Le fichier écrit et la méthode installée sont contrôlés** (`sty-020#c8`)
-   **Étant donné** une image contenant réellement agf-method 0.11.0 et les versions épinglées par adr-079, vérifiées au démarrage, puis un skill qui écrit un artefact dans la session
-   **Quand** la réponse du super agent est terminée
-   **Alors** le contenu du fichier écrit est lu et `agf-method check --paths` appliqué à ce fichier ne rend aucune erreur
-   **Et** une version absente ou divergente refuse explicitement le démarrage, sans installation flottante
-9. **L'entrypoint reçoit le jeton Copilot par l'entrée standard et ne l'exporte que dans le processus du CLI** (`sty-020#c9`)
-   **Étant donné** l'entrypoint du conteneur de session, lancé avec le jeton Copilot écrit sur son entrée standard
-   **Quand** l'entrypoint démarre le CLI
-   **Alors** le jeton est lu depuis l'entrée standard, sans argument ni variable posée avant le lancement
-   **Et** le jeton n'est exporté que dans l'environnement du processus du CLI, pas dans celui de l'entrypoint ni d'un autre processus du conteneur
 
 ## Limites
 
-La story reste blocked par q2. Le prototype e76f2c4 est une base de réutilisation, pas une intégration acceptée. Les fixtures déterministes doivent exercer la frontière du SDK réel ; un aller-retour auprès du fournisseur authentique est une preuve séparée. Le transport /agent-script de l’ancien harnais reste non confirmé et ne justifie aucun adaptateur factice en production. Les observations historiques de q2 sont conservées, mais son hypothèse de transport ne prescrit pas une nouvelle route de production.
+La story est restreinte à c1 à c4 : les anciens c5 à c9 (preuves avec le vrai CLI, le vrai SDK et l'entrypoint) sont dans sty-086, la démonstration réelle. La question q2 est en partie périmée (la route de relecture existe). Le prototype e76f2c4 est une base de réutilisation, pas une intégration acceptée. Les fixtures déterministes doivent exercer la frontière du SDK réel ; un aller-retour auprès du fournisseur authentique est une preuve séparée. Le transport /agent-script de l’ancien harnais reste non confirmé et ne justifie aucun adaptateur factice en production. Les observations historiques de q2 sont conservées, mais son hypothèse de transport ne prescrit pas une nouvelle route de production.
 
 - À ne pas modifier : les fichiers du vault, que le code d'agf-studio n'écrit jamais.
 
@@ -85,11 +59,6 @@ La story reste blocked par q2. Le prototype e76f2c4 est une base de réutilisati
 - agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/SessionConfigFactory.java — prototype e76f2c4 à réconcilier, pas preuve de configuration effective
 
 ## Questions ouvertes
-
-- **q2** · 2026-10-23 · open · return 1 to design ended blocked: l'étape tester est partielle : Seuls les deux scénarios fautifs de sty-020 étaient à réécrire: TC-sty-020-01 (@req-029-ac2) et TC-sty-020-04 (@sty-020-c3, écran). Les critères et les autres stories n'ont pas changé. `ci/dry-run` passe (283 scénarios). Rien n'a tourné sur la pile en marche. Les autres échecs viennent du back end (route review absente) ou de la pile (conteneur de session, worktrees); ils sont signalés plus bas, sans changement de scénario. | TC-sty-020-01 (@req-029-ac2): le scénario ouvre maintenant la zone de conversation de l'espace par `/vaults/<vault>/conversation` («la zone de conversation ouverte avant le premier message»), sans conversation créée à l'avance. Le script de l'agent est publié sous `/agent-script/[^/]+/0` (nouvelle méthode `AgentStub.publishForNextConversation`), puisque l'id de la conversation est inconnu avant l'envoi. Après l'envoi, le step adopte la conversation créée par l'écran. Le scénario n'a pas été exécuté sur la pile, pas plus que le chemin de script par motif. [À CONFIRMER] Ce chemin reste une hypothèse tant que le spike spk-001 n'a pas fixé l'interface entre la session et le modèle simulé. Le design doit confirmer que la session lit bien `/agent-script/{conversation}/{tour}`. | TC-sty-020-04 (@sty-020-c3, écran): l'assertion «aucun sélecteur d'agent» n'a pas changé. Le step d'ouverture n'adopte plus de conversation que si l'écran en a déjà créé une (`ConversationWorld.newestConversationIdOrNull`). Cette correction avait disparu du dépôt, je l'ai donc refaite. | `ConversationScreenSteps.userSends` gère maintenant la création paresseuse de la conversation pour tous les scénarios d'écran, pas seulement TC-sty-020-01. Il note le message envoyé (`recordSent`), ce que l'envoi par l'écran ne faisait pas jusque-là, et adopte la conversation créée. Le chemin existant, avec une conversation déjà ouverte, est inchangé. | Défaut du code, à renvoyer au builder sans toucher aux scénarios TC-sty-020-08 (@sty-020-c5) et TC-sty-020-11 (@sty-020-c8): `GET /api/v1/conversations/{id}/review` répond 404 alors que le contrat exige 200 avec une liste vide quand rien n'est écrit. Il en va de même pour le GET de la liste des conversations de l'espace. Rejouer en créant une conversation puis en appelant son /review. | DEVOPS: compose.yaml doit donner au back end un moteur docker utilisable pour lancer un conteneur de session par conversation (CLI docker et socket, ou équivalent). Il doit fournir ou construire l'image de session à partir de `container/Dockerfile` du back end et poser `AGF_STUDIO_SESSION_IMAGE` (et l'utilisateur de session si besoin). Sans cela, aucune session ne démarre et les scénarios TC-sty-020-02, 03, 05, 06, 07, 08, 09, 10 et 11 échouent. | DEVOPS: compose.yaml doit offrir une route réseau du conteneur de session vers WireMock, le modèle simulé et l'endpoint `/agent-script/...`. Le CLI doit pouvoir y appeler le modèle, et `AGF_WIREMOCK_URL` doit être joignable depuis la session comme depuis le test. | DEVOPS: le dossier des worktrees du back end (`/data/worktrees/<id>`, aujourd'hui un tmpfs interne au conteneur back) doit être partagé avec le test runner, au même chemin ou par un équivalent exposé par une variable `AGF_*`. TC-sty-020-07 lit les worktrees listés par `git worktree list` dans le vault partagé et ne peut pas lire ce chemin.
-  - Posée par : exécution headless
-  - Responsable : pilote métier
-  - Bloquante : oui
 
 ## Décisions
 
@@ -132,6 +101,18 @@ La story reste blocked par q2. Le prototype e76f2c4 est une base de réutilisati
 - **d13** · 2026-10-29 · Suivi de revue 30 et d’adr-079 : c7 vérifie maintenant la politique effective (exécutables exacts, stdin littéral cité, outils natifs bornés, exclusion effective d’agf-git), c8 le CLI agf-method 0.11.0 installé et sa commande check. Les IDs c7/c8, les autres critères, le blocage q2, les verdicts et la trace existante sont conservés. Les fixtures à la frontière SDK et un véritable aller-retour fournisseur restent deux preuves distinctes ; aucun transport /agent-script de production n’est prescrit.
   - Raison : Reconciliation documentaire seulement. Le statut reste blocked ; aucune reprise d’implémentation, levée du blocage ou validation d’exécution. Le dimensionnement historique et le chevauchement d’écriture avec sty-022 ne sont pas réouverts dans ce correctif borné.
   - Décidé par : analyste, correction auteur de mission 36
+- **d14** · 2026-11-01 · sty-020 est rouverte et restreinte à c1 à c4 le 2026-11-01 sur décision du product owner (rapport 50) : c1 est reformulé (chaque session d'une conversation a son propre conteneur avec le seul worktree de sa conversation : le code ouvre un conteneur par tour, la vie du conteneur sur toute la conversation relève de la tranche plateforme, adr-083 et adr-087) ; c2, c3 et c4 sont inchangés et prouvés (DockerContainerEngineTest, SessionConfigFactoryTest, RuntimeSdkBoundaryTest). Les anciens c5 à c9, qui demandent la preuve avec le vrai CLI, le vrai SDK, la politique effective et l'entrypoint, sont déplacés dans sty-086, la démonstration réelle (sty-020#c5 devient sty-086#c1, c6 devient c2, c7 devient c3, c8 devient c4, c9 devient c5). Le contrôle du fichier écrit à chaque réponse (ancien c8) relève de la tranche plateforme ; en local il se fait à la fin de workflow. Écart à signaler à l'architecte : le conteneur par tour s'écarte d'adr-067 telle qu'écrite et ARCHITECTURE.md ne le liste pas dans Écarts [hypothèse].
+  - Raison : Le code prouve c1 à c4 ; c5 à c9 ne se prouvent que sur un poste avec Docker, l'image de session et un jeton Copilot.
+  - Décidé par : analyst
+- **d15** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (mandat du product owner, story restreinte à c1 à c4)
+  - Décidé par : analyst (mandat du product owner, story restreinte à c1 à c4)
+- **d16** · 2026-11-01 · Preuves et exceptions pour le passage à done (c1 à c4 reformulés ou conservés). [observé] c1 : DockerContainerEngineTest#should_run_one_container_per_conversation_mounting_only_its_own_worktree ; c2 : deux tests d'argv de ProcessStarter (la commande de lancement ne passe ni la clé de chiffrement ni un jeton GitLab) ; c3 : SessionConfigFactoryTest#should_open_the_session_on_the_super_agent_alone et RuntimeSdkBoundaryTest ; c4 : le flux des fragments, RuntimeSdkBoundaryTest et l'adaptateur du SDK ; back main 35c10fd, 688 tests verts. Exceptions acceptées [déclaré] : la preuve de c2 porte sur la commande de lancement, pas sur l'environnement lu dans un conteneur en marche ; la réponse réelle du vrai CLI (req-029#ac2 en conditions réelles, req-056 point 1) et la preuve de bout en bout du conteneur par conversation sont celles de sty-086, la démonstration réelle, porte de recette de la tranche locale. Le contrôle du fichier écrit (ancien c8) relève de la tranche plateforme.
+  - Raison : Enregistre les preuves et les exceptions demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d17** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, c1 à c4 et exceptions sty-020#d15)
+  - Décidé par : analyst (mandat du product owner, c1 à c4 et exceptions sty-020#d15)
 
 ## Trace
 

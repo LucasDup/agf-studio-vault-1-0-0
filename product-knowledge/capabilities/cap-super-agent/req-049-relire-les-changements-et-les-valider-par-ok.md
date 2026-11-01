@@ -11,7 +11,8 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-048
+  - adr-084
+  - adr-087
 ---
 
 # req-049 · Relire les changements et les valider par OK
@@ -37,8 +38,8 @@ Et la branche principale du vault est inchangée
 Étant donné une conversation de l'espace « ABC » ouverte par l'utilisateur du poste, dont la configuration git du poste donne l'identité « dev-a »
 Et des changements proposés par l'agent
 Quand l'utilisateur clique « OK »
-Alors les changements sont fusionnés dans la branche principale du vault
-Et le commit de fusion sur la branche principale porte l'identité « dev-a »
+Alors les changements de la conversation entrent dans la branche principale du vault
+Et chaque commit qui y entre porte l'identité « dev-a » comme auteur et comme committer
 Et l'historique de chaque artefact touché indique « dev-a » comme auteur du changement
 ```
 
@@ -63,3 +64,6 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
   - Raison : ac2 prouvait l'identité du commit avec un participant invité, ce qui relève de la tranche partagée : l'invitation (req-052) est hors de ftr-002 et la tranche locale n'a qu'un utilisateur (prd#d32, ftr-002#q2).
   - Alternatives écartées : Prouver req-049#ac2 seulement dans la tranche partagée : écarté, la tranche locale doit prouver l'identité du commit.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+- **d2** · 2026-11-01 · ac2 amendé : les changements « entrent » dans la branche principale et chaque commit qui y entre porte l'identité « dev-a » comme auteur et comme committer, sans dire qu'il s'agit d'un commit de fusion (adr-084 interdit un commit de fusion sur la branche principale de la plateforme ; en local la fusion est --no-ff, l'identité du commit de fusion est l'identité configurée). L'adr citée devient adr-084 et adr-087 (adr-048 est remplacée deux fois). Approuvé par le product owner le 2026-11-01 [déclaré].
+  - Raison : Le texte nommait un « commit de fusion » que la règle plateforme interdit, et citait une adr remplacée.
+  - Décidé par : analyst
