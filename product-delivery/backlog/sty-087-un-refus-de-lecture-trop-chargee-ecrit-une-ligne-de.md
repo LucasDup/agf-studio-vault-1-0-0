@@ -2,7 +2,7 @@
 id: sty-087
 type: story
 title: "Un refus de lecture trop chargée écrit une ligne de journal sans pile et le front attend Retry-After avant de relire"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: []
@@ -61,3 +61,12 @@ Quand le limiteur de lectures de la méthode refuse une lecture, le journal du b
 - adr-011 — l'exception de 20 s pour deux lectures locales
 - architecture#d99 — la mesure à dix espaces et la solution de fond
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/method/AgfMethodProcessLimiter.java` — le limiteur qui refuse les lectures
+
+## Décisions
+
+- **d1** · 2026-11-01 · [hypothèse] Sans en-tête Retry-After, le front attend au moins 5 secondes avant de relire (sty-087#c5) ; 5 s est la valeur du Retry-After que le back end envoie aujourd'hui. À confirmer par le product owner à la revue de la story.
+  - Raison : Mesure du 2026-11-01 : chaque 503 du limiteur portait Retry-After: 5 ; la valeur par défaut du front en reprend le même ordre de grandeur.
+  - Décidé par : analyst
+- **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (confiance du product owner, 2026-11-01)
+  - Décidé par : analyst (confiance du product owner, 2026-11-01)
