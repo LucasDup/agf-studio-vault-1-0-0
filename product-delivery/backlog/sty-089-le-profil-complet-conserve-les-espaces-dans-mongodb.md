@@ -2,7 +2,7 @@
 id: sty-089
 type: story
 title: Le profil complet conserve les espaces dans MongoDB par un écrivain unique
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
@@ -73,3 +73,9 @@ Story de livraison partagée par ftr-007 et ftr-015 : le back end dispose de la 
 - **d1** · 2026-11-01 · [déclaré] Cette story de livraison sans requirement propre appartient au backlog partagé de ftr-007 et ftr-015 ; son déplacement conserve son ID, ses six critères et la dépendance de sty-055.
   - Raison : L'orchestrateur autorise la préparation indépendante de la fondation MongoDB commune ; la frontière de persistance est documentée dans l'architecture et l'activation du runtime reste hors de cette story.
   - Décidé par : architect
+- **d2** · 2026-11-01 · Verdict global : excellent — les six critères et le contrat des espaces sont cohérents avec adr-018 et adr-025 ; tranche de fondation indépendante, unicité et comparaison de révision atomiques, panne distincte d'une absence, absence de client MongoDB dans le profil actuel, préservation des champs non possédés et vérification par MongoDB réelle. Aucun constat bloquant ; le contrat de chiffrement est exclu de cette revue.
+  - Raison : Revue indépendante de la préparation, du code existant et des six gates de readiness ; décision de construction confirmée par l'orchestrateur après cette revue. Aucune revue du futur code n'est revendiquée.
+  - Décidé par : reviewer
+- **d3** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
