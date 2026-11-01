@@ -5,7 +5,7 @@ title: "Une fusion distante se voit dans la progression en moins de soixante sec
 status: draft
 template_version: 4
 requirements: [req-047]
-depends_on: [sty-039, sty-042, sty-092]
+depends_on: [sty-039, sty-042, sty-092, sty-094]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -46,9 +46,10 @@ Un membre déjà sur l'espace voit les artefacts fusionnés depuis un autre post
 - `agf-studio-back:ci/unit` — les tests du runner n'ont pas Docker ; la preuve distante se lance séparément sur la pile contrôlée
 - `agf-studio-front:ci/unit` — les réponses simulées de cette suite ne constituent pas la preuve distante
 
-## Questions ouvertes
+## Décisions
 
-- **q1** · 2026-11-01 · open · Quel ticket partagé de la fondation ftr-015 livre le clone de lecture distant relu sous verrou avec le jeton du vault ? Ajouter son ID dans depends_on avant ready ; ne pas déclarer la preuve de 60 s disponible avant cette fondation et sa pile de test réelle.
-  - Posée par : exécution headless
-  - Responsable : architecte du runtime
-  - Bloquante : oui
+- **d1** · 2026-11-01 · Le prérequis de relecture distante est désormais sty-094, enabler partagé approuvé par l’orchestrateur pour ftr-015 et ftr-027 ; son ID est ajouté à depends_on. Il reste draft et ne constitue pas une preuve de fraîcheur. [déclaré]
+  - Raison : Le ticket possède le vrai clone distant, son avance rapide sous verrou propre et ses preuves de panne ; sty-093 garde la mesure complète navigateur de 60 secondes.
+  - Décidé par : exécution headless
+
+## Questions ouvertes

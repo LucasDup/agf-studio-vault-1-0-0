@@ -46,9 +46,9 @@ Un utilisateur retrouve le travail approuvé de sa conversation après un redém
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `git-auxiliary` | `git-auxiliary.yaml` | compatible | sty-090 |
+| `git-auxiliary` | `git-auxiliary.yaml` | compatible | — |
 
-Le contrat est interne au runtime ; aucune route publique existante ne change dans les enablers. La persistance et le cycle de vie sont décrits dans `product-knowledge/architecture/documents/runtime-isole-durable.md` ; les payloads métier et l'évolution éventuelle de l'API publique restent à compléter avant les stories concernées.
+Le contrat interne 1.1 proposé spécifie les payloads et résultats métier ; sty-090 a livré seulement l'enveloppe 1.0 et n'est pas revendiqué comme application de cette évolution. La nouvelle story d'interface sera attribuée après validation de la feature. La persistance, les séquences, le contrôle Docker en deux phases et la proposition complète de découpage sont décrits dans `product-knowledge/architecture/documents/runtime-isole-durable.md`. L'adaptation des API publiques existantes reste à vérifier à la revue, sans nouvelle route auxiliaire exposée au navigateur.
 
 ## Terminé quand
 
@@ -61,7 +61,7 @@ Le contrat est interne au runtime ; aucune route publique existante ne change da
 ## Hypothèses
 
 - La fondation du runtime précède l'activation complète de ftr-007 et ftr-008 ; leur préparation peut avancer indépendamment [hypothèse].
-- Les enablers partagés sty-090 et sty-091 peuvent se construire avant le découpage complet ; ils ne prouvent pas l'activation ni la livraison du runtime [hypothèse].
+- Les enablers partagés sty-089, sty-090 et sty-091 sont livrés ; sty-094 prépare la relecture distante commune avec ftr-027. Aucun ne prouve seul l'activation ni la livraison du runtime [observé].
 
 ## Questions ouvertes
 

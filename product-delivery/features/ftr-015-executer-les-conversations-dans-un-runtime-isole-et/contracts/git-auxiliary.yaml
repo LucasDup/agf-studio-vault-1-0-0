@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Ordres signés de l'auxiliaire git
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Contrat interne neuf, fondé sur adr-024 et adr-025 ; jamais exposé au navigateur.
     La forme filaire est une hypothèse de conception à confirmer par la revue.
@@ -101,11 +101,10 @@ components:
         payload:
           type: object
           description: |
-            Schéma propre à l'opération dans la réalisation de celle-ci, aucun
-            champ implicite accepté. fence exige {}. La tranche protocole
-            transporte ces octets sans exécuter git ; elle refuse toute opération
-            sans handler explicitement enregistré. Les autres opérations restent
-            à définir avant leurs stories, pas à deviner par le protocole.
+            Le handler valide le schéma fermé associé à operation dans
+            x-operation-contracts AVANT de réserver une intention ou toucher git.
+            fence exige {}. La tranche protocole ne réalise pas ces handlers et
+            refuse toute opération sans handler explicitement enregistré.
     Reply:
       type: object
       additionalProperties: false
@@ -125,7 +124,425 @@ components:
           enum: [generation-mismatch, replayed-command, recovery-fence-required, request-conflict, unsupported-operation, invalid-payload, operation-unavailable, review-outdated, remote-advanced, consistency-failed, method-version-mismatch]
         data:
           type: object
-          description: Résultat de l'opération ; jamais de secret, aucune propriété implicite.
+          description: Résultat fermé de x-operation-contracts pour completed ; Failure pour les refus métier ; Empty reste le refus technique du protocole existant. Aucun secret.
+    Empty:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+    Sha:
+      type: string
+      pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'
+    Digest:
+      type: string
+      pattern: '^[a-f0-9]{64}$'
+    Branch:
+      type: string
+      minLength: 1
+      maxLength: 180
+      pattern: '^agf-studio/conv-[A-Za-z0-9_-]+-[a-z0-9-]*$'
+    Identity:
+      type: object
+      additionalProperties: false
+      required: [name, email]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 200}
+        email: {type: string, minLength: 1, maxLength: 254}
+      description: Auteur et committer identiques ; valeurs validées sans NUL, CR ou LF, jamais obtenues de git sur le poste dans l'auxiliaire.
+    CodeRepository:
+      type: object
+      additionalProperties: false
+      required: [name, remote, branch]
+      properties:
+        name: {type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$'}
+        remote: {type: string, format: uri, maxLength: 2048}
+        branch: {type: string, minLength: 1, maxLength: 180}
+      description: Remote HTTPS sans credential et hôte autorisé ; branche validée comme ref git, jamais interprétée par un shell.
+    OpenPayload:
+      type: object
+      additionalProperties: false
+      required: [space, branch, vaultRemote, mainBranch, methodVersion, identity, codeRepositories]
+      properties:
+        space: {type: string, pattern: '^[a-z0-9-]{1,32}$'}
+        branch: {$ref: '#/components/schemas/Branch'}
+        vaultRemote: {type: string, format: uri, maxLength: 2048}
+        mainBranch: {type: string, enum: [main]}
+        methodVersion: {type: string, minLength: 1, maxLength: 64}
+        identity: {$ref: '#/components/schemas/Identity'}
+        codeRepositories:
+          type: array
+          maxItems: 100
+          items: {$ref: '#/components/schemas/CodeRepository'}
+      description: Les tokens viennent exclusivement du canal initial de secrets ; aucun champ de ce payload n'en tient lieu. Les noms de code sont uniques.
+    ResumePayload:
+      type: object
+      additionalProperties: false
+      required: [configuration, expectedLastProvenSha]
+      properties:
+        configuration: {$ref: '#/components/schemas/OpenPayload'}
+        expectedLastProvenSha: {$ref: '#/components/schemas/Sha'}
+    WorkspaceResult:
+      type: object
+      additionalProperties: false
+      required: [branch, head, mainHead, methodVersion, worktree, restoredWip, linkedCode]
+      properties:
+        branch: {$ref: '#/components/schemas/Branch'}
+        head: {$ref: '#/components/schemas/Sha'}
+        mainHead: {$ref: '#/components/schemas/Sha'}
+        methodVersion: {type: string, minLength: 1, maxLength: 64}
+        worktree: {type: string, enum: [clean, unapproved]}
+        restoredWip: {type: string, enum: [absent, restored, parent-mismatch]}
+        linkedCode:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required: [name, head]
+            properties:
+              name: {type: string, minLength: 1, maxLength: 64}
+              head: {$ref: '#/components/schemas/Sha'}
+    StatusPayload:
+      type: object
+      additionalProperties: false
+      required: [targetRequestId]
+      properties:
+        targetRequestId: {type: string, format: uuid}
+    StatusResult:
+      type: object
+      additionalProperties: false
+      required: [targetRequestId, state, fingerprint, operation, remoteProof]
+      properties:
+        targetRequestId: {type: string, format: uuid}
+        state: {type: string, enum: [absent, prepared, completed, rejected, unknown]}
+        fingerprint: {type: string, nullable: true, pattern: '^[a-f0-9]{64}$'}
+        operation: {type: string, nullable: true}
+        remoteProof: {$ref: '#/components/schemas/RemoteProof'}
+        result:
+          type: object
+          description: Présent seulement pour completed ; exactement le schéma de résultat de operation dans x-operation-contracts, sans champs supplémentaires.
+      description: absent ne prouve pas absence d'un push ; les règles de reprise exigent toujours la lecture du remote quand l'envoi a pu commencer.
+    RemoteProof:
+      type: object
+      additionalProperties: false
+      required: [state]
+      properties:
+        state: {type: string, enum: [not-read, missing, equal, advanced-containing, different, unavailable]}
+        head: {$ref: '#/components/schemas/Sha'}
+      description: head obligatoire pour equal/advanced-containing/different et interdit sinon ; advanced-containing exige une preuve d'ascendance, pas seulement un SHA différent.
+    ReadPayload:
+      type: object
+      additionalProperties: false
+      required: [path, expectedHead]
+      properties:
+        path: {type: string, minLength: 1, maxLength: 1024}
+        expectedHead: {$ref: '#/components/schemas/Sha'}
+      description: Chemin relatif POSIX borné, sans NUL, antislash, composant vide, . ou .., ni .git ; aucun lien symbolique traversé. Lit l'objet suivi au HEAD exact, jamais un fichier arbitraire de l'hôte ni /git.
+    ReadResult:
+      type: object
+      additionalProperties: false
+      required: [path, head, content, encoding]
+      properties:
+        path: {type: string, minLength: 1, maxLength: 1024}
+        head: {$ref: '#/components/schemas/Sha'}
+        content: {type: string}
+        encoding: {type: string, enum: [utf-8]}
+      description: Le plafond de réponse est vérifié avant lecture complète ; binaire, fichier absent ou hors borne donnent un refus typé, jamais un succès tronqué.
+    ReviewPayload:
+      type: object
+      additionalProperties: false
+      required: [expectedHead, kind]
+      properties:
+        expectedHead: {$ref: '#/components/schemas/Sha'}
+        kind: {type: string, enum: [changes, resolution, integration]}
+      description: changes/resolution exigent le CLI arrêté d'écrire ; integration compare la tête rebasée à main incorporé, sans indexer d'autres modifications.
+    ReviewResult:
+      type: object
+      additionalProperties: false
+      required: [reviewId, kind, head, mainHead, tree, worktreeDigest, manifestDigest, diff, files]
+      properties:
+        reviewId: {type: string, format: uuid}
+        kind: {type: string, enum: [changes, resolution, integration]}
+        head: {$ref: '#/components/schemas/Sha'}
+        mainHead: {$ref: '#/components/schemas/Sha'}
+        tree: {$ref: '#/components/schemas/Sha'}
+        worktreeDigest: {$ref: '#/components/schemas/Digest'}
+        manifestDigest: {$ref: '#/components/schemas/Digest'}
+        diff: {type: string}
+        files:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [path, change]
+            properties:
+              path: {type: string, minLength: 1, maxLength: 1024}
+              change: {type: string, enum: [added, modified, deleted, renamed]}
+              oldPath: {type: string, minLength: 1, maxLength: 1024}
+      description: L'ensemble complet du diff et du manifeste est nécessaire ; refus snapshot-too-large plutôt que troncature. Les secrets refusent la revue avant réponse.
+    ApprovePayload:
+      type: object
+      additionalProperties: false
+      required: [reviewId, expectedHead, expectedTree, expectedWorktreeDigest, identity, committedAt, message]
+      properties:
+        reviewId: {type: string, format: uuid}
+        expectedHead: {$ref: '#/components/schemas/Sha'}
+        expectedTree: {$ref: '#/components/schemas/Sha'}
+        expectedWorktreeDigest: {$ref: '#/components/schemas/Digest'}
+        identity: {$ref: '#/components/schemas/Identity'}
+        committedAt: {type: string, format: date-time}
+        message: {type: string, minLength: 1, maxLength: 4096}
+      description: L'identité, la date UTC à la seconde et le message viennent de l'intention durable immuable ; pas d'horloge recalculée lors d'un rejeu. Message sans NUL, secrets ni options git.
+    ApprovalResult:
+      type: object
+      additionalProperties: false
+      required: [reviewId, parent, tree, commit, state]
+      properties:
+        reviewId: {type: string, format: uuid}
+        parent: {$ref: '#/components/schemas/Sha'}
+        tree: {$ref: '#/components/schemas/Sha'}
+        commit: {$ref: '#/components/schemas/Sha'}
+        state: {type: string, enum: [pending-push]}
+      description: completed atteste le commit exact, jamais sa durabilité distante ; le backend lance immédiatement push et conserve pending-push jusqu'à preuve.
+    PushPayload:
+      type: object
+      additionalProperties: false
+      required: [head, expectedRemote]
+      properties:
+        head: {$ref: '#/components/schemas/Sha'}
+        expectedRemote: {type: string, nullable: true, pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'}
+      description: La seule cible est la branche persistée de conversation ; null exige une branche distante absente. Garde explicite par SHA, y compris après rebase ; pas de valeur déduite d'origin.
+    PushResult:
+      type: object
+      additionalProperties: false
+      required: [head, remoteProof]
+      properties:
+        head: {$ref: '#/components/schemas/Sha'}
+        remoteProof: {$ref: '#/components/schemas/RemoteProof'}
+      description: completed seulement avec remoteProof.state equal ; un échec de lecture après push rend unknown.
+    RebasePayload:
+      type: object
+      additionalProperties: false
+      required: [expectedHead, expectedLastProvenSha, expectedMain, identity, rewrittenAt]
+      properties:
+        expectedHead: {$ref: '#/components/schemas/Sha'}
+        expectedLastProvenSha: {$ref: '#/components/schemas/Sha'}
+        expectedMain: {$ref: '#/components/schemas/Sha'}
+        identity: {$ref: '#/components/schemas/Identity'}
+        rewrittenAt: {type: string, format: date-time}
+      description: fetch puis refuse remote-advanced si main ne vaut plus expectedMain ; le backend persiste une nouvelle tentative avant reprise. Copie propre, aucun pending-push ; état interrompu conservé en cas de conflit.
+    RebaseResult:
+      type: object
+      additionalProperties: false
+      required: [state, previousHead, head, mainHead, rewrites, conflicts]
+      properties:
+        state: {type: string, enum: [rebased, needs-resolution]}
+        previousHead: {$ref: '#/components/schemas/Sha'}
+        head: {$ref: '#/components/schemas/Sha'}
+        mainHead: {$ref: '#/components/schemas/Sha'}
+        rewrites:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [old, new]
+            properties:
+              old: {$ref: '#/components/schemas/Sha'}
+              new: {$ref: '#/components/schemas/Sha'}
+        conflicts:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [path, base, ours, theirs]
+            properties:
+              path: {type: string, minLength: 1, maxLength: 1024}
+              base: {type: string, nullable: true}
+              ours: {type: string, nullable: true}
+              theirs: {type: string, nullable: true}
+      description: Textes complets bornés, null pour absence ; dépassement ou secret refuse le rendu sans succès tronqué. Le backend pousse toute tête rebasée prouvée avant l'étape suivante.
+    ResolvePayload:
+      type: object
+      additionalProperties: false
+      required: [approval, expectedMain]
+      properties:
+        approval: {$ref: '#/components/schemas/ApprovePayload'}
+        expectedMain: {$ref: '#/components/schemas/Sha'}
+      description: Revue de kind resolution obligatoire ; revalider l'arbre relu avant git add/rebase continue, sans éditeur ni hook. Retour RebaseResult ; nouvelle résolution nécessaire à chaque arrêt.
+    CheckPreparePayload:
+      type: object
+      additionalProperties: false
+      required: [action, head, mainHead, methodVersion, excludedRules]
+      properties:
+        action: {type: string, enum: [prepare]}
+        head: {$ref: '#/components/schemas/Sha'}
+        mainHead: {$ref: '#/components/schemas/Sha'}
+        methodVersion: {type: string, minLength: 1, maxLength: 64}
+        excludedRules:
+          type: array
+          uniqueItems: true
+          maxItems: 100
+          items: {type: string, minLength: 1, maxLength: 128}
+      description: Extrait les deux arbres exacts sous un identifiant checkId dans check ; aucun contrôle n'est encore réussi. Liste issue du backend, jamais du navigateur ni du vault.
+    CheckPrepared:
+      type: object
+      additionalProperties: false
+      required: [state, checkId, head, mainHead, methodVersion, excludedRulesDigest]
+      properties:
+        state: {type: string, enum: [prepared]}
+        checkId: {type: string, format: uuid}
+        head: {$ref: '#/components/schemas/Sha'}
+        mainHead: {$ref: '#/components/schemas/Sha'}
+        methodVersion: {type: string, minLength: 1, maxLength: 64}
+        excludedRulesDigest: {$ref: '#/components/schemas/Digest'}
+    RawFinding:
+      type: object
+      additionalProperties: false
+      required: [rule, file, message, severity]
+      properties:
+        rule: {type: string}
+        file: {type: string}
+        message: {type: string}
+        severity: {type: string, enum: [error, warning, info]}
+    TreeCheckOutput:
+      type: object
+      additionalProperties: false
+      required: [sha, methodVersion, finished, findings]
+      properties:
+        sha: {$ref: '#/components/schemas/Sha'}
+        methodVersion: {type: string, minLength: 1, maxLength: 64}
+        finished: {type: boolean, enum: [true]}
+        findings:
+          type: array
+          items: {$ref: '#/components/schemas/RawFinding'}
+      description: Le backend ne produit ceci qu'après sortie normale et parsing borné complet du conteneur de contrôle possédé, sans timeout ni troncature ; le code non nul de check pour des constats n'est pas confondu avec une panne d'exécution.
+    CheckCompletePayload:
+      type: object
+      additionalProperties: false
+      required: [action, checkId, candidate, baseline]
+      properties:
+        action: {type: string, enum: [complete]}
+        checkId: {type: string, format: uuid}
+        candidate: {$ref: '#/components/schemas/TreeCheckOutput'}
+        baseline: {$ref: '#/components/schemas/TreeCheckOutput'}
+      description: Seul le backend signe ces résultats qu'il a collectés ; aucun résultat fourni par le CLI ou le navigateur. SHA/version/checkId doivent correspondre à prepare, sinon refus sans certificat.
+    CheckPayload:
+      oneOf:
+        - {$ref: '#/components/schemas/CheckPreparePayload'}
+        - {$ref: '#/components/schemas/CheckCompletePayload'}
+    Finding:
+      type: object
+      additionalProperties: false
+      required: [rule, file, message, severity, disposition]
+      properties:
+        rule: {type: string}
+        file: {type: string}
+        message: {type: string}
+        severity: {type: string, enum: [error, warning, info]}
+        disposition: {type: string, enum: [new-blocking, preexisting, excluded, nonblocking]}
+    CheckResult:
+      type: object
+      additionalProperties: false
+      required: [state, checkId, head, mainHead, methodVersion, excludedRulesDigest, blocked, findings]
+      properties:
+        state: {type: string, enum: [checked]}
+        checkId: {type: string, format: uuid}
+        head: {$ref: '#/components/schemas/Sha'}
+        mainHead: {$ref: '#/components/schemas/Sha'}
+        methodVersion: {type: string, minLength: 1, maxLength: 64}
+        excludedRulesDigest: {$ref: '#/components/schemas/Digest'}
+        blocked: {type: boolean}
+        findings:
+          type: array
+          items: {$ref: '#/components/schemas/Finding'}
+      description: Contrôles entiers réussis sur les deux arbres ; timeout, résultat invalide ou trop grand n'a jamais ce résultat. req-101 compare les erreurs par rule/file/message, sans ligne.
+    MergePayload:
+      type: object
+      additionalProperties: false
+      required: [head, expectedMain, expectedLastProvenSha, checkId, integrationReviewId]
+      properties:
+        head: {$ref: '#/components/schemas/Sha'}
+        expectedMain: {$ref: '#/components/schemas/Sha'}
+        expectedLastProvenSha: {$ref: '#/components/schemas/Sha'}
+        checkId: {type: string, format: uuid}
+        integrationReviewId: {type: string, format: uuid, nullable: true}
+      description: Contrôle non bloquant des mêmes arbres/version/exclusions et garde distante impératifs. Revue integration confirmée requise si main a avancé ; null seulement si aucune nouvelle confirmation n'était nécessaire. Avance rapide prouvée localement avant push avec garde SHA explicite.
+    MergeResult:
+      type: object
+      additionalProperties: false
+      required: [head, previousMain, remoteProof]
+      properties:
+        head: {$ref: '#/components/schemas/Sha'}
+        previousMain: {$ref: '#/components/schemas/Sha'}
+        remoteProof: {$ref: '#/components/schemas/RemoteProof'}
+      description: equal ou advanced-containing prouve la publication ; le service doit encore avancer le clone de lecture avant fusionnee. Une réponse réseau incertaine donne unknown.
+    AbortPayload:
+      type: object
+      additionalProperties: false
+      required: [expectedLastProvenSha]
+      properties:
+        expectedLastProvenSha: {$ref: '#/components/schemas/Sha'}
+      description: Seulement annuler un rebase interrompu ; ne détruit pas un travail approuvé ni une opération unknown et ne supprime aucune branche distante.
+    SaveWipPayload:
+      type: object
+      additionalProperties: false
+      required: [expectedHead, expectedWipRemote, identity, committedAt]
+      properties:
+        expectedHead: {$ref: '#/components/schemas/Sha'}
+        expectedWipRemote: {type: string, nullable: true, pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'}
+        identity: {$ref: '#/components/schemas/Identity'}
+        committedAt: {type: string, format: date-time}
+      description: La tête de conversation est d'abord poussée et prouvée ; parent exact expectedHead. Cible calculée agf-studio/wip/conv-{conversationId}, jamais main ; pas de faux commit si copie propre.
+    SaveWipResult:
+      type: object
+      additionalProperties: false
+      required: [state, parent, remoteProof]
+      properties:
+        state: {type: string, enum: [clean, saved]}
+        parent: {$ref: '#/components/schemas/Sha'}
+        commit: {$ref: '#/components/schemas/Sha'}
+        remoteProof: {$ref: '#/components/schemas/RemoteProof'}
+      description: commit obligatoire seulement pour saved ; saved exige preuve equal. Une sauvegarde refusée interdit destruction prétendument sans perte.
+    Failure:
+      type: object
+      additionalProperties: false
+      required: [reason, mutation, retry]
+      properties:
+        reason:
+          type: string
+          enum: [branch-exists, branch-missing, dirty-worktree, secret-detected, push-rejected, conflict-unresolved, snapshot-too-large, path-denied, state-unproven, invalid-state]
+        mutation: {type: string, enum: [none, local, remote-unknown]}
+        retry: {type: string, enum: [never, after-state-read, after-new-review, after-new-main, after-recovery]}
+      description: Aucun stderr ni exception brute. Un état incertain doit être réconcilié, pas répété automatiquement.
+x-operation-contracts:
+  description: |
+    Table normative : validation fermée et conditionnelle selon operation,
+    pas simplement validation de la forme libre payload de l'enveloppe.
+    Les handlers n'acceptent aucun champ absent de leur schéma. Les limites
+    d'octets/temps sont validées au démarrage. Le journal privé /git conserve
+    intention, empreinte et résultat sans secret avant/après tout effet.
+    L'identité d'une commande métier est (conversationId,requestId) : même
+    opération et contenu => même résultat ; autre opération/contenu =>409
+    request-conflict. Les phases d'une fusion publique utilisent des UUID
+    enfants distincts persistés dans l'agrégat, jamais le même UUID avec un
+    payload modifié. Une réponse perdue est résolue par status et le remote.
+  open: {request: '#/components/schemas/OpenPayload', result: '#/components/schemas/WorkspaceResult'}
+  resume: {request: '#/components/schemas/ResumePayload', result: '#/components/schemas/WorkspaceResult'}
+  status: {request: '#/components/schemas/StatusPayload', result: '#/components/schemas/StatusResult'}
+  read: {request: '#/components/schemas/ReadPayload', result: '#/components/schemas/ReadResult'}
+  review: {request: '#/components/schemas/ReviewPayload', result: '#/components/schemas/ReviewResult'}
+  approve: {request: '#/components/schemas/ApprovePayload', result: '#/components/schemas/ApprovalResult'}
+  push: {request: '#/components/schemas/PushPayload', result: '#/components/schemas/PushResult'}
+  rebase: {request: '#/components/schemas/RebasePayload', result: '#/components/schemas/RebaseResult'}
+  resolve: {request: '#/components/schemas/ResolvePayload', result: '#/components/schemas/RebaseResult'}
+  check:
+    request: '#/components/schemas/CheckPayload'
+    resultByAction:
+      prepare: '#/components/schemas/CheckPrepared'
+      complete: '#/components/schemas/CheckResult'
+  merge: {request: '#/components/schemas/MergePayload', result: '#/components/schemas/MergeResult'}
+  abort: {request: '#/components/schemas/AbortPayload', result: '#/components/schemas/WorkspaceResult'}
+  save-wip: {request: '#/components/schemas/SaveWipPayload', result: '#/components/schemas/SaveWipResult'}
+  fence: {request: '#/components/schemas/Empty', result: '#/components/schemas/Empty'}
 x-fencing:
   description: |
     conversationId est lié au pod à son lancement et ne change jamais.

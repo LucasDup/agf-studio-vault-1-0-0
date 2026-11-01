@@ -83,7 +83,7 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 
 | Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
 |---|---|---|---|---|---|---|---|
-| `git-auxiliary` | fournie | protocole interne | back end et image auxiliaire | à écrire par ftr-015 ; proposition dans `contracts/git-auxiliary.yaml` de ftr-015 | 1.0.0 proposée | HMAC par secret de pod, génération et numéro monotone (`adr-024`) | vecteurs signés, anti-rejeu, clôture concurrente ; sty-090 |
+| `git-auxiliary` | fournie | protocole interne | back end et image auxiliaire | enveloppe dans `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/protocol/` ; évolution dans `contracts/git-auxiliary.yaml` de ftr-015 | enveloppe 1.0 livrée ; payloads 1.1 proposés | HMAC par secret de pod, génération et numéro monotone (`adr-024`) | vecteurs signés, anti-rejeu, clôture concurrente livrés par sty-090 ; handlers métier à construire |
 | `vaults` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `vault-overview` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `artifact-list` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
