@@ -21,6 +21,7 @@ Qu'un jeton ou un mot de passe déclaré dans l'adresse d'un remote du vault att
 ## Règle
 
 - Tout remote rendu par le back end (route `repositories`, messages d'erreur, événements, journaux, traces) passe par un seul retrait de credential : pour une adresse http ou https, tout ce qui précède l'hôte (identifiant et mot de passe, identifiant seul, jeton seul), les paramètres d'adresse et le fragment sont retirés ; pour une autre adresse à schéma (`ssh://git@hôte/…`), seul le mot de passe est retiré ; une adresse qui ne se lit pas comme une adresse à schéma (`git@example.org:produit/api.git`, chemin local) est rendue telle que le vault la déclare.
+- En cas de doute, l'adresse n'est jamais rendue telle quelle : une adresse http ou https dont l'autorité ne contient pas de `@` alors que le reste de l'adresse en contient un (un credential dont un caractère réservé `/`, `?` ou `#` n'est pas encodé, donc non séparable de l'hôte) est rendue « adresse masquée ».
 - La sortie brute de `resolve.py --config` n'est écrite dans aucun journal, brute ou après retrait ; elle n'est rendue que par la route `repositories`, après retrait.
 - Un relecteur refuse toute story ou tout code qui rend un remote sans passer par ce retrait, ou qui journalise la sortie de la configuration. Un test par forme d'adresse ci-dessus fige le retrait.
 
