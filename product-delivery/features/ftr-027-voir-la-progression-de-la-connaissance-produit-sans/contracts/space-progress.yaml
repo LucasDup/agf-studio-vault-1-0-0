@@ -74,6 +74,79 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
       description: Créer une évolution dans un worktree dédié du vault lié, sur la branche demandée, initialement feat/test. Le backend décide le chemin ; un conflit de branche/dossier ou une exclusivité non prouvée refuse sans écraser. Le contexte initial et les règles mémoire/runtimeId restent inchangés.
+  /api/v1/conversations/{id}/context:
+    put:
+      operationId: setConversationContext
+      description: CAS hors activité sur le couple artifact / knowledgeType ; même couple = aucune nouvelle version ; changement accepté incrémente exactement de 1. artifact et knowledgeType sont exclusifs ; artifact null sans type signifie espace entier. Le type accepté est rendu dans le contexte et le sujet de la conversation. Valider la clé dans la source de conversation ; aucun message envoyé par ce changement.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Résultat disponible.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ConversationContext'
+        "400":
+          description: invalid-context ou invalid-knowledge-type (type inconnu ou combiné à un artefact) ; aucun changement.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "404":
+          description: conversation-not-found ou artifact-not-found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "409":
+          description: context-outdated, agent-busy, finalization-pending ou état de conversation incompatible ; aucun changement.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "503":
+          description: source-unavailable ; aucun résultat vide substitué
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Secondes avant un nouvel essai.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - artifact
+                - expectedVersion
+              properties:
+                artifact:
+                  type:
+                    - string
+                    - "null"
+                knowledgeType:
+                  $ref: "#/components/schemas/KnowledgeType"
+                  description: Type choisi explicitement, exclusif avec artifact non nul ; absent = effacer le type précédent.
+                expectedVersion:
+                  type: integer
+                  format: int64
+                  minimum: 0
   /api/v1/local-space-bindings:
     get:
       operationId: listLocalSpaceBindings
@@ -195,6 +268,24 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
 components:
   schemas:
+    ConversationContext:
+      type: object
+      required:
+        - artifact
+        - version
+      properties:
+        artifact:
+          type:
+            - string
+            - "null"
+          description: Clé canonique validée selon adr-015 ; null sans knowledgeType = Espace entier.
+        knowledgeType:
+          $ref: "#/components/schemas/KnowledgeType"
+          description: Type accepté lorsque le contexte porte sur un type ; absent pour un artefact ou l’espace entier.
+        version:
+          type: integer
+          format: int64
+          minimum: 0
     KnowledgeType:
       type: string
       enum: [prd, kpi, product-glossary, capability, requirement, journey, design, experience, architecture, opportunity]
@@ -218,7 +309,7 @@ components:
           $ref: "#/components/schemas/KnowledgeType"
         subject:
           type: string
-          description: 'Pour knowledgeType, « Documentation : type », conservé dans la conversation jusqu’au changement explicite de contexte ; ce changement efface knowledgeType et ce sujet et incrémente la version, même vers l’espace entier.'
+          description: 'Pour knowledgeType, « Documentation : type », conservé dans la conversation jusqu’au changement explicite de contexte ; un changement vers un artefact ou l’espace entier efface le type et ce sujet ; un retour explicite au type les restaure. Tout changement du couple incrémente la version.'
         state:
           type: string
           enum:

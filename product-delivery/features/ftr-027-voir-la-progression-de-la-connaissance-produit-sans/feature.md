@@ -107,5 +107,8 @@ _1 décision remplacée, voir l'historique._
 - **d17** · 2026-11-01 · [déclaré] Le coordinateur accepte la correction issue de la revue indépendante : un changement explicite de sujet ou de contexte efface knowledgeType et son sujet dérivé, y compris vers l'espace entier depuis un contexte limité au type ; la version avance, les lectures et le front reflètent ce changement, et les prochains messages à l'agent ne portent plus l'ancien type. Les KPI restent un type compté et ne sont jamais limités à un seul artefact.
   - Raison : La revue d'intégration a identifié une restriction singleton contraire à req-047 et un ancien sujet conservé après le changement explicite ; corrections backend/frontend autorisées, sans réduction des critères.
   - Décidé par : exécution headless
+- **d18** · 2026-11-01 · [déclaré] L’orchestrateur autorise une correction compatible : knowledgeType optionnel dans setConversationContext, exclusif avec artifact, même CAS et aucun envoi automatique ; retour explicite aux types mémorisés et restauration exacte de leurs brouillons. La réponse porte le type accepté. Les refus conservent contexte et brouillon. La vérification finale reste indépendante.
+  - Raison : [observé] La revue indépendante constate le défaut de retour au contexte de type, contraire à req-080#ac3.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
