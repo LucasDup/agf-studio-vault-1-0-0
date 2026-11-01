@@ -163,3 +163,8 @@ _5 décisions remplacées, voir l'historique._
   - Posée par : PM (agf-feature, séance du product owner d'agf-studio)
   - Responsable : devops
   - Bloquante : non
+- **q16** · 2026-11-01 · open · Quelles autres informations clés d'un repository lié l'étape « repositories liés » doit-elle montrer, au-delà de la branche déclarée, de la branche principale du remote et du dernier commit de la branche déclarée (req-066, « etc. » du product owner) ? Par exemple : nombre de branches, date du dernier commit de la branche principale, présence d'une merge request ouverte, langage principal. Chaque information ajoutée peut demander un appel de plus à GitLab.
+  - Posée par : Analyst
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20

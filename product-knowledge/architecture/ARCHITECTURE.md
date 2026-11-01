@@ -324,6 +324,11 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q46** · 2026-11-01 · open · Comment le back end lit-il les informations clés d'un repository lié (branche principale du remote, dernier commit de la branche déclarée : identifiant, date, message, auteur) sans clone, avec le jeton du code en lecture seule (req-066) ? Une commande `git ls-remote` donne les branches et leur révision mais ni date, ni message, ni auteur ; l'API GitLab les donne et devient une interface consommée de plus (ARCHITECTURE.md, Interfaces), avec son spec épinglé, son délai et sa limite de débit. À trancher avant la story qui lie un repository ; le contrat space-code-repositories dépend de la réponse.
+  - Posée par : Analyst
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
 
 ## Décisions
 
