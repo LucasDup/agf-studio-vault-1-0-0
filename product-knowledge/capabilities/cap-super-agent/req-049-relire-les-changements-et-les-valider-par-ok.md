@@ -2,7 +2,7 @@
 id: req-049
 type: requirement
 title: Relire les changements et les valider par OK
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -67,3 +67,6 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
 - **d2** · 2026-11-01 · ac2 amendé : les changements « entrent » dans la branche principale et chaque commit qui y entre porte l'identité « dev-a » comme auteur et comme committer, sans dire qu'il s'agit d'un commit de fusion (adr-084 interdit un commit de fusion sur la branche principale de la plateforme ; en local la fusion est --no-ff, l'identité du commit de fusion est l'identité configurée). L'adr citée devient adr-084 et adr-087 (adr-048 est remplacée deux fois). Approuvé par le product owner le 2026-11-01 [déclaré].
   - Raison : Le texte nommait un « commit de fusion » que la règle plateforme interdit, et citait une adr remplacée.
   - Décidé par : analyst
+- **d3** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (mandat du product owner)
+  - Décidé par : analyst (mandat du product owner)

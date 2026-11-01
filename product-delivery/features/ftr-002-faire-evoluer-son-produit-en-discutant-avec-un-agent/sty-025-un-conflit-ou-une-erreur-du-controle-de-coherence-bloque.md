@@ -2,7 +2,7 @@
 id: sty-025
 type: story
 title: "Un conflit ou une erreur du contrôle de cohérence bloque la fusion et la conversation dit pourquoi"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-050]
 depends_on: [sty-024]
@@ -88,3 +88,6 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
 - **d12** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 : LocalEvolutionGitTest#conflictAbortsOnlyOwnedMergeAndCallsPointOnce (la tentative de fusion possédée est abandonnée, les commits sont gardés, rien n'est fusionné ni poussé) ; LocalEvolutionWorkflowTest#a_real_conflict_returns_phase_code_and_paths_without_asking_the_agent_and_frees_the_conversation (HTTP : code conflict, phase merging, chemins en conflit, aucun secret, l'agent n'a reçu ni open ni send) ; front end-of-workflow.spec.ts (« Conflit pendant la fusion », chemins, aucun détail brut). c2 : le même test HTTP libère la conversation ; un identifiant en double trouvé par le vrai contrôle d'agf-method après la fusion arrête la fin, annule la fusion locale, libère la conversation puis publie une fois corrigé (LocalEvolutionWorkflowTest#a_duplicate_id_found_by_the_real_check_after_the_merge_stops_the_end_frees_the_chat_and_publishes_once_corrected, relu en revue 57, mutations détectées) ; front : blocked puis nouvelle approbation puis publication (spec G8). Back main 77f00c8 (718 tests), front main bd584ba (443 specs). Exceptions acceptées [déclaré] : req-050#ac4 (le super agent résout le conflit, l'utilisateur approuve le contenu résolu) est la règle plateforme (adr-084, adr-086) et part dans ftr-014 ; sur le poste la fusion s'arrête sans solliciter l'agent ; les phrases du bandeau (« Conflit pendant la fusion… », « Arrêt à l'étape… ») sont des hypothèses d'EXPERIENCE.md à confirmer ; la fin de workflow reste bloquée sur ce poste par la version de la méthode figée à 0.11.0 (rapport 59).
   - Raison : Enregistre les preuves et les exceptions demandées pour confirmer le passage à done.
   - Décidé par : analyst
+- **d13** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après audit 54, revue 57 et exceptions sty-025#d12)
+  - Décidé par : analyst (mandat du product owner, après audit 54, revue 57 et exceptions sty-025#d12)

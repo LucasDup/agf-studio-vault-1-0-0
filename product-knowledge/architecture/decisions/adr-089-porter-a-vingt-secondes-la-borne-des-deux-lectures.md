@@ -2,7 +2,7 @@
 id: adr-089
 type: adr
 title: "Porter à vingt secondes la borne des deux lectures locales de reprise, en attendant un appel unique de la méthode"
-status: proposed
+status: accepted
 template_version: 1
 kind: exception
 supersedes: null
@@ -24,7 +24,7 @@ L'échéance monotone absolue d'une opération de reprise, que fixent adr-075 (�
 
 ## Pourquoi
 
-[mesuré] Rapport 59 : avec agf-method 0.12.0, la lecture d'accueil du vault du product owner (186 artefacts à questions) lance environ 190 appels et dure 9,8 s, contre 5,5 s en 0.11.0, pour une borne de 10 s ; le coût est le démarrage de chaque appel (0,17 s contre 0,09 s), pas l'analyse. [mesuré] Rapport 61 : aucune commande de la méthode ne rend les questions de plusieurs artefacts en un appel, et `links overview` ne rend que les questions bloquantes, sans date. [déclaré] Le product owner choisit de relever la borne à vingt secondes (2026-11-01), mesure transitoire. Écartés : se limiter à la commande 0.11.0 (marche, mais fige le poste sur une ancienne méthode), un cache (contredit « pas de cache entre agrégations » d'adr-075) et relever le plafond de processus (touche toutes les routes). La solution de fond est un appel unique de la méthode (`entries list --all`, rapport 61) : la borne revient alors à dix secondes et cette exception est remplacée.
+[mesuré] Rapport 59 : avec agf-method 0.12.0, la lecture d'accueil du vault du product owner (186 artefacts à questions) lance environ 190 appels et dure de 9,8 s à 11,3 s (rapports 59 et 62), contre 5,6 s à 5,7 s en 0.11.0, pour une borne de 10 s ; le coût est le démarrage de chaque appel (0,17 s contre 0,09 s), pas l'analyse. [mesuré] Rapport 61 : aucune commande de la méthode ne rend les questions de plusieurs artefacts en un appel, et `links overview` ne rend que les questions bloquantes, sans date. [déclaré] Le product owner choisit de relever la borne à vingt secondes (2026-11-01), mesure transitoire. Écartés : se limiter à la commande 0.11.0 (marche, mais fige le poste sur une ancienne méthode), un cache (contredit « pas de cache entre agrégations » d'adr-075) et relever le plafond de processus (touche toutes les routes). La solution de fond est un appel unique de la méthode (`entries list --all`, rapport 61) : la borne revient alors à dix secondes et cette exception est remplacée.
 
 ## Depuis
 
