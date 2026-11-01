@@ -5,7 +5,7 @@ title: "La progression de l'espace présente les dix types et leurs comptes"
 status: draft
 template_version: 4
 requirements: [req-047]
-depends_on: []
+depends_on: [sty-092]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -40,7 +40,7 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
 - jrn-012#d1 — seuls les types de la connaissance produit comptent
 - jrn-014 — compléter la documentation de notre produit
 - adr-015 — le vault se lit par les scripts d'agf-method
-- `ftr-004:space-progress.yaml` — changement partiel partagé, appliqué par ftr-027 après la story d'interface à créer au redécoupage
+- ftr-027 — interface space-progress (`space-progress.yaml`), opération getSpaceProgress
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — lecture existante à étendre sans changer vault-overview
 - `sc-015`, `sc-015#st2`, `sc-015#st3`
 

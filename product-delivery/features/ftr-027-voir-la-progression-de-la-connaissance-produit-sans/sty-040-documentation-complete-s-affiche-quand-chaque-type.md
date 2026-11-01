@@ -5,7 +5,7 @@ title: "« Documentation complète » s'affiche seulement quand toutes les ligne
 status: draft
 template_version: 4
 requirements: [req-047]
-depends_on: [sty-039]
+depends_on: [sty-039, sty-092]
 role: builder
 repositories: [agf-studio-front]
 ---
@@ -30,7 +30,7 @@ Un membre de l'espace voit la mention « Documentation complète » dès que les
 
 - `sc-015`, `sc-015#st1`
 - jrn-014 — compléter la documentation de notre produit
-- `ftr-004:space-progress.yaml` — réponse commune dont complete porte le résultat calculé
+- ftr-027 — interface space-progress (`space-progress.yaml`), opération getSpaceProgress ; complete porte le résultat calculé
 
 ## Décisions
 

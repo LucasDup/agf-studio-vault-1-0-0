@@ -2,7 +2,7 @@
 id: ftr-027
 type: feature
 title: Voir la progression de la connaissance produit sans bloquer le travail
-status: draft
+status: validated
 template_version: 7
 slice: progression-documentation
 kpis: []
@@ -44,7 +44,7 @@ Les membres lisent l'état réel de la documentation de leur espace, puis ouvren
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `space-progress` | `ftr-004:space-progress.yaml` | compatible |  |
+| `space-progress` | `space-progress.yaml` | compatible | sty-092 |
 
 ## Terminé quand
 
@@ -57,4 +57,25 @@ Les membres lisent l'état réel de la documentation de leur espace, puis ouvren
 
 - **d1** · 2026-11-01 · Le coordinateur approuve [déclaré] la séparation de la progression dans ftr-027 : req-047 et les stories existantes sty-039 à sty-042 changent de feature, sans abandon d'aucun critère ; le guide, les clones et les documents restent dans ftr-004. Les calculs et l'interface peuvent être construits en parallèle des fondations, mais req-047#ac7 exige une preuve réelle de relecture distante dans les 60 s avant la livraison complète.
   - Raison : Décision explicite du coordinateur pendant la préparation autonome ; la reprise de ftr-004 et la décision sur les pièces jointes ne doivent pas immobiliser la préparation indépendante de la progression.
+  - Décidé par : exécution headless
+- **d2** · 2026-11-01 · Verdict global : excellent — structure, valeur, périmètre et architecture solides. Revue indépendante adversarial et edge-case-hunter exécutée sur ftr-027 et req-047 : absences et exclusions, lecture impossible, répétitions/304, accès refusé ou révoqué, révision concurrente et fusion distante tracés. Le contrat propre à ftr-027 corrige le garde-fou de lancement et la validation conditionnelle avant découpage. La preuve de 60 s reste une mesure de bout en bout après livraison du clone relu, pas une simulation de réponses.
+  - Raison : Décision de validation du coordinateur [déclaré] après revue et corrections autorisées. Checklist feature et requirement passent, aucun constat critique ou élevé, check ciblé sans erreur ni avertissement. Revue d'architecture : frontières agf-method/ports, lecture sans mutation, autorisation existante et dépendance ADR-023/025 conservées.
+  - Décidé par : reviewer
+- **d3** · 2026-11-01 · The feature checklist passes.
+  - Raison : Revue indépendante consignée dans ftr-027#d2 et req-047#d3 ; acceptation de validation explicite du coordinateur, sans prétention d'approbation humaine.
+  - Décidé par : reviewer
+- **d4** · 2026-11-01 · Every requirement that names this feature in its `features` passes the requirement checklist.
+  - Raison : Revue indépendante consignée dans ftr-027#d2 et req-047#d3 ; acceptation de validation explicite du coordinateur, sans prétention d'approbation humaine.
+  - Décidé par : reviewer
+- **d5** · 2026-11-01 · The `edge-case-hunter` lens of `agf-review` has run on the feature and its requirements and its verdict is recorded in the decisions.
+  - Raison : Revue indépendante consignée dans ftr-027#d2 et req-047#d3 ; acceptation de validation explicite du coordinateur, sans prétention d'approbation humaine.
+  - Décidé par : reviewer
+- **d6** · 2026-11-01 · The architect has also reviewed the feature, because it touches the architecture (it changes an interface, or it or a requirement naming it cites an adr).
+  - Raison : Revue indépendante consignée dans ftr-027#d2 et req-047#d3 ; acceptation de validation explicite du coordinateur, sans prétention d'approbation humaine.
+  - Décidé par : reviewer
+- **d7** · 2026-11-01 · Passage au statut validated confirmé : La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. ; L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change une interface, ou elle ou un requirement qui la nomme cite un adr).
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d8** · 2026-11-01 · Le découpage conserve toutes les obligations : sty-092 applique le contrat, sty-039 est le traceur front/API/lecture de la méthode, sty-040 affiche la complétude, sty-041 garde les commandes ouvertes et sty-042 partage l'état relu entre accueil et navigation ; sty-093 porte seule la preuve réelle de fraîcheur distante de req-047#ac7. Le back end et le front de sty-039 peuvent se construire en parallèle sur le contrat validé, puis s'intégrer avant clôture. La fondation visuelle existe déjà et n'est pas recréée.
+  - Raison : Préparation explicitement autorisée par le coordinateur après validation de ftr-027 [déclaré] ; séparer le test de fusion distante évite qu'une simulation de réponse ou une simple minuterie soit prise pour une livraison du besoin. L'ID du préalable runtime manque encore pour sty-093, qui reste draft avec sa question bloquante. Une nouvelle lecture indépendante du découpage et l'acceptation produit restent requises.
   - Décidé par : exécution headless

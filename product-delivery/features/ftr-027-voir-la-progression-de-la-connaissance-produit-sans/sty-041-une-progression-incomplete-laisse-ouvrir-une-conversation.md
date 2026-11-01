@@ -5,7 +5,7 @@ title: "Une progression incomplète laisse ouvrir une conversation et créer une
 status: draft
 template_version: 4
 requirements: [req-047]
-depends_on: [sty-039]
+depends_on: [sty-039, sty-092]
 role: builder
 repositories: [agf-studio-front]
 ---
@@ -44,7 +44,7 @@ Un utilisateur de l'espace peut ouvrir une conversation et créer une feature m�
 - `sc-015`, `sc-015#st4`
 - jrn-014 — compléter la documentation de notre produit
 - `req-047#ac4` — critère désormais présent, contrairement à la question historique ftr-004#q1
-- `ftr-004:space-progress.yaml` — état affiché sans conditionner les commandes existantes
+- ftr-027 — interface space-progress (`space-progress.yaml`), opération getSpaceProgress ; état affiché sans conditionner les commandes existantes
 
 ## Décisions
 

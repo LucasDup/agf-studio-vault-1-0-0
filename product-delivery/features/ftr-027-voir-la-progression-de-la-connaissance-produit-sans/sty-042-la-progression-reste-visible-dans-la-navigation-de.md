@@ -5,7 +5,7 @@ title: "La progression reste visible dans la navigation de tous les écrans de l
 status: draft
 template_version: 4
 requirements: [req-047]
-depends_on: [sty-039]
+depends_on: [sty-039, sty-092]
 role: builder
 repositories: [agf-studio-front]
 ---
@@ -20,21 +20,26 @@ Un membre retrouve la progression à jour dans la navigation et sur l'accueil de
 
 - `req-047#ac1` — la même liste, depuis la navigation
 - `req-047#ac6` — Une progression indisponible
-- `req-047#ac7` — La progression suit les fusions ; preuve par une vraie fusion sur le remote, pas par une réponse HTTP simulée
 
 1. **La progression est la même sur l'accueil et dans la navigation** (`sty-042#c1`)
    **Étant donné** l'espace « ABC » dont le vault a un PRD active et des KPI active, et aucun artefact des autres types
    **Quand** un membre de l'espace ouvre la page d'un artefact
    **Alors** la navigation montre la progression avec PRD et KPI faits et les huit autres types à faire
+2. **Les relectures partagent un même état pour l'espace** (`sty-042#c2`)
+   **Étant donné** un membre passant de l'accueil à une page du même espace
+   **Quand** la relecture périodique reçoit une progression modifiée, un 304 ou une indisponibilité
+   **Alors** l'accueil et la navigation utilisent la même réponse, sans requêtes périodiques concurrentes pour ces deux emplacements
+   **Et** après changement d'espace, une ancienne réponse ne remplace jamais la progression du nouvel espace
 
 ## Limites
 
 - À ne pas modifier : la mise en page des écrans de lecture des artefacts.
+- Cette tranche fournit le rafraîchissement du front, pas la preuve de fraîcheur distante de req-047#ac7, détenue par sty-093.
 
 ## Références
 
 - `sc-015`
-- `ftr-004:space-progress.yaml` — même réponse et même indisponibilité sur les deux emplacements
+- ftr-027 — interface space-progress (`space-progress.yaml`), opération getSpaceProgress ; même réponse et même indisponibilité sur les deux emplacements
 - `adr-023` — relecture distante au plus toutes les 30 s et lecture du front au plus toutes les 30 s
 - `ftr-015` — fondation du clone de lecture ; son activation ne peut être simulée pour prétendre prouver req-047#ac7
 

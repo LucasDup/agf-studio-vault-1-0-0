@@ -1,0 +1,111 @@
+# Fragment compatible à ajouter au contrat canonique du back end ; remplace pour
+# cette feature le brouillon space-progress de ftr-004, qui reste historique.
+paths:
+  /api/v1/spaces/{trigramme}/progress:
+    get:
+      operationId: getSpaceProgress
+      summary: Lire la progression de la connaissance produit (req-047)
+      description: |
+        Lecture sans effet de bord du vault déclaré pour cet espace, jamais d'un chemin fourni par le client.
+        Le garde-fou de lancement existant s'applique avant toute lecture, y compris un éventuel 304.
+        Connexion métier éteinte, le catalogue local est utilisé sans créer de session ni activer MongoDB.
+        Connexion allumée, l'accès à l'espace est revérifié avant 200 ou 304 ; utilisateur et viewer
+        autorisés lisent la même progression. Cette lecture n'accorde aucun droit d'écriture.
+        Les dix lignes proviennent des sorties d'agf-method : inventaire, statuts et relations
+        de features, ainsi que promoted_opportunities de links overview. Aucun Markdown n'est parsé
+        par le back end pour réimplémenter la méthode. Les lectures d'une réponse portent sur
+        une seule révision cohérente ; en cas de changement concurrent non résolu, répondre 503.
+        La limite de 10 s inclut l'attente d'admission et toutes les lectures nécessaires.
+      parameters:
+        - name: trigramme
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z]{3}$" }
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+          description: |
+            Validation conditionnelle GET. Comparaison faible de chaque étiquette de la liste,
+            ou *. Une valeur mal formée est ignorée. Le serveur vérifie d'abord l'accès et
+            relit la progression ; un ancien ETag ne transforme jamais une panne en 304.
+      responses:
+        "200":
+          description: Dix lignes dans l'ordre de la méthode et leur complétude globale.
+          headers:
+            ETag:
+              description: |
+                Étiquette forte entre guillemets, stable pour une représentation identique ;
+                inclut l'identité de l'espace, la révision cohérente du vault et le contenu des dix lignes.
+                Aucun secret ni chemin local dans l'étiquette.
+              schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: "private, no-cache" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/SpaceProgress" }
+        "304":
+          description: Lecture autorisée et réussie, représentation inchangée ; aucun corps.
+          headers:
+            ETag: { schema: { type: string } }
+            Cache-Control: { schema: { type: string, const: "private, no-cache" } }
+        "401":
+          description: Garde-fou local absent (launch-required), ou connexion métier active sans session valide (session-required, session-expired).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "403":
+          description: Connexion métier active et accès à l'espace absent ou révoqué (space-forbidden).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Espace non déclaré (space-not-found), sans lecture d'un autre vault.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: |
+            space-progress-unavailable : lecture impossible, sortie de méthode incohérente,
+            saturation ou échéance de 10 s. Aucun compte vide ni dernier succès ne remplace cette erreur.
+            Le front retire les anciens comptes et dit que la progression est indisponible,
+            puis réessaie en respectant Retry-After. Les détails sont assainis, sans chemin ni secret.
+          headers:
+            Retry-After:
+              description: Nombre entier positif de secondes avant un nouvel essai.
+              schema: { type: integer, minimum: 1 }
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+components:
+  schemas:
+    SpaceProgress:
+      type: object
+      required: [trigramme, complete, types]
+      properties:
+        trigramme: { type: string, pattern: "^[a-z]{3}$" }
+        complete:
+          type: boolean
+          description: Vrai exactement quand les dix lignes sont vertes ; zéro total ne donne jamais une ligne verte.
+        types:
+          type: array
+          minItems: 10
+          maxItems: 10
+          description: |
+            Une seule ligne par type, ordre prd, kpi, product-glossary, capability, requirement,
+            journey, design, experience, architecture, opportunity. Les artefacts retired/dropped
+            sont exclus des deux comptes ; les types de livraison ne sont pas des lignes.
+            Document vivant : total=0 si absent, sinon 1 ; done=1 seulement si active.
+            Type compté : total des artefacts non exclus. Faits : active, sauf requirement
+            active ou rattaché à une feature validated/ready/in-progress (un seul compte même
+            avec plusieurs features), et opportunity présente dans promoted_opportunities.
+          items: { $ref: "#/components/schemas/ProgressType" }
+    ProgressType:
+      type: object
+      required: [type, done, total, state]
+      properties:
+        type:
+          type: string
+          enum: [prd, kpi, product-glossary, capability, requirement, journey, design, experience, architecture, opportunity]
+        done: { type: integer, minimum: 0 }
+        total: { type: integer, minimum: 0 }
+        state:
+          type: string
+          enum: [vert, a-faire]
+          description: vert si et seulement si total>0 et done=total ; toujours 0<=done<=total.
