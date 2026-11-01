@@ -115,6 +115,6 @@ Alors la ligne opportunity dit « 1/3 »
 
 ## Décisions
 
-- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-015 devient adr-015 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
+- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-015 est maintenue, règle regroupée après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
   - Raison : adr-015 conserve les choix de déploiement et la borne des scripts d’adr-015 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
   - Décidé par : analyst

@@ -71,9 +71,9 @@ Et le premier diff ne remplace pas ce cumul
 - **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (sous mandat du product owner ; req-085 ne remplace rien et n'a pas de provenance)
   - Décidé par : coordinateur (sous mandat du product owner ; req-085 ne remplace rien et n'a pas de provenance)
-- **d5** · 2026-11-01 · Correction de référence : adr-024 devient adr-024 pour le déclenchement de l'intégration et l'interdiction de résoudre un conflit automatiquement. Aucun comportement, critère ni statut ne change.
+- **d5** · 2026-11-01 · Correction de référence : adr-024 est maintenue, règle regroupée pour le déclenchement de l'intégration et l'interdiction de résoudre un conflit automatiquement. Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)
-- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 devient adr-024, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 conservée, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

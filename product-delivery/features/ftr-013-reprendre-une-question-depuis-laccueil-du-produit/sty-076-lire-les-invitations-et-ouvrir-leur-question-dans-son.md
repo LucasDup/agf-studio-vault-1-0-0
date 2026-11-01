@@ -68,7 +68,7 @@ Le builder remplace la validation générale des préfixes par les motifs connus
 
 ## Références
 
-- sc-002, design#cp15, sc-017, req-087 ; adr-004, adr-015, adr-015 et adr-008 acceptés.
+- sc-002, design#cp15, sc-017, req-087 ; adr-004, adr-015 et adr-008 acceptés.
 - Interface vault-overview (`vault-overview.yaml`) — getVaultResumption ; interface artifact (même fichier) — getArtifactQuestion, GET /api/v1/vaults/{vault}/questions/{questionId}?artifactKey={key}.
 - `agf-studio-back:contracts/openapi.yaml` — contrat courant auquel intégrer les seuls ajouts.
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — comptes actuels sans questions.

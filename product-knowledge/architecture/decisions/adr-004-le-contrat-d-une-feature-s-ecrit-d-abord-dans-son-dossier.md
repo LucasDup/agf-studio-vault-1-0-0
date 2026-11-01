@@ -24,7 +24,7 @@ Le fichier de contrat d'une feature, un par contrat dans le dossier contracts/ d
 
 ## Pourquoi
 
-Les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9) [déclaré] ; agf-studio-back:ci/contract attend contracts/openapi.yaml et fusionne les fichiers de contrat complets par leurs paths et leurs components.schemas seulement, le dernier schéma du même nom l'emportant [observé]. Garde la règle d'un ADR antérieur et en change le chemin.
+Les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9) [déclaré] ; agf-studio-back:ci/contract attend contracts/openapi.yaml et fusionne les fichiers de contrat complets par leurs paths et leurs components.schemas seulement, le dernier schéma du même nom l'emportant [observé]. Garde la règle d'un ADR regroupé depuis et en change le chemin.
 
 ## Depuis
 

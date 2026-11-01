@@ -62,9 +62,9 @@ Et ne le présente pas comme le cumul des deux tours
 - **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (sous mandat du product owner ; req-084 ne remplace rien et n'a pas de provenance)
   - Décidé par : coordinateur (sous mandat du product owner ; req-084 ne remplace rien et n'a pas de provenance)
-- **d5** · 2026-11-01 · Correction de référence : adr-024 devient adr-024, qui reprend sans changement la production des commits à l'approbation et non à la fin du tour. Aucun comportement, critère ni statut ne change.
+- **d5** · 2026-11-01 · Correction de référence : adr-024 est maintenue, règle regroupée, qui reprend sans changement la production des commits à l'approbation et non à la fin du tour. Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)
-- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 devient adr-024, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 conservée, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

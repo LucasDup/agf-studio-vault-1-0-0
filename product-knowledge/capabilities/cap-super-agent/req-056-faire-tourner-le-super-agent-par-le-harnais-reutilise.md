@@ -40,6 +40,6 @@ Spike avant toute story de la feature, puis test automatisé en recette : une co
 - **d1** · 2026-10-31 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par product owner
   - Décidé par : product owner
-- **d2** · 2026-11-01 · Correction de référence : adr-024 devient adr-024 (conteneur de session), adr-020 devient adr-020 (super agent de la session) et adr-007 devient adr-007 (seuls les skills d'agf-method écrivent un artefact). Aucun comportement, critère ni statut ne change.
+- **d2** · 2026-11-01 · Correction de référence : adr-024 est maintenue, règle regroupée (conteneur de session), adr-020 est maintenue, règle regroupée (super agent de la session) et adr-007 est maintenue, règle regroupée (seuls les skills d'agf-method écrivent un artefact). Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)

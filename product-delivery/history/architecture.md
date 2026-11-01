@@ -31,7 +31,7 @@ Origine : architecture · kept · 2026-10-31 · - · r1
   - Décidé par : product owner d'agf-studio
 
 Origine : architecture · kept · 2026-10-31 · - · r1
-- **d55** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : option A. Le pod de session d'une conversation a deux conteneurs sur un volume éphémère commun : le Copilot CLI (jeton GitHub et token Neurones de l'utilisateur, par l'entrée standard) et un auxiliaire git qui porte seul le jeton GitLab et exécute clone, fetch, commit, push sur ordre du back end par une API interne du pod ; aucun espace de processus partagé. Vérifié [document] : Kubernetes ne partage pas l'espace de processus entre conteneurs d'un pod sans shareProcessNamespace ; GitLab protège une branche par motif, restreint push/merge et bloque le push forcé. À écrire : adr-024 remplace adr-024 (pod de session et clones), adr-024 remplace adr-024 (cycle git de la conversation) ; la version locale garde le montage Docker jusqu'à l'auxiliaire : ligne d'Écarts.
+- **d55** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : option A. Le pod de session d'une conversation a deux conteneurs sur un volume éphémère commun : le Copilot CLI (jeton GitHub et token Neurones de l'utilisateur, par l'entrée standard) et un auxiliaire git qui porte seul le jeton GitLab et exécute clone, fetch, commit, push sur ordre du back end par une API interne du pod ; aucun espace de processus partagé. Vérifié [document] : Kubernetes ne partage pas l'espace de processus entre conteneurs d'un pod sans shareProcessNamespace ; GitLab protège une branche par motif, restreint push/merge et bloque le push forcé. À écrire : la règle est portée par adr-024 (pod de session et clones), la règle est portée par adr-024 (cycle git de la conversation) ; la version locale garde le montage Docker jusqu'à l'auxiliaire : ligne d'Écarts.
   - Raison : retenu du session log
   - Décidé par : product owner d'agf-studio
 
@@ -155,12 +155,12 @@ Origine : architecture · dropped · - · - · r1
   - Raison : Remplacée par l exception adr-002 : les dates de fin de support du planning y sont dans le risque, avec la revue au 2026-11-15, plus tôt que la date d Angular 20 ; la question était datée du 2026-11-20 et son responsable, sponsor, est un rôle de l ancienne direction que correct ne peut pas changer.
 
 Origine : architecture · dropped · - · - · r1
-- **q18** · 2026-10-20 · dropped · adr-013, adr-024 et adr-013 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-024 reste vraie par sa borne, puisque adr-017 n'écrit jamais dans git.
+- **q18** · 2026-10-20 · dropped · adr-013 et adr-024 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-024 reste vraie par sa borne, puisque adr-017 n'écrit jamais dans git.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : adr-013, adr-013 et adr-024 remplacent adr-013, adr-013 et adr-024 : la question est tranchée par la demande de coordination.
+  - Raison : adr-013 et adr-024 remplacent adr-013 et adr-024 : la question est tranchée par la demande de coordination.
 
 Origine : architecture · dropped · - · - · r1
 - **q16** · 2026-10-20 · dropped · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise (prd#q10) ? Les skills de la méthode ne tournent aujourd'hui que dans Claude Code ou Copilot (agf-method/help/agents.md), ce qui contraint le choix : un runtime qui ne les charge pas ne ferait pas agir le super agent sur un artefact. La discussion est hors de la première feature (prd#d7) ; aucun composant n'est prévu pour elle dans cette architecture.
@@ -192,7 +192,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-003, adr-024, adr-024, adr-018 et adr-019 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
+  - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-003, adr-024, adr-018 et adr-019 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
 
 Origine : architecture · dropped · - · - · r1
 - **q15** · 2026-10-20 · dropped · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-017 montre le nom de git tel quel en attendant la réponse [hypothèse].
@@ -238,7 +238,7 @@ Origine : architecture · answered · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - Réponse : architecture#d10
-  - Texte de la réponse : Les deux règles d'adr-025 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard (adr-005), et le diff d'une conversation est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation ; elles se livrent dans ftr-002, pas seulement dans ftr-007. Le contrat conversations de ftr-002 cite adr-025 au lieu d'adr-025, et les stories sty-020, sty-022 et sty-024 sont à reprendre sur ces deux règles avant leur construction.
+  - Texte de la réponse : Les deux règles d'adr-025 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard (adr-005), et le diff d'une conversation est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation ; elles se livrent dans ftr-002, pas seulement dans ftr-007. Le contrat conversations de ftr-002 cite adr-025 d'avant le regroupement, et les stories sty-020, sty-022 et sty-024 sont à reprendre sur ces deux règles avant leur construction.
 
 Origine : architecture · answered · - · - · r2
 - **q33** · 2026-10-20 · answered · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage, runs de la factory), et quelle feature les écrit dans son dossier contracts/ (adr-004) ? La section Contrats ne liste encore que les routes de lecture du vault, celles des conversations et le contrat `runs` à écrire (adr-014).
@@ -263,16 +263,16 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Sa prémisse adr-014 est remplacée par adr-014 ; la question est reposée sur adr-014 et prd#d41 en architecture#q39.
+  - Raison : Sa prémisse adr-014 est regroupée dans adr-014 ; la question est reposée sur adr-014 et prd#d41 en architecture#q39.
 
 Origine : architecture · answered · 2026-10-31 · - · r1
-- **q42** · 2026-10-31 · answered · Comment le pod de session d'adr-024 se transpose-t-il sur le poste (Docker : réseau partagé entre les deux conteneurs, volumes vault/, code/ et git/, accès du back end au moteur Docker, jetons par un canal équivalent au secret Kubernetes), et quelle ADR remplace adr-025 (worktrees dans ~/.agf-studio/, credentials git du poste jamais passés à un conteneur, push connexion éteinte) pour que la version locale rejoigne la cible ? Jusqu'à cette ADR, la version locale suit adr-024, adr-024, adr-024 et adr-024 telles qu'écrites (ligne d'Écarts).
+- **q42** · 2026-10-31 · answered · Comment le pod de session d'adr-024 se transpose-t-il sur le poste (Docker : réseau partagé entre les deux conteneurs, volumes vault/, code/ et git/, accès du back end au moteur Docker, jetons par un canal équivalent au secret Kubernetes), et quelle ADR remplace adr-025 (worktrees dans ~/.agf-studio/, credentials git du poste jamais passés à un conteneur, push connexion éteinte) pour que la version locale rejoigne la cible ? Jusqu'à cette ADR, la version locale suit adr-024 telles qu'écrites (ligne d'Écarts).
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-15
   - Réponse : architecture#d59
-  - Texte de la réponse : Réponse à architecture#q42 : le pod de session d'adr-024 se transpose sur le poste par adr-025, qui remplace adr-025. Deux conteneurs Docker par conversation, le CLI dans l'espace réseau de l'auxiliaire, sur un réseau Docker propre à la conversation où seul le back end est relié ; volumes nommés vault/, code/, git/ et check/ supprimés avec le pod ; secrets par un seul attach de lancement sur l'entrée standard ; seul le back end atteint le moteur Docker, par sa socket, sur les ressources labellisées de son instance ; un seul jeton du vault en lecture et en écriture, sans repli sur les credentials git du poste ; aucun clone de code chez le back end ; API locale fermée aux sessions par un jeton de lancement. Le profil local entre en vigueur avec la feature qui construit l'auxiliaire sur Docker, sauf le jeton de lancement, en vigueur dès l'acceptation.
+  - Texte de la réponse : Réponse à architecture#q42 : le pod de session d'adr-024 se transpose sur le poste par adr-025, qui porte la règle regroupée. Deux conteneurs Docker par conversation, le CLI dans l'espace réseau de l'auxiliaire, sur un réseau Docker propre à la conversation où seul le back end est relié ; volumes nommés vault/, code/, git/ et check/ supprimés avec le pod ; secrets par un seul attach de lancement sur l'entrée standard ; seul le back end atteint le moteur Docker, par sa socket, sur les ressources labellisées de son instance ; un seul jeton du vault en lecture et en écriture, sans repli sur les credentials git du poste ; aucun clone de code chez le back end ; API locale fermée aux sessions par un jeton de lancement. Le profil local entre en vigueur avec la feature qui construit l'auxiliaire sur Docker, sauf le jeton de lancement, en vigueur dès l'acceptation.
 
 Origine : architecture · corrected · 2026-10-31 · Architect · r1
 - **q27** · 2026-10-20 · open · Comment tenir la fusion par le bot (prd#d30) : le jeton de projet GitLab du vault a-t-il le droit de fusionner dans la branche principale malgré sa protection, et avec quel rôle ; comment l'agent résout-il un conflit sur un artefact sans casser son frontmatter ni ses entrées (check.py après résolution) ; et comment deux conversations qui finissent en même temps sont-elles fusionnées l'une après l'autre ?
@@ -310,7 +310,7 @@ Origine : architecture · corrected · 2026-10-31 · Architect · r1
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-11-01 · - · r2
-- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-023 et adr-023 la gardent comme relecture forcée du remote, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
+- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-023 la gardent comme relecture forcée du remote, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non

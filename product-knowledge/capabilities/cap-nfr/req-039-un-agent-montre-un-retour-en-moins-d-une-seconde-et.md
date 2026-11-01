@@ -32,6 +32,6 @@ Mesure sur le terrain de ces deux délais pour chaque message, envoyée avec les
 
 ## Décisions
 
-- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 devient adr-024, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 conservée, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

@@ -48,7 +48,7 @@ template_version: 3
   - Raison : Réorientation d'agf-studio en plateforme (prd#d12) et décisions du product owner sur l'identité et l'accès (prd#d28, prd#d29, prd#d30) [déclaré] ; carte des capabilities approuvée par le product owner le 2026-10-20.
   - Décidé par : product owner d'agf-studio
 - **d5** · 2026-10-22 · La connexion et l'accès à l'espace se livrent dans les deux tranches (prd#d41) : dans la tranche locale, connexion allumée, l'utilisateur se connecte en collant un jeton GitHub fine-grained de son compte et entre dans l'espace du trigramme démo si son login est sur la liste de la configuration du poste (req-058, req-042, adr-005, adr-025) ; dans la tranche partagée, il se connecte par le SSO de l'entreprise et l'habilitation suit l'annuaire (req-041, req-042, prd#d28, adr-003). Connexion éteinte, le réglage par défaut du poste, il n'y a aucune connexion et l'utilisateur est celui du poste (adr-025). La ligne de la frontière « tranche partagée : la tranche locale n'a pas de connexion (prd#d32) » ne vaut plus ; la capability étant active, son texte reste tel quel et cette décision porte le changement.
-  - Raison : Décision du product owner d'agf-studio du 2026-10-22 (prd#d41) [déclaré] ; adr-005 et adr-025 acceptées, adr-025 remplacée.
+  - Raison : Décision du product owner d'agf-studio du 2026-10-22 (prd#d41) [déclaré] ; adr-005 et adr-025 acceptées.
   - Remplace : cap-acces#d4
   - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
 _1 décision remplacée, voir l'historique._
