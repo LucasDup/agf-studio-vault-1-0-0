@@ -2,7 +2,7 @@
 id: ftr-010
 type: feature
 title: Une interface au design de la factory, de l'accueil au diff
-status: ready
+status: done
 template_version: 7
 slice: null
 kpis: []
@@ -107,10 +107,8 @@ _5 décisions remplacées, voir l'historique._
   - Décidé par : product
   - Verdict : acceptée
   - Tests d'acceptation : agf-studio-acceptance@49471838c4ef657e4a80d03541c08b0fb5b97418
+- **d17** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (clôture demandée le 2026-11-01 ; ftr-010#d1 est portée par les requirements req-015, req-016 et req-030 qu'elle précise, les autres décisions sont de revue, de découpage ou de processus ; req-068 à req-075 actives ; ftr-010#q1 fermée)
+  - Décidé par : product owner d'agf-studio (clôture demandée le 2026-11-01 ; ftr-010#d1 est portée par les requirements req-015, req-016 et req-030 qu'elle précise, les autres décisions sont de revue, de découpage ou de processus ; req-068 à req-075 actives ; ftr-010#q1 fermée)
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-23 · open · l'étape devops n'a rien changé ; constat du testeur : DEVOPS: pas de besoin nouveau pour ce passage.
-  - Posée par : exécution headless
-  - Responsable : devops
-  - Bloquante : non
