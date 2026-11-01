@@ -218,7 +218,7 @@ components:
           $ref: "#/components/schemas/KnowledgeType"
         subject:
           type: string
-          description: 'Pour knowledgeType, « Documentation : <type> », conservé dans la conversation.'
+          description: 'Pour knowledgeType, « Documentation : type », conservé dans la conversation jusqu’au changement explicite de contexte ; ce changement efface knowledgeType et ce sujet et incrémente la version, même vers l’espace entier.'
         state:
           type: string
           enum:

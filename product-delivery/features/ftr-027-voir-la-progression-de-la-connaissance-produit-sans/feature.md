@@ -104,4 +104,8 @@ Les membres lisent l'état réel de la documentation de leur espace, puis ouvren
   - Décidé par : exécution headless
 _1 décision remplacée, voir l'historique._
 
+- **d17** · 2026-11-01 · [déclaré] Le coordinateur accepte la correction issue de la revue indépendante : un changement explicite de sujet ou de contexte efface knowledgeType et son sujet dérivé, y compris vers l'espace entier depuis un contexte limité au type ; la version avance, les lectures et le front reflètent ce changement, et les prochains messages à l'agent ne portent plus l'ancien type. Les KPI restent un type compté et ne sont jamais limités à un seul artefact.
+  - Raison : La revue d'intégration a identifié une restriction singleton contraire à req-047 et un ancien sujet conservé après le changement explicite ; corrections backend/frontend autorisées, sans réduction des critères.
+  - Décidé par : exécution headless
+
 ## Questions ouvertes
