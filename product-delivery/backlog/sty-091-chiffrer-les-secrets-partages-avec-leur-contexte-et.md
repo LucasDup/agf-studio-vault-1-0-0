@@ -2,7 +2,7 @@
 id: sty-091
 type: story
 title: Chiffrer les secrets partagés avec leur contexte et leur version de clé
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
@@ -64,3 +64,12 @@ Cette story de livraison fournit le chiffrement partagé consommé par les crede
 - adr-019 ; req-033 ; ftr-007 ; ftr-015 ; ftr-014.
 - `product-knowledge/architecture/documents/persistence-espaces-et-secrets.md`, contrat de SecretCipherPort.
 - `agf-studio-back:pom.xml` — Java 21 et pile existante ; aucune mise à niveau demandée par cet enabler.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Verdict global : excellent — les six critères sont vérifiables indépendamment, les gates mécaniques passent et la fondation reste distincte de son activation. La revue précise UTF-8 et les échappements JSON sans normalisation Unicode, le base64 canonique, les bornes avant décodage, le chargement explicite des clés et la propriété sty-091. Ces précisions sont acceptées par la décision conditionnelle de l'orchestrateur après revue ; aucune approbation humaine ni livraison de consommateur n'est revendiquée.
+  - Raison : [observé] Contrat relu contre adr-019 et standards épinglés AES-GCM-256 et gestion des secrets ; [déclaré] décision d'orchestration autorisant la construction après ces corrections. Aucun constat bloquant ne reste ; les erreurs sont typées sans cause sensible et la rotation ne modifie jamais le stockage.
+  - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

@@ -5,7 +5,7 @@ title: "Deux jetons GitLab valides sont enregistrés chiffrés, les autres sont 
 status: draft
 template_version: 4
 requirements: [req-043]
-depends_on: [sty-049, sty-050, sty-054, sty-089]
+depends_on: [sty-049, sty-050, sty-054, sty-089, sty-091]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
