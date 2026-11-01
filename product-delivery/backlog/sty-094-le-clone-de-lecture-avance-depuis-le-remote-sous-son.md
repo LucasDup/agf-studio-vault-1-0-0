@@ -2,7 +2,7 @@
 id: sty-094
 type: story
 title: "Le clone de lecture avance depuis le remote sous son verrou propre"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -79,5 +79,11 @@ Cet enabler partagé de livraison donne au runtime et à la progression un clone
   - Raison : Revue indépendante des artefacts et du code existant ; aucune erreur mécanique ni question ouverte. L'orchestrateur accepte les précisions avant construction ; aucun credential implicite ni activation du runtime complet.
   - Décidé par : reviewer
 - **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d3** · 2026-11-02 · Verdict global : excellent — les huit critères sont vérifiés. c1 : clones isolés, identité et chemins contrôlés ; c2 : vrais remotes et avance rapide périodique ; c3 : bail couvrant les trois lectures, invalidation par HEAD et indépendance des espaces ; c4 : arbres modifiés, divergents ou remotes réécrits conservés ; c5 : seul credential dédié, absence sans repli et erreurs nettoyées ; c6 : panne bornée conservant le dernier arbre complet ; c7 : profil historique inchangé sans activation ; c8 : preuve de tête par le même verrou après publication. Les trois blocages de revue sont corrigés et la correction de démarrage a une nouvelle revue indépendante. [mesure] Révision intégrée agf-studio-back@859eec2 et agf-studio-front@fdbc8fd : 378 tests backend et 532 tests front combinés, builds réussis ; revue finale indépendante de 31 tests, sans échec ni skip. Preuves : /tmp/agf-refresh-login-review-handoff.json et /tmp/agf-login-refresh-release-verification/summary.json.
+  - Raison : [observé] Revue indépendante, preuves relues et contrôles propres exécutés ; intégration locale acceptée par le coordinateur, sans push ni approbation humaine inventée.
+  - Décidé par : reviewer
+- **d4** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer

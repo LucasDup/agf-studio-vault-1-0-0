@@ -2,7 +2,7 @@
 id: sty-047
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat session"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -52,6 +52,12 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 _1 décision remplacée, voir l'historique._
 
 - **d4** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d5** · 2026-11-02 · Verdict global : excellent — c1 et c2 vérifiés : création, lecture et suppression de session sont appliquées au contrat canonique sans altérer les routes voisines. [observé] Comparaison structurelle indépendante exacte des trois fragments et de huit occurrences de schémas : /tmp/agf-login-refresh-release-verification/contract-equality.log ; validation OpenAPI et tests de contrat réussis. [mesure] Révision intégrée agf-studio-back@859eec2 et agf-studio-front@fdbc8fd : 378 tests backend et 532 tests front combinés, builds réussis ; revue finale indépendante de 31 tests, sans échec ni skip. Preuves : /tmp/agf-refresh-login-review-handoff.json et /tmp/agf-login-refresh-release-verification/summary.json.
+  - Raison : [observé] Revue indépendante, preuves relues et contrôles propres exécutés ; intégration locale acceptée par le coordinateur, sans push ni approbation humaine inventée.
+  - Décidé par : reviewer
+- **d6** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
