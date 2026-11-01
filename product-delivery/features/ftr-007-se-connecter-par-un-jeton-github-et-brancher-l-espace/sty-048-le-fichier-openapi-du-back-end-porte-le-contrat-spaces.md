@@ -2,7 +2,7 @@
 id: sty-048
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat spaces"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: [sty-047]
@@ -41,6 +41,12 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — story de contrat claire, en chaîne après sty-047 sur le même fichier, critères vérifiables contre spaces.yaml.
-  - Raison : Revue de conception du reviewer de ftr-007, contrat spaces relu.
+- **d2** · 2026-11-01 · Verdict global : bon — Contrat spaces : liste autorisée, casse du login, rôle user local et erreurs définis ; vraie dépendance au fragment session dans le même fichier.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-048#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

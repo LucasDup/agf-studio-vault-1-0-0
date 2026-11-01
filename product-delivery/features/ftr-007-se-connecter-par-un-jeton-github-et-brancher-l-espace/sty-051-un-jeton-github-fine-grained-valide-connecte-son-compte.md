@@ -2,10 +2,10 @@
 id: sty-051
 type: story
 title: "Un jeton GitHub fine-grained valide connecte son compte, et sans connexion allumée l'espace s'ouvre comme avant"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-058]
-depends_on: [sty-047, sty-050]
+depends_on: [sty-047, sty-091]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -49,9 +49,17 @@ Un membre de l'équipe colle son jeton GitHub sur l'écran de connexion du poste
 - `sc-011`, `sc-011#st6`, `sc-011#st10`
 - `agf-studio-back:src/main/resources/application-local.yaml` — le profil local, à compléter du réglage de la connexion
 - ftr-007#d2 — la connexion ne s'active que par la configuration du poste
+- ftr-010, sty-065 — tokens et polices déjà livrés ; réutilisation du socle existant, sans nouvelle fondation.
+- sty-091 — chargement explicite des clés de chiffrement, sans activation implicite ; le profil complet attend ftr-015.
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — balle traçante back et front, req-058#ac1 et ac12 cités, critères propres vérifiables (connexion éteinte par défaut, deux clés exigées, jeton jamais ressorti), sc-011#st6 et st10 cités.
-  - Raison : Revue de conception du reviewer de ftr-007.
+- **d2** · 2026-11-01 · Verdict global : bon — Tranche verticale connexion : identité et champ effacé, flag éteint par défaut, clés exigées à activation, aucune fuite de jeton ; sty-091 livré et socle ftr-010 existant remplacent les prérequis manquants. Activation complète reste liée à ftr-015.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-051#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

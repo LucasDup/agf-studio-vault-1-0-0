@@ -2,7 +2,7 @@
 id: sty-053
 type: story
 title: "La session se ferme à la déconnexion, à l'arrêt du back end, après 8 heures ou à un jeton révoqué"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-058]
 depends_on: [sty-047, sty-051]
@@ -36,10 +36,16 @@ Un membre connecté voit sa session se fermer et revient à l'écran de connexio
 - adr-005 — la durée de session et la revérification du jeton
 - contrat session (`session.yaml`) — suppression de la session, codes `session-required` et `session-expired`
 - `sc-011`, `sc-011#st7`, `sc-011#st8`, `sc-011#st11`
-- ftr-007#d6 — le délai de revérification de 15 minutes et la durée de 8 heures sont des hypothèses
+- ftr-007, section Hypothèses, et adr-005 — le délai de revérification de 15 minutes et la durée maximale absolue de 8 heures ; une indisponibilité GitHub conserve la session et refuse seulement l'action.
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : passable — sept critères de req-058 cités, sc-011#st7, st8 et st11 alignés ; réserve moyenne : la revérification ferme la session sur « toute autre réponse que 200 » (session.yaml), ce qui inclut une limite de GitHub (403 ou 429) que req-058#ac4 classe comme injoignable, à trancher avant le code de req-058#ac13 ; réserve faible : la référence ftr-007#d6 ne porte pas les hypothèses de 15 minutes et de 8 heures, qui sont dans « Hypothèses » de ftr-007.
-  - Raison : Revue de conception du reviewer de ftr-007.
+- **d2** · 2026-11-01 · Verdict global : bon — Sept critères de fermeture/revérification sont couverts : durée absolue, remplacement du seul cookie reçu, panne GitHub conservant la session et refusant l'action ; référence d'hypothèse corrigée.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-053#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

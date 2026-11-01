@@ -2,7 +2,7 @@
 id: sty-054
 type: story
 title: "Un compte de la liste du trigramme démo ouvre l'espace démo, les autres comptes en sont refusés"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-042]
 depends_on: [sty-047, sty-048, sty-051]
@@ -47,6 +47,12 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — req-042#ac1 à ac6 cités, liste relue à chaque contrôle d'accès (adr-025), refus de démarrer pour un autre trigramme que démo vérifiable, codes 401 et 403 du contrat session nommés.
-  - Raison : Revue de conception du reviewer de ftr-007.
+- **d2** · 2026-11-01 · Verdict global : bon — Liste démo et interdictions d'accès direct cohérentes avec adr-005 et req-042 ; liste relue, vault sans espace fermé et refus de configuration autre que demo vérifiables.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-054#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

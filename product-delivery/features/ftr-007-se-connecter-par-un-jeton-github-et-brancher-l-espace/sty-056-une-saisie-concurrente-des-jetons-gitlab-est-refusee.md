@@ -2,7 +2,7 @@
 id: sty-056
 type: story
 title: "Une saisie concurrente des jetons GitLab est refusée et les jetons du premier restent enregistrés"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-043]
 depends_on: [sty-049, sty-055]
@@ -31,6 +31,12 @@ Un membre dont les jetons GitLab ont changé depuis l'ouverture de l'écran lit 
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — req-043#ac7 cité, code 412 tokens-changed et sc-013#st7 alignés ; la story attend sty-055 et son stockage (ftr-007#d11).
-  - Raison : Revue de conception du reviewer de ftr-007.
+- **d2** · 2026-11-01 · Verdict global : bon — Course d'enregistrement couverte par req-043#ac7, version globale espace et 412 sans écrasement ; dépendance réelle à sty-055, stockage CAS livré.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-056#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer

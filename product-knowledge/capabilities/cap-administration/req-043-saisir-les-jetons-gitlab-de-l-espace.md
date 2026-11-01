@@ -3,9 +3,10 @@ id: req-043
 type: requirement
 title: Saisir les jetons GitLab de l'espace
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-007
@@ -92,10 +93,11 @@ Et les jetons du premier restent enregistrés
 ### ac8 · Un jeton qui ne se déchiffre plus
 
 ```gherkin
-Étant donné l'espace « ABC » dont un jeton a été chiffré avec une clé qui n'est plus la clé de chiffrement en cours
+Étant donné l'espace « ABC » dont un jeton ne peut plus être déchiffré parce que sa clé est indisponible ou que sa donnée chiffrée est invalide
 Quand un membre ouvre l'écran des jetons GitLab
 Alors ce jeton est montré comme à saisir de nouveau
 Mais il n'est pas montré comme présent
+Et une ancienne clé encore disponible pendant une rotation ne suffit pas à rendre le jeton indéchiffrable
 ```
 
 ### ac9 · Un jeton vide
@@ -110,3 +112,9 @@ Et rien n'est enregistré
 ## Hors périmètre
 
 - L'avertissement avant l'expiration d'un jeton enregistré (voir req-045).
+
+## Décisions
+
+- **d1** · 2026-11-01 · [déclaré] Le critère ac8 vise une donnée réellement indéchiffrable : clé indisponible ou donnée invalide. Une ancienne clé encore disponible pendant la rotation ne rend pas le jeton indéchiffrable ; adr-019 et sty-091 conservent les anciennes clés jusqu'au rechiffrement confirmé.
+  - Raison : Correction demandée par l'orchestrateur après revue : req-043 est encore proposed, aucun comportement actif n'est réécrit ni retiré. La formulation antérieure confondait clé non courante et clé indisponible.
+  - Décidé par : analyst

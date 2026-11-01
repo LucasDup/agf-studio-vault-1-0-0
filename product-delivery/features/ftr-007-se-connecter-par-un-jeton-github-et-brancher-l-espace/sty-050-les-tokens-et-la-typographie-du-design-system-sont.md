@@ -2,7 +2,7 @@
 id: sty-050
 type: story
 title: "Les tokens et la typographie du design system sont installés dans le front"
-status: draft
+status: dropped
 template_version: 4
 requirements: []
 depends_on: []
@@ -48,10 +48,8 @@ Story de livraison sans requirement propre : elle installe dans les styles globa
 - **d1** · 2026-10-22 · Verdict global : bon — story de fondation du front, critères vérifiables (tokens, trois familles de polices servies localement, construction) ; la question sty-050#q1 (clone absent) reste ouverte, non bloquante.
   - Raison : Revue de conception du reviewer de ftr-007.
   - Décidé par : reviewer
+- **d2** · 2026-11-01 · [déclaré] Cette story est abandonnée comme doublon de ftr-010 et sty-065 déjà livrés : le main du front importe src/tokens.css et déclare Hanken Grotesk, Bricolage Grotesque et JetBrains Mono depuis public/fonts, où les trois fichiers woff2 et leurs licences sont présents. Ses dépendants réutilisent ce socle via ftr-010.
+  - Raison : Revue du code réel agf-studio-front:src/styles.css, agf-studio-front:src/tokens.css et agf-studio-front:public/fonts sur main 43da53a ; décision de l'orchestrateur de retirer la fondation redondante, sans retirer les exigences des écrans.
+  - Décidé par : analyst
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Le clone local de agf-studio-front est absent du vault : ses styles globaux portent-ils déjà les tokens et les polices du design system (écart d'adr-001 : aucun fichier de tokens à ce jour) ? [hypothèse] : non, la story les installe ; si une autre feature les a livrés, la story est sans objet.
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non

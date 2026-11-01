@@ -2,11 +2,11 @@
 id: ftr-007
 type: feature
 title: "Se connecter par un jeton GitHub et brancher l'espace démo sur le poste"
-status: draft
+status: ready
 template_version: 7
 slice: null
 kpis: []
-depends_on: [ftr-005]
+depends_on: [ftr-005, ftr-010, ftr-015]
 ---
 
 # ftr-007 · Se connecter par un jeton GitHub et brancher l'espace démo sur le poste
@@ -49,6 +49,7 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - Le produit distingue utilisateur et viewer ; dans cette tranche locale, tout compte de la liste démo est utilisateur et peut saisir les jetons GitLab (`prd#d51`). Les droits viewer et les espaces multiples sont préparés dans ftr-026.
 - La fondation persistante se construit et se teste indépendamment de l'activation : sty-089 fournit le service des espaces ; le profil local complet n'est activé qu'avec ftr-015, conformément à adr-018 et adr-025. La phase locale actuelle reste sans MongoDB.
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
+- Les écrans réutilisent le socle livré par ftr-010 et sty-065 : tokens globaux et trois polices locales ; aucune réinstallation du design system n'est nécessaire [observé].
 
 ## Évolutions d'interface
 
@@ -120,3 +121,40 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - **d15** · 2026-11-01 · [déclaré] sty-089 devient une fondation de livraison partagée au backlog, avec le même ID et ses six critères ; sty-055 garde sa dépendance et ftr-015 réutilise la frontière de persistance. La préparation des credentials et celle du runtime peuvent ainsi avancer sans confondre leur activation avec la construction du service des espaces.
   - Raison : Décision de l'orchestrateur : fondation MongoDB commune aux espaces et aux credentials, sans réduction du périmètre final ni activation du profil complet avant adr-025.
   - Décidé par : architect
+- **d16** · 2026-11-01 · [déclaré] Le socle de design de ftr-010 est déjà livré : sty-050 est un doublon abandonné, les écrans réutilisent sty-065. Les fondations persistante et cipher sty-089 et sty-091 sont done ; leur présence remplace l'ancien blocage MongoDB de sty-055. La dépendance ftr-015 rend explicite l'activation du profil complet : les stories indépendantes se construisent en parallèle, sans prétendre livrer la feature activée avant son runtime.
+  - Raison : Décisions de l'orchestrateur après lecture de main front 43da53a et backend 3c4dbde. Correction de req-043#ac8 encore proposed selon adr-019, références et contrats de pannes réconciliés ; aucun périmètre utilisateur retiré.
+  - Décidé par : analyst
+- **d17** · 2026-11-01 · Verdict global : bon. Revue indépendante critique, cas limites et architecture du contenu préparé : structure, contenu et couverture corrects. Parcours vérifiés : connexion désactivée, vide/classique/refusée/indisponible, remplacement ciblé et durée absolue, revérification indisponible conservant la session, habilitation retirée, vault non lié, mutation concurrente, clé retirée versus ancienne clé conservée, bornes 14/15 jours et jour même. Corrections bornées issues de cette revue appliquées par les skills propriétaires : doublon sty-050, anciennes questions de clones et référence sty-053, req-043#ac8 proposed, pannes stockage/chiffrement et écriture incertaine ; elles ne sont pas présentées comme une seconde revue indépendante. Les contrats session, spaces et space-gitlab-tokens sont confirmés sous les angles développement, UX, produit et architecture ; launch gate et Origin restent exigés, aucun jeton ne ressort. ftr-015 reste un prérequis de l'activation réelle.
+  - Raison : Lecture des quatre requirements et de leurs critères, trois fragments d'interface, dix stories restantes, ADR005/018/019/025 et fondations livrées. Aucun constat élevé restant ; l'absence de KPI est une recommandation non bloquante. Le reviewer est un agent délégué distinct des auteurs initiaux, non une approbation humaine.
+  - Décidé par : reviewer
+- **d18** · 2026-11-01 · The feature checklist passes.
+  - Raison : Gate vérifié par la revue ftr-007#d17 ; décision de validation de l'orchestrateur après les corrections bornées explicitement attribuées. Aucun crédit humain ni seconde revue inventée.
+  - Décidé par : reviewer
+- **d19** · 2026-11-01 · Every requirement that names this feature in its `features` passes the requirement checklist.
+  - Raison : Gate vérifié par la revue ftr-007#d17 ; décision de validation de l'orchestrateur après les corrections bornées explicitement attribuées. Aucun crédit humain ni seconde revue inventée.
+  - Décidé par : reviewer
+- **d20** · 2026-11-01 · The `edge-case-hunter` lens of `agf-review` has run on the feature and its requirements and its verdict is recorded in the decisions.
+  - Raison : Gate vérifié par la revue ftr-007#d17 ; décision de validation de l'orchestrateur après les corrections bornées explicitement attribuées. Aucun crédit humain ni seconde revue inventée.
+  - Décidé par : reviewer
+- **d21** · 2026-11-01 · The architect has also reviewed the feature, because it touches the architecture (it changes an interface, or it or a requirement naming it cites an adr).
+  - Raison : Gate vérifié par la revue ftr-007#d17 ; décision de validation de l'orchestrateur après les corrections bornées explicitement attribuées. Aucun crédit humain ni seconde revue inventée.
+  - Décidé par : reviewer
+- **d22** · 2026-11-01 · Passage au statut validated confirmé : La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. ; L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change une interface, ou elle ou un requirement qui la nomme cite un adr).
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d23** · 2026-11-01 · The breakdown workflow has cut the feature's stories.
+  - Raison : Revue ftr-007#d17 des dix stories restantes et des trois contrats, corrections autorisées par l'orchestrateur ; coverage calculée complète, dépendances acycliques, ftr-015 reste préalable à l'activation. Les quatre angles sont une revue déléguée, pas quatre approbations humaines.
+  - Décidé par : reviewer
+- **d24** · 2026-11-01 · Each interface change in « Évolutions d'interface » is confirmed by the developer, the UX designer, the PM and the architect, and each confirmation is recorded in the decisions.
+  - Raison : Revue ftr-007#d17 des dix stories restantes et des trois contrats, corrections autorisées par l'orchestrateur ; coverage calculée complète, dépendances acycliques, ftr-015 reste préalable à l'activation. Les quatre angles sont une revue déléguée, pas quatre approbations humaines.
+  - Décidé par : reviewer
+- **d25** · 2026-11-01 · Every decision recorded since the feature became `validated`, the breakdown's scope changes included, is reviewed in the acceptance verdict.
+  - Raison : Revue ftr-007#d17 des dix stories restantes et des trois contrats, corrections autorisées par l'orchestrateur ; coverage calculée complète, dépendances acycliques, ftr-015 reste préalable à l'activation. Les quatre angles sont une revue déléguée, pas quatre approbations humaines.
+  - Décidé par : reviewer
+- **d26** · 2026-11-01 · Verdict global : bon. Acceptation du découpage réconcilié : 35 critères couverts, trois stories de contrat et sept de comportement, doublon sty-050 abandonné, MongoDB et chiffrement livrés. Les trois contrats sont confirmés ; les décisions d16 à d24 et les corrections de cette séance sont relues. Les stories indépendantes peuvent se construire en parallèle, sans activer ni déclarer terminée la feature avant ftr-015.
+  - Raison : Acceptation explicite de l'orchestrateur fondée sur la revue indépendante et les corrections attribuées, les checks sans constat et la couverture calculée. Aucun test d'acceptation applicatif nouveau n'est prétendu dans cette préparation.
+  - Décidé par : product
+  - Verdict : acceptée
+- **d27** · 2026-11-01 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

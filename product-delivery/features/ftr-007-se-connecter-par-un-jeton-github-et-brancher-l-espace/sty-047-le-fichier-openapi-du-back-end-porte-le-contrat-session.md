@@ -2,7 +2,7 @@
 id: sty-047
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat session"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: []
@@ -42,13 +42,17 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — story de contrat claire, critères vérifiables (OpenAPI conforme à session.yaml, valide, routes existantes inchangées) ; la question sty-047#q1 (clone absent) reste ouverte, non bloquante.
-  - Raison : Revue de conception du reviewer de ftr-007, contrat session relu.
+- **d2** · 2026-11-01 · [observé] Le clone backend existe et son main contient contracts/openapi.yaml, déjà utilisé pour les lectures, conversations et launch gate ; les routes session, liste spaces et gitlab-tokens restent absentes. La story ajoute uniquement le fragment session au contrat existant.
+  - Raison : Lecture du clone agf-studio-back et de agf-studio-back:contracts/openapi.yaml au main 3c4dbde ; la question du clone absent date d'avant les livraisons.
+  - Décidé par : analyst
+- **d3** · 2026-11-01 · Verdict global : bon — Contrat session : clone et contrat canonique lus, ajout compatible, validation OpenAPI et conservation des routes existantes vérifiables ; ancienne question de clone répondue.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-047#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d4** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
 ## Questions ouvertes
-
-- **q1** · 2026-10-22 · open · Le clone local de agf-studio-back est absent du vault : son état et le contenu actuel de contracts/openapi.yaml sont-ils bien ceux que décrit l'architecture ? [hypothèse] : oui, la story ajoute les routes au fichier existant.
-  - Posée par : exécution headless
-  - Responsable : business analyst
-  - Bloquante : non

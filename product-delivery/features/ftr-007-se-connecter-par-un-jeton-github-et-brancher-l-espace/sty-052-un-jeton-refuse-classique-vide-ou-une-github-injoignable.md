@@ -2,7 +2,7 @@
 id: sty-052
 type: story
 title: "Un jeton refusé, classique ou vide, et GitHub injoignable, refusent la connexion chacun avec son message"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-058]
 depends_on: [sty-047, sty-051]
@@ -36,6 +36,12 @@ Un membre de l'équipe qui colle un mauvais jeton lit pourquoi la connexion est 
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — refus de connexion req-058#ac2, ac3, ac4 et ac9, codes 400, 401 et 503 du contrat et états sc-011#st2, st3, st4 et st9 alignés.
-  - Raison : Revue de conception du reviewer de ftr-007.
+- **d2** · 2026-11-01 · Verdict global : bon — Refus distincts vide/classique/GitHub refusé/indisponible et absence de contenu testables sans token réel ; classement identique à adr-005.
+  - Raison : Revue indépendante de la préparation existante, checklist et références lues. Corrections bornées de cette séance explicitement déclarées dans ftr-007#d17 et acceptées par l'orchestrateur ; aucune preuve d'implémentation prétendue.
+  - Remplace : sty-052#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
