@@ -2,7 +2,7 @@
 id: req-055
 type: requirement
 title: Conserver les journaux d'agf-method écrits dans une session d'agent
-status: proposed
+status: retired
 template_version: 3
 kind: functional
 provenance: null
@@ -53,3 +53,12 @@ Alors elle ne contient aucun fichier de agf-method/logs/
 
 - Lire, agréger ou exploiter ces journaux : ils sont destinés aux responsables de la méthode, hors d'agf-studio.
 - Le format des journaux, qui appartient à agf-method (`agf-method/help/privacy.md`).
+
+## Décisions
+
+- **d1** · 2026-11-01 · Exigence retirée : aucun journal d'agf-method n'est copié dans MongoDB ni conservé par agf-studio (architecture#d56, confirmé par le product owner le 2026-11-01). sty-030, qui la portait, est abandonnée.
+  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « pas de copie dans Mongo ».
+  - Décidé par : product owner d'agf-studio
+- **d2** · 2026-11-01 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par product owner d'agf-studio
+  - Décidé par : product owner d'agf-studio

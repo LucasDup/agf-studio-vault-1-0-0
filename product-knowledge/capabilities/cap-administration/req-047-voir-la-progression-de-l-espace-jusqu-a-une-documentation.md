@@ -22,7 +22,7 @@ adrs:
 ## Requirement
 
 Le système doit afficher la progression de l'espace comme la liste des types de la connaissance produit dans l'ordre de la méthode (PRD, KPI, glossaire du produit, capability, requirement, journey, design, experience, architecture, opportunity), lue sur les statuts à chaque lecture : la ligne d'un document vivant (PRD, glossaire du produit, design, experience, architecture) dit « complet » ou « à faire », la ligne d'un type compté (KPI, capability, requirement, journey, opportunity) dit « faits/total », le nombre de ses artefacts faits sur le total de ceux qui ne sont ni retired ni dropped, ou « à faire » quand ce total est nul ; quand chaque ligne est au vert, c'est-à-dire chaque document vivant complet et chaque type compté avec autant de faits que de total, le système doit afficher « Documentation complète » ; la progression ne doit empêcher ni une conversation ni la création d'une feature.
-Là où le remote du vault se lit, avec le jeton du vault ou, connexion éteinte, avec les credentials git du poste, le système doit compter dans la progression un artefact fusionné sur un autre poste dans les 60 s qui suivent sa fusion.
+Là où le remote du vault se lit avec le jeton du vault, le système doit compter dans la progression un artefact fusionné sur un autre poste dans les 60 s qui suivent sa fusion.
 Si le vault ne se lit pas en 10 s, alors le système doit dire que la progression est indisponible, sans marquer aucun type à faire.
 
 ## Critères d'acceptation

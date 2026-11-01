@@ -46,7 +46,7 @@ L'ouverture de l'espace, tant qu'une étape est à faire et que le membre n'a pa
 | st20 | Repository non déclaré | Message d'état qui dit que le vault ne déclare pas ce repository ; rien n'est cloné (`req-066#ac8`) |
 | st21 | Clone en retard | Remplacé par st25 : un clone en retard est avancé à la relecture (`req-066#ac3`, `adr-095`). Ancien traitement : le repository dont le remote a une révision plus récente que son clone n'est plus montré lié, et la ligne le dit ; l'étape redevient à faire s'il était le seul (`req-066#ac3`, `req-046#ac10`) |
 | st22 | Repository délié | Son clone est supprimé du poste ; il n'est plus montré lié, et l'étape redevient à faire s'il était le seul (`req-066#ac4`, `req-046#ac10`) |
-| st23 | Étape changée sur un autre poste | Là où le remote du vault se lit, avec son jeton ou avec les credentials git du poste, une étape qu'une fusion faite sur un autre poste rend faite ou à faire change dans le guide dans les 60 s qui suivent la fusion, sans action du membre (`req-046#ac2`, `adr-095`) |
+| st23 | Étape changée sur un autre poste | Là où le remote du vault se lit avec le jeton du vault, une étape qu'une fusion faite sur un autre poste rend faite ou à faire change dans le guide dans les 60 s qui suivent la fusion, sans action du membre (`req-046#ac2`, `adr-095`) |
 | st24 | Jeton à saisir de nouveau | Connexion allumée, un jeton GitLab qui ne se déchiffre plus, absent ou dont la date d'expiration est passée laisse l'étape des connexions à faire (`req-046#ac9`) |
 | st25 | Clone avancé à la relecture | À chaque relecture du remote, au moins toutes les 30 s, le clone d'un repository lié est avancé à la dernière révision de sa branche déclarée ; il reste montré lié (`req-066#ac3`, `adr-095`) |
 | st26 | Clone interrompu repris | Après un arrêt du back end pendant un clone, la ligne dit de nouveau « Clonage en cours… » ; le clone partiel est supprimé et refait, et le repository n'est montré lié qu'une fois son clone complet (`req-066#ac10`) |
@@ -54,7 +54,7 @@ L'ouverture de l'espace, tant qu'une étape est à faire et que le membre n'a pa
 | st28 | Repository que le vault ne déclare plus | Il n'est plus listé ni montré lié, et son clone est supprimé du poste ; l'étape redevient à faire s'il était le seul (`req-066#ac12`) |
 | st29 | Branche déclarée absente | Message d'état qui nomme la branche déclarée absente du remote du repository ; aucun clone, même partiel (`req-066#ac13`) |
 | st30 | Deux « Lier » en même temps | Un seul clone est fait ; le repository est montré lié pour les deux membres, sans message d'erreur (`req-066#ac14`) |
-| st31 | Vault par les credentials git du poste | Connexion éteinte sans jeton du vault, l'étape des connexions est faite quand le jeton GitHub et le jeton du code sont acceptés et que les credentials git du poste ouvrent le remote du vault ; sinon elle dit qu'il faut le jeton du vault ou ces credentials (`req-046#ac11`, `adr-072`) |
+| st31 | Vault sans jeton du vault | Connexion éteinte sans jeton du vault, l'étape des connexions est à faire et dit qu'il faut le jeton du vault ; les credentials git du poste ne comptent pas, seul le jeton du vault ouvre le remote (`req-046#ac11`, `adr-087`) |
 | st32 | Jeton révoqué connexion éteinte | À une lecture du guide plus de 15 minutes après la dernière vérification `[hypothèse]`, les jetons de la configuration du poste sont vérifiés de nouveau ; un jeton refusé rend l'étape des connexions à faire et la dit refusée (`req-046#ac5`) |
 
 ## Éléments et identifiants de test

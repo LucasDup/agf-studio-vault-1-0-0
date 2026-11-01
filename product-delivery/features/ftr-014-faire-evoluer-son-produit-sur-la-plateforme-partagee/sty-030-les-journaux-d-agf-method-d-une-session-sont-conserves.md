@@ -2,7 +2,7 @@
 id: sty-030
 type: story
 title: "Les journaux d'agf-method d'une session sont conservés tels quels à la fin de la conversation"
-status: ready
+status: dropped
 template_version: 4
 requirements: [req-055]
 depends_on: [sty-020, sty-024]
@@ -54,3 +54,6 @@ Les responsables de la méthode retrouvent les journaux qu'agf-method a écrits 
 - **d6** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d7** · 2026-11-01 · Story abandonnée : le product owner confirme qu'aucun journal d'agf-method n'est copié dans MongoDB (réponse du 2026-11-01, en accord avec architecture#d56). Les journaux quitteront agf-method/logs/ vers un outil dédié de la méthode ; agf-studio ne les conserve pas. req-055 est retirée pour la même raison.
+  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « pas de copie dans Mongo ».
+  - Décidé par : product owner d'agf-studio

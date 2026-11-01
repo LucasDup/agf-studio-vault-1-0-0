@@ -13,7 +13,7 @@ replaces: null
 adrs:
   - adr-070
   - adr-071
-  - adr-072
+  - adr-087
 ---
 
 # req-046 · Suivre le setup guidé de l'espace
@@ -22,7 +22,7 @@ adrs:
 
 Tant qu'un membre de l'espace n'a ni terminé ni sauté son guide de premier usage, le système doit lui montrer les quatre étapes du branchement de l'espace (connexions, repositories liés, inbox, démarrage), chacune faite ou à faire selon l'état actuel de l'espace, dans l'ordre qu'il choisit, en ouvrant d'abord la première étape non faite.
 Quand toutes les étapes sont faites, le système doit remplacer le guide par la progression de l'espace (`req-047`).
-Là où le remote du vault se lit, avec le jeton du vault ou, connexion éteinte, avec les credentials git du poste, le système doit montrer le changement d'une étape que cause une fusion faite sur un autre poste dans les 60 s qui suivent cette fusion.
+Là où le remote du vault se lit avec le jeton du vault, le système doit montrer le changement d'une étape que cause une fusion faite sur un autre poste dans les 60 s qui suivent cette fusion.
 
 ## Critères d'acceptation
 
@@ -118,20 +118,20 @@ Alors l'étape des repositories liés est montrée à faire
 Et quand un membre clone de nouveau « api », l'étape est montrée faite
 ```
 
-### ac11 · Le vault par les credentials git du poste
+### ac11 · Le vault s'ouvre par le jeton du vault seul
 
 ```gherkin
 Étant donné le poste avec la connexion éteinte, dont la configuration donne le jeton GitHub et le jeton du code, acceptés, mais pas le jeton du vault
-Et dont les credentials git ouvrent le remote du vault
+Et dont les credentials git du poste ouvrent le remote du vault
 Quand l'utilisateur ouvre son guide
-Alors l'étape des connexions est montrée faite
-Et si ni le jeton du vault ni les credentials git du poste n'ouvrent le remote, l'étape est à faire et dit qu'il faut l'un des deux
+Alors l'étape des connexions est montrée à faire, et dit qu'il faut le jeton du vault
+Et les credentials git du poste ne comptent pas : seul le jeton du vault, donné par la configuration du poste ou saisi par le tech lead, ouvre le remote
 ```
 
 ## Hors périmètre
 
 - Le contenu des étapes : les jetons (voir req-043, et adr-087 connexion éteinte), le clone d'un repository sur le poste (voir req-066 ; req-044 reste le choix de la tranche partagée), le dépôt d'un fichier dans l'inbox par une conversation (voir req-067).
-- Les faits qui rendent chaque étape faite sont ceux de `ftr-004#d25` `[déclaré]` (product owner d'agf-studio, 2026-10-22) : connexions quand les deux jetons GitLab sont présents, se déchiffrent et n'ont pas atteint leur date d'expiration (connexion allumée), ou, connexion éteinte, quand le jeton GitHub et le jeton du code sont donnés et acceptés et que le remote du vault s'ouvre avec son jeton ou avec les credentials git du poste (`adr-072`, réponse du product owner d'agf-studio du 2026-10-22, `ftr-004#d26`) ; repositories liés quand au moins un repository déclaré est cloné et à jour sur le poste ; inbox quand au moins un document est dans « inbox/ » de la branche principale du vault ; démarrage quand un premier PRD y est fusionné.
+- Les faits qui rendent chaque étape faite sont ceux de `ftr-004#d25` `[déclaré]` (product owner d'agf-studio, 2026-10-22) : connexions quand les deux jetons GitLab sont présents, se déchiffrent et n'ont pas atteint leur date d'expiration (connexion allumée), ou, connexion éteinte, quand le jeton GitHub et le jeton du code sont donnés et acceptés et que le remote du vault s'ouvre avec le jeton du vault, donné par la configuration du poste, jamais avec les credentials git du poste (`adr-087`, réponse du product owner d'agf-studio du 2026-11-01, voir la décision de `ftr-004` qui la porte) ; repositories liés quand au moins un repository déclaré est cloné et à jour sur le poste ; inbox quand au moins un document est dans « inbox/ » de la branche principale du vault ; démarrage quand un premier PRD y est fusionné.
 - L'étape « configuration » est retirée du guide (`ftr-004#d25`).
 - Le délai de 60 s suit `adr-095` : le remote relu au moins toutes les 30 s et le guide relu par le front toutes les 30 s.
 - Connexion éteinte, les jetons de la configuration du poste sont vérifiés au démarrage, puis de nouveau à une lecture du guide quand la dernière vérification date de plus de 15 minutes `[hypothèse]` (`adr-087`).

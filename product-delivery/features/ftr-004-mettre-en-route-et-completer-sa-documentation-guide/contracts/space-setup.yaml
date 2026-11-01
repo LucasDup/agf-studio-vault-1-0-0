@@ -2,7 +2,7 @@ paths:
   /api/v1/spaces/{trigramme}/setup:
     get:
       operationId: getSpaceSetup
-      summary: Le guide de premier usage du membre qui le lit, ses quatre étapes calculées sur l'état actuel de l'espace et du poste (req-046#ac1, ac2, ac5, ac6, ac7, ac8, ac9, ac10)
+      summary: Le guide de premier usage du membre qui le lit, ses quatre étapes calculées sur l'état actuel de l'espace et du poste (req-046#ac1, ac2, ac5, ac6, ac7, ac8, ac9, ac10, ac11)
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
         - name: If-None-Match
