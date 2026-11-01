@@ -2,7 +2,7 @@
 id: sty-076
 type: story
 title: Lire les invitations et ouvrir leur question dans son état actuel
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-082]
 depends_on: [sty-075]
@@ -85,3 +85,9 @@ Le builder remplace la validation générale des préfixes par les motifs connus
 - **d3** · 2026-10-29 · Passage au statut ready confirmé pour les stories de ftr-013 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d4** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 à c4 : rapports 32r (vérification), 36b (plafond de quatre processus CLI partagé avec les contrôles de workflow, tests HTTP des deux lectures et du contrat OpenAPI, cas limites du lecteur), 36f (réponse dépassée côté front), 24 tour 2, revue indépendante 03p (mutations détectées, fusion acceptée) et durcissement 37b (constante unique, active() atomique, libération du permis après échec, réveil d'une feuille en attente de permis), suite du back à 665 tests verts sur 92fdb74. Exceptions acceptées [déclaré] : les charges réelles de processus et de déconnexion sur un vrai serveur restent optionnelles et ne sont pas faites ; la route question valide la clé avant de lire le vault, ce qui est une note de cohérence et non un écart de critère ; hors quarantaine, le plafond est strict, et sur process-cleanup-unconfirmed il est documenté au mieux (Javadoc de AgfMethodProcessLimiter).
+  - Raison : Cette décision enregistre les preuves et les exceptions demandées par la confirmation du passage à done.
+  - Décidé par : analyst
+- **d5** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après revues 03p et 37b)
+  - Décidé par : analyst (mandat du product owner, après revues 03p et 37b)

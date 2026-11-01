@@ -2,7 +2,7 @@
 id: req-082
 type: requirement
 title: Reprendre le travail sur un artefact depuis l'aperçu du produit
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -90,3 +90,6 @@ Et les comptes et le filtre par statut restent accessibles indépendamment de ce
 - **d1** · 2026-10-29 · Revue indépendante mission 21 : verdict global bon. Structure solide ; comportement, périmètre et critères corrects ; six critères ac1 à ac6 conservés et décidables. Validation du requirement proposed pour ftr-013, sans preuve de réalisation ni passage active.
   - Raison : Énoncé EARS de reprise documentaire ; ouverture sans envoi ni activation ; état courant ou historique, ordre déterministe et indisponibilité distincte. Les obligations techniques restent dans les ADR074/075/076 et sty-076. Couverture calculée complète ; aucune régression de critère.
   - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (mandat du product owner)
+  - Décidé par : analyst (mandat du product owner)
