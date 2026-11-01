@@ -2,7 +2,7 @@
 id: sty-027
 type: story
 title: "La conversation s'affiche à côté de l'artefact ou en page entière, avec l'artefact comme contexte de l'agent"
-status: ready
+status: done
 template_version: 3
 requirements: [req-029, req-048]
 depends_on: [sty-020]
@@ -25,7 +25,8 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 1. **Le panneau ne masque pas l'artefact** (`sty-027#c1`)
    **Étant donné** la conversation ouverte en panneau à côté de la page d'un artefact
    **Quand** l'utilisateur lit l'artefact et écrit dans la conversation
-   **Alors** la page de l'artefact reste lisible à côté du panneau
+   **Alors** la page de l'artefact reste lisible à côté du panneau, sur un écran de plus de 1000 px
+   **Et** sur un écran de 1000 px ou moins, la conversation prend toute la surface et l'artefact se retrouve en refermant le panneau
 
 ## Références
 
@@ -65,3 +66,9 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 - **d9** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d10** · 2026-11-01 · Disposition compacte tranchée par le product owner le 2026-11-01 (option A) : à 1000 px ou moins, la conversation prend toute la surface et cache l'artefact ; c1 le dit. Preuves et exceptions pour le passage à done. [observé] req-029#ac1 et c1 : workspace-chat-layout.spec.ts, profil large de la CI à 1400 px (le lecteur est présent à côté du panneau, le panneau de 320 à 400 px) et profil compact (la conversation prend la surface, rapport 64, mutation détectée) ; req-048#ac2 : side-chat.component.spec.ts (la conversation part de l'artefact courant : create avec la clé) et LocalChatTest#the_current_artifact_key_reaches_the_agent_prompt_and_session (l'artefact est dans le prompt de l'agent, rapport 55) ; req-048#ac3 : le même spec de mise en page (après l'agrandissement le même fil de messages et la même conversation restent). Front main f0cba1c (448 + 2 specs), back main 049b773. Exceptions acceptées [déclaré] : la lisibilité réelle n'est pas mesurée par un test visuel, seulement par l'ordre des colonnes, les largeurs et la présence du lecteur ; l'ouverture dans un navigateur avec un vrai agent n'a pas été rejouée.
+  - Raison : Enregistre la décision de disposition et les preuves demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d11** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après audit 54 et décision sty-027)
+  - Décidé par : analyst (mandat du product owner, après audit 54 et décision sty-027)

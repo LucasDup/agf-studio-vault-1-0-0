@@ -2,7 +2,7 @@
 id: req-029
 type: requirement
 title: Discuter avec le super agent à côté d'un artefact
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -56,3 +56,9 @@ Et la page de l'artefact reste lisible
 
 - Le runtime du super agent : voir `req-056` et `adr-046`.
 - Ce que la discussion fait sur l'artefact : les agents lisent et écrivent les artefacts de l'espace (`cap-super-agent#d3`), voir `req-048` pour l'écriture et `req-049` pour la relecture et « OK ».
+
+## Décisions
+
+- **d1** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (mandat du product owner)
+  - Décidé par : analyst (mandat du product owner)

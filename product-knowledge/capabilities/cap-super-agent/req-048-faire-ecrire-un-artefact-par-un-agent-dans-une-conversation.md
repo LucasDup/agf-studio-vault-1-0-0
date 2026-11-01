@@ -2,7 +2,7 @@
 id: req-048
 type: requirement
 title: Faire écrire un artefact par un agent dans une conversation
-status: proposed
+status: active
 template_version: 3
 kind: functional
 provenance: null
@@ -52,3 +52,9 @@ Alors la conversation occupe la page avec tous ses messages
 ## Hors périmètre
 
 - La validation et la fusion des changements proposés (voir req-049).
+
+## Décisions
+
+- **d1** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (mandat du product owner)
+  - Décidé par : analyst (mandat du product owner)
