@@ -2,7 +2,7 @@
 id: sty-039
 type: story
 title: "La progression de l'espace présente les dix types et leurs comptes"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-092]
@@ -89,5 +89,11 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
   - Raison : Revue indépendante du découpage ftr-027 et décision explicite du coordinateur d'accepter les corrections bornées ; titre, description, critères, taille, hypothèses et checklist relus. La preuve de fraîcheur distante reste sty-093 et n'est pas déclarée prête.
   - Décidé par : reviewer
 - **d11** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d12** · 2026-11-01 · Verdict global : excellent — req-047#ac1, ac3, ac5, ac6, ac8, ac9 et c1-c2 sont vérifiés pour la tranche locale déclarée : dix types ordonnés, KPI multiples, requirements rattachés aux features, opportunities promues, exclusions, absence et erreurs sans faux comptes, liaison au second vault et démarrage sans MongoDB ni conversation. [observé] [mesure]
+  - Raison : Revue indépendante du calcul fondé sur les sorties agf-method, des tests métier/CLI réels et des composants navigateur ; six contrôles combinés réels ont confirmé sélection, comptes, ETag, panne et reprise (/tmp/agf-progression-integration-review/combined-summary.json). Les tests de liaisons et de service couvrent inconnus, doublons, saturation, échéance et absence de repli. Intégration agf-studio-back e3e4a71 / agf-studio-front 3c3640a ; 195 tests combinés et construction passent. La connexion métier reste fermée par défaut en attendant ftr-007 : aucune autorisation partagée ni fraîcheur distante n’est présentée comme vérifiée.
+  - Décidé par : reviewer
+- **d13** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer

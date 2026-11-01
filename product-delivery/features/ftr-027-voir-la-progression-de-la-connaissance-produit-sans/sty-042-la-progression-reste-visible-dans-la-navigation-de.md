@@ -2,7 +2,7 @@
 id: sty-042
 type: story
 title: "La progression reste visible dans la navigation de tous les écrans de l'espace"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
@@ -67,5 +67,11 @@ Un membre retrouve la progression à jour dans la navigation et sur l'accueil de
   - Raison : Revue indépendante du découpage ftr-027 et décision explicite du coordinateur d'accepter les corrections bornées ; titre, description, critères, taille, hypothèses et checklist relus. La preuve de fraîcheur distante reste sty-093 et n'est pas déclarée prête.
   - Décidé par : reviewer
 - **d8** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d9** · 2026-11-01 · Verdict global : excellent — req-047#ac1, ac6 et c1-c2 vérifiés : accueil et navigation consomment le même état et une seule relecture ; les réponses anciennes ne traversent pas un changement d’espace, une panne retire les comptes, et un 304 valide préserve la représentation autorisée. [observé] [mesure]
+  - Raison : Tests du service et des composants relus indépendamment : navigation sur un artefact, source unique, absence de requêtes concurrentes, annulation lors du changement de vault, ETag et Retry-After. La vérification navigateur sans simulation HTTP a observé une modification réelle du clone local en 29,365 s puis une panne et sa reprise (/tmp/agf-progression-integration-review/combined-summary.json). Back e3e4a71 et front 3c3640a intégrés ; tests combinés et construction réussis. Ce délai local ne prouve pas req-047#ac7 : sty-093 conserve la mesure depuis un vrai remote, et ftr-027 reste incomplète.
+  - Décidé par : reviewer
+- **d10** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer

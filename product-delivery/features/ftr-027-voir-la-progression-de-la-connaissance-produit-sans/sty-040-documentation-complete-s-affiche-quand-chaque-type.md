@@ -2,7 +2,7 @@
 id: sty-040
 type: story
 title: "« Documentation complète » s'affiche seulement quand toutes les lignes sont au vert"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
@@ -56,5 +56,11 @@ Un membre de l'espace voit la mention « Documentation complète » dès que les
   - Raison : Revue indépendante du découpage ftr-027 et décision explicite du coordinateur d'accepter les corrections bornées ; titre, description, critères, taille, hypothèses et checklist relus. La preuve de fraîcheur distante reste sty-093 et n'est pas déclarée prête.
   - Décidé par : reviewer
 - **d8** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d9** · 2026-11-01 · Verdict global : excellent — req-047#ac2, ac3 et ac8 vérifiés : la mention Documentation complète exige les dix lignes vertes avec des totaux non nuls ; un type absent ou dont tous les artefacts sont exclus reste à faire. [observé] [mesure]
+  - Raison : Revue indépendante du calcul et des assertions de composants : AgfMethodProgressReaderTest vérifie complétude, absence, exclusions et promotion ; space-progress.component.spec.ts et space-progress.service.spec.ts vérifient le rendu et rejettent une réponse contradictoire. Les corrections finales ont passé 179 tests navigateur ciblés et construction, et le back intégré e3e4a71 a passé 195 tests combinés sans échec. Front intégré 3c3640a. Cette preuve du rendu ne déclare ni la connexion partagée ni la fraîcheur distante livrées.
+  - Décidé par : reviewer
+- **d10** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
