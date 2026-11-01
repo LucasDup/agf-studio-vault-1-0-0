@@ -2,7 +2,7 @@
 id: sty-021
 type: story
 title: "Un super agent qui ne peut pas répondre le dit dans la conversation en nommant la cause"
-status: ready
+status: done
 template_version: 4
 requirements: [req-029, req-056]
 depends_on: [sty-020]
@@ -64,3 +64,9 @@ Quand le harnais ne peut pas ouvrir une session, l'utilisateur lit la cause dans
 - **d8** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d9** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 : OpenFailureCauseTest (chaînes réelles du rapport 51 : modèle refusé, CLI absent par chemin ou conteneur mort au lancement code 127/126, connexion refusée et hôte inconnu restent la cause générale), CopilotSdkAgentSessionAdapterTest (code nommé, aucun message ni jeton bruts, conteneur fermé une fois, aucune attente de réessai), DockerContainerEngineTest (code de sortie et fin de sortie expurgée), LocalChatTest (trois codes dans l'événement d'erreur, aucun texte brut) et la spec du front (une phrase par cause, aucun texte brut) ; vérification avec le jeton du product owner (rapport 51) : le message réel d'un modèle refusé est reconnu, un conteneur sans copilot est maintenant reconnu comme CLI absent. c2 : agent.close appelé, conteneur retiré, git status vide, rien de proposé (LocalChatTest). Back main 68ed6b5, front main bd584ba. Phrases confirmées par le product owner le 2026-11-01 [déclaré]. Exception acceptée [déclaré] : la cause « politique de l'organisation » reste une hypothèse, aucun texte d'erreur réel n'existe dans le SDK 1.0.25 ni le CLI 1.0.102 ; un modèle interdit par politique apparaîtrait probablement comme un modèle refusé ; à tester avec un compte dont l'organisation bloque Copilot. Exception : le lancement avec un réseau configuré ne vérifie pas que le processus est vivant, donc un conteneur mort s'y voit comme des connexions refusées répétées (cause générale).
+  - Raison : Enregistre les preuves et les exceptions demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d10** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, phrases confirmées)
+  - Décidé par : analyst (mandat du product owner, phrases confirmées)

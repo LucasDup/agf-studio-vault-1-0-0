@@ -2,7 +2,7 @@
 id: sty-026
 type: story
 title: "Un agent qui fait attendre s'interrompt sans rien fusionner"
-status: ready
+status: done
 template_version: 3
 requirements: [req-051]
 depends_on: [sty-020, sty-023]
@@ -69,3 +69,9 @@ L'utilisateur voit une indication de progression et un bouton « Interrompre » 
 - **d9** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c1 (la session est fermée) et c2 (le fichier écrit est listé à la relecture, prouvé par le test du rapport 43).
   - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
   - Décidé par : analyst
+- **d10** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 : front side-chat.component.spec.ts (describe « slow reply », fake timers : rien avant 10 s, bouton et indication à 10 s, clic Interrompre appelle api.interrupt, fin interrompue, nouveau message accepté, mutations A et B détectées, rapport 41 tours 1 et 2) ; back LocalChat.interrupt ferme la session et vérifie que la tête n'a pas bougé (LocalChatLifecycleTest) ; c2 : LocalEvolutionWorkflowTest#file_written_before_interrupt_is_listed_in_staged_review_without_commit_or_merge (rapport 43, mutation détectée). Back main 217d0cf puis 35c10fd, front main a6492d2. req-051 aligné sur le livré par req-051#d1. Exceptions acceptées [déclaré] : l'interruption ferme la session par démontage plutôt que par un abandon du SDK ; un rechargement de page en cours de tour relance le compteur de 10 s côté front ; la phrase « L'agent travaille encore… » reste une hypothèse d'EXPERIENCE.md à confirmer ; l'interruption d'un vrai agent n'a pas été rejouée dans un navigateur.
+  - Raison : Enregistre les preuves et les exceptions demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d11** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après revue des rapports)
+  - Décidé par : analyst (mandat du product owner, après revue des rapports)

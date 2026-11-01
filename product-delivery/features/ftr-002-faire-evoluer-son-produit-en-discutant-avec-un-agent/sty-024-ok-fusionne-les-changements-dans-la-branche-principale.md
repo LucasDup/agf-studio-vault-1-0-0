@@ -2,7 +2,7 @@
 id: sty-024
 type: story
 title: "« Terminer et publier » fusionne les changements approuvés dans la branche principale du vault, la publie vers origin et porte l'identité configurée"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-049]
 depends_on: [sty-023]
@@ -29,7 +29,7 @@ Un participant demande « Terminer et publier » dans l'écran de relecture et r
    **Et** le contrôle de cohérence d'agf-method passe sur les artefacts concernés
    **Et** la branche principale n'est poussée vers origin qu'après ce contrôle
 2. **La fin de workflow publie par un push vers origin avec l'identité configurée** (`sty-024#c2`)
-   **Étant donné** un origin et un credential de publication configurés côté back end, jamais dans le conteneur de session
+   **Étant donné** un origin et, pour une adresse https, le jeton de publication configuré côté back end, jamais dans le conteneur de session ni dans l'adresse du remote
    **Quand** la fusion est faite
    **Alors** la branche principale est poussée vers origin et le succès n'est annoncé qu'une fois prouvé que origin porte le résultat
    **Et** les commits portent l'identité configurée de l'utilisateur
@@ -50,8 +50,8 @@ Un participant demande « Terminer et publier » dans l'écran de relecture et r
    **Alors** le diff est contrôlé contre le jeton de la session et les motifs de secrets d'adr-051 avant le commit
    **Et** le commit est refusé, sans fusion de ce diff
    **Et** la conversation dit quel fichier a été refusé et quel contrôle l'a refusé, sans afficher la valeur du secret
-6. **Sans origin ou sans credential, la fin est refusée** (`sty-024#c6`)
-   **Étant donné** aucun origin ou aucun credential de publication configuré
+6. **Sans origin ou sans jeton de publication, la fin est refusée** (`sty-024#c6`)
+   **Étant donné** aucun origin, ou une adresse https sans jeton de publication configuré
    **Quand** le participant demande « Terminer et publier »
    **Alors** la demande est refusée en disant ce qui manque
    **Et** rien n'est fusionné et aucun mode « local seul » n'est activé
@@ -107,4 +107,7 @@ Un participant demande « Terminer et publier » dans l'écran de relecture et r
   - Décidé par : reviewer
 - **d12** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. Titre, description, c1, c2, c4 (la seconde publication est refusée et peut être redemandée, option A), nouveau c6 (sans origin ou credential, refus) ; c3 et c5 inchangés.
   - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
+  - Décidé par : analyst
+- **d13** · 2026-11-01 · c2 et c6 précisés le 2026-11-01 sur décision du product owner (option B) : le push s'authentifie par un jeton de publication dédié, lu par le back dans son environnement (AGF_STUDIO_GIT_TOKEN), jamais dans l'adresse du remote (adr-088), jamais en argument, jamais dans le conteneur de session ; il n'est exigé que pour une adresse https. Sans jeton pour une adresse https, ou sans origin, la fin est refusée avant toute fusion en disant ce qui manque (origin-missing livré, credentials-required en cours de construction). Aucun mode local seul.
+  - Raison : Le critère parlait d'un « credential » sans dire comment le back le reçoit ; les jetons portent les droits (product owner) et le moteur git isole sa configuration.
   - Décidé par : analyst
