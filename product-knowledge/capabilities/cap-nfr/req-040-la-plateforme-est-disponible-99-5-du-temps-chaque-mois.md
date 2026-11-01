@@ -10,7 +10,7 @@ slice: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-093, adr-047]
+adrs: [adr-093, adr-102]
 ---
 
 # req-040 · La plateforme est disponible 99,5 % du temps chaque mois

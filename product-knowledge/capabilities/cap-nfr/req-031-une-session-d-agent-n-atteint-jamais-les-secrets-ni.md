@@ -9,7 +9,7 @@ provenance: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-083, adr-047]
+adrs: [adr-083, adr-102]
 ---
 
 # req-031 · Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session

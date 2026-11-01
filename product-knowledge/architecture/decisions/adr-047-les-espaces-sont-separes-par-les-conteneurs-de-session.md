@@ -2,7 +2,7 @@
 id: adr-047
 type: adr
 title: "Les espaces sont séparés par les conteneurs de session ; un seul trigramme sur le serveur au MVP"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-045

@@ -2,7 +2,7 @@
 id: adr-101
 type: adr
 title: "Le back end garde un clone de lecture du vault par espace et un clone en lecture seule de chaque repository de code lié, relus à intervalle fixe et avancés en avance rapide seule sous leur propre verrou, sans webhook"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-095

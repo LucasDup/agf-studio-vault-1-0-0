@@ -33,7 +33,7 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 - La connexion par un jeton GitHub collé, la saisie des jetons GitLab et le suivi de leur expiration : ils sont dans `ftr-007`, de la tranche locale (`prd#d41`, `ftr-001#d3`).
 - L'affichage des repositories liés avec leur rôle : il est dans `ftr-005`, de la tranche locale (`ftr-001#d4`).
 - Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`).
-- Plusieurs trigrammes sur le serveur (`adr-047`).
+- Plusieurs trigrammes sur le serveur (`adr-102`).
 - Le setup guidé et la progression (`ftr-004`).
 
 **Contraintes**
