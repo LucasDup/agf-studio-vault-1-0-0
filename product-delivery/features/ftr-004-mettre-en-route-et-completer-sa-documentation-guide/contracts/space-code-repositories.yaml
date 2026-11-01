@@ -2,12 +2,12 @@ paths:
   /api/v1/spaces/{trigramme}/code-repositories:
     get:
       operationId: listSpaceCodeRepositories
-      summary: Les repositories de code que le vault déclare, chacun avec son état sur le poste (req-066#ac1, ac3, ac11, ac12)
+      summary: Les repositories de code que le vault déclare, chacun avec l'état de son clone chez le back end (req-066#ac1, ac3, ac11, ac12)
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
       responses:
         "200":
-          description: Un élément par repository déclaré, dans l'ordre de la déclaration ; un repository que le vault ne déclare plus n'y est pas (req-066#ac12).
+          description: Un élément par repository déclaré, dans l'ordre de la déclaration ; un repository que le vault ne déclare plus n'y est pas (req-066#ac12). L'état et le clone sont ceux de l'espace du chemin seul ; le même repository lié à un autre espace a son propre clone (adr-022).
           content:
             application/json:
               schema:
@@ -28,7 +28,7 @@ paths:
           description: Trigramme inconnu (`space-not-found`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
-          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`, délai de 10 secondes, adr-015).
+          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`, délai de 10 secondes, adr-015), ou le limiteur des lancements de la commande refuse la demande parce que sa file est pleine (adr-015) ; `Retry-After` dit quand réessayer.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -37,7 +37,7 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     post:
       operationId: linkSpaceCodeRepository
-      summary: Lier un repository déclaré, ce qui le clone sur le poste (req-066#ac1, ac2, ac5, ac8, ac14)
+      summary: Lier un repository déclaré, ce qui le fait cloner par le back end, en lecture seule, dans `code/{trigramme}/{name}/` de son dossier des données (adr-022, adr-023, req-066#ac1, ac2, ac5, ac8, ac14)
       description: |
         Tout membre de l'espace lie un repository (req-066#ac2, adr-018).
         Les refus qui se savent avant le clone répondent tout de suite, sans rien écrire : jeton du code absent (req-066#ac5), repository non déclaré (req-066#ac8).
@@ -52,7 +52,7 @@ paths:
               $ref: "#/components/schemas/CodeRepositoryLink"
       responses:
         "202":
-          description: Le repository est ajouté aux repositories liés et son clone est lancé, ou était déjà lancé ou fait (req-066#ac14).
+          description: Le repository est ajouté aux repositories liés de l'espace et son clone, fait par le back end sous le verrou de (espace, repository), est lancé, ou était déjà lancé ou fait ; deux « Lier » simultanés font un seul clone (req-066#ac14, adr-023).
           headers:
             Location:
               description: "`/api/v1/spaces/{trigramme}/code-repositories/{name}`."
@@ -82,7 +82,7 @@ paths:
           description: Le vault ne déclare pas ce repository (`code-repository-not-declared`, req-066#ac8), ou aucun jeton du code n'est donné (`code-token-missing`, req-066#ac5) ; rien n'est écrit.
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
-          description: L'écriture de l'agrégat espace échoue ou dépasse le délai (`space-code-repositories-unavailable`) ; rien n'est changé.
+          description: L'écriture de l'agrégat espace échoue ou dépasse le délai, ou le limiteur des lancements de la commande refuse la demande parce que sa file est pleine (`space-code-repositories-unavailable`, adr-015) ; rien n'est changé et aucun clone n'est lancé. `Retry-After` dit quand réessayer.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -92,7 +92,7 @@ paths:
   /api/v1/spaces/{trigramme}/code-repositories/{name}:
     get:
       operationId: getSpaceCodeRepository
-      summary: L'état d'un repository déclaré sur le poste, dont celui de son clone (req-066#ac1, ac6, ac7, ac10, ac11, ac13)
+      summary: L'état d'un repository déclaré, dont celui de son clone chez le back end (req-066#ac1, ac6, ac7, ac10, ac11, ac13)
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
         - { name: name, in: path, required: true, schema: { type: string } }
@@ -117,7 +117,7 @@ paths:
           description: Trigramme inconnu (`space-not-found`), ou repository que le vault ne déclare pas (`code-repository-not-declared`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
-          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`).
+          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai, ou le limiteur des lancements de la commande refuse la demande parce que sa file est pleine (`space-code-repositories-unavailable`, adr-015). `Retry-After` dit quand réessayer.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -126,14 +126,14 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     delete:
       operationId: unlinkSpaceCodeRepository
-      summary: Délier un repository, ce qui supprime son clone du poste (req-066#ac4, ac9)
-      description: "Idempotent : délier un repository non lié répond 204 sans rien changer. Un clone en cours est arrêté et ce qu'il a écrit supprimé."
+      summary: Délier un repository, ce qui supprime son clone de cet espace, `code/{trigramme}/{name}/`, jamais celui d'un autre espace (req-066#ac4, ac9, adr-022, adr-023)
+      description: "Idempotent : délier un repository non lié répond 204 sans rien changer. Un clone en cours est arrêté et ce qu'il a écrit supprimé. La suppression attend le verrou de (espace, repository) et n'a donc pas lieu pendant une avance du clone (adr-023) ; le clone du même repository dans un autre espace n'est ni lu ni attendu."
       parameters:
         - { name: trigramme, in: path, required: true, schema: { type: string, pattern: "^[a-z]{3}$" } }
         - { name: name, in: path, required: true, schema: { type: string } }
       responses:
         "204":
-          description: Le repository n'est plus lié et son clone n'est plus dans le dossier des données.
+          description: Le repository n'est plus lié dans cet espace et son clone n'est plus dans `code/{trigramme}/{name}/` du dossier des données.
         "401":
           description: Connexion allumée, aucune session valide (`session-required`, `session-expired`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
@@ -180,14 +180,14 @@ components:
           enum: [non-lie, clonage, lie, echec]
           description: |
             `non-lie` : absent de la liste des repositories liés de l'espace.
-            `clonage` : dans la liste, clone en cours ou repris après un arrêt du back end ; jamais montré lié (req-066#ac10).
-            `lie` : dans la liste, clone complet (req-066#ac1).
+            `clonage` : dans la liste, clone fait par le back end en cours ou repris après un arrêt du back end ; jamais montré lié (req-066#ac10).
+            `lie` : dans la liste, clone complet et en lecture seule (req-066#ac1).
             `echec` : dans la liste, le dernier clone a échoué, sans clone partiel ; `cloneError` dit la cause (req-066#ac6, ac7, ac13) ; le back end réessaie à la relecture suivante [hypothèse].
         revision:
           type:
             - string
             - "null"
-          description: Le commit du clone, `null` sans clone complet.
+          description: Le commit du clone de cet espace (`code/{trigramme}/{name}/`), `null` sans clone complet.
         cloneError:
           type:
             - string
@@ -206,6 +206,15 @@ components:
             - "null"
           format: date-time
           description: La date de la dernière relecture réussie du remote, `null` sans clone.
+        mainBranches:
+          type:
+            - array
+            - "null"
+          items:
+            type: string
+          description: |
+            Les branches principales du repository, telles que les documents d'architecture les présentent, rien de plus (ni dernier commit, ni autre information) ; en lecture seule, jamais envoyée par le client (ftr-004#d30).
+            Optionnelle : cette information vient d'une évolution d'agf-method pas encore disponible, lue dans le clone du repository `[hypothèse]` ; tant que l'évolution n'est pas livrée, ou sans clone complet, le champ est absent ou `null`, et le front n'en montre rien.
     Problem:
       type: object
       required: [title, status, code]
