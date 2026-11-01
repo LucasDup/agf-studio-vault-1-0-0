@@ -2,7 +2,7 @@
 id: sty-083
 type: story
 title: "Masquer les panneaux et retrouver le travail en cours"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-079]
 depends_on: [sty-075, sty-078]
@@ -64,4 +64,10 @@ La mémoire reste limitée à l’espace ouvert ; aucun brouillon n’est promis
   - Décidé par : coordinateur (sous mandat du product owner)
 - **d8** · 2026-11-01 · Défaut D1 levé (req-079#ac2) : la position du panneau de conversation est désormais restaurée après masquage puis réouverture. Cause : l'élément qui défile est la section du panneau (les événements de défilement ne remontent pas, seule la liste des messages était mémorisée) et la prise de focus de la zone de saisie à la réouverture faisait défiler en bas. Correction fusionnée sur main du front (aa23277) : mémorisation du panneau sous sa propre clé, focus sans défilement avant la restauration, ancrage de défilement désactivé ; spec rouge avant la correction, verte après (395 specs). Vérifié dans un navigateur sur l'aperçu local (rapport 11r5) : positions 0, 60, 100 et 120 restaurées exactement après masquage/réouverture et après masquage/affichage de la lecture ; la lecture garde aussi sa position. Reste non testé : un transcript réel avec des messages, faute de jeton Copilot dans l'aperçu.
   - Raison : [observé] rapports 23f et 11r5 ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d9** · 2026-11-01 · req-079#ac7 satisfait à la lettre : la zone centrale, panneau de lecture masqué, propose désormais « Afficher la lecture » et « Aller à la recherche » (ou choisir un artefact dans l'arbre), sans rien lancer (front main 39fa796, rapport 29f, spec tuant la mutation). Avec d7 (preuves specs et navigateur) et d8 (D1 corrigé), chaque critère est prouvé ; limite acceptée : la position d'un transcript réel avec messages n'a pas été observée dans l'aperçu local (un seul tour d'agent, transcript court), la position du panneau l'est.
+  - Raison : [observé] rapports 20r, 21f, 22, 11r5, 29f ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d10** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)
