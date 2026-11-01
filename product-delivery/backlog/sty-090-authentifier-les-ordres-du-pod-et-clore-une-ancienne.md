@@ -2,7 +2,7 @@
 id: sty-090
 type: story
 title: Authentifier les ordres du pod et clore une ancienne génération
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
@@ -65,3 +65,12 @@ Cette story de livraison fournit le protocole interne signé réutilisable par l
 - ftr-015 ; `product-delivery/features/ftr-015-executer-les-conversations-dans-un-runtime-isole-et/contracts/git-auxiliary.yaml`.
 - `product-knowledge/architecture/documents/runtime-isole-durable.md`, frontières et plan de livraison.
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/ContainerEngine.java` — frontière actuelle du runtime, à préserver.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Verdict global : excellent. [observé] Revue indépendante critique et cas limites : authentification des octets exacts, anti-rejeu atomique, corrélation de réponse, clôture concurrente et reprise fermée sont vérifiables. Les deux lacunes de forme sont corrigées : 400/413 vides non signés pour un corps non corrélable, et admission bornée 503 sans consommation du numéro. [déclaré] L'orchestrateur accepte ces précisions et la réalisation. Aucun parcours métier ni activation complète n'est revendiqué.
+  - Raison : Les six critères, la checklist et les références ont été relus ; zéro finding et aucune gate script échouée. Les valeurs des limites restent une configuration explicite, non un engagement produit implicite.
+  - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

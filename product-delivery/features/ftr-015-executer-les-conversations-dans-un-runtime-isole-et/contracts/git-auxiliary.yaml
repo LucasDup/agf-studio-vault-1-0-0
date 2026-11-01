@@ -17,6 +17,13 @@ info:
     Les entiers generation et sequence restent dans la plage exacte de JSON.
     Un corps non authentifié reçoit seulement 401 sans donnée du pod et sans
     signature ; le client traite toute réponse non signée comme non prouvée.
+    Un corps hors limite reçoit 413 vide non signé ; un encodage ou schéma
+    invalide reçoit 400 vide non signé, même si sa signature est correcte :
+    aucune identité non validée n'est recopiée dans une réponse. Les limites
+    d'octets et d'attente d'admission sont explicites et configurables, jamais
+    illimitées. Une attente d'admission expirée reçoit 503 signé sans consommer
+    le numéro ni lancer le handler. L'exclusivité d'un effet commencé demeure
+    jusqu'à sa fin prouvée ; le délai du transport ne libère pas cette barrière.
     Les refus d'un ordre authentifié sont signés avec son identifiant, sa
     génération et son numéro, sans exposer les valeurs courantes à un tiers.
     Toutes les commandes, fence compris, passent une seule section exclusive.
@@ -42,6 +49,10 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Command'}
       responses:
+        '400':
+          description: Encodage ou schéma invalide ; réponse vide non signée, aucun effet.
+        '413':
+          description: Corps hors limite ; réponse vide non signée, aucun effet.
         '200':
           description: Résultat authentifié, accepté seulement pour l'ordre envoyé.
           headers:
