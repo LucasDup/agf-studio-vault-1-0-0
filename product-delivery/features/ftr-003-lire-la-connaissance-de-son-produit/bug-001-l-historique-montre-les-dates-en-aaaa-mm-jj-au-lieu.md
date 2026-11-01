@@ -2,7 +2,7 @@
 id: bug-001
 type: bug
 title: "L'historique montre les dates en AAAA-MM-JJ au lieu de JJ/MM/AAAA"
-status: draft
+status: done
 template_version: 2
 severity: P3
 requirements: [req-024]
@@ -52,3 +52,15 @@ Les autres écrans qui montrent une date sont à relire avec la même règle.
 - req-024#ac1 — l'historique d'un artefact
 - agf-studio-front:src/app/artifacts/artifact-history.component.ts — `[observé]`
 - Rapport de la passe UX du 2026-10-21, constat 1
+
+## Décisions
+
+- **d1** · 2026-11-01 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
+  - Raison : confirmé par analyst (mandat du product owner, bug relu en entier)
+  - Décidé par : analyst (mandat du product owner, bug relu en entier)
+- **d2** · 2026-11-01 · Correction livrée et vérifiée [observé] : l'historique affiche les dates en JJ/MM/AAAA (front 7eeb615 spec rouge avant correction, 791d68e correction par le pipe date déjà utilisé ailleurs). La suite du front passe à 420 puis 424 specs, dont celles de l'historique (req-024#ac1, req-024#ac5, nouvelle spec du 21 octobre 2026). Les autres écrans à date (aperçu du vault, question résolue de la page d'un artefact, journal des décisions) étaient déjà en JJ/MM/AAAA et couverts par resumption.component.spec.ts et les specs du journal. Reste hors de ce bug : le journal des décisions garde son propre formatage de date (repli « inconnue »), à unifier plus tard.
+  - Raison : Preuve du critère 1 (comportement attendu) et du critère 2 (tests de la condition corrigée) ; le critère 3 (aucun changement) ne s'applique pas.
+  - Décidé par : analyst
+- **d3** · 2026-11-01 · Passage au statut done confirmé : Soit les critères 1 et 2 sont tenus, soit le critère 3 est tenu et sa preuve est enregistrée dans une décision.
+  - Raison : confirmé par analyst (mandat du product owner, après revue du diff et suite verte)
+  - Décidé par : analyst (mandat du product owner, après revue du diff et suite verte)
