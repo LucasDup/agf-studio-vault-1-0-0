@@ -3,7 +3,7 @@ id: sty-045
 type: story
 title: "Le setup peut être sauté et les étapes déjà faites restent faites"
 status: draft
-template_version: 3
+template_version: 4
 requirements: [req-046]
 depends_on: [sty-043]
 role: builder
@@ -14,16 +14,17 @@ repositories: [agf-studio-back, agf-studio-front]
 
 ## Description
 
-Un membre de l'espace saute le setup et entre dans l'espace sans le tutoriel, la progression restant visible (`req-046`).
+Un utilisateur saute son guide pour lui seul et le reprend depuis la navigation sans changer les étapes calculées pour l'espace (`req-046`).
 
 ## Critères d'acceptation
 
 - `req-046#ac3` — le saut du setup et les étapes déjà faites qui restent faites
+- `req-046#ac4` — reprise du guide propre au membre
 
 1. **Le setup sauté peut reprendre** (`sty-045#c1`)
-   **Étant donné** l'espace « ABC » dont le setup a été sauté à l'étape configuration
+   **Étant donné** l'espace « ABC » dont l'utilisateur a sauté le guide et dont la première étape non faite est inbox
    **Quand** un membre de l'espace reprend le setup
-   **Alors** le setup reprend à l'étape configuration
+   **Alors** son guide reprend à l'étape inbox
    **Et** les étapes déjà faites restent montrées comme faites
 2. **La progression reste visible après le saut** (`sty-045#c2`)
    **Étant donné** l'espace « ABC » dont le setup a été sauté
@@ -37,7 +38,8 @@ Un membre de l'espace saute le setup et entre dans l'espace sans le tutoriel, la
 ## Références
 
 - jrn-012 — variante « Setup sauté »
-- `ftr-004#q2` — qui peut sauter, pour qui, et le saut avant les connexions restent à décider par le product owner
+- `ftr-004#d15`, `ftr-004#d32` — guide personnel de l'utilisateur de l'espace
+- `contracts/space-setup.yaml` (ftr-004) — opérations du guide et du saut
 - `sc-012`, `sc-012#st1`, `sc-012#st5`
 
 ## Décisions
@@ -60,3 +62,6 @@ Un membre de l'espace saute le setup et entre dans l'espace sans le tutoriel, la
 - **d6** · 2026-10-22 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
   - Décidé par : reviewer
+- **d7** · 2026-11-01 · Le guide est personnel : son saut et sa reprise suivent req-046#ac3/ac4 ; la référence à l'étape configuration retirée est remplacée par la première étape non faite. [déclaré]
+  - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
+  - Décidé par : exécution headless

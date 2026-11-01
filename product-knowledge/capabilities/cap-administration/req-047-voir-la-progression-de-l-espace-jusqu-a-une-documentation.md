@@ -6,10 +6,9 @@ status: proposed
 template_version: 4
 kind: functional
 provenance: null
-slice: null
+slice: progression-documentation
 opportunities: []
-features:
-  - ftr-004
+features: [ftr-027]
 replaces: null
 adrs:
   - adr-015
@@ -118,3 +117,6 @@ Alors la ligne opportunity dit « 1/3 »
 - **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-015 est maintenue, règle regroupée après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
   - Raison : adr-015 conserve les choix de déploiement et la borne des scripts d’adr-015 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
   - Décidé par : analyst
+- **d2** · 2026-11-01 · À la demande explicite du coordinateur [déclaré], req-047 appartient uniquement à ftr-027, tranche progression-documentation ; son comportement, ses neuf critères et ses contraintes restent inchangés.
+  - Raison : Séparation de la progression et de la mise en route afin de préparer leur construction parallèle sans abandon du critère de fraîcheur distante.
+  - Décidé par : exécution headless

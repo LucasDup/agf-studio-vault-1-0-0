@@ -1,38 +1,36 @@
 ---
-id: sty-042
+id: sty-040
 type: story
-title: "La progression reste visible dans la navigation de tous les écrans de l'espace"
+title: "« Documentation complète » s'affiche seulement quand toutes les lignes sont au vert"
 status: draft
-template_version: 3
+template_version: 4
 requirements: [req-047]
 depends_on: [sty-039]
 role: builder
 repositories: [agf-studio-front]
 ---
 
-# sty-042 · La progression reste visible dans la navigation de tous les écrans de l'espace
+# sty-040 · « Documentation complète » s'affiche seulement quand toutes les lignes sont au vert
 
 ## Description
 
-Un membre de l'espace retrouve la progression dans la navigation, sur tous les écrans, et pas seulement sur l'accueil (périmètre de `ftr-004`, `req-047`).
+Un membre de l'espace voit la mention « Documentation complète » dès que les dix types sont faits (`req-047`).
 
 ## Critères d'acceptation
 
-- `req-047#ac1` — la même liste, depuis la navigation
-
-1. **La progression est la même sur l'accueil et dans la navigation** (`sty-042#c1`)
-   **Étant donné** l'espace « ABC » dont le vault a un PRD et des KPI, et aucun artefact des autres types
-   **Quand** un membre de l'espace ouvre la page d'un artefact
-   **Alors** la navigation montre la progression avec PRD et KPI faits et les huit autres types à faire
+- `req-047#ac2` — l'affichage de « Documentation complète » ; l'ouverture d'une conversation avec le super agent est celle de `ftr-002`, que cette tranche ne change pas
+- `req-047#ac3` — Un seul type manquant
+- `req-047#ac8` — Un type dont tous les artefacts sont exclus
 
 ## Limites
 
-- À ne pas modifier : la mise en page des écrans de lecture des artefacts.
+- À ne pas modifier : la liste des dix types et leurs marques (`sty-039`).
 
 ## Références
 
-- `sc-015`
-- `ftr-004#q6` — l'endroit d'affichage, le vault illisible et la fraîcheur de la progression restent à décider par le UX designer
+- `sc-015`, `sc-015#st1`
+- jrn-014 — compléter la documentation de notre produit
+- `ftr-004:space-progress.yaml` — réponse commune dont complete porte le résultat calculé
 
 ## Décisions
 
@@ -51,3 +49,6 @@ Un membre de l'espace retrouve la progression dans la navigation, sur tous les �
 - **d5** · 2026-10-22 · Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.
   - Raison : Revue de spec de ftr-004 (ftr-004#d7) : la ligne tient pour cette story ; check.py ne relève rien sur le dossier de la feature.
   - Décidé par : reviewer
+- **d6** · 2026-11-01 · Transfert autorisé vers ftr-027 ; la complétude exige toutes les lignes au vert, pas seulement un artefact de chaque type, et les critères de données absentes sont cités. [déclaré]
+  - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
+  - Décidé par : exécution headless

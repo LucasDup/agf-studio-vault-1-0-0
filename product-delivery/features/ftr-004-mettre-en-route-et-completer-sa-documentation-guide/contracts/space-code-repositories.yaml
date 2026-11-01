@@ -1,3 +1,4 @@
+x-agf-preparation-status: "Contrat draft à réconcilier avec les clones de lecture et de session de ftr-015 avant le redécoupage de ftr-004 ; voir ftr-004#q18."
 paths:
   /api/v1/spaces/{trigramme}/code-repositories:
     get:

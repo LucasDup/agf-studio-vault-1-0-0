@@ -1,25 +1,29 @@
 ---
 id: sty-039
 type: story
-title: "La progression de l'espace liste les dix types de la connaissance produit, faits ou à faire"
+title: "La progression de l'espace présente les dix types et leurs comptes"
 status: draft
-template_version: 3
+template_version: 4
 requirements: [req-047]
 depends_on: []
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
 
-# sty-039 · La progression de l'espace liste les dix types de la connaissance produit, faits ou à faire
+# sty-039 · La progression de l'espace présente les dix types et leurs comptes
 
 ## Description
 
-Un membre de l'espace voit sur l'accueil les dix types de la connaissance produit dans l'ordre de la méthode, chacun fait ou à faire ; c'est la première tranche, qui traverse le front, l'API et la lecture du vault (`req-047`).
+Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs comptes et états réels, par une tranche qui traverse le front, l'API et la lecture du vault (`req-047`).
 
 ## Critères d'acceptation
 
-- `req-047#ac1` — la liste des dix types dans l'ordre, avec leur marque fait ou à faire
-- `req-047#ac3` — un seul type manquant : il est marqué à faire
+- `req-047#ac1` — Un compte par type
+- `req-047#ac3` — Un seul type manquant
+- `req-047#ac5` — Ce qui ne compte pas
+- `req-047#ac6` — Une progression indisponible
+- `req-047#ac8` — Un type dont tous les artefacts sont exclus
+- `req-047#ac9` — Une opportunity faite est citée par un requirement non retired
 
 1. **Vault illisible : aucun type n'est montré à faire à tort** (`sty-039#c1`)
    **Étant donné** l'espace « ABC » dont le vault ne peut pas être lu ou dont la lecture dépasse le délai
@@ -36,7 +40,8 @@ Un membre de l'espace voit sur l'accueil les dix types de la connaissance produi
 - jrn-012#d1 — seuls les types de la connaissance produit comptent
 - jrn-014 — compléter la documentation de notre produit
 - adr-015 — le vault se lit par les scripts d'agf-method
-- `contracts/space-progress.yaml` (ftr-004) — la route `getSpaceProgress`, à mettre en œuvre par le back end (ftr-004#q7)
+- `ftr-004:space-progress.yaml` — changement partiel partagé, appliqué par ftr-027 après la story d'interface à créer au redécoupage
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — lecture existante à étendre sans changer vault-overview
 - `sc-015`, `sc-015#st2`, `sc-015#st3`
 
 ## Questions ouvertes
@@ -67,3 +72,6 @@ Un membre de l'espace voit sur l'accueil les dix types de la connaissance produi
 - **d8** · 2026-10-22 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de spec de ftr-004, second passage : trois critères dont un chemin d'échec, description en une phrase, références par ID, rien ne contredit req-047 ni les contrats ; le seul constat restant est faible ; ftr-004 est validated.
   - Décidé par : reviewer
+- **d9** · 2026-11-01 · Transfert autorisé vers ftr-027 et alignement sur les comptes, exclusions, indisponibilité et opportunities de req-047 ; le contrat d'interface doit encore recevoir sa story avant le traceur. [déclaré]
+  - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
+  - Décidé par : exécution headless

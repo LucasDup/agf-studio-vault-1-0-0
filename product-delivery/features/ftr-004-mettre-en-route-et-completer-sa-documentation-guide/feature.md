@@ -2,10 +2,11 @@
 id: ftr-004
 type: feature
 title: Mettre en route et compléter sa documentation, guidé
-status: ready
-template_version: 5
+status: draft
+template_version: 7
+slice: mise-en-route
 kpis: [kpi-001]
-depends_on: [ftr-002, ftr-005, ftr-007]
+depends_on: [ftr-002, ftr-005, ftr-007, ftr-015, ftr-027]
 ---
 
 # ftr-004 · Mettre en route et compléter sa documentation, guidé
@@ -28,8 +29,9 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 **Dans le périmètre**
 
 - Le guide de premier usage propre à chaque membre, en quatre étapes (connexions, repositories liés, inbox, démarrage), reprenable et qui peut être sauté (`jrn-012`, `ftr-004#d25`).
-- Faire cloner par le back end, en lecture seule, un repository de code déclaré (`req-066`, `architecture#d89`), en lister les branches principales dès que l'évolution d'agf-method qui les donne est livrée `[hypothèse]` (`ftr-004#d30`), et joindre un fichier ou une archive ZIP à une conversation pour le déposer dans l'inbox (`req-067`).
-- La progression de l'espace sur l'accueil et dans la navigation, dans l'ordre de la méthode, jusqu'à « Documentation complète » ; elle guide et ne bloque rien (`cap-administration#d6`, `jrn-014`).
+- Lier et délier les repositories de code déclarés pour l'espace, avec des clones étanches en lecture seule (`req-066`, `architecture#d89`), et lister leurs branches principales quand agf-method fournit cette information (`ftr-004#d30`).
+- Le dépôt guidé de documents et leur résumé avant approbation restent dans la cible (`req-067`) ; leur destination et leur transfert dans le runtime doivent être réconciliés avec `prd#q24` et `architecture#q44` avant la construction. Les anciens contrats ne constituent pas une décision en vigueur sur ces deux points.
+- Le remplacement du guide terminé par la progression fournie par `ftr-027` ; le calcul et l'affichage de cette progression sont livrés par cette dernière.
 
 **Hors périmètre**
 
@@ -37,13 +39,15 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - L'étape « configuration » du guide : retirée (`ftr-004#d25`).
 - L'étape « lier un espace Neurones » du guide : elle attend `ftr-009` (`ftr-004#d15`).
 - Les types de la livraison dans la progression : seuls ceux de la connaissance produit comptent (`jrn-012#d1`).
+- Le calcul de la progression et son affichage autonome : transférés à `ftr-027`, sans retirer aucun critère de `req-047`.
+- Les fondations du runtime complet et leur activation : `ftr-015` porte l'auxiliaire git, les pods et la reprise durable ; cette feature les consomme.
 - Un état de l'espace « en attente de nouvelles opportunités » ou une question automatique du super agent à la fin : retirés (`jrn-014#d2`).
 - La connexion par le SSO et l'habilitation par l'annuaire de la tranche partagée (`prd#d41`) : la feature tourne sur le profil local, connexion allumée ou éteinte (`adr-025`, `ftr-004#d21`, `ftr-004#d23`).
 
 **Contraintes**
 
-- Chaque étape qui écrit un artefact passe par une conversation et « OK » (feature de la discussion avec un agent, `adr-007`) ; seul un fichier joint est déposé par le back end, dans `inbox/` du worktree, après ses contrôles.
-- Le dossier des données sur le poste, le clone du vault depuis son remote et le nettoyage (`adr-025`) entrent avec cette feature ; les clones de chaque espace sont étanches, `vaults/<trigramme>/` pour le vault et `code/<trigramme>/<repository>/` pour chaque repository lié, avec un verrou par espace et par repository (`architecture#d92`, `adr-022`, `adr-023`) ; d'ici là, `ftr-005` garde le chemin déclaré du clone d'`adr-025` (`ftr-004#d26`).
+- Chaque étape qui écrit un artefact passe par une conversation et l'approbation prévue par les décisions en vigueur. L'ancien dépôt direct dans un worktree n'est pas transposé au pod : ni montage de volume de l'espace ni `docker cp` ne résout `architecture#q44` (`adr-025`).
+- L'activation du profil complet suit `ftr-015` et `adr-025`. Les clones de chaque espace restent étanches ; le jeton du vault ouvre son remote, jamais les credentials git du poste. Le choix du stockage des documents reste ouvert, sans diminuer les contrôles de format, taille, archive, secrets et approbation de `req-067`.
 
 ## Évolutions d'interface
 
@@ -54,15 +58,15 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 | `space-code-repositories` | `space-code-repositories.yaml` | compatible |  |
 | `conversation-attachments` | `conversation-attachments.yaml` | compatible |  |
 
-`space-setup`, `space-progress`, `space-code-repositories` et `conversation-attachments` sont de nouvelles routes de la section « Contrats » de l'architecture, écrites en entier dans `contracts/` (`adr-004`).
+Ces fichiers sont des changements partiels du contrat commun du back end (`ftr-004#d28`). `space-progress` est conservé ici comme référence partagée, appliquée par `ftr-027` ; il n'est pas appliqué une seconde fois par le guide. Les trois autres lignes attendent le redécoupage : `conversation-attachments` décrit encore l'ancienne proposition, pas un contrat autorisé pour le pod.
 
 ## Terminé quand
 
 1. L'utilisateur de l'espace ouvre son propre guide sur la première de ses quatre étapes non faite et fait chaque étape dans l'ordre qu'il choisit ; l'étape des connexions suit la présence, le déchiffrement et l'expiration des jetons, ou, connexion éteinte, les variables du poste et le remote du vault ouvert par le jeton du vault, donné par la configuration du poste (ou saisi par l'utilisateur de l'espace sur la plateforme partagée), jamais par les credentials git du poste (`ftr-004#d29`) ; les deux jetons GitLab appartiennent à l'espace, jamais à un utilisateur (`architecture#d92`) (`req-046#ac1`, `req-046#ac6`, `req-046#ac8`, `req-046#ac9`, `req-046#ac11`).
 2. Une étape faite pour l'espace est montrée faite dans le guide de chaque membre, y compris après une fusion faite sur un autre poste, dans les 60 s qui suivent, et redevient à faire quand sa cause disparaît, un jeton de la configuration du poste étant revérifié ; un membre saute son guide pour lui seul et le reprend depuis la navigation ; quand les quatre étapes sont faites, la progression remplace le guide ; le guide suit le contrat `space-setup` (`req-046#ac2`, `req-046#ac3`, `req-046#ac4`, `req-046#ac5`, `req-046#ac7`, `req-046#ac10`).
-3. Sur le poste, agf-studio garde ses données dans `~/.agf-studio/` ou le dossier de `AGF_STUDIO_DATA_DIR`, le vault cloné depuis son remote (`adr-025`) ; un membre fait cloner par le back end, en lecture seule, un repository que le vault déclare, dans `code/<trigramme>/<repository>/` de son espace, le voit avancé à chaque relecture, voit ses branches principales (telles que l'architecture les présente, rien de plus) quand l'évolution d'agf-method est livrée `[hypothèse]`, et le délie sans jamais toucher le clone d'un autre espace ; un jeton du code absent ou refusé, un repository injoignable, non déclaré ou sans sa branche déclarée refusent le clone sans rien laisser ; un clone interrompu est refait, deux « Lier » simultanés font un seul clone, un repository que le vault ne déclare plus est délié, et rien n'est jamais écrit dans le repository ; les routes suivent le contrat `space-code-repositories`, dont le 503 avec `Retry-After` quand le limiteur refuse (`req-066#ac1` à `req-066#ac14`, `adr-015`).
-4. Un membre joint un fichier ou une archive ZIP à une conversation : l'agent en écrit le résumé avant le « OK », et fichier et résumé n'entrent dans `inbox/` de la branche principale que par « OK » ; un nom, un format, une taille, une archive dangereuse, chiffrée ou illisible sont refusés sans rien écrire, un format refusé dans une archive est sauté et nommé, un fichier joint se retire avant « OK », et un secret, y compris dans le texte extrait d'un document bureautique, empêche tout commit ; les routes suivent le contrat `conversation-attachments` (`req-067#ac1` à `req-067#ac19`).
-5. La progression liste les dix types de la connaissance produit dans l'ordre de la méthode, chacun avec son compte « faits / total » ; « Documentation complète » ne s'affiche que quand chaque type est au vert ; un artefact retired ou dropped ne compte pas, une opportunity est faite quand un requirement non retired la cite ; la progression compte la fusion d'un autre poste dans les 60 s qui suivent, se dit indisponible quand le vault ne se lit pas, et ne bloque ni une conversation ni une feature ; elle suit le contrat `space-progress` (`req-047#ac1` à `req-047#ac9`).
+3. Un utilisateur lie et délie un repository déclaré, lit son clone complet et à jour, et ne peut ni écrire dans le repository ni affecter le clone d'un autre espace ; les refus et répétitions suivent `req-066#ac1` à `req-066#ac14`. Les branches principales restent conditionnées à la donnée fournie par agf-method ; le redécoupage vérifie la frontière entre clones de lecture et clones du pod avant de figer `space-code-repositories`.
+4. Le dépôt contrôlé d'un fichier ou ZIP et son résumé sont relus avant approbation ; tous les refus, retraits et contrôles de secrets de `req-067#ac1` à `req-067#ac19` sont démontrés. La destination définitive et le transport vers le pod sont arrêtés et reflétés dans le requirement, l'ADR et le contrat avant la construction ; une ancienne écriture directe dans un worktree ne prouve pas cette cible.
+5. Quand les quatre étapes sont faites, le guide est remplacé par la progression de `ftr-027`, sans état de complétude concurrent (`req-046#ac7`).
 6. L'équipe d'agf-studio passe de l'espace branché au premier PRD fusionné en suivant le guide (`jrn-012#s5`).
 
 ## Décisions
@@ -93,7 +97,7 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
   - Raison : Revue de spec de la factory sur le design de ftr-004 (agf-review, exécution headless, 2026-10-22) ; dimensions : développeur mince, UX designer correcte, product manager correcte, architecte correcte ; remplace le verdict de la revue précédente.
   - Remplace : ftr-004#d7
   - Décidé par : reviewer
-_6 décisions remplacées, voir l'historique._
+_7 décisions remplacées, voir l'historique._
 
 - **d12** · 2026-10-22 · Acceptation de ftr-004 pour la construction par le product manager, nouveau passage : verdict global bon. Les huit stories (sty-039 à sty-046), inchangées depuis ftr-004#d10, couvrent chaque critère de req-046 et req-047 (couverture vérifiée par transition.py) et les cinq contrôles « terminé quand ». La seule décision enregistrée depuis le verdict en vigueur, la revue de design ftr-004#d11 (verdict bon, aucun constat critique ni élevé), est relue ; ses constats moyens sont repris ci-dessous et n'empêchent pas la construction. Tests d'acceptation acceptés : agf-studio-acceptance@b145904136a5b12f18212806fe90fd1511d8d941.
   - Raison : Dimensions : valeur et résultat attendu correcte ; périmètre et couverture solide ; stories correcte ; contrats correcte ; décisions depuis le verdict en vigueur (d11) relues. Constats : [contrats] moyenne · space-progress et space-setup citent adr-018 et adr-015, tous deux regroupés dans ces ADR, et la fraîcheur de la progression (« vu à la lecture suivante ») ne suit pas adr-023 (ftr-004#d11 constat 1) — Correction : agf-architecture cite adr-015 et adr-023 dans les deux contrats et aligne la fraîcheur, ou répond à ftr-004#q6 ; tant que ce constat tient, la confirmation des évolutions de contrat reste à faire. [contrats] moyenne · colonne Story vide dans « Évolutions de contrat », ftr-004#q7 périmée, sty-044, sty-045 et sty-046 n'y citent pas space-setup — Correction : agf-breakdown remplit space-progress → sty-039, space-setup → sty-043, q7 close, contrat cité dans les trois stories. [stories] moyenne · sty-040 a un critère, sty-042, sty-043 et sty-046 deux, et aucune story ne couvre les refus 400 et 422 d'updateSpaceSetup (ftr-004#d11 constat 3) — Correction : agf-ticket ajoute critères de borne et d'échec. [stories] moyenne · sty-044#c3 et sty-046 tranchent ftr-004#q4 et ftr-004#q3 sans décision [hypothèse], et sty-041#c2 n'est pas observable — Correction : agf-ticket. [expérience] moyenne · sc-012 sans identifiant de test pour reprendre le setup ni déclarer inbox ou configuration faite — Correction : agf-ux. [hypothèses] moyenne · ftr-004#q1 à q6 restent ouvertes et les défauts de ftr-004#d2 sont des [hypothèse] — Correction : réponses du product owner avant la clôture. [livraison] faible · ftr-004#q8 (lecture bornée de .git/HEAD) et dépendance à ftr-002, encore validated — Correction : réponse devops avant le test 503, construction ordonnée après ftr-002. Aucun constat critique ni élevé.
@@ -155,13 +159,20 @@ _6 décisions remplacées, voir l'historique._
 - **d30** · 2026-11-01 · L'étape « repositories liés » montre, pour un repository lié, la liste de ses branches principales, telles qu'elles sont présentées dans les documents d'architecture ; rien de plus pour l'instant (ni dernier commit, ni autre information). Cette information viendra d'une évolution d'agf-method, pas encore disponible. [hypothèse] La liste se lit dans le clone du repository (req-066) une fois cette évolution livrée.
   - Raison : Réponse du product owner [déclaré] (2026-11-01) : « je veux juste lister les branches principales, telles qu'elles sont présentées dans les doc d'archi. Cela viendra suite à un upgrade de agf-method », et « ce sera avec clone ».
   - Décidé par : product owner d'agf-studio
-- **d31** · 2026-11-01 · Le corps de la feature, le contrat space-code-repositories et sc-012 sont alignés sur les décisions du 2026-11-01 : le back end clone en lecture seule les repositories de code liés (architecture#d89) dans des clones étanches par espace, vaults/<trigramme>/ et code/<trigramme>/<repository>/, avec un verrou par espace et par repository et sans qu un délier touche le clone d un autre espace (architecture#d92, adr-022, adr-023) ; l étape repositories liés liste les branches principales présentées dans l architecture, rien de plus, lues dans le clone une fois l évolution d agf-method livrée [hypothèse] (ftr-004#d30) ; le remote du vault ne s ouvre que par le jeton du vault (ftr-004#d29) ; les jetons GitLab sont ceux de l espace, jamais d un utilisateur (architecture#d92). Le contrat gagne mainBranches (optionnel) et le 503 avec Retry-After quand le limiteur refuse (adr-015).
-  - Raison : Brief 81 du coordinateur, décisions architecture#d89 et architecture#d92, ftr-004#d29 et ftr-004#d30 ; aucun critère de story ni de requirement n est changé.
-  - Décidé par : business analyst (brief 81, coordinateur)
 - **d32** · 2026-11-01 · Deux rôles dans l'espace, utilisateur de l'espace et viewer de l'espace : seul l'utilisateur de l'espace voit et peut faire chaque étape du guide, y compris les connexions, dans l'ordre qu'il veut ; le guide montre d'abord la première étape non faite, et une étape faite le reste tant que sa cause tient. Le viewer de l'espace [hypothèse] ne fait aucune étape (prd#q25).
   - Raison : Décision du product owner d'agf-studio [déclaré] (2026-11-01, prd#d51) : il n'y a plus de tech lead, l'utilisateur de l'espace fait tout. Remplace ftr-004#d17, qui disait « tout membre » avec un seul droit par espace (prd#d29, remplacé par prd#d51).
   - Remplace : ftr-004#d17
   - Décidé par : product owner d'agf-studio
+- **d33** · 2026-11-01 · Réconciliation demandée par le coordinateur [déclaré] : le sens de ftr-004#d31 est conservé, avec ses chemins écrits en code : `vaults/<trigramme>/` et `code/<trigramme>/<repository>/`. Les clones et verrous restent étanches par espace et repository ; seuls les jetons de l'espace sont utilisés ; les branches principales attendent l'évolution d'agf-method ; le refus du limiteur reste un 503 avec Retry-After.
+  - Raison : Le passage ready vers draft est refusé par trois faux placeholders dans le texte non balisé de d31. Le script entries correct refuse de corriger une décision d'une feature ready ; cette entrée de remplacement conserve le contenu antérieur et permet la remise en cohérence autorisée, sans nouvel arbitrage produit.
+  - Remplace : ftr-004#d31
+  - Décidé par : exécution headless
+- **d34** · 2026-11-01 · Retour de ftr-004 au statut draft : Le coordinateur demande la remise en cohérence : req-066/067 et les décisions du 2026-11-01 ont changé le périmètre depuis l'acceptation précédente ; le découpage et les contrats doivent être repris, la progression est séparée sans abandon de la mise en route complète.
+  - Raison : Le coordinateur demande la remise en cohérence : req-066/067 et les décisions du 2026-11-01 ont changé le périmètre depuis l'acceptation précédente ; le découpage et les contrats doivent être repris, la progression est séparée sans abandon de la mise en route complète.
+  - Décidé par : exécution headless
+- **d35** · 2026-11-01 · Le coordinateur approuve [déclaré] le transfert de req-047 et des stories sty-039 à sty-042 vers ftr-027. La mise en route conserve req-046, req-066 et req-067, sans abandon ; elle consommera la progression de ftr-027. Le runtime complet et son activation sont portés par ftr-015, conformément à l'entrée en vigueur d'adr-025. Le dépôt de documents reste à réconcilier avec prd#q24 et architecture#q44 avant toute construction.
+  - Raison : Séparation autorisée pour construire les parties indépendantes en parallèle et corriger le faux état ready de l'ancien découpage.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
@@ -169,3 +180,13 @@ _6 décisions remplacées, voir l'historique._
   - Posée par : PM (agf-feature, séance du product owner d'agf-studio)
   - Responsable : devops
   - Bloquante : non
+- **q17** · 2026-11-01 · open · Quel cycle de vie est retenu pour les documents approuvés : originaux et résumé dans inbox/ du vault comme l'ancien req-067, ou originaux hors du vault avec empreinte, référence et résumé ? prd#q24 est toujours ouverte et architecture#q44 exclut montage et docker cp pour le pod. Arrêter destination, droits, retrait avant approbation et conservation/suppression avant de valider conversation-attachments ; les contrôles de sécurité de req-067 restent requis dans les deux cas.
+  - Posée par : exécution headless
+  - Responsable : product owner et architecte
+  - Bloquante : oui
+  - À revoir le : 2026-11-08
+- **q18** · 2026-11-01 · open · Le redécoupage doit créer les stories d'interface et de liaison/clonage, puis couvrir req-046/066/067 avec les quatre stories de guide réconciliées ; les anciens verdicts ne valent pas acceptation de ce nouveau périmètre. Confirmer la frontière clones de lecture du back end / clones du pod de ftr-015 : la section Contrats de l'architecture contient encore l'ancien refus de clone backend alors que architecture#d89 et ftr-004#d33 demandent ces clones.
+  - Posée par : exécution headless
+  - Responsable : architecte et analyste
+  - Bloquante : oui
+  - À revoir le : 2026-11-08

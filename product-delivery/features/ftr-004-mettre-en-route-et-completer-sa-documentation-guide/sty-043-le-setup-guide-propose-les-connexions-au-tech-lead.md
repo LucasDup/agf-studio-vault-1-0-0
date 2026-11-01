@@ -1,30 +1,30 @@
 ---
 id: sty-043
 type: story
-title: "Le setup guidé propose les connexions à l'utilisateur de l'espace, puis les quatre étapes collectives dans l'ordre"
+title: "Le guide ouvre la première des quatre étapes non faites et laisse choisir leur ordre"
 status: draft
-template_version: 3
+template_version: 4
 requirements: [req-046]
 depends_on: []
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
 
-# sty-043 · Le setup guidé propose les connexions à l'utilisateur de l'espace, puis les quatre étapes collectives dans l'ordre
+# sty-043 · Le guide ouvre la première des quatre étapes non faites et laisse choisir leur ordre
 
 ## Description
 
-Un membre de l'espace ouvre le setup et voit les étapes dans l'ordre ; c'est la première tranche du setup, qui traverse le front, l'API et l'état du setup de l'espace (`req-046`).
-Le contenu des étapes de connexion et de choix des repositories reste celui de `req-043` et `req-044`.
+Un utilisateur ouvre son propre guide sur la première étape non faite et peut choisir librement entre connexions, repositories liés, inbox et démarrage (`req-046`).
 
 ## Critères d'acceptation
 
-- `req-046#ac1` — l'ordre des étapes et la proposition des connexions à l'utilisateur de l'espace
+- `req-046#ac1` — le guide propre au membre et la première étape non faite
+- `req-046#ac6` — les étapes peuvent être faites dans l'ordre choisi
 
 1. **Vault illisible : aucune étape n'est montrée à faire à tort** (`sty-043#c1`)
    **Étant donné** l'espace « ABC » dont le vault ne peut pas être lu ou dont la lecture dépasse le délai
    **Quand** un membre de l'espace ouvre le setup
-   **Alors** le setup répond 503 (`space-setup-unavailable`) et aucune des cinq étapes n'est montrée à faire
+   **Alors** le setup répond 503 (`space-setup-unavailable`) et aucune des quatre étapes n'est montrée à faire
 
 ## Limites
 
@@ -37,6 +37,7 @@ Le contenu des étapes de connexion et de choix des repositories reste celui de 
 - adr-007 — chaque étape qui écrit un artefact passe par une conversation et « OK »
 - `sc-012`, `sc-012#st2`
 - `contracts/space-setup.yaml` (ftr-004) — les routes `getSpaceSetup` et `updateSpaceSetup`, à mettre en œuvre par le back end (ftr-004#q7)
+- `ftr-007`, `sty-089` — fondation persistante de l'espace, qui remplace l'ancienne hypothèse de sty-043#d4 sur ftr-001
 
 ## Questions ouvertes
 
@@ -60,3 +61,6 @@ Le contenu des étapes de connexion et de choix des repositories reste celui de 
 - **d6** · 2026-10-22 · Each assumption is settled with the user or kept as a decision tagged `[hypothèse]`; no question is open; every reference resolves.
   - Raison : Revue de spec de ftr-004, second passage : l'hypothèse sur les clones et l'agrégat espace est la décision d4 taguée [hypothèse], aucune question n'est ouverte, check.py ne relève aucun lien cassé.
   - Décidé par : reviewer
+- **d7** · 2026-11-01 · Préparation demandée par le coordinateur : quatre étapes, ordre libre, utilisateur de l'espace, agrégat fourni par ftr-007/sty-089 ; cette nouvelle préparation reste draft et ne reprend pas les anciens verdicts comme acceptation. [déclaré]
+  - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
+  - Décidé par : exécution headless

@@ -1,3 +1,4 @@
+x-agf-preparation-status: "Proposition antérieure conservée pour traçabilité ; ne pas construire avant décision prd#q24 et remplacement de l'ancien transfert selon architecture#q44."
 paths:
   /api/v1/conversations/{id}/attachments:
     get:
