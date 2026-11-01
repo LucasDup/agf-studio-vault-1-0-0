@@ -98,3 +98,10 @@ Les membres lisent l'état réel de la documentation de leur espace, puis ouvren
 - **d14** · 2026-11-01 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d16** · 2026-11-01 · [déclaré] Le coordinateur autorise l'ajout compatible knowledgeType à createConversation : les dix types de progression, exclusif avec artifact ; la conversation stocke knowledgeType et un sujet Documentation suivi du type choisi, les restitue dans création/liste/détail, puis transmet le contexte à l'agent seulement après un envoi explicite. Aucun message, accord ou runtime n'est créé automatiquement. Le consommateur de connexion métier reste fermé tant que ftr-007 ne fournit pas une vraie vérification de session et d'accès.
+  - Raison : Reformulation sans balise de remplacement de la même décision autorisée ; l'ancien texte contenait une notation de type que le validateur interprète comme un placeholder.
+  - Remplace : ftr-027#d15
+  - Décidé par : exécution headless
+_1 décision remplacée, voir l'historique._
+
+## Questions ouvertes

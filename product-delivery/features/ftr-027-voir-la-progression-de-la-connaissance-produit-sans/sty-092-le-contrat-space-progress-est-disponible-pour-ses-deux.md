@@ -2,7 +2,7 @@
 id: sty-092
 type: story
 title: "Le contrat space-progress est disponible pour ses deux consommateurs"
-status: ready
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []

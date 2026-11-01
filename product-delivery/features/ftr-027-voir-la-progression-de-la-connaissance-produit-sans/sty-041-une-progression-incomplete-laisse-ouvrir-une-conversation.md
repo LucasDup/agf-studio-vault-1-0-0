@@ -2,12 +2,12 @@
 id: sty-041
 type: story
 title: "Une progression incomplète laisse ouvrir une conversation et créer une feature"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
 role: builder
-repositories: [agf-studio-front]
+repositories: [agf-studio-back, agf-studio-front]
 ---
 
 # sty-041 · Une progression incomplète laisse ouvrir une conversation et créer une feature
@@ -40,6 +40,9 @@ Un utilisateur de l'espace peut ouvrir une conversation et créer une feature m�
 - À ne pas modifier : l'ouverture d'une conversation et la création d'une feature de `ftr-002`, que cette tranche ne fait que laisser ouvertes.
 
 ## Références
+
+- ftr-027#d16 — extension compatible knowledgeType et sujet stocké, sans envoi automatique
+- ftr-027 — interface space-progress (`space-progress.yaml`), opération createConversation
 
 - `sc-015`, `sc-015#st4`
 - jrn-014 — compléter la documentation de notre produit

@@ -1,6 +1,79 @@
 # Fragment compatible à ajouter au contrat canonique du back end ; remplace pour
 # cette feature le brouillon space-progress de ftr-004, qui reste historique.
 paths:
+  /api/v1/spaces/{trigramme}/conversations:
+    post:
+      operationId: createConversation
+      summary: Ouvrir une conversation avec le super agent, à côté d'un artefact ou en page entière (req-029#ac1, req-048)
+      parameters:
+        - name: trigramme
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-z]{3}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                artifact:
+                  type: string
+                  description: Clé de l'artefact lu, donné à l'agent comme contexte ; absent en page entière.
+                knowledgeType:
+                  $ref: "#/components/schemas/KnowledgeType"
+                  description: Type de connaissance choisi dans la progression, exclusif avec artifact ; stocké comme sujet, sans message ni approbation automatique.
+                branch:
+                  type: string
+                  default: feat/test
+                  minLength: 1
+                  maxLength: 200
+                  description: Branche d’évolution explicitement demandée ; absence = feat/test. Référence Git valide, ni main ni nom d’option ; collision => branch-in-use, jamais adoption du travail existant.
+      responses:
+        "201":
+          description: La conversation créée, état `en-cours` ; la session d'agent s'ouvre ensuite, et un échec d'ouverture arrive sur le flux en événement `error` (sty-021).
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+              description: '`/api/v1/conversations/{id}`'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Conversation'
+        "404":
+          description: Trigramme inconnu (`space-not-found`) ou artefact introuvable dans le vault (`artifact-not-found`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "409":
+          description: 'branch-in-use ou workspace-busy : aucun checkout existant adopté ni écrasé.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "400":
+          description: 'invalid-branch : référence interdite/invalide ; invalid-knowledge-type : type inconnu ou combiné avec artifact.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "503":
+          description: 'worktree-unavailable : création non effectuée ; aucun faux succès.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      description: Créer une évolution dans un worktree dédié du vault lié, sur la branche demandée, initialement feat/test. Le backend décide le chemin ; un conflit de branche/dossier ou une exclusivité non prouvée refuse sans écraser. Le contexte initial et les règles mémoire/runtimeId restent inchangés.
   /api/v1/local-space-bindings:
     get:
       operationId: listLocalSpaceBindings
@@ -122,6 +195,71 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
 components:
   schemas:
+    KnowledgeType:
+      type: string
+      enum: [prd, kpi, product-glossary, capability, requirement, journey, design, experience, architecture, opportunity]
+    Conversation:
+      type: object
+      required:
+        - id
+        - trigramme
+        - state
+        - createdAt
+        - lastActivityAt
+      properties:
+        id:
+          type: string
+        trigramme:
+          type: string
+        artifact:
+          type: string
+          description: Clé de l'artefact de départ, si la conversation est ouverte à côté d'un artefact.
+        knowledgeType:
+          $ref: "#/components/schemas/KnowledgeType"
+        subject:
+          type: string
+          description: 'Pour knowledgeType, « Documentation : <type> », conservé dans la conversation.'
+        state:
+          type: string
+          enum:
+            - en-cours
+            - en-attente-ok
+            - abandonnee
+            - fusionnee
+            - expiree
+        createdAt:
+          type: string
+          format: date-time
+        lastActivityAt:
+          type: string
+          format: date-time
+          description: Dernier message ou dernier événement de l'agent ; sert la durée d'inactivité qui fait passer à `abandonnee` (ftr-002#d11).
+        keptUntil:
+          type: string
+          format: date-time
+          description: Fin de la rétention d'une conversation `abandonnee` (jrn-013#q1) ; absent dans les autres états.
+        context:
+          $ref: '#/components/schemas/ConversationContext'
+        activity:
+          type: string
+          enum:
+            - idle
+            - running
+            - finalizing
+            - merging
+        reviewGeneration:
+          type: integer
+          format: int64
+          minimum: 0
+        branch:
+          type: string
+          minLength: 1
+        headCommit:
+          type: string
+          pattern: ^[0-9a-f]{40,64}$
+        runtimeId:
+          type: string
+          format: uuid
     LocalSpaceBinding:
       type: object
       required: [trigram, vault]

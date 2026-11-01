@@ -2,7 +2,7 @@
 id: sty-042
 type: story
 title: "La progression reste visible dans la navigation de tous les écrans de l'espace"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]

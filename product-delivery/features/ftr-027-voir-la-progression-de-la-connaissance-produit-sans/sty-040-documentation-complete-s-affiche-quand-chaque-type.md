@@ -2,7 +2,7 @@
 id: sty-040
 type: story
 title: "« Documentation complète » s'affiche seulement quand toutes les lignes sont au vert"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
