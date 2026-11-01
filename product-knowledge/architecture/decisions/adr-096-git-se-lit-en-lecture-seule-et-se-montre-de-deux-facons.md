@@ -5,7 +5,7 @@ title: "Git se lit en lecture seule et se montre de deux façons : l'historique 
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-060
+supersedes: null
 ---
 
 # adr-096 · Git se lit en lecture seule et se montre de deux façons : l'historique d'un artefact en diff mot à mot, la relecture d'une conversation par le patch git original et son manifeste, rendus par le cœur de diff2html

@@ -12,9 +12,9 @@ features:
   - ftr-004
 replaces: null
 adrs:
-  - adr-074
-  - adr-071
-  - adr-072
+  - adr-093
+  - adr-103
+  - adr-087
 ---
 
 # req-047 · Voir la progression de l'espace jusqu'à une documentation complète
@@ -115,6 +115,6 @@ Alors la ligne opportunity dit « 1/3 »
 
 ## Décisions
 
-- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-043 devient adr-074 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
-  - Raison : adr-074 conserve les choix de déploiement et la borne des scripts d’adr-043 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
+- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-093 devient adr-093 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
+  - Raison : adr-093 conserve les choix de déploiement et la borne des scripts d’adr-093 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
   - Décidé par : analyst

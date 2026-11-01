@@ -5,7 +5,7 @@ title: "Exception : agf-studio demande les runs à l'orchestrateur et ne fait to
 status: accepted
 template_version: 1
 kind: exception
-supersedes: adr-057
+supersedes: null
 ---
 
 # adr-092 · Exception : agf-studio demande les runs à l'orchestrateur et ne fait tourner aucun rôle de la factory, mais garde jusqu'au 2027-03-31 son runtime de conversation, en double du sien

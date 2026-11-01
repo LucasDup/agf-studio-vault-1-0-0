@@ -38,16 +38,16 @@ La démonstration de ce parcours suffit ; aucune cible chiffrée de productivit�
 **Contraintes**
 
 - Les six critères de req-082 sont transférés ensemble de ftr-011, sans suppression. req-078 et req-080 gardent leurs preuves d’intégration ultérieure dans ftr-011.
-- La compatibilité cap-* et sc-* est implémentée dans le backend intégré 00ede80 et a passé la revue 16 dans son périmètre. sty-076 doit maintenant adopter la validation stricte d’adr-074 : remplacer la branche générale de trois lettres du validateur partagé et des schémas OpenAPI par les seuls motifs installés, sans régression des clés connues. Ce changement supplémentaire n’est pas déclaré réalisé par back12.
-- L’éligibilité de lecture est la matrice QUESTION_TYPES de méthode 0.11.0, portée par adr-075 : plafond de 500 clés totales avant filtrage, puis lectures des seuls types à questions. Le limiteur partagé AgfMethodProcessLimiter et ses preuves de saturation sont des travaux explicites de sty-076, pas une propriété supposée des executors actuels.
-- Les deux lectures locales suivent l’exception acceptée adr-076. La route de question aplatie et le choix local synchrone répondent à q1 ; adr-074, adr-075 et adr-076 ont passé leur revue indépendante et leur acceptation en mission 21, sans preuve d’implémentation.
+- La compatibilité cap-* et sc-* est implémentée dans le backend intégré 00ede80 et a passé la revue 16 dans son périmètre. sty-076 doit maintenant adopter la validation stricte d’adr-093 : remplacer la branche générale de trois lettres du validateur partagé et des schémas OpenAPI par les seuls motifs installés, sans régression des clés connues. Ce changement supplémentaire n’est pas déclaré réalisé par back12.
+- L’éligibilité de lecture est la matrice QUESTION_TYPES de méthode 0.11.0, portée par adr-093 : plafond de 500 clés totales avant filtrage, puis lectures des seuls types à questions. Le limiteur partagé AgfMethodProcessLimiter et ses preuves de saturation sont des travaux explicites de sty-076, pas une propriété supposée des executors actuels.
+- Les deux lectures locales suivent l’exception acceptée adr-076. La route de question aplatie et le choix local synchrone répondent à q1 ; adr-093, adr-093 et adr-076 ont passé leur revue indépendante et leur acceptation en mission 21, sans preuve d’implémentation.
 - Les API actuelles ne fournissent pas les invitations. Aucun parsing Markdown côté front ni faux champ de conversation ne supplée le contrat manquant.
 - Les comptes et filtres de req-030 restent utilisables si la reprise échoue. Les groupes de statuts ne deviennent pas des filtres implicites.
 - Les gates de revue indépendante et d’acceptation pour construire sont enregistrés séparément des preuves de réalisation. Le code reste hors de la mission 21.
 
 ## Évolutions d'interface
 
-Les deux nouvelles opérations sont décrites par le contrat partiel. La validation partagée des clés des cinq lectures existantes doit aussi être alignée selon adr-074 par sty-076 ; la table référence leur source intégrée, sans en recopier les corps. Les clés de types connus et les succès existants sont préservés ; les formes arbitraires auparavant tolérées, telles qu’un préfixe non enregistré, deviennent explicitement invalides (400 avant processus). Aucun autre comportement de ces opérations n’est changé.
+Les deux nouvelles opérations sont décrites par le contrat partiel. La validation partagée des clés des cinq lectures existantes doit aussi être alignée selon adr-093 par sty-076 ; la table référence leur source intégrée, sans en recopier les corps. Les clés de types connus et les succès existants sont préservés ; les formes arbitraires auparavant tolérées, telles qu’un préfixe non enregistré, deviennent explicitement invalides (400 avant processus). Aucun autre comportement de ces opérations n’est changé.
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Les deux nouvelles opérations sont décrites par le contrat partiel. La validat
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 - **d16** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
-  - Raison : confirmé par product owner d'agf-studio (d2, d3 portées par adr-076 ; limiteur et agrégation par adr-075 qui cite ftr-013 ; validation stricte des clés par adr-074, sans nouvelle adr ; clôture confirmée le 2026-11-01)
-  - Décidé par : product owner d'agf-studio (d2, d3 portées par adr-076 ; limiteur et agrégation par adr-075 qui cite ftr-013 ; validation stricte des clés par adr-074, sans nouvelle adr ; clôture confirmée le 2026-11-01)
+  - Raison : confirmé par product owner d'agf-studio (d2, d3 portées par adr-076 ; limiteur et agrégation par adr-093 qui cite ftr-013 ; validation stricte des clés par adr-093, sans nouvelle adr ; clôture confirmée le 2026-11-01)
+  - Décidé par : product owner d'agf-studio (d2, d3 portées par adr-076 ; limiteur et agrégation par adr-093 qui cite ftr-013 ; validation stricte des clés par adr-093, sans nouvelle adr ; clôture confirmée le 2026-11-01)
 
 ## Questions ouvertes

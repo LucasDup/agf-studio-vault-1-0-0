@@ -11,9 +11,8 @@ features:
   - ftr-004
 replaces: null
 adrs:
-  - adr-070
-  - adr-071
   - adr-087
+  - adr-103
 ---
 
 # req-046 · Suivre le setup guidé de l'espace

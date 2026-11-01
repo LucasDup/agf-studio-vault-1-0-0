@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contrat `artifact-history` de ftr-003 (repris de l'ancienne feature de lecture, prd#d35) (req-024). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
-    L'historique est lu dans git par JGit, en lecture seule (adr-019, adr-030).
+    L'historique est lu dans git par JGit, en lecture seule (adr-096, adr-084).
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}/history:
     get:
@@ -16,14 +16,14 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé avant tout processus (adr-043).
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-093).
         - name: key
           in: path
           required: true
           schema:
             type: string
             pattern: "^([a-z]{3}-[0-9]{3,}|prd|architecture|design|experience|product-glossary)$"
-          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-043).
+          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-093).
       responses:
         "200":
           description: |
@@ -45,7 +45,7 @@ paths:
                       commits:
                         type: array
                         description: |
-                          Plus récente d'abord (req-024#ac1), limitée aux commits qui touchent le fichier de cet artefact (req-024#ac2) en suivant les renommages (req-024#ac5, [hypothèse], adr-019 non vérifié). La pagination d'un historique très long est à préciser (ftr-005#d1).
+                          Plus récente d'abord (req-024#ac1), limitée aux commits qui touchent le fichier de cet artefact (req-024#ac2) en suivant les renommages (req-024#ac5, [hypothèse], adr-096 non vérifié). La pagination d'un historique très long est à préciser (ftr-005#d1).
                         items:
                           $ref: "#/components/schemas/Commit"
         "400":
@@ -67,7 +67,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de l'historique échoue ou dépasse le délai (`artifact-history-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043) ; la page de l'artefact reste affichée.
+          description: La lecture de l'historique échoue ou dépasse le délai (`artifact-history-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-093) ; la page de l'artefact reste affichée.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).

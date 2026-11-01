@@ -47,7 +47,7 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
 
 ## Références
 
-- adr-072 — l'espace de la tranche locale est déclaré dans la configuration du poste, et `ftr-005` se construit comme elle a été remise (`ftr-004#d26`)
+- adr-087 — l'espace de la tranche locale est déclaré dans la configuration du poste, et `ftr-005` se construit comme elle a été remise (`ftr-004#d26`)
 - contrat vaults (`vaults.yaml`) — liste des vaults configurés, réduite à l'espace déclaré sans changer de forme
 - `sc-001`, `sc-001#st1`, `sc-002`, `sc-009`
 - `ftr-005#d19`, `sc-001#st2` — ce qui s'ouvre quand le poste déclare zéro ou plusieurs espaces

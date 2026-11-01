@@ -13,7 +13,7 @@ features:
 replaces: null
 adrs:
   - adr-066
-  - adr-065
+  - adr-087
 ---
 
 # req-063 · Importer une page Neurones liée dans l'inbox

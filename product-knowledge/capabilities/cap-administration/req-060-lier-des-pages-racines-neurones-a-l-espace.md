@@ -13,7 +13,7 @@ features:
 replaces: null
 adrs:
   - adr-066
-  - adr-065
+  - adr-087
 ---
 
 # req-060 · Lier des pages racines Neurones à l'espace

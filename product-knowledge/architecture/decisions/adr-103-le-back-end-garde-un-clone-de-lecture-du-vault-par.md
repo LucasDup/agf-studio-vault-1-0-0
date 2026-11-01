@@ -5,7 +5,7 @@ title: "Le back end garde un clone de lecture du vault par espace et un clone en
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-101
+supersedes: null
 ---
 
 # adr-103 · Le back end garde un clone de lecture du vault par espace et un clone en lecture seule de chaque repository de code lié à un espace, relus à intervalle fixe et avancés en avance rapide seule sous leur propre verrou, sans webhook

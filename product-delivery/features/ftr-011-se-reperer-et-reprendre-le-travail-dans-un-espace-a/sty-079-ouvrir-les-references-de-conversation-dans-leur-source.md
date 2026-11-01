@@ -46,7 +46,7 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 
 - sc-010
 - sc-017
-- adr-077
+- adr-100
 - ftr-011 — conversations.yaml
 
 ## Décisions

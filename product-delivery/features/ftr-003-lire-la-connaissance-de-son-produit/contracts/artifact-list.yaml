@@ -16,7 +16,7 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-093).
         - name: type
           in: query
           required: false
@@ -57,7 +57,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de la liste échoue ou dépasse le délai (`artifact-list-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043). Aucun artefact d'un autre vault n'est renvoyé.
+          description: La lecture de la liste échoue ou dépasse le délai (`artifact-list-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-093). Aucun artefact d'un autre vault n'est renvoyé.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -75,10 +75,10 @@ components:
       properties:
         key:
           type: string
-          description: ID de l'artefact (`ftr-005`) ou, pour un document vivant sans ID, son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) (adr-035).
+          description: ID de l'artefact (`ftr-005`) ou, pour un document vivant sans ID, son nom de type (`prd`, `architecture`, `design`, `experience`, `product-glossary`) (adr-094).
         type:
           type: string
-          description: Nom de type de la méthode, lu par resolve.py --artefact (adr-035).
+          description: Nom de type de la méthode, lu par resolve.py --artefact (adr-094).
         title:
           type: string
         status:
@@ -86,7 +86,7 @@ components:
           description: Valeur du statut telle que la méthode l'écrit (`in-progress`).
         family:
           type: [string, "null"]
-          description: Famille de la pastille, calculée par le back end d'après design#cp1 (adr-035) ; nulle quand le statut est inconnu, le front montre alors une pastille neutre (req-017#ac5). Les valeurs sont à préciser avec le design (design#q10).
+          description: Famille de la pastille, calculée par le back end d'après design#cp1 (adr-094) ; nulle quand le statut est inconnu, le front montre alors une pastille neutre (req-017#ac5). Les valeurs sont à préciser avec le design (design#q10).
         sourcePath:
           type: string
           description: Chemin du fichier source dans le vault (req-019#ac1).

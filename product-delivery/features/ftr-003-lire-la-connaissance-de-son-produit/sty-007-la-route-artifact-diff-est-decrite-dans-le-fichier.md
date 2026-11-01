@@ -34,8 +34,8 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Références
 
-- adr-036 — chaque feature écrit son fichier de contrat, le code reste la référence
-- adr-019 — le diff s'envoie au front mot à mot
+- adr-058 — chaque feature écrit son fichier de contrat, le code reste la référence
+- adr-096 — le diff s'envoie au front mot à mot
 - contrat artifact-diff (`artifact-diff.yaml`) — diff entre deux versions
 
 ## Décisions

@@ -5,7 +5,7 @@ title: "Une conversation est une suite d'événements durables, poussée au fron
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-077
+supersedes: null
 ---
 
 # adr-100 · Une conversation est une suite d'événements durables, poussée au front en SSE et rejouée après le dernier reçu ; son contexte est versionné et figé par tour

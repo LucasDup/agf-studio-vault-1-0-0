@@ -35,7 +35,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 ## Références
 
 - adr-058 — le fichier OpenAPI du back end (`agf-studio-back:contracts/openapi.yaml`) suit le contrat de la feature
-- adr-055 — la réponse arrive en flux, par Server-Sent Events
+- adr-100 — la réponse arrive en flux, par Server-Sent Events
 - contrat conversation-stream (`conversations.yaml`) — flux des événements d'une conversation
 
 ## Décisions

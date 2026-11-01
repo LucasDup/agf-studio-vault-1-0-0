@@ -30,7 +30,7 @@ L'essai se fait avec le compte GitHub du product owner, titulaire d'une licence 
    Jeton de la connexion : enregistrer ou réutiliser une application de test (application GitHub OAuth, qui remet un `gho_`, ou GitHub App, qui remet un `ghu_`), obtenir un jeton d'accès par le flux d'appareil (device flow) ou par le flux Authorization Code, avec le périmètre (scope) ou les permissions minimaux puis élargis ; noter les périmètres demandés, ceux accordés (en-tête `X-OAuth-Scopes` de `GET /user`), l'application émettrice (`X-OAuth-Client-Id`) et si l'organisation GitHub de l'entreprise exige une autorisation SSO du jeton.
    Preuves : le type et le préfixe de chaque jeton, les périmètres ou permissions accordés, la réponse de `GET /user` (statut seulement) ; critère : chaque jeton existe et est identifié, sinon l'étape s'arrête et le motif est consigné.
 2. Étape 2, lancer le CLI dans l'image épinglée avec chaque jeton.
-   Dans l'image de session (`adr-079`, `adr-083`), avec seul `COPILOT_GITHUB_TOKEN` fourni, par l'entrée standard comme sur le poste (`adr-064`) : une demande simple en mode non interactif, puis la même demande pilotée par le Copilot SDK Java 1.0.25, pour chaque cas : jeton de la connexion avec le périmètre ou les permissions minimaux, avec le périmètre élargi, jeton du compte sans licence Copilot.
+   Dans l'image de session (`adr-099`, `adr-083`), avec seul `COPILOT_GITHUB_TOKEN` fourni, par l'entrée standard comme sur le poste (`adr-064`) : une demande simple en mode non interactif, puis la même demande pilotée par le Copilot SDK Java 1.0.25, pour chaque cas : jeton de la connexion avec le périmètre ou les permissions minimaux, avec le périmètre élargi, jeton du compte sans licence Copilot.
    Preuves : le statut de sortie du CLI et son message d'erreur par cas, la réponse du modèle, la version du CLI et du SDK affichée, et, après le lancement, la liste des fichiers créés ou modifiés hors de `COPILOT_HOME` et la présence du jeton dans les fichiers de `COPILOT_HOME`, dans l'environnement du conteneur (`docker inspect`) et dans les journaux.
    Critère de réussite d'un cas : le CLI répond au message sans interaction ; critère d'échec : un refus d'authentification, ou une réponse obtenue seulement après une connexion interactive.
 3. Étape 3, lire la page d'usage et de facturation Copilot de l'utilisateur.
@@ -62,7 +62,7 @@ Réponse suffisante : pour le jeton de la connexion, on peut dire si le CLI s'au
 - spk-002 : le SSO de l'entreprise pour la connexion GitHub OAuth depuis le poste
 - adr-041 : connexion par GitHub OAuth avec les comptes gérés de l'entreprise
 - adr-064 : sur le poste, jeton GitHub fine-grained collé (hors du périmètre, `spk-003#d2`)
-- adr-079 : versions épinglées du CLI, du SDK et de la méthode
+- adr-099 : versions épinglées du CLI, du SDK et de la méthode
 - adr-083 : jeton GitHub de l'utilisateur dans `COPILOT_GITHUB_TOKEN` du conteneur Copilot CLI
 - req-056 : seuil de faisabilité du harnais, point (2)
 

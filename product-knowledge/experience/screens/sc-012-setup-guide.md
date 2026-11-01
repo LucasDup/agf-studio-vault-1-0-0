@@ -91,6 +91,6 @@ L'ouverture de l'espace, tant qu'une étape est à faire et que le membre n'a pa
   - Raison : ftr-004#d15, ftr-004#d16 et ftr-004#d17 (product owner d'agf-studio, 2026-10-22) ; req-046#ac1 à req-046#ac7. Les stories sty-043 à sty-045 citent st1 à st5 : aucun état n'est renuméroté ni renommé.
   - Alternatives écartées : Réécrire st1 à st5 sur place : écarté, des stories les citent.
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
-- **d3** · 2026-10-22 · Le guide a quatre étapes, sans l'étape configuration : sc-012#st6 reste à sa place, marqué « remplacé par st14 » ; st15 à st22 disent l'étape des repositories liés qui clone sur le poste un repository déclaré et ses échecs, st23 la fusion d'un autre poste vue dans les 60 s, st24 les jetons à saisir de nouveau ; le Rôle range le guide dans la tranche locale (ftr-004#d21, adr-070).
-  - Raison : ftr-004#d25, réponses du product owner d'agf-studio du 2026-10-22 ; req-046, req-066, adr-071, adr-072. Aucun état n'est renuméroté : des stories citent st1 à st13.
+- **d3** · 2026-10-22 · Le guide a quatre étapes, sans l'étape configuration : sc-012#st6 reste à sa place, marqué « remplacé par st14 » ; st15 à st22 disent l'étape des repositories liés qui clone sur le poste un repository déclaré et ses échecs, st23 la fusion d'un autre poste vue dans les 60 s, st24 les jetons à saisir de nouveau ; le Rôle range le guide dans la tranche locale (ftr-004#d21, adr-087).
+  - Raison : ftr-004#d25, réponses du product owner d'agf-studio du 2026-10-22 ; req-046, req-066, adr-103, adr-087. Aucun état n'est renuméroté : des stories citent st1 à st13.
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)

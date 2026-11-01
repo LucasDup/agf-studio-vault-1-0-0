@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-011
+  - adr-103
 ---
 
 # req-010 · Les lectures de contenu Git ont un délai d'attente et un coupe-circuit

@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-002
+  - adr-091
 ---
 
 # req-004 · Le calcul rétroactif des hashes du journal aboutit après une interruption

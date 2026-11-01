@@ -12,7 +12,7 @@ features:
   - ftr-005
 replaces: null
 adrs:
-  - adr-053
+  - adr-087
 ---
 
 # req-028 · Ouvrir l'espace déclaré dans la configuration
@@ -76,7 +76,7 @@ Le délai de 10 secondes est une `[hypothèse]` que le product owner confirme ; 
 ## Décisions
 
 - **d2** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) Le requirement est réécrit pour l'espace unique déclaré dans la configuration du poste : à l'ouverture de l'application, le système ouvre cet espace et montre son aperçu ; si le dossier est introuvable, n'est pas un vault (pas de dossier agf-method/) ou si la lecture de la liste des artefacts échoue ou dépasse 10 secondes [hypothèse], il dit quel espace ne s'ouvre pas et n'affiche rien d'un autre. Le titre devient « Ouvrir l'espace déclaré dans la configuration ». Les numéros de critères sont gardés, car les contrats de ftr-003, l'architecture et l'experience les citent : ac1 (vaults proposés par leur nom) est barré, retiré de la tranche locale ; ac2 est l'ouverture de l'espace déclaré ; ac3, ac4 et ac5 gardent leur sens (introuvable, pas un vault, lecture en échec ou trop lente).
-  - Raison : La tranche locale n'a qu'un espace, déclaré dans la configuration du poste, sans connexion (prd#d32, adr-053, cap-administration#d6) ; le choix entre plusieurs vaults vient avec la tranche partagée. Le requirement reste proposed, sans feature : le product manager crée la feature ensuite. Le délai de 10 secondes reste une hypothèse à confirmer. Remplace req-028#d1, dont le texte annonçait cinq critères réécrits alors que les numéros sont gardés.
+  - Raison : La tranche locale n'a qu'un espace, déclaré dans la configuration du poste, sans connexion (prd#d32, adr-087, cap-administration#d6) ; le choix entre plusieurs vaults vient avec la tranche partagée. Le requirement reste proposed, sans feature : le product manager crée la feature ensuite. Le délai de 10 secondes reste une hypothèse à confirmer. Remplace req-028#d1, dont le texte annonçait cinq critères réécrits alors que les numéros sont gardés.
   - Alternatives écartées : Renuméroter les critères de 1 à 4 : écarté, cela casserait les citations req-028#ac3 à req-028#ac5 des contrats de ftr-003. Garder le choix entre plusieurs vaults : écarté, il appartient à la tranche partagée.
   - Remplace : req-028#d1
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
@@ -88,6 +88,6 @@ _1 décision remplacée, voir l'historique._
 - **d4** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
-- **d5** · 2026-11-01 · Correction de référence : le texte citait adr-053, remplacée ; il cite adr-087, qui porte la configuration du profil local et l'espace déclaré par le trigramme. Aucun comportement, critère ni statut ne change.
+- **d5** · 2026-11-01 · Correction de référence : le texte citait adr-087, remplacée ; il cite adr-087, qui porte la configuration du profil local et l'espace déclaré par le trigramme. Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)

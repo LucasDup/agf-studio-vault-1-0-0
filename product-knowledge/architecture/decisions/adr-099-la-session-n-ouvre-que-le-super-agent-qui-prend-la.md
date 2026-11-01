@@ -5,7 +5,7 @@ title: "La session n'ouvre que le super agent, qui prend la voix des autres agen
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-079
+supersedes: null
 ---
 
 # adr-099 · La session n'ouvre que le super agent, qui prend la voix des autres agents, et n'autorise sans approbation que la lecture, l'écriture dans vault/ et agf-method ou uv épinglés ; agf-git est désactivé

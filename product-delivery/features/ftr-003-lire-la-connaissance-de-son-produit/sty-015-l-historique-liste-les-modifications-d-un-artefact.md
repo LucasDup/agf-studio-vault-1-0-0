@@ -30,7 +30,7 @@ Un product owner ouvre l'historique d'un artefact et lit ses modifications, de l
 
 ## Références
 
-- adr-019 — l'historique se lit par JGit sans jamais écrire
+- adr-096 — l'historique se lit par JGit sans jamais écrire
 - contrat artifact-history (`artifact-history.yaml`) — historique d'un artefact
 - `sc-006`, `sc-006#st1`, `sc-006#st4`, `design#cp7`
 

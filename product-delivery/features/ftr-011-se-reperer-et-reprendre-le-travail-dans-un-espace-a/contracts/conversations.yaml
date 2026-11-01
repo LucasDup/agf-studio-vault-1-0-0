@@ -5,7 +5,7 @@
     "baseline": "agf-studio-back@00ede80df4bfbcf921799826307c723942670a78",
     "merge": "Fusionner les opérations nommées et schémas associés ; conserver toutes les autres routes. Aucun en-tête OpenAPI de remplacement. Les nouveaux champs de réponse restent optionnels pour les anciens producteurs ; obligatoires au comportement ftr-011.",
     "rules": [
-      "adr-077, adr-079 ; propriétaires sty-078, sty-079 ; composition sty-080.",
+      "adr-100, adr-099 ; propriétaires sty-078, sty-079 ; composition sty-080.",
       "Toutes les opérations restent limitées à l’utilisateur et à l’espace autorisés. Les contrôles existants d’accès et de rétention restent applicables.",
       "Avant admission, document chiffré BSON projeté <= 12 Mio ; réserver 2 Mio par tour. À la borne des événements : arrêter proprement le tour avec terminal failed, conserver le partiel, aucun tronquage silencieux. Conserver le verrou jusqu’à finalisation.",
       "Références agf explicites validées côté serveur, entrée facultative qN/dN ; traiter les types sans entrées selon les définitions installées sans appeler entries à l’aveugle. Toute autre erreur reste visible.",
@@ -62,7 +62,7 @@
       "patch": {
         "operationId": "updateConversation",
         "summary": "Abandonner une conversation, ou reprendre une conversation abandonnée (ftr-002#d11, req-053#ac2, req-053#ac3)",
-        "description": "`abandonnee` : abandon explicite depuis `en-cours` ou `en-attente-ok` ; l'agent est arrêté, rien n'est fusionné, le conteneur de session est détruit après la copie des journaux (adr-046, adr-054) ; la branche vit jusqu'à `keptUntil` (adr-048).\n`en-cours` : reprise d'une conversation `abandonnee` dont la rétention n'est pas échue ; une nouvelle session s'ouvre sur le worktree de la conversation, et les messages et les changements proposés se relisent par getConversation et getReview (sty-028#c2).\n",
+        "description": "`abandonnee` : abandon explicite depuis `en-cours` ou `en-attente-ok` ; l'agent est arrêté, rien n'est fusionné, le conteneur de session est détruit après la copie des journaux (adr-083, adr-097) ; la branche vit jusqu'à `keptUntil` (adr-084).\n`en-cours` : reprise d'une conversation `abandonnee` dont la rétention n'est pas échue ; une nouvelle session s'ouvre sur le worktree de la conversation, et les messages et les changements proposés se relisent par getConversation et getReview (sty-028#c2).\n",
         "parameters": [
           {
             "name": "id",
@@ -383,7 +383,7 @@
     "/api/v1/conversations/{id}/artifacts/{key}": {
       "get": {
         "operationId": "getConversationArtifact",
-        "description": "Lecture cohérente du worktree quand agent arrêté, mêmes clés que le lecteur principal (adr-074). Retourne aussi les entrées historiques rattachées à cette clé. Une entrée de liste est ciblable. Aucun chemin arbitraire. Cache interdit entre sources. Pendant écriture/finalisation : 409 agent-busy ; réessayer après end.",
+        "description": "Lecture cohérente du worktree quand agent arrêté, mêmes clés que le lecteur principal (adr-093). Retourne aussi les entrées historiques rattachées à cette clé. Une entrée de liste est ciblable. Aucun chemin arbitraire. Cache interdit entre sources. Pendant écriture/finalisation : 409 agent-busy ; réessayer après end.",
         "parameters": [
           {
             "name": "id",
@@ -668,7 +668,7 @@
               "string",
               "null"
             ],
-            "description": "Famille de la pastille (adr-035) ; nulle quand le statut est inconnu (req-017#ac5). Valeurs à préciser avec le design (design#q10)."
+            "description": "Famille de la pastille (adr-094) ; nulle quand le statut est inconnu (req-017#ac5). Valeurs à préciser avec le design (design#q10)."
           },
           "sourcePath": {
             "type": "string",
@@ -680,7 +680,7 @@
           },
           "fields": {
             "type": "array",
-            "description": "Champs du frontmatter, typés (adr-035). Les champs de lien y figurent avec le genre `link` mais ne se rendent pas en tags (req-017#ac2) ; ils se lisent sur la route artifact-links. Quels champs se rendent en tags est à préciser (cap-consultation#q4).",
+            "description": "Champs du frontmatter, typés (adr-094). Les champs de lien y figurent avec le genre `link` mais ne se rendent pas en tags (req-017#ac2) ; ils se lisent sur la route artifact-links. Quels champs se rendent en tags est à préciser (cap-consultation#q4).",
             "items": {
               "$ref": "#/components/schemas/Field"
             }
@@ -879,7 +879,7 @@
               "string",
               "null"
             ],
-            "description": "Clé canonique validée selon adr-074 ; null = Espace entier."
+            "description": "Clé canonique validée selon adr-093 ; null = Espace entier."
           },
           "version": {
             "type": "integer",
@@ -918,7 +918,7 @@
                     },
                     "voice": {
                       "type": "string",
-                      "description": "Voix prise par le super agent pour ce message (`agent`) : pm, analyst, architect, ux (adr-056)."
+                      "description": "Voix prise par le super agent pour ce message (`agent`) : pm, analyst, architect, ux (adr-099)."
                     },
                     "text": {
                       "type": "string"
@@ -1037,15 +1037,15 @@
   },
   "x-agf-runtime-scope": {
     "selector": "agf-studio.runtime=local-ephemeral ; incompatible avec authentification ou profil partagé",
-    "precedence": "En local-ephemeral, adr-081 corrigée borne la mémoire/CLI et adr-082 remplace les clauses historiques de commit par tour, publication local-only, OK-merges et résolution automatique ci-dessous. Les autres formes/contextes/IDs/rejeu restent compatibles ; aucune garantie durable après restart.",
+    "precedence": "En local-ephemeral, adr-081 corrigée borne la mémoire/CLI et adr-084 remplace les clauses historiques de commit par tour, publication local-only, OK-merges et résolution automatique ci-dessous. Les autres formes/contextes/IDs/rejeu restent compatibles ; aucune garantie durable après restart.",
     "discovery": "GET /api/v1/local-spaces : liaison exacte trigram/vault et runtimeId neuf ; jamais de déduction depuis vault. Les routes /spaces existantes ne changent pas.",
     "memory": "Catalogue backend uniquement en mémoire, masqué avant stockage/émission ; bornes existantes conservées. État technique CLI séparé selon cliVolatileState.",
     "restart": "Conversations absentes après redémarrage ; tout ancien id donne 404 conversation-not-found. Invalider le cache de conversation si runtimeId change ; pas de réenvoi/reprise automatique. Fichiers et Git conservés ; aucun nettoyage/reconstruction de chat.",
-    "retained": "CAS/contexte immuable, snapshot et rejeu dans le processus, IDs stables, SDK réel/ADR079, worktree isolé, secret controls et diff source complet. Le cycle Git est désormais adr-082 : aucun commit par tour ; approbation de l’index puis fin de workflow distincte.",
+    "retained": "CAS/contexte immuable, snapshot et rejeu dans le processus, IDs stables, SDK réel/ADR079, worktree isolé, secret controls et diff source complet. Le cycle Git est désormais adr-084 : aucun commit par tour ; approbation de l’index puis fin de workflow distincte.",
     "safety": "Verrou exclusif, aucun ancien conteneur écrivain, commit exact de l’arbre relu seulement après approbation ; requêtes idempotentes dans le processus, secrets et méthode contrôlés. Après arrêt : pas de reconstruction ni publication automatique.",
-    "persistentPhase": "adr-077 et adr-078 restent intactes pour la phase durable. sty-078#c2 et sty-081#c2 sont différés, pas passés.",
-    "cliVolatileState": "Le catalogue de conversations du backend reste uniquement en mémoire, masqué avant stockage et émission. Les fichiers techniques nécessaires au CLI 1.0.102 sont distincts : `HOME=/tmp`, `COPILOT_HOME=/tmp/.copilot`, `--log-dir /tmp/.copilot/logs --log-level none`, dans le tmpfs privé du seul conteneur propriétaire, rootfs en lecture seule. Sa destruction à l’arrêt/suppression détruit cet état ; aucun montage persistant de ce répertoire. La configuration effective ne peut hériter d’un chemin du vault ou du poste qui sorte de cette frontière ; caches, sessions et mémoire du CLI restent sous cette racine volatile. Aucun export/autosave de session vers le worktree, montage persistant, couche d’image ou journaux applicatifs/exportés n’est configuré ou autorisé. Les artefacts produit explicitement demandés via les skills restent du travail produit, pas un export automatique de conversation. Aucun secret en clair dans les logs ; aucun credential de publication/GitLab, clé du backend ou secret d’un autre utilisateur dans le conteneur. Seuls les secrets explicitement autorisés de cette session sont transmis selon adr-064/067. Il n’existe ici aucune promesse de CLI sans fichiers ni de flag SDK qui les désactive tous. L’inspection du conteneur réel et des montages persistants/hôte après sa destruction reste une preuve à fournir ; tmpfs seul ne la prouve pas. Le parseur shell d’adr-079 ne prétend pas confiner le code arbitraire exécuté par uv.",
-    "workflowPublication": "adr-082 et evolution-workflow.yaml priment sur les anciennes règles par tour/local-only. Commit seulement sur reviewId+revision approuvés ; fin explicite synchronise main en FF-only, fusionne sans résolution automatique, pousse et prouve le résultat distant. Conflit => arrêt+point produit ; refus/ambiguïté push jamais succès.",
+    "persistentPhase": "adr-100 et adr-085 restent intactes pour la phase durable. sty-078#c2 et sty-081#c2 sont différés, pas passés.",
+    "cliVolatileState": "Le catalogue de conversations du backend reste uniquement en mémoire, masqué avant stockage et émission. Les fichiers techniques nécessaires au CLI 1.0.102 sont distincts : `HOME=/tmp`, `COPILOT_HOME=/tmp/.copilot`, `--log-dir /tmp/.copilot/logs --log-level none`, dans le tmpfs privé du seul conteneur propriétaire, rootfs en lecture seule. Sa destruction à l’arrêt/suppression détruit cet état ; aucun montage persistant de ce répertoire. La configuration effective ne peut hériter d’un chemin du vault ou du poste qui sorte de cette frontière ; caches, sessions et mémoire du CLI restent sous cette racine volatile. Aucun export/autosave de session vers le worktree, montage persistant, couche d’image ou journaux applicatifs/exportés n’est configuré ou autorisé. Les artefacts produit explicitement demandés via les skills restent du travail produit, pas un export automatique de conversation. Aucun secret en clair dans les logs ; aucun credential de publication/GitLab, clé du backend ou secret d’un autre utilisateur dans le conteneur. Seuls les secrets explicitement autorisés de cette session sont transmis selon adr-064/067. Il n’existe ici aucune promesse de CLI sans fichiers ni de flag SDK qui les désactive tous. L’inspection du conteneur réel et des montages persistants/hôte après sa destruction reste une preuve à fournir ; tmpfs seul ne la prouve pas. Le parseur shell d’adr-099 ne prétend pas confiner le code arbitraire exécuté par uv.",
+    "workflowPublication": "adr-084 et evolution-workflow.yaml priment sur les anciennes règles par tour/local-only. Commit seulement sur reviewId+revision approuvés ; fin explicite synchronise main en FF-only, fusionne sans résolution automatique, pousse et prouve le résultat distant. Conflit => arrêt+point produit ; refus/ambiguïté push jamais succès.",
     "creation": "createConversation retourne obligatoirement branch, headCommit et runtimeId pour le nouveau flux, bien que ces champs soient optionnels dans le schéma historique pour compatibilité. Chaque détail retourne HEAD actuel ; aucune branche inventée par le front.",
     "sessionTrust": "CLI et outils autorisés partagent la frontière de confiance du propriétaire de la session (adr-064/067/079). Revue48 prouve la lecture du jeton du propre CLI par code uv via /proc : stdin évite Docker Config, ne sépare pas ces processus. Ni effacement de l’environnement enfant, ni masque API, ni parseur ne garantit absence de lecture/exfiltration directe. Pas d’accès autorisé aux secrets d’autrui/publication/backend ; req-032, masque avant mémoire/flux et contrôles précommit restent requis. Aucune nouvelle isolation outil/CLI ni preuve runtime de non-exfiltration revendiquée."
   }

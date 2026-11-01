@@ -9,7 +9,7 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-093).
       responses:
         "200":
           description: |
@@ -39,7 +39,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de la configuration du vault échoue ou dépasse le délai (`repositories-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043). Aucun repository d'un autre vault n'est renvoyé.
+          description: La lecture de la configuration du vault échoue ou dépasse le délai (`repositories-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-093). Aucun repository d'un autre vault n'est renvoyé.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).

@@ -13,7 +13,7 @@ features:
 replaces: null
 adrs:
   - adr-066
-  - adr-052
+  - adr-098
 ---
 
 # req-061 · Saisir son token Neurones

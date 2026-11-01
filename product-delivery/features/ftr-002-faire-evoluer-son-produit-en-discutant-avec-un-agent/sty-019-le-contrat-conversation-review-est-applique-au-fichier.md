@@ -35,7 +35,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 ## Références
 
 - adr-058 — le fichier OpenAPI du back end (`agf-studio-back:contracts/openapi.yaml`) suit le contrat de la feature
-- adr-049 — « OK » lance les contrôles avant la fusion
+- adr-086 — « OK » lance les contrôles avant la fusion
 - contrat conversation-review (`conversations.yaml`) — relecture des changements et « OK »
 
 ## Décisions

@@ -5,7 +5,7 @@ title: "Ce que le back end montre du vault vient des sorties de la méthode : un
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-031
+supersedes: null
 ---
 
 # adr-094 · Ce que le back end montre du vault vient des sorties de la méthode : un lien est un champ de lien typé, les entrées se lisent par entries list, datées par leur propre date, complètes ou indisponibles

@@ -29,7 +29,7 @@ Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé
 
 - La liste des conversations avec leur état et la reprise d'une conversation abandonnée dont la rétention n'est pas échue (`req-053`).
 - La mesure de `kpi-001` sur les conversations avec un pseudonyme stable (`req-054`, `cap-mesure-usage#d2`).
-- La conservation des journaux d'agf-method d'une session après la fin de la conversation (`req-055`, `adr-054`).
+- La conservation des journaux d'agf-method d'une session après la fin de la conversation (`req-055`, `adr-097`).
 - Le parcours de plateforme de la fin de workflow : pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase et avance rapide seule, résolution de conflit par le super agent, contrôle de tout le vault (`adr-083`, `adr-084`, `adr-085`, `adr-086`) `[hypothèse]`, à découper à l'acceptation.
 
 **Hors périmètre**

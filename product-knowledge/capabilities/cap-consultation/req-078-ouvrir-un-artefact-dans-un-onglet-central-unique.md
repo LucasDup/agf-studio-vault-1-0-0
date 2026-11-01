@@ -79,7 +79,7 @@ Alors un seul onglet du PRD est ouvert
 ## Décisions
 
 - **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
-  - Raison : [document] Ouverture depuis quatre accès, onglet canonique, cible qN, introuvable et document vivant : cinq critères observables ; source worktree et retour à main précisés par adr-077, sans changement implicite de contexte. Cette revue de spécification ne vérifie pas l'exécution des critères.
+  - Raison : [document] Ouverture depuis quatre accès, onglet canonique, cible qN, introuvable et document vivant : cinq critères observables ; source worktree et retour à main précisés par adr-100, sans changement implicite de contexte. Cette revue de spécification ne vérifie pas l'exécution des critères.
   - Décidé par : reviewer
 - **d2** · 2026-11-01 · ac1 amendé (option A) : un seul onglet par artefact pour l'arbre, la recherche et l'invitation de l'aperçu ; le lien de conversation ouvre un onglet distinct « · conversation » (clé conversationId::key) qui montre l'artefact tel qu'il est dans le worktree de la conversation, et le rouvrir depuis la même conversation le sélectionne. La phrase de l'exigence suit. Le livré fait déjà cela (workspace.component.ts, conversation-path.spec.ts, sty-080#d8). Approuvé par le product owner le 2026-11-01 [déclaré].
   - Raison : ac1 imposait un seul onglet par artefact, ce qui contredisait l'onglet de conversation livré et testé.

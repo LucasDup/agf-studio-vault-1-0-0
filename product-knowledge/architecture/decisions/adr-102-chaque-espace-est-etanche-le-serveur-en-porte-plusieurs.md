@@ -5,7 +5,7 @@ title: "Chaque espace est étanche : le serveur en porte plusieurs, dix au déma
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-047
+supersedes: null
 ---
 
 # adr-102 · Chaque espace est étanche : le serveur en porte plusieurs, dix au démarrage, et l'accès d'un utilisateur suit ses droits

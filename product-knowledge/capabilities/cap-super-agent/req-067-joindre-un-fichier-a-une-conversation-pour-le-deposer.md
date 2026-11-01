@@ -11,9 +11,8 @@ features:
   - ftr-004
 replaces: null
 adrs:
-  - adr-048
-  - adr-070
-  - adr-072
+  - adr-084
+  - adr-087
   - adr-073
 ---
 

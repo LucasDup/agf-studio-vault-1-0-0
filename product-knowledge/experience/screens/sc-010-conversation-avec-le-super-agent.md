@@ -126,13 +126,13 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 ## Décisions
 
 - **d1** · 2026-10-22 · La conversation permet de joindre un fichier ou une archive ZIP, déposé dans inbox/ du worktree jusqu'au « OK » : sc-010#st16 à st25 et cinq identifiants de test disent le fichier joint, ses refus (format, taille, archive trop grande, chemin hors du dossier, archive chiffrée ou illisible), le document de même nom, l'abandon et le secret.
-  - Raison : ftr-004#d25 et réponse du product owner d'agf-studio du 2026-10-22 sur les archives ZIP ; req-067, adr-072. Les bornes et les phrases restent des [hypothèse].
+  - Raison : ftr-004#d25 et réponse du product owner d'agf-studio du 2026-10-22 sur les archives ZIP ; req-067, adr-087. Les bornes et les phrases restent des [hypothèse].
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
 - **d2** · 2026-10-29 · [déclaré] Travailler sur cet artefact change explicitement le contexte ; sans artefact le contexte est Espace entier. Les brouillons sont propres à conversation+contexte. Un brouillon non vide exige confirmation : annuler préserve A ; confirmer conserve son brouillon et ouvre B avec le sien. Aucun changement de contexte ne modifie la portée cumulative Git ni les questions. Le contexte multi-artefacts est exclu.
   - Raison : Mission 01 ; req-080 empêche de diriger vers B une demande préparée pour A.
   - Décidé par : UX et produit, délégation du product owner
 - **d3** · 2026-10-29 · Travailler sur cet artefact change explicitement le contexte, null affichant Espace entier ; la confirmation de req-080 garde le brouillon de A et attend le CAS avant de montrer B. Un tour en cours interdit ce changement. Une invitation ouvre d’abord la question puis propose un brouillon à envoyer explicitement. Les références et les cibles qN proviennent des entrées validées, avec source worktree visible. Le cumul de toutes les questions et modifications reste dans la même conversation ; un seul contexte actif, aucune sélection multi-artefacts.
-  - Raison : Choix UX de composition et contrat adr-077.
+  - Raison : Choix UX de composition et contrat adr-100.
   - Décidé par : UX designer
 - **d4** · 2026-10-29 · Phase locale mission 44 : avis de durée avant envoi et état de serveur redémarré, st36/st37, avec identifiants proposés conversation-memory-notice, conversation-runtime-changed et conversation-new-local. Les états authentifiés/partagés restent la cible ultérieure ; aucune connexion ni reprise persistante activée. Un redémarrage ne doit jamais réenvoyer le brouillon.
   - Raison : Choix utilisateur sans base ; préserver les fichiers/Git sans présenter leur présence comme une conversation récupérable.

@@ -12,7 +12,7 @@ supersedes: null
 
 ## Porte sur
 
-cap-acces, cap-super-agent, req-058, req-059, req-042, profil local connexion allumée (adr-065, `prd#d41`)
+cap-acces, cap-super-agent, req-058, req-059, req-042, profil local connexion allumée (adr-087, `prd#d41`)
 
 ## Empêche
 
@@ -26,7 +26,7 @@ Le jeton accepté est un jeton GitHub fine-grained dont le propriétaire de ress
 
 Toute requête authentifiée dont la dernière vérification date de plus de 15 minutes `[hypothèse]` relance `GET /user` avec le même classement : `github-unavailable` répond 503 et garde la session (req-058#ac13) ; toute autre réponse que 200 ferme la session en 401 `session-expired` (req-058#ac8).
 
-Le jeton reste dans la mémoire du back end le temps de la session. Il n'en sort que vers les conteneurs de session que cette session a lancés, comme jeton Copilot (adr-046) : il est écrit sur l'entrée standard du conteneur à son lancement, et l'entrypoint l'exporte en `COPILOT_GITHUB_TOKEN` dans le seul environnement du processus du CLI, jamais dans la configuration du conteneur, qui s'écrit sur le disque du poste ; ce canal est vérifié par la première story qui livre req-059#ac1. La fermeture d'une session, par déconnexion, expiration ou nouvelle connexion, efface son jeton et arrête les conteneurs qu'elle a lancés, en interrompant leurs tours comme « Interrompre » (req-051, req-059#ac7) ; les autres sessions du même login ne sont pas touchées ; une conversation reprise relance un conteneur avec le jeton de la session qui la reprend. Au démarrage, le back end arrête tout conteneur de session d'agf-studio qui lui a survécu. Le jeton n'est ni en base, ni dans un fichier, ni renvoyé par l'API, ni journalisé (req-032).
+Le jeton reste dans la mémoire du back end le temps de la session. Il n'en sort que vers les conteneurs de session que cette session a lancés, comme jeton Copilot (adr-083) : il est écrit sur l'entrée standard du conteneur à son lancement, et l'entrypoint l'exporte en `COPILOT_GITHUB_TOKEN` dans le seul environnement du processus du CLI, jamais dans la configuration du conteneur, qui s'écrit sur le disque du poste ; ce canal est vérifié par la première story qui livre req-059#ac1. La fermeture d'une session, par déconnexion, expiration ou nouvelle connexion, efface son jeton et arrête les conteneurs qu'elle a lancés, en interrompant leurs tours comme « Interrompre » (req-051, req-059#ac7) ; les autres sessions du même login ne sont pas touchées ; une conversation reprise relance un conteneur avec le jeton de la session qui la reprend. Au démarrage, le back end arrête tout conteneur de session d'agf-studio qui lui a survécu. Le jeton n'est ni en base, ni dans un fichier, ni renvoyé par l'API, ni journalisé (req-032).
 
 Connexion allumée, le back end refuse de démarrer si la configuration déclare un autre trigramme que `demo`.
 
@@ -46,11 +46,11 @@ Architect, avec le product owner d'agf-studio
 
 ## Portée de l'exception
 
-S'écarte d'adr-041, pour le seul profil local connexion allumée (adr-065) et les seuls espaces déclarés dans la configuration du poste, sur trois points : la connexion par GitHub OAuth et le SSO de l'entreprise, remplacée par le jeton collé, contre `ck:7-securite#7-6-oidc-oauth2@6630f5f` (Authorization Code avec PKCE) ; le contrôle d'appartenance à l'organisation, supprimé ; l'habilitation par l'annuaire de l'entreprise (`prd#d28`), remplacée par la liste de logins de la configuration. Le profil partagé garde adr-041.
+S'écarte d'adr-041, pour le seul profil local connexion allumée (adr-087) et les seuls espaces déclarés dans la configuration du poste, sur trois points : la connexion par GitHub OAuth et le SSO de l'entreprise, remplacée par le jeton collé, contre `ck:7-securite#7-6-oidc-oauth2@6630f5f` (Authorization Code avec PKCE) ; le contrôle d'appartenance à l'organisation, supprimé ; l'habilitation par l'annuaire de l'entreprise (`prd#d28`), remplacée par la liste de logins de la configuration. Le profil partagé garde adr-041.
 
 ## Risque et parades
 
-Un compte qui a quitté l'entreprise mais reste sur la liste entre encore dans l'espace : la liste est tenue par le product owner, relue à chaque contrôle d'accès (req-042#ac5), et l'exception ne vaut que pour le trigramme démo, ce que le démarrage impose. Le jeton ouvre Copilot : il ne sort de la mémoire du back end que vers les conteneurs de session de son utilisateur, qui ne montent que leur worktree (adr-046), par l'entrée standard du conteneur. L'entreprise peut interdire les jetons fine-grained ou exiger le SSO pour Copilot : spk-002 le vérifie, et sa réponse ou la date ci-dessous, la première qui arrive, déclenche la révision.
+Un compte qui a quitté l'entreprise mais reste sur la liste entre encore dans l'espace : la liste est tenue par le product owner, relue à chaque contrôle d'accès (req-042#ac5), et l'exception ne vaut que pour le trigramme démo, ce que le démarrage impose. Le jeton ouvre Copilot : il ne sort de la mémoire du back end que vers les conteneurs de session de son utilisateur, qui ne montent que leur worktree (adr-083), par l'entrée standard du conteneur. L'entreprise peut interdire les jetons fine-grained ou exiger le SSO pour Copilot : spk-002 le vérifie, et sa réponse ou la date ci-dessous, la première qui arrive, déclenche la révision.
 
 ## À revoir avant le
 

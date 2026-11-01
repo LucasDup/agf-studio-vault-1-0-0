@@ -11,7 +11,7 @@ features:
   - ftr-007
 replaces: null
 adrs:
-  - adr-052
+  - adr-098
 ---
 
 # req-045 · Être prévenu avant l'expiration d'un jeton GitLab

@@ -48,7 +48,7 @@ L'ouverture de l'application (tranche locale, connexion éteinte) ; la connexion
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-22 · open · Que dit sc-001#st4, la lecture en échec hors des cas de sc-001#st3 ? sty-021 (une session d'agent qui ne s'ouvre pas, dite dans la conversation) et sty-038 (req-028#ac3 à ac5, réponses 404, 422 et 503 d'adr-043) le citent sans en fixer la phrase ni la sortie, et experience#q15 reste ouverte. Proposition : un message d'état qui nomme l'espace et dit que sa lecture a échoué, avec « Réessayer » [hypothèse].
+- **q1** · 2026-10-22 · open · Que dit sc-001#st4, la lecture en échec hors des cas de sc-001#st3 ? sty-021 (une session d'agent qui ne s'ouvre pas, dite dans la conversation) et sty-038 (req-028#ac3 à ac5, réponses 404, 422 et 503 d'adr-093) le citent sans en fixer la phrase ni la sortie, et experience#q15 reste ouverte. Proposition : un message d'état qui nomme l'espace et dit que sa lecture a échoué, avec « Réessayer » [hypothèse].
   - Posée par : UX designer (agf-ux, séance du product owner d'agf-studio)
   - Responsable : product owner d'agf-studio
   - Bloquante : non

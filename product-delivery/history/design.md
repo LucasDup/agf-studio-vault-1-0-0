@@ -143,7 +143,7 @@ Origine : design · answered · 2026-10-29 · UX designer · r1
   - Bloquante : non
   - Réponse partielle : design#d16
   - Réponse : design#d18
-  - Texte de la réponse : cp35 emploie diff2html 3.4.56 core unifié selon adr-080, avec fichiers et commandes natifs accessibles. Les ajouts sont marqués + et un fond navy-tint ; les retraits sont marqués − et un texte barré sur surface, sans couleur signifiant un jugement métier. Le patch original reste accessible. Retour à la lecture et navigation de fichiers selon sc-014 ; aucune extension à sc-006.
+  - Texte de la réponse : cp35 emploie diff2html 3.4.56 core unifié selon adr-096, avec fichiers et commandes natifs accessibles. Les ajouts sont marqués + et un fond navy-tint ; les retraits sont marqués − et un texte barré sur surface, sans couleur signifiant un jugement métier. Le patch original reste accessible. Retour à la lecture et navigation de fichiers selon sc-014 ; aucune extension à sc-006.
 
 Origine : design · answered · 2026-10-29 · UX designer · r2
 - **q16** · 2026-10-20 · answered · Quelle largeur pour le panneau latéral de la page d'un artefact (liens et graphe local), peut-il se replier, et que devient-il quand la fenêtre est étroite ? Le design system ne donne que son fond, son filet et son rayon (cp4).

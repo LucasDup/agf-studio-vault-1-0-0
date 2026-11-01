@@ -32,6 +32,6 @@ Test automatisé en recette : deux conversations du même espace créent chacune
 
 ## Décisions
 
-- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-048, adr-049 devient adr-084, adr-086, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-084, adr-086 devient adr-084, adr-086, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

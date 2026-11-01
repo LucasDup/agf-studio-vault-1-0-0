@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-001
+  - adr-097
 ---
 
 # req-008 · Un échec de capture de snapshot est visible de l'Auditeur dans l'audit trail

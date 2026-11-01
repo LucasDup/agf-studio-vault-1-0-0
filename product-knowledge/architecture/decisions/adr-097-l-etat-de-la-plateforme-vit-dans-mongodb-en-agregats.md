@@ -5,7 +5,7 @@ title: "L'état de la plateforme vit dans MongoDB en agrégats qui ont chacun un
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-038
+supersedes: null
 ---
 
 # adr-097 · L'état de la plateforme vit dans MongoDB en agrégats qui ont chacun un seul écrivain ; aucun artefact n'y est copié ; l'espace se désigne par son trigramme ; le pseudonyme est un HMAC stable de l'identifiant GitHub

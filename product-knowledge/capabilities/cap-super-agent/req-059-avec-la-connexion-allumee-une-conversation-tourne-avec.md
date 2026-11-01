@@ -12,7 +12,7 @@ features:
 replaces: null
 adrs:
   - adr-064
-  - adr-065
+  - adr-087
 ---
 
 # req-059 · Avec la connexion allumée, une conversation tourne avec le jeton de son utilisateur et « OK » pousse le vault

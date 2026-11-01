@@ -20,7 +20,7 @@ Un écart au standard d'entreprise sans enregistrement, sans risque dit ni date 
 
 ## Règle
 
-Le produit garde Java 21, Spring Boot 3.5.3 et Angular 20.3 (adr-013) ; aucune montée de version n'est faite sans décision, et aucun déploiement partagé n'est fait avant la revue de cette exception.
+Le produit garde Java 21, Spring Boot 3.5.3 et Angular 20.3 (adr-090) ; aucune montée de version n'est faite sans décision, et aucun déploiement partagé n'est fait avant la revue de cette exception.
 
 ## Pourquoi
 

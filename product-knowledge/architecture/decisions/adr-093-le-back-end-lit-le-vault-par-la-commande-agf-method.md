@@ -5,7 +5,7 @@ title: "Le back end lit le vault par la commande agf-method, en processus borné
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-018
+supersedes: null
 ---
 
 # adr-093 · Le back end lit le vault par la commande agf-method, en processus bornés par un limiteur unique pour tous les vaults, avec des arguments validés contre les motifs de la méthode installée

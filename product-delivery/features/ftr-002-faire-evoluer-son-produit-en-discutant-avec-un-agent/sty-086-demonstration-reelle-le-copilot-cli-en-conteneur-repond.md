@@ -31,12 +31,12 @@ Sur un poste avec Docker et un jeton Copilot, l'équipe montre que le vrai Copil
    **Quand** le back end le pilote par setCliUrl
    **Alors** le SDK Java envoie le message à ce CLI, et la réponse revient par le flux de la conversation
 3. **La politique headless est effective dans une session réelle** (`sty-086#c3`)
-   **Étant donné** une session réelle ouverte sur le super agent avec la configuration d'adr-079
+   **Étant donné** une session réelle ouverte sur le super agent avec la configuration d'adr-099
    **Quand** une écriture hors du worktree, une commande composée et un exécutable non épinglé sont demandés
    **Alors** chacun est refusé avec une raison lisible, sans approbation interactive ni allow-all
    **Et** les écritures dans le worktree et les exécutables agf-method ou uv épinglés sont permis
 4. **La méthode installée est celle qui est épinglée, et le fichier écrit passe le contrôle** (`sty-086#c4`)
-   **Étant donné** une image contenant réellement agf-method 0.11.0 et les versions épinglées par adr-079, vérifiées au démarrage, puis un skill qui écrit un artefact dans la session
+   **Étant donné** une image contenant réellement agf-method 0.11.0 et les versions épinglées par adr-099, vérifiées au démarrage, puis un skill qui écrit un artefact dans la session
    **Quand** la fin de workflow est demandée sur cette conversation
    **Alors** `agf-method check --paths` appliqué au fichier écrit ne rend aucune erreur
    **Et** une version absente ou divergente refuse explicitement le démarrage, sans installation flottante
@@ -57,7 +57,7 @@ Sur un poste avec Docker et un jeton Copilot, l'équipe montre que le vrai Copil
 - sty-020 — les critères c5 à c9 d'origine, déplacés ici et renumérotés c1 à c5 (sty-020#c5 devient sty-086#c1, c6 devient c2, c7 devient c3, c8 devient c4, c9 devient c5)
 - adr-083 — un conteneur par session d'agent (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - adr-087 — le profil local, connexion éteinte : le jeton Copilot passe par l'entrée standard du conteneur
-- adr-079 — politique effective et runtime méthode 0.11 acceptés
+- adr-099 — politique effective et runtime méthode 0.11 acceptés
 - adr-086 — le contrôle de cohérence de la plateforme (la version locale contrôle à la fin de workflow, règle remplacée suivie telle qu'écrite sur le poste : ARCHITECTURE.md, Écarts)
 - `agf-studio-back:container/entrypoint.sh` — entrée du conteneur de session, non testée
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/HeadlessPermissionPolicy.java` — politique couverte par des tests unitaires seulement

@@ -11,7 +11,7 @@ opportunities:
 features: [ftr-003]
 replaces: req-024
 adrs:
-  - adr-019
+  - adr-096
 ---
 
 # req-064 · Lister les modifications d'un artefact avec leur date affichée en JJ/MM/AAAA et leur auteur

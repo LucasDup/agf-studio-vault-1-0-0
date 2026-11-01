@@ -58,5 +58,5 @@ L'accueil de l'espace (sc-002) et la navigation, sur tous les écrans ; à la pl
   - Raison : ftr-004#d18 (product owner d'agf-studio, 2026-10-22) ; req-047#ac1 et req-047#ac5.
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
 - **d3** · 2026-10-22 · Une opportunity est faite quand un requirement non retired la cite : sc-015#st10 reste à sa place, marqué « remplacé par st11 » ; st12 dit la fusion d'un autre poste comptée dans les 60 s.
-  - Raison : ftr-004#d25 ; req-047#ac7 et req-047#ac9 ; adr-071.
+  - Raison : ftr-004#d25 ; req-047#ac7 et req-047#ac9 ; adr-103.
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)

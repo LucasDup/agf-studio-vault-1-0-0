@@ -38,7 +38,7 @@ paths:
       operationId: updateConversation
       summary: Abandonner une conversation, ou reprendre une conversation abandonnée (ftr-002#d11, req-053#ac2, req-053#ac3)
       description: |
-        `abandonnee` : abandon explicite depuis `en-cours` ou `en-attente-ok` ; l'agent est arrêté, rien n'est fusionné, le conteneur de session est détruit après la copie des journaux (adr-046, adr-054) ; la branche vit jusqu'à `keptUntil` (adr-048).
+        `abandonnee` : abandon explicite depuis `en-cours` ou `en-attente-ok` ; l'agent est arrêté, rien n'est fusionné, le conteneur de session est détruit après la copie des journaux (adr-083, adr-097) ; la branche vit jusqu'à `keptUntil` (adr-084).
         `en-cours` : reprise d'une conversation `abandonnee` dont la rétention n'est pas échue ; une nouvelle session s'ouvre sur le worktree de la conversation, et les messages et les changements proposés se relisent par getConversation et getReview (sty-028#c2).
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
@@ -81,7 +81,7 @@ paths:
   /api/v1/conversations/{id}/stream:
     get:
       operationId: streamConversation
-      summary: Les événements de la session, en flux (adr-055)
+      summary: Les événements de la session, en flux (adr-100)
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
         - { name: Last-Event-ID, in: header, required: false, schema: { type: string }, description: "Reprise après le dernier événement reçu." }
@@ -157,7 +157,7 @@ components:
                 required: [role, text, at]
                 properties:
                   role: { type: string, enum: [user, agent] }
-                  voice: { type: string, description: "Voix prise par le super agent pour ce message (`agent`) : pm, analyst, architect, ux (adr-056)." }
+                  voice: { type: string, description: "Voix prise par le super agent pour ce message (`agent`) : pm, analyst, architect, ux (adr-099)." }
                   text: { type: string }
                   at: { type: string, format: date-time }
     StreamEvent:

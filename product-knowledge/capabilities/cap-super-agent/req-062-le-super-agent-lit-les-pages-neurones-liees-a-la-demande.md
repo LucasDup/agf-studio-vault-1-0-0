@@ -13,7 +13,7 @@ features:
 replaces: null
 adrs:
   - adr-066
-  - adr-065
+  - adr-087
 ---
 
 # req-062 · Le super agent lit les pages Neurones liées à la demande

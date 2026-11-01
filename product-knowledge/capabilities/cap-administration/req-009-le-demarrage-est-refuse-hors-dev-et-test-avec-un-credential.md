@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-002
+  - adr-091
 ---
 
 # req-009 · Le démarrage est refusé hors dev et test avec un credential de développement

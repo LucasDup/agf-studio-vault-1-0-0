@@ -5,7 +5,7 @@ title: "Le back end est hexagonal : le domaine ne dépend d'aucun framework, tou
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-013
+supersedes: null
 ---
 
 # adr-090 · Le back end est hexagonal : le domaine ne dépend d'aucun framework, tout accès externe passe par un port sortant, et un test d'architecture le garde en CI

@@ -22,7 +22,7 @@ Origine : cap-journal-preuve · dropped · - · - · r1
   - Raison : Capability retirée par la réorientation vers agf-studio (prd#d19) ; la question n'a plus d'objet
 
 Origine : cap-journal-preuve · dropped · - · - · r1
-- **q3** · 2026-10-20 · dropped · À propos de req-005, req-006 et req-007 : quel délai de signalement l'exploitation attend-elle ? Aucune source ne le donne ; les 15 minutes retenues sont [hypothèse], alignées sur la relève de secours de 15 minutes (adr-011). Le code ne contient aucune requête de rapprochement ni de tâche planifiée pour ces signaux, seulement un message de log qui la décrit (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java) [observé] ; il expose déjà un compteur de rupture de chaîne (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/ChainStateVerificationService.java) [observé].
+- **q3** · 2026-10-20 · dropped · À propos de req-005, req-006 et req-007 : quel délai de signalement l'exploitation attend-elle ? Aucune source ne le donne ; les 15 minutes retenues sont [hypothèse], alignées sur la relève de secours de 15 minutes (adr-103). Le code ne contient aucune requête de rapprochement ni de tâche planifiée pour ces signaux, seulement un message de log qui la décrit (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java) [observé] ; il expose déjà un compteur de rupture de chaîne (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/ChainStateVerificationService.java) [observé].
   - Posée par : exécution headless
   - Responsable : Admin
   - Bloquante : non

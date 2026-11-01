@@ -11,8 +11,8 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-046
-  - adr-042
+  - adr-083
+  - adr-073
 ---
 
 # req-048 · Faire écrire un artefact par un agent dans une conversation

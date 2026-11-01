@@ -5,7 +5,7 @@ title: "Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, p
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-036
+supersedes: null
 ---
 
 # adr-058 · Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, puis est copié dans agf-studio-back:contracts/openapi.yaml par la première story ; chaque fichier de contrat est complet et ses schémas partagés sont identiques
@@ -24,7 +24,7 @@ Le fichier de contrat d'une feature, un par contrat dans le dossier contracts/ d
 
 ## Pourquoi
 
-Les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9) [déclaré] ; agf-studio-back:ci/contract attend contracts/openapi.yaml et fusionne les fichiers de contrat complets par leurs paths et leurs components.schemas seulement, le dernier schéma du même nom l'emportant [observé]. Garde la règle d'adr-036 et en change le chemin.
+Les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9) [déclaré] ; agf-studio-back:ci/contract attend contracts/openapi.yaml et fusionne les fichiers de contrat complets par leurs paths et leurs components.schemas seulement, le dernier schéma du même nom l'emportant [observé]. Garde la règle d'un ADR antérieur et en change le chemin.
 
 ## Depuis
 

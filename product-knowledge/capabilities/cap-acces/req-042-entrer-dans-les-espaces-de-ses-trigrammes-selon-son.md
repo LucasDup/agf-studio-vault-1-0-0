@@ -13,7 +13,7 @@ features:
 replaces: null
 adrs:
   - adr-041
-  - adr-050
+  - adr-097
 ---
 
 # req-042 · Entrer dans les espaces de ses trigrammes selon son habilitation

@@ -5,7 +5,7 @@ title: "Le vault dans git est la seule source des artefacts, écrite par les seu
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-028
+supersedes: null
 ---
 
 # adr-091 · Le vault dans git est la seule source des artefacts, écrite par les seuls skills d'agf-method de l'agent ; agf-studio ne tient aucun état d'artefact

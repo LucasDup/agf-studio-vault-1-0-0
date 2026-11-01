@@ -11,9 +11,9 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-046
-  - adr-056
-  - adr-057
+  - adr-083
+  - adr-099
+  - adr-092
 ---
 
 # req-056 · Faire tourner le super agent par le harnais réutilisé, agents et skills d'agf-method chargés
@@ -40,6 +40,6 @@ Spike avant toute story de la feature, puis test automatisé en recette : une co
 - **d1** · 2026-10-31 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par product owner
   - Décidé par : product owner
-- **d2** · 2026-11-01 · Correction de référence : adr-046 devient adr-083 (conteneur de session), adr-056 devient adr-099 (super agent de la session) et adr-042 devient adr-073 (seuls les skills d'agf-method écrivent un artefact). Aucun comportement, critère ni statut ne change.
+- **d2** · 2026-11-01 · Correction de référence : adr-083 devient adr-083 (conteneur de session), adr-099 devient adr-099 (super agent de la session) et adr-073 devient adr-073 (seuls les skills d'agf-method écrivent un artefact). Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)

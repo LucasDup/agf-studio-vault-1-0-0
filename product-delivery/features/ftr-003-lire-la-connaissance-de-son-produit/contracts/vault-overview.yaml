@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contrat `vault-overview` de ftr-003 (req-030). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
-    Les comptes viennent de `links.py overview` d'agf-method (adr-018) ; les trois groupes « en cours », « prévu », « en vigueur » sont calculés par le back end d'après req-030 (hors périmètre, [hypothèse], experience#q17).
+    Les comptes viennent de `links.py overview` d'agf-method (adr-093) ; les trois groupes « en cours », « prévu », « en vigueur » sont calculés par le back end d'après req-030 (hors périmètre, [hypothèse], experience#q17).
     La liste des artefacts d'un statut choisi (req-030#ac2) passe par artifact-list avec `?status=`.
 paths:
   /api/v1/vaults/{vault}/overview:
@@ -17,7 +17,7 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-093).
       responses:
         "200":
           description: |
@@ -43,7 +43,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture des comptes échoue ou dépasse le délai (`vault-overview-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043).
+          description: La lecture des comptes échoue ou dépasse le délai (`vault-overview-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-093).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -64,7 +64,7 @@ components:
           description: Vrai quand le vault ne contient aucun artefact (req-030#ac3) ; `types` et `groups` sont alors vides.
         types:
           type: array
-          description: Un élément par type présent, dans l'ordre des types de la méthode (resolve.py --artefact, adr-035).
+          description: Un élément par type présent, dans l'ordre des types de la méthode (resolve.py --artefact, adr-094).
           items:
             type: object
             required: [type, counts]
@@ -103,7 +103,7 @@ components:
           minimum: 1
         family:
           type: [string, "null"]
-          description: Famille de la pastille, comme dans artifact-list (adr-035, design#cp1) ; nulle quand le statut est inconnu.
+          description: Famille de la pastille, comme dans artifact-list (adr-094, design#cp1) ; nulle quand le statut est inconnu.
     Problem:
       type: object
       required: [title, status, code]

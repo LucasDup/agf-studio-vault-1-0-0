@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-002
+  - adr-091
 ---
 
 # req-002 · L'export forensique se vérifie avec OpenSSL installé par le pipeline

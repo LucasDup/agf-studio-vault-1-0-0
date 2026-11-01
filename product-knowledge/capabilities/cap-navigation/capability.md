@@ -53,7 +53,7 @@ without_journey: null
 ## Décisions
 
 - **d1** · 2026-10-20 · Une mention d'ID dans le corps d'un artefact n'est pas un lien : seuls les champs de lien du frontmatter forment les liens et les graphes.
-  - Raison : La règle de la méthode : un lien est écrit une seule fois, du côté qui dépend, dans un champ de lien (agf-method/help/artefacts.md [document]) ; l'architecture l'enregistre dans adr-031, à confirmer par le product owner.
+  - Raison : La règle de la méthode : un lien est écrit une seule fois, du côté qui dépend, dans un champ de lien (agf-method/help/artefacts.md [document]) ; l'architecture l'enregistre dans adr-094, à confirmer par le product owner.
   - Décidé par : exécution headless
 - **d2** · 2026-10-20 · Passage au statut active confirmé : la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71). ; L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier. ; Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.
   - Raison : confirmé par product owner d'agf-studio

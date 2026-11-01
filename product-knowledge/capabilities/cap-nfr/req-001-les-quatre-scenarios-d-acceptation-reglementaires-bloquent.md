@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-009
+  - adr-073
 ---
 
 # req-001 · Les quatre scénarios d'acceptation réglementaires bloquent la branche par défaut

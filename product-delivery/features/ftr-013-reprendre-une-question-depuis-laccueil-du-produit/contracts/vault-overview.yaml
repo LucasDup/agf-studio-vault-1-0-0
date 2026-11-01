@@ -184,7 +184,7 @@ components:
       type: string
       description: |
         Union stricte des motifs ids patterns version 1 observés le 2026-10-29.
-        Le builder régénère et vérifie cette union contre la méthode installée (adr-074 proposé).
+        Le builder régénère et vérifie cette union contre la méthode installée (adr-093 proposé).
         La validation de forme n'est jamais une preuve d'existence.
       pattern: '^(?:(?:adr|bug|ftr|jrn|kpi|opp|req|sc|src|spk|sty)-\d{3,}|cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*|architecture|design|experience|prd|product-glossary)$'
     ResumeInvitation:

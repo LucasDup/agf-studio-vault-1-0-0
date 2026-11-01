@@ -34,7 +34,7 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Références
 
-- adr-036 — chaque feature écrit son fichier de contrat, le code reste la référence
+- adr-058 — chaque feature écrit son fichier de contrat, le code reste la référence
 - contrat vault-overview (`vault-overview.yaml`) — aperçu d'un vault
 
 ## Décisions

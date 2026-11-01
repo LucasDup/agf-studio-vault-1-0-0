@@ -32,6 +32,6 @@ Revue de la configuration à chaque version, et test qui présente un certificat
 
 ## Décisions
 
-- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-038, adr-046 devient adr-097, adr-083, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-097, adr-083 devient adr-097, adr-083, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

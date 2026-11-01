@@ -12,7 +12,7 @@ features:
 replaces: null
 adrs:
   - adr-064
-  - adr-065
+  - adr-087
 ---
 
 # req-058 · Se connecter sur le poste en collant un jeton GitHub personnel

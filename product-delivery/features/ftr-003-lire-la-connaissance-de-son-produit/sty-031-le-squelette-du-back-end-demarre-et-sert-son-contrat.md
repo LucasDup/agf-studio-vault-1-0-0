@@ -59,8 +59,8 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 
 - ftr-003#d14 — la décision qui ajoute cette story
 - adr-032 — Java 21 et Spring Boot 3.5.3
-- adr-053 — le profil local, sans connexion
-- adr-043 — le même conteneur en local et sur EKS
+- adr-087 — le profil local, sans connexion
+- adr-093 — le même conteneur en local et sur EKS
 - adr-058 — le fichier OpenAPI du dépôt du back end et sa création par la première story
 - architecture#q34 — les paquets du back end ne sont pas encore fixés ; cette story n'en choisit aucun au-delà de ce que ses critères demandent
 
@@ -78,10 +78,10 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Raison : Revue de conception de ftr-003 (ftr-003#d16) : sept vérifications propres à la story en Gherkin français, la ligne tient.
   - Décidé par : reviewer
 - **d4** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
-  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : un squelette sans route de lecture, chaque critère se vérifie par un code de sortie, une réponse HTTP ou un fichier ; l'écoute du profil local en conteneur (sty-031#c7, adr-053) reste à préciser par l'architecte, la ligne tient.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : un squelette sans route de lecture, chaque critère se vérifie par un code de sortie, une réponse HTTP ou un fichier ; l'écoute du profil local en conteneur (sty-031#c7, adr-087) reste à préciser par l'architecte, la ligne tient.
   - Décidé par : reviewer
 - **d5** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
-  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : aucune [hypothèse], sty-031#q1 non bloquante, adr-032, adr-043, adr-053, adr-058 et architecture#q34 se résolvent, la ligne tient.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : aucune [hypothèse], sty-031#q1 non bloquante, adr-032, adr-093, adr-087, adr-058 et architecture#q34 se résolvent, la ligne tient.
   - Décidé par : reviewer
 - **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
   - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; restent deux constats faibles, des Limites qui nomment des fichiers et la portée d'adr-032 qui nomme bmad-ihm, la ligne tient.

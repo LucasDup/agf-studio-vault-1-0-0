@@ -4,8 +4,8 @@ info:
   version: 0.1.0
   description: |
     Contrat `artifact-diff` de ftr-003 (req-025). Source de agf-studio-back:contracts/openapi.yaml (adr-058, ftr-003#d9).
-    Le diff se calcule mot à mot entre deux commits de l'historique de l'artefact (adr-019) ; aucun signe de git n'est renvoyé (req-025#ac2).
-    Le back end sépare le frontmatter du corps (adr-018) : les segments ne portent que le corps, le changement de statut vient à part, déjà résolu en pastilles (req-025#ac4) ; le front ne lit jamais de YAML.
+    Le diff se calcule mot à mot entre deux commits de l'historique de l'artefact (adr-096) ; aucun signe de git n'est renvoyé (req-025#ac2).
+    Le back end sépare le frontmatter du corps (adr-093) : les segments ne portent que le corps, le changement de statut vient à part, déjà résolu en pastilles (req-025#ac4) ; le front ne lit jamais de YAML.
 paths:
   /api/v1/vaults/{vault}/artifacts/{key}/diff:
     get:
@@ -17,14 +17,14 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-043).
+          description: Nom du vault dans la configuration ; validé contre la liste configurée avant tout processus (adr-093).
         - name: key
           in: path
           required: true
           schema:
             type: string
             pattern: "^([a-z]{3}-[0-9]{3,}|prd|architecture|design|experience|product-glossary)$"
-          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-043).
+          description: ID ou nom de type d'un document vivant ; validé avant tout processus (adr-093).
         - name: from
           in: query
           required: false
@@ -71,7 +71,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture des versions échoue ou dépasse le délai (`artifact-diff-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-043) ; la page de l'artefact reste lisible.
+          description: La lecture des versions échoue ou dépasse le délai (`artifact-diff-unavailable`, req-028#ac5, délai de 10 secondes [hypothèse], adr-093) ; la page de l'artefact reste lisible.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -125,7 +125,7 @@ components:
           description: Valeur du statut telle que la méthode l'écrit ; nulle quand la version n'a pas de statut lisible.
         family:
           type: [string, "null"]
-          description: Famille de la pastille, comme dans artifact-list (adr-035, design#cp1) ; nulle quand le statut est absent ou inconnu.
+          description: Famille de la pastille, comme dans artifact-list (adr-094, design#cp1) ; nulle quand le statut est absent ou inconnu.
     DiffSegment:
       type: object
       required: [kind, text]

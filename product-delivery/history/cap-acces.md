@@ -7,7 +7,7 @@ Ce fichier est écrit par les scripts, jamais à la main.
 
 Origine : cap-acces · replaced · - · - · r1
 - **d4** · 2026-10-20 · La connexion et l'habilitation sont de la tranche partagée ; la tranche locale n'a aucune connexion, et l'utilisateur est celui du poste.
-  - Raison : prd#d32, décision du product owner d'agf-studio [déclaré] (2026-10-20) ; adr-053 porte le profil local.
+  - Raison : prd#d32, décision du product owner d'agf-studio [déclaré] (2026-10-20) ; adr-087 porte le profil local.
   - Décidé par : product owner d'agf-studio
   - Remplacée par : cap-acces#d5
 

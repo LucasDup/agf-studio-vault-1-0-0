@@ -57,6 +57,6 @@ _1 décision remplacée, voir l'historique._
   - Raison : Réponses du product owner d'agf-studio [déclaré] (2026-10-20) : afficher très simplement les changements pour relecture, valider par un clic, garder une durée de rétention pour une conversation abandonnée. Précise le moment de la fusion de prd#d30. Durée de rétention : jrn-013#q1.
   - Décidé par : product owner d'agf-studio
 - **d5** · 2026-10-20 · Le super agent est le seul agent de la conversation : il prend la voix des autres agents de la méthode selon la demande et exécute leurs skills ; l'invitation d'un membre dans une conversation est de la tranche partagée.
-  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : prd#d34 (un seul agent, la voix des autres) et prd#d32 (deux tranches). Écart avec la méthode, où le Supervisor n'écrit aucun artefact (agf-method/help/agents.md) : porté par la configuration d'agf-method de l'espace (adr-056) et remonté en feedback à agf-method.
+  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : prd#d34 (un seul agent, la voix des autres) et prd#d32 (deux tranches). Écart avec la méthode, où le Supervisor n'écrit aucun artefact (agf-method/help/agents.md) : porté par la configuration d'agf-method de l'espace (adr-099) et remonté en feedback à agf-method.
   - Alternatives écartées : Un sélecteur d'agent : écarté par le product owner.
   - Décidé par : product owner d'agf-studio

@@ -55,8 +55,8 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 
 ## Décisions
 
-- **d3** · 2026-10-22 · La feature ne garde que la tranche partagée : la connexion GitHub par le SSO (req-041, adr-041) et son spike spk-002, l'habilitation par l'annuaire (prd#d28, req-042) et le choix des repositories liés, par tout membre de l'espace (req-044, prd#d29) ; la connexion par jeton collé, la saisie des jetons GitLab et leur expiration passent dans ftr-007 ; elle suit le profil partagé d'adr-065.
-  - Raison : prd#d41, décision du product owner d'agf-studio [déclaré] (2026-10-22), remplace prd#d32 : la connexion par jeton et les jetons GitLab entrent dans la tranche locale ; adr-065 remplace adr-053. Réponse du product owner du 2026-10-22 : tout membre choisit les repositories liés. req-043 et req-045 ne doivent plus nommer ftr-001 dans leurs features (agf-capability).
+- **d3** · 2026-10-22 · La feature ne garde que la tranche partagée : la connexion GitHub par le SSO (req-041, adr-041) et son spike spk-002, l'habilitation par l'annuaire (prd#d28, req-042) et le choix des repositories liés, par tout membre de l'espace (req-044, prd#d29) ; la connexion par jeton collé, la saisie des jetons GitLab et leur expiration passent dans ftr-007 ; elle suit le profil partagé d'adr-087.
+  - Raison : prd#d41, décision du product owner d'agf-studio [déclaré] (2026-10-22), remplace prd#d32 : la connexion par jeton et les jetons GitLab entrent dans la tranche locale ; adr-087 remplace adr-087. Réponse du product owner du 2026-10-22 : tout membre choisit les repositories liés. req-043 et req-045 ne doivent plus nommer ftr-001 dans leurs features (agf-capability).
   - Alternatives écartées : Garder les jetons GitLab dans ftr-001 : écarté, prd#d41 les met sur le poste.
   - Remplace : ftr-001#d1
   - Décidé par : product owner d'agf-studio

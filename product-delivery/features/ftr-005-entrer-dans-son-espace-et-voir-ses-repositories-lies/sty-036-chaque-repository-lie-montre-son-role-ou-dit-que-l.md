@@ -37,7 +37,7 @@ Un product owner ou un business analyst lit le rôle de chaque repository lié, 
 - `architecture#d3`, `req-027#d2` — le rôle d'un repository est le champ `kind` de son artefact dans `product-knowledge/architecture/repositories/`
 - `ftr-005#d16` — artefact absent ou `kind` absent ou vide : `role` à `null`, aucun champ en plus
 - `sc-009#st2`, `sty-036#d6` — la mention sur la ligne d'un repository que l'architecture ne décrit pas
-- adr-018 — le vault se lit par les scripts d'agf-method
+- adr-093 — le vault se lit par les scripts d'agf-method
 - contrat repositories (`repositories.yaml`) — champ `role`, `null` quand l'architecture ne décrit pas le repository
 - `sc-009`
 

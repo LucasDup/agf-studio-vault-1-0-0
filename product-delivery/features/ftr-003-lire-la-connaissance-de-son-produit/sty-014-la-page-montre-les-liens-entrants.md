@@ -29,7 +29,7 @@ Un product owner voit, dans le panneau latéral de la page d'un artefact, les ar
 
 ## Références
 
-- adr-022 — les liens entrants sont ceux de `links.py incoming`
+- adr-094 — les liens entrants sont ceux de `links.py incoming`
 - contrat artifact-links (`artifact-links.yaml`) — liens entrants
 - `sc-005`, `sc-005#st2`, `design#cp4`, `design#cp13`
 

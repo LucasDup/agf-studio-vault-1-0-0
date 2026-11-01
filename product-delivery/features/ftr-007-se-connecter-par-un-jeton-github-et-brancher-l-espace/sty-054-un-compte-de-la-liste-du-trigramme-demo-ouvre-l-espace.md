@@ -47,6 +47,6 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — req-042#ac1 à ac6 cités, liste relue à chaque contrôle d'accès (adr-072), refus de démarrer pour un autre trigramme que démo vérifiable, codes 401 et 403 du contrat session nommés.
+- **d1** · 2026-10-22 · Verdict global : bon — req-042#ac1 à ac6 cités, liste relue à chaque contrôle d'accès (adr-087), refus de démarrer pour un autre trigramme que démo vérifiable, codes 401 et 403 du contrat session nommés.
   - Raison : Revue de conception du reviewer de ftr-007.
   - Décidé par : reviewer

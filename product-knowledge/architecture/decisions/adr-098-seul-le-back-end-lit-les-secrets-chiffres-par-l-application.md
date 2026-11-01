@@ -5,7 +5,7 @@ title: "Seul le back end lit les secrets : chiffrés par l'application, clé tou
 status: accepted
 template_version: 1
 kind: decision
-supersedes: adr-052
+supersedes: null
 ---
 
 # adr-098 · Seul le back end lit les secrets : chiffrés par l'application, clé tournée, conversations masquées

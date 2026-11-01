@@ -34,8 +34,8 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Références
 
-- adr-036 — chaque feature écrit son fichier de contrat, le code reste la référence
-- adr-019 — l'historique se lit par JGit
+- adr-058 — chaque feature écrit son fichier de contrat, le code reste la référence
+- adr-096 — l'historique se lit par JGit
 - contrat artifact-history (`artifact-history.yaml`) — historique d'un artefact
 
 ## Décisions
