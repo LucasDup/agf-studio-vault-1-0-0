@@ -1404,7 +1404,7 @@
             "maximum": 9007199254740991
           }
         },
-        "description": "CAS identique au contexte livré ; champ absent normalisé null. Conflit 409 context-outdated sans changer contexte ni brouillon. Aucun message envoyé automatiquement."
+        "description": "CAS identique au contexte livré. artifact, knowledgeType et expectedContextVersion sont obligatoires ; un champ absent est refusé en 400, jamais normalisé. artifact et knowledgeType sont mutuellement exclusifs ; tous deux null désignent tout l'espace. Conflit 409 context-outdated sans changer contexte ni brouillon. Aucun message envoyé automatiquement."
       },
       "Capabilities": {
         "type": "object",

@@ -2,7 +2,7 @@
 id: sty-106
 type: story
 title: "Le profil complet ne démarre qu’avec ses preuves réelles de reprise et d’isolation"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-031, req-032, req-033]
 depends_on: [sty-105, sty-104, sty-094]
@@ -53,3 +53,12 @@ L'utilisateur active explicitement le profil complet seulement après les vérif
 - agf-studio-back:ci/unit — ne prouve pas seul Docker
 - agf-studio-front:ci/unit — tests navigateur
 - req-089, req-101 — preuves des tranches précédentes vérifiées ensemble à l'activation
+
+## Décisions
+
+- **d1** · 2026-11-02 · Verdict global : bon — Activation explicite seulement avec matrice réelle isolation/pannes/chiffrement, prérequis matériels et ancien profil préservé ; ne prétend pas prouver EKS.
+  - Raison : Revue indépendante de cette story, de ses références et des six gates ready ; critères observables, tranche bornée, portée complète et dépendances vérifiées. Aucun constat élevé ou critique. Préparation acceptée par l’orchestrateur, sans preuve d’implémentation ni approbation humaine.
+  - Décidé par : reviewer
+- **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

@@ -2,7 +2,7 @@
 id: sty-098
 type: story
 title: "Les intentions de conversation et leurs verrous survivent à la recréation du service"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: [sty-089, sty-091]
@@ -51,3 +51,12 @@ Cet enabler de livraison rend l'agrégat conversation et ses verrous durables av
 
 - adr-018, adr-019, adr-021, adr-024
 - sty-089, sty-091
+
+## Décisions
+
+- **d1** · 2026-11-02 · Verdict global : bon — Un seul écrivain, CAS durable et réservations avant émission, écritures incertaines relues, chiffrement et fence requis ; fondations sty-089/091 livrées.
+  - Raison : Revue indépendante de cette story, de ses références et des six gates ready ; critères observables, tranche bornée, portée complète et dépendances vérifiées. Aucun constat élevé ou critique. Préparation acceptée par l’orchestrateur, sans preuve d’implémentation ni approbation humaine.
+  - Décidé par : reviewer
+- **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

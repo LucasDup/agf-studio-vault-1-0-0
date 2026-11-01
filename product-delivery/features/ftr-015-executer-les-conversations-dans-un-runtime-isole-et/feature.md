@@ -2,7 +2,7 @@
 id: ftr-015
 type: feature
 title: Exécuter les conversations dans un runtime isolé et durable
-status: validated
+status: ready
 template_version: 7
 slice: null
 kpis: []
@@ -90,5 +90,30 @@ Le contrat interne 1.1 spécifie les payloads, résultats et fermeture gardée ;
 - **d8** · 2026-11-01 · Découpage formel créé : sty-095/096 portent les interfaces, sty-097 l’image/CI et sty-098 la persistance de conversation ; huit stories de comportement sty-099 à sty-106 livrent la cible entière. sty-099 est la première conversation navigateur avec deux vrais conteneurs et retour SSE durable. La migration cliente complète et l’activation sont explicites. Tous les tickets restent draft dans l’attente de la revue indépendante du découpage.
   - Raison : Découpage autorisé après validation par l’orchestrateur. Réutilise sty-089/090/091 et consomme sty-094 sans dupliquer son travail. Prérequis, dépendances et preuves bornés ; aucun accord externe de déploiement partagé ne remplace les preuves locales. Aucun second lecteur ni passage ready revendiqué.
   - Décidé par : architect
+- **d9** · 2026-11-02 · Verdict global : bon — revue indépendante du découpage : couverture, prérequis, vérification et périmètre solides ; tranches correctes. Les douze stories gardent huit comportements, deux interfaces et deux enablers, avec une première conversation navigateur dans deux vrais conteneurs puis toute la migration cliente. Aucun constat élevé ou critique. Deux ambiguïtés moyennes ont été corrigées sur décision explicite de l’orchestrateur : contexte v2 requis et nullable sans normalisation implicite, et publication gardée du seul HEAD initial avant wip lors d’une première suspension sans approbation. Les corrections sont celles de ce reviewer, sans seconde revue indépendante revendiquée.
+  - Raison : Les stories, requirements complets, contrats, ADR acceptées et code des fondations ont été relus ; couverture et graphe sans erreur. Les deux schémas OpenAPI et lint architecture passent, les artefacts ont zéro erreur/avertissement. sty-094 reste in-progress sous sa propre revue ; aucune preuve de runtime livré ni de fraîcheur distante ajoutée. L’orchestrateur a accepté le découpage sous condition de ces clarifications vérifiées.
+  - Décidé par : reviewer
+- **d10** · 2026-11-02 · Confirmation de spec par reviewer de l’interface git-auxiliary (git-auxiliary.yaml), évolution compatible, portée par sty-095. Réalisation : enveloppe livrée étendue à close et validation fermée ; UX : aucune opération interne exposée au navigateur ; produit : idempotence, première suspension et fermeture gardée préservent le travail ; architecture : HMAC/fence, single writer et absence de socket dans l’auxiliaire respectent adr-024/025.
+  - Raison : Revue indépendante sous les quatre perspectives Developer, UX Designer, PM et Architect, conformément au mode factory ; acceptation explicite de l’orchestrateur après corrections bornées. Aucune participation ou approbation humaine inventée.
+  - Décidé par : reviewer
+- **d11** · 2026-11-02 · Confirmation de spec par reviewer de l’interface conversations (conversations-v2.json), évolution compatible, portée par sty-096. Réalisation : nouvelle famille v2 appliquée au contrat canonique, v1 inchangée ; UX : tous les parcours, brouillons et états incertains ont une représentation ; produit : parcours complet conservé sans repli ; architecture : découverte explicite et autorisation avant lecture/cache/SSE/mutation.
+  - Raison : Revue indépendante sous les quatre perspectives Developer, UX Designer, PM et Architect, conformément au mode factory ; acceptation explicite de l’orchestrateur après corrections bornées. Aucune participation ou approbation humaine inventée.
+  - Décidé par : reviewer
+- **d12** · 2026-11-02 · The breakdown workflow has cut the feature's stories.
+  - Raison : Gate effectivement vérifiée lors de cette revue indépendante : douze stories et couverture contrôlées, deux interfaces examinées sous les quatre perspectives et confirmations consignées, toutes décisions depuis validated et corrections acceptées revues. Accord explicite de l’orchestrateur ; crédit reviewer du mode factory, sans approbation humaine.
+  - Décidé par : reviewer
+- **d13** · 2026-11-02 · Each interface change in « Évolutions d'interface » is confirmed by the developer, the UX designer, the PM and the architect, and each confirmation is recorded in the decisions.
+  - Raison : Gate effectivement vérifiée lors de cette revue indépendante : douze stories et couverture contrôlées, deux interfaces examinées sous les quatre perspectives et confirmations consignées, toutes décisions depuis validated et corrections acceptées revues. Accord explicite de l’orchestrateur ; crédit reviewer du mode factory, sans approbation humaine.
+  - Décidé par : reviewer
+- **d14** · 2026-11-02 · Every decision recorded since the feature became `validated`, the breakdown's scope changes included, is reviewed in the acceptance verdict.
+  - Raison : Gate effectivement vérifiée lors de cette revue indépendante : douze stories et couverture contrôlées, deux interfaces examinées sous les quatre perspectives et confirmations consignées, toutes décisions depuis validated et corrections acceptées revues. Accord explicite de l’orchestrateur ; crédit reviewer du mode factory, sans approbation humaine.
+  - Décidé par : reviewer
+- **d15** · 2026-11-02 · Acceptation du découpage de ftr-015 : douze stories, huit tranches de comportement, interfaces et enablers distincts, première conversation réelle puis cible complète. Verdict global : bon. Toutes les décisions depuis validated, y compris d8 et les clarifications de d9, ainsi que les confirmations des deux interfaces, ont été revues. Les deux constats moyens ont été corrigés sur accord de l’orchestrateur sans réduction du périmètre. La fraîcheur distante de sty-094 et l’activation complète restent des preuves futures, non des résultats de cette préparation.
+  - Raison : Acceptation explicitement autorisée par l’orchestrateur après revue indépendante et corrections bornées. Couverture et dépendances passent, aucun constat élevé ou critique, schémas valides. Aucun commit de tests d’acceptation runtime n’est fourni ni revendiqué ; ce verdict autorise la construction, pas une livraison.
+  - Décidé par : product
+  - Verdict : acceptée
+- **d16** · 2026-11-02 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes

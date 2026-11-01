@@ -491,7 +491,15 @@ components:
         expectedWipRemote: {type: string, nullable: true, pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'}
         identity: {$ref: '#/components/schemas/Identity'}
         committedAt: {type: string, format: date-time}
-      description: La tête de conversation est d'abord poussée et prouvée ; parent exact expectedHead. Cible calculée agf-studio/wip/conv-{conversationId}, jamais main ; pas de faux commit si copie propre.
+      description: |
+        La tête de conversation est d'abord poussée et prouvée ; parent exact
+        expectedHead. Sans commit approuvé et sans branche distante, le backend
+        réserve un push du HEAD initial existant avec expectedRemote null et
+        exige sa preuve avant save-wip ; il n'indexe ni ne commit les changements
+        non approuvés sur cette branche. Ref présente inattendue ou résultat
+        inconnu impose réconciliation, sans destruction du pod.
+        Cible calculée agf-studio/wip/conv-{conversationId}, jamais main ; pas de
+        faux commit si copie propre.
     SaveWipResult:
       type: object
       additionalProperties: false

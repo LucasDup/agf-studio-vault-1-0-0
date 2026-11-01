@@ -45,6 +45,8 @@ Le chiffrement lie chaque message à son identifiant de conversation et son iden
 6. Pousser d'abord les approbations en attente avec garde du dernier SHA prouvé ; puis le travail non approuvé sur wip, de parent la tête prouvée. Prouver les résultats sur le remote avant destruction. Une impossibilité est annoncée `perdue` ou `unknown` selon la preuve disponible ; elle n'est pas convertie en succès.
 7. Supprimer le pod, ses volumes et son réseau après sauvegarde prouvée ; reprendre ensuite par un nouveau pod et `resume`. Un jeton GitLab changé suit la même séquence ; le CLI ne reste jamais attaché à l'ancien espace réseau d'un auxiliaire relancé.
 
+Si aucune approbation n'a encore créé la branche distante, la première suspension réserve un `push` de la tête initiale existante avec `expectedRemote: null`. Il ne crée aucun commit et ne prend aucun changement non approuvé. Sa preuve distante précède `save-wip`, dont le parent est cette tête ; une branche inattendue ou un push inconnu impose réconciliation avant toute destruction. sty-104 vérifie ce parcours puis sa reprise, sans attribuer une approbation à la publication de la seule tête initiale.
+
 Le contrôle avant fusion utilise deux arbres extraits de `git`, pas de `vault`. Sur Docker, le backend lance le conteneur de contrôle éphémère de l'image auxiliaire, sous un autre uid non root, sans réseau, secret ni stdin et avec le seul volume `check` en lecture seule. Les résultats portent les SHA et la version de méthode ; une version différente, un délai dépassé ou un résultat non authentifiable ne vaut pas contrôle réussi. La comparaison est req-101 et adr-024. La solution du contrôle sur EKS reste architecture#q43 et appartient à la mise en service partagée, pas à une fausse preuve locale.
 
 ## Exécution des opérations métier
@@ -95,13 +97,13 @@ Un certificat de contrôle porte les deux SHA, la version et l'empreinte des exc
 
 ## Ordre de livraison
 
-ftr-015 est validée et son découpage sty-095 à sty-106 est créé en draft ; son acceptation attend une nouvelle revue indépendante. Les fondations réutilisables sty-089/090/091 sont livrées. sty-094 conserve son propriétaire et son propre cycle de livraison.
+Le découpage sty-095 à sty-106 de ftr-015 a reçu sa revue indépendante et son acceptation, consignées dans la feature ; les statuts courants restent ceux des tickets. Les fondations réutilisables sty-089/090/091 sont livrées. sty-094 conserve son propriétaire et son propre cycle de livraison.
 
 | Tranche | Prérequis | Résultat vérifiable |
 |---|---|---|
 | Enabler protocole signé, sty-090 done | aucun Mongo | signatures croisées, anti-rejeu, réponses corrélées, clôture concurrente, refus du mode reprise avant fence |
 | Enabler chiffrement partagé, sty-091 done | aucun Mongo | AES-256-GCM avec AAD commune, rotation explicite, erreur authentifiée sans sortie en clair |
-| Enabler clone de lecture, sty-094 draft | indépendant des pods | vraie avance distante, verrou de lecture, cache invalidé, token dédié, aucun rewind ni montage de session |
+| Enabler clone de lecture, sty-094 | indépendant des pods | vraie avance distante, verrou de lecture, cache invalidé, token dédié, aucun rewind ni montage de session |
 | Persistance de conversation et verrous | sty-089, chiffrement | reprise après arrêt réel de Mongo/backend, CAS concurrent, intention avant émission, unicité requestId |
 | Image auxiliaire et git protégé | protocole | versions attestées, clones séparés, hooks/filtres neutralisés, token absent du disque |
 | Pod Docker et ouverture de conversation | image, persistance | deux conteneurs, réseau/volumes privés, stdin initial, un pod vivant au plus, échec partiel nettoyé |
@@ -111,9 +113,9 @@ ftr-015 est validée et son découpage sty-095 à sty-106 est créé en draft ; 
 
 Le clone de lecture avancé après publication et relu au plus toutes les 30 secondes appartient à cette intégration runtime (adr-023) ; les lectures/progressions peuvent se construire en parallèle mais leur preuve de fraîcheur distante attend cet adapter. La création d'une image/CI et l'évolution d'interface seront isolées des stories de comportement au découpage, selon les règles de la méthode.
 
-### Découpage formel à relire
+### Découpage formel
 
-Les deux interfaces, l'image/CI et l'enabler de persistance sont des prérequis explicites. Les huit stories de comportement sty-099 à sty-106 gardent la cible entière. Aucun ticket draft ne constitue une preuve de runtime livré.
+Les deux interfaces, l'image/CI et l'enabler de persistance sont des prérequis explicites. Les huit stories de comportement sty-099 à sty-106 gardent la cible entière. Leur acceptation autorise la construction, sans constituer une preuve de runtime livré.
 
 1. sty-095 — Interface interne : appliquer git-auxiliary 1.1 avec validation fermée de chaque payload/résultat et nouvel ordre close, réutilisant sty-090 ; aucun handler simulé exposé en production.
 2. sty-096 — Interface publique : famille v2 complète, découverte explicite du mode, autorisation et états durables ; v1 garde sa sémantique.

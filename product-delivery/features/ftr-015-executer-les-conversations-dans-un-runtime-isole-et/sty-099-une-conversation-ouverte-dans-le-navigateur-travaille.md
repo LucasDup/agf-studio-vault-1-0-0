@@ -2,7 +2,7 @@
 id: sty-099
 type: story
 title: "Une conversation ouverte dans le navigateur travaille dans deux conteneurs réellement isolés"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-031, req-032, req-033]
 depends_on: [sty-095, sty-096, sty-097, sty-098]
@@ -57,3 +57,12 @@ L'utilisateur ouvre une conversation durable depuis le navigateur et voit un pre
 - adr-024, adr-025
 - sc-010, sc-016
 - agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/DockerContainerEngine.java — moteur à adapter sans montage backend
+
+## Décisions
+
+- **d1** · 2026-11-02 · Verdict global : bon — Première tranche réellement traversante navigateur/deux conteneurs/SSE ; second espace, montages/réseau, création idempotente, échec partiel et lecture signée couverts.
+  - Raison : Revue indépendante de cette story, de ses références et des six gates ready ; critères observables, tranche bornée, portée complète et dépendances vérifiées. Aucun constat élevé ou critique. Préparation acceptée par l’orchestrateur, sans preuve d’implémentation ni approbation humaine.
+  - Décidé par : reviewer
+- **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
