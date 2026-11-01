@@ -2,7 +2,7 @@
 id: req-084
 type: requirement
 title: Relire le commit d'un tour de l'agent depuis la conversation
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -59,3 +59,6 @@ Et ne le présente pas comme le cumul des deux tours
 - **d3** · 2026-10-29 · Mission53, lentille analyste indépendante : verdict global bon. Structure correcte, comportement testable, critères décidables et périmètre borné ; checklist satisfaite, statut proposed conservé.
   - Raison : Deux critères de consultation de commits approuvés conservent identité et sélection historique. Revue de spécification uniquement ; aucun critère exécuté ni requirement active inventé.
   - Décidé par : reviewer
+- **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (sous mandat du product owner ; req-084 ne remplace rien et n'a pas de provenance)
+  - Décidé par : coordinateur (sous mandat du product owner ; req-084 ne remplace rien et n'a pas de provenance)

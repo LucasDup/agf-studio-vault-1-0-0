@@ -2,7 +2,7 @@
 id: req-085
 type: requirement
 title: Relire le cumul Git de la conversation avant « Terminer et publier »
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -68,3 +68,6 @@ Et le premier diff ne remplace pas ce cumul
 - **d3** · 2026-10-29 · Mission53, lentille analyste indépendante : verdict global bon. Structure correcte, comportement testable, critères décidables et périmètre borné ; checklist satisfaite, statut proposed conservé.
   - Raison : Trois critères de cumul/correction restent distincts de l’approbation indexée ; portée globale de Terminer et publier explicite. Revue de spécification uniquement ; aucun critère exécuté ni requirement active inventé.
   - Décidé par : reviewer
+- **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (sous mandat du product owner ; req-085 ne remplace rien et n'a pas de provenance)
+  - Décidé par : coordinateur (sous mandat du product owner ; req-085 ne remplace rien et n'a pas de provenance)
