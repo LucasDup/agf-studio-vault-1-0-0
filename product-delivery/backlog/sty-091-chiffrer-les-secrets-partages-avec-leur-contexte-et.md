@@ -1,0 +1,66 @@
+---
+id: sty-091
+type: story
+title: Chiffrer les secrets partagés avec leur contexte et leur version de clé
+status: draft
+template_version: 4
+requirements: []
+depends_on: []
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-091 · Chiffrer les secrets partagés avec leur contexte et leur version de clé
+
+## Description
+
+Cette story de livraison fournit le chiffrement partagé consommé par les credentials de ftr-007 et les conversations de ftr-015 puis ftr-014, sans activer le stockage ni revendiquer à elle seule la couverture de req-033.
+
+## Critères d'acceptation
+
+1. **Un chiffré retrouve son contenu dans son contexte** (`sty-091#c1`)
+   **Étant donné** une clé active de 256 bits et un contexte autorisé du contrat partagé
+   **Quand** un contenu est chiffré puis déchiffré
+   **Alors** les octets originaux sont retrouvés par AES-256-GCM avec version de format, identifiant de clé, nonce de 12 octets et tag de 16 octets
+   **Et** des vecteurs indépendants vérifient le format, l'AAD et le tag sans se limiter à un aller-retour du même code.
+
+2. **L'échange de données et la corruption sont refusés** (`sty-091#c2`)
+   **Étant donné** un chiffré changé d'espace, de message ou d'usage, ou dont nonce, contenu, tag, version ou clé sont invalides
+   **Quand** le déchiffrement est demandé
+   **Alors** un échec typé ne restitue aucun texte clair, même partiel
+   **Et** l'enveloppe d'origine reste intacte ; l'erreur ne devient jamais une chaîne vide.
+
+3. **Deux chiffrements n'emploient pas un nonce prévisible ou fixe** (`sty-091#c3`)
+   **Étant donné** la même clé et le même contenu chiffrés plusieurs fois
+   **Quand** les enveloppes sont produites
+   **Alors** les nonces proviennent d'un générateur cryptographique et changent à chaque chiffrement
+   **Et** une source de hasard défaillante échoue sans produire de chiffré ; les tests vérifient l'usage d'un nouveau nonce sans prétendre prouver statistiquement l'absence de collision universelle.
+
+4. **La rotation ne perd pas la donnée ancienne** (`sty-091#c4`)
+   **Étant donné** une enveloppe produite par une ancienne clé encore disponible et une nouvelle clé active
+   **Quand** son rechiffrement est demandé
+   **Alors** le nouveau chiffré porte la clé active et restitue le même contenu au même contexte
+   **Et** une clé ancienne absente ou une erreur de chiffrement laisse l'enveloppe originale intacte, sans écriture de stockage cachée.
+
+5. **Le contrat commun est non ambigu** (`sty-091#c5`)
+   **Étant donné** des identifiants comportant des caractères JSON à échapper
+   **Quand** les contextes espace, message et secret de pod sont sérialisés
+   **Alors** les octets UTF-8 de l'AAD sont identiques chez les deux consommateurs, déterministes et distincts selon le propriétaire et l'usage
+   **Et** les tests couvrent champs vides, base64 invalide, tableau modifié et clés de longueur invalide sans laisser de contexte construit depuis un chiffré non autorisé.
+
+6. **Aucune clé ni donnée sensible ne sort de la fondation** (`sty-091#c6`)
+   **Étant donné** des clés et contenus marqueurs dans les parcours de succès, d'erreur et de rotation
+   **Quand** les sorties, exceptions, journaux et représentations textuelles sont inspectés
+   **Alors** aucun marqueur n'est exposé et aucune clé n'est enregistrée dans un fichier ou un composant de session
+   **Et** le profil local existant démarre sans clé de chiffrement puisque cette fondation ne l'active pas ; seul le consommateur explicite exige ses clés.
+
+## Limites
+
+- Ni MongoDB, ni API de credentials, ni écriture de conversation : leurs services restent les seuls écrivains. La présence d'un primitive chiffrante ne prouve pas que tous leurs champs sont déjà chiffrés.
+- La forme de l'AAD et le contrat interne restent soumis à la revue indépendante avant ready ; la clé ne vient jamais d'une valeur par défaut commitée.
+
+## Références
+
+- adr-019 ; req-033 ; ftr-007 ; ftr-015 ; ftr-014.
+- `product-knowledge/architecture/documents/persistence-espaces-et-secrets.md`, contrat de SecretCipherPort.
+- `agf-studio-back:pom.xml` — Java 21 et pile existante ; aucune mise à niveau demandée par cet enabler.

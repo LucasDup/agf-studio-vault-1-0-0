@@ -28,6 +28,7 @@ Un utilisateur retrouve le travail approuvé de sa conversation après un redém
 - L'état durable des espaces et conversations, le chiffrement et les verrous nécessaires au runtime selon adr-018 et adr-019.
 - La publication avec les seuls credentials prévus, l'isolation des sessions et le contrôle avant fusion.
 - L'activation du profil complet seulement quand ces garanties sont vérifiées ensemble.
+- Le clone de lecture propre à chaque espace, avancé après publication et relu à intervalle borné selon adr-023.
 
 **Hors périmètre**
 
@@ -43,7 +44,11 @@ Un utilisateur retrouve le travail approuvé de sa conversation après un redém
 
 ## Évolutions d'interface
 
-Les évolutions du runtime et de la persistance restent à spécifier par l'Architect avant le découpage ; les interfaces publiques existantes doivent garder leur compatibilité.
+| Interface | Fichier | Nature | Story |
+|---|---|---|---|
+| `git-auxiliary` | `git-auxiliary.yaml` | compatible | sty-090 |
+
+Le contrat est interne au runtime ; aucune route publique existante ne change dans les enablers. La persistance et le cycle de vie sont décrits dans `product-knowledge/architecture/documents/runtime-isole-durable.md` ; les payloads métier et l'évolution éventuelle de l'API publique restent à compléter avant les stories concernées.
 
 ## Terminé quand
 
@@ -51,11 +56,12 @@ Les évolutions du runtime et de la persistance restent à spécifier par l'Arch
 2. Une récupération impossible ne se présente jamais comme une réussite (req-089#ac2).
 3. Une commande d'une ancienne génération ne modifie pas la conversation reprise (req-089#ac3).
 4. Deux sessions simultanées satisfont le test d'isolation de req-031, aucun secret n'apparaît selon req-032 et le stockage satisfait req-033.
-5. Une fusion concurrente qui introduit une erreur de cohérence est bloquée selon req-036.
+5. Une fusion concurrente qui introduit une erreur de cohérence est bloquée selon req-101, sans blocage indu pour une erreur déjà présente ou exclue.
 
 ## Hypothèses
 
 - La fondation du runtime précède l'activation complète de ftr-007 et ftr-008 ; leur préparation peut avancer indépendamment [hypothèse].
+- Les enablers partagés sty-090 et sty-091 peuvent se construire avant le découpage complet ; ils ne prouvent pas l'activation ni la livraison du runtime [hypothèse].
 
 ## Questions ouvertes
 

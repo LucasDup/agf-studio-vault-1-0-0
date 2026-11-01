@@ -1,0 +1,142 @@
+openapi: 3.0.3
+info:
+  title: Ordres signés de l'auxiliaire git
+  version: 1.0.0
+  description: |
+    Contrat interne neuf, fondé sur adr-024 et adr-025 ; jamais exposé au navigateur.
+    La forme filaire est une hypothèse de conception à confirmer par la revue.
+    POST /internal/v1/commands, Content-Type application/json, sans compression.
+    X-AGF-Signature contient le HMAC-SHA256 hexadécimal minuscule du préfixe
+    UTF-8 "agf-aux-v1/request\nPOST\n/internal/v1/commands\n" suivi des octets
+    exacts du corps UTF-8 envoyé. Le corps n'est ni normalisé ni resérialisé avant
+    vérification. La réponse est signée sur "agf-aux-v1/response\n" suivi du
+    statut HTTP décimal, de LF, puis de ses octets exacts. La clé du pod n'est
+    jamais dans une URL, un corps, un journal ou une configuration de conteneur.
+    Les clés JSON dupliquées, propriétés inconnues, nombres non entiers, corps
+    hors limite et encodages invalides sont refusés avant tout effet.
+    Les entiers generation et sequence restent dans la plage exacte de JSON.
+    Un corps non authentifié reçoit seulement 401 sans donnée du pod et sans
+    signature ; le client traite toute réponse non signée comme non prouvée.
+    Les refus d'un ordre authentifié sont signés avec son identifiant, sa
+    génération et son numéro, sans exposer les valeurs courantes à un tiers.
+    Toutes les commandes, fence compris, passent une seule section exclusive.
+    Le compteur d'un ordre valide est consommé avant son effet, même si son
+    opération échoue ; les refus de signature, schéma, génération ou replay
+    ne changent ni compteur ni dépôt. Le client persiste le numéro émis avant
+    l'envoi et ne réemploie jamais un numéro après résultat réseau incertain.
+    Une nouvelle commande status interroge l'opération par requestId ; répéter
+    une intention utilise un nouveau sequence et le même requestId/contenu.
+    Le transport n'invente aucun succès métier et ne relance pas une mutation.
+paths:
+  /internal/v1/commands:
+    post:
+      operationId: executeGitCommand
+      parameters:
+        - in: header
+          name: X-AGF-Signature
+          required: true
+          schema: {type: string, pattern: '^[a-f0-9]{64}$'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Command'}
+      responses:
+        '200':
+          description: Résultat authentifié, accepté seulement pour l'ordre envoyé.
+          headers:
+            X-AGF-Signature:
+              required: true
+              schema: {type: string, pattern: '^[a-f0-9]{64}$'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reply'}
+        '401':
+          description: Corps non authentifié, aucune donnée du pod ni effet.
+        '409':
+          description: Refus authentifié de génération, replay ou état ; corps Reply signé.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reply'}
+        '422':
+          description: Opération authentifiée refusée sans mutation non autorisée ; Reply signé.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reply'}
+        '503':
+          description: Exécution authentifiée indisponible ; Reply signé, aucun succès implicite.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reply'}
+components:
+  schemas:
+    Counter:
+      type: integer
+      minimum: 1
+      maximum: 9007199254740991
+    Command:
+      type: object
+      additionalProperties: false
+      required: [version, conversationId, generation, sequence, operation, requestId, payload]
+      properties:
+        version: {type: integer, enum: [1]}
+        conversationId: {type: string, minLength: 1, maxLength: 64, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]*$'}
+        generation: {$ref: '#/components/schemas/Counter'}
+        sequence: {$ref: '#/components/schemas/Counter'}
+        operation:
+          type: string
+          enum: [open, resume, status, read, review, approve, push, rebase, resolve, check, merge, abort, save-wip, fence]
+        requestId: {type: string, format: uuid}
+        payload:
+          type: object
+          description: |
+            Schéma propre à l'opération dans la réalisation de celle-ci, aucun
+            champ implicite accepté. fence exige {}. La tranche protocole
+            transporte ces octets sans exécuter git ; elle refuse toute opération
+            sans handler explicitement enregistré. Les autres opérations restent
+            à définir avant leurs stories, pas à deviner par le protocole.
+    Reply:
+      type: object
+      additionalProperties: false
+      required: [version, conversationId, generation, sequence, operation, requestId, outcome, data]
+      properties:
+        version: {type: integer, enum: [1]}
+        conversationId: {type: string, minLength: 1, maxLength: 64}
+        generation: {$ref: '#/components/schemas/Counter'}
+        sequence: {$ref: '#/components/schemas/Counter'}
+        operation: {type: string}
+        requestId: {type: string, format: uuid}
+        outcome:
+          type: string
+          enum: [completed, rejected, unknown]
+        code:
+          type: string
+          enum: [generation-mismatch, replayed-command, recovery-fence-required, request-conflict, unsupported-operation, invalid-payload, operation-unavailable, review-outdated, remote-advanced, consistency-failed, method-version-mismatch]
+        data:
+          type: object
+          description: Résultat de l'opération ; jamais de secret, aucune propriété implicite.
+x-fencing:
+  description: |
+    conversationId est lié au pod à son lancement et ne change jamais.
+    En mode normal, toute opération hors fence exige generation == génération
+    courante et sequence > dernier numéro accepté, initialement zéro.
+    fence est le seul ordre autorisé avec une génération strictement supérieure ;
+    il exige sequence == 1 et payload == {}. Sous la même exclusion que les effets
+    git, il attend la terminaison prouvée de l'effet en cours ou son annulation
+    prouvée, puis installe la nouvelle génération et dernier numéro = 1.
+    Son accusé signé n'est rendu qu'après cette barrière : aucun ancien effet
+    ne peut encore écrire après le succès de fence. Un dépassement de délai
+    n'est jamais une clôture prouvée ; le runtime doit arrêter le pod avant reprise.
+    Après redémarrage de l'auxiliaire en mode reprise, les volumes sont conservés
+    et aucun clone ni ordre autre que fence n'est permis. Le back end passe au
+    lancement la dernière génération persistée ; il persiste une génération
+    strictement supérieure avant fence. Sans ce fence, aucune mutation.
+x-verification:
+  description: |
+    Tests croisés producteur/consommateur sur vecteurs HMAC fixes ; corps modifié,
+    réponse échangée entre conversations, génération/numéro/requestId/opération
+    différents, code HTTP modifié, réponse ancienne ou non signée, replay
+    concurrent, clés dupliquées, compteur invalide/épuisé, fence pendant effet
+    suspendu et mode reprise. Aucun effet dans les refus ; toute corruption de
+    réponse demeure résultat inconnu, jamais succès. Un nouvel appel signé après
+    reprise fonctionne, les générations antérieures ne changent plus les données.

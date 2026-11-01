@@ -83,6 +83,7 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 
 | Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
 |---|---|---|---|---|---|---|---|
+| `git-auxiliary` | fournie | protocole interne | back end et image auxiliaire | à écrire par ftr-015 ; proposition dans `contracts/git-auxiliary.yaml` de ftr-015 | 1.0.0 proposée | HMAC par secret de pod, génération et numéro monotone (`adr-024`) | vecteurs signés, anti-rejeu, clôture concurrente ; sty-090 |
 | `vaults` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `vault-overview` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `artifact-list` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
@@ -156,6 +157,8 @@ Le SDK Java lance le CLI lui-même (stdio, `setCliPath`), seul cas exercé par l
 
 ## Structure et déploiement
 
+Contrats de réalisation préparés : `product-knowledge/architecture/documents/runtime-isole-durable.md` (protocole, agrégat conversation, verrous, cycle Docker et preuves avant activation) et `product-knowledge/architecture/documents/persistence-espaces-et-secrets.md` (service espace et chiffrement partagé). Ils appliquent adr-018, adr-019, adr-024 et adr-025 ; leurs formes d'interface restent des propositions à relire avant construction. ftr-015 porte l'activation du profil complet ; les enablers partagés sty-089, sty-090 et sty-091 n'activent rien seuls.
+
 ```mermaid
 flowchart TB
   nav["Navigateur"] --> web["Front Angular (CloudFront ; nginx sur le poste)"]
@@ -204,12 +207,12 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `adr-023` | Ni relecture du HEAD au démarrage ou à intervalle, ni route `refresh` dans `agf-studio-back` (`architecture#q22`). | La feature qui porte `refresh`, ou `ftr-004` pour la relecture après fusion. |
 | `adr-001` | `agf-studio-front` n'a ni fichier de tokens du design system ni polices sous `public/fonts/` (`agf-studio-front:src/styles.css`, `architecture#q20`). | Écran par écran. |
 | `adr-018`, `adr-019`, `adr-020`, `adr-021`, `adr-017`, `adr-024` | Le prototype e76f2c4 possède une session et un flux, mais son store reste en mémoire, la fin de tour libère seulement le verrou et la relecture retourne Review.empty : ni persistance chiffrée, ni contexte durable, ni reprise des événements, ni approbation, fusion ou relecture source durables. L’accord ABD reste architecture#q29. | sty-078 à sty-082, à relire contre `adr-024`, complètent ces invariants dans le moteur existant, avec preuves indépendantes avant livraison. |
-| `adr-024` | La marche locale (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/`, `…/infrastructure/out/agent/`) monte le worktree d'un clone de l'espace dans le conteneur de session par Docker et fait git dans le back end, selon les règles d'avant ces quatre ADR (celles qu'ils remplacent), que la version locale continue de suivre telles qu'écrites (`adr-025`) ; sur le poste, le back end commite encore lui-même ; aucune image d'auxiliaire git, aucun pod, aucune branche `agf-studio/conv-{id}-{slug}`. | `adr-025` fixe la transposition Docker ; la feature qui construit l'auxiliaire, le pod de session sur Docker et la séquence « OK » la fait entrer en vigueur, et les stories de `ftr-004` qui portaient l'ADR qu'`adr-025` remplace lui sont rattachées ; les stories `ready` de ftr-002 (sty-022 à sty-025, sty-028) et sty-078, sty-081, sty-085 de ftr-011 sont à relire contre ces quatre ADR avant construction. |
+| `adr-024` | La marche locale monte un worktree dans le conteneur et pilote git depuis le back end [observé] (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/DockerContainerEngine.java`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/LocalEvolutionWorkflow.java`) ; ni auxiliaire séparé ni agrégat conversation durable. | ftr-015 porte le pod Docker, l'approbation et la publication durables, le contrôle et la reprise ; contrat dans `product-knowledge/architecture/documents/runtime-isole-durable.md`. sty-090 prépare le protocole, sty-091 le chiffrement partagé ; les garanties locales existantes restent en vigueur avant activation complète. |
 | `adr-003`, `adr-022` | Aucune connexion GitHub OAuth ; aucun pod ni volume d'espace. | Tranche partagée. |
 | `adr-015` | Délai des scripts de 5 s par défaut (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodIncomingLinksAdapter.java`), là où l'ADR demande 10 s. | 10 s par la prochaine story du back end. |
 | `adr-025` | Port du back end publié sans restriction d'adresse à vérifier ; aucun déploiement EKS. | Publication du port du conteneur sur 127.0.0.1 du poste seulement, le back end écoutant sur ses interfaces dans son conteneur (`adr-025`, pas de `server.address` à 127.0.0.1) ; EKS avec la tranche partagée. |
 | `adr-025`, `adr-023` | adr-025 écrit que le back end ne garde aucun clone de repository de code et que seul `vaults/<trigramme>/` vit dans le dossier des données ; adr-023 (architecture#d89, d92) lui donne un clone par repository lié, dans `code/<trigramme>/<repository>/` ; adr-023 prime sur ces points. Le back end ne clone pas encore le code, et le limiteur d'adr-015 (8 agrégations de vaults distincts) est inférieur aux dix espaces d'adr-022. | Un ADR qui remplace adr-025 reprend ce point ; la story qui lie un repository (`req-066`) construit les clones. |
-| `adr-025` | Profil local hors pod : le back end lit et publie le vault par le clone du chemin du catalogue `agf-studio.vaults` (`adr-009`) ; ni `~/.agf-studio/vaults/<trigramme>/`, ni jeton du vault exigé et vérifié au démarrage, ni refus des credentials git du poste. | La feature qui construit l'auxiliaire et le pod sur Docker, avec les stories de `ftr-004` qui portaient `adr-025`. |
+| `adr-025` | Profil local hors pod : le back end lit et publie le vault par le clone du chemin du catalogue `agf-studio.vaults` (`adr-009`) ; ni `~/.agf-studio/vaults/<trigramme>/`, ni jeton du vault exigé et vérifié au démarrage, ni refus des credentials git du poste. | ftr-015 construit le profil complet et son clone de lecture, y compris l'avance rapide après publication et la relecture au plus toutes les 30 secondes d'adr-023 ; cette preuve de fraîcheur conditionne celle de ftr-027. Les credentials et espaces ont leurs prérequis partagés sty-089 et sty-091. |
 | `adr-007` | Le dépôt des fichiers joints suppose un worktree que le pod de session n'a pas (`adr-024`). | L'ADR qui remplacera `adr-007` (`architecture#q44`) ; d'ici là, la marche locale dépose dans `inbox/` du worktree. |
 | `adr-025` | Aucun jeton de lancement : l'API locale répond sans authentification connexion éteinte, et une session Docker la joint par l'hôte (`host.docker.internal`). | En vigueur dès l'acceptation : la prochaine story du back end et du front locaux (sty-078, sty-084) ajoute le jeton à usage unique, le cookie exigé sur toute route et le contrôle d'`Origin` ; `req-058` est à compléter par l'Analyst. |
 | `adr-015` | Le validateur partagé de 00ede80 accepte encore un préfixe arbitraire de trois lettres ; les formes cap-* et sc-* sont déjà prises en charge. | `sty-076` : aligner le validateur et les cinq schémas OpenAPI existants sur les types enregistrés, avec les preuves 400 avant processus et 404 pour une forme connue absente. |
@@ -325,6 +328,11 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q47** · 2026-11-01 · open · La revue indépendante du protocole git-auxiliary et des contrats de runtime de ftr-015 confirme-t-elle les octets signés, la barrière fence, les frontières de persistance et la matrice de reprise ? La préparation a vérifié les décisions et le code existants, mais la revue adversaire indépendante est confiée au prochain agent avant ready des enablers ; les payloads métier restent à spécifier avant les stories de runtime.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-02
 
 ## Décisions
 
