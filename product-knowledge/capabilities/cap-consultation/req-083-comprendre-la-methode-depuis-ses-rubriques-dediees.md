@@ -2,7 +2,7 @@
 id: req-083
 type: requirement
 title: Comprendre la méthode depuis ses rubriques dédiées
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -70,3 +70,6 @@ Et aucune configuration n'est éditée depuis ces explications
 - **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
   - Raison : [document] Quatre critères portent sur les définitions installées, l'aide et l'indisponibilité honnête ; catalogue, resolve et ids réellement exécutés. Aucune configuration éditable ni source générique substituée. Cette revue de spécification ne vérifie pas l'exécution des critères.
   - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (sous mandat du product owner ; req-083 ne remplace rien et n'a pas de provenance)
+  - Décidé par : coordinateur (sous mandat du product owner ; req-083 ne remplace rien et n'a pas de provenance)
