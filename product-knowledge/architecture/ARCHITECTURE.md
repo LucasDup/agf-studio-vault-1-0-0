@@ -324,11 +324,6 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-- **q46** · 2026-11-01 · open · Comment le back end lit-il les informations clés d'un repository lié (branche principale du remote, dernier commit de la branche déclarée : identifiant, date, message, auteur) sans clone, avec le jeton du code en lecture seule (req-066) ? Une commande `git ls-remote` donne les branches et leur révision mais ni date, ni message, ni auteur ; l'API GitLab les donne et devient une interface consommée de plus (ARCHITECTURE.md, Interfaces), avec son spec épinglé, son délai et sa limite de débit. À trancher avant la story qui lie un repository ; le contrat space-code-repositories dépend de la réponse.
-  - Posée par : Analyst
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 
 ## Décisions
 
@@ -570,6 +565,8 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **d87** · 2026-11-01 · Passage de adr-100 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par Architect (mandat du product owner d'agf-studio)
   - Décidé par : Architect (mandat du product owner d'agf-studio)
-- **d88** · 2026-11-01 · Le product owner confirme les décisions actuelles sur les clones : le back end ne garde que le clone de lecture du vault par espace, le code des repositories liés est cloné par l'auxiliaire git à la création de chaque pod de session (adr-083, adr-087, adr-095, architecture#d59). req-066 est donc à réécrire pour ne pas supposer de clone de code dans le back end.
-  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « Les décisions me semblent bien ». Il demande de voir comment gérer le côté éphémère des pods Kubernetes (question ouverte ci-contre).
+- **d89** · 2026-11-01 · Correction de architecture#d88 : le product owner veut que le back end clone les repositories de code liés (clone en lecture seule, avec le jeton du code), contrairement à ce que d88 a enregistré. d88 est une erreur de lecture de sa réponse « Les décisions me semblent bien », qu'il visait sur d'autres points. Le back end garde donc un clone de lecture du vault par espace ET un clone de chaque repository de code lié (req-066 revient à sa version qui clone). adr-087, adr-095 et la ligne d'Écarts d'ARCHITECTURE.md qui disent « aucun clone de repository de code dans le back end » sont à corriger par un ADR : cette décision les contredit tant qu'il n'est pas écrit.
+  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « ce sera avec clone », « on vient bien d'acter qu'il y aura un clone dans le backend ? ». Les pods de session restent éphémères (architecture#q45).
+  - Remplace : architecture#d88
   - Décidé par : product owner d'agf-studio
+_1 décision remplacée, voir l'historique._

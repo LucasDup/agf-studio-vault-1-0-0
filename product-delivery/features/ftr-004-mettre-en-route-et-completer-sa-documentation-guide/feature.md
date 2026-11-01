@@ -156,6 +156,9 @@ _5 décisions remplacées, voir l'historique._
 - **d29** · 2026-11-01 · Le remote du vault ne s'ouvre que par le jeton du vault, donné par la configuration du poste ou saisi par le tech lead sur la plateforme partagée, jamais par les credentials git du poste (clé SSH, credential helper). L'étape des connexions du guide est faite quand les jetons exigés sont acceptés et que le jeton du vault ouvre le remote ; sans jeton du vault elle est à faire et dit qu'il faut le jeton du vault. Les credentials git du poste ne comptent ni pour l'étape, ni pour la relecture du remote, ni pour le push. Cela vaut pour req-046 (ac11 renversé, même id), req-047, sc-012, sc-015 et le corps de ftr-004, conformément à adr-087.
   - Raison : Réponse du product owner d'agf-studio du 2026-11-01 : « Ce sont les identifiants git entrés par le TL qui ouvrent le vault, pas ceux du poste. » Elle suit adr-087, qui retire le repli sur les credentials git du poste ; ftr-004#d26 (1) et ftr-004#d27 sur ce point ne valent plus, leurs lignes restant au journal.
   - Décidé par : product owner d'agf-studio
+- **d30** · 2026-11-01 · L'étape « repositories liés » montre, pour un repository lié, la liste de ses branches principales, telles qu'elles sont présentées dans les documents d'architecture ; rien de plus pour l'instant (ni dernier commit, ni autre information). Cette information viendra d'une évolution d'agf-method, pas encore disponible. [hypothèse] La liste se lit dans le clone du repository (req-066) une fois cette évolution livrée.
+  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « je veux juste lister les branches principales, telles qu'elles sont présentées dans les doc d'archi. Cela viendra suite à un upgrade de agf-method », et « ce sera avec clone ».
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -163,8 +166,3 @@ _5 décisions remplacées, voir l'historique._
   - Posée par : PM (agf-feature, séance du product owner d'agf-studio)
   - Responsable : devops
   - Bloquante : non
-- **q16** · 2026-11-01 · open · Quelles autres informations clés d'un repository lié l'étape « repositories liés » doit-elle montrer, au-delà de la branche déclarée, de la branche principale du remote et du dernier commit de la branche déclarée (req-066, « etc. » du product owner) ? Par exemple : nombre de branches, date du dernier commit de la branche principale, présence d'une merge request ouverte, langage principal. Chaque information ajoutée peut demander un appel de plus à GitLab.
-  - Posée par : Analyst
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20

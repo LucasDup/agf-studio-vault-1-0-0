@@ -35,6 +35,12 @@ Origine : architecture · kept · 2026-10-31 · - · r1
   - Raison : retenu du session log
   - Décidé par : product owner d'agf-studio
 
+Origine : architecture · replaced · 2026-11-01 · product owner d'agf-studio · r1
+- **d88** · 2026-11-01 · Le product owner confirme les décisions actuelles sur les clones : le back end ne garde que le clone de lecture du vault par espace, le code des repositories liés est cloné par l'auxiliaire git à la création de chaque pod de session (adr-083, adr-087, adr-095, architecture#d59). req-066 est donc à réécrire pour ne pas supposer de clone de code dans le back end.
+  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « Les décisions me semblent bien ». Il demande de voir comment gérer le côté éphémère des pods Kubernetes (question ouverte ci-contre).
+  - Décidé par : product owner d'agf-studio
+  - Remplacée par : architecture#d89
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
@@ -344,3 +350,11 @@ Origine : architecture · corrected · 2026-11-01 · - · r1
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
+
+Origine : architecture · dropped · 2026-11-01 · - · r1
+- **q46** · 2026-11-01 · dropped · Comment le back end lit-il les informations clés d'un repository lié (branche principale du remote, dernier commit de la branche déclarée : identifiant, date, message, auteur) sans clone, avec le jeton du code en lecture seule (req-066) ? Une commande `git ls-remote` donne les branches et leur révision mais ni date, ni message, ni auteur ; l'API GitLab les donne et devient une interface consommée de plus (ARCHITECTURE.md, Interfaces), avec son spec épinglé, son délai et sa limite de débit. À trancher avant la story qui lie un repository ; le contrat space-code-repositories dépend de la réponse.
+  - Posée par : Analyst
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Raison : Sans objet : le back end clone les repositories de code liés (architecture#d89), la lecture des branches ne passe pas par un appel GitLab sans clone.
