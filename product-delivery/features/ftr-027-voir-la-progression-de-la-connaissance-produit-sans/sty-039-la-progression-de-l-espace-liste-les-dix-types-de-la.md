@@ -2,7 +2,7 @@
 id: sty-039
 type: story
 title: "La progression de l'espace présente les dix types et leurs comptes"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-092]
@@ -30,6 +30,14 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
    **Quand** un membre de l'espace ouvre l'accueil
    **Alors** la progression répond 503 (`space-progress-unavailable`) et aucun des dix types n'est montré à faire
 
+2. **Le profil de lecture respecte sa liaison explicite** (`sty-039#c2`)
+   **Étant donné** le profil de lecture seul, deux vaults déclarés et une liaison explicite de l'espace vers le second vault
+   **Quand** le membre ouvre ce vault avec un lancement autorisé
+   **Alors** listLocalSpaceBindings permet de sélectionner exactement cet espace et sa progression est calculée depuis le second vault
+   **Et** aucun runtime de conversation, client MongoDB ou droit de conversation n'est activé par cette lecture
+   **Mais** sans liaison pour le vault affiché, le front indique « Aucun espace lié à ce vault », sans comptes ni choix du premier vault
+   **Et** un trigramme dupliqué ou un vault inconnu donne « Progression indisponible », sans comptes, chemin ni secret
+
 ## Limites
 
 - À ne pas modifier : les routes de lecture des artefacts et le contrat `vault-overview`.
@@ -41,6 +49,8 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
 - jrn-014 — compléter la documentation de notre produit
 - adr-015 — le vault se lit par les scripts d'agf-method
 - ftr-027 — interface space-progress (`space-progress.yaml`), opération getSpaceProgress
+- ftr-027 — interface space-progress (`space-progress.yaml`), opération listLocalSpaceBindings ; sélection exacte par nom du vault courant
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/LocalChat.java` — liaison existante trigram/vault ; la lecture indépendante ne doit pas instancier ce runtime
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — lecture existante à étendre sans changer vault-overview
 - `sc-015`, `sc-015#st2`, `sc-015#st3`
 
@@ -75,3 +85,9 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
 - **d9** · 2026-11-01 · Transfert autorisé vers ftr-027 et alignement sur les comptes, exclusions, indisponibilité et opportunities de req-047 ; le contrat d'interface doit encore recevoir sa story avant le traceur. [déclaré]
   - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
   - Décidé par : exécution headless
+- **d10** · 2026-11-01 · Verdict global : bon — la tranche et ses critères sont vérifiables, ses références se résolvent, ses prérequis sont réels et le périmètre reste celui de req-047 ou de son interface. La readiness ne vaut pas preuve d'implémentation. Corrections de découverte locale autorisées par le coordinateur, contrôlées par leur auteur après revue ; aucune seconde revue indépendante revendiquée.
+  - Raison : Revue indépendante du découpage ftr-027 et décision explicite du coordinateur d'accepter les corrections bornées ; titre, description, critères, taille, hypothèses et checklist relus. La preuve de fraîcheur distante reste sty-093 et n'est pas déclarée prête.
+  - Décidé par : reviewer
+- **d11** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

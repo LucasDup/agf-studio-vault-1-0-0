@@ -2,7 +2,7 @@
 id: sty-040
 type: story
 title: "« Documentation complète » s'affiche seulement quand toutes les lignes sont au vert"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
@@ -52,3 +52,9 @@ Un membre de l'espace voit la mention « Documentation complète » dès que les
 - **d6** · 2026-11-01 · Transfert autorisé vers ftr-027 ; la complétude exige toutes les lignes au vert, pas seulement un artefact de chaque type, et les critères de données absentes sont cités. [déclaré]
   - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
   - Décidé par : exécution headless
+- **d7** · 2026-11-01 · Verdict global : bon — la tranche et ses critères sont vérifiables, ses références se résolvent, ses prérequis sont réels et le périmètre reste celui de req-047 ou de son interface. La readiness ne vaut pas preuve d'implémentation.
+  - Raison : Revue indépendante du découpage ftr-027 et décision explicite du coordinateur d'accepter les corrections bornées ; titre, description, critères, taille, hypothèses et checklist relus. La preuve de fraîcheur distante reste sty-093 et n'est pas déclarée prête.
+  - Décidé par : reviewer
+- **d8** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

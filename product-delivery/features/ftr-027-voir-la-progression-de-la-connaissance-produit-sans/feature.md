@@ -2,7 +2,7 @@
 id: ftr-027
 type: feature
 title: Voir la progression de la connaissance produit sans bloquer le travail
-status: validated
+status: ready
 template_version: 7
 slice: progression-documentation
 kpis: []
@@ -79,3 +79,22 @@ Les membres lisent l'état réel de la documentation de leur espace, puis ouvren
 - **d8** · 2026-11-01 · Le découpage conserve toutes les obligations : sty-092 applique le contrat, sty-039 est le traceur front/API/lecture de la méthode, sty-040 affiche la complétude, sty-041 garde les commandes ouvertes et sty-042 partage l'état relu entre accueil et navigation ; sty-093 porte seule la preuve réelle de fraîcheur distante de req-047#ac7. Le back end et le front de sty-039 peuvent se construire en parallèle sur le contrat validé, puis s'intégrer avant clôture. La fondation visuelle existe déjà et n'est pas recréée.
   - Raison : Préparation explicitement autorisée par le coordinateur après validation de ftr-027 [déclaré] ; séparer le test de fusion distante évite qu'une simulation de réponse ou une simple minuterie soit prise pour une livraison du besoin. L'ID du préalable runtime manque encore pour sty-093, qui reste draft avec sa question bloquante. Une nouvelle lecture indépendante du découpage et l'acceptation produit restent requises.
   - Décidé par : exécution headless
+- **d9** · 2026-11-01 · Verdict global : bon — revue indépendante du découpage : couverture complète des neuf critères de req-047, tranches cohérentes, prérequis acycliques et vérification explicite ; aucune portée retirée. Le contrat présentait deux écarts corrigés sur instruction du coordinateur : le motif du trigramme rejetait demo et la découverte locale dépendait du runtime de conversation. sty-092 et sty-039 portent désormais une découverte de lecture séparée, la résolution exacte de la liaison configurée et les cas sans liaison, doublon ou vault inconnu. Les corrections ont été contrôlées par leur auteur et le schéma OpenAPI fusionné est valide ; elles ne sont pas présentées comme une seconde revue indépendante. sty-093 conserve sa question bloquante sur le préalable de relecture distante et reste draft.
+  - Raison : Lecture indépendante des six stories, de req-047, du contrat, des règles de découpage et du code réel LocalChat/ConfiguredVaultCatalogAdapter ; contrôle ciblé sans erreur ni avertissement et couverture complète. La décision ne constitue pas une acceptation produit ni une preuve d'implémentation.
+  - Décidé par : reviewer
+- **d10** · 2026-11-01 · Verdict : acceptée — le coordinateur accepte explicitement le découpage corrigé et l'interface space-progress après la revue indépendante d9 et les corrections bornées autorisées. Les décisions d8 et d9 ont été relues : la découverte locale de lecture est distincte du runtime, les neuf critères restent couverts et sty-093 reste draft avec son préalable réel non résolu. Cette acceptation autorise la construction des tranches indépendantes, sans prétendre livrer la feature entière.
+  - Raison : Décision du coordinateur [déclaré] ; changements de contrat contrôlés par leur auteur, validation OpenAPI fusionnée et exemples canoniques réussis. Aucune seconde revue indépendante ni preuve de fraîcheur distante n'est revendiquée.
+  - Décidé par : product
+  - Verdict : acceptée
+- **d11** · 2026-11-01 · The breakdown workflow has cut the feature's stories.
+  - Raison : Revue du découpage et de l'interface space-progress : frontières techniques et contrôles d'accès relus, cas UX sans liaison/indisponibilité définis, périmètre produit conservé et accord explicite du coordinateur après corrections bornées. Confirmation déléguée reviewer en factory=true, sans attribution à des approbateurs humains.
+  - Décidé par : reviewer
+- **d12** · 2026-11-01 · Each interface change in « Évolutions d'interface » is confirmed by the developer, the UX designer, the PM and the architect, and each confirmation is recorded in the decisions.
+  - Raison : Revue du découpage et de l'interface space-progress : frontières techniques et contrôles d'accès relus, cas UX sans liaison/indisponibilité définis, périmètre produit conservé et accord explicite du coordinateur après corrections bornées. Confirmation déléguée reviewer en factory=true, sans attribution à des approbateurs humains.
+  - Décidé par : reviewer
+- **d13** · 2026-11-01 · Every decision recorded since the feature became `validated`, the breakdown's scope changes included, is reviewed in the acceptance verdict.
+  - Raison : Revue du découpage et de l'interface space-progress : frontières techniques et contrôles d'accès relus, cas UX sans liaison/indisponibilité définis, périmètre produit conservé et accord explicite du coordinateur après corrections bornées. Confirmation déléguée reviewer en factory=true, sans attribution à des approbateurs humains.
+  - Décidé par : reviewer
+- **d14** · 2026-11-01 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

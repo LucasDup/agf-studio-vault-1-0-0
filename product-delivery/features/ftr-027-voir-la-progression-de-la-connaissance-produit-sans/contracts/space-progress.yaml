@@ -1,6 +1,45 @@
 # Fragment compatible à ajouter au contrat canonique du back end ; remplace pour
 # cette feature le brouillon space-progress de ftr-004, qui reste historique.
 paths:
+  /api/v1/local-space-bindings:
+    get:
+      operationId: listLocalSpaceBindings
+      summary: Découvrir les liaisons locales de lecture sans activer les conversations
+      description: |
+        Le garde-fou de lancement est vérifié avant toute réponse. Connexion métier éteinte,
+        lit les liaisons explicites agf-studio.local-spaces (trigram, vault) et vérifie chaque
+        nom dans VaultCatalogPort, indépendamment de l'activation du runtime de conversations.
+        Une configuration absente rend une liste vide. Trigrammes canoniques et noms de vault
+        sont uniques ; liaison inconnue, dupliquée ou illisible rend une erreur assainie, jamais
+        une liste partielle. La lecture est bornée à 10 s ; aucun chemin, remote ou secret n'est rendu.
+        Connexion métier active, rend 404 login-enabled : le front emploie alors listSpaces et
+        ses contrôles d'accès. Cette opération ne remplace ni ne modifie listLocalSpaces,
+        ne crée aucune session et ne confère aucun droit d'ouvrir une conversation.
+      responses:
+        "200":
+          description: Liaisons locales déclarées et valides ; liste vide sans espace déclaré.
+          headers:
+            Cache-Control: { schema: { type: string, const: "no-store" } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/LocalSpaceBinding" }
+        "401":
+          description: Garde-fou de lancement absent ou expiré (launch-required).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: Connexion métier active (login-enabled) ; utiliser listSpaces.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: Liaisons invalides, indisponibles ou lecture expirée (space-bindings-unavailable), sans données sensibles.
+          headers:
+            Retry-After: { schema: { type: integer, minimum: 1 } }
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
   /api/v1/spaces/{trigramme}/progress:
     get:
       operationId: getSpaceProgress
@@ -8,7 +47,14 @@ paths:
       description: |
         Lecture sans effet de bord du vault déclaré pour cet espace, jamais d'un chemin fourni par le client.
         Le garde-fou de lancement existant s'applique avant toute lecture, y compris un éventuel 304.
-        Connexion métier éteinte, le catalogue local est utilisé sans créer de session ni activer MongoDB.
+        Connexion métier éteinte, le trigramme est résolu par une liaison explicite de la configuration
+        vers un nom du catalogue local, sans créer de session ni activer MongoDB. Dans la phase
+        local-ephemeral existante, cette liaison est agf-studio.local-spaces (trigram, vault) ;
+        la restriction à trois lettres du runtime de conversation ne change pas. La découverte
+        de lecture listLocalSpaceBindings fonctionne aussi sans ce runtime.
+        Le nom de vault n'est jamais déduit du trigramme et le premier vault n'est jamais choisi
+        par défaut. Sans liaison déclarée et unique vers un vault du catalogue, répondre 404.
+        Le profil de lecture sans liaison d'espace n'invente donc aucun espace à partir des vaults.
         Connexion allumée, l'accès à l'espace est revérifié avant 200 ou 304 ; utilisateur et viewer
         autorisés lisent la même progression. Cette lecture n'accorde aucun droit d'écriture.
         Les dix lignes proviennent des sorties d'agf-method : inventaire, statuts et relations
@@ -20,7 +66,8 @@ paths:
         - name: trigramme
           in: path
           required: true
-          schema: { type: string, pattern: "^[a-z]{3}$" }
+          schema: { type: string, pattern: "^[a-z0-9-]{1,32}$" }
+          description: Identifiant canonique en minuscules, commun au contrat spaces ; demo est valide dans le profil avec connexion.
         - name: If-None-Match
           in: header
           required: false
@@ -75,11 +122,21 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
 components:
   schemas:
+    LocalSpaceBinding:
+      type: object
+      required: [trigram, vault]
+      additionalProperties: false
+      properties:
+        trigram: { type: string, pattern: "^[a-z0-9-]{1,32}$" }
+        vault:
+          type: string
+          minLength: 1
+          description: Nom exact du catalogue, jamais un chemin ni un identifiant dérivé du trigramme.
     SpaceProgress:
       type: object
       required: [trigramme, complete, types]
       properties:
-        trigramme: { type: string, pattern: "^[a-z]{3}$" }
+        trigramme: { type: string, pattern: "^[a-z0-9-]{1,32}$" }
         complete:
           type: boolean
           description: Vrai exactement quand les dix lignes sont vertes ; zéro total ne donne jamais une ligne verte.
