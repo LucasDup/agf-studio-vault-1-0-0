@@ -2,7 +2,7 @@
 id: sty-082
 type: story
 title: "Relire les fichiers sources du tour et du cumul"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-084, req-085]
 depends_on: [sty-081]
@@ -72,4 +72,10 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
   - Décidé par : reviewer
 - **d6** · 2026-11-01 · Passage en cours : la relecture du cumul et du diff d'un commit approuvé (manifeste par fichier, patch original, nature des fichiers : renommage, binaire, suppression) est fusionnée sur main du back (234dcec) et du front (1c1ad7a) et poussée, après revues indépendantes « mergeable » (rapports 03e, 03g). c1 est couvert sur le manifeste et le patch original ; c2 l'est pour le contenu inerte et les marqueurs de fin de ligne ; l'usage au clavier et au lecteur d'écran reste à vérifier avant done. Écart accepté pour cette tranche : la liste des commits approuvés vit dans la session du navigateur (pas de turnId), une liste côté back est en cours.
   - Raison : [observé] suites vertes sur les deux main (570 tests back, 338 specs front) ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d7** · 2026-11-01 · Preuves pour done et exception acceptée. Prouvés : req-084#ac1, ac2 et req-085#ac1–ac3 (vue cumul et diff par commit distincts, barrière de publication : rapports 12r, 03e, 03g), c1 (frontmatter, création, suppression, renommage pur, binaire accessibles avec leur nature ; diff en ligne original disponible dans les vues cumul et commit avec téléchargement : 12r, 14f, 03j, 15f), c2 (contenu HTML hostile inerte, marqueurs de fin de ligne lisibles dans le diff en ligne original, commandes utilisables au clavier et sémantiques ARIA : specs 14f et 15f, observation navigateur rapports 18 et 22). Exception : la lecture au lecteur d'écran n'a pas été testée avec une technologie d'assistance réelle ; seules les sémantiques ARIA (rôles, libellés, focus) sont prouvées.
+  - Raison : [observé] rapports 12r, 14f, 15f, 18, 22 et revues 03e, 03g, 03j ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d8** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)

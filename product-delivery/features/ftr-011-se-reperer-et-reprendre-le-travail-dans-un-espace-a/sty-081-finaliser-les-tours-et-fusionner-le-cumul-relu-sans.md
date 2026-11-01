@@ -2,7 +2,7 @@
 id: sty-081
 type: story
 title: "Finaliser les tours et fusionner le cumul relu sans doublon"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-085]
 depends_on: [sty-085]
@@ -110,4 +110,10 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
   - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
 - **d8** · 2026-11-01 · Passage en cours : le cumul des changements approuvés (GET /conversations/{id}/review, scope cumulative, mergeReady), le diff par commit et la barrière « Terminer et publier » sur mergeReady sont fusionnés sur main du back (234dcec) et du front (1c1ad7a) et poussés, après revues indépendantes « mergeable » (rapports 03e, 03g). c3 et req-085#ac1–ac3 sont couverts par des tests exécutés ; c1, c4, c5 restent à confirmer par une vérification indépendante contre main avant done ; c2 reste différé (d3, d4).
   - Raison : [observé] suites vertes sur les deux main (570 tests back, 338 specs front) ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d9** · 2026-11-01 · Preuves pour done et exceptions acceptées. Prouvés : c1 (tête d'évolution périmée refusée à l'entrée sans intégration, avance distante de main intégrée en fast-forward seulement, aucun rebase, stash ou écrasement : rapports 12r, 14b, 03l), c3 (manifeste ou diff en ligne hors limites → indisponibilité explicite et OK interdit : 12r, 03e, 03g), c4 (une seule opération par répétition dans le même processus, publié exige la preuve distante, conflit arrêté sans résolution automatique avec point produit, push rejeté ou sans réponse jamais compté comme succès : 12r, 14b, 15b, 03n, 03o), c5 (après arrêt et redémarrage de l'aperçu local, fichiers et commits conservés sans commit, suppression ni rejeu, conversations en mémoire seulement, nouvelle conversation possible sur une autre branche et branche occupée refusée : rapport 33 ; au démarrage, un conteneur de session périmé portant l'étiquette du propriétaire est retiré avant que le back ne démarre : rapport 35). Exceptions : c2 reste différé par ftr-011 (d3, d4 ; adr-081 mémoire locale) ; l'arrêt pendant une écriture réelle d'un agent n'a pas été reproduit (le seul tour autorisé a fini en 24 s), la preuve équivalente est le balayage d'un conteneur périmé ; la branche de refus workspace-busy n'est pas atteignable avec une sortie Docker normale (branche morte, observation à suivre).
+  - Raison : [observé] rapports 12r, 14b, 15b, 33, 35 et revues 03e, 03g, 03l, 03n, 03o ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d10** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)
