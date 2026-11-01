@@ -2,7 +2,7 @@
 id: ftr-002
 type: feature
 title: Faire évoluer son produit en discutant avec un agent
-status: in-progress
+status: done
 template_version: 5
 kpis: []
 depends_on: []
@@ -167,5 +167,8 @@ _5 décisions remplacées, voir l'historique._
 - **d37** · 2026-11-01 · Questions anciennes de la factory traitées le 2026-11-01. ftr-002#q12 (corriger sty-024 par agf-ticket pour contrôler le diff contre les secrets) est répondue : sty-024#c5 le porte et est livré (refus d'un secret nommant le fichier et le contrôle, sty-024#d14). ftr-002#q13 (sty-020#c5 à scinder ou à rendre observable) est répondue : les anciens c5 à c9 de sty-020 sont déplacés dans sty-086, la démonstration réelle, où la preuve est un compte rendu de démonstration (sty-020#d14). ftr-002#q14 et ftr-002#q15 (horloge du back end et second poste pour kpi-001, câblage devops) concernent sty-029, déplacée avec kpi-001 dans ftr-014 : elles y sont déplacées.
   - Raison : Les questions décrivaient des étapes d'exécutions automatiques que le découpage de ftr-002 (ftr-002#d36) et la livraison ont dépassées.
   - Décidé par : PM
+- **d38** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (découpage de ftr-002 approuvé le 2026-11-01 pour la clore sur la tranche locale ; d14 portée par prd#d49, d35 par prd#d50, d2 et d17 par adr-083, d18 par adr-087 et adr-064, d19 et d21 par prd#d44, d20 par adr-079, push par adr-084 et adr-087 ; audit 69)
+  - Décidé par : product owner d'agf-studio (découpage de ftr-002 approuvé le 2026-11-01 pour la clore sur la tranche locale ; d14 portée par prd#d49, d35 par prd#d50, d2 et d17 par adr-083, d18 par adr-087 et adr-064, d19 et d21 par prd#d44, d20 par adr-079, push par adr-084 et adr-087 ; audit 69)
 
 ## Questions ouvertes

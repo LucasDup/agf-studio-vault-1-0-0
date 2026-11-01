@@ -2,7 +2,7 @@
 id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
-status: in-progress
+status: done
 template_version: 5
 kpis: []
 depends_on: []
@@ -125,5 +125,8 @@ _5 décisions remplacées, voir l'historique._
   - Raison : Remplace ftr-003#d1 dont la phrase sur les graphes et le journal était périmée depuis ftr-003#d20 (audit 69).
   - Remplace : ftr-003#d1
   - Décidé par : PM
+- **d23** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par product owner d'agf-studio (clôture demandée le 2026-11-01 ; d9 portée par adr-058, les autres décisions sont de tranche ou de processus ; audit 69)
+  - Décidé par : product owner d'agf-studio (clôture demandée le 2026-11-01 ; d9 portée par adr-058, les autres décisions sont de tranche ou de processus ; audit 69)
 
 ## Questions ouvertes
