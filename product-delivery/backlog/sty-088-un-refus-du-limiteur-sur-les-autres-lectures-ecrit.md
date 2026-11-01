@@ -2,7 +2,7 @@
 id: sty-088
 type: story
 title: "Un refus du limiteur sur les autres lectures écrit une ligne de journal sans pile"
-status: ready
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -50,3 +50,9 @@ Suite de sty-087 : les refus d'admission et les échéances des lectures de l'hi
 - **d1** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par agent orchestrateur, délégation explicite de l’utilisateur
   - Décidé par : agent orchestrateur, délégation explicite de l’utilisateur
+- **d2** · 2026-11-01 · [document] Verdict global : excellent — la revue indépendante de livraison accepte agf-studio-back@b4789f4 : sty-088#c1 est vérifié par cent refus par cause sur chacune des sept lectures, sans pile ni token, avec reprise du budget à la seconde suivante ; sty-088#c2 par les réponses 503 complètes et Retry-After inchangés ; sty-088#c3 par les vrais échecs conservant leur avertissement et leur pile. [mesure] Les 80 classes de test concrètes couvrent 779 tests, sans échec ni erreur, avec trois tests ignorés faute de leur environnement spécifique ; ces tests ne portent pas les critères de sty-088. La première exécution complète a été interrompue après 73 rapports terminés ; les sept autres classes ont été exécutées séparément sur le même code inchangé. La construction et le contrôle des différences passent. [observé] L’intégration locale acceptée par l’orchestrateur place main à b4789f4 ; aucun envoi distant. La story conserve son template actuel après clôture.
+  - Raison : Revue indépendante backend_review et vérification de clôture : /tmp/agf-sty088-review/summary.json et junit, /tmp/agf-sty088-remaining.log, /tmp/agf-sty088-build.log ; les tests ReadRefusalLogTest couvrent directement les trois critères, les tests du limiteur et de l’adaptateur vérifient la propagation des causes assainies.
+  - Décidé par : reviewer
+- **d3** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
