@@ -4,6 +4,8 @@ x-session-rules:
   revalidation: Après 15 minutes sans contrôle, GET /user suit exactement le classement de la connexion ; timeout, 5xx et limite 403/429 donnent 503 github-unavailable en conservant la session, les autres refus ferment la session en 401 session-expired (adr-005).
   lifetime: Durée maximale absolue de 8 heures, sans prolongation par activité ; une nouvelle connexion remplace seulement la session du cookie reçu.
   cookie: Cookie opaque HttpOnly, SameSite=Strict, Path=/api/v1, Secure sous HTTPS ; jamais le jeton GitHub dans une URL ; mutations soumises au contrôle Origin exact du lancement local.
+  memory: Jeton chiffré uniquement en mémoire et lié au sessionId ; aucun stockage GitHub en MongoDB ou sur disque. Une panne locale de chiffrement ou de capacité donne 503 session-unavailable, sans fermer la session précédente si la nouvelle connexion échoue (ftr-007#d28).
+  runtimeBoundary: La connexion explicite conserve le launch gate ; l'ancien local-ephemeral global ne peut pas être combiné à la connexion. Sans fournisseur authentifié ftr-015/ftr-008, les routes de conversation répondent 503 authenticated-runtime-unavailable et ne réutilisent aucun credential global.
 paths:
   /api/v1/session:
     post:
@@ -54,7 +56,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: "GitHub ne répond pas dans le délai de 10 secondes [hypothèse], répond par une erreur 5xx, ou par un 403 ou un 429 qui porte `Retry-After`, `X-RateLimit-Remaining: 0` ou un message de limite secondaire (`github-unavailable`, req-058#ac4). `Retry-After` est repris de GitHub, sinon calculé depuis `X-RateLimit-Reset`, sinon de 60 secondes (adr-005)."
+          description: "GitHub ne répond pas dans le délai de 10 secondes [hypothèse], répond par une erreur 5xx, ou par un 403 ou un 429 qui porte `Retry-After`, `X-RateLimit-Remaining: 0` ou un message de limite secondaire (`github-unavailable`, req-058#ac4). `Retry-After` est repris de GitHub, sinon calculé depuis `X-RateLimit-Reset`, sinon de 60 secondes (adr-005). Une capacité locale indisponible ou une panne du chiffrement répond `session-unavailable` avec un délai de 60 secondes, sans jeton ni cause technique."
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).

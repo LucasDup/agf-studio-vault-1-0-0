@@ -29,7 +29,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: GitHub injoignable à une revérification (`github-unavailable`, req-058#ac13) ; la session reste ouverte.
+          description: GitHub injoignable à une revérification (`github-unavailable`, req-058#ac13) ou source d'habilitation illisible/malformée (`space-access-unavailable`, relue à chaque accès) ; la session reste ouverte, aucune liste périmée ne la remplace.
           headers:
             Retry-After:
               schema:

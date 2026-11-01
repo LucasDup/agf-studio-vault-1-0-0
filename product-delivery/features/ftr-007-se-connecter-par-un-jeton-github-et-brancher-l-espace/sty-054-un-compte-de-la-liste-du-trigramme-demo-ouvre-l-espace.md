@@ -2,7 +2,7 @@
 id: sty-054
 type: story
 title: "Un compte de la liste du trigramme démo ouvre l'espace démo, les autres comptes en sont refusés"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-042]
 depends_on: [sty-047, sty-048, sty-051]

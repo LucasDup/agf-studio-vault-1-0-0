@@ -2,7 +2,7 @@
 id: sty-048
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat spaces"
-status: ready
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-047]

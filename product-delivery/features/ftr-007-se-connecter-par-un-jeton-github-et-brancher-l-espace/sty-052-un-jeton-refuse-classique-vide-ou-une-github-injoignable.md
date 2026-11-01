@@ -2,7 +2,7 @@
 id: sty-052
 type: story
 title: "Un jeton refusé, classique ou vide, et GitHub injoignable, refusent la connexion chacun avec son message"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-058]
 depends_on: [sty-047, sty-051]
