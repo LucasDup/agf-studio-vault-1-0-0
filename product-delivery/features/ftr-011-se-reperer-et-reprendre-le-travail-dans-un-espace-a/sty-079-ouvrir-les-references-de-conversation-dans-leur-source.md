@@ -2,7 +2,7 @@
 id: sty-079
 type: story
 title: "Ouvrir les références de conversation dans leur source"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-081]
 depends_on: [sty-078]
@@ -68,4 +68,10 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
   - Décidé par : coordinateur (sous mandat du product owner)
 - **d6** · 2026-11-01 · Démonstration intégrée des références faite dans un navigateur sur l'aperçu local avec un vrai tour d'agent (rapport 28) : l'agent a émis des liens agf: ; les références résolues sont cliquables ; le clic ouvre l'onglet « · conversation » avec le bandeau de version de travail, sans changer le contexte de la conversation ; la référence #q1 ouvre la carte de la question ; la référence vers un artefact inexistant n'est pas cliquable. Les deux défauts observés sont corrigés et fusionnés sur main du front (ef667b7, rapport 30f, 405 specs) : les références sont rendues en ligne dans le corps du message sans syntaxe Markdown brute, et une référence non résolue est libellée « Référence indisponible (label) » avec sa raison. Reste : c1 (artefact créé dans la conversation et absent de main) non exercé dans le navigateur, le tour n'ayant rien écrit, mais prouvé par les tests back (rapport 21b) et les specs front (rapport 21f) ; et le bandeau « flux déconnecté » vu pendant le tour (D2), en cours d'enquête.
   - Raison : [observé] rapports 28, 30f, 21b, 21f ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d7** · 2026-11-01 · Lecture acceptée de req-081#ac3 pour done : une référence que le back a signalée non résolue n'est pas cliquable et dit son indisponibilité (« Référence indisponible (label) » avec la raison) ; un artefact supprimé après la résolution de la référence donne « Artefact introuvable » dans le panneau central (chemin 404 de la lecture de conversation). C'est ce que le code fait et ce que prouvent les specs (rapport 21f, spec 4) et la démonstration (rapport 28, référence agf:zzz-999). La séquence littérale du critère (cliquer une référence vers un artefact déjà supprimé) ne peut pas se produire pour une référence que le back a déjà signalée. Le bandeau « flux déconnecté » vu pendant le tour (D2) n'est pas un critère de cette story ; il est suivi à part.
+  - Raison : [observé] rapports 21b, 21f, 28, 30f ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d8** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)
