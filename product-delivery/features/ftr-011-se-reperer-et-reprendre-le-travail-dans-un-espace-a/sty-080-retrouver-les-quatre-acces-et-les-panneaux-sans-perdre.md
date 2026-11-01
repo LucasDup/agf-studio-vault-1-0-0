@@ -2,7 +2,7 @@
 id: sty-080
 type: story
 title: "Retrouver les quatre accès dans les onglets restaurés"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-078, req-079]
 depends_on: [sty-074, sty-075, sty-076, sty-079, sty-083]
@@ -75,3 +75,9 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - **d9** · 2026-11-01 · Chemin d'invitation exercé dans un navigateur sur l'aperçu local (rapport 24, round 2, après ré-épinglage de l'aperçu sur la méthode 0.11.0 : la lecture du résumé répond 200 et l'accueil montre les cartes d'invitation) : « Ouvrir la question » ouvre l'onglet de l'artefact sur la carte de la question (sty-055#q2) ; dans la conversation, « Travailler sur cet artefact » demande confirmation quand un brouillon existe (« Conserver et changer / Annuler »), puis change le sujet avec le seul appel PUT …/context, sans message envoyé (c1). Sans brouillon, le changement est immédiat (choix du code). Observation à reproduire : le sujet de départ d'une conversation créée depuis l'onglet sty-055 était PRD. Les autres blocages (req-078#ac1 et la chaîne depends_on) restent ceux de d8.
   - Raison : [observé] rapport 24 round 2 ; sous le mandat du product owner pour les lignes de gate des stories.
   - Décidé par : coordinateur (sous mandat du product owner)
+- **d10** · 2026-11-01 · Passage à done levé. [observé] Le blocage de sty-080#d8 (req-078#ac1 « un seul onglet de cet artefact » contre l'onglet « · conversation ») est levé : req-078#ac1 est amendé par req-078#d2 (le product owner a choisi l'option A le 2026-11-01), et le livré le prouve déjà : conversation-path.spec.ts (onglet clé conversationId::key libellé « · conversation », lien rouvert sans doublon) et les specs d'ouverture par l'arbre, la recherche et l'invitation (front main a6492d2, 426 specs). Les preuves de sty-080#d8 et #d9 (aperçu navigateur du chemin d'invitation, req-078#ac2, ac4, ac5, req-079#ac1, ac6) restent valables. Exception acceptée : l'aperçu navigateur du lien de conversation avec un vrai agent n'a pas été rejoué [déclaré].
+  - Raison : Enregistre les preuves et l'exception demandées pour confirmer le passage à done.
+  - Décidé par : analyst
+- **d11** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après amendement de req-078#ac1)
+  - Décidé par : analyst (mandat du product owner, après amendement de req-078#ac1)

@@ -2,7 +2,7 @@
 id: req-076
 type: requirement
 title: Naviguer dans un arbre Méthode, Product Knowledge et Product Delivery
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -41,19 +41,20 @@ Alors ses artefacts sont à nouveau accessibles dans l'arbre
 Et les sections Méthode et Product Delivery restent accessibles
 ```
 
-### ac3 · Regrouper les seuls artefacts
+### ac3 · Ranger les artefacts par dossier source
 
 ```gherkin
 Étant donné la liste des artefacts avec leur type et leur chemin source
 Quand l'arbre est affiché
 Alors Product Knowledge précède Product Delivery après Méthode
-Et les artefacts living apparaissent directement dans la racine indiquée par leur chemin source, sans groupe de type ni dossier intermédiaire
+Et les artefacts living apparaissent directement dans la racine indiquée par leur chemin source, sans dossier intermédiaire
 Et leur libellé conserve la casse du nom de fichier source : ARCHITECTURE, DESIGN, EXPERIENCE, PRD, PRODUCT-GLOSSARY
-Et les autres artefacts restent regroupés sous leur type puis leurs dossiers, même si un groupe ne contient qu’un artefact
-Et ces dossiers intermédiaires restent des groupes non ouvrables comme artefacts
+Et les autres artefacts sont rangés dans les dossiers de leur chemin source, sans groupe de type ajouté par l'arbre
+Et ces dossiers restent des groupes non ouvrables comme artefacts
+Et la clé d'un artefact n'est pas répétée à côté de son libellé quand elle lui est identique
 Et les clés canoniques et les chemins source ne changent pas
 Et aucun fichier technique absent de la liste ne devient un artefact
-Et les trois entrées Méthode indiquent « Explications à venir » sans simuler leur contenu
+Et chacune des trois entrées Méthode ouvre au centre les explications de la méthode installée, décrites par req-083
 ```
 
 ### ac4 · Distinguer attente, erreur et absence
@@ -84,8 +85,18 @@ Et les artefacts restent accessibles par arbre et recherche
 
 - Navigation retenue le 2026-10-29, `experience#d19`, coque `sc-017` [document].
 
+- Navigation par dossiers source sans type synthétique et clé redondante masquée, `experience#d29` [document] ; les trois entrées Méthode ouvrent les explications de la méthode installée, `ftr-011#d8` [document].
+
 ## Hors périmètre
 
-- Les chemins source déterminent la racine. Les types living de la méthode installée font exception au regroupement par type et dossiers, selon ac3 ; les autres types gardent ce regroupement, y compris un type inconnu sous son libellé. Repositories liés est sous Méthode et le journal est dans le contexte de son artefact ; l’historique reste dans la lecture ; aucun nouveau graphe n'est requis ici.
+- Les chemins source déterminent la racine et les dossiers de l'arbre ; les types living de la méthode installée sont des feuilles directement sous leur racine, selon ac3. Repositories liés est sous Méthode et le journal est dans le contexte de son artefact ; l’historique reste dans la lecture ; aucun nouveau graphe n'est requis ici.
 - Le contenu explicatif de Méthode est un comportement distinct.
 
+## Décisions
+
+- **d1** · 2026-11-01 · ac3 aligné sur le livré : l'arbre range les artefacts par les dossiers de leur chemin source sans groupe de type ajouté (experience#d29), les cinq living sont des feuilles à la racine avec leur casse, et chacune des trois entrées Méthode ouvre les explications de la méthode installée (req-083, ftr-011#d8) au lieu de « Explications à venir ». La clé redondante est masquée. Les puces « Hors périmètre » et « Sources » suivent. Approuvé par le product owner le 2026-11-01 [déclaré].
+  - Raison : Le critère décrivait un état antérieur de l'écran : deux de ses lignes contredisaient experience#d29 et ftr-011#d8.
+  - Décidé par : analyst
+- **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (mandat du product owner)
+  - Décidé par : analyst (mandat du product owner)

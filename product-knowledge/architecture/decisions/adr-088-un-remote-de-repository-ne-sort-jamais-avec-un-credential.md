@@ -2,7 +2,7 @@
 id: adr-088
 type: adr
 title: "Un remote de repository ne sort jamais avec un credential, ni dans une réponse ni dans un journal"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: null
@@ -27,12 +27,12 @@ Qu'un jeton ou un mot de passe déclaré dans l'adresse d'un remote du vault att
 
 ## Pourquoi
 
-Le vault déclare des remotes que des équipes écrivent parfois avec un jeton dans l'adresse : le back end n'a aucun moyen de le savoir à l'avance, et chaque nouvelle lecture de la configuration serait un nouvel endroit où le jeton fuit. Un point de sortie unique est vérifiable ; la règle dispersée dans les stories ne l'est pas. Écarté : refuser les remotes qui portent un credential, car le vault est la source de vérité de la méthode et agf-studio le lit sans le corriger. Conséquence : la phrase de journalisation de « Conventions » dans ARCHITECTURE.md renvoie à cet adr au lieu de se limiter aux jetons GitLab et aux conversations (adr-051, adr-052). Cette règle prolonge ck:7-securite (pas de secret dans les journaux) sans y déroger.
+Le vault déclare des remotes que des équipes écrivent parfois avec un jeton dans l'adresse : le back end n'a aucun moyen de le savoir à l'avance, et chaque nouvelle lecture de la configuration serait un nouvel endroit où le jeton fuit. Un point de sortie unique est vérifiable ; la règle dispersée dans les stories ne l'est pas. Écarté : refuser les remotes qui portent un credential, car le vault est la source de vérité de la méthode et agf-studio le lit sans le corriger. Conséquence : la phrase de journalisation de « Conventions » dans ARCHITECTURE.md renvoie à cet adr au lieu de se limiter aux jetons GitLab et aux conversations (adr-051, adr-052). Cette règle prolonge ck:7-securite (pas de secret dans les journaux) sans y déroger. [déclaré] Le produit n'utilise que des remotes https classiques : ce sont les jetons qui portent les droits, jamais une adresse avec identifiant et mot de passe (product owner, 2026-11-01). La règle reste un garde-fou : elle protège le jour où un vault déclare tout de même un credential dans son adresse.
 
 ## Depuis
 
-À renseigner à l'acceptation.
+2026-11-01
 
 ## Décidé par
 
-À renseigner à l'acceptation (product owner).
+product owner d'agf-studio

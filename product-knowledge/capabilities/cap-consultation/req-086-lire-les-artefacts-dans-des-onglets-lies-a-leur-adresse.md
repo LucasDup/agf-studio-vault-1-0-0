@@ -78,7 +78,7 @@ Et revenir par le navigateur à un artefact fermé le rouvre sans doublon
 
 ```gherkin
 Étant donné plus d'onglets que la barre ne peut en montrer
-Quand l'utilisateur ouvre le menu « Tous les onglets » au clavier
+Quand l'utilisateur ouvre le menu « Onglets ouverts » au clavier
 Alors tous les onglets sont nommés et sélectionnables avec indication de l'actif
 Et leur fermeture reste accessible sans pointer précisément une icône
 Et après fermeture le focus rejoint l'onglet sélectionné ou le titre de l'aperçu si aucun ne reste
@@ -99,3 +99,6 @@ Et après fermeture le focus rejoint l'onglet sélectionné ou le titre de l'ape
 - **d1** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (sous mandat du product owner ; req-086 ne remplace rien et n'a pas de provenance)
   - Décidé par : coordinateur (sous mandat du product owner ; req-086 ne remplace rien et n'a pas de provenance)
+- **d2** · 2026-11-01 · ac6 : le menu des onglets qui débordent s'appelle « Onglets ouverts » (et non « Tous les onglets »), comme dans l'écran livré (workspace.component.html, specs). Correction de libellé faite en place : aucun verdict de critère ne change. Approuvé par le product owner le 2026-11-01 [déclaré]. sc-017 (ligne st13) et DESIGN.md cp32 sont à suivre par agf-ux.
+  - Raison : Le libellé du critère n'était pas celui de l'écran ; la précision « ouverts » est plus juste que « tous ».
+  - Décidé par : analyst

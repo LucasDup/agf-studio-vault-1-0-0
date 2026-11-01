@@ -2,7 +2,7 @@
 id: req-079
 type: requirement
 title: Masquer et restaurer les panneaux sans perdre le travail
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -116,3 +116,6 @@ Et l'ouverture d'un résultat sélectionne sa lecture sans changer le contexte d
 - **d1** · 2026-10-29 · Revue indépendante de mission 30, lentille analyste : verdict global bon. Structure correcte, comportement testable, critères décidables, périmètre borné et provenance honnête. La checklist du requirement est satisfaite ; statut proposed conservé.
   - Raison : [document] Neuf critères couvrent restauration, position, brouillon, agent continuant, largeur, suppression, priorité d'ancre, double masquage et accès recherche ; conservation bornée au masquage, sans promesse de restauration du brouillon après rechargement. Cette revue de spécification ne vérifie pas l'exécution des critères.
   - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (mandat du product owner)
+  - Décidé par : analyst (mandat du product owner)
