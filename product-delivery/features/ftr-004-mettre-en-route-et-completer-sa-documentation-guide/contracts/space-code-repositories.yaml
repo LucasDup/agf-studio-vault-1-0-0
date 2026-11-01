@@ -28,7 +28,7 @@ paths:
           description: Trigramme inconnu (`space-not-found`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
-          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`, délai de 10 secondes, adr-093).
+          description: La lecture de l'agrégat espace ou du script du vault échoue ou dépasse le délai (`space-code-repositories-unavailable`, délai de 10 secondes, adr-015).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -39,7 +39,7 @@ paths:
       operationId: linkSpaceCodeRepository
       summary: Lier un repository déclaré, ce qui le clone sur le poste (req-066#ac1, ac2, ac5, ac8, ac14)
       description: |
-        Tout membre de l'espace lie un repository (req-066#ac2, adr-097).
+        Tout membre de l'espace lie un repository (req-066#ac2, adr-018).
         Les refus qui se savent avant le clone répondent tout de suite, sans rien écrire : jeton du code absent (req-066#ac5), repository non déclaré (req-066#ac8).
         Les échecs du clone lui-même (jeton refusé, remote injoignable, branche absente) se lisent dans `cloneError` du repository (req-066#ac6, ac7, ac13).
       parameters:
@@ -209,7 +209,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-004). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string

@@ -34,7 +34,7 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Références
 
-- adr-058 — chaque feature écrit son fichier de contrat, le code reste la référence
+- adr-004 — chaque feature écrit son fichier de contrat, le code reste la référence
 - contrat artifact-list (`artifact-list.yaml`) — liste des artefacts d'un vault
 
 ## Décisions

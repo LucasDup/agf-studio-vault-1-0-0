@@ -31,7 +31,7 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
 ## Références
 
 - ftr-010 — « Terminé quand » 1 ; ftr-010#d1 et ftr-010#d2
-- adr-025 — tokens, polices servies par l'application, pas de bibliothèque de composants
+- adr-001 — tokens, polices servies par l'application, pas de bibliothèque de composants
 - design#d10, design#d11, design#cp1
 - agf-studio-front:src/app — l'audit `src-009` y relève l'absence d'une feuille de style globale
 

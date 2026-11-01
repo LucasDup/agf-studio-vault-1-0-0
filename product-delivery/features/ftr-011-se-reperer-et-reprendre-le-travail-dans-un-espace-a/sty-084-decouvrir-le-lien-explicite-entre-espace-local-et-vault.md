@@ -63,7 +63,7 @@ Pas de ftr-004, clonage, provisionnement, authentification, stockage de conversa
 
 ## Références
 
-- adr-081 — phase locale ; revue indépendante attendue.
+- adr-009 — phase locale ; revue indépendante attendue.
 - ftr-011 — interface local-spaces (`local-spaces.yaml`), opération `listLocalSpaces`.
 - agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/VaultsProperties.java — catalogue réel à 15c4d2e.
 - sc-010

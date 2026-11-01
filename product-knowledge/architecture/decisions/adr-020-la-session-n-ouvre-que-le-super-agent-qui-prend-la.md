@@ -1,5 +1,5 @@
 ---
-id: adr-099
+id: adr-020
 type: adr
 title: "La session n'ouvre que le super agent, qui prend la voix des autres agents, et n'autorise sans approbation que la lecture, l'écriture dans vault/ et agf-method ou uv épinglés ; agf-git est désactivé"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-099 · La session n'ouvre que le super agent, qui prend la voix des autres agents, et n'autorise sans approbation que la lecture, l'écriture dans vault/ et agf-method ou uv épinglés ; agf-git est désactivé
+# adr-020 · La session n'ouvre que le super agent, qui prend la voix des autres agents, et n'autorise sans approbation que la lecture, l'écriture dans vault/ et agf-method ou uv épinglés ; agf-git est désactivé
 
 ## Porte sur
 
@@ -24,9 +24,9 @@ Un changement d'agent qui redémarre la session et perd le contexte ; une métho
 
 **Permissions.** Le gestionnaire du SDK ne demande jamais d'approbation interactive. Il approuve `read` dans `vault/` et `code/`, `write` dans `vault/` seul. Un `shell` doit être une seule invocation de l'exécutable exact `agf-method` ou `uv`, résolu vers le binaire épinglé de l'image ; un chemin absolu n'est admis que s'il désigne ce binaire. Sont refusés : composition, substitution de commande, exécution imbriquée par le shell, redirection vers un fichier ; l'entrée standard littérale (here-string, here-document cité) est permise. Ni `agf-method-autre`, ni `uvx`, ni `sh -c`, ni un préfixe de texte ne valent autorisation. Le refus explique en français la famille attendue. Jamais `--allow-all` ni `--allow-all-tools`.
 
-**Le filtre n'est pas le confinement.** La famille `uv` exécute les scripts des skills ; elle ne borne pas le code. Le confinement est celui du conteneur du CLI (adr-083) : `vault/` seul inscriptible, `code/` en lecture seule, ni jeton GitLab, ni clé de chiffrement, ni MongoDB. Ses seuls secrets sont ceux de l'utilisateur de la conversation, par le canal d'adr-083 : un secret monté sur Kubernetes, l'entrée standard sur le poste (adr-087). Sur le poste, tant que la feature qui livre l'auxiliaire git sur Docker n'est pas faite (adr-087), `vault/` désigne le worktree monté du conteneur de session, seul inscriptible ; le reste du confinement est le même. Aucun changement de fournisseur, de modèle ou de facturation.
+**Le filtre n'est pas le confinement.** La famille `uv` exécute les scripts des skills ; elle ne borne pas le code. Le confinement est celui du conteneur du CLI (adr-024) : `vault/` seul inscriptible, `code/` en lecture seule, ni jeton GitLab, ni clé de chiffrement, ni MongoDB. Ses seuls secrets sont ceux de l'utilisateur de la conversation, par le canal d'adr-024 : un secret monté sur Kubernetes, l'entrée standard sur le poste (adr-025). Sur le poste, tant que la feature qui livre l'auxiliaire git sur Docker n'est pas faite (adr-025), `vault/` désigne le worktree monté du conteneur de session, seul inscriptible ; le reste du confinement est le même. Aucun changement de fournisseur, de modèle ou de facturation.
 
-**agf-git désactivé.** Il l'est dans la configuration effective de la session et absent des skills chargeables ; les commandes de sauvegarde de la méthode sont refusées ; les autres skills restent. Commits, push et fusions sont faits par l'auxiliaire git, sur ordre du back end (adr-083) ; sur le poste, jusqu'à la livraison de l'auxiliaire sur Docker (adr-087, adr-081), le back end commite encore lui-même.
+**agf-git désactivé.** Il l'est dans la configuration effective de la session et absent des skills chargeables ; les commandes de sauvegarde de la méthode sont refusées ; les autres skills restent. Commits, push et fusions sont faits par l'auxiliaire git, sur ordre du back end (adr-024) ; sur le poste, jusqu'à la livraison de l'auxiliaire sur Docker (adr-025, adr-009), le back end commite encore lui-même.
 
 **Versions épinglées, vérifiées au démarrage.** L'image installe Copilot CLI, `uv` et agf-method à des versions épinglées (Pile technique). Avant d'ouvrir le CLI, le démarrage vérifie ces versions et que le `agf-method/manifest.toml` du vault annonce la version d'agf-method de l'image, la lecture des définitions du vault, une invocation structurée de la méthode et ces trois effets sur agf-git. Une divergence refuse le démarrage avec une erreur explicite, sans installation flottante en session. Une instruction de prompt ne tient pas lieu de contrôle.
 

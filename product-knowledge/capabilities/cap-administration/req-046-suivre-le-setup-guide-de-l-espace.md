@@ -11,8 +11,8 @@ features:
   - ftr-004
 replaces: null
 adrs:
-  - adr-087
-  - adr-103
+  - adr-025
+  - adr-023
 ---
 
 # req-046 · Suivre le setup guidé de l'espace
@@ -129,10 +129,10 @@ Et les credentials git du poste ne comptent pas : seul le jeton du vault, donné
 
 ## Hors périmètre
 
-- Le contenu des étapes : les jetons (voir req-043, et adr-087 connexion éteinte), le clone d'un repository sur le poste (voir req-066 ; req-044 reste le choix de la tranche partagée), le dépôt d'un fichier dans l'inbox par une conversation (voir req-067).
-- Les faits qui rendent chaque étape faite sont ceux de `ftr-004#d25` `[déclaré]` (product owner d'agf-studio, 2026-10-22) : connexions quand les deux jetons GitLab sont présents, se déchiffrent et n'ont pas atteint leur date d'expiration (connexion allumée), ou, connexion éteinte, quand le jeton GitHub et le jeton du code sont donnés et acceptés et que le remote du vault s'ouvre avec le jeton du vault, donné par la configuration du poste, jamais avec les credentials git du poste (`adr-087`, réponse du product owner d'agf-studio du 2026-11-01, voir la décision de `ftr-004` qui la porte) ; repositories liés quand au moins un repository déclaré est cloné et à jour sur le poste ; inbox quand au moins un document est dans « inbox/ » de la branche principale du vault ; démarrage quand un premier PRD y est fusionné.
+- Le contenu des étapes : les jetons (voir req-043, et adr-025 connexion éteinte), le clone d'un repository sur le poste (voir req-066 ; req-044 reste le choix de la tranche partagée), le dépôt d'un fichier dans l'inbox par une conversation (voir req-067).
+- Les faits qui rendent chaque étape faite sont ceux de `ftr-004#d25` `[déclaré]` (product owner d'agf-studio, 2026-10-22) : connexions quand les deux jetons GitLab sont présents, se déchiffrent et n'ont pas atteint leur date d'expiration (connexion allumée), ou, connexion éteinte, quand le jeton GitHub et le jeton du code sont donnés et acceptés et que le remote du vault s'ouvre avec le jeton du vault, donné par la configuration du poste, jamais avec les credentials git du poste (`adr-025`, réponse du product owner d'agf-studio du 2026-11-01, voir la décision de `ftr-004` qui la porte) ; repositories liés quand au moins un repository déclaré est cloné et à jour sur le poste ; inbox quand au moins un document est dans « inbox/ » de la branche principale du vault ; démarrage quand un premier PRD y est fusionné.
 - L'étape « configuration » est retirée du guide (`ftr-004#d25`).
-- Le délai de 60 s suit `adr-103` : le remote relu au moins toutes les 30 s et le guide relu par le front toutes les 30 s.
-- Connexion éteinte, les jetons de la configuration du poste sont vérifiés au démarrage, puis de nouveau à une lecture du guide quand la dernière vérification date de plus de 15 minutes `[hypothèse]` (`adr-087`).
+- Le délai de 60 s suit `adr-023` : le remote relu au moins toutes les 30 s et le guide relu par le front toutes les 30 s.
+- Connexion éteinte, les jetons de la configuration du poste sont vérifiés au démarrage, puis de nouveau à une lecture du guide quand la dernière vérification date de plus de 15 minutes `[hypothèse]` (`adr-025`).
 - L'étape « lier un espace Neurones », qui attend sa propre feature (`ftr-004#d15`).
 - La progression de la documentation (voir req-047).

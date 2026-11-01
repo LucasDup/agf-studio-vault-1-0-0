@@ -18,7 +18,7 @@ x-agf-change:
     invalidForm: 400 avant processus
     knownFormAbsentArtifact: 404
   description: |
-    Changement partiel compatible à superposer au contrat courant (adr-058).
+    Changement partiel compatible à superposer au contrat courant (adr-004).
     Aucun en-tête openapi/info : ci/contract doit fusionner les ajouts, pas remplacer la base.
     Les comptes de getVaultOverview ne changent pas.
     Source : entries list, links artefacts et links resolve de la méthode installée.
@@ -50,7 +50,7 @@ x-agf-change:
     Coût : une liste typée puis N lectures éligibles, N <= total <= 500 ; aucune lecture par clé côté navigateur.
     Au clic : recherche typée d'existence, puis deux lectures seulement si le type porte des questions.
     Les dix secondes sont une borne d'échec honnête, pas un SLA de succès ; mesurer le parcours complet.
-    Exception locale acceptée adr-076 : identifiants fonctionnels et lecture synchrone, revue avant partage ou 2026-11-15.
+    Exception locale acceptée adr-008 : identifiants fonctionnels et lecture synchrone, revue avant partage ou 2026-11-15.
     Chaque processus est interrompu à l'expiration du budget restant ; aucun travail orphelin.
     Les clés sont validées selon ids patterns avant lecture, et leur existence vérifiée séparément.
     Les champs de texte sont du texte documentaire non fiable : rendu échappé, aucun HTML actif.
@@ -184,7 +184,7 @@ components:
       type: string
       description: |
         Union stricte des motifs ids patterns version 1 observés le 2026-10-29.
-        Le builder régénère et vérifie cette union contre la méthode installée (adr-093 proposé).
+        Le builder régénère et vérifie cette union contre la méthode installée (adr-015 proposé).
         La validation de forme n'est jamais une preuve d'existence.
       pattern: '^(?:(?:adr|bug|ftr|jrn|kpi|opp|req|sc|src|spk|sty)-\d{3,}|cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*|architecture|design|experience|prd|product-glossary)$'
     ResumeInvitation:

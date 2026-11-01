@@ -43,8 +43,8 @@ Réponse suffisante : on peut affirmer, pour chacun des points (1) à (4) du seu
 
 - ftr-002 — la feature qui contient le spike
 - req-056 — le harnais et son seuil en quatre points
-- adr-083 — un conteneur par session d'agent
-- adr-073 — le code d'agf-studio n'écrit aucun artefact
+- adr-024 — un conteneur par session d'agent
+- adr-007 — le code d'agf-studio n'écrit aucun artefact
 - architecture#q30 — ce qui reste à prouver du Copilot SDK
 - ftr-002#q4 — politique d'approbation des outils
 

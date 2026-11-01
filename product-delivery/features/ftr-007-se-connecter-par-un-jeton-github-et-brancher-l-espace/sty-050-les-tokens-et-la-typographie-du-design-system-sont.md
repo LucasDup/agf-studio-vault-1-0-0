@@ -39,9 +39,9 @@ Story de livraison sans requirement propre : elle installe dans les styles globa
 
 ## Références
 
-- adr-025 — le design system remplace Angular Material par étapes
+- adr-001 — le design system remplace Angular Material par étapes
 - design#d1 — le design system « Agentic Factory » est le socle
-- `agf-studio-front:src/styles.css` — les styles globaux, sans fichier de tokens ni polices à ce jour (écart d'adr-025 dans l'architecture)
+- `agf-studio-front:src/styles.css` — les styles globaux, sans fichier de tokens ni polices à ce jour (écart d'adr-001 dans l'architecture)
 
 ## Décisions
 
@@ -51,7 +51,7 @@ Story de livraison sans requirement propre : elle installe dans les styles globa
 
 ## Questions ouvertes
 
-- **q1** · 2026-10-22 · open · Le clone local de agf-studio-front est absent du vault : ses styles globaux portent-ils déjà les tokens et les polices du design system (écart d'adr-025 : aucun fichier de tokens à ce jour) ? [hypothèse] : non, la story les installe ; si une autre feature les a livrés, la story est sans objet.
+- **q1** · 2026-10-22 · open · Le clone local de agf-studio-front est absent du vault : ses styles globaux portent-ils déjà les tokens et les polices du design system (écart d'adr-001 : aucun fichier de tokens à ce jour) ? [hypothèse] : non, la story les installe ; si une autre feature les a livrés, la story est sans objet.
   - Posée par : exécution headless
   - Responsable : business analyst
   - Bloquante : non

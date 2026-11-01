@@ -34,7 +34,7 @@ Un membre de l'espace démo voit la date d'expiration des deux jetons GitLab, es
 
 ## Références
 
-- adr-098 — la version de la clé de chiffrement d'un jeton
+- adr-019 — la version de la clé de chiffrement d'un jeton
 - contrat space-gitlab-tokens (`space-gitlab-tokens.yaml`) — état, `expiresOn` et `expiringSoon` de chaque jeton
 - `sc-013`, `sc-013#st3`, `sc-013#st5`, `sc-013#st6`, `sc-013#st8`, `sc-013#st16`
 - ftr-007 — le délai de 14 jours est confirmé par le product owner `[déclaré]` (req-045)

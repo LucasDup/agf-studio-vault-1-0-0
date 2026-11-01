@@ -31,7 +31,7 @@ Un product owner lit le frontmatter d'un artefact en tags et en pastille de stat
 
 ## Références
 
-- adr-094 — statuts, types et familles de pastille
+- adr-016 — statuts, types et familles de pastille
 - contrat artifact (`artifact.yaml`) — frontmatter typé et famille de pastille
 - `sc-004`, `sc-004#st3`, `sc-004#st4`, `design#cp1`, `design#cp2`
 - `req-038` — accessibilité : le statut ne se lit pas par la couleur seule

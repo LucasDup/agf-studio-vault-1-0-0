@@ -1,5 +1,5 @@
 ---
-id: adr-094
+id: adr-016
 type: adr
 title: "Ce que le back end montre du vault vient des sorties de la méthode : un lien est un champ de lien typé, les entrées se lisent par entries list, datées par leur propre date, complètes ou indisponibles"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-094 · Ce que le back end montre du vault vient des sorties de la méthode : un lien est un champ de lien typé, les entrées se lisent par entries list, datées par leur propre date, complètes ou indisponibles
+# adr-016 · Ce que le back end montre du vault vient des sorties de la méthode : un lien est un champ de lien typé, les entrées se lisent par entries list, datées par leur propre date, complètes ou indisponibles
 
 ## Porte sur
 

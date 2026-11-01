@@ -34,7 +34,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
 
 ## Références
 
-- adr-058 — le fichier OpenAPI du back end (`agf-studio-back:contracts/openapi.yaml`) suit le contrat de la feature
+- adr-004 — le fichier OpenAPI du back end (`agf-studio-back:contracts/openapi.yaml`) suit le contrat de la feature
 - contrat conversations (`conversations.yaml`) — création, liste, envoi de message et interruption d'une conversation
 - ftr-002#d2 — le résultat du spike conditionne le départ
 

@@ -11,7 +11,7 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-084
+  - adr-024
 ---
 
 # req-053 · Reprendre une conversation depuis la liste des conversations

@@ -10,7 +10,7 @@ slice: null
 opportunities: []
 features: [ftr-011]
 replaces: null
-adrs: [adr-084]
+adrs: [adr-024]
 ---
 
 # req-084 · Relire le commit d'un tour de l'agent depuis la conversation
@@ -46,7 +46,7 @@ Et ne le présente pas comme le cumul des deux tours
 
 ## Hors périmètre
 
-- La production des commits suit adr-084 : jamais automatique à la fin du tour ; la consultation historique de commits approuvés reste disponible. Référence du commit indisponible et lecture du diff en échec : sc-014#q1.
+- La production des commits suit adr-024 : jamais automatique à la fin du tour ; la consultation historique de commits approuvés reste disponible. Référence du commit indisponible et lecture du diff en échec : sc-014#q1.
 
 ## Décisions
 
@@ -62,9 +62,9 @@ Et ne le présente pas comme le cumul des deux tours
 - **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (sous mandat du product owner ; req-084 ne remplace rien et n'a pas de provenance)
   - Décidé par : coordinateur (sous mandat du product owner ; req-084 ne remplace rien et n'a pas de provenance)
-- **d5** · 2026-11-01 · Correction de référence : adr-084 devient adr-084, qui reprend sans changement la production des commits à l'approbation et non à la fin du tour. Aucun comportement, critère ni statut ne change.
+- **d5** · 2026-11-01 · Correction de référence : adr-024 devient adr-024, qui reprend sans changement la production des commits à l'approbation et non à la fin du tour. Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)
-- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-084 devient adr-084, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-024 devient adr-024, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

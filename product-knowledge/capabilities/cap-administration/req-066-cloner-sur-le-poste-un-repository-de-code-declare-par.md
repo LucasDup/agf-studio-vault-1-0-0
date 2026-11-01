@@ -12,10 +12,10 @@ features:
   - ftr-004
 replaces: null
 adrs:
-  - adr-083
-  - adr-087
-  - adr-103
-  - adr-097
+  - adr-024
+  - adr-025
+  - adr-023
+  - adr-018
 ---
 
 # req-066 · Cloner sur le poste un repository de code déclaré par le vault
@@ -161,10 +161,10 @@ Et « api » est montré lié pour les deux membres, sans erreur pour aucun
 ## Hors périmètre
 
 - Tranche locale : ce requirement est l'étape « repositories liés » du guide de premier usage sur le poste (`ftr-004#d25`) ; `req-044` reste le choix des repositories liés de la tranche partagée.
-- Le dossier de travail du poste est `code/<trigramme>/<repository>/` du dossier des données d'agf-studio, hors du vault et des repositories déclarés (`adr-087`) ; la liste des repositories liés de l'espace fait foi, le clone n'en est que la matérialisation (`adr-097`, `adr-087`) ; le remote se relit au moins toutes les 30 s, avec le vault (`adr-103`).
+- Le dossier de travail du poste est `code/<trigramme>/<repository>/` du dossier des données d'agf-studio, hors du vault et des repositories déclarés (`adr-025`) ; la liste des repositories liés de l'espace fait foi, le clone n'en est que la matérialisation (`adr-018`, `adr-025`) ; le remote se relit au moins toutes les 30 s, avec le vault (`adr-023`).
 - Une relecture qui échoue garde le clone à sa dernière révision et la ligne dit la cause ; l'étape des connexions, elle, revoit le jeton du code (`req-046#ac5`) `[hypothèse]`.
-- Le jeton du code vient de l'environnement connexion éteinte et de l'écran des jetons connexion allumée (`adr-087`, `req-043`).
-- Le clone du back end n'est jamais monté dans un conteneur de session : l'auxiliaire git de chaque pod clone sa propre copie du code pour l'agent (`adr-083`, `adr-103`) ; ce que l'agent en fait n'est pas dans ce requirement.
+- Le jeton du code vient de l'environnement connexion éteinte et de l'écran des jetons connexion allumée (`adr-025`, `req-043`).
+- Le clone du back end n'est jamais monté dans un conteneur de session : l'auxiliaire git de chaque pod clone sa propre copie du code pour l'agent (`adr-024`, `adr-023`) ; ce que l'agent en fait n'est pas dans ce requirement.
 
 ## Décisions
 

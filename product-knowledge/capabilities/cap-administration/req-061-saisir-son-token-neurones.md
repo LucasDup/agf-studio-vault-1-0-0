@@ -12,8 +12,8 @@ features:
   - ftr-009
 replaces: null
 adrs:
-  - adr-066
-  - adr-098
+  - adr-006
+  - adr-019
 ---
 
 # req-061 · Saisir son token Neurones
@@ -109,6 +109,6 @@ Et aucun écran de saisie du token n'est proposé
 
 ## Hors périmètre
 
-- Le chiffrement du token Neurones en base : `req-065`, qui remplace `req-033`, et `adr-098`.
+- Le chiffrement du token Neurones en base : `req-065`, qui remplace `req-033`, et `adr-019`.
 - L'expiration du token : Neurones ne la donne pas à la lecture `[hypothèse]` ; un token expiré se découvre à son refus (`req-062`).
 - Le token Neurones d'un utilisateur de VS Code reste dans `agf-method/.env` (`agf-method/help/neurones.md`).

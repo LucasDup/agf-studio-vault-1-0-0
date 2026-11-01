@@ -101,7 +101,7 @@ paths:
     delete:
       operationId: removeConversationAttachment
       summary: Retirer un fichier joint avant le « OK » (req-067#ac17)
-      description: Supprime du worktree ce que le back end a déposé pour ce fichier joint et les résumés `<fichier>.md` écrits à côté, rien d'autre (adr-073). Idempotent, un fichier joint déjà retiré répond 204.
+      description: Supprime du worktree ce que le back end a déposé pour ce fichier joint et les résumés `<fichier>.md` écrits à côté, rien d'autre (adr-007). Idempotent, un fichier joint déjà retiré répond 204.
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
         - { name: attachmentId, in: path, required: true, schema: { type: string } }
@@ -165,7 +165,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-004). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string

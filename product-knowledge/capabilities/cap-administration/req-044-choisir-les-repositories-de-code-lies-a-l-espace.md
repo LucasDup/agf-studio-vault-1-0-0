@@ -12,7 +12,7 @@ features:
   - ftr-001
 replaces: null
 adrs:
-  - adr-097
+  - adr-018
 ---
 
 # req-044 · Choisir les repositories de code liés à l'espace

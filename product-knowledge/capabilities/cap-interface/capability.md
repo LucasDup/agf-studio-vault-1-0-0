@@ -38,7 +38,7 @@ without_journey: "transverse : l'interface s'applique aux écrans de tous les pa
 ## Contraintes
 
 - Le design est celui du design system « Agentic Factory », employé à titre d'exception au design system de l'entreprise (source : `design#d1`, `prd#d6`).
-- Les composants s'écrivent avec les classes et les tokens du design system, sans bibliothèque de composants (source : `design#d10`, `adr-025`).
+- Les composants s'écrivent avec les classes et les tokens du design system, sans bibliothèque de composants (source : `design#d10`, `adr-001`).
 
 ## Provenance
 

@@ -34,7 +34,7 @@ Quand le harnais ne peut pas ouvrir une session, l'utilisateur lit la cause dans
 
 ## Références
 
-- adr-083 — un conteneur par session d'agent (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-024 — un conteneur par session d'agent (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - `sc-010`
 - `sc-001#st4` — lecture en échec, hors cas décrits (formulation non décrite par les sources)
 

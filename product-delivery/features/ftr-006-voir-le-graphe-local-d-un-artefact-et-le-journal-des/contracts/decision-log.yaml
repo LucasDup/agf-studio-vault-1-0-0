@@ -9,11 +9,11 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé avant tout processus (adr-093).
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-015).
       responses:
         "200":
           description: |
-            Toutes les entrées, sans pagination [hypothèse] (ftr-006), de la plus récente à la plus ancienne par la date écrite dans l'entrée (req-026#ac2, adr-094) ; à date égale, par `file` croissant puis `position` décroissante, pour un ordre déterministe ; les entrées sans date viennent en dernier (req-026#ac10). Une entrée illisible ne fait pas échouer la route. Une liste vide veut dire que le vault n'a aucune entrée (req-026#ac4).
+            Toutes les entrées, sans pagination [hypothèse] (ftr-006), de la plus récente à la plus ancienne par la date écrite dans l'entrée (req-026#ac2, adr-016) ; à date égale, par `file` croissant puis `position` décroissante, pour un ordre déterministe ; les entrées sans date viennent en dernier (req-026#ac10). Une entrée illisible ne fait pas échouer la route. Une liste vide veut dire que le vault n'a aucune entrée (req-026#ac4).
           content:
             application/json:
               schema:
@@ -37,7 +37,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture du journal échoue ou dépasse le délai (`decision-log-unavailable`, délai de 10 secondes [hypothèse], adr-093) ; le front dit que le journal est indisponible, jamais qu'il est vide (req-026#ac8).
+          description: La lecture du journal échoue ou dépasse le délai (`decision-log-unavailable`, délai de 10 secondes [hypothèse], adr-015) ; le front dit que le journal est indisponible, jamais qu'il est vide (req-026#ac8).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -67,7 +67,7 @@ components:
           enum: [decision, question]
         id:
           type: string
-          description: ID local de l'entrée (`d2`, `q1`) ; il n'identifie pas l'entrée seul (adr-094).
+          description: ID local de l'entrée (`d2`, `q1`) ; il n'identifie pas l'entrée seul (adr-016).
         date:
           type: [string, "null"]
           format: date
@@ -97,14 +97,14 @@ components:
           description: "Où l'entrée est lue : encore dans son artefact, ou dans un fichier de product-delivery/history/."
         file:
           type: string
-          description: Chemin du fichier lu, relatif au vault ; avec `source`, `historyReason` et `position`, il identifie l'entrée (adr-094).
+          description: Chemin du fichier lu, relatif au vault ; avec `source`, `historyReason` et `position`, il identifie l'entrée (adr-016).
         position:
           type: integer
           description: Rang de l'entrée dans son fichier.
         commitDate:
           type: [string, "null"]
           format: date
-          description: Date du commit qui a ajouté l'entrée à l'historique, quand elle est connue (adr-094) ; jamais utilisée pour trier.
+          description: Date du commit qui a ajouté l'entrée à l'historique, quand elle est connue (adr-016) ; jamais utilisée pour trier.
     Problem:
       type: object
       required: [title, status, code]

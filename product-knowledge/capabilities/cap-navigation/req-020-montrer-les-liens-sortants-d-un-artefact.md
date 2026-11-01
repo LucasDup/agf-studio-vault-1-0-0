@@ -68,7 +68,7 @@ Et la page ne laisse pas croire que l'artefact n'a aucun lien sortant
 
 ## Décisions
 
-- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-b4652a0b) : Réussi : aucun blocker ni major. La route et le panneau des liens sortants suivent le contrat artifact-links et adr-094, req-020#ac1 à ac4 sont testés, et les cinq captures correspondent à sc-005, st8 et st10. Deux minors : un fil reste occupé après un dépassement du délai, et le dédoublonnage est fait deux fois.
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-b4652a0b) : Réussi : aucun blocker ni major. La route et le panneau des liens sortants suivent le contrat artifact-links et adr-016, req-020#ac1 à ac4 sont testés, et les cinq captures correspondent à sc-005, st8 et st10. Deux minors : un fil reste occupé après un dépassement du délai, et le dédoublonnage est fait deux fois.
   - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
   - Décidé par : reviewer
 - **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.

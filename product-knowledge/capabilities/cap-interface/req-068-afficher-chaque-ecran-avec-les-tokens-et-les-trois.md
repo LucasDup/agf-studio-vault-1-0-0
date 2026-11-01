@@ -11,7 +11,7 @@ opportunities: []
 features: [ftr-010]
 replaces: null
 adrs:
-  - adr-025
+  - adr-001
 ---
 
 # req-068 · Afficher chaque écran avec les tokens et les trois polices du design

@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-091
+  - adr-013
 ---
 
 # req-005 · Une entrée du journal sans copie WORM déclenche un signal d'alerte

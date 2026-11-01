@@ -11,7 +11,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-091
+  - adr-013
 ---
 
 # req-003 · Une entrée du journal n'est pas écrite quand le service de signature est indisponible

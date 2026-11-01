@@ -1,5 +1,5 @@
 ---
-id: adr-073
+id: adr-007
 type: adr
 title: "Le back end peut déposer lui-même les fichiers joints dans inbox/ du worktree de la conversation, après ses contrôles ; les artefacts, entrées et statuts ne changent que par les skills d'agf-method"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-073 · Le back end peut déposer lui-même les fichiers joints dans inbox/ du worktree de la conversation, après ses contrôles ; les artefacts, entrées et statuts ne changent que par les skills d'agf-method
+# adr-007 · Le back end peut déposer lui-même les fichiers joints dans inbox/ du worktree de la conversation, après ses contrôles ; les artefacts, entrées et statuts ne changent que par les skills d'agf-method
 
 ## Porte sur
 
@@ -20,17 +20,17 @@ Deux chemins d'écriture d'un artefact, l'un par un écran d'agf-studio, l'autre
 
 ## Règle
 
-Reprend un ADR antérieur : le code propre d'agf-studio n'écrit jamais un fichier d'artefact, une entrée ou un statut ; toute écriture d'un artefact dans le vault vient d'un agent qui exécute un skill d'agf-method dans le worktree de sa conversation ; agf-studio orchestre (sessions, relecture, fusion) et lit le vault par les scripts d'agf-method (adr-093).
+Reprend un ADR antérieur : le code propre d'agf-studio n'écrit jamais un fichier d'artefact, une entrée ou un statut ; toute écriture d'un artefact dans le vault vient d'un agent qui exécute un skill d'agf-method dans le worktree de sa conversation ; agf-studio orchestre (sessions, relecture, fusion) et lit le vault par les scripts d'agf-method (adr-015).
 
-Une seule exception : le back end dépose lui-même un fichier joint à une conversation (req-067), et seulement sous `inbox/` du worktree de cette conversation (adr-087), jamais ailleurs, après ces contrôles, tous faits par le back end avant toute écriture :
+Une seule exception : le back end dépose lui-même un fichier joint à une conversation (req-067), et seulement sous `inbox/` du worktree de cette conversation (adr-025), jamais ailleurs, après ces contrôles, tous faits par le back end avant toute écriture :
 
 - **Nom.** Le nom du fichier joint est un nom simple, sans `/`, `\`, `..`, caractère de contrôle ni point initial ; sinon le fichier est refusé.
 - **Format et taille.** L'extension fait partie des formats admis et le contenu correspond à son extension ; 20 Mo au plus par fichier joint.
 - **Archive ZIP.** Lue sans être extraite d'abord : une entrée qui sort de son dossier (« ../ », chemin absolu, lien symbolique), une archive chiffrée ou illisible, plus de 100 Mo décompressés ou plus de 500 fichiers refusent toute l'archive ; une entrée d'un format refusé est sautée et nommée, les autres sont décompressées dans `inbox/<nom de l'archive>/`, ou `inbox/<nom de l'archive>-2/` (puis `-3`…) quand ce dossier existe déjà.
-- **Secrets.** Le texte de chaque fichier, ou le texte extrait d'un `.docx`, `.xlsx`, `.pptx` ou `.pdf`, est contrôlé contre les secrets comme le diff (adr-087) ; un secret refuse le fichier, ou toute l'archive, sans le montrer. Une image n'a pas de texte contrôlé. L'outil d'extraction reste à choisir et à vérifier `[hypothèse]`.
+- **Secrets.** Le texte de chaque fichier, ou le texte extrait d'un `.docx`, `.xlsx`, `.pptx` ou `.pdf`, est contrôlé contre les secrets comme le diff (adr-025) ; un secret refuse le fichier, ou toute l'archive, sans le montrer. Une image n'a pas de texte contrôlé. L'outil d'extraction reste à choisir et à vérifier `[hypothèse]`.
 - **Retrait.** Avant le « OK », retirer un fichier joint supprime du worktree ce que le back end y a déposé pour lui et le résumé `<fichier>.md` écrit à côté ; rien d'autre.
 
-Après le dépôt, le back end demande à l'agent de la conversation de lancer `agf-inbox` dans le worktree : le résumé est écrit avant le « OK », et la relecture montre ensemble le fichier et son résumé. « OK » fait le commit, contrôle le diff contre les secrets et fusionne comme pour tout autre changement (adr-084, adr-086). Le back end n'écrit ni le résumé, ni une entrée, ni un statut.
+Après le dépôt, le back end demande à l'agent de la conversation de lancer `agf-inbox` dans le worktree : le résumé est écrit avant le « OK », et la relecture montre ensemble le fichier et son résumé. « OK » fait le commit, contrôle le diff contre les secrets et fusionne comme pour tout autre changement (adr-024, adr-024). Le back end n'écrit ni le résumé, ni une entrée, ni un statut.
 
 ## Pourquoi
 

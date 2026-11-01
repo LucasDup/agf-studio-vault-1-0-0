@@ -28,7 +28,7 @@ replaces: null
 - Navigation : deux sections Connaissance et Livraison, plus d'entrée « Accueil », pas de chevrons ni de filtre ; l'arbre construit suit les dossiers du vault et répète chaque feature (§ 2) `[déclaré]` `[observé]`.
 - Page d'un artefact : en-tête jugé peu cohérent, liens, propriétés et graphe local en sous-onglets, historique sur le modèle du journal, coloration des blocs de code ; l'application construite ne rend ni les blocs gherkin ni les diagrammes mermaid et n'affiche pas le front matter (§ 3) `[déclaré]` `[observé]`.
 - Conversation : le product owner veut l'affichage habituel d'un agent (réflexion, outils, skills), une barre repliable « Relire / Valider » au-dessus de la saisie, une relecture aux couleurs de git avec un arbre des fichiers, et « à publier » seulement quand tout est validé ; le flux reçoit des événements `voice`, `tool` et `changes` que le panneau construit n'affiche pas (§ 4) `[déclaré]` `[observé]`.
-- La logique retenue : une conversation est une branche Git ; les changements d'un tour s'accumulent jusqu'à « Valider », qui commite l'instantané relu, puis « Publier » fusionne dans main (§ 4, d'après sc-010, sc-014 et `adr-084`) `[document]`.
+- La logique retenue : une conversation est une branche Git ; les changements d'un tour s'accumulent jusqu'à « Valider », qui commite l'instantané relu, puis « Publier » fusionne dans main (§ 4, d'après sc-010, sc-014 et `adr-024`) `[document]`.
 - Repositories et états : lier et délier un repository depuis sa page, sous Méthode seulement ; les erreurs tiennent en une phrase, sans encadré ni recherche ; l'application construite affiche l'erreur d'un espace trois fois (§ 5) `[déclaré]` `[observé]`.
 - Méthode : agents illustrés et colorés par rôle, mentionnables avec `@` dans la conversation ; une carte interactive des types et de leurs liens avec un bandeau des documents vivants ; aucun chiffre dans la section ; l'application n'a aujourd'hui qu'une entrée « Aide méthode à venir », alors que `sty-077` est `ready` (§ 6) `[déclaré]` `[observé]`.
 - Ce que la maquette propose écran par écran est une proposition validée par le product owner, pas une décision du vault (§ 1 à § 6, « Retenu ») `[hypothèse]`.
@@ -172,7 +172,7 @@ Demande du product owner `[déclaré]` :
 > I think à publier shoud only appear once everything was validated
 
 Question du product owner `[déclaré]` : « what's the logic for what needs review ? 1 conversation = 1 branch with potential changes either for review of for merge ? »
-Réponse donnée, d'après sc-010, sc-014 et `adr-084` : une conversation est une branche Git ; un tour qui modifie des fichiers laisse des changements non commités, cumulés jusqu'à « Valider », qui commite exactement l'instantané relu ; les commits validés attendent « Publier », qui synchronise main, fusionne et pousse.
+Réponse donnée, d'après sc-010, sc-014 et `adr-024` : une conversation est une branche Git ; un tour qui modifie des fichiers laisse des changements non commités, cumulés jusqu'à « Valider », qui commite exactement l'instantané relu ; les commits validés attendent « Publier », qui synchronise main, fusionne et pousse.
 
 Constats `[observé]` (code de `side-chat.component.html` et `change-review.component.html`, le back étant arrêté) :
 
@@ -275,7 +275,7 @@ Défauts de l'application construite `[observé]` :
 
 Améliorations, à porter par des opportunités, des features ou l'UX `[hypothèse]` : l'accueil (§1), la navigation (§2), la page d'un artefact (§3), la conversation et la relecture (§4), les repositories et les états (§5), la Méthode (§6).
 
-Déjà couvert par le vault : trois panneaux masquables (`experience#d21`), graphe local (`req-022`), liens sortants et entrants (`req-020`, `req-021`), diff lu comme du texte (`req-075`, `req-025`), journal des décisions (`req-026`), fichier joint (`req-067`), relecture, commit et publication séparés (`adr-084`, sc-010#d5), états sc-009#st1, #st2 et sc-010#st2, #st4, #st36, #st37, rubriques Méthode (`req-083`, `sty-077` et son contrat `method-help`).
+Déjà couvert par le vault : trois panneaux masquables (`experience#d21`), graphe local (`req-022`), liens sortants et entrants (`req-020`, `req-021`), diff lu comme du texte (`req-075`, `req-025`), journal des décisions (`req-026`), fichier joint (`req-067`), relecture, commit et publication séparés (`adr-024`, sc-010#d5), états sc-009#st1, #st2 et sc-010#st2, #st4, #st36, #st37, rubriques Méthode (`req-083`, `sty-077` et son contrat `method-help`).
 
 ## 9. Questions ouvertes
 

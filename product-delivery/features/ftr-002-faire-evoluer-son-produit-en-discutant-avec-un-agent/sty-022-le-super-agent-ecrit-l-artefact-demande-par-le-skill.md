@@ -43,10 +43,10 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 
 ## Références
 
-- adr-073 — le code d'agf-studio n'écrit jamais un artefact
-- adr-084 — le back end fait les commits (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
-- adr-087 — l'identité des commits en profil local (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
-- adr-099 — le super agent prend la voix des autres agents
+- adr-007 — le code d'agf-studio n'écrit jamais un artefact
+- adr-024 — le back end fait les commits (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-025 — l'identité des commits en profil local (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-020 — le super agent prend la voix des autres agents
 - spk-001 — la politique d'approbation des outils retenue
 - ftr-002#q4 — politique d'approbation automatique des outils
 
@@ -76,10 +76,10 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
 - **d8** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
-- **d9** · 2026-10-23 · Verdict global : bon — septième revue de spécification de ftr-002 (ftr-002#d32), après le passage des références à adr-087 et adr-073 : les références se résolvent sur des adr accepted et sty-022#c2 suit l'identité de la configuration git du poste d'adr-087, reprise par adr-087 ; ftr-002#q4 reste une référence périmée (faible).
+- **d9** · 2026-10-23 · Verdict global : bon — septième revue de spécification de ftr-002 (ftr-002#d32), après le passage des références à adr-025 et adr-007 : les références se résolvent sur des adr accepted et sty-022#c2 suit l'identité de la configuration git du poste d'adr-025, reprise par adr-025 ; ftr-002#q4 reste une référence périmée (faible).
   - Raison : Revue de spécification de l'usine, exécution headless par le rôle reviewer, le 2026-10-23.
   - Décidé par : reviewer
-- **d10** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-084 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c2 : l'agent ne commit pas, le back end ne commit que ce que l'utilisateur approuve, avec l'identité configurée ; la Limites suit.
+- **d10** · 2026-11-01 · Amendé le 2026-11-01 sur décision du product owner (rapport 50, option « amender ») : le critère décrit la règle locale que les adr-024 à 087 laissent en vigueur sur le poste (relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, un conflit abandonne la fusion et libère la conversation) ; la moitié plateforme passe à la tranche plateforme de ftr-002. c2 : l'agent ne commit pas, le back end ne commit que ce que l'utilisateur approuve, avec l'identité configurée ; la Limites suit.
   - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les critères d'origine décrivaient un autre parcours.
   - Décidé par : analyst
 - **d11** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] c1 : LocalChatTest#real_worktree_no_commit_split_mask_replay_and_retry et LocalGit.create (worktree et branche propres, branche principale inchangée) ; c2 : le tour se termine sans commit (LocalChat.finish vérifie que la tête n'a pas bougé, LocalChatTest) et le commit unique de l'instantané relu est créé à l'approbation avec l'identité configurée (req-088, sty-085 done) ; c3 : HeadlessPermissionPolicyTest. Back main 35c10fd, 688 tests verts. Exception acceptée [déclaré] : req-048#ac1 (le skill écrit un artefact qui passe le contrôle) n'a pas de preuve automatisée en conditions réelles ; elle est portée par sty-086#c4, la démonstration réelle.

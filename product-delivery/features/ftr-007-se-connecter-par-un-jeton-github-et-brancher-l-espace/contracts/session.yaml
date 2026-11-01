@@ -16,7 +16,7 @@ paths:
                   type: string
                   writeOnly: true
                   minLength: 1
-                  description: Jeton GitHub fine-grained du compte ; les espaces autour sont retirés avant tout contrôle (req-058#ac9) ; jamais renvoyé ni journalisé (req-032, adr-064).
+                  description: Jeton GitHub fine-grained du compte ; les espaces autour sont retirés avant tout contrôle (req-058#ac9) ; jamais renvoyé ni journalisé (req-032, adr-005).
       responses:
         "201":
           description: Connecté (req-058#ac1). La session est portée par un cookie `HttpOnly`, `SameSite=Strict` [hypothèse] ; une session déjà portée par le cookie reçu est effacée avant, avec son jeton (req-058#ac10).
@@ -42,7 +42,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: "GitHub ne répond pas dans le délai de 10 secondes [hypothèse], répond par une erreur 5xx, ou par un 403 ou un 429 qui porte `Retry-After`, `X-RateLimit-Remaining: 0` ou un message de limite secondaire (`github-unavailable`, req-058#ac4). `Retry-After` est repris de GitHub, sinon calculé depuis `X-RateLimit-Reset`, sinon de 60 secondes (adr-064)."
+          description: "GitHub ne répond pas dans le délai de 10 secondes [hypothèse], répond par une erreur 5xx, ou par un 403 ou un 429 qui porte `Retry-After`, `X-RateLimit-Remaining: 0` ou un message de limite secondaire (`github-unavailable`, req-058#ac4). `Retry-After` est repris de GitHub, sinon calculé depuis `X-RateLimit-Reset`, sinon de 60 secondes (adr-005)."
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -89,7 +89,7 @@ paths:
       summary: Se déconnecter
       responses:
         "204":
-          description: La session et le jeton GitHub sont effacés de la mémoire du back end, et les conteneurs de session qu'elle a lancés sont arrêtés (req-058#ac5, adr-064) ; sans session, la réponse est la même [hypothèse].
+          description: La session et le jeton GitHub sont effacés de la mémoire du back end, et les conteneurs de session qu'elle a lancés sont arrêtés (req-058#ac5, adr-005) ; sans session, la réponse est la même [hypothèse].
         "404":
           description: Connexion désactivée (`login-disabled`, req-058#ac12).
           content:

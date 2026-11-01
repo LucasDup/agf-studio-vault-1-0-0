@@ -28,14 +28,14 @@ Permettre de masquer les panneaux de lecture et de conversation, de retrouver la
 
 ## Limites
 
-La mémoire reste limitée à l’espace ouvert ; aucun brouillon n’est promis après rechargement ou reconnexion. Une lecture devenue introuvable ne conserve pas un ancien corps comme contenu courant. Le changement de contexte reste explicite selon adr-100.
+La mémoire reste limitée à l’espace ouvert ; aucun brouillon n’est promis après rechargement ou reconnexion. Une lecture devenue introuvable ne conserve pas un ancien corps comme contenu courant. Le changement de contexte reste explicite selon adr-021.
 
 ## Références
 
 - sc-010 — panneau, contexte et brouillon
 - sc-017 — masquage et commandes toujours accessibles
 - sc-004 — lecture absente ou en erreur
-- adr-100 — état de conversation, brouillon et flux conservés pendant le masquage
+- adr-021 — état de conversation, brouillon et flux conservés pendant le masquage
 - interface conversations (`conversations.yaml`) — opération getConversation du contrat partiel de ftr-011
 - interface conversation-stream (`conversation-stream.yaml`) — opération streamConversation du contrat partiel de ftr-011
 

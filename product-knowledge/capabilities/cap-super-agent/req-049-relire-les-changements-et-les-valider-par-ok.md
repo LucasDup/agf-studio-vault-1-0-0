@@ -11,8 +11,8 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-084
-  - adr-087
+  - adr-024
+  - adr-025
 ---
 
 # req-049 · Relire les changements et les valider par OK
@@ -55,21 +55,21 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
 
 - Le refus de fusion en cas de conflit ou d'erreur de contrôle (voir req-050).
 - Un participant invité qui clique « OK » : tranche partagée, voir `req-052#ac3`.
-- Dans la tranche locale, connexion éteinte, l'identité du commit est celle de la configuration git du poste (`adr-087`, `prd#d32`).
-- Avec la connexion allumée sur le poste, l'identité du commit vient du compte GitHub connecté et le vault est poussé au « OK » : voir `req-059` (`adr-087`).
+- Dans la tranche locale, connexion éteinte, l'identité du commit est celle de la configuration git du poste (`adr-025`, `prd#d32`).
+- Avec la connexion allumée sur le poste, l'identité du commit vient du compte GitHub connecté et le vault est poussé au « OK » : voir `req-059` (`adr-025`).
 
 ## Décisions
 
-- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) ac2 est réécrit pour l'utilisateur unique du poste : celui qui a ouvert la conversation clique « OK », et le commit sur la branche principale porte son identité, lue dans la configuration git du poste (adr-087). Le cas du participant invité passe à req-052#ac3. Répond à ftr-002#q2.
+- **d1** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) ac2 est réécrit pour l'utilisateur unique du poste : celui qui a ouvert la conversation clique « OK », et le commit sur la branche principale porte son identité, lue dans la configuration git du poste (adr-025). Le cas du participant invité passe à req-052#ac3. Répond à ftr-002#q2.
   - Raison : ac2 prouvait l'identité du commit avec un participant invité, ce qui relève de la tranche partagée : l'invitation (req-052) est hors de ftr-002 et la tranche locale n'a qu'un utilisateur (prd#d32, ftr-002#q2).
   - Alternatives écartées : Prouver req-049#ac2 seulement dans la tranche partagée : écarté, la tranche locale doit prouver l'identité du commit.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-- **d2** · 2026-11-01 · ac2 amendé : les changements « entrent » dans la branche principale et chaque commit qui y entre porte l'identité « dev-a » comme auteur et comme committer, sans dire qu'il s'agit d'un commit de fusion (adr-084 interdit un commit de fusion sur la branche principale de la plateforme ; en local la fusion est --no-ff, l'identité du commit de fusion est l'identité configurée). L'adr citée devient adr-084 et adr-087 (adr-084 est remplacée deux fois). Approuvé par le product owner le 2026-11-01 [déclaré].
+- **d2** · 2026-11-01 · ac2 amendé : les changements « entrent » dans la branche principale et chaque commit qui y entre porte l'identité « dev-a » comme auteur et comme committer, sans dire qu'il s'agit d'un commit de fusion (adr-024 interdit un commit de fusion sur la branche principale de la plateforme ; en local la fusion est --no-ff, l'identité du commit de fusion est l'identité configurée). L'adr citée devient adr-024 et adr-025 (adr-024 est remplacée deux fois). Approuvé par le product owner le 2026-11-01 [déclaré].
   - Raison : Le texte nommait un « commit de fusion » que la règle plateforme interdit, et citait une adr remplacée.
   - Décidé par : analyst
 - **d3** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par analyst (mandat du product owner)
   - Décidé par : analyst (mandat du product owner)
-- **d4** · 2026-11-01 · Correction de référence : les deux mentions d'adr-087 (identité du commit et push au « OK » sur le poste) citent adr-087, qui porte les deux profils. Aucun comportement, critère ni statut ne change.
+- **d4** · 2026-11-01 · Correction de référence : les deux mentions d'adr-025 (identité du commit et push au « OK » sur le poste) citent adr-025, qui porte les deux profils. Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)

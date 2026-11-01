@@ -1,5 +1,5 @@
 ---
-id: adr-058
+id: adr-004
 type: adr
 title: "Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, puis est copié dans agf-studio-back:contracts/openapi.yaml par la première story ; chaque fichier de contrat est complet et ses schémas partagés sont identiques"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-058 · Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, puis est copié dans agf-studio-back:contracts/openapi.yaml par la première story ; chaque fichier de contrat est complet et ses schémas partagés sont identiques
+# adr-004 · Le contrat d'une feature s'écrit d'abord dans son dossier contracts/, puis est copié dans agf-studio-back:contracts/openapi.yaml par la première story ; chaque fichier de contrat est complet et ses schémas partagés sont identiques
 
 ## Porte sur
 

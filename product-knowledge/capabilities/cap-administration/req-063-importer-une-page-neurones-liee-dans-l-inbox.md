@@ -12,8 +12,8 @@ features:
   - ftr-009
 replaces: null
 adrs:
-  - adr-066
-  - adr-087
+  - adr-006
+  - adr-025
 ---
 
 # req-063 · Importer une page Neurones liée dans l'inbox
@@ -146,6 +146,6 @@ Et rien n'est écrit dans le vault
 ## Hors périmètre
 
 - Une synchronisation périodique : l'import se fait à la demande.
-- Les membres qui ne peuvent pas lire une page sont ceux dont le token, vérifié par le back end comme pour la liste des pages liées (`adr-066`), ne la lit pas ; un membre sans token n'est pas compté `[hypothèse]`.
+- Les membres qui ne peuvent pas lire une page sont ceux dont le token, vérifié par le back end comme pour la liste des pages liées (`adr-006`), ne la lit pas ; un membre sans token n'est pas compté `[hypothèse]`.
 - Les pièces jointes des pages : le lecteur d'agf-method ne copie que le texte `[hypothèse]`.
 - Le dossier `inbox/neurones-cache/` et la copie depuis le cache d'agf-method demandent un changement d'agf-method, remonté par `ftr-009` `[hypothèse]`.

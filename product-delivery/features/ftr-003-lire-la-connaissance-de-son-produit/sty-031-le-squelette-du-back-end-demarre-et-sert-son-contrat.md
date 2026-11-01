@@ -58,10 +58,10 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 ## Références
 
 - ftr-003#d14 — la décision qui ajoute cette story
-- adr-032 — Java 21 et Spring Boot 3.5.3
-- adr-087 — le profil local, sans connexion
-- adr-093 — le même conteneur en local et sur EKS
-- adr-058 — le fichier OpenAPI du dépôt du back end et sa création par la première story
+- adr-002 — Java 21 et Spring Boot 3.5.3
+- adr-025 — le profil local, sans connexion
+- adr-015 — le même conteneur en local et sur EKS
+- adr-004 — le fichier OpenAPI du dépôt du back end et sa création par la première story
 - architecture#q34 — les paquets du back end ne sont pas encore fixés ; cette story n'en choisit aucun au-delà de ce que ses critères demandent
 
 ## Questions ouvertes
@@ -78,13 +78,13 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Raison : Revue de conception de ftr-003 (ftr-003#d16) : sept vérifications propres à la story en Gherkin français, la ligne tient.
   - Décidé par : reviewer
 - **d4** · 2026-10-21 · The story is one slice that a single working session can plan and finish, and each criterion is checkable without having written the code.
-  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : un squelette sans route de lecture, chaque critère se vérifie par un code de sortie, une réponse HTTP ou un fichier ; l'écoute du profil local en conteneur (sty-031#c7, adr-087) reste à préciser par l'architecte, la ligne tient.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : un squelette sans route de lecture, chaque critère se vérifie par un code de sortie, une réponse HTTP ou un fichier ; l'écoute du profil local en conteneur (sty-031#c7, adr-025) reste à préciser par l'architecte, la ligne tient.
   - Décidé par : reviewer
 - **d5** · 2026-10-21 · Each assumption is an open question offered to the user; no blocking question is open; every reference resolves.
-  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : aucune [hypothèse], sty-031#q1 non bloquante, adr-032, adr-093, adr-087, adr-058 et architecture#q34 se résolvent, la ligne tient.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : aucune [hypothèse], sty-031#q1 non bloquante, adr-002, adr-015, adr-025, adr-004 et architecture#q34 se résolvent, la ligne tient.
   - Décidé par : reviewer
 - **d6** · 2026-10-21 · The checklist passes, and for a story in a feature, the feature is not `dropped`.
-  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; restent deux constats faibles, des Limites qui nomment des fichiers et la portée d'adr-032 qui nomme bmad-ihm, la ligne tient.
+  - Raison : Revue de conception de ftr-003 (ftr-003#d16) : ftr-003 est in-progress ; la taille au-delà de 8 tickets est décidée (ftr-003#d15) ; restent deux constats faibles, des Limites qui nomment des fichiers et la portée d'adr-002 qui nomme bmad-ihm, la ligne tient.
   - Décidé par : reviewer
 - **d7** · 2026-10-21 · [déclaré] Le critère sty-031#c3 est reformulé : son scénario compare l'ensemble des chemins et l'ensemble des schémas servis par /v3/api-docs à ceux du fichier contracts/openapi.yaml, au lieu de vérifier seulement qu'ils existent.
   - Raison : sty-031#c3 : to-clarify, la question ouverte sty-031#q1 (le fichier versionné remplace-t-il la description de la route de santé) fixe ce que /v3/api-docs doit contenir ; une fois tranchée, le scénario doit comparer les chemins et schémas servis à ceux du contrat au lieu de vérifier seulement qu'il en existe
@@ -102,7 +102,7 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d12** · 2026-10-21 · Sans fichier contracts/openapi.yaml, /v3/api-docs décrit la route de santé pour que ci/contract passe ; dès que le fichier existe, son contenu remplace cette description (sty-031#c3, c4), ce que le code fusionné fait.
-  - Raison : C'est l'implémentation livrée et revue (agf-studio-back c9256b4) ; l'architecte ajustera adr-058 si besoin à la prochaine conception.
+  - Raison : C'est l'implémentation livrée et revue (agf-studio-back c9256b4) ; l'architecte ajustera adr-004 si besoin à la prochaine conception.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 - **d13** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)

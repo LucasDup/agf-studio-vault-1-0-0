@@ -30,7 +30,7 @@ Un membre de l'équipe qui colle un mauvais jeton lit pourquoi la connexion est 
 
 ## Références
 
-- adr-064 — le classement des réponses de GitHub
+- adr-005 — le classement des réponses de GitHub
 - contrat session (`session.yaml`) — création de la session : codes 400, 401 et 503
 - `sc-011`, `sc-011#st2`, `sc-011#st3`, `sc-011#st4`, `sc-011#st9`
 

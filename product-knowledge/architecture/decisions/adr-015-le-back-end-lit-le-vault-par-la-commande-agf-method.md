@@ -1,5 +1,5 @@
 ---
-id: adr-093
+id: adr-015
 type: adr
 title: "Le back end lit le vault par la commande agf-method, en processus bornés par un limiteur unique pour tous les vaults, avec des arguments validés contre les motifs de la méthode installée"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-093 · Le back end lit le vault par la commande agf-method, en processus bornés par un limiteur unique pour tous les vaults, avec des arguments validés contre les motifs de la méthode installée
+# adr-015 · Le back end lit le vault par la commande agf-method, en processus bornés par un limiteur unique pour tous les vaults, avec des arguments validés contre les motifs de la méthode installée
 
 ## Porte sur
 
@@ -28,7 +28,7 @@ Deux lectures du format du vault, l'une dans la méthode et l'autre dans le back
 
 **Mutualisation.** Les agrégations sont admises par une table hors du pool feuille, au plus huit agrégations de vaults distincts, sans file de coordinateurs. Les requêtes d'un même vault pour une même opération agrégée rejoignent l'agrégation admise, au plus seize clients par agrégation, requête initiale comprise ; l'excédent reçoit l'erreur d'indisponibilité. Elles partagent le résultat et l'échéance initiale, jamais une nouvelle fenêtre. La fin d'une agrégation retire son entrée ; aucun cache entre agrégations. Une résolution au clic reste fraîche et passe par le même limiteur.
 
-**Échéance.** Une opération agrégée reçoit à son arrivée HTTP une échéance monotone absolue de dix secondes, admission, attente, inventaire, lectures et nettoyage compris. Aucun délai de sous-appel ne la remet à zéro ; chaque appel de la commande garde en plus son délai maximal propre de dix secondes. Au plus 500 ms avant l'échéance, ce qui réserve ce temps à la terminaison forcée et à la récolte, ou dès une erreur ou une annulation, les demandes non lancées sont retirées et les enfants concernés terminés. Le dernier client qui se déconnecte annule l'agrégat ; un client seul qui part ne l'annule pas pour les autres. Une place n'est libérée qu'après terminaison et récolte confirmées. Si la récolte est impossible avant l'échéance, l'opération répond indisponible, la place reste en quarantaine jusqu'à la récolte, et aucun lancement ne dépasse le plafond ; un enfant encore vivant n'est jamais déclaré nettoyé. Ces cas sont observables dans les vérifications de saturation, sans trace de contenu sensible. Seule `adr-089` y déroge : elle porte l'échéance à vingt secondes pour `getVaultResumption` et `getArtifactQuestion` en profil local ; `adr-076`, qui limite à ces deux lectures locales l'exception aux règles REST d'identifiants et de réponse synchrone, reste valide. Toute autre opération garde dix secondes, et le contrôle de démarrage de la méthode garde sa propre échéance de dix secondes (`architecture#d63`).
+**Échéance.** Une opération agrégée reçoit à son arrivée HTTP une échéance monotone absolue de dix secondes, admission, attente, inventaire, lectures et nettoyage compris. Aucun délai de sous-appel ne la remet à zéro ; chaque appel de la commande garde en plus son délai maximal propre de dix secondes. Au plus 500 ms avant l'échéance, ce qui réserve ce temps à la terminaison forcée et à la récolte, ou dès une erreur ou une annulation, les demandes non lancées sont retirées et les enfants concernés terminés. Le dernier client qui se déconnecte annule l'agrégat ; un client seul qui part ne l'annule pas pour les autres. Une place n'est libérée qu'après terminaison et récolte confirmées. Si la récolte est impossible avant l'échéance, l'opération répond indisponible, la place reste en quarantaine jusqu'à la récolte, et aucun lancement ne dépasse le plafond ; un enfant encore vivant n'est jamais déclaré nettoyé. Ces cas sont observables dans les vérifications de saturation, sans trace de contenu sensible. Seule `adr-011` y déroge : elle porte l'échéance à vingt secondes pour `getVaultResumption` et `getArtifactQuestion` en profil local ; `adr-008`, qui limite à ces deux lectures locales l'exception aux règles REST d'identifiants et de réponse synchrone, reste valide. Toute autre opération garde dix secondes, et le contrôle de démarrage de la méthode garde sa propre échéance de dix secondes (`architecture#d63`).
 
 **Complet ou indisponible.** Une opération agrégée, qui rassemble plusieurs appels de la commande (aujourd'hui la reprise), est complète ou indisponible, jamais partielle : un échec de commande, une entrée malformée ou une donnée invalide n'est jamais transformé en exclusion silencieuse, ni en suggestion périmée. Les liens, qui disent l'indisponibilité par sens dans une réponse `200` (`req-028#ac5`), ne relèvent pas de cette règle.
 

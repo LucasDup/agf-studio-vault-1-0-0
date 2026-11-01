@@ -1,5 +1,5 @@
 ---
-id: adr-090
+id: adr-012
 type: adr
 title: "Le back end est hexagonal : le domaine ne dépend d'aucun framework, tout accès externe passe par un port sortant, et un test d'architecture le garde en CI"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-090 · Le back end est hexagonal : le domaine ne dépend d'aucun framework, tout accès externe passe par un port sortant, et un test d'architecture le garde en CI
+# adr-012 · Le back end est hexagonal : le domaine ne dépend d'aucun framework, tout accès externe passe par un port sortant, et un test d'architecture le garde en CI
 
 ## Porte sur
 

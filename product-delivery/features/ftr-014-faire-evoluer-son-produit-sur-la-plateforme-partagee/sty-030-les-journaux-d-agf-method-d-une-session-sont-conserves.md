@@ -30,8 +30,8 @@ Les responsables de la méthode retrouvent les journaux qu'agf-method a écrits 
 
 ## Références
 
-- adr-097 — les journaux sont copiés tels quels dans MongoDB
-- adr-083 — le conteneur est détruit à la fin de la conversation (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-018 — les journaux sont copiés tels quels dans MongoDB
+- adr-024 — le conteneur est détruit à la fin de la conversation (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - ftr-002#q3 — ce qu'est la fin d'une conversation
 
 ## Décisions

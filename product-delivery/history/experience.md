@@ -13,7 +13,7 @@ Origine : experience · replaced · - · - · r1
 
 Origine : experience · replaced · - · - · r1
 - **d4** · 2026-10-20 · sc-010 est la conversation avec le super agent seul, dont la réponse s'affiche au fil de l'eau ; « Inviter un membre », `sc-015#st1` et la progression suivent prd#d34, prd#d32 et cap-administration#d6 ; les écrans sc-011 à sc-013, sc-016 pour plusieurs membres et les graphes sont de la tranche partagée.
-  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-100.
+  - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : un seul agent (prd#d34), deux tranches (prd#d32), progression simplifiée (cap-administration#d6) ; affichage au fil de l'eau : adr-021.
   - Décidé par : product owner d'agf-studio
   - Remplacée par : experience#d16
 
@@ -257,7 +257,7 @@ Origine : experience · answered · - · - · r1
   - Texte de la réponse : Ce que la construction de ftr-003 a livré fait foi `[déclaré]` (product owner d'agf-studio, 2026-10-21) : pour l'auteur d'une modification, l'interface montre le nom de l'auteur tel que git l'enregistre, à côté de la date, sans le traduire en rôle ; pour les valeurs de statut, elle montre la valeur en anglais telle que la méthode l'écrit (`in-progress`), dans la pastille de statut (`design#d5`) `[observé]` (agf-studio-front:src/app/artifacts/artifact-history.component.html, `commit.author` ; agf-studio-front:src/app/artifacts/status-badge.component.ts) ; la part de la question sur le remote et la branch d'un repository lié reste ouverte tant que sc-009 n'est pas construit (`experience#q29`)
 
 Origine : experience · answered · - · - · r1
-- **q28** · 2026-10-20 · answered · Combien de temps avant l'expiration d'un jeton GitLab l'espace prévient-il ses membres, et où (navigation, administration de l'espace, les deux) ? adr-098 demande l'alerte sans en fixer le délai.
+- **q28** · 2026-10-20 · answered · Combien de temps avant l'expiration d'un jeton GitLab l'espace prévient-il ses membres, et où (navigation, administration de l'espace, les deux) ? adr-019 demande l'alerte sans en fixer le délai.
   - Posée par : UX Designer
   - Responsable : product owner d'agf-studio
   - Bloquante : non

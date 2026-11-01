@@ -11,8 +11,8 @@ features:
   - ftr-008
 replaces: null
 adrs:
-  - adr-064
-  - adr-087
+  - adr-005
+  - adr-025
 ---
 
 # req-059 · Avec la connexion allumée, une conversation tourne avec le jeton de son utilisateur et « OK » pousse le vault
@@ -137,5 +137,5 @@ Et l'auteur du commit est celui de la configuration git du poste
 
 ## Hors périmètre
 
-- La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne dans le clone sans push et prend le jeton Copilot du poste ; avec un jeton du vault configuré, « OK » pousse comme ici (ac12, `adr-087`, `prd#d44`).
-- Le push de la branche de conversation à chaque tour, que `adr-084` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK » `[hypothèse]`.
+- La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne dans le clone sans push et prend le jeton Copilot du poste ; avec un jeton du vault configuré, « OK » pousse comme ici (ac12, `adr-025`, `prd#d44`).
+- Le push de la branche de conversation à chaque tour, que `adr-024` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK » `[hypothèse]`.

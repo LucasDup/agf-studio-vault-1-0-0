@@ -3,7 +3,7 @@
     "feature": "ftr-011",
     "nature": "compatible",
     "rules": [
-      "adr-081 ; propriétaire sty-084. Route additive ; ne modifie ni GET spaces login-disabled ni les URLs vaults ni les schémas Space existants.",
+      "adr-009 ; propriétaire sty-084. Route additive ; ne modifie ni GET spaces login-disabled ni les URLs vaults ni les schémas Space existants.",
       "Configuration local-spaces validée au démarrage : exactement une liaison, trigram trois minuscules, vault exact existant, aucun doublon/repli ; erreur de configuration empêche le démarrage du mode.",
       "Réponse sans chemin ni secret, Cache-Control no-store, lecture de configuration validée sans accès fournisseur ni disque, délai inférieur à une seconde.",
       "Hors local-ephemeral : 404 local-mode-disabled sans exposer les liaisons. La découverte locale ne contourne jamais les règles de propriété des profils authentifiés/partagés.",

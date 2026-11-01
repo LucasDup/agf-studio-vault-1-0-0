@@ -11,7 +11,7 @@ features:
   - ftr-001
 replaces: null
 adrs:
-  - adr-041
+  - adr-003
 ---
 
 # req-041 · Se connecter avec son compte GitHub d'entreprise

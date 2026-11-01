@@ -12,7 +12,7 @@ prototype: null
 
 ## Rôle
 
-Relire le diff natif de l’index avant tout commit, approuver cet instantané puis, séparément, terminer explicitement le workflow pour synchroniser main, fusionner et pousser (adr-084, req-088). Consulter les commits déjà approuvés et leur cumul reste possible. Les anciens états de compte/profil partagé décrivent leur cible historique, sans activer l’authentification en local.
+Relire le diff natif de l’index avant tout commit, approuver cet instantané puis, séparément, terminer explicitement le workflow pour synchroniser main, fusionner et pousser (adr-024, req-088). Consulter les commits déjà approuvés et leur cumul reste possible. Les anciens états de compte/profil partagé décrivent leur cible historique, sans activer l’authentification en local.
 
 ## Accès depuis
 
@@ -22,15 +22,15 @@ Relire le diff natif de l’index avant tout commit, approuver cet instantané p
 
 | ID | État | Traitement |
 |---|---|---|
-| st1 | Conflit de synchronisation ou fusion | Arrêt sans résolution automatique ; tentative possédée abandonnée sans perte des commits ; erreur affichée et vrai point produit via PM/agf-prd, ou échec explicite de sa création (adr-084) |
-| st2 | Contrôle en échec avant la fusion, ID en double compris | Message d'état qui dit ce qui bloque ; rien n'est fusionné ; l'agent corrige avant un nouvel « OK » (`adr-086`) |
+| st1 | Conflit de synchronisation ou fusion | Arrêt sans résolution automatique ; tentative possédée abandonnée sans perte des commits ; erreur affichée et vrai point produit via PM/agf-prd, ou échec explicite de sa création (adr-024) |
+| st2 | Contrôle en échec avant la fusion, ID en double compris | Message d'état qui dit ce qui bloque ; rien n'est fusionné ; l'agent corrige avant un nouvel « OK » (`adr-024`) |
 | st3 | Fusion en cours de push | Après « Terminer et publier », la phrase « Publication en cours… » `[hypothèse]` pour la phrase ; la fusion n'est dite faite qu'une fois le push accepté (`req-059#ac3`) |
-| st4 | Push refusé par GitLab | En local courant, le résultat Git local est conservé, jamais reset silencieux ; message non publié avec raison et opération réessayable explicitement selon adr-084. Le comportement historique des autres profils reste distinct. |
+| st4 | Push refusé par GitLab | En local courant, le résultat Git local est conservé, jamais reset silencieux ; message non publié avec raison et opération réessayable explicitement selon adr-024. Le comportement historique des autres profils reste distinct. |
 | st5 | Aucun jeton du vault utilisable | Rien n'est fusionné ; message d'état qui demande de saisir le jeton du vault, absent, expiré ou à saisir de nouveau, avec un accès direct à sa saisie dans sc-013 ; les changements restent à relire (`req-059#ac5`) |
 | st6 | Branche distante illisible | GitLab injoignable ou qui refuse le jeton du vault à la relecture : rien n'est fusionné ; message d'état qui donne la raison ; les changements restent à relire (`req-059#ac8`) |
-| st7 | Push sans réponse | En local courant, état inconnu tant que la relecture distante n’a pas établi le résultat ; aucune annulation ou réussite présumée, aucun retry destructeur (adr-084). |
+| st7 | Push sans réponse | En local courant, état inconnu tant que la relecture distante n’a pas établi le résultat ; aucune annulation ou réussite présumée, aucun retry destructeur (adr-024). |
 | st8 | Compte retiré de la liste du trigramme | Rien n'est fusionné ; message d'état qui dit qu'il faut demander l'accès à l'espace (`req-059#ac10`) |
-| st9 | Conflit traité après décision explicite | Aucune résolution automatique. Après traitement séparément décidé, tout changement exige relecture indexée et approbation ; aucune ancienne autorisation n’est réutilisée (adr-084) |
+| st9 | Conflit traité après décision explicite | Aucune résolution automatique. Après traitement séparément décidé, tout changement exige relecture indexée et approbation ; aucune ancienne autorisation n’est réutilisée (adr-024) |
 | st10 | Page Neurones liée entre-temps | Au « OK » d'un lien vers une page qu'un autre membre vient de lier, « OK » est refusé par un message d'état qui dit que la page est déjà liée ; la configuration ne la déclare qu'une fois (`req-060#ac9`) |
 | st11 | Import d'une page que d'autres membres ne peuvent pas lire | La description du changement proposé dit que le contenu importé sera lisible dans le vault par des membres qui ne peuvent pas lire la page dans Neurones (`req-063#ac11`) |
 | st12 | Diff d'un commit | Le commit sélectionné est identifié ; ses fichiers sources sont comparés à son parent. Cette vue permet de comprendre un changement ; elle donne accès à la relecture du cumul avant « Terminer et publier » (`experience#d22`). |
@@ -68,13 +68,13 @@ Relire le diff natif de l’index avant tout commit, approuver cet instantané p
 
 ## Interactions
 
-La première relecture porte sur l’index Git natif, pas sur un commit créé avant l’accord. Le bouton d’approbation cite reviewId/revision ; HEAD, index ou worktree modifié invalide l’accord. État vide complet, diff incomplet et erreur restent distincts ; ni faux commit ni autorisation en cas de limite atteinte. Les fichiers sources entiers, renommages, suppressions et binaires sont identifiés, avec diff original accessible et rendu échappé selon adr-096. Le focus revient à la commande d’ouverture quand le lecteur est fermé.
+La première relecture porte sur l’index Git natif, pas sur un commit créé avant l’accord. Le bouton d’approbation cite reviewId/revision ; HEAD, index ou worktree modifié invalide l’accord. État vide complet, diff incomplet et erreur restent distincts ; ni faux commit ni autorisation en cas de limite atteinte. Les fichiers sources entiers, renommages, suppressions et binaires sont identifiés, avec diff original accessible et rendu échappé selon adr-017. Le focus revient à la commande d’ouverture quand le lecteur est fermé.
 
 Après commit approuvé, l’utilisateur peut poursuivre la conversation sur la même branche. « Terminer et publier » n’est pas ce bouton : il requiert les changements approuvés et aucun travail restant non committé, synchronise main en fast-forward propre, fusionne sans résolution automatique puis pousse. Le succès n’est annoncé qu’après vérification distante. Conflit ou erreur : afficher la phase et conserver le travail ; ouvrir un point produit réel sur le conflit par la méthode, sans nouvel écran de résolution. Aucun retry automatique après redémarrage. Identifiants existants conservés ; les nouveaux contrôles sont proposés, sans preuve de code.
 
 ## Décisions
 
-- **d1** · 2026-10-29 · La relecture suit adr-085 et adr-096 : un commit est comparé à son parent, le cumul aux deux têtes et à sa génération. Liste native des fichiers et portée au-dessus du diff unifié ; texte source original échappé et téléchargement accessibles. Création, suppression, renommage pur et binaire ont des libellés explicites. Erreur, chargement, incomplet ou finalisation empêchent OK ; aucun changement complet est distinct. Une révision périmée invite à relire puis confirmer le cumul. Retour à la lecture par l’onglet canonique, focus rendu à la commande d’ouverture ; conversation conservée.
+- **d1** · 2026-10-29 · La relecture suit adr-024 et adr-017 : un commit est comparé à son parent, le cumul aux deux têtes et à sa génération. Liste native des fichiers et portée au-dessus du diff unifié ; texte source original échappé et téléchargement accessibles. Création, suppression, renommage pur et binaire ont des libellés explicites. Erreur, chargement, incomplet ou finalisation empêchent OK ; aucun changement complet est distinct. Une révision périmée invite à relire puis confirmer le cumul. Retour à la lecture par l’onglet canonique, focus rendu à la commande d’ouverture ; conversation conservée.
   - Raison : Évite de valider un diff incomplet ou un seul commit.
   - Décidé par : UX designer
 - **d2** · 2026-10-29 · Cycle local mission47 : revue indexée avant commit, approbation exacte avec refus de révision périmée, consultation de commits approuvés et fin distincte Terminer et publier. États st15–st18 ajoutés, anciens identifiants conservés ; nouveaux IDs stage-button, commit-button, stale-message et conflict-point sous change-review proposés. Conflit sans résolution automatique et vrai point produit ; push rejeté/inconnu jamais déclaré publié.

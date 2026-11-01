@@ -11,7 +11,7 @@ Origine : architecture · kept · - · - · r1
   - Décidé par : session
 
 Origine : architecture · kept · - · - · r1
-- **d2** · 2026-10-21 · conversations.yaml repris : abandon et reprise par PATCH (ftr-002#d11), « OK » asynchrone sur une révision relue par POST merges, nouveau « OK » après conflit résolu (ftr-002#d10), cause typée des erreurs de session (sty-021#c1), schéma Problem partagé (adr-058), aucun verbe dans les chemins (ck:2-architecture#2-3@a02aa42). Questions ftr-002#q8 et #q9, q6 abandonnée.
+- **d2** · 2026-10-21 · conversations.yaml repris : abandon et reprise par PATCH (ftr-002#d11), « OK » asynchrone sur une révision relue par POST merges, nouveau « OK » après conflit résolu (ftr-002#d10), cause typée des erreurs de session (sty-021#c1), schéma Problem partagé (adr-004), aucun verbe dans les chemins (ck:2-architecture#2-3@a02aa42). Questions ftr-002#q8 et #q9, q6 abandonnée.
   - Raison : retenu du session log
   - Décidé par : session
 
@@ -21,22 +21,22 @@ Origine : architecture · kept · - · - · r1
   - Décidé par : session
 
 Origine : architecture · kept · 2026-10-31 · - · r1
-- **d53** · 2026-10-31 · Cible confirmée par le product owner [déclaré] (2026-10-31) : back end sur Kubernetes (EKS), mémoire persistée dans MongoDB, front sur CloudFront, runtime = images Docker sur EKS avec Copilot CLI et le harnais agf-method injecté, crédits Copilot de l'utilisateur par sa connexion GitHub, GitLab par jetons : lecture sur les repositories cibles, écriture sur le seul repository du vault. La version locale (adr-081) est une étape, pas la cible. Logique à challenger : un clone du vault par espace monté et partagé entre les utilisateurs de l'espace ; une branche feat/{conv-slug} par conversation ; commits validés régulièrement par l'utilisateur sur sa branche, push à la validation finale ; conflit résolu avec l'utilisateur.
+- **d53** · 2026-10-31 · Cible confirmée par le product owner [déclaré] (2026-10-31) : back end sur Kubernetes (EKS), mémoire persistée dans MongoDB, front sur CloudFront, runtime = images Docker sur EKS avec Copilot CLI et le harnais agf-method injecté, crédits Copilot de l'utilisateur par sa connexion GitHub, GitLab par jetons : lecture sur les repositories cibles, écriture sur le seul repository du vault. La version locale (adr-009) est une étape, pas la cible. Logique à challenger : un clone du vault par espace monté et partagé entre les utilisateurs de l'espace ; une branche feat/{conv-slug} par conversation ; commits validés régulièrement par l'utilisateur sur sa branche, push à la validation finale ; conflit résolu avec l'utilisateur.
   - Raison : retenu du session log
   - Décidé par : product owner d'agf-studio
 
 Origine : architecture · kept · 2026-10-31 · - · r1
-- **d54** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : le clone est coupé en deux. Un clone de lecture de main par espace chez le back end (adr-103, relu toutes les 30 s, sert l'interface) ; un clone frais du vault par conversation dans le conteneur de session, fait depuis GitLab au démarrage avec le jeton de lecture, sur sa branche poussée après chaque commit approuvé. Aucun volume partagé entre le back end et les sessions ; GitLab est la seule vérité. Remplace la lecture d'adr-083 « le seul worktree de sa conversation » comme worktree d'un clone de l'espace.
+- **d54** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : le clone est coupé en deux. Un clone de lecture de main par espace chez le back end (adr-023, relu toutes les 30 s, sert l'interface) ; un clone frais du vault par conversation dans le conteneur de session, fait depuis GitLab au démarrage avec le jeton de lecture, sur sa branche poussée après chaque commit approuvé. Aucun volume partagé entre le back end et les sessions ; GitLab est la seule vérité. Remplace la lecture d'adr-024 « le seul worktree de sa conversation » comme worktree d'un clone de l'espace.
   - Raison : retenu du session log
   - Décidé par : product owner d'agf-studio
 
 Origine : architecture · kept · 2026-10-31 · - · r1
-- **d55** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : option A. Le pod de session d'une conversation a deux conteneurs sur un volume éphémère commun : le Copilot CLI (jeton GitHub et token Neurones de l'utilisateur, par l'entrée standard) et un auxiliaire git qui porte seul le jeton GitLab et exécute clone, fetch, commit, push sur ordre du back end par une API interne du pod ; aucun espace de processus partagé. Vérifié [document] : Kubernetes ne partage pas l'espace de processus entre conteneurs d'un pod sans shareProcessNamespace ; GitLab protège une branche par motif, restreint push/merge et bloque le push forcé. À écrire : adr-083 remplace adr-083 (pod de session et clones), adr-084 remplace adr-084 (cycle git de la conversation) ; la version locale garde le montage Docker jusqu'à l'auxiliaire : ligne d'Écarts.
+- **d55** · 2026-10-31 · Accord du product owner [déclaré] (2026-10-31) : option A. Le pod de session d'une conversation a deux conteneurs sur un volume éphémère commun : le Copilot CLI (jeton GitHub et token Neurones de l'utilisateur, par l'entrée standard) et un auxiliaire git qui porte seul le jeton GitLab et exécute clone, fetch, commit, push sur ordre du back end par une API interne du pod ; aucun espace de processus partagé. Vérifié [document] : Kubernetes ne partage pas l'espace de processus entre conteneurs d'un pod sans shareProcessNamespace ; GitLab protège une branche par motif, restreint push/merge et bloque le push forcé. À écrire : adr-024 remplace adr-024 (pod de session et clones), adr-024 remplace adr-024 (cycle git de la conversation) ; la version locale garde le montage Docker jusqu'à l'auxiliaire : ligne d'Écarts.
   - Raison : retenu du session log
   - Décidé par : product owner d'agf-studio
 
 Origine : architecture · replaced · 2026-11-01 · product owner d'agf-studio · r1
-- **d88** · 2026-11-01 · Le product owner confirme les décisions actuelles sur les clones : le back end ne garde que le clone de lecture du vault par espace, le code des repositories liés est cloné par l'auxiliaire git à la création de chaque pod de session (adr-083, adr-087, adr-103, architecture#d59). req-066 est donc à réécrire pour ne pas supposer de clone de code dans le back end.
+- **d88** · 2026-11-01 · Le product owner confirme les décisions actuelles sur les clones : le back end ne garde que le clone de lecture du vault par espace, le code des repositories liés est cloné par l'auxiliaire git à la création de chaque pod de session (adr-024, adr-025, adr-023, architecture#d59). req-066 est donc à réécrire pour ne pas supposer de clone de code dans le back end.
   - Raison : Réponse du product owner [déclaré] (2026-11-01) : « Les décisions me semblent bien ». Il demande de voir comment gérer le côté éphémère des pods Kubernetes (question ouverte ci-contre).
   - Décidé par : product owner d'agf-studio
   - Remplacée par : architecture#d89
@@ -49,7 +49,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur le journal d'approbations et l'effacement des données personnelles : adr-091 retire le journal signé et la capability cap-donnees-personnelles est retired.
+  - Raison : La question portait sur le journal d'approbations et l'effacement des données personnelles : adr-013 retire le journal signé et la capability cap-donnees-personnelles est retired.
 
 Origine : architecture · dropped · - · - · r1
 - **q4** · 2026-10-20 · dropped · Est-il acceptable que l'échec de la copie WORM n'interrompe pas la requête (fail-open, après commit) ? EventLogWriter journalise l'erreur et continue, en renvoyant l'alerte à une requête de jointure qui n'existe pas dans le code (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java), alors que la preuve doit survivre à la perte de la base (scénario d'acceptation sur la suppression du dépôt, D1.2 du planning). Le commentaire du code renvoie à une décision du sponsor non datée et non retrouvée dans les documents.
@@ -57,7 +57,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur la copie WORM : adr-091 la retire.
+  - Raison : La question portait sur la copie WORM : adr-013 la retire.
 
 Origine : architecture · dropped · - · - · r1
 - **q5** · 2026-10-20 · dropped · Les réglages de session du code sont-ils voulus ? Le planning fixe un cookie préfixé __Host-, SameSite Strict, une inactivité de 30 minutes et une durée absolue de 8 heures (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D2.3, 2026-05-10) ; le code pose SameSite Lax et ne configure aucun délai (bmad-ihm:backend/src/main/resources/application.yml, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/auth/SecurityConfig.java).
@@ -65,7 +65,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur le cookie de session : adr-041 retire l'authentification et la session.
+  - Raison : La question portait sur le cookie de session : adr-003 retire l'authentification et la session.
 
 Origine : architecture · dropped · - · - · r1
 - **q8** · 2026-10-20 · dropped · Quel est l'annuaire d'authentification du produit : Ping Identity ou ForgeRock ? Le planning, le code et la capability cap-acces disent Ping Identity (bmad-ihm:backend/src/main/resources/application.yml) ; le README annonce un OIDC ForgeRock (bmad-ihm:README.md, section Stack cible) et la contrainte d'entreprise ck:7-securite#7-6-oidc-oauth2@6630f5f décrit un fournisseur d'entreprise propre. La capability et l'architecture supposent aujourd'hui Ping Identity.
@@ -73,7 +73,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur l'annuaire Ping Identity ou ForgeRock : adr-041 retire l'authentification.
+  - Raison : La question portait sur l'annuaire Ping Identity ou ForgeRock : adr-003 retire l'authentification.
 
 Origine : architecture · dropped · - · - · r1
 - **q9** · 2026-10-20 · dropped · Le sponsor confirme-t-il la projection des demandes de modification dans artifact_index avec le discriminant source_type (git ou native) ? L'arbitrage du 2026-09-20 la recommandait en demandant une confirmation explicite avant le développement (bmad-ihm:_bmad-output/planning-artifacts/sprint-change-proposal-2026-09-20.md, section 2.4) ; elle est livrée (bmad-ihm:db/migration/V000000000028__add_source_type_to_artifact_index.sql) sans trace de confirmation dans les sources lues.
@@ -81,7 +81,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur la projection des demandes de modification : cap-demandes-modification est retired et adr-097 retire l'index.
+  - Raison : La question portait sur la projection des demandes de modification : cap-demandes-modification est retired et adr-018 retire l'index.
 
 Origine : architecture · dropped · - · - · r1
 - **q11** · 2026-10-20 · dropped · Deux écritures simultanées dans le journal peuvent-elles lire le même hash précédent et fourchonner la chaîne ? EventLogWriter lit la dernière entrée par SELECT ... ORDER BY ts_utc DESC LIMIT 1 puis insère, sous isolation REPEATABLE_READ, sans verrou sur la chaîne (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/eventlog/EventLogWriter.java) ; la chaîne est globale à l'instance. [hypothèse] aucun test lu ne couvre l'écriture concurrente.
@@ -89,15 +89,15 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur la chaîne de hash du journal : adr-091 la retire.
+  - Raison : La question portait sur la chaîne de hash du journal : adr-013 la retire.
 
 Origine : architecture · dropped · - · - · r1
-- **q13** · 2026-10-20 · dropped · Comment se construit l'identifiant source_event_id d'une entrée du journal pour chaque type d'événement ? La règle d'unicité (source, source_event_id) est décidée (adr-103), mais aucune convention n'est écrite : une clé sans l'acteur a fait fusionner deux approbations distinctes d'une demande de modification et bloqué le contrôle à quatre yeux, corrigé dans ApprovalService (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, commentaire de la Story 5.12). Deux services respectant l'unicité peuvent encore se tromper de clé.
+- **q13** · 2026-10-20 · dropped · Comment se construit l'identifiant source_event_id d'une entrée du journal pour chaque type d'événement ? La règle d'unicité (source, source_event_id) est décidée (adr-023), mais aucune convention n'est écrite : une clé sans l'acteur a fait fusionner deux approbations distinctes d'une demande de modification et bloqué le contrôle à quatre yeux, corrigé dans ApprovalService (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, commentaire de la Story 5.12). Deux services respectant l'unicité peuvent encore se tromper de clé.
   - Posée par : exécution headless
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La question portait sur la clé source_event_id du journal : adr-091 retire le journal et adr-103 retire l'ingestion des événements.
+  - Raison : La question portait sur la clé source_event_id du journal : adr-013 retire le journal et adr-023 retire l'ingestion des événements.
 
 Origine : architecture · dropped · - · - · r1
 - **q3** · 2026-10-20 · dropped · Quelle est la cible d'hébergement réelle et qui la valide ? Le planning décrit un cluster Kubernetes managé sur AWS à Paris, une base managée multi-AZ, un déploiement par Helm, des images signées et une reprise sur Francfort (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D5.1 à D5.13, 2026-05-10) ; le code n'a que deux modules Terraform (réseau sur deux zones, stockage WORM), des étapes de construction et de déploiement vides dans la CI et aucun environnement (bmad-ihm:infra/README.md, bmad-ihm:.gitlab-ci.yml), et le README annonce « on-prem ou tenant AWS UE dédié » (bmad-ihm:README.md). De plus, la contrainte d'entreprise ck:4-bases-de-donnees-offre-de-service@3988ff9 demande une validation du choix de base par l'équipe responsable des bases : aucune source ne dit qu'elle a eu lieu (non vérifié).
@@ -105,7 +105,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : La cible d'hébergement de BMAD-IHM (cluster, base managée) et la validation de la base ne valent plus : adr-097 retire la base ; l'accès d'un déploiement partagé est dans architecture#q17 et prd#q11.
+  - Raison : La cible d'hébergement de BMAD-IHM (cluster, base managée) et la validation de la base ne valent plus : adr-018 retire la base ; l'accès d'un déploiement partagé est dans architecture#q17 et prd#q11.
 
 Origine : architecture · dropped · - · - · r1
 - **q6** · 2026-10-20 · dropped · Quelles conventions d'API gouvernent : celles du planning ou la contrainte d'entreprise ck:2-architecture#2-3-conception-d-api-rest@a02aa42 ? Le planning retient des réponses sans enveloppe, des erreurs RFC 9457 et une pagination par curseur (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D3.3, D3.5 et section Format Patterns, 2026-05-10) ; la contrainte demande une enveloppe data, un format d'erreur avec code applicatif et référence de log, et une pagination par offset sous 10 000 éléments. Le code suit le planning (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ArtifactPage.java) ; aucune exception à la contrainte n'est écrite.
@@ -121,7 +121,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : OpenAPI et les événements poussés étaient des décisions du planning de BMAD-IHM : la documentation de l'API d'agf-studio est reposée dans architecture#q19, et aucun événement poussé n'est prévu (adr-103).
+  - Raison : OpenAPI et les événements poussés étaient des décisions du planning de BMAD-IHM : la documentation de l'API d'agf-studio est reposée dans architecture#q19, et aucun événement poussé n'est prévu (adr-023).
 
 Origine : architecture · dropped · - · - · r1
 - **q10** · 2026-10-20 · dropped · Comment le produit s'exploite-t-il : supervision, traces et logs ? Le planning prévoit Prometheus et Grafana, des traces OpenTelemetry, des logs JSON vers la pile de la banque et des alertes sur la rupture de chaîne (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, D3.10, D5.8 et D5.9, 2026-05-10) ; le code expose seulement /actuator/prometheus et ne contient ni exporteur OpenTelemetry ni encodeur de logs JSON (bmad-ihm:backend/pom.xml), et la pile de logs de la banque reste à confirmer par le sponsor selon le planning lui-même.
@@ -144,7 +144,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Remplacée par l exception adr-032, qui enregistre l écart de version avec les standards d entreprise, son risque et sa date de revue.
+  - Raison : Remplacée par l exception adr-002, qui enregistre l écart de version avec les standards d entreprise, son risque et sa date de revue.
 
 Origine : architecture · dropped · - · - · r1
 - **q12** · 2026-10-20 · dropped · Quelle est la politique de montée de version des composants épinglés ? Le planning note que le support open source de Spring Boot 3.5 s'arrête le 2026-06-30 et celui d'Angular 20 le 2026-11-28 (bmad-ihm:_bmad-output/planning-artifacts/architecture.md, section Starter Template Evaluation, 2026-05-10) ; le code épingle Spring Boot 3.5.3 et Angular 20.3.26 (bmad-ihm:backend/pom.xml, bmad-ihm:frontend/package-lock.json). Ces dates n'ont pas pu être revérifiées sur le web dans cette exécution (non vérifié).
@@ -152,15 +152,15 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Remplacée par l exception adr-032 : les dates de fin de support du planning y sont dans le risque, avec la revue au 2026-11-15, plus tôt que la date d Angular 20 ; la question était datée du 2026-11-20 et son responsable, sponsor, est un rôle de l ancienne direction que correct ne peut pas changer.
+  - Raison : Remplacée par l exception adr-002 : les dates de fin de support du planning y sont dans le risque, avec la revue au 2026-11-15, plus tôt que la date d Angular 20 ; la question était datée du 2026-11-20 et son responsable, sponsor, est un rôle de l ancienne direction que correct ne peut pas changer.
 
 Origine : architecture · dropped · - · - · r1
-- **q18** · 2026-10-20 · dropped · adr-091, adr-084 et adr-091 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-084 reste vraie par sa borne, puisque adr-096 n'écrit jamais dans git.
+- **q18** · 2026-10-20 · dropped · adr-013, adr-024 et adr-013 sont-elles remplacées ? Elles décrivent la revue de gouvernance après merge, l'écriture limitée à un commentaire de commit et les demandes de modification natives de la chaîne de preuve ; la demande de coordination ne les liste pas parmi les décisions remplacées, et elles ne régissent aucune capability active. Elles restent en place et décrivent le code hérité (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/artifact/ApprovalService.java, bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ChangeProposalService.java) ; adr-024 reste vraie par sa borne, puisque adr-017 n'écrit jamais dans git.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : adr-091, adr-091 et adr-084 remplacent adr-091, adr-091 et adr-084 : la question est tranchée par la demande de coordination.
+  - Raison : adr-013, adr-013 et adr-024 remplacent adr-013, adr-013 et adr-024 : la question est tranchée par la demande de coordination.
 
 Origine : architecture · dropped · - · - · r1
 - **q16** · 2026-10-20 · dropped · Quel runtime pour la discussion avec le super agent : Claude Agent SDK, Copilot SDK ou proxy LiteLLM de l'entreprise (prd#q10) ? Les skills de la méthode ne tournent aujourd'hui que dans Claude Code ou Copilot (agf-method/help/agents.md), ce qui contraint le choix : un runtime qui ne les charge pas ne ferait pas agir le super agent sur un artefact. La discussion est hors de la première feature (prd#d7) ; aucun composant n'est prévu pour elle dans cette architecture.
@@ -171,12 +171,12 @@ Origine : architecture · dropped · - · - · r1
   - Raison : Doublon, et dépassée par la réorientation (prd#d12, prd#d13) : elle ne visait que le super agent et proposait des SDK et un proxy ; le choix du harnais réutilisé est porté par architecture#q24.
 
 Origine : architecture · dropped · - · - · r1
-- **q17** · 2026-10-20 · dropped · Quelle décision d'accès faut-il avant un déploiement partagé ? adr-041 laisse la première livraison sans authentification, pour un usage local ou d'une seule équipe ; le PRD ne dit pas si agf-studio tourne dans le réseau de l'entreprise (prd#q11), et la contrainte ck:7-securite#7-6-oidc-oauth2@6630f5f impose Authorization Code avec PKCE dès qu'il y a un OIDC.
+- **q17** · 2026-10-20 · dropped · Quelle décision d'accès faut-il avant un déploiement partagé ? adr-003 laisse la première livraison sans authentification, pour un usage local ou d'une seule équipe ; le PRD ne dit pas si agf-studio tourne dans le réseau de l'entreprise (prd#q11), et la contrainte ck:7-securite#7-6-oidc-oauth2@6630f5f impose Authorization Code avec PKCE dès qu'il y a un OIDC.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Tranchée par adr-041 (connexion GitHub OAuth avec les comptes gérés de l'entreprise, appartenance à l'organisation, habilitation par trigramme) et adr-102 (un seul trigramme au MVP) ; la conformité PKCE reste dans architecture#q25. Le script ne permet pas de répondre à une question de l'architecture par une ADR, d'où l'abandon avec renvoi.
+  - Raison : Tranchée par adr-003 (connexion GitHub OAuth avec les comptes gérés de l'entreprise, appartenance à l'organisation, habilitation par trigramme) et adr-022 (un seul trigramme au MVP) ; la conformité PKCE reste dans architecture#q25. Le script ne permet pas de répondre à une question de l'architecture par une ADR, d'où l'abandon avec renvoi.
 
 Origine : architecture · dropped · - · - · r1
 - **q24** · 2026-10-20 · dropped · Le Copilot SDK (Copilot CLI piloté en mode serveur, un client par utilisateur, authentification OAuth GitHub, usage facturé à l'abonnement Copilot de chaque utilisateur [document] docs.github.com/en/copilot/how-tos/copilot-sdk/set-up-copilot-sdk/github-oauth) convient-il comme harnais réutilisé (prd#d13) ? Retenu comme piste par le product owner, tous les PO et BA ayant une licence Copilot [déclaré] (2026-10-20). À prouver : (1) Copilot CLI en mode serveur charge les agents et les skills d'agf-method depuis l'espace ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, compatibles avec les restrictions d'IP et le SSO, depuis le poste puis depuis EKS (prd#d21) ; (3) le stockage et le renouvellement des jetons GitHub respectent les contraintes de sécurité de l'entreprise ; (4) les conditions d'utilisation permettent ce mode d'usage ; (5) le risque de la préversion du SDK est acceptable. Devient bloquante pour la première feature qui fait discuter un agent ; les points 1 et 2 se prouvent par un spike.
@@ -184,7 +184,7 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Dépassée par la revue du 2026-10-20 : le Copilot SDK est en disponibilité générale (adr-083) et Copilot CLI charge les skills de .github/skills ; les points encore à prouver sont repris dans une nouvelle question.
+  - Raison : Dépassée par la revue du 2026-10-20 : le Copilot SDK est en disponibilité générale (adr-024) et Copilot CLI charge les skills de .github/skills ; les points encore à prouver sont repris dans une nouvelle question.
 
 Origine : architecture · dropped · - · - · r1
 - **q25** · 2026-10-20 · dropped · Comment l'architecture tient-elle l'identité du MVP sur serveur (prd#d24) ? À fixer et à prouver : (1) la connexion « Se connecter avec GitHub » (comptes gérés, SSO de l'entreprise) respecte ck:7-securite#7-6-oidc-oauth2 (Authorization Code avec PKCE) ou demande une exception ; (2) l'application OAuth est autorisée par l'organisation GitHub de l'entreprise, et les IP de sortie d'EKS par ses restrictions d'IP ; (3) agf-studio vérifie que l'utilisateur appartient à l'organisation GitHub de l'entreprise ; (4) le jeton GitHub n'est gardé qu'en mémoire le temps de la session ; (5) les deux jetons GitLab de l'espace (lecture et écriture sur le vault, lecture seule sur le code) sont rangés dans un gestionnaire de secrets, leur expiration est signalée au tech lead avant l'échéance, et ils sont supprimés à la fermeture de l'espace ; (6) chaque commit et chaque merge request du bot GitLab nomme l'utilisateur qui l'a demandé ; (7) chaque session d'agent ne reçoit que les jetons de son utilisateur et de son espace. La délégation GitLab par utilisateur est l'étape suivante.
@@ -192,40 +192,40 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-041, adr-083, adr-084, adr-097 et adr-098 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
+  - Raison : Revue du 2026-10-20 : ses points sont tranchés par adr-003, adr-024, adr-024, adr-018 et adr-019 (jetons chiffrés en base et non dans un gestionnaire de secrets, contrairement à son point 5) ; la conformité de la connexion GitHub à la règle OIDC de l'entreprise est reprise dans une nouvelle question.
 
 Origine : architecture · dropped · - · - · r1
-- **q15** · 2026-10-20 · dropped · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-096 montre le nom de git tel quel en attendant la réponse [hypothèse].
+- **q15** · 2026-10-20 · dropped · Le nom de l'auteur d'une modification s'affiche-t-il tel que git l'enregistre, sous pseudonyme ou remplacé par un rôle ? Le cadrage veut voir « qui a modifié et quand » [déclaré] ; la méthode écrit les personnes par rôle dans le vault et ne pseudonymise que ses logs (rapport d'analyse 03, partie B2), et les commits d'un vault portent la même identité quel que soit l'agent. adr-017 montre le nom de git tel quel en attendant la réponse [hypothèse].
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Réglée par adr-096 : l'auteur d'une modification s'affiche tel que git l'enregistre (prd#d30) ; la question ne peut pas être « answered » par le script, qui n'accepte pas un adr comme réponse
+  - Raison : Réglée par adr-017 : l'auteur d'une modification s'affiche tel que git l'enregistre (prd#d30) ; la question ne peut pas être « answered » par le script, qui n'accepte pas un adr comme réponse
 
 Origine : architecture · dropped · - · - · r1
-- **q23** · 2026-10-20 · dropped · Le product owner confirme-t-il les décisions que la coordination a proposées ? Sont à confirmer : adr-090 à adr-091, adr-073 à adr-096, adr-103 à adr-094, adr-093 à adr-094 et l'exception adr-032 ; chacune porte « Décidé par : exécution headless » tant qu'il ne les a pas confirmées, ce qui est une porte avant le statut active.
+- **q23** · 2026-10-20 · dropped · Le product owner confirme-t-il les décisions que la coordination a proposées ? Sont à confirmer : adr-012 à adr-013, adr-007 à adr-017, adr-023 à adr-016, adr-015 à adr-016 et l'exception adr-002 ; chacune porte « Décidé par : exécution headless » tant qu'il ne les a pas confirmées, ce qui est une porte avant le statut active.
   - Posée par : exécution headless
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-15
-  - Raison : Confirmation par délégation du product owner d'agf-studio (2026-10-21) des décisions adr-090 à adr-091, adr-073 à adr-096, adr-103 à adr-094, adr-093 à adr-094 et de l'exception adr-032 ; la mention « exécution headless » reste, la méthode n'offrant pas d'entrée de confirmation
+  - Raison : Confirmation par délégation du product owner d'agf-studio (2026-10-21) des décisions adr-012 à adr-013, adr-007 à adr-017, adr-023 à adr-016, adr-015 à adr-016 et de l'exception adr-002 ; la mention « exécution headless » reste, la méthode n'offrant pas d'entrée de confirmation
 
 Origine : architecture · dropped · - · - · r1
-- **q34** · 2026-10-21 · dropped · Les emplacements du Paradigme, des Conventions, de la Pile technique et de la Carte capabilities → architecture nomment encore bmad-ihm (backend/src/main/java/tech/bank/bmadihm/…, frontend/src/app/) alors que les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9), qui n'ont encore aucun code [observé]. Quels paquets et quels dossiers le back end et le front gardent-ils, et les conventions [ADOPTÉ] lues dans bmad-ihm valent-elles encore ? La décision adr-058 corrige le seul chemin du fichier OpenAPI.
+- **q34** · 2026-10-21 · dropped · Les emplacements du Paradigme, des Conventions, de la Pile technique et de la Carte capabilities → architecture nomment encore bmad-ihm (backend/src/main/java/tech/bank/bmadihm/…, frontend/src/app/) alors que les repositories du produit sont agf-studio-back et agf-studio-front (ftr-003#d9), qui n'ont encore aucun code [observé]. Quels paquets et quels dossiers le back end et le front gardent-ils, et les conventions [ADOPTÉ] lues dans bmad-ihm valent-elles encore ? La décision adr-004 corrige le seul chemin du fichier OpenAPI.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - Raison : Réglée le 2026-10-21 : les sections Paradigme, Conventions, Pile technique et Carte capabilities → architecture nomment agf-studio-back et agf-studio-front [observé] ; le script n'accepte pas une réponse sans décision d<n>
 
 Origine : architecture · corrected · - · - · r1
-- **q33** · 2026-10-20 · open · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage), et quelle feature les écrit dans son dossier contracts/ (adr-058) ? La section Contrats ne liste encore que les routes de lecture du vault.
+- **q33** · 2026-10-20 · open · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage), et quelle feature les écrit dans son dossier contracts/ (adr-004) ? La section Contrats ne liste encore que les routes de lecture du vault.
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · dropped · - · - · r1
-- **q30** · 2026-10-20 · dropped · Que reste-t-il à prouver pour le Copilot SDK comme harnais (prd#d13, adr-083) ? (1) Copilot CLI charge les agents d'agf-method (.github/agents), en plus des skills de .github/skills, déjà confirmé ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, avec les restrictions d'IP, depuis le poste puis depuis EKS ; (3) un Copilot CLI tourne dans un conteneur de session piloté à distance par le SDK Java ; (4) les conditions d'utilisation permettent ce mode d'usage. Les points 1 à 3 se prouvent par un spike.
+- **q30** · 2026-10-20 · dropped · Que reste-t-il à prouver pour le Copilot SDK comme harnais (prd#d13, adr-024) ? (1) Copilot CLI charge les agents d'agf-method (.github/agents), en plus des skills de .github/skills, déjà confirmé ; (2) les politiques de l'organisation GitHub autorisent le CLI et les modèles voulus, avec les restrictions d'IP, depuis le poste puis depuis EKS ; (3) un Copilot CLI tourne dans un conteneur de session piloté à distance par le SDK Java ; (4) les conditions d'utilisation permettent ce mode d'usage. Les points 1 à 3 se prouvent par un spike.
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
@@ -233,21 +233,21 @@ Origine : architecture · dropped · - · - · r1
   - Raison : Spike spk-001 du 2026-10-21 : points 1 et 2 tenus depuis le poste, point 3 tenu en deux moitiés (jonction setCliUrl à exercer par sty-020), point 2 depuis EKS porté par q28, point 4 au product owner ; rapport src-006
 
 Origine : architecture · answered · - · - · r1
-- **q37** · 2026-10-22 · answered · adr-087 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-087. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?
+- **q37** · 2026-10-22 · answered · adr-025 étend à la connexion éteinte deux règles que les stories de ftr-002 ne citent pas : le jeton Copilot passe au conteneur de session par son entrée standard, et le diff est contrôlé contre les secrets avant chaque commit ; ftr-002 cite encore adr-025. Faut-il mettre à jour sty-020, sty-022 et sty-024 (citations et critères) avant leur construction, ou livrer ces deux règles dans ftr-007 seulement ?
   - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
   - Responsable : Architect
   - Bloquante : non
   - Réponse : architecture#d10
-  - Texte de la réponse : Les deux règles d'adr-087 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard (adr-064), et le diff d'une conversation est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation ; elles se livrent dans ftr-002, pas seulement dans ftr-007. Le contrat conversations de ftr-002 cite adr-087 au lieu d'adr-087, et les stories sty-020, sty-022 et sty-024 sont à reprendre sur ces deux règles avant leur construction.
+  - Texte de la réponse : Les deux règles d'adr-025 communes au profil local valent pour ftr-002, connexion éteinte : le jeton Copilot passe au conteneur de session par son entrée standard (adr-005), et le diff d'une conversation est contrôlé contre les secrets avant chaque commit, un diff refusé le disant dans la conversation ; elles se livrent dans ftr-002, pas seulement dans ftr-007. Le contrat conversations de ftr-002 cite adr-025 au lieu d'adr-025, et les stories sty-020, sty-022 et sty-024 sont à reprendre sur ces deux règles avant leur construction.
 
 Origine : architecture · answered · - · - · r2
-- **q33** · 2026-10-20 · answered · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage, runs de la factory), et quelle feature les écrit dans son dossier contracts/ (adr-058) ? La section Contrats ne liste encore que les routes de lecture du vault, celles des conversations et le contrat `runs` à écrire (adr-092).
+- **q33** · 2026-10-20 · answered · Quels contrats de l'API la plateforme ajoute-t-elle (espaces et leur setup, jetons, repositories liés, connexion, conversations et relecture « OK », progression, usage, runs de la factory), et quelle feature les écrit dans son dossier contracts/ (adr-004) ? La section Contrats ne liste encore que les routes de lecture du vault, celles des conversations et le contrat `runs` à écrire (adr-014).
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Réponse : architecture#d11
-  - Texte de la réponse : Les contrats de la plateforme sont nommés dans la section Contrats de l'architecture, chacun avec la feature qui l'écrit dans son dossier contracts/ (adr-058) : conversations, conversation-stream et conversation-review par ftr-002 ; space-setup et space-progress par ftr-004 ; repositories par ftr-005 ; session, spaces et space-gitlab-tokens par ftr-007 ; neurones-token et neurones-links par ftr-009 ; vault-graph, refresh et runs restent à écrire par la feature qui les porte.
+  - Texte de la réponse : Les contrats de la plateforme sont nommés dans la section Contrats de l'architecture, chacun avec la feature qui l'écrit dans son dossier contracts/ (adr-004) : conversations, conversation-stream et conversation-review par ftr-002 ; space-setup et space-progress par ftr-004 ; repositories par ftr-005 ; session, spaces et space-gitlab-tokens par ftr-007 ; neurones-token et neurones-links par ftr-009 ; vault-graph, refresh et runs restent à écrire par la feature qui les porte.
 
 Origine : architecture · dropped · - · - · r1
 - **q26** · 2026-10-20 · dropped · Comment agf-studio lit-il l'appartenance d'un utilisateur au groupe de l'annuaire d'un trigramme (prd#d26), alors que la connexion passe par GitHub (prd#d24) ? Piste [hypothèse] : avec les comptes GitHub gérés, les groupes du fournisseur d'identité peuvent être reliés à des équipes GitHub, qu'agf-studio lirait avec le jeton de l'utilisateur ; sinon, un accès en lecture à l'annuaire de l'entreprise. À vérifier avec l'équipe qui administre l'entreprise GitHub et l'annuaire.
@@ -255,24 +255,24 @@ Origine : architecture · dropped · - · - · r1
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Ses prémisses sont remplacées : prd#d24 et prd#d26 sont remplacées par prd#d30 et prd#d28, et sur le poste la liste de logins de la configuration tient lieu d'habilitation (prd#d41, adr-064). La question reste pour la tranche partagée et est reposée sur ces décisions.
+  - Raison : Ses prémisses sont remplacées : prd#d24 et prd#d26 sont remplacées par prd#d30 et prd#d28, et sur le poste la liste de logins de la configuration tient lieu d'habilitation (prd#d41, adr-005). La question reste pour la tranche partagée et est reposée sur ces décisions.
 
 Origine : architecture · dropped · - · - · r1
-- **q35** · 2026-10-21 · dropped · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état (adr-092) ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (profil local), puis une API de l'orchestrateur ou un appel du client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
+- **q35** · 2026-10-21 · dropped · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état (adr-014) ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (profil local), puis une API de l'orchestrateur ou un appel du client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Raison : Sa prémisse adr-092 est remplacée par adr-092 ; la question est reposée sur adr-092 et prd#d41 en architecture#q39.
+  - Raison : Sa prémisse adr-014 est remplacée par adr-014 ; la question est reposée sur adr-014 et prd#d41 en architecture#q39.
 
 Origine : architecture · answered · 2026-10-31 · - · r1
-- **q42** · 2026-10-31 · answered · Comment le pod de session d'adr-083 se transpose-t-il sur le poste (Docker : réseau partagé entre les deux conteneurs, volumes vault/, code/ et git/, accès du back end au moteur Docker, jetons par un canal équivalent au secret Kubernetes), et quelle ADR remplace adr-087 (worktrees dans ~/.agf-studio/, credentials git du poste jamais passés à un conteneur, push connexion éteinte) pour que la version locale rejoigne la cible ? Jusqu'à cette ADR, la version locale suit adr-083, adr-085, adr-084 et adr-086 telles qu'écrites (ligne d'Écarts).
+- **q42** · 2026-10-31 · answered · Comment le pod de session d'adr-024 se transpose-t-il sur le poste (Docker : réseau partagé entre les deux conteneurs, volumes vault/, code/ et git/, accès du back end au moteur Docker, jetons par un canal équivalent au secret Kubernetes), et quelle ADR remplace adr-025 (worktrees dans ~/.agf-studio/, credentials git du poste jamais passés à un conteneur, push connexion éteinte) pour que la version locale rejoigne la cible ? Jusqu'à cette ADR, la version locale suit adr-024, adr-024, adr-024 et adr-024 telles qu'écrites (ligne d'Écarts).
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-15
   - Réponse : architecture#d59
-  - Texte de la réponse : Réponse à architecture#q42 : le pod de session d'adr-083 se transpose sur le poste par adr-087, qui remplace adr-087. Deux conteneurs Docker par conversation, le CLI dans l'espace réseau de l'auxiliaire, sur un réseau Docker propre à la conversation où seul le back end est relié ; volumes nommés vault/, code/, git/ et check/ supprimés avec le pod ; secrets par un seul attach de lancement sur l'entrée standard ; seul le back end atteint le moteur Docker, par sa socket, sur les ressources labellisées de son instance ; un seul jeton du vault en lecture et en écriture, sans repli sur les credentials git du poste ; aucun clone de code chez le back end ; API locale fermée aux sessions par un jeton de lancement. Le profil local entre en vigueur avec la feature qui construit l'auxiliaire sur Docker, sauf le jeton de lancement, en vigueur dès l'acceptation.
+  - Texte de la réponse : Réponse à architecture#q42 : le pod de session d'adr-024 se transpose sur le poste par adr-025, qui remplace adr-025. Deux conteneurs Docker par conversation, le CLI dans l'espace réseau de l'auxiliaire, sur un réseau Docker propre à la conversation où seul le back end est relié ; volumes nommés vault/, code/, git/ et check/ supprimés avec le pod ; secrets par un seul attach de lancement sur l'entrée standard ; seul le back end atteint le moteur Docker, par sa socket, sur les ressources labellisées de son instance ; un seul jeton du vault en lecture et en écriture, sans repli sur les credentials git du poste ; aucun clone de code chez le back end ; API locale fermée aux sessions par un jeton de lancement. Le profil local entre en vigueur avec la feature qui construit l'auxiliaire sur Docker, sauf le jeton de lancement, en vigueur dès l'acceptation.
 
 Origine : architecture · corrected · 2026-10-31 · Architect · r1
 - **q27** · 2026-10-20 · open · Comment tenir la fusion par le bot (prd#d30) : le jeton de projet GitLab du vault a-t-il le droit de fusionner dans la branche principale malgré sa protection, et avec quel rôle ; comment l'agent résout-il un conflit sur un artefact sans casser son frontmatter ni ses entrées (check.py après résolution) ; et comment deux conversations qui finissent en même temps sont-elles fusionnées l'une après l'autre ?
@@ -282,70 +282,70 @@ Origine : architecture · corrected · 2026-10-31 · Architect · r1
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-10-31 · Architect · r2
-- **q1** · 2026-10-20 · open · Le test d'architecture doit-il garder plus que la règle du domaine, et quels noms de paquets garder ? Aujourd'hui le seul test de dépendance ne garde que le domaine (bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java), des services d'application importent des classes d'adapter, et le planning et la contrainte ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 nomment la couche externe infrastructure là où le code a adapter/in et adapter/out. La question du JDBC direct tombe avec la base (adr-097).
+- **q1** · 2026-10-20 · open · Le test d'architecture doit-il garder plus que la règle du domaine, et quels noms de paquets garder ? Aujourd'hui le seul test de dépendance ne garde que le domaine (bmad-ihm:backend/src/test/java/tech/bank/bmadihm/architecture/HexagonalArchitectureTest.java), des services d'application importent des classes d'adapter, et le planning et la contrainte ck:2-architecture#2-1-architecture-hexagonale-java@4853a77 nomment la couche externe infrastructure là où le code a adapter/in et adapter/out. La question du JDBC direct tombe avec la base (adr-018).
   - Posée par : exécution headless
   - Responsable : sponsor
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-10-31 · Architect · r1
-- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-083, adr-092) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés (copilot-subscription, etc.) [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Environment » et « The harness contract »), alors qu'agf-studio prévoit sa propre image de session qui n'existe pas encore (adr-083). Les partager réduirait la duplication d'adr-092 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session.
+- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-024, adr-014) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés (copilot-subscription, etc.) [document] (~/dev/agentic-factory/repositories/agf-orchestrator/README.md, sections « Environment » et « The harness contract »), alors qu'agf-studio prévoit sa propre image de session qui n'existe pas encore (adr-024). Les partager réduirait la duplication d'adr-014 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-10-31 · Architect · r1
-- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-097 la garde comme recalcul forcé du cache, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
+- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-018 la garde comme recalcul forcé du cache, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
   - À revoir le : 2026-11-15
 
 Origine : architecture · corrected · 2026-10-31 · Architect · r1
-- **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-093, prd#q15).
+- **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-015, prd#q15).
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-11-01 · - · r2
-- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-103 et adr-103 la gardent comme relecture forcée du remote, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
+- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-023 et adr-023 la gardent comme relecture forcée du remote, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
   - Posée par : exécution headless
   - Responsable : UX Designer
   - Bloquante : non
   - À revoir le : 2026-11-15
 
 Origine : architecture · corrected · 2026-11-01 · - · r1
-- **q29** · 2026-10-20 · open · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-097) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
+- **q29** · 2026-10-20 · open · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-018) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
   - Posée par : Architect
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-11-01 · - · r1
-- **q32** · 2026-10-20 · open · Spring Boot 3.5 n'est plus maintenu en open source depuis le 2026-06-30 (3.5.16, dernière version) [document] (spring.io, 2026-06-25) : la revue de l'exception adr-032 du 2026-11-15 passe-t-elle à Spring Boot 4, et donc à la version de Spring Data MongoDB qui va avec (adr-097), avant la première story ?
+- **q32** · 2026-10-20 · open · Spring Boot 3.5 n'est plus maintenu en open source depuis le 2026-06-30 (3.5.16, dernière version) [document] (spring.io, 2026-06-25) : la revue de l'exception adr-002 du 2026-11-15 passe-t-elle à Spring Boot 4, et donc à la version de Spring Data MongoDB qui va avec (adr-018), avant la première story ?
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-15
 
 Origine : architecture · corrected · 2026-11-01 · - · r2
-- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-083, adr-092) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés [document] (README d'agf-orchestrator, sections « Environment » et « The harness contract »), alors qu'agf-studio a sa propre image de session, en prototype seulement (spk-001), et une image d'auxiliaire git à construire. Les partager réduirait la duplication d'adr-092 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session définitive.
+- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-024, adr-014) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés [document] (README d'agf-orchestrator, sections « Environment » et « The harness contract »), alors qu'agf-studio a sa propre image de session, en prototype seulement (spk-001), et une image d'auxiliaire git à construire. Les partager réduirait la duplication d'adr-014 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session définitive.
   - Posée par : exécution headless
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-11-01 · - · r1
-- **q39** · 2026-10-22 · open · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état, par le port FactoryRunPort d'adr-092 ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (README d'agf-orchestrator, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (tranche locale, prd#d41), puis une API de l'orchestrateur ou le client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
+- **q39** · 2026-10-22 · open · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état, par le port FactoryRunPort d'adr-014 ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (README d'agf-orchestrator, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (tranche locale, prd#d41), puis une API de l'orchestrateur ou le client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
   - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 
 Origine : architecture · corrected · 2026-11-01 · - · r1
-- **q44** · 2026-10-31 · open · Comment un fichier joint contrôlé par le back end arrive-t-il dans inbox/ de la copie de travail d'une conversation qui tourne dans un pod de session ? adr-073 le fait déposer par le back end dans le worktree, mais adr-083 ne donne au back end aucun système de fichiers de conversation et adr-087 exclut docker cp et tout montage ; piste notée par le product owner, non prioritaire : un dépôt dans la conversation puis un stockage avec empreinte, remis par un ordre de l'auxiliaire git. Mis de côté par le product owner le 2026-10-31 ; à trancher avec l'ADR consolidée C02 qui remplacera adr-073.
+- **q44** · 2026-10-31 · open · Comment un fichier joint contrôlé par le back end arrive-t-il dans inbox/ de la copie de travail d'une conversation qui tourne dans un pod de session ? adr-007 le fait déposer par le back end dans le worktree, mais adr-024 ne donne au back end aucun système de fichiers de conversation et adr-025 exclut docker cp et tout montage ; piste notée par le product owner, non prioritaire : un dépôt dans la conversation puis un stockage avec empreinte, remis par un ordre de l'auxiliaire git. Mis de côté par le product owner le 2026-10-31 ; à trancher avec l'ADR consolidée C02 qui remplacera adr-007.
   - Posée par : Architect
   - Responsable : product owner d'agf-studio
   - Bloquante : non

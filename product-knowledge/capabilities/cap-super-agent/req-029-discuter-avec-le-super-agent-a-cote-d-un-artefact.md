@@ -12,7 +12,7 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-083
+  - adr-024
 ---
 
 # req-029 · Discuter avec le super agent à côté d'un artefact
@@ -54,7 +54,7 @@ Et la page de l'artefact reste lisible
 
 ## Hors périmètre
 
-- Le runtime du super agent : voir `req-056` et `adr-083`.
+- Le runtime du super agent : voir `req-056` et `adr-024`.
 - Ce que la discussion fait sur l'artefact : les agents lisent et écrivent les artefacts de l'espace (`cap-super-agent#d3`), voir `req-048` pour l'écriture et `req-049` pour la relecture et « OK ».
 
 ## Décisions
@@ -62,6 +62,6 @@ Et la page de l'artefact reste lisible
 - **d1** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par analyst (mandat du product owner)
   - Décidé par : analyst (mandat du product owner)
-- **d2** · 2026-11-01 · Correction de référence : adr-083 devient adr-083 (conteneur de session). Aucun comportement, critère ni statut ne change.
+- **d2** · 2026-11-01 · Correction de référence : adr-024 devient adr-024 (conteneur de session). Aucun comportement, critère ni statut ne change.
   - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
   - Décidé par : Architect (mandat du product owner)

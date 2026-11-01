@@ -10,7 +10,7 @@ slice: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-093, adr-102]
+adrs: [adr-015, adr-022]
 ---
 
 # req-040 · La plateforme est disponible 99,5 % du temps chaque mois
@@ -33,9 +33,9 @@ Sonde de supervision qui ouvre l'espace de test et démarre une conversation tou
 
 ## Décisions
 
-- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-093 devient adr-093 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
-  - Raison : adr-093 conserve les choix de déploiement et la borne des scripts d’adr-093 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
+- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-015 devient adr-015 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
+  - Raison : adr-015 conserve les choix de déploiement et la borne des scripts d’adr-015 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
   - Décidé par : analyst
-- **d2** · 2026-11-01 · Correction en place de la liste `adrs` : adr-093, adr-102 devient adr-093, adr-102, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d2** · 2026-11-01 · Correction en place de la liste `adrs` : adr-015, adr-022 devient adr-015, adr-022, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

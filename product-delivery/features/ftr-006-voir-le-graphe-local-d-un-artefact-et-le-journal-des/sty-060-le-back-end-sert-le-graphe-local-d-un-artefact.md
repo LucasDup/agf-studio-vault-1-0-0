@@ -37,15 +37,15 @@ La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans
 ## Références
 
 - contrat `artifact-graph` (`artifact-graph.yaml`) — route de lecture du graphe d'un artefact
-- `adr-093` — le vault se lit par les scripts d'agf-method
-- `adr-094` — lecture des liens
-- `adr-093` — délais
-- `adr-058` — schéma Problem
+- `adr-015` — le vault se lit par les scripts d'agf-method
+- `adr-016` — lecture des liens
+- `adr-015` — délais
+- `adr-004` — schéma Problem
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` — les routes de lecture existantes
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon. La tranche traceur couvre req-022#ac1, ac3, ac4, ac5, ac6, ac8 et ac9 côté réponse, et chaque part livrée est dite. Moyenne : la référence « adr-093 — délais » désigne l'ADR du conteneur ; les délais sont dans adr-093. Correction : remplacer adr-093 par adr-093.
+- **d1** · 2026-10-22 · Verdict global : bon. La tranche traceur couvre req-022#ac1, ac3, ac4, ac5, ac6, ac8 et ac9 côté réponse, et chaque part livrée est dite. Moyenne : la référence « adr-015 — délais » désigne l'ADR du conteneur ; les délais sont dans adr-015. Correction : remplacer adr-015 par adr-015.
   - Raison : Revue de conception de ftr-006 (ftr-006#d7).
   - Décidé par : reviewer
 - **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.

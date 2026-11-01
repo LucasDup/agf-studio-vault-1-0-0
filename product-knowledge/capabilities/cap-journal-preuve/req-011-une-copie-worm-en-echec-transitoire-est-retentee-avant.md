@@ -12,7 +12,7 @@ opportunities:
 features: []
 replaces: null
 adrs:
-  - adr-091
+  - adr-013
 ---
 
 # req-011 · Une copie WORM en échec transitoire est retentée avant d'être signalée

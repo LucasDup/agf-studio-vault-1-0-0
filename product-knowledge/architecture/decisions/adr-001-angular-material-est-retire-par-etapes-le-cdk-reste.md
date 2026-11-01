@@ -1,5 +1,5 @@
 ---
-id: adr-025
+id: adr-001
 type: adr
 title: "Angular Material est retiré par étapes, le CDK reste pour le comportement, et les composants visibles s'écrivent avec les classes du design system"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-025 · Angular Material est retiré par étapes, le CDK reste pour le comportement, et les composants visibles s'écrivent avec les classes du design system
+# adr-001 · Angular Material est retiré par étapes, le CDK reste pour le comportement, et les composants visibles s'écrivent avec les classes du design system
 
 ## Porte sur
 

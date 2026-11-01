@@ -43,7 +43,7 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 - sc-002
 - sc-010
 - sc-017
-- adr-100
+- adr-021
 - ftr-011
 
 ## Décisions

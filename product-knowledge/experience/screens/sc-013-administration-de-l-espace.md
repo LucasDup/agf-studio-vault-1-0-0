@@ -12,8 +12,8 @@ prototype: null
 
 ## Rôle
 
-Saisir, remplacer et suivre l'expiration des deux jetons GitLab de l'espace, et choisir les repositories de code à lier (`req-043`, `req-044`, `req-045`) ; tout membre de l'espace le fait (`ftr-004#d17`), et les jetons GitLab sont de la tranche locale, connexion allumée (`prd#d41`, `adr-087`).
-Une fois `ftr-009` livrée : lier ou délier des pages racines Neurones et voir leur lisibilité pour soi, saisir, remplacer ou retirer son propre token Neurones, importer une page liée dans l'inbox ; lier, délier et importer passent par une conversation et « OK » (`req-060`, `req-061`, `req-063`, `adr-066`)
+Saisir, remplacer et suivre l'expiration des deux jetons GitLab de l'espace, et choisir les repositories de code à lier (`req-043`, `req-044`, `req-045`) ; tout membre de l'espace le fait (`ftr-004#d17`), et les jetons GitLab sont de la tranche locale, connexion allumée (`prd#d41`, `adr-025`).
+Une fois `ftr-009` livrée : lier ou délier des pages racines Neurones et voir leur lisibilité pour soi, saisir, remplacer ou retirer son propre token Neurones, importer une page liée dans l'inbox ; lier, délier et importer passent par une conversation et « OK » (`req-060`, `req-061`, `req-063`, `adr-006`)
 
 ## Accès depuis
 
@@ -25,7 +25,7 @@ La navigation de l'espace ; l'étape des connexions de sc-012 ; l'accès direct 
 |---|---|---|
 | st1 | Jeton des repositories de code avec un droit d'écriture | Message d'état « Ce jeton donne un droit d'écriture sur le code. Utilisez un jeton en lecture seule. » ; rien n'est enregistré (`jrn-011#s4`) |
 | st2 | Jeton refusé par GitLab | Message d'état qui dit lequel des deux jetons est refusé et pourquoi (expiré, droits insuffisants, mauvais repository) (`jrn-011`) |
-| st3 | Jeton qui expire bientôt | Dès que l'échéance d'un jeton est à 14 jours ou moins, message d'état qui donne la date d'expiration et mène au remplacement de ce jeton ; à 15 jours, aucun avertissement (`req-045#ac2`, `req-045#ac6`, `adr-098`) |
+| st3 | Jeton qui expire bientôt | Dès que l'échéance d'un jeton est à 14 jours ou moins, message d'état qui donne la date d'expiration et mène au remplacement de ce jeton ; à 15 jours, aucun avertissement (`req-045#ac2`, `req-045#ac6`, `adr-019`) |
 | st4 | Aucun repository de code lié | La phrase « Aucun repository de code n'est lié. » ; le setup continue (`jrn-011`) `[hypothèse]` pour la phrase |
 | st5 | Jeton expiré | Message d'état qui dit que le jeton a expiré, avec sa date, et mène au remplacement (`req-045#ac4`) |
 | st6 | Jeton à saisir de nouveau | Le jeton qui ne se déchiffre plus avec la clé du poste est montré à saisir de nouveau, jamais présent (`req-043#ac8`) |
@@ -34,7 +34,7 @@ La navigation de l'espace ; l'étape des connexions de sc-012 ; l'accès direct 
 | st9 | Aucune page Neurones liée | La phrase « Aucune page Neurones n'est liée à l'espace. » et le champ pour en lier une (`req-060`) `[hypothèse]` pour la phrase |
 | st10 | Page liée illisible pour le membre | La page est listée avec son titre et marquée illisible avec son token, ou sans token, avec un accès direct à la saisie du token (`req-060#ac7`, `req-061#ac5`) |
 | st11 | Aucun token Neurones | Le champ du token Neurones et la phrase qui dit qu'il sert à faire lire et importer les pages liées (`req-061`) |
-| st12 | Lier, délier ou importer | Le bouton ouvre une conversation avec le super agent sur la page choisie ; le changement se relit et se valide par « OK » (`req-060#ac1`, `req-063#ac1`, `adr-066`) |
+| st12 | Lier, délier ou importer | Le bouton ouvre une conversation avec le super agent sur la page choisie ; le changement se relit et se valide par « OK » (`req-060#ac1`, `req-063#ac1`, `adr-006`) |
 | st13 | Jeton du vault sans droit d'écriture | Message d'état « Ce jeton ne permet pas d'écrire dans le vault. Utilisez un jeton en lecture et écriture. » `[hypothèse]` pour la phrase ; aucun des deux jetons n'est enregistré (`req-043#ac4`) |
 | st14 | Jeton du vault qui n'ouvre pas le repository du vault | Message d'état qui nomme le repository du vault auquel le jeton ne donne pas accès ; aucun des deux jetons n'est enregistré (`req-043#ac5`) |
 | st15 | Jeton vide | Message d'état qui demande un jeton, sans appel à GitLab ; rien n'est enregistré (`req-043#ac9`) |

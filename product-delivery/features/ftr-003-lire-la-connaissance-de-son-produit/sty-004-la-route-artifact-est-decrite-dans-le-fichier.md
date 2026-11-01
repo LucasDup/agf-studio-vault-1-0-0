@@ -34,8 +34,8 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Références
 
-- adr-058 — chaque feature écrit son fichier de contrat, le code reste la référence
-- adr-094 — le back end envoie un type, un statut, une famille et des liens typés
+- adr-004 — chaque feature écrit son fichier de contrat, le code reste la référence
+- adr-016 — le back end envoie un type, un statut, une famille et des liens typés
 - contrat artifact (`artifact.yaml`) — un artefact
 
 ## Décisions

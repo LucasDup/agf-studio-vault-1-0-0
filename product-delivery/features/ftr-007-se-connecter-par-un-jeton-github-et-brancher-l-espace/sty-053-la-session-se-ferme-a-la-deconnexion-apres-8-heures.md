@@ -33,7 +33,7 @@ Un membre connecté voit sa session se fermer et revient à l'écran de connexio
 
 ## Références
 
-- adr-064 — la durée de session et la revérification du jeton
+- adr-005 — la durée de session et la revérification du jeton
 - contrat session (`session.yaml`) — suppression de la session, codes `session-required` et `session-expired`
 - `sc-011`, `sc-011#st7`, `sc-011#st8`, `sc-011#st11`
 - ftr-007#d6 — le délai de revérification de 15 minutes et la durée de 8 heures sont des hypothèses

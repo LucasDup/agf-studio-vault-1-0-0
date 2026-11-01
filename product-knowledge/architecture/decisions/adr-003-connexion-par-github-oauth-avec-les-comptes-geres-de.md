@@ -1,5 +1,5 @@
 ---
-id: adr-041
+id: adr-003
 type: adr
 title: "Connexion par GitHub OAuth avec les comptes gérés de l'entreprise, accès aux espaces par habilitation"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-041 · Connexion par GitHub OAuth avec les comptes gérés de l'entreprise, accès aux espaces par habilitation
+# adr-003 · Connexion par GitHub OAuth avec les comptes gérés de l'entreprise, accès aux espaces par habilitation
 
 ## Porte sur
 
@@ -20,7 +20,7 @@ Un serveur partagé ouvert sans connexion, ou un compte GitHub hors de l'entrepr
 
 ## Règle
 
-L'utilisateur se connecte par GitHub OAuth, qui passe par le SSO de l'entreprise pour les comptes gérés ; IdentityPort vérifie l'appartenance à l'organisation GitHub de l'entreprise, puis l'habilitation agf-studio du trigramme avant d'ouvrir un espace ; le jeton GitHub reste en mémoire le temps de la session, n'est jamais écrit en base et sert aussi de licence Copilot (adr-083) ; il n'y a qu'un droit par espace au MVP.
+L'utilisateur se connecte par GitHub OAuth, qui passe par le SSO de l'entreprise pour les comptes gérés ; IdentityPort vérifie l'appartenance à l'organisation GitHub de l'entreprise, puis l'habilitation agf-studio du trigramme avant d'ouvrir un espace ; le jeton GitHub reste en mémoire le temps de la session, n'est jamais écrit en base et sert aussi de licence Copilot (adr-024) ; il n'y a qu'un droit par espace au MVP.
 
 ## Pourquoi
 

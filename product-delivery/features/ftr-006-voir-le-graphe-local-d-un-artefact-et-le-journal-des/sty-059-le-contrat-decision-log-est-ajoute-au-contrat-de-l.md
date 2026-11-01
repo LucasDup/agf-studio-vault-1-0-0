@@ -36,13 +36,13 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `dec
 ## Références
 
 - contrat `decision-log` (`decision-log.yaml`) — route de lecture du journal des décisions d'un vault
-- `adr-094` — lecture du journal
-- `adr-058` — schéma Problem pour les erreurs
+- `adr-016` — lecture du journal
+- `adr-004` — schéma Problem pour les erreurs
 - `agf-studio-back:contracts/openapi.yaml` — le contrat de l'API à compléter
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon. Story de livraison seule justifiée ; c1 et c2 sont vérifiables et la ligne du contrat porte tous les champs de req-026 (date et rôle nullables, movedTo, originMissing). Moyenne : decision-log.yaml cite adr-093 pour la validation et le délai au lieu d'adr-093.
+- **d1** · 2026-10-22 · Verdict global : bon. Story de livraison seule justifiée ; c1 et c2 sont vérifiables et la ligne du contrat porte tous les champs de req-026 (date et rôle nullables, movedTo, originMissing). Moyenne : decision-log.yaml cite adr-015 pour la validation et le délai au lieu d'adr-015.
   - Raison : Revue de conception de ftr-006 (ftr-006#d7).
   - Décidé par : reviewer
 - **d2** · 2026-10-22 · Passage au statut ready confirmé pour les stories de ftr-006 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.

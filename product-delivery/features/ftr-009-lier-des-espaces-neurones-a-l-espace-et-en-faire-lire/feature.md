@@ -36,13 +36,13 @@ Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-mê
 - Une synchronisation périodique des pages : tout se fait à la demande.
 - Les pièces jointes des pages.
 - L'étape « lier un espace Neurones » du guide de premier usage : `ftr-004`, une fois cette feature livrée.
-- Le profil partagé et la connexion éteinte : la feature suit le profil local connexion allumée (`adr-087`).
+- Le profil partagé et la connexion éteinte : la feature suit le profil local connexion allumée (`adr-025`).
 
 **Contraintes**
 
-- Seul agf-method écrit le vault : lier, délier et importer sont des demandes au super agent, relues et validées par « OK » (`adr-066`, `adr-073`).
+- Seul agf-method écrit le vault : lier, délier et importer sont des demandes au super agent, relues et validées par « OK » (`adr-006`, `adr-007`).
 - Deux changements d'agf-method sont nécessaires et remontés à l'umbrella : déclarer une page racine liée dans la configuration du vault, et copier une page lue dans `inbox/neurones-cache/` ; la feature ne commence pas sa construction avant qu'ils existent `[hypothèse]`.
-- Le token Neurones est chiffré selon `adr-098` et ne passe au conteneur de session que par son entrée standard (`adr-066`, `adr-064`, `req-032`).
+- Le token Neurones est chiffré selon `adr-019` et ne passe au conteneur de session que par son entrée standard (`adr-006`, `adr-005`, `req-032`).
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 
 ## Évolutions d'interface
@@ -66,9 +66,9 @@ Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-mê
 
 ## Décisions
 
-- **d1** · 2026-10-22 · ftr-009 est retenue hors de la remise à la factory et reste draft tant qu'agf-method n'a pas les scripts dont elle dépend, que l'Architect liste dans adr-066 ; l'étape « lier un espace Neurones » du guide de ftr-004 attend la même condition.
-  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-10-22) : la liaison, la lecture et l'import des pages Neurones passent par des skills et des scripts d'agf-method (adr-066, prd#d5) ; agf-studio ne comble pas une lacune des scripts.
+- **d1** · 2026-10-22 · ftr-009 est retenue hors de la remise à la factory et reste draft tant qu'agf-method n'a pas les scripts dont elle dépend, que l'Architect liste dans adr-006 ; l'étape « lier un espace Neurones » du guide de ftr-004 attend la même condition.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-10-22) : la liaison, la lecture et l'import des pages Neurones passent par des skills et des scripts d'agf-method (adr-006, prd#d5) ; agf-studio ne comble pas une lacune des scripts.
   - Décidé par : product owner d'agf-studio
 - **d2** · 2026-10-23 · Les fichiers de contrat neurones-token.yaml et neurones-links.yaml deviennent des fichiers partiels : ils ne gardent que `paths` et `components`, sans `openapi` ni `info`, chaque valeur inchangée. Les deux lignes de « Évolutions de contrat » sont compatible et le back end sert un seul contrat, agf-studio-back:contracts/openapi.yaml : un fichier existant ne porte que les sections modifiées.
-  - Raison : Même cause que ftr-005#d27 et ftr-006#d14 : un fichier OpenAPI complet sous une ligne compatible est pris par le script ci/contract pour un nouveau contrat et remplace la base du back end, ce qui a bloqué sty-033, sty-058 et sty-059. Règle de agf-architecture, « Contract changes of a feature », point 2, et adr-058 (« une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées »). Comparaison des clés gardées avec les fichiers d'avant : égales. La feature est draft : les emplacements des deux contrats restent des [hypothèse] de l'architecture (adr-066 proposed), seul le format du fichier change.
+  - Raison : Même cause que ftr-005#d27 et ftr-006#d14 : un fichier OpenAPI complet sous une ligne compatible est pris par le script ci/contract pour un nouveau contrat et remplace la base du back end, ce qui a bloqué sty-033, sty-058 et sty-059. Règle de agf-architecture, « Contract changes of a feature », point 2, et adr-004 (« une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées »). Comparaison des clés gardées avec les fichiers d'avant : égales. La feature est draft : les emplacements des deux contrats restent des [hypothèse] de l'architecture (adr-006 proposed), seul le format du fichier change.
   - Décidé par : Architect

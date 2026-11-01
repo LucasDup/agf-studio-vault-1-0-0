@@ -11,7 +11,7 @@ features:
   - ftr-002
 replaces: null
 adrs:
-  - adr-097
+  - adr-018
 ---
 
 # req-055 · Conserver les journaux d'agf-method écrits dans une session d'agent

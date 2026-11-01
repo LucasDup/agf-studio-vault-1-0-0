@@ -15,7 +15,7 @@ Origine : cap-audit · dropped · - · - · r1
   - Raison : Capability retirée par la réorientation vers agf-studio (prd#d19) ; la question n'a plus d'objet
 
 Origine : cap-audit · dropped · - · - · r1
-- **q2** · 2026-10-20 · dropped · À propos de req-008 : l'échec de capture doit-il être une entrée signée du journal d'approbations ou un affichage tiré du journal du système, et quels rôles le voient ? Aujourd'hui l'échec n'est écrit que dans le journal du système et pas dans le journal d'approbations [document] (opp-002) ; l'audit trail est servi aux rôles Lecteur, Validateur et Auditeur (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactAuditTrailController.java) [observé]. adr-097 réserve le journal d'approbations aux décisions de gouvernance : un échec technique en est-il une ? « audit trail » manque au product glossary (le code et l'interface l'emploient).
+- **q2** · 2026-10-20 · dropped · À propos de req-008 : l'échec de capture doit-il être une entrée signée du journal d'approbations ou un affichage tiré du journal du système, et quels rôles le voient ? Aujourd'hui l'échec n'est écrit que dans le journal du système et pas dans le journal d'approbations [document] (opp-002) ; l'audit trail est servi aux rôles Lecteur, Validateur et Auditeur (bmad-ihm:backend/src/main/java/tech/bank/bmadihm/adapter/in/web/artifact/ArtifactAuditTrailController.java) [observé]. adr-018 réserve le journal d'approbations aux décisions de gouvernance : un échec technique en est-il une ? « audit trail » manque au product glossary (le code et l'interface l'emploient).
   - Posée par : exécution headless
   - Responsable : architecte
   - Bloquante : non

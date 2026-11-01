@@ -42,7 +42,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de la configuration du vault échoue ou dépasse le délai (`neurones-links-unavailable`, adr-093).
+          description: La lecture de la configuration du vault échoue ou dépasse le délai (`neurones-links-unavailable`, adr-015).
           headers:
             Retry-After:
               schema:
@@ -70,11 +70,11 @@ components:
         readable:
           type: string
           enum: [readable, no-token, token-rejected, forbidden, not-found, neurones-unavailable]
-          description: "Lisibilité pour le membre connecté, classée selon adr-066 : `no-token` sans token (req-061#ac5) ; `token-rejected` quand Neurones répond 401 ; `forbidden` quand il répond 403 (req-060#ac7) ; `not-found` quand il répond 404, page supprimée ou cachée à ce membre [hypothèse] ; `neurones-unavailable` sans réponse dans le délai, en erreur réseau ou sur toute autre réponse, jamais montré comme un refus de droit (req-060#ac6)."
+          description: "Lisibilité pour le membre connecté, classée selon adr-006 : `no-token` sans token (req-061#ac5) ; `token-rejected` quand Neurones répond 401 ; `forbidden` quand il répond 403 (req-060#ac7) ; `not-found` quand il répond 404, page supprimée ou cachée à ce membre [hypothèse] ; `neurones-unavailable` sans réponse dans le délai, en erreur réseau ou sur toute autre réponse, jamais montré comme un refus de droit (req-060#ac6)."
         importedAt:
           type: [string, "null"]
           format: date
-          description: Date du dernier import dans `inbox/neurones-cache/<pageId>/`, telle que la sortie du script d'import d'agf-method la donne ; provisoirement lue dans l'en-tête des fichiers importés de la branche principale, selon adr-093 (adr-066) ; nulle si la page n'a jamais été importée (req-063#ac1, ac3).
+          description: Date du dernier import dans `inbox/neurones-cache/<pageId>/`, telle que la sortie du script d'import d'agf-method la donne ; provisoirement lue dans l'en-tête des fichiers importés de la branche principale, selon adr-015 (adr-006) ; nulle si la page n'a jamais été importée (req-063#ac1, ac3).
     Problem:
       type: object
       required: [title, status, code]

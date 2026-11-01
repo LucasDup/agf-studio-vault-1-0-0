@@ -11,8 +11,8 @@ features:
   - ftr-007
 replaces: null
 adrs:
-  - adr-098
-  - adr-084
+  - adr-019
+  - adr-024
 ---
 
 # req-043 · Saisir les jetons GitLab de l'espace

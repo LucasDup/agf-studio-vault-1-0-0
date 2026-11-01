@@ -12,8 +12,8 @@ features:
   - ftr-007
 replaces: null
 adrs:
-  - adr-041
-  - adr-097
+  - adr-003
+  - adr-018
 ---
 
 # req-042 · Entrer dans les espaces de ses trigrammes selon son habilitation
@@ -81,5 +81,5 @@ Et aucun contenu du vault n'est affiché
 ## Hors périmètre
 
 - La connexion elle-même : par le SSO de l'entreprise sur le serveur (voir req-041), par un jeton GitHub collé sur le poste (voir req-058).
-- L'habilitation agf-studio d'un trigramme est, sur le serveur, l'appartenance au groupe de l'annuaire de ce trigramme (`prd#d28`, `adr-041`) et, sur le poste avec la connexion allumée, la présence du login dans la liste de la configuration du poste pour le seul trigramme démo (`prd#d41`, `adr-087`) ; les critères valent dans les deux tranches.
-- Sur le poste avec la connexion éteinte, il n'y a ni connexion ni habilitation : l'espace déclaré s'ouvre directement (voir req-028, `adr-087`).
+- L'habilitation agf-studio d'un trigramme est, sur le serveur, l'appartenance au groupe de l'annuaire de ce trigramme (`prd#d28`, `adr-003`) et, sur le poste avec la connexion allumée, la présence du login dans la liste de la configuration du poste pour le seul trigramme démo (`prd#d41`, `adr-025`) ; les critères valent dans les deux tranches.
+- Sur le poste avec la connexion éteinte, il n'y a ni connexion ni habilitation : l'espace déclaré s'ouvre directement (voir req-028, `adr-025`).

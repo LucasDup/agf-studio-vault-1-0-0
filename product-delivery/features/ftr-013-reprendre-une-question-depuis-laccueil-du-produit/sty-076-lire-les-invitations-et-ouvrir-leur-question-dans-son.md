@@ -18,9 +18,9 @@ Livrer au product owner le parcours vertical minimal de reprise : lecture struct
 
 ## Travaux requis
 
-Le builder introduit AgfMethodProcessLimiter selon adr-093 pour tous les appels CLI de la méthode de l’instance serveur, y compris les adapters existants. Il adopte la matrice 0.11.0 des types à questions avant toute lecture d’entrées. Les executors actuels ne prouvent pas ce plafond global.
+Le builder introduit AgfMethodProcessLimiter selon adr-015 pour tous les appels CLI de la méthode de l’instance serveur, y compris les adapters existants. Il adopte la matrice 0.11.0 des types à questions avant toute lecture d’entrées. Les executors actuels ne prouvent pas ce plafond global.
 
-Le builder remplace la validation générale des préfixes par les motifs connus d’adr-093 dans le validateur partagé et les paramètres de clé OpenAPI de getArtifact, getArtifactLinks, getArtifactGraph, getArtifactHistory et getArtifactDiff, ainsi que dans le nouveau getArtifactQuestion. Le backend 00ede80 accepte déjà les capabilities et écrans mais tolère encore des préfixes inconnus. Aucun alias historique supplémentaire n’est autorisé ; une forme valide mais absente reste introuvable. Cette obligation supplémentaire ne remet pas en cause la revue 16 de la correction positive cap/sc.
+Le builder remplace la validation générale des préfixes par les motifs connus d’adr-015 dans le validateur partagé et les paramètres de clé OpenAPI de getArtifact, getArtifactLinks, getArtifactGraph, getArtifactHistory et getArtifactDiff, ainsi que dans le nouveau getArtifactQuestion. Le backend 00ede80 accepte déjà les capabilities et écrans mais tolère encore des préfixes inconnus. Aucun alias historique supplémentaire n’est autorisé ; une forme valide mais absente reste introuvable. Cette obligation supplémentaire ne remet pas en cause la revue 16 de la correction positive cap/sc.
 
 ## Critères d'acceptation
 
@@ -68,7 +68,7 @@ Le builder remplace la validation générale des préfixes par les motifs connus
 
 ## Références
 
-- sc-002, design#cp15, sc-017, req-087 ; adr-058, adr-093, adr-093 et adr-076 acceptés.
+- sc-002, design#cp15, sc-017, req-087 ; adr-004, adr-015, adr-015 et adr-008 acceptés.
 - Interface vault-overview (`vault-overview.yaml`) — getVaultResumption ; interface artifact (même fichier) — getArtifactQuestion, GET /api/v1/vaults/{vault}/questions/{questionId}?artifactKey={key}.
 - `agf-studio-back:contracts/openapi.yaml` — contrat courant auquel intégrer les seuls ajouts.
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — comptes actuels sans questions.

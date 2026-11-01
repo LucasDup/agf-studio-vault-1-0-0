@@ -32,7 +32,7 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 
 - `sc-010`
 - `sc-004`
-- adr-099 — le message affiche la voix prise par le super agent
+- adr-020 — le message affiche la voix prise par le super agent
 - contrat conversations (`conversations.yaml`) — la conversation porte l'artefact de départ
 
 ## Questions ouvertes

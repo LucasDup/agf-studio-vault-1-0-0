@@ -43,8 +43,8 @@ Un membre de l'équipe colle son jeton GitHub sur l'écran de connexion du poste
 
 ## Références
 
-- adr-064 — la connexion par un jeton GitHub collé, gardé en mémoire de session
-- adr-087 — le réglage de la connexion et la configuration du poste (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-005 — la connexion par un jeton GitHub collé, gardé en mémoire de session
+- adr-025 — le réglage de la connexion et la configuration du poste (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat session (`session.yaml`) — création et lecture de la session, connexion désactivée
 - `sc-011`, `sc-011#st6`, `sc-011#st10`
 - `agf-studio-back:src/main/resources/application-local.yaml` — le profil local, à compléter du réglage de la connexion

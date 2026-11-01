@@ -1,5 +1,5 @@
 ---
-id: adr-097
+id: adr-018
 type: adr
 title: "L'état de la plateforme vit dans MongoDB en agrégats qui ont chacun un seul écrivain ; aucun artefact n'y est copié ; l'espace se désigne par son trigramme ; le pseudonyme est un HMAC stable de l'identifiant GitHub"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-097 · L'état de la plateforme vit dans MongoDB en agrégats qui ont chacun un seul écrivain ; aucun artefact n'y est copié ; l'espace se désigne par son trigramme ; le pseudonyme est un HMAC stable de l'identifiant GitHub
+# adr-018 · L'état de la plateforme vit dans MongoDB en agrégats qui ont chacun un seul écrivain ; aucun artefact n'y est copié ; l'espace se désigne par son trigramme ; le pseudonyme est un HMAC stable de l'identifiant GitHub
 
 ## Porte sur
 
@@ -25,17 +25,17 @@ Un état réparti entre fichiers, mémoire et base ; un artefact recopié en bas
 - la **conversation** : espace, utilisateur pseudonymisé, messages, branche, état ; seul le service de conversation l'écrit ;
 - le **membre** : voir plus bas ;
 - l'**événement d'usage** : seul UsageEventPort l'écrit, et il porte le pseudonyme et le rôle de l'utilisateur ;
-- les **verrous d'espace**, collection `space-locks` d'`adr-085`, écrite par le seul service de conversation.
+- les **verrous d'espace**, collection `space-locks` d'`adr-024`, écrite par le seul service de conversation.
 
-Aucun artefact du vault n'est copié en base : il se lit dans le vault par la méthode (`adr-093`) ; agf-studio ne copie pas non plus les journaux d'agf-method. L'agrégat espace s'écrit par un seul service du back end, distinct du service de conversation : création au démarrage, jetons, repositories liés et saut du guide passent tous par lui. Tant que dure la phase locale d'`adr-081`, les conversations restent en mémoire et il n'y a ni MongoDB ni document espace ; avec le profil local d'`adr-087`, MongoDB tourne en conteneur dont aucun port n'est publié.
+Aucun artefact du vault n'est copié en base : il se lit dans le vault par la méthode (`adr-015`) ; agf-studio ne copie pas non plus les journaux d'agf-method. L'agrégat espace s'écrit par un seul service du back end, distinct du service de conversation : création au démarrage, jetons, repositories liés et saut du guide passent tous par lui. Tant que dure la phase locale d'`adr-009`, les conversations restent en mémoire et il n'y a ni MongoDB ni document espace ; avec le profil local d'`adr-025`, MongoDB tourne en conteneur dont aucun port n'est publié.
 
 **Hébergement.** MongoDB Atlas sur AWS en profil partagé ; connexion en TLS avec vérification du certificat, par un compte applicatif sans droit d'administration.
 
 **Repositories liés.** La liste de l'agrégat espace fait foi pour les clones et les jetons ; la déclaration des repositories du vault (`config.toml`) n'est que le catalogue dans lequel tout membre de l'espace choisit, avec un seul droit par espace au MVP (`req-044`, `ftr-001#d4`, `prd#d29`).
 
-**Espace et pseudonyme.** L'API désigne l'espace par son trigramme, vérifié contre MongoDB (pendant la phase locale d'`adr-081`, contre la liaison `agf-studio.local-spaces` de la configuration), et non par la clé `{vault}` du catalogue. Le pseudonyme est un HMAC, à clé secrète, de l'identifiant GitHub, stable d'une session à l'autre.
+**Espace et pseudonyme.** L'API désigne l'espace par son trigramme, vérifié contre MongoDB (pendant la phase locale d'`adr-009`, contre la liaison `agf-studio.local-spaces` de la configuration), et non par la clé `{vault}` du catalogue. Le pseudonyme est un HMAC, à clé secrète, de l'identifiant GitHub, stable d'une session à l'autre.
 
-**Membre.** Son document est clé par l'identifiant GitHub du compte, stable quand le login change ; il porte le dernier login connu et le token Neurones du membre, chiffré (`adr-098`), et rien d'autre `[hypothèse]`. Seul le service du membre du back end l'écrit : le document naît au premier enregistrement d'un token (`req-061`), retirer le token efface le champ (`req-061#ac4`), et il est supprimé, token compris, quand la configuration relue (`adr-087`) ne liste plus son login dans aucun espace `[hypothèse]` (`ftr-009`, pas encore livrée). Connexion éteinte, aucun document du membre n'existe.
+**Membre.** Son document est clé par l'identifiant GitHub du compte, stable quand le login change ; il porte le dernier login connu et le token Neurones du membre, chiffré (`adr-019`), et rien d'autre `[hypothèse]`. Seul le service du membre du back end l'écrit : le document naît au premier enregistrement d'un token (`req-061`), retirer le token efface le champ (`req-061#ac4`), et il est supprimé, token compris, quand la configuration relue (`adr-025`) ne liste plus son login dans aucun espace `[hypothèse]` (`ftr-009`, pas encore livrée). Connexion éteinte, aucun document du membre n'existe.
 
 ## Pourquoi
 

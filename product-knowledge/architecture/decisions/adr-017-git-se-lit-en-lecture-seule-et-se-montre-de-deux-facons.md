@@ -1,5 +1,5 @@
 ---
-id: adr-096
+id: adr-017
 type: adr
 title: "Git se lit en lecture seule et se montre de deux façons : l'historique d'un artefact en diff mot à mot, la relecture d'une conversation par le patch git original et son manifeste, rendus par le cœur de diff2html"
 status: accepted
@@ -8,7 +8,7 @@ kind: decision
 supersedes: null
 ---
 
-# adr-096 · Git se lit en lecture seule et se montre de deux façons : l'historique d'un artefact en diff mot à mot, la relecture d'une conversation par le patch git original et son manifeste, rendus par le cœur de diff2html
+# adr-017 · Git se lit en lecture seule et se montre de deux façons : l'historique d'un artefact en diff mot à mot, la relecture d'une conversation par le patch git original et son manifeste, rendus par le cœur de diff2html
 
 ## Porte sur
 
@@ -22,7 +22,7 @@ Un historique tiré d'instantanés du produit ou de l'API d'un fournisseur, un a
 
 Le back end lit git avec JGit, sans jamais écrire. Un vault hors git n'a aucun historique ; l'artefact reste lisible.
 
-**Historique d'un artefact.** Le back end lit les commits qui touchent son fichier en suivant les renommages (le nom de fichier porte le slug), et son contenu à deux commits, puis envoie au front le diff mot à mot du texte markdown. Il montre l'auteur et la date tels que git les enregistre, sans pseudonyme ni rôle de remplacement : auteur et committer d'un commit de conversation sont l'utilisateur qui a demandé (adr-084 ; profil local dès que l'auxiliaire git y est livré).
+**Historique d'un artefact.** Le back end lit les commits qui touchent son fichier en suivant les renommages (le nom de fichier porte le slug), et son contenu à deux commits, puis envoie au front le diff mot à mot du texte markdown. Il montre l'auteur et la date tels que git les enregistre, sans pseudonyme ni rôle de remplacement : auteur et committer d'un commit de conversation sont l'utilisateur qui a demandé (adr-024 ; profil local dès que l'auxiliaire git y est livré).
 
 **Relecture d'une conversation.** Le patch git original et le manifeste du back end, avec son indicateur de complétude, font autorité ; aucun patch n'est reconstruit depuis les segments de l'historique.
 - Le rendu emploie le cœur de diff2html (`parse` et `html`), jamais `Diff2HtmlUI` ni une écriture directe dans le DOM ; il est en lignes (diff unifié) et le paquet ne dessine pas la liste des fichiers. Le HTML passe par la sanitisation d'Angular (`innerHTML`), jamais par `bypassSecurityTrustHtml`.

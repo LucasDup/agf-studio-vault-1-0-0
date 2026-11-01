@@ -11,7 +11,7 @@ opportunities:
 features: [ftr-003]
 replaces: req-024
 adrs:
-  - adr-096
+  - adr-017
 ---
 
 # req-064 · Lister les modifications d'un artefact avec leur date affichée en JJ/MM/AAAA et leur auteur
@@ -68,6 +68,6 @@ Alors la liste contient deux lignes, dont les dates affichées sont « 08/10/202
 ## Hors périmètre
 
 - Le diff de chaque modification (voir `req-025`).
-- L'auteur est montré tel que git l'enregistre (`cap-historique#d3`) ; l'historique se lit avec JGit sur le clone du vault (`cap-historique#d2`, `adr-096`).
+- L'auteur est montré tel que git l'enregistre (`cap-historique#d3`) ; l'historique se lit avec JGit sur le clone du vault (`cap-historique#d2`, `adr-017`).
 - La date affichée est la date calendaire que git enregistre, sans conversion de fuseau `[observé]` (`agf-studio-front:src/app/artifacts/artifact-history.component.ts`) ; seul son format d'affichage change : JJ/MM/AAAA (`experience#d7`).
 - Ce requirement remplace `req-024`, dont l'écran affiche aujourd'hui la date en AAAA-MM-JJ `[observé]` (`agf-studio-front:src/app/artifacts/artifact-history.component.ts`) : le format attendu change le verdict de ses critères ac1 et ac5.

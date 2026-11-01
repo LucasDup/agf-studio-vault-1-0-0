@@ -33,7 +33,7 @@ Story de livraison sans requirement propre : elle crée le fichier OpenAPI du ba
 
 ## Références
 
-- adr-058 — la première story copie le contrat de la feature dans le fichier OpenAPI du code
+- adr-004 — la première story copie le contrat de la feature dans le fichier OpenAPI du code
 - contrat vaults (`vaults.yaml`) — liste des vaults configurés
 
 ## Décisions

@@ -21,7 +21,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "404":
-          description: Connexion désactivée (`login-disabled`, adr-087).
+          description: Connexion désactivée (`login-disabled`, adr-025).
           content:
             application/problem+json:
               schema:
@@ -44,7 +44,7 @@ paths:
                   description: Les espaces autour sont retirés avant tout appel (req-061#ac3).
       responses:
         "200":
-          description: Le token est vérifié auprès de Neurones, puis enregistré pour ce seul membre, chiffré selon adr-098 ; l'ancien est effacé et les conteneurs de session du membre sont arrêtés (req-061#ac1, req-061#ac4, adr-066).
+          description: Le token est vérifié auprès de Neurones, puis enregistré pour ce seul membre, chiffré selon adr-019 ; l'ancien est effacé et les conteneurs de session du membre sont arrêtés (req-061#ac1, req-061#ac4, adr-006).
           content:
             application/json:
               schema:
@@ -66,19 +66,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "404":
-          description: Connexion désactivée (`login-disabled`, adr-087).
+          description: Connexion désactivée (`login-disabled`, adr-025).
           content:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
         "422":
-          description: Neurones refuse le token, en 401 ou 403 (`neurones-token-rejected`, req-061#ac2, adr-066) ; rien n'est enregistré.
+          description: Neurones refuse le token, en 401 ou 403 (`neurones-token-rejected`, req-061#ac2, adr-006) ; rien n'est enregistré.
           content:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: Neurones ne répond pas dans le délai de 10 secondes [hypothèse], en erreur réseau ou par une autre réponse que 200, 401 ou 403 (`neurones-unavailable`, req-061#ac7, adr-066) ; rien n'est enregistré.
+          description: Neurones ne répond pas dans le délai de 10 secondes [hypothèse], en erreur réseau ou par une autre réponse que 200, 401 ou 403 (`neurones-unavailable`, req-061#ac7, adr-006) ; rien n'est enregistré.
           headers:
             Retry-After:
               schema:
@@ -92,7 +92,7 @@ paths:
       summary: Retirer son token Neurones
       responses:
         "204":
-          description: Le token du membre est effacé, et ses conteneurs de session sont arrêtés (req-061#ac4, adr-066) ; sans token, la réponse est la même.
+          description: Le token du membre est effacé, et ses conteneurs de session sont arrêtés (req-061#ac4, adr-006) ; sans token, la réponse est la même.
         "401":
           description: Aucune session valide (`session-required`, `session-expired`).
           content:
@@ -100,7 +100,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "404":
-          description: Connexion désactivée (`login-disabled`, adr-087).
+          description: Connexion désactivée (`login-disabled`, adr-025).
           content:
             application/problem+json:
               schema:

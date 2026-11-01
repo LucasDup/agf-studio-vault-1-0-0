@@ -11,8 +11,8 @@ features:
   - ftr-007
 replaces: null
 adrs:
-  - adr-064
-  - adr-087
+  - adr-005
+  - adr-025
 ---
 
 # req-058 · Se connecter sur le poste en collant un jeton GitHub personnel
@@ -142,7 +142,7 @@ Mais la session reste ouverte
 
 ## Hors périmètre
 
-- L'appartenance à l'organisation de l'entreprise : un jeton du compte ne la lit pas ; sur le poste, la liste de logins de la configuration en tient lieu, raccourci supposé pour démarrer (`adr-064`, `prd#d41`) ; elle reste à la tranche partagée (`req-041`, `ftr-001`).
+- L'appartenance à l'organisation de l'entreprise : un jeton du compte ne la lit pas ; sur le poste, la liste de logins de la configuration en tient lieu, raccourci supposé pour démarrer (`adr-005`, `prd#d41`) ; elle reste à la tranche partagée (`req-041`, `ftr-001`).
 - Les espaces que l'utilisateur connecté peut ouvrir : `req-042`.
 - L'usage du jeton par les conversations : `req-059`, dans `ftr-008`.
-- La connexion par le SSO de l'entreprise : tranche partagée (`ftr-001`, `adr-041`, `spk-002`).
+- La connexion par le SSO de l'entreprise : tranche partagée (`ftr-001`, `adr-003`, `spk-002`).

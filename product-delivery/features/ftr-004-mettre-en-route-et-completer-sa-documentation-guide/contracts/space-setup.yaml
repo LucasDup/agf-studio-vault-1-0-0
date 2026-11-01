@@ -38,7 +38,7 @@ paths:
           description: Trigramme inconnu (`space-not-found`).
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
-          description: La lecture de l'agrégat espace ou d'un script du vault échoue ou dépasse le délai (`space-setup-unavailable`, délai de 10 secondes [hypothèse], adr-093). Aucune étape n'est alors montrée à faire à tort.
+          description: La lecture de l'agrégat espace ou d'un script du vault échoue ou dépasse le délai (`space-setup-unavailable`, délai de 10 secondes [hypothèse], adr-015). Aucune étape n'est alors montrée à faire à tort.
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -139,7 +139,7 @@ components:
     Problem:
       type: object
       required: [title, status, code]
-      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-058). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
+      description: Erreur `application/problem+json`, la même dans tous les contrats de contracts/ (adr-004). `code`, `reference` et `detail`, qui tient lieu du `message`, suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse].
       properties:
         type:
           type: string

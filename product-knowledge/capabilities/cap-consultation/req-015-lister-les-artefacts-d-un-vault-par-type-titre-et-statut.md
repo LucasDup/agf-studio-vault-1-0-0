@@ -66,7 +66,7 @@ Alors « Archive » précède « Export » dans la liste
 
 ## Décisions
 
-- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-289c4308) : Réussi : aucun blocker ni major ; 1 minor (la clé de vault venue de l'URL est écrite telle quelle dans les journaux). Le front et le back respectent adr-093 (lecture provisoire nommée), adr-094 et adr-093, les critères ont des tests, et les cinq captures sont conformes à sc-003, st5, cp3 et cp16.
+- **d1** · 2026-10-21 · Revue du code : passed au tour 2 (run code-reviewer-289c4308) : Réussi : aucun blocker ni major ; 1 minor (la clé de vault venue de l'URL est écrite telle quelle dans les journaux). Le front et le back respectent adr-015 (lecture provisoire nommée), adr-016 et adr-015, les critères ont des tests, et les cinq captures sont conformes à sc-003, st5, cp3 et cp16.
   - Raison : If `replaces` is set, the replaced requirement becomes `retired` in the same change. | If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed.
   - Décidé par : reviewer
 - **d2** · 2026-10-21 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.

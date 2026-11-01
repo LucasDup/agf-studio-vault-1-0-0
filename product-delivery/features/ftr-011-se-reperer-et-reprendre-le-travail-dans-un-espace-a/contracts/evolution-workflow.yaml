@@ -5,7 +5,7 @@
     "baseline": "agf-studio-back@ce6431fe7283306588747981c70787788cc683a5",
     "merge": "Opérations additives ; conserver les opérations historiques pour leurs profils. En local-ephemeral, POST merges est refusé explicitement. Aucun changement de Problem ni de local-spaces.",
     "rules": [
-      "adr-084 prioritaire sur commit par tour et publication locale-only ; adr-081 corrigée pour état CLI volatile.",
+      "adr-024 prioritaire sur commit par tour et publication locale-only ; adr-009 corrigée pour état CLI volatile.",
       "Toutes les opérations sont limitées à la conversation de l’espace lié ; jamais de chemin, commande shell ou remote arbitraire fourni par le client. Réponses sensibles no-store.",
       "GET et préparation synchrones bornés à 1 s ou 503, fin de workflow asynchrone 202+Location ; aucun faux succès après timeout.",
       "Les mutations partagent le même verrou avec sendMessage et setConversationContext ; rejeter pendant tour/finalisation/fusion. Le commit exact utilise l’arbre relu ; la branche ne peut avancer que depuis le parent attendu.",

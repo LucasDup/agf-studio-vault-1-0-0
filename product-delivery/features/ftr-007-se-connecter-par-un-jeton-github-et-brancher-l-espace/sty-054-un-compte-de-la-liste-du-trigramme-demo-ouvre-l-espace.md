@@ -38,8 +38,8 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
 
 ## Références
 
-- adr-064 — la liste de logins de la configuration tient lieu d'appartenance à l'organisation sur le poste
-- adr-087 — la configuration du poste fait foi pour les espaces, relue à chaque contrôle d'accès (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-005 — la liste de logins de la configuration tient lieu d'appartenance à l'organisation sur le poste
+- adr-025 — la configuration du poste fait foi pour les espaces, relue à chaque contrôle d'accès (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat spaces (`spaces.yaml`) — liste des espaces du compte connecté
 - contrat session (`session.yaml`) — codes 401 et 403 sous `/api/v1/vaults` et `/api/v1/spaces`
 - `sc-011`, `sc-011#st5`
@@ -47,6 +47,6 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
 
 ## Décisions
 
-- **d1** · 2026-10-22 · Verdict global : bon — req-042#ac1 à ac6 cités, liste relue à chaque contrôle d'accès (adr-087), refus de démarrer pour un autre trigramme que démo vérifiable, codes 401 et 403 du contrat session nommés.
+- **d1** · 2026-10-22 · Verdict global : bon — req-042#ac1 à ac6 cités, liste relue à chaque contrôle d'accès (adr-025), refus de démarrer pour un autre trigramme que démo vérifiable, codes 401 et 403 du contrat session nommés.
   - Raison : Revue de conception du reviewer de ftr-007.
   - Décidé par : reviewer

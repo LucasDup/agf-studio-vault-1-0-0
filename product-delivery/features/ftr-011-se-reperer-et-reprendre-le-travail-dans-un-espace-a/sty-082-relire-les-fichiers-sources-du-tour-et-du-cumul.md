@@ -49,14 +49,14 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
 ## Références
 
 - sc-014
-- adr-096
-- adr-085 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
+- adr-017
+- adr-024 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - ftr-011 — conversation-review.yaml
 
 ## Décisions
 
 - **d1** · 2026-10-29 · Verdict global : bon pour la revue de spécification de mission 30. Structure correcte, tranche cohérente, critères cités ou vérifications propres décidables, références résolues et hypothèses couvertes par les choix explicites. La checklist documentaire passe ; statut draft conservé tant que la feature n'est pas acceptée.
-  - Raison : [document] Sept critères et vérifications ; source de tour/cumul, binaires, renommages, accessibilité et contenu hostile selon adr-096. Dépend de sty-081 ; les essais du paquet ne prouvent pas le rendu Angular du produit. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
+  - Raison : [document] Sept critères et vérifications ; source de tour/cumul, binaires, renommages, accessibilité et contenu hostile selon adr-017. Dépend de sty-081 ; les essais du paquet ne prouvent pas le rendu Angular du produit. Aucune preuve d'exécution des critères ni autorisation de démarrage ne découle de ce verdict.
   - Décidé par : reviewer
 - **d2** · 2026-10-29 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer

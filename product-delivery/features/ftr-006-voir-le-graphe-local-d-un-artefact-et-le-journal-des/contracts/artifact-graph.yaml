@@ -9,14 +9,14 @@ paths:
           required: true
           schema:
             type: string
-          description: Nom du vault dans la configuration ; validé avant tout processus (adr-093).
+          description: Nom du vault dans la configuration ; validé avant tout processus (adr-015).
         - name: key
           in: path
           required: true
           schema:
             type: string
             pattern: "^([a-z]{2,3}-[0-9]{3,}|cap-[a-z][a-z0-9]*(-[a-z0-9]+)*|prd|architecture|design|experience|product-glossary)$"
-          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris, motifs de `ids.py patterns`), ou nom de type d'un document vivant ; validé avant tout processus (adr-093).
+          description: ID d'artefact (écrans `sc-nnn` et capabilities `cap-<nom>` compris, motifs de `ids.py patterns`), ou nom de type d'un document vivant ; validé avant tout processus (adr-015).
       responses:
         "200":
           description: |
@@ -48,7 +48,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture des liens échoue ou dépasse le délai (`artifact-graph-unavailable`, délai de 10 secondes [hypothèse], adr-093) ; le front dit que les liens sont indisponibles, jamais un graphe à un seul nœud, et garde le corps de la page (req-022#ac6).
+          description: La lecture des liens échoue ou dépasse le délai (`artifact-graph-unavailable`, délai de 10 secondes [hypothèse], adr-015) ; le front dit que les liens sont indisponibles, jamais un graphe à un seul nœud, et garde le corps de la page (req-022#ac6).
           headers:
             Retry-After:
               description: Secondes à attendre avant de réessayer (ck:2-architecture#2-3-conception-d-api-rest@a02aa42).
@@ -95,7 +95,7 @@ components:
           description: Nul quand l'artefact est absent du vault.
         family:
           type: [string, "null"]
-          description: Famille de la pastille (adr-094) ; nulle quand le statut est absent ou inconnu.
+          description: Famille de la pastille (adr-016) ; nulle quand le statut est absent ou inconnu.
         missing:
           type: boolean
           description: Vrai quand l'ID est absent du vault ; le front marque le nœud introuvable et ne quitte pas la page quand on le choisit (req-022#ac4, req-022#ac10).

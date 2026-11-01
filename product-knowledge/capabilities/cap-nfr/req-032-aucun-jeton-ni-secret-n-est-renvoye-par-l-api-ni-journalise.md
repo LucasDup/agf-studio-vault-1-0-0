@@ -9,7 +9,7 @@ provenance: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-098]
+adrs: [adr-019]
 ---
 
 # req-032 · Aucun jeton ni secret n'est renvoyé par l'API ni journalisé
@@ -32,6 +32,6 @@ Jetons marqueurs injectés en recette, puis recherche automatisée de leur valeu
 
 ## Décisions
 
-- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-098, adr-098 devient adr-098, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-019, adr-019 devient adr-019, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
   - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
   - Décidé par : Architect (mandat du product owner d'agf-studio)

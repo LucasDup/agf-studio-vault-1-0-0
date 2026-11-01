@@ -35,8 +35,8 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 
 ## Références
 
-- adr-058 — le contrat d'une feature s'écrit d'abord dans son dossier
-- adr-064 — la connexion par un jeton GitHub collé
+- adr-004 — le contrat d'une feature s'écrit d'abord dans son dossier
+- adr-005 — la connexion par un jeton GitHub collé
 - contrat session (`session.yaml`) — création, lecture et suppression de la session
 - `agf-studio-back:contracts/openapi.yaml` — le fichier à compléter
 

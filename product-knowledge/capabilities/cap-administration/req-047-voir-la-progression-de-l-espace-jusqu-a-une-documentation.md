@@ -12,9 +12,9 @@ features:
   - ftr-004
 replaces: null
 adrs:
-  - adr-093
-  - adr-103
-  - adr-087
+  - adr-015
+  - adr-023
+  - adr-025
 ---
 
 # req-047 · Voir la progression de l'espace jusqu'à une documentation complète
@@ -110,11 +110,11 @@ Alors la ligne opportunity dit « 1/3 »
 ## Hors périmètre
 
 - Ce qui rend un artefact fait suit son statut de fin de documentation : active pour PRD, KPI, glossaire, capability, journey, design, experience et architecture ; pour un requirement, active ou rangé dans une feature validated, ready ou in-progress ; pour une opportunity, listée dans `promoted_opportunities` de `uv run agf-method/scripts/links.py overview`, c'est-à-dire citée par un requirement qui n'est pas retired (`promoted` est calculé, jamais un statut écrit ; `ftr-004#d25`) ; une opportunity dropped n'est comptée ni dans les faits ni dans le total (ac5).
-- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-093`) ; le délai de 60 s suit `adr-103` (remote relu au moins toutes les 30 s, progression relue par le front toutes les 30 s).
+- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-015`) ; le délai de 60 s suit `adr-023` (remote relu au moins toutes les 30 s, progression relue par le front toutes les 30 s).
 - Le guide de premier usage (voir req-046).
 
 ## Décisions
 
-- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-093 devient adr-093 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
-  - Raison : adr-093 conserve les choix de déploiement et la borne des scripts d’adr-093 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
+- **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-015 devient adr-015 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
+  - Raison : adr-015 conserve les choix de déploiement et la borne des scripts d’adr-015 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
   - Décidé par : analyst

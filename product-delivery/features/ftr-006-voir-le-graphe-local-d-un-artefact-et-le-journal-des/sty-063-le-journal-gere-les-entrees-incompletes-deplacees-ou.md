@@ -36,8 +36,8 @@ La route du journal couvre les cas limites : vault sans entrée, entrée sans da
 ## Références
 
 - contrat `decision-log` (`decision-log.yaml`) — route de lecture du journal des décisions d'un vault
-- `adr-094` — lecture du journal
-- `adr-058` — schéma Problem
+- `adr-016` — lecture du journal
+- `adr-004` — schéma Problem
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` — les routes de lecture existantes
 
 ## Décisions

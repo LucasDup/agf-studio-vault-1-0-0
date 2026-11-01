@@ -30,8 +30,8 @@ Les responsables du produit lisent kpi-001 pour chaque semaine calendaire, calcu
 
 ## Références
 
-- adr-097 — le pseudonyme est un HMAC à clé secrète, stable d'une session à l'autre
-- adr-098 — le contenu des messages est chiffré
+- adr-018 — le pseudonyme est un HMAC à clé secrète, stable d'une session à l'autre
+- adr-019 — le contenu des messages est chiffré
 - cap-mesure-usage#d2 — la tranche locale ne compte que les conversations
 - kpi-001
 - ftr-002#d1 — les autres événements d'usage attendent la tranche partagée

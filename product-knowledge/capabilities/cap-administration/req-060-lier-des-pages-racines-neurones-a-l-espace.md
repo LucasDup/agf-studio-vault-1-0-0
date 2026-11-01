@@ -12,8 +12,8 @@ features:
   - ftr-009
 replaces: null
 adrs:
-  - adr-066
-  - adr-087
+  - adr-006
+  - adr-025
 ---
 
 # req-060 · Lier des pages racines Neurones à l'espace
