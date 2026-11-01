@@ -2,7 +2,7 @@
 id: sty-094
 type: story
 title: "Le clone de lecture avance depuis le remote sous son verrou propre"
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
@@ -72,3 +72,12 @@ Cet enabler partagé de livraison donne au runtime et à la progression un clone
 - ftr-027 — consommateur progression ; sty-093 apporte la mesure distante complète.
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/port/outbound/VaultCatalogPort.java` — catalogue de lecture actuel à préserver.
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/ConfiguredVaultCatalogAdapter.java` — adaptation actuelle des chemins déclarés.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Verdict global : excellent — les huit critères sont cohérents avec adr-023/025, vérifiables et couvrent les erreurs ; les six gates ready sont validées. Le bail partagé couvre toute lecture agrégée, le remote et la branche sont fixés par configuration et le token vient du seul port explicitement configuré par espace.
+  - Raison : Revue indépendante des artefacts et du code existant ; aucune erreur mécanique ni question ouverte. L'orchestrateur accepte les précisions avant construction ; aucun credential implicite ni activation du runtime complet.
+  - Décidé par : reviewer
+- **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
