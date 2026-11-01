@@ -1,0 +1,59 @@
+---
+id: sty-099
+type: story
+title: "Une conversation ouverte dans le navigateur travaille dans deux conteneurs réellement isolés"
+status: draft
+template_version: 4
+requirements: [req-031, req-032, req-033]
+depends_on: [sty-095, sty-096, sty-097, sty-098]
+role: builder
+repositories: [agf-studio-back, agf-studio-front]
+---
+
+# sty-099 · Une conversation ouverte dans le navigateur travaille dans deux conteneurs réellement isolés
+
+## Description
+
+L'utilisateur ouvre une conversation durable depuis le navigateur et voit un premier tour du harnais dans un vrai pod Docker à deux conteneurs.
+
+## Critères d'acceptation
+
+- `req-031` — preuve initiale des frontières de la tranche traversante ; la matrice complète reste à l'activation.
+- `req-032`, `req-033` — messages et secrets de ce premier parcours.
+
+1. **Parcours traversant réel** (`sty-099#c1`)
+   **Étant donné** deux espaces configurés et une identité de recette injectée par les ports acceptés
+   **Quand** le navigateur ouvre une conversation v2 dans le second espace et demande un tour contrôlé au harnais existant
+   **Alors** l'auxiliaire clone le bon remote, le CLI travaille dans le volume autorisé et le terminal durable apparaît via les vrais événements
+
+2. **Montages et réseau** (`sty-099#c2`)
+   **Étant donné** le pod créé
+   **Quand** les processus et configurations réels sont inspectés
+   **Alors** CLI et auxiliaire partagent seulement leur réseau de conversation ; CLI ne voit ni git privé, code modifiable, token GitLab, clé backend ni socket ; backend ne monte aucun volume de session
+
+3. **Identité persistée** (`sty-099#c3`)
+   **Étant donné** une création répétée avec le même requestId
+   **Quand** le navigateur relit l'opération puis la conversation
+   **Alors** un seul pod vivant et une branche calculée une seule fois existent, sans branche ou chemin choisi par le navigateur
+
+4. **Échec partiel** (`sty-099#c4`)
+   **Étant donné** un échec entre réseau, volumes et lancement d'un conteneur
+   **Quand** l'ouverture échoue
+   **Alors** aucune conversation prête n'est annoncée et seules les ressources possédées sont nettoyées avec état durable explicite
+
+5. **Lecture signée** (`sty-099#c5`)
+   **Étant donné** un artefact du HEAD de conversation
+   **Quand** le navigateur le lit
+   **Alors** le backend obtient l'objet via la réponse signée de l'auxiliaire et refuse chemin interdit, mauvais HEAD ou signature invalide
+
+## Limites
+
+- Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
+
+## Références
+
+- interface git-auxiliary (`git-auxiliary.yaml`) — open, read, status et fence
+- interface conversations (`conversations-v2.json`) — création, détail, messages et événements
+- adr-024, adr-025
+- sc-010, sc-016
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/DockerContainerEngine.java — moteur à adapter sans montage backend

@@ -65,6 +65,7 @@ La table `x-operation-contracts` est normative pour le routage des payloads et r
 | Publier | `merge` exige tête de branche poussée, contrôle non bloquant sur les mêmes arbres, version et exclusions, et accord integration quand nécessaire. Il vérifie l'ascendance avant avance rapide et pousse main avec garde explicite. Le remote lu égal au résultat, ou une tête dont le résultat est un ancêtre prouvé, atteste la publication. Le service avance ensuite son clone de lecture jusqu'à une tête contenant ce résultat, puis seulement persiste/annonce fusionnee. |
 | Récupérer | Les étapes sont `fence`, `status`, lecture des refs distantes, puis uniquement la phase manquante. Un résultat inconnu interdit les autres fusions de l'espace. Aucun retry de transport ne relance une mutation. Après arrêt de l'auxiliaire, ses volumes sont repris sans clone ; les pending-push partent d'abord, puis `save-wip`, puis destruction et futur resume. |
 | Rafraîchir | Ce n'est pas une commande de session. sty-094 réalise la relecture du clone backend par SpaceRepositoryGitPort, sous son verrou local propre, en périodique et après publication. Elle ne monte aucun volume de session. |
+| Clore | Après publication prouvée et clone de lecture avancé, ou abandon explicitement confirmé sur la révision courante, le backend persiste une intention puis commande `close`. L'auxiliaire supprime seulement les deux refs de cette conversation, sous gardes SHA et avec journal de chaque effet. `unknown` interdit destruction prétendument achevée ; une ref recréée ou avancée n'est jamais supprimée au retry. Une publication prouvée reste publiée avec nettoyage en attente. Inactivité et rétention de pod ne sont pas un abandon. |
 
 ### Identité des intentions et fenêtre de panne
 
@@ -78,13 +79,23 @@ La révision de conversation masque les détails internes et lie au minimum bran
 
 ### Absence de preuve et décisions métier
 
+Une revue durable conserve seulement son identifiant, kind, HEAD/main/arbre, empreintes, génération et les références privées des objets Git nécessaires ; ces objets sont retenus contre le ramasse-miettes jusqu'à expiration explicite de la revue. Le diff et le manifeste sont reconstruits de ces objets immuables et leurs empreintes revérifiées ; jamais depuis la copie de travail courante. Les snapshots de résolution retiennent aussi les trois arbres de conflit. Le journal ne recopie ni texte de diff ni contenu de message. Si un objet manque ou une empreinte diffère, la revue devient indisponible/périmée sans remplacement silencieux et aucune approbation n'est possible. Une revue ne survit à la destruction de son pod que si ses objets sont prouvés dans les refs distantes conservées ; sinon sa disparition est explicite et une nouvelle revue est exigée. L'idempotence de la mutation approuvée s'appuie sur l'intention durable et les SHA, jamais sur une reconstruction depuis une nouvelle revue.
+
+### API publique et migration du client
+
+L'interface publique versionnée est `contracts/conversations-v2.json` de ftr-015. La v1 reste inchangée pour le profil éphémère : création avec branche explicite, commit sans push et mémoire du processus. La v2 porte les conversations durables ; son client ne retombe jamais sur v1 après un refus ou une panne. La découverte authentifiée annonce le profil et la version, et le client utilise cette famille pour la liste, le détail, les messages/événements, le contexte, la relecture, l'approbation, la fin et la fermeture. Aucun ordre auxiliaire ni chemin de conteneur n'est exposé au navigateur.
+
+Cette frontière de version est nécessaire : un push automatique après commit et un abandon définitif ne sont pas compatibles avec les promesses actuelles de v1. Deux versions au plus restent actives, sans dépréciation de v1 dans cette feature (`ck:2-architecture#2-3-conception-d-api-rest/versioning@524fcbd`, relu). L'activation attend la migration complète du client et ses preuves ; aucun écran ne présente un résultat v1 comme une opération durable. Les autorisations et le jeton de lancement sont vérifiés avant toute lecture, reprise SSE, cache ou commande ; connexion allumée, l'absence du fournisseur de session/espace de ftr-007 ferme l'accès. Les tests locaux peuvent injecter une identité par le port accepté, jamais l'activer en production.
+
+La fermeture utilisateur est distincte de la suspension/reprise du pod. Abandonner détruit les branches selon adr-024 après vérification de l'intention ; la v2 ne promet pas de reprendre une conversation abandonnée. req-053 encore proposed est réconcilié avec ces décisions plus récentes dans req-053#d3 ; ftr-014 garde la preuve partagée de ces parcours. Les anciennes décisions et contrats v1 restent l'historique du comportement éphémère.
+
 Les refus techniques du protocole sty-090 gardent leur forme vide ; les handlers ajoutent `Failure` borné avec cause typée et résultat de mutation. Un stderr, une exception brute ou un contenu du vault n'est jamais une cause publique. `completed` signifie l'effet exact demandé, pas la fusion de la conversation : un commit approuvé est encore pending-push, un check prepared n'est pas un check réussi, et une publication prouvée attend encore le clone de lecture.
 
 Un certificat de contrôle porte les deux SHA, la version et l'empreinte des exclusions. Sa sortie est calculée sur les deux vaults entiers ; un timeout, une sortie tronquée, un arbre ou une version différents empêchent le certificat. Les erreurs se comparent par `(rule,file,message)` sans numéro de ligne. Les erreurs déjà présentes et les règles exclues restent visibles ; req-101 remplace le comportement plus strict de req-036 seulement quand sa livraison est prouvée et sa transition normale active le remplacement. Aucune ADR acceptée ni requirement actif n'est réécrit pour effacer cet écart.
 
-## Ordre de livraison proposé
+## Ordre de livraison
 
-Les titres ci-dessous sont un plan de découpage, pas des stories prétendument prêtes [hypothèse]. Les deux enablers réutilisables peuvent être préparés indépendamment avant le découpage de ftr-015.
+ftr-015 est validée et son découpage sty-095 à sty-106 est créé en draft ; son acceptation attend une nouvelle revue indépendante. Les fondations réutilisables sty-089/090/091 sont livrées. sty-094 conserve son propriétaire et son propre cycle de livraison.
 
 | Tranche | Prérequis | Résultat vérifiable |
 |---|---|---|
@@ -100,20 +111,22 @@ Les titres ci-dessous sont un plan de découpage, pas des stories prétendument 
 
 Le clone de lecture avancé après publication et relu au plus toutes les 30 secondes appartient à cette intégration runtime (adr-023) ; les lectures/progressions peuvent se construire en parallèle mais leur preuve de fraîcheur distante attend cet adapter. La création d'une image/CI et l'évolution d'interface seront isolées des stories de comportement au découpage, selon les règles de la méthode.
 
-### Proposition de découpage à valider
+### Découpage formel à relire
 
-Le découpage formel attend ftr-015 validated ; les lignes suivantes ne sont ni des tickets créés ni des gates passées. Interface et image comptent à part ; huit tranches de comportement gardent le périmètre complet [hypothèse].
+Les deux interfaces, l'image/CI et l'enabler de persistance sont des prérequis explicites. Les huit stories de comportement sty-099 à sty-106 gardent la cible entière. Aucun ticket draft ne constitue une preuve de runtime livré.
 
-1. Interface : appliquer git-auxiliary 1.1 avec validation fermée de chaque payload/résultat, réutilisant sty-090 ; aucun handler simulé exposé en production.
-2. Image/CI : auxiliaire exécutable et helper check avec versions attestées depuis le manifest, utilisateurs distincts, fixtures git distantes et tests de configuration dangereuse ; réutiliser le harnais CLI existant.
-3. État durable : agrégat conversation et space-locks Mongo, journal d'intentions, chiffrement des messages/secret pod, CAS et génération/numéro avant envoi. Dépend de sty-089/091 ; test de vraie recréation du service et concurrence.
-4. **Première tranche traversante** : créer une conversation dans deux vrais conteneurs Docker, cloner son remote par l'auxiliaire, obtenir une lecture signée et exécuter un tour du harnais dans le seul volume autorisé ; fermeture propre et allocation partielle nettoyée. Dépend des trois lignes précédentes, prouve le réseau, les montages, stdin et l'absence de socket/secrets GitLab côté CLI. Aucun login partagé nécessaire : fixture d'identité/token injectée par les ports acceptés.
-5. Approbation exacte : un vrai tour modifie un artefact, revue entière puis commit et push prouvés au remote ; crash après commit, secrets et mutation après revue couverts.
-6. Fusion sans conflit : commande publique OK, check isolé sur les deux arbres, push main en avance rapide, clone lu avancé par sty-094 avant annonce ; perte de réponse et main concurrent couverts.
-7. Conflit et confirmation : résolution par le harnais, revue utilisateur de chaque arbre, rebase interrompu conservé, nouvelle confirmation quand main change, verrou d'espace libéré pendant attente.
-8. Reprise : arrêt du backend/auxiliaire, clôture de génération, reprise des pending-push et états unknown, impossibilité affichée, aucun effet ancien après fence.
-9. Rétention : inactivité, wip parenté/protection, rotation des tokens, pod disparu et abandon ; aucune sauvegarde annoncée sans preuve distante.
-10. Activation : profil complet choisi explicitement après matrice réelle d'isolation/chiffrement/reprise, commande de lancement et contrôles du dossier/moteur, conservation du profil éphémère jusqu'alors. Dépend de toutes les précédentes, sans dépendre de l'accord d'hébergement partagé ftr-014.
+1. sty-095 — Interface interne : appliquer git-auxiliary 1.1 avec validation fermée de chaque payload/résultat et nouvel ordre close, réutilisant sty-090 ; aucun handler simulé exposé en production.
+2. sty-096 — Interface publique : famille v2 complète, découverte explicite du mode, autorisation et états durables ; v1 garde sa sémantique.
+3. sty-097 — Image/CI : auxiliaire et contrôle isolé attestés, identités distinctes, secrets absents de l'image, preuve Docker reproductible. Dépend de sty-095.
+4. sty-098 — État durable : agrégat conversation et space-locks Mongo, journal chiffré, CAS et réservation avant émission. Dépend de sty-089/091 ; vraie recréation du service et concurrence.
+5. sty-099 — **Première tranche traversante** : ouvrir depuis le navigateur une conversation dans deux vrais conteneurs Docker, cloner son remote par l'auxiliaire, lire par commande signée et exécuter un tour du harnais dans le volume autorisé, avec retour SSE durable. Dépend de sty-095 à sty-098 ; prouve réseau, montages, stdin, absence de socket/secrets GitLab côté CLI et nettoyage d'allocation partielle. Une fixture d'identité/token passe par les ports acceptés, sans prétendre valider le login partagé.
+6. sty-100 — Approbation exacte : revue immuable puis commit et push au remote ; crash après commit, secrets et mutation après revue couverts.
+7. sty-101 — Fusion : contrôle isolé des deux arbres, push main en avance rapide et clone lu avancé par sty-094 avant succès ; perte de réponse et main concurrent couverts.
+8. sty-102 — Conflit et confirmation : chaque résolution relue, rebase conservé, nouvelle confirmation quand main change, verrou libéré pendant attente.
+9. sty-103 — Reprise : arrêt réel backend/auxiliaire, clôture de génération, réconciliation pending-push et unknown, impossibilité explicite, aucun effet ancien après fence. Peut avancer en parallèle de sty-102 après sty-101.
+10. sty-104 — Rétention et fermeture : wip et rotation, suspension sans abandon implicite, close gardé contre recréation des refs, reprise du nettoyage partiel.
+11. sty-105 — Migration cliente complète : tous les parcours v2, brouillons par contexte, reprise SSE, revue et états de perte/nettoyage, sans appel v1 en profil complet.
+12. sty-106 — Activation : profil complet choisi après toutes les preuves réelles et migration cliente, contrôles du dossier/moteur et ancien profil préservé. L'hébergement partagé et ses accords restent ftr-014.
 
 ## Preuves avant activation
 

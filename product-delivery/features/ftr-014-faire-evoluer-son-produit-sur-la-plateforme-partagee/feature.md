@@ -18,7 +18,7 @@ La conservation des journaux de la méthode est exclue depuis le retrait de req-
 
 ## Résultat attendu
 
-Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé, reprennent celles qui sont abandonnées tant que leur rétention n'est pas échue, et l'équipe mesure `kpi-001` à partir de ces conversations.
+Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé, reprennent celles dont l'exécution est suspendue et distinguent un abandon définitif ou une perte de travail ; l'équipe mesure `kpi-001` à partir de ces conversations.
 
 | KPI | Valeur de départ | Cible | Date cible | Garde-fou |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé
 
 **Dans le périmètre**
 
-- La liste des conversations avec leur état et la reprise d'une conversation abandonnée dont la rétention n'est pas échue (`req-053`).
+- La liste des conversations avec leur état, la reprise après suspension et l'abandon explicite définitif (`req-053`). La rétention du pod ne clôt pas la conversation.
 - La mesure de `kpi-001` sur les conversations avec un pseudonyme stable, compté une seule fois entre espaces (`req-054`, `req-057`, `cap-mesure-usage#d2`).
 - Le parcours de plateforme de la fin de workflow : pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase et avance rapide seule, résolution de conflit par le super agent, contrôle de tout le vault (`adr-024`) `[hypothèse]`, à découper à l'acceptation.
 
@@ -45,12 +45,16 @@ Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé
 
 ## Évolutions d'interface
 
-Aucune évolution d'interface connue : les contrats de la conversation restent ceux de ftr-002 ; les évolutions de la tranche plateforme s'écrivent à l'acceptation.
+| Interface | Fichier | Nature | Story |
+|---|---|---|---|
+| `conversations` | `ftr-015:conversations-v2.json` | compatible | — |
+
+Réutiliser la famille durable de ftr-015 ; l'habilitation et le déploiement partagés sont à vérifier avant acceptation, sans reprendre les sémantiques v1 éphémères.
 
 ## Terminé quand
 
-1. Une conversation abandonnée se reprend depuis la liste des conversations tant que sa rétention n'est pas échue (`req-053#ac2`).
-2. La liste, l'abandon, la rétention et le refus de reprise après expiration satisfont req-053#ac1, req-053#ac3, req-053#ac4 et req-053#ac5.
+1. Une conversation suspendue se reprend depuis la liste avec son travail conservé (`req-053#ac2`).
+2. La liste, l'abandon définitif, la perte explicite et la suspension satisfont req-053#ac1, req-053#ac3, req-053#ac4 et req-053#ac5.
 3. `kpi-001` distingue l'activité avec un agent d'une simple ouverture de l'application (req-054#ac1, req-054#ac2, req-054#ac3).
 4. Un membre actif dans plusieurs espaces compte une seule fois dans la semaine, deux personnes distinctes restent distinctes (req-057#ac1, req-057#ac2).
 5. Le déploiement partagé démontre les garanties de reprise, d'isolation et de cohérence de ftr-015 sur ses pods ; une preuve locale seule ne valide pas la plateforme partagée.
@@ -64,6 +68,9 @@ Aucune évolution d'interface connue : les contrats de la conversation restent c
 - **d1** · 2026-11-01 · ftr-014 est créée à partir de la tranche plateforme de ftr-002 (décision ftr-002 du 2026-11-01) : elle reçoit sty-028, sty-029, sty-030 et kpi-001. Elle reste en brouillon : son périmètre se fixe quand l'auxiliaire git et le pod Docker d'adr-025 existeront et que l'entreprise aura répondu sur EKS, MongoDB et la sécurité (architecture#q27 à q31).
   - Raison : Consigner l'origine de la feature et ce qu'elle attend avant son acceptation.
   - Décidé par : PM
+- **d2** · 2026-11-01 · Le périmètre cible suit req-053#d3 et les décisions acceptées adr-024/025 : une suspension se reprend, l’abandon utilisateur confirmé clôt définitivement. La famille publique v2 de ftr-015 remplace comme référence cible les anciens contrats v1 ; ftr-014 reste draft, son acceptation exige les preuves partagées. sty-028 est revenue draft et son prérequis inter-feature obsolète sty-023 est retiré ; la livraison partagée reste dépendante de ftr-015.
+  - Raison : Correction autorisée par l’orchestrateur du conflit entre les choix du 2026-10-21 et les décisions acceptées du 2026-11-01 ; aucune suppression d’un comportement livré en v1 ni preuve partagée inventée.
+  - Décidé par : reviewer
 
 ## Questions ouvertes
 

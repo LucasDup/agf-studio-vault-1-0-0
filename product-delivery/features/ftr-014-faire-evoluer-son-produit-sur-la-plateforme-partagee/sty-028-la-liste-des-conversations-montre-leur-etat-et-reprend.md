@@ -1,20 +1,20 @@
 ---
 id: sty-028
 type: story
-title: "La liste des conversations montre leur état et reprend une conversation abandonnée dont la rétention n'est pas échue"
-status: ready
+title: "La liste distingue une conversation suspendue reprenable d'un abandon définitif"
+status: draft
 template_version: 4
 requirements: [req-053]
-depends_on: [sty-023]
+depends_on: []
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
 
-# sty-028 · La liste des conversations montre leur état et reprend une conversation abandonnée dont la rétention n'est pas échue
+# sty-028 · La liste distingue une conversation suspendue reprenable d'un abandon définitif
 
 ## Description
 
-L'utilisateur voit ses conversations de l'espace avec leur état, reprend une conversation abandonnée sans « OK » et apprend quand sa rétention est échue, vers les trois critères de `req-053`.
+L'utilisateur retrouve ses conversations autorisées, reprend une exécution suspendue et distingue l'abandon définitif de la perte de travail selon req-053.
 
 ## Critères d'acceptation
 
@@ -25,25 +25,24 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
 - `req-053#ac5`
 
 1. **La durée de rétention est une valeur de configuration** (`sty-028#c1`)
-   **Étant donné** une durée de rétention réglée dans la configuration du poste
-   **Quand** une conversation abandonnée dépasse cette durée
-   **Alors** elle est comptée comme échue
+   **Étant donné** une durée de rétention du pod réglée dans la configuration de la plateforme
+   **Quand** cette durée est atteinte pour une conversation non close
+   **Alors** l'exécution est suspendue selon la sauvegarde prouvée du runtime, sans abandon implicite
    **Et** changer la durée ne demande aucun changement de code
 
 2. **Une conversation reprise retrouve ses messages et ses changements dans une nouvelle session** (`sty-028#c2`)
-   **Étant donné** une conversation abandonnée, dont le conteneur de session a été détruit
+   **Étant donné** une conversation suspendue non close, dont le pod a été détruit après sauvegarde prouvée
    **Quand** l'utilisateur la reprend
-   **Alors** une nouvelle session s'ouvre sur le worktree de la conversation
+   **Alors** un nouveau pod reprend la branche distante et restaure son travail non approuvé selon le runtime durable
    **Et** les messages de la conversation sont affichés avec les changements proposés
 
 ## Références
 
-- adr-024 — une branche abandonnée vit jusqu'à la fin de sa rétention (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
-- adr-024 — le conteneur est détruit à la fin de la conversation (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
-- contrat conversations (`conversations.yaml`) — liste et état d'une conversation
+- adr-024 et adr-025 — la rétention borne le pod ; l'abandon explicite clôt la conversation et supprime ses branches
+- ftr-015 — runtime durable et famille publique v2, prérequis de la plateforme
+- contrat conversations (`conversations-v2.json`) — liste et état d'une conversation, réutilisé depuis ftr-015
 - `sc-016`
-- jrn-013#q1 — durée de rétention non fixée
-- ftr-002#q3 — fin d'une conversation et reprise du contexte
+- req-053#d3 — réconciliation de la cible avec les décisions plus récentes
 
 ## Questions ouvertes
 
@@ -78,4 +77,7 @@ L'utilisateur voit ses conversations de l'espace avec leur état, reprend une co
   - Décidé par : reviewer
 - **d10** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d11** · 2026-11-01 · La story revient draft et ses checks ciblent désormais la suspension reprenable et l’abandon définitif de req-053#d3. La reprise attend le runtime durable de ftr-015 ; le découpage de ftr-014 attribuera ses stories d’interface et prérequis locaux avant nouvelle acceptation. Les anciennes preuves et décisions sont conservées comme historique, non comme validation de cette correction.
+  - Raison : Revue indépendante du contrat runtime et correction de périmètre autorisée par l’orchestrateur ; accepted adr-024/025 postérieurs aux choix historiques.
   - Décidé par : reviewer

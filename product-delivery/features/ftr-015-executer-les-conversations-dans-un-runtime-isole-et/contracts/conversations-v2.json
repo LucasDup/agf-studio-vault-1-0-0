@@ -1,0 +1,2327 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Conversations durables — évolution publique v2",
+    "version": "2.0.0",
+    "description": "Ajout de la famille cible, distincte de v1 éphémère inchangée. Ce fichier est une évolution à appliquer dans agf-studio-back:contracts/openapi.yaml. Interface entière des conversations v2 ; aucun accès navigateur à l'auxiliaire. Toute route valide jeton de lancement local, session quand activée, espace et rôle avant mutation/lecture/cache/SSE. Viewer n'effectue aucune écriture/approbation. Fournisseur d'autorisation absent => accès fermé. Les cookies et contrôle Origin réutilisent strictement les gates existants ; aucune nouvelle confiance par adresse/IP. Réponses bornées, Cache-Control:no-store sur messages/opérations/secrets, corps de mutation fermé. Même requestId et corps normalisé => même intention durable ; autre corps409. Le profil complet n'est activé qu'avec le client v2 complet et la matrice runtime prouvée. APIv1 n'est ni dépréciée ni modifiée."
+  },
+  "paths": {
+    "/api/v2/conversation-capabilities": {
+      "get": {
+        "operationId": "getConversationCapabilitiesV2",
+        "description": "Découverte protégée par le jeton de lancement dans tous les profils. Le client choisit une version une fois par activation ; erreur/refus ne déclenche jamais de repli de v2 vers v1.",
+        "responses": {
+          "200": {
+            "description": "Donnée prouvée et autorisée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Capabilities"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/spaces/{trigramme}/conversations": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "trigramme",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listDurableConversations",
+        "description": "Liste des conversations autorisées de l'espace, avec pagination bornée comme la liste v1 ; sans création/activation implicite.",
+        "responses": {
+          "200": {
+            "description": "Donnée prouvée et autorisée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Conversation"
+                      },
+                      "maxItems": 100
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Page"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createDurableConversation",
+        "description": "Identité et branche calculées une fois par le backend ; branche, chemin, remote, identité, génération et exclusions fournis par le navigateur sont rejetés. Contexte artefact/type validé avant allocation. Même requestId et même corps retrouvent l'intention, autre corps409.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateConversation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getDurableConversation",
+        "description": "Relit l'état durable même pod suspendu/absent ; perte et récupération restent explicites. Aucun ancien runtimeId de la marche éphémère n'est une identité durable.",
+        "responses": {
+          "200": {
+            "description": "Donnée prouvée et autorisée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Snapshot"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "messagesCursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          }
+        ]
+      }
+    },
+    "/api/v2/conversations/{id}/context": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "setDurableConversationContext",
+        "description": "Contexte explicite, CAS, aucune mutation pendant tour/finalisation ; préserver retours et brouillons de req-080. Aucun nouveau tour.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContextChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contexte durable remplacé une seule fois.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Context"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/messages": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "sendDurableMessage",
+        "description": "Réserver tour et messageId durablement, vérifier contexte/version et droits, masquer/chiffrer avant stockage/émission. Un seul tour ; réponse perdue retrouve même tour via requestId. Aucun faux commit.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendMessage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/interruptions": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "interruptDurableTurn",
+        "description": "Arrêter les écritures du tour, conserver messages partiels et fichiers, persister terminal interrupted avant libération du verrou. Ne ferme pas la conversation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExpectedRevision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/resumptions": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "resumeDurableConversation",
+        "description": "Seulement conversation non close et runtime suspendu/indisponible récupérable ; obtenir identité/jetons actuels, fence et reprise selon ADR025. Abandonnée/fusionnée refuse409, perte non récupérable410 ; aucun clone vide de remplacement.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExpectedRevision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "410": {
+            "description": "Travail définitivement perdu ; aucun nouveau clone vide présenté comme reprise.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/reviews": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "prepareDurableReview",
+        "description": "Revue complète exacte après arrêt des écritures ; kind autorisé seulement par la phase serveur. Une revue trop grande/secrète refuse sans contenu partiel approuvable.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/reviews/{reviewId}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "in": "path",
+          "name": "reviewId",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getDurableReview",
+        "description": "Diff/manifeste reconstruits des objets immuables retenus et empreintes vérifiées. Objet manquant/périmé =>409 review-outdated ou503 sans remplacer par la copie actuelle.",
+        "responses": {
+          "200": {
+            "description": "Donnée prouvée et autorisée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Review"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/approvals": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "approveDurableReview",
+        "description": "Seulement revue changes autorisée sous verrou ; même requête même commit exact, puis push immédiat. pending-push/unknown/perdue restent visibles ; un commit créé n'est pas annoncé comme sauvegardé à distance.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/completions": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "completeDurableConversation",
+        "description": "OK distinct, HEAD/main/révision exacts, copie propre sans pending-push. Rebase, confirmation si nécessaire, contrôle isolé puis avance rapide gardée. unknown bloque les autres fusions ; résultat completed seulement après remote et clone de lecture prouvés.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/confirmations": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "confirmDurableIntegration",
+        "description": "Relie l'accord explicite à l'opération, kind, revue entière et révision ; aucune identité ni arbre fourni par le client. Nouvelle tête main invalide l'accord. Résolution chaque arrêt ; intégration aucun commit supplémentaire.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/closures": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "closeDurableConversation",
+        "description": "Abandon explicite irréversible de la conversation à la révision relue, avertissement UI sur travail non fusionné ; aucun timer n'émet cet ordre. Réconcilier effets incertains avant cleanup. Clôture finale après suppression gardée prouvée ; pas de reprise d'abandon.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClosureRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise en moins d'une seconde ; aucun succès métier implicite.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "/api/v2/operations/{operationId}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/operations/{operationId}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "operationId",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getDurableOperation",
+        "description": "Autoriser par conversation/espace, relire Mongo ; UUID inconnu404, store indisponible503. En état completed,303 Location vers la ressource résultat, corps Operation conservé ; le client lit sans redirection automatique et suit ensuite le lien.",
+        "responses": {
+          "200": {
+            "description": "Donnée prouvée et autorisée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "303": {
+            "description": "Résultat terminal prouvé ; suivre Location après lecture du corps, jamais pour unknown/blocked/lost.",
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/artifacts/{key}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "in": "path",
+          "name": "key",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getDurableConversationArtifact",
+        "description": "Résoudre la clé méthode au HEAD exact puis ordre read signé ; ne lit aucun fichier session depuis le backend. Binaire, chemin non sûr, objet absent ou hors borne refusés.",
+        "responses": {
+          "200": {
+            "description": "Donnée prouvée et autorisée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ArtifactRead"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "head",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v2/conversations/{id}/events": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "streamDurableConversation",
+        "description": "Protocole SSE durable de adr021 : Last-Event-ID opaque, snapshot/cursor atomique, replay sans doublon, resynchronisation explicite si curseur périmé. Vérification des droits avant replay et fermeture sur révocation. Tous messages masqués ; événements techniques ne contiennent aucun secret. Le client retrouve les opérations inconnues par lecture durable après reconnexion.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Last-Event-ID",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Événements persistés ordonnés ; id,type,data JSON Event.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "Context": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact",
+          "knowledgeType",
+          "version"
+        ],
+        "properties": {
+          "artifact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "nullable": true
+          },
+          "knowledgeType": {
+            "type": "string",
+            "enum": [
+              "prd",
+              "product-glossary",
+              "architecture",
+              "design",
+              "experience",
+              "opportunities",
+              "capabilities",
+              "requirements",
+              "features",
+              "kpis"
+            ],
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "description": "artifact et knowledgeType mutuellement exclusifs ; tous deux null désignent tout l'espace. Le changement conserve les brouillons par conversation/contexte et les restaure au retour, y compris le type."
+      },
+      "ContextChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact",
+          "knowledgeType",
+          "expectedContextVersion"
+        ],
+        "properties": {
+          "artifact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "nullable": true
+          },
+          "knowledgeType": {
+            "type": "string",
+            "enum": [
+              "prd",
+              "product-glossary",
+              "architecture",
+              "design",
+              "experience",
+              "opportunities",
+              "capabilities",
+              "requirements",
+              "features",
+              "kpis"
+            ],
+            "nullable": true
+          },
+          "expectedContextVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "description": "CAS identique au contexte livré ; champ absent normalisé null. Conflit 409 context-outdated sans changer contexte ni brouillon. Aucun message envoyé automatiquement."
+      },
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mode",
+          "conversationApiVersion",
+          "activation",
+          "reason"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "reading",
+              "local-ephemeral",
+              "local-full"
+            ]
+          },
+          "conversationApiVersion": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "activation": {
+            "type": "string",
+            "enum": [
+              "unavailable",
+              "ready"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "runtime-disabled",
+              "activation-incomplete",
+              "dependency-unavailable"
+            ],
+            "nullable": true
+          }
+        },
+        "description": "Matrice exacte : reading=0/unavailable, local-ephemeral=1/ready, local-full=2/ready seulement après matrice d'activation ; local-full incomplet=2/unavailable. Aucune promotion automatique du profil."
+      },
+      "CreateConversation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "artifact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "nullable": true
+          },
+          "knowledgeType": {
+            "type": "string",
+            "enum": [
+              "prd",
+              "product-glossary",
+              "architecture",
+              "design",
+              "experience",
+              "opportunities",
+              "capabilities",
+              "requirements",
+              "features",
+              "kpis"
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "Conversation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "trigramme",
+          "subject",
+          "context",
+          "state",
+          "runtime",
+          "revision",
+          "branch",
+          "head",
+          "mainHead",
+          "cleanup",
+          "createdAt",
+          "lastActivityAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "trigramme": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,32}$"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "en-cours",
+              "en-attente-ok",
+              "fusionnee",
+              "abandonnee",
+              "perdue"
+            ]
+          },
+          "runtime": {
+            "type": "string",
+            "enum": [
+              "opening",
+              "running",
+              "suspended",
+              "recovering",
+              "closed",
+              "unavailable"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "head": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true
+          },
+          "mainHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true
+          },
+          "cleanup": {
+            "type": "string",
+            "enum": [
+              "not-requested",
+              "pending",
+              "unknown",
+              "failed",
+              "completed"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastActivityAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "messageId",
+          "turnId",
+          "role",
+          "text",
+          "at",
+          "context",
+          "terminal"
+        ],
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "turnId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "agent"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "terminal": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "interrupted",
+              "failed",
+              "finalization-failed"
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "conversation",
+          "messages",
+          "cursor",
+          "approvals",
+          "activeOperation",
+          "messagePage"
+        ],
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/Conversation"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "maxItems": 100
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "approvals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Approval"
+            }
+          },
+          "activeOperation": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "messagePage": {
+            "$ref": "#/components/schemas/Page"
+          }
+        },
+        "description": "Snapshot atomique messages/contexte/cursor, messages masqués puis chiffrés en base. Aucune copie d'artefact en base. Pagination/cursor des messages conserve le protocole SSE existant et sa resynchronisation ; dépassement de borne exige pages explicites, jamais perte silencieuse."
+      },
+      "SendMessage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "text",
+          "contextVersion"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "contextVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "ExpectedRevision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "revision"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "ReviewRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "revision",
+          "expectedHead",
+          "kind"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "changes",
+              "resolution",
+              "integration"
+            ]
+          }
+        }
+      },
+      "Review": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "conversationId",
+          "kind",
+          "revision",
+          "head",
+          "mainHead",
+          "tree",
+          "diff",
+          "files",
+          "approvalAllowed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "changes",
+              "resolution",
+              "integration"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "head": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "mainHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "tree": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "diff": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "change"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "change": {
+                  "type": "string",
+                  "enum": [
+                    "added",
+                    "modified",
+                    "deleted",
+                    "renamed"
+                  ]
+                },
+                "oldPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              }
+            }
+          },
+          "approvalAllowed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApprovalRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "reviewId",
+          "revision"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "Approval": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reviewId",
+          "commit",
+          "parent",
+          "tree",
+          "state",
+          "publication",
+          "lastProvenSha"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "tree": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "pending-push",
+              "pushed",
+              "perdue"
+            ]
+          },
+          "publication": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "unknown",
+              "proven",
+              "failed"
+            ]
+          },
+          "lastProvenSha": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true
+          }
+        }
+      },
+      "CompletionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "revision",
+          "expectedHead",
+          "expectedMain"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "expectedMain": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          }
+        }
+      },
+      "ConfirmationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "operationId",
+          "reviewId",
+          "revision",
+          "kind"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "resolution",
+              "integration"
+            ]
+          }
+        }
+      },
+      "ClosureRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "revision",
+          "reason"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "abandoned"
+            ]
+          }
+        }
+      },
+      "Operation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "conversationId",
+          "requestId",
+          "kind",
+          "state",
+          "phase",
+          "reviewId",
+          "resultHead",
+          "cause",
+          "cleanup",
+          "resultLocation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resume",
+              "turn",
+              "interrupt",
+              "review",
+              "approval",
+              "completion",
+              "confirmation",
+              "closure"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "waiting-user",
+              "completed",
+              "blocked",
+              "unknown",
+              "lost"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "approval": {
+            "$ref": "#/components/schemas/Approval"
+          },
+          "resultHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true
+          },
+          "cause": {
+            "type": "string",
+            "enum": [
+              "runtime-unavailable",
+              "store-unavailable",
+              "secret-unavailable",
+              "review-outdated",
+              "remote-advanced",
+              "push-rejected",
+              "consistency-failed",
+              "cleanup-failed",
+              "work-lost",
+              "request-conflict"
+            ],
+            "nullable": true
+          },
+          "cleanup": {
+            "type": "string",
+            "enum": [
+              "not-requested",
+              "pending",
+              "unknown",
+              "failed",
+              "completed"
+            ]
+          },
+          "resultLocation": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1024,
+            "description": "Lien relatif vers résultat dans cette famille v2, calculé par serveur ; jamais URL fournie par utilisateur."
+          }
+        },
+        "description": "État et phase persistés avant réponse. unknown exige réconciliation, pas nouvelle mutation. completed d'une approval n'exige pas pushed : consulter Approval.state/publication. Une completion est completed seulement après preuve distante et clone de lecture avancé ; cleanup peut rester pending sans retirer cette publication. Les opérations sont relues après redémarrage."
+      },
+      "Event": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "start",
+              "text",
+              "voice",
+              "tool",
+              "changes",
+              "end",
+              "error",
+              "state",
+              "operation"
+            ]
+          },
+          "turnId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "messageId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "terminal": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "interrupted",
+              "failed",
+              "finalization-failed"
+            ]
+          },
+          "operation": {
+            "$ref": "#/components/schemas/Operation"
+          },
+          "conversation": {
+            "$ref": "#/components/schemas/Conversation"
+          }
+        }
+      },
+      "ArtifactRead": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "head",
+          "content",
+          "encoding"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "head": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "content": {
+            "type": "string"
+          },
+          "encoding": {
+            "type": "string",
+            "enum": [
+              "utf-8"
+            ]
+          }
+        }
+      },
+      "Page": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nextCursor"
+        ],
+        "properties": {
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512
+          }
+        },
+        "description": "Curseur opaque lié à l'espace/utilisateur et au snapshot ; null signifie fin. Changement de droits invalide le curseur avant toute lecture."
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Refus typé sans secret, trace, chemin système ni contenu du vault.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Jeton de lancement ou session requis, vérifiés avant lecture/cache/reprise SSE.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Rôle ou espace interdit ; aucune opération ni information d'une autre conversation.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Refus typé sans secret, trace, chemin système ni contenu du vault.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Refus typé sans secret, trace, chemin système ni contenu du vault.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "Refus typé sans secret, trace, chemin système ni contenu du vault.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Dépendance indisponible ou borne dépassée ; jamais succès vide ni repli éphémère.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-client-migration": {
+    "discovery": "getConversationCapabilitiesV2",
+    "flows": [
+      "liste et reprise",
+      "contexte et brouillons par artefact/type/espace",
+      "messages, interruption et SSE",
+      "relecture artefact et diff complet",
+      "approbation et état de push",
+      "OK, conflits et confirmation",
+      "fermeture explicite et nettoyage",
+      "perte, récupération, reconnexion"
+    ],
+    "constraints": "Aucune commande v1 pour une conversation v2 ; aucun fallback sur refus/panne. Conversations éphémères existantes gardent leur UI et mémoire actuelles. Tester chaque flux en mode complet et la non-régression du mode éphémère."
+  }
+}

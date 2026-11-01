@@ -96,7 +96,7 @@ components:
         sequence: {$ref: '#/components/schemas/Counter'}
         operation:
           type: string
-          enum: [open, resume, status, read, review, approve, push, rebase, resolve, check, merge, abort, save-wip, fence]
+          enum: [open, resume, status, read, review, approve, push, rebase, resolve, check, merge, abort, save-wip, close, fence]
         requestId: {type: string, format: uuid}
         payload:
           type: object
@@ -513,6 +513,42 @@ components:
         mutation: {type: string, enum: [none, local, remote-unknown]}
         retry: {type: string, enum: [never, after-state-read, after-new-review, after-new-main, after-recovery]}
       description: Aucun stderr ni exception brute. Un état incertain doit être réconcilié, pas répété automatiquement.
+    ClosePayload:
+      type: object
+      additionalProperties: false
+      required: [reason, expectedConversationRemote, expectedWipRemote, publishedHead]
+      properties:
+        reason: {type: string, enum: [merged, abandoned]}
+        expectedConversationRemote: {type: string, nullable: true, pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'}
+        expectedWipRemote: {type: string, nullable: true, pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'}
+        publishedHead: {type: string, nullable: true, pattern: '^(?:[a-f0-9]{40}|[a-f0-9]{64})$'}
+      description: |
+        Ordre nouveau de 1.1 : la story d'interface doit étendre la liste du
+        protocole livré par sty-090 ; aucune prise en charge existante supposée.
+        Noms des deux branches issus uniquement de la configuration persistée.
+        merged exige publishedHead non nul, présent dans main par égalité ou
+        ascendance prouvée, et le backend ne l'envoie qu'après avance du clone
+        de lecture. abandoned exige publishedHead nul et une intention durable
+        d'abandon explicite du propriétaire, liée à la révision relue ; ni
+        inactivité ni rétention n'émettent ce motif. Une fusion unknown ou une
+        approbation pending-push non réconciliée interdit toute suppression.
+        Chaque suppression a une garde SHA explicite ; null signifie déjà
+        absente. Une ref différente est laissée intacte. Le journal synchronise
+        l'intention puis chaque résultat, afin de reprendre une suppression
+        partielle sans toucher une ref recréée. Aucune suppression de main.
+    CloseResult:
+      type: object
+      additionalProperties: false
+      required: [reason, conversationBranch, wipBranch]
+      properties:
+        reason: {type: string, enum: [merged, abandoned]}
+        conversationBranch: {type: string, enum: [absent]}
+        wipBranch: {type: string, enum: [absent]}
+      description: |
+        completed exige la lecture distante prouvant les deux absences après
+        suppression ou reprise. Lecture impossible donne unknown ; rejet ou
+        ref inattendue conserve le nettoyage en attente. La publication déjà
+        prouvée reste publiée, sans prétendre le nettoyage achevé.
 x-operation-contracts:
   description: |
     Table normative : validation fermée et conditionnelle selon operation,
@@ -542,6 +578,7 @@ x-operation-contracts:
   merge: {request: '#/components/schemas/MergePayload', result: '#/components/schemas/MergeResult'}
   abort: {request: '#/components/schemas/AbortPayload', result: '#/components/schemas/WorkspaceResult'}
   save-wip: {request: '#/components/schemas/SaveWipPayload', result: '#/components/schemas/SaveWipResult'}
+  close: {request: '#/components/schemas/ClosePayload', result: '#/components/schemas/CloseResult'}
   fence: {request: '#/components/schemas/Empty', result: '#/components/schemas/Empty'}
 x-fencing:
   description: |
