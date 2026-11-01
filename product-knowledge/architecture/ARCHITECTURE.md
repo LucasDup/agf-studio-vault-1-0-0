@@ -223,7 +223,7 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 
 ## Reporté
 
-- Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`) ; à décider après le MVP.
+- Plus de deux rôles dans un espace : deux rôles, utilisateur et viewer, seul l'utilisateur lie (`prd#d51`) ; le périmètre du viewer reste à décider (`prd#q25`).
 - La délégation GitLab par utilisateur : à décider quand l'outil s'ouvre au-delà du premier cercle (`prd#d30`).
 - La réutilisation du runtime d'agf-orchestrator : à la revue d'`adr-014`, quand l'orchestrateur aura séparé son runtime de ses workflows.
 - HashiCorp Vault pour les clés : à décider si la sécurité le demande (`adr-019`).

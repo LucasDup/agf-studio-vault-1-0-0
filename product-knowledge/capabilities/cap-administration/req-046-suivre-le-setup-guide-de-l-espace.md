@@ -25,10 +25,10 @@ Là où le remote du vault se lit avec le jeton du vault, le système doit montr
 
 ## Critères d'acceptation
 
-### ac1 · Tout membre voit et fait chaque étape
+### ac1 · L'utilisateur de l'espace voit et fait chaque étape
 
 ```gherkin
-Étant donné l'espace « ABC » dont les connexions ne sont pas faites, et un membre qui n'est pas tech lead
+Étant donné l'espace « ABC » dont les connexions ne sont pas faites, et un utilisateur de l'espace
 Quand il ouvre son guide
 Alors les quatre étapes sont montrées, connexions, repositories liés, inbox et démarrage, la première non faite ouverte
 Et il peut faire l'étape des connexions comme n'importe quelle autre
@@ -124,7 +124,7 @@ Et quand un membre clone de nouveau « api », l'étape est montrée faite
 Et dont les credentials git du poste ouvrent le remote du vault
 Quand l'utilisateur ouvre son guide
 Alors l'étape des connexions est montrée à faire, et dit qu'il faut le jeton du vault
-Et les credentials git du poste ne comptent pas : seul le jeton du vault, donné par la configuration du poste ou saisi par le tech lead, ouvre le remote
+Et les credentials git du poste ne comptent pas : seul le jeton du vault, donné par la configuration du poste ou saisi par l'utilisateur de l'espace, ouvre le remote
 ```
 
 ## Hors périmètre

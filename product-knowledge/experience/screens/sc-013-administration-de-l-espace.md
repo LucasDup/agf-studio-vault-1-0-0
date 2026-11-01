@@ -12,7 +12,7 @@ prototype: null
 
 ## Rôle
 
-Saisir, remplacer et suivre l'expiration des deux jetons GitLab de l'espace, et choisir les repositories de code à lier (`req-043`, `req-044`, `req-045`) ; tout membre de l'espace le fait (`ftr-004#d17`), et les jetons GitLab sont de la tranche locale, connexion allumée (`prd#d41`, `adr-025`).
+Saisir, remplacer et suivre l'expiration des deux jetons GitLab de l'espace, et choisir les repositories de code à lier (`req-043`, `req-044`, `req-045`) ; l'utilisateur de l'espace le fait (`ftr-004#d32`), et les jetons GitLab sont de la tranche locale, connexion allumée (`prd#d41`, `adr-025`).
 Une fois `ftr-009` livrée : lier ou délier des pages racines Neurones et voir leur lisibilité pour soi, saisir, remplacer ou retirer son propre token Neurones, importer une page liée dans l'inbox ; lier, délier et importer passent par une conversation et « OK » (`req-060`, `req-061`, `req-063`, `adr-006`)
 
 ## Accès depuis

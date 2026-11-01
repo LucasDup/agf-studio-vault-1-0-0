@@ -161,6 +161,13 @@ Origine : prd · replaced · 2026-10-31 · product owner d'agf-studio · r1
   - Décidé par : product owner d'agf-studio
   - Remplacée par : prd#d46
 
+Origine : prd · replaced · 2026-11-01 · product owner d'agf-studio · r1
+- **d29** · 2026-10-20 · Pour le MVP, l'administration de l'espace d'un trigramme (saisie et remplacement des jetons GitLab) n'a pas de droit distinct : toute personne qui a l'habilitation « agf-studio » du trigramme peut le faire ; un droit d'administration propre viendra après le MVP.
+  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q21 : « idem pour l'instant, on reste MVP ». Risque accepté : un membre de l'espace peut remplacer les jetons de l'espace.
+  - Alternatives écartées : Une seconde habilitation réservée au tech lead : reportée après le MVP.
+  - Décidé par : product owner d'agf-studio
+  - Remplacée par : prd#d51
+
 ## Questions ouvertes
 
 Origine : prd · corrected · - · - · r1

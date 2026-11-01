@@ -26,13 +26,13 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 
 - La connexion par le compte GitHub d'entreprise, par le SSO, avec le contrôle d'appartenance à l'organisation (`req-041`, `adr-003`), et le spike `spk-002`.
 - L'accès aux espaces selon l'habilitation agf-studio du trigramme, lue dans l'annuaire (`prd#d28`, `req-042`).
-- Le choix des repositories liés à l'espace, par tout membre de l'espace (`req-044`, `prd#d29`).
+- Le choix des repositories liés à l'espace, par l'utilisateur de l'espace (`req-044`, `prd#d51`).
 
 **Hors périmètre**
 
 - La connexion par un jeton GitHub collé, la saisie des jetons GitLab et le suivi de leur expiration : ils sont dans `ftr-007`, de la tranche locale (`prd#d41`, `ftr-001#d3`).
 - L'affichage des repositories liés avec leur rôle : il est dans `ftr-005`, de la tranche locale (`ftr-001#d4`).
-- Plusieurs niveaux d'accès dans un espace : un seul droit au MVP (`prd#d29`).
+- Plus de deux rôles dans un espace : deux rôles, utilisateur et viewer, seul l'utilisateur lie (`prd#d51`).
 - Plusieurs trigrammes sur le serveur (`adr-022`).
 - Le setup guidé et la progression (`ftr-004`).
 
@@ -50,7 +50,7 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 1. Un membre de l'organisation GitHub de l'entreprise se connecte par le SSO sous son identité, et un compte hors de l'organisation est refusé sans voir aucun espace (`req-041#ac1`, `req-041#ac2`).
 2. Un membre habilité pour le trigramme d'agf-studio entre dans son espace, et une personne sans habilitation n'en voit aucun (`req-042#ac1`, `req-042#ac3`).
 3. Un espace non habilité ne s'ouvre pas par son adresse, et une habilitation retirée prend effet à la requête suivante (`req-042#ac2`, `req-042#ac5`).
-4. Tout membre de l'espace choisit les repositories liés parmi ceux que le vault déclare, chacun avec son rôle, et seuls ceux qu'il a choisis sont liés (`req-044#ac1`, `req-044#ac2`).
+4. L'utilisateur de l'espace choisit les repositories liés parmi ceux que le vault déclare, chacun avec son rôle, et seuls ceux qu'il a choisis sont liés (`req-044#ac1`, `req-044#ac2`).
 5. Le spike `spk-002` dit, pour le SSO, l'autorisation de l'application par l'organisation et la lecture de l'appartenance, si chacune passe sans l'équipe de l'entreprise ou quelle demande lui faire.
 
 ## Décisions

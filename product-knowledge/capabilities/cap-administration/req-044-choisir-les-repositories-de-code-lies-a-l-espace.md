@@ -19,7 +19,7 @@ adrs:
 
 ## Requirement
 
-Quand un membre de l'espace choisit les repositories de code de l'espace, le système doit lui proposer les repositories que le vault déclare, chacun avec son rôle lu dans l'architecture, et ne lier à l'espace que ceux qu'il a choisis.
+Quand un utilisateur de l'espace choisit les repositories de code de l'espace, le système doit lui proposer les repositories que le vault déclare, chacun avec son rôle lu dans l'architecture, et ne lier à l'espace que ceux qu'il a choisis.
 
 ## Critères d'acceptation
 
@@ -36,7 +36,7 @@ Et « api » est proposé avec le rôle « services »
 
 ```gherkin
 Étant donné un vault qui déclare les repositories « front » et « api »
-Quand un membre de l'espace choisit seulement « api » et valide
+Quand un utilisateur de l'espace choisit seulement « api » et valide
 Alors « api » est un repository lié de l'espace
 Et « front » n'est pas un repository lié de l'espace
 ```

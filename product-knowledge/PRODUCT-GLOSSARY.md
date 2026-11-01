@@ -97,10 +97,10 @@ Le product owner veut que tout ce que l'utilisateur voit dans le front soit disp
 
 ### Membre de l'espace
 
-Personne qui entre dans l'espace d'un trigramme : celle qui a l'habilitation « agf-studio » de ce trigramme.
+Personne qui entre dans l'espace d'un trigramme : celle qui a l'habilitation « agf-studio » de ce trigramme, avec l'un des deux rôles, utilisateur de l'espace ou viewer de l'espace.
 agf-studio ne tient pas sa propre liste d'utilisateurs.
 
-- **Voir aussi :** Espace (ce qu'elle ouvre), Trigramme (dont elle a l'habilitation)
+- **Voir aussi :** Espace (ce qu'elle ouvre), Trigramme (dont elle a l'habilitation), Utilisateur de l'espace, Viewer de l'espace (ses deux rôles)
 
 ### Mode question
 
@@ -153,7 +153,7 @@ Repository de code que le vault déclare pour le produit et qu'agf-studio montre
 ### Setup guidé
 
 Mise en route de l'espace pas à pas, comme un tutoriel qui explique chaque point au moment de le faire.
-Le tech lead fait d'abord les connexions (jetons GitLab, repositories liés), puis les membres de l'espace font ensemble le reste.
+L'utilisateur de l'espace fait les connexions (jetons GitLab, repositories liés) comme les autres étapes, dans l'ordre qu'il veut.
 
 - **Voir aussi :** Progression de l'espace (qui suit son avancement), Repository lié (choisi pendant les connexions), Tranche partagée (dont il fait partie)
 
@@ -181,9 +181,23 @@ Seconde partie du produit, sur serveur : connexion et habilitation, administrati
 ### Trigramme
 
 Code de trois lettres qui désigne un produit dans l'entreprise.
-Dans agf-studio, un trigramme a un espace, un vault et un tech lead qui ouvre cet espace.
+Dans agf-studio, un trigramme a un espace, un vault, et des utilisateurs de l'espace qui l'ouvrent.
 
 - **Voir aussi :** Espace (ce que le trigramme ouvre dans agf-studio)
+
+### Utilisateur de l'espace
+
+Membre de l'espace qui fait tout : il saisit les deux jetons GitLab, lie et délie les repositories de code, suit le guide de premier usage, converse avec le super agent et approuve par « OK ».
+C'est l'un des deux rôles de l'espace, avec le viewer ; il n'y a pas de rôle de tech lead dans le produit.
+
+- **Voir aussi :** Membre de l'espace (le mot générique), Viewer de l'espace (l'autre rôle), Super agent, OK
+
+### Viewer de l'espace
+
+Membre de l'espace en lecture seule `[hypothèse]` : il lit la connaissance de l'espace, la progression et le résultat des conversations ; il ne saisit pas de jeton, ne lie pas de repository, ne démarre pas de conversation qui écrit et n'appuie pas sur « OK ».
+Son périmètre exact n'est pas décidé (`prd#q25`).
+
+- **Voir aussi :** Membre de l'espace (le mot générique), Utilisateur de l'espace (l'autre rôle), Progression de l'espace
 
 ## Décisions
 
@@ -199,3 +213,6 @@ Dans agf-studio, un trigramme a un espace, un vault et un tech lead qui ouvre ce
 - **d4** · 2026-10-31 · Trois termes sont ajoutés au glossaire : Garde-fou de la méthode (règle d'agf-method que le serveur applique à la place de l'utilisateur), Mode question (lire le produit et interroger le vault par le super agent sans écrire) et Profil fonctionnel (product owner, business analyst, product manager, qui écrivent avec le super agent ; sponsor métier et chef de produit, en mode question).
   - Raison : La finalité réécrite du PRD (prd#d45) et ses utilisateurs (prd#d46) emploient ces trois mots, qu'un lecteur pourrait prendre pour des synonymes de contrôle, de lecture seule ou d'utilisateur métier ; définitions confirmées par le product owner d'agf-studio [déclaré] (2026-10-31).
   - Décidé par : PM
+- **d5** · 2026-11-01 · Les termes « Utilisateur de l'espace » et « Viewer de l'espace » sont ajoutés, « Membre de l'espace » devient le mot générique pour les deux rôles, et « Setup guidé » et « Trigramme » ne parlent plus d'un tech lead.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-11-01) : deux rôles, utilisateur de l'espace et viewer de l'espace (prd#d51).
+  - Décidé par : product owner d'agf-studio

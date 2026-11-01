@@ -18,6 +18,13 @@ Origine : cap-administration · replaced · - · - · r1
   - Décidé par : product owner d'agf-studio
   - Remplacée par : cap-administration#d8
 
+Origine : cap-administration · replaced · 2026-11-01 · product owner d'agf-studio · r1
+- **d8** · 2026-10-22 · Tout membre de l'espace choisit les repositories de code liés et saisit, renouvelle ou supprime les jetons GitLab de l'espace, un seul droit au MVP (prd#d29) ; le setup guidé est un guide de premier usage propre à chaque membre, qui en fait les étapes dans l'ordre qu'il veut, connexions comprises (ftr-004#d15, ftr-004#d17, req-046). Les mentions du tech lead comme seul à choisir les repositories et à saisir les jetons GitLab, dans l'intention, les utilisateurs servis et la frontière, ne valent plus ; la capability étant active, son texte reste tel quel et cette décision porte le changement.
+  - Raison : Choix du product owner d'agf-studio du 2026-10-22 [déclaré] : tout membre choisit les repositories et saisit les jetons GitLab (prd#d29) ; réponses ftr-004#d15 et ftr-004#d17.
+  - Remplace : cap-administration#d5
+  - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
+  - Remplacée par : cap-administration#d9
+
 ## Questions ouvertes
 
 Origine : cap-administration · dropped · - · - · r1

@@ -68,7 +68,8 @@ Ces sept thèmes décrivent la cible, pas le premier pas : la première étape r
   Le succès pour eux : se retrouver sans effort dans les artefacts, et gagner beaucoup de temps pour faire évoluer leur produit ou lui poser des questions, sans jamais toucher à git, à la configuration de la méthode ni aux connexions `[déclaré]` (même source).
 - **Le sponsor métier et le chef de produit**, ensuite, en mode question seulement : ils lisent le produit et posent des questions au vault par le super agent, sans rien écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 - **Le super agent** : le seul agent avec lequel l'utilisateur discute ; il prend la voix des autres agents de la méthode selon la demande et écrit les artefacts de l'espace pour l'utilisateur `[déclaré]` (product owner d'agf-studio, 2026-10-20, `prd#d34`).
-- **Le tech lead d'un trigramme** : il branche l'espace de son trigramme (jetons GitLab, repositories liés) puis laisse son équipe le mettre en route ; il n'utilise pas la méthode dans agf-studio `[déclaré]` (product owner d'agf-studio, 2026-10-20, `prd#d25`, `cap-administration#d5`).
+- **L'utilisateur de l'espace** : il branche l'espace de son trigramme (jetons GitLab, repositories liés), le met en route avec son équipe, converse avec le super agent et approuve par « OK » ; c'est l'un des deux rôles de l'espace, le tech lead n'existant plus comme rôle `[déclaré]` (product owner d'agf-studio, 2026-11-01, `prd#d51` ; avant : 2026-10-20, `prd#d25`, `cap-administration#d5`).
+- **Le viewer de l'espace** : il lit la connaissance de l'espace, la progression et le résultat des conversations, sans rien écrire ni brancher `[hypothèse]` (`prd#d51`, `prd#q25`).
 
 **Pas encore utilisateurs.**
 Les autres rôles de la méthode (Architect, UX Designer, développeurs) ne sont pas une cible au départ et gardent leurs outils `[déclaré]` (product owner d'agf-studio, 2026-10-20).
@@ -92,7 +93,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 *Visé*
 
 - Porter git à la place de l'utilisateur : chaque conversation sur sa propre branche, chaque changement relu et approuvé, la fusion dans la branche principale au « OK », les conflits arbitrés en texte et jamais en git `[déclaré]` (product owner d'agf-studio, 2026-10-31 ; `prd#d30`).
-- Porter la configuration de la méthode et les connexions : l'espace porte la personnalisation de la méthode et clone lui-même le vault et les repositories liés ; le tech lead branche une fois les jetons GitLab et les liens Neurones, jamais le profil fonctionnel `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-10-31 ; `prd#d25`).
+- Porter la configuration de la méthode et les connexions : l'espace porte la personnalisation de la méthode et clone lui-même le vault et les repositories liés ; l'utilisateur de l'espace branche une fois les jetons GitLab et les liens Neurones, jamais le profil fonctionnel `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-10-31 ; `prd#d25`).
 - Appliquer les garde-fous de la méthode sur le serveur : le contrôle de cohérence avant toute fusion, l'écriture des artefacts par les seuls skills, l'identité de l'utilisateur sur chaque commit `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 - Les espaces : les créer, y donner accès, et guider l'équipe par la progression de l'espace, qui suit l'ordre conseillé par la méthode sans rien bloquer `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-administration#d6`).
 - Discuter avec le super agent, y compris à côté d'un artefact ; il porte la voix des autres agents de la méthode et écrit les artefacts de l'espace, que l'utilisateur relit et valide d'un « OK » `[déclaré]` (même source ; `prd#d34`, `cap-super-agent#d4`) ; plus tard, un mode question pour le sponsor métier et le chef de produit, qui lisent et interrogent sans écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
@@ -114,7 +115,7 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 ## Décisions
 
-_20 décisions remplacées, voir l'historique._
+_21 décisions remplacées, voir l'historique._
 
 - **d4** · 2026-10-20 · Le socle technique reste léger : Angular et Spring Boot sont conservés pour l'instant, et le reste de la pile héritée (base PostgreSQL, Vault, copie WORM S3, annuaire) n'est gardé que si le périmètre d'agf-studio en a besoin.
   - Raison : Décision 5 du cadrage d'agf-studio [déclaré] (product owner d'agf-studio, 2026-10-20) ; c'est à l'Architect de dire ce qui reste et de l'enregistrer en décision d'architecture. Ce qu'on abandonne : réutiliser telle quelle toute la pile de la chaîne de preuve.
@@ -167,10 +168,6 @@ _20 décisions remplacées, voir l'historique._
 - **d28** · 2026-10-20 · Entrent dans l'espace d'un trigramme les personnes qui ont l'habilitation « agf-studio » de ce trigramme : demandée dans l'outil d'habilitations de l'entreprise, elle place la personne dans le groupe de l'annuaire attaché au trigramme ; agf-studio ne tient pas sa propre liste d'utilisateurs.
   - Raison : Précision du product owner d'agf-studio [déclaré] (2026-10-20) : l'accès se fait « en fonction d'un droit », une habilitation qui alimente le groupe de l'annuaire. Cette entrée remplace prd#d27, qui affirmait à tort un seul niveau d'accès par espace alors que le tech lead administre les jetons (prd#d25) ; ce point est posé en question.
   - Remplace : prd#d27
-  - Décidé par : product owner d'agf-studio
-- **d29** · 2026-10-20 · Pour le MVP, l'administration de l'espace d'un trigramme (saisie et remplacement des jetons GitLab) n'a pas de droit distinct : toute personne qui a l'habilitation « agf-studio » du trigramme peut le faire ; un droit d'administration propre viendra après le MVP.
-  - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q21 : « idem pour l'instant, on reste MVP ». Risque accepté : un membre de l'espace peut remplacer les jetons de l'espace.
-  - Alternatives écartées : Une seconde habilitation réservée au tech lead : reportée après le MVP.
   - Décidé par : product owner d'agf-studio
 - **d30** · 2026-10-20 · Le MVP sur serveur sépare deux identités : l'utilisateur se connecte à agf-studio avec son compte GitHub d'entreprise (comptes gérés, authentifiés par le SSO de l'entreprise), et ce même accès porte sa licence Copilot pour faire tourner les agents ; les repositories sont lus et écrits par agf-studio avec deux jetons GitLab propres à l'espace, l'un en lecture et écriture sur le repository du vault, l'autre en lecture seule sur les repositories de code. Chaque conversation avec un agent travaille sur sa propre branche ; à la fin de la conversation, le bot fusionne cette branche dans la branche principale, l'agent résout les conflits, et un conflit qu'il ne sait pas résoudre bloque la fusion et est signalé à l'utilisateur dans la conversation ; chaque commit porte l'identité de l'utilisateur qui l'a demandé. La délégation GitLab par utilisateur viendra quand l'outil s'ouvrira au-delà du premier cercle.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q16 : « pas parfait mais c'est un début ». Écart assumé avec la règle d'agf-method selon laquelle la fusion reste à l'équipe (agf-git ne fait jamais de merge) : une plateforme partagée doit fusionner ; à revoir après le MVP. Cette entrée remplace prd#d24, qui envoyait chaque changement en merge request relue par un humain.
@@ -229,6 +226,10 @@ _20 décisions remplacées, voir l'historique._
 - **d50** · 2026-11-01 · Les conditions d'utilisation de GitHub Copilot ne bloquent pas le mode d'usage d'agf-studio : l'entreprise détient des licences GitHub Copilot Enterprise et une session d'agf-studio n'est qu'un autre accès à la licence de l'utilisateur qui la demande, avec son propre jeton (prd#d30). Restent du ressort de l'administration de l'organisation GitHub, hors des conditions d'utilisation : l'autorisation du CLI, des modèles et des fonctions en préversion comme le SDK Java, à prouver depuis EKS (architecture#q28). Décision de ftr-002#d35 [déclaré] (product owner d'agf-studio, 2026-10-23), reprise ici parce qu'elle vaut pour tout le produit.
   - Raison : La base de licence du produit est une règle du produit entier ; elle n'était écrite que dans une décision de feature.
   - Décidé par : PM
+- **d51** · 2026-11-01 · Un espace a deux rôles : l'utilisateur de l'espace et le viewer de l'espace, et il n'y a plus de rôle de tech lead dans le produit. L'utilisateur de l'espace fait tout ce que faisaient le tech lead et les membres : il saisit, renouvelle ou supprime les deux jetons GitLab de l'espace (dans l'écran d'administration, jamais dans une discussion avec un agent), choisit et délie les repositories de code liés, suit le guide de premier usage, converse avec le super agent et approuve par « OK ». Le viewer de l'espace est en lecture seule [hypothèse] : il lit la connaissance de l'espace, la progression et le résultat des conversations ; il ne saisit pas de jeton, ne lie pas de repository, ne démarre pas de conversation qui écrit et n'appuie pas sur « OK ». « Membre de l'espace » reste le mot générique pour une personne qui a l'un ou l'autre rôle.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-11-01) : « Pour l'instant nous utiliserons 2 rôles : utilisateur de l'espace et viewer de l'espace. Ce sera l'utilisateur ici. » en réponse à la question de savoir qui saisit les deux jetons GitLab d'un espace. Remplace prd#d29 (un seul droit, pas de droit distinct pour l'administration) ; prd#d25 (un trigramme, un espace, un vault ; jetons saisis dans un écran d'administration) et prd#d28 (l'habilitation donne l'entrée dans l'espace) restent en vigueur, la mention du tech lead de prd#d25 se lit désormais comme l'utilisateur de l'espace. Le périmètre du viewer n'est pas décidé : voir la question ouverte.
+  - Remplace : prd#d29
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
@@ -249,6 +250,11 @@ _20 décisions remplacées, voir l'historique._
   - À revoir le : 2026-11-20
 - **q24** · 2026-10-31 · open · Où un document de l'équipe (compte rendu, export, note) arrive-t-il dans agf-studio, qui le range et ce qu'il devient ? Le product owner veut qu'aucun document ne soit déposé « au hasard » ; aujourd'hui le dépôt se fait dans inbox/ du vault, les fichiers joints d'une conversation (adr-007) sont mis de côté, et une piste est un dépôt dans la conversation puis une conservation hors du vault (S3) avec un résumé. À trancher avant la feature qui portera le dépôt de documents.
   - Posée par : PM
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q25** · 2026-11-01 · open · Que peut faire exactement le viewer de l'espace ? Hypothèse : il lit la connaissance de l'espace, la progression et le résultat des conversations ; il ne peut ni saisir les jetons, ni lier un repository, ni démarrer une conversation qui écrit, ni appuyer sur « OK ». Faut-il aussi lui laisser poser des questions au super agent (mode question seulement, prd#d46), et comment une personne reçoit-elle l'un ou l'autre rôle ?
+  - Posée par : Analyst
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20

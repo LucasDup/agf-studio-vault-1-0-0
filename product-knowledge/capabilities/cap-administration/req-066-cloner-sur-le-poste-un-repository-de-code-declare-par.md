@@ -41,10 +41,10 @@ Et « api » est montré lié
 Et « front » n'est pas montré lié
 ```
 
-### ac2 · Tout membre lie un repository
+### ac2 · L'utilisateur de l'espace lie un repository
 
 ```gherkin
-Étant donné un membre de l'espace « ABC » qui n'est pas tech lead, et un jeton du code accepté par GitLab
+Étant donné un utilisateur de l'espace « ABC », et un jeton du code accepté par GitLab
 Quand il lie le repository déclaré « api »
 Alors « api » est cloné et montré lié
 ```

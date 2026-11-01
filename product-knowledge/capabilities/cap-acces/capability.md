@@ -30,7 +30,7 @@ template_version: 3
 
 - L'ouverture, la configuration et la fermeture d'un espace (voir `cap-administration`).
 - Une liste d'utilisateurs tenue dans agf-studio : l'accès suit l'annuaire de l'entreprise (`prd#d28`).
-- Plusieurs niveaux d'accès dans un espace : pas pour le MVP (`prd#d29`).
+- Plus de deux rôles dans un espace : deux rôles, utilisateur et viewer (`prd#d51`) ; le périmètre du viewer reste à décider (`prd#q25`).
 
 ## Provenance
 

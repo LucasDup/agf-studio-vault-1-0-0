@@ -45,7 +45,7 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-025` et `adr-005` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
 - Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par un tmpfs ; il n'est ni stocké, ni renvoyé, ni journalisé (`adr-005`, `adr-024`, `req-032`).
 - Les jetons GitLab sont chiffrés au repos selon `adr-019` (`req-033`) ; connexion allumée, le back end ne démarre pas sans la clé de chiffrement ni la clé du pseudonyme (`adr-025`, `adr-018`).
-- Un seul droit dans l'espace démo : tout compte de la liste peut saisir les jetons GitLab (`prd#d29`).
+- Deux rôles dans l'espace démo : tout compte de la liste est utilisateur de l'espace et peut saisir les jetons GitLab (`prd#d51`).
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 
 ## Évolutions d'interface

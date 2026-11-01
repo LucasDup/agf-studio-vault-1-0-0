@@ -31,7 +31,7 @@ Aucun artefact du vault n'est copié en base : il se lit dans le vault par la m�
 
 **Hébergement.** MongoDB Atlas sur AWS en profil partagé ; connexion en TLS avec vérification du certificat, par un compte applicatif sans droit d'administration.
 
-**Repositories liés.** La liste de l'agrégat espace fait foi pour les clones et les jetons ; la déclaration des repositories du vault (`config.toml`) n'est que le catalogue dans lequel tout membre de l'espace choisit, avec un seul droit par espace au MVP (`req-044`, `ftr-001#d4`, `prd#d29`).
+**Repositories liés.** La liste de l'agrégat espace fait foi pour les clones et les jetons ; la déclaration des repositories du vault (`config.toml`) n'est que le catalogue dans lequel l'utilisateur de l'espace choisit, avec deux rôles, utilisateur et viewer, seul l'utilisateur lie (`req-044`, `ftr-001#d4`, `prd#d51`).
 
 **Espace et pseudonyme.** L'API désigne l'espace par son trigramme, vérifié contre MongoDB (pendant la phase locale d'`adr-009`, contre la liaison `agf-studio.local-spaces` de la configuration), et non par la clé `{vault}` du catalogue. Le pseudonyme est un HMAC, à clé secrète, de l'identifiant GitHub, stable d'une session à l'autre.
 

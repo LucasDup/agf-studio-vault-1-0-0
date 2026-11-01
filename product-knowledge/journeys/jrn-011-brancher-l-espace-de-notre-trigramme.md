@@ -11,9 +11,9 @@ capabilities: [cap-acces, cap-administration]
 
 ## Protagoniste et contexte
 
-Le tech lead d'un trigramme, le jour où son équipe passe à agf-studio : il a l'habilitation agf-studio du trigramme et les droits Maintainer sur le vault et les repositories de code dans GitLab `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `prd#d25`, `prd#d28`).
+L'utilisateur de l'espace d'un trigramme, le jour où son équipe passe à agf-studio : il a l'habilitation agf-studio du trigramme et les droits Maintainer sur le vault et les repositories de code dans GitLab `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `prd#d25`, `prd#d28`).
 Il veut brancher l'espace vite, puis laisser son équipe le mettre en route `[déclaré]` (`cap-administration#d5`).
-Tout membre de l'espace peut faire les connexions ; le tech lead les fait ici parce qu'il a les droits dans GitLab `[déclaré]` (`ftr-004#d17`).
+L'utilisateur de l'espace fait les connexions ; ici, il les fait avec ses droits dans GitLab `[déclaré]` (`ftr-004#d17`).
 Dans la tranche locale, il se connecte en collant un jeton GitHub fine-grained de son compte, et l'espace est celui du trigramme démo, dont la configuration du poste donne la liste des comptes autorisés `[déclaré]` (`prd#d41`, `adr-005`, `adr-025`).
 
 ## Objectif
@@ -34,14 +34,14 @@ Au départ, l'espace du trigramme n'est pas branché.
 
 ## Moment clé
 
-À l'étape s5, l'espace voit enfin le vault et le code du produit : le tech lead n'a plus rien à configurer sur les postes, et l'équipe peut travailler.
+À l'étape s5, l'espace voit enfin le vault et le code du produit : l'utilisateur de l'espace n'a plus rien à configurer sur les postes, et l'équipe peut travailler.
 
 ## Variantes et échecs
 
-- **s1 · Jeton GitHub refusé, classique ou GitHub injoignable** : la connexion est refusée avec la cause, et aucun espace n'est montré ; le tech lead colle un autre jeton ou réessaie. Requirements : req-058#ac2, req-058#ac3, req-058#ac4.
+- **s1 · Jeton GitHub refusé, classique ou GitHub injoignable** : la connexion est refusée avec la cause, et aucun espace n'est montré ; l'utilisateur de l'espace colle un autre jeton ou réessaie. Requirements : req-058#ac2, req-058#ac3, req-058#ac4.
 - **s4 · Jeton des repositories de code avec un droit d'écriture** : agf-studio le refuse, dit qu'il doit être en lecture seule et demande un autre jeton ; rien n'est enregistré. Requirements : req-043#ac2, req-043#ac6.
 - **s4 · Jeton du vault sans droit d'écriture, ou qui n'ouvre pas le repository du vault** : agf-studio le refuse, en nommant le repository du vault quand c'est lui qui manque ; rien n'est enregistré. Requirements : req-043#ac4, req-043#ac5.
-- **s4 · Jeton refusé par GitLab (expiré, droits insuffisants, mauvais repository)** : agf-studio dit lequel des deux jetons est refusé et pourquoi ; le tech lead en génère un autre. Requirements : req-043#ac3.
+- **s4 · Jeton refusé par GitLab (expiré, droits insuffisants, mauvais repository)** : agf-studio dit lequel des deux jetons est refusé et pourquoi ; l'utilisateur de l'espace en génère un autre. Requirements : req-043#ac3.
 - **s5 · Aucun repository de code lié** : l'espace ne relie que le vault ; l'étape des repositories liés reste à faire, et le guide continue sur les autres étapes. Requirements : cap-administration, req-046#ac6.
 - **s2 à s5 · Abandon en cours de route** : ce qui est fait est gardé, puisque l'état de chaque étape se calcule sur l'état de l'espace ; à la prochaine ouverture, son guide s'ouvre sur la première étape non faite. Requirements : req-046#ac2, req-046#ac6.
 - **s2 · Connexions déjà faites par un autre membre** : l'étape est montrée faite et le guide ouvre la première étape non faite. Requirements : req-046#ac2.

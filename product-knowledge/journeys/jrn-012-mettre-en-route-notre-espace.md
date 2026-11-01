@@ -11,7 +11,7 @@ capabilities: [cap-acces, cap-administration, cap-super-agent]
 
 ## Protagoniste et contexte
 
-Un product owner ou un business analyst du trigramme, juste après que le tech lead a branché l'espace (`jrn-011`), avec les documents de son produit à portée de main `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-administration#d5`).
+Un product owner ou un business analyst du trigramme, juste après que l'utilisateur de l'espace a branché l'espace (`jrn-011`), avec les documents de son produit à portée de main `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-administration#d5`).
 Il ne veut ni VS Code ni configuration à faire sur son poste ; la mise en route est un travail collectif, qu'un collègue peut poursuivre `[déclaré]` (`prd#d12`, `cap-administration#d5`).
 Chaque membre a son propre guide de premier usage, qui lui fait découvrir les fonctionnalités une à une ; une étape faite pour l'espace est montrée faite dans le guide de chacun `[déclaré]` (product owner d'agf-studio, 2026-10-22 ; `ftr-004#d15`).
 
@@ -24,7 +24,7 @@ Au départ, l'espace est branché mais vide de connaissance produit.
 
 | Étape | Action de l'utilisateur | Résultat visible | Requirements |
 |---|---|---|---|
-| s1 | Se connecte et entre dans l'espace, depuis le message du tech lead | Le super agent l'accueille et son guide s'ouvre sur la première étape non faite, avec celles que l'équipe a déjà faites montrées faites | cap-acces, cap-super-agent, req-046#ac1, req-046#ac2 |
+| s1 | Se connecte et entre dans l'espace, depuis le message de l'utilisateur de l'espace | Le super agent l'accueille et son guide s'ouvre sur la première étape non faite, avec celles que l'équipe a déjà faites montrées faites | cap-acces, cap-super-agent, req-046#ac1, req-046#ac2 |
 | s2 | Suit l'étape « voici les repositories liés » | Les repositories liés à l'espace, avec le rôle de chacun ; l'étape est faite dès qu'un repository est lié | req-027, req-046#ac2 |
 | s3 | Suit l'étape « voici ton inbox » et y dépose ses documents | Les documents déposés, puis un résumé de chacun par l'agent ; l'étape inbox est faite dès qu'un document y est déposé (`ftr-004#d16`) | cap-administration, cap-super-agent |
 | s4 | Ajuste avec l'agent la configuration d'agf-method de l'espace | La configuration de l'espace mise à jour par l'agent ; l'étape est faite quand le setup d'agf-method est enregistré (`ftr-004#d16`) | cap-administration, cap-super-agent |

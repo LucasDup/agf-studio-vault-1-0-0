@@ -10,37 +10,37 @@ template_version: 3
 
 ## Finalité
 
-**Intention :** Le tech lead d'un trigramme ouvre l'espace de son trigramme, y relie son vault et les repositories de code qu'il choisit, en fournissant les jetons GitLab de l'espace, et les membres de l'espace font évoluer la configuration d'agf-method de cet espace.
+**Intention :** L'utilisateur de l'espace d'un trigramme ouvre l'espace de son trigramme, y relie son vault et les repositories de code qu'il choisit, en fournissant les jetons GitLab de l'espace, et les membres de l'espace font évoluer la configuration d'agf-method de cet espace.
 
-**Réussite :** Un espace ouvert par son tech lead montre son vault et les seuls repositories qu'il a choisis, avec le rôle de chacun, et les agents de l'espace appliquent la configuration d'agf-method de cet espace et aucune autre.
+**Réussite :** Un espace ouvert par un utilisateur de l'espace montre son vault et les seuls repositories qu'il a choisis, avec le rôle de chacun, et les agents de l'espace appliquent la configuration d'agf-method de cet espace et aucune autre.
 
 ## Utilisateurs servis
 
-- **Tech lead d'un trigramme** : ouvre l'espace, choisit les repositories à lier, saisit et renouvelle les jetons GitLab `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `prd#d25`).
-- **Product owner** et **business analyst** : voient les repositories liés et font évoluer la configuration d'agf-method de l'espace par les agents ; pour le MVP, tout membre habilité peut aussi administrer l'espace (`prd#d29`).
+- **Utilisateur de l'espace** : ouvre l'espace d'un trigramme, choisit les repositories à lier, saisit et renouvelle les jetons GitLab `[déclaré]` (product owner d'agf-studio, 2026-10-20 et 2026-11-01 ; `prd#d25`, `prd#d51`).
+- **Product owner** et **business analyst** : voient les repositories liés et font évoluer la configuration d'agf-method de l'espace par les agents ; l'utilisateur de l'espace administre l'espace, le viewer lit seulement (`prd#d51`).
 
 ## Frontière
 
 **Inclut :**
 
 - L'ouverture et la fermeture de l'espace d'un trigramme, avec son vault (`prd#d25`) ; dans la tranche locale, l'espace est déclaré dans la configuration du poste, sans jeton GitLab ni connexion (`prd#d32`, `req-028`).
-- Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort : le tech lead fait les connexions (jetons GitLab, repositories liés), puis le reste du setup est un travail collectif des membres de l'espace `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+- Un setup de l'espace guidé pas à pas, comme un tutoriel, qui explique chaque point au moment de le faire (« ajoute les repositories », « voici ton inbox »…), pour une prise en main sans effort : l'utilisateur de l'espace fait les connexions (jetons GitLab, repositories liés), puis le reste du setup, que l'utilisateur de l'espace fait dans l'ordre qu'il veut `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - La progression de l'espace, visible de ses membres : la liste des types de la connaissance produit dans l'ordre conseillé par la méthode, chacun fait ou à faire, qui affiche « Documentation complète » quand chaque type a au moins un artefact `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `jrn-012#d1`) ; elle guide et ne bloque rien : ni une conversation, ni une feature (`cap-administration#d6`, `jrn-014`).
-- Le choix, par le tech lead, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+- Le choix, par l'utilisateur de l'espace, des repositories de code liés à l'espace, parmi ceux que l'architecture du vault décrit : pas forcément tous `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 - La saisie, le renouvellement avant expiration et la suppression des deux jetons GitLab de l'espace, dans un écran d'administration et jamais dans une discussion (`prd#d25`, `prd#d30`).
 - L'affichage des repositories liés, avec le rôle de chacun.
-- Une configuration d'agf-method par espace (agents, skills, personnalisation), modifiable au départ par tout membre de l'espace, et modifiée par les agents et leurs skills, pas par un écran dédié `[déclaré]` (product owner d'agf-studio, 2026-10-20).
+- Une configuration d'agf-method par espace (agents, skills, personnalisation), modifiable au départ par l'utilisateur de l'espace, et modifiée par les agents et leurs skills, pas par un écran dédié `[déclaré]` (product owner d'agf-studio, 2026-10-20).
 
 **N'inclut pas :**
 
 - La connexion et l'accès à un espace (voir `cap-acces`).
-- Un droit d'administration distinct du droit d'accès : pas pour le MVP (`prd#d29`).
+- Un rôle d'administration distinct de l'utilisateur de l'espace : il n'y en a pas, les deux rôles sont utilisateur et viewer (`prd#d51`).
 - Écrire dans les repositories de code : l'espace n'a qu'un accès en lecture sur eux (`prd#d30`).
 - La lecture d'un artefact (voir `cap-consultation`).
 
 ## Contraintes
 
-- Le rôle de chaque repository se lit dans la section `## Repositories` de l'architecture du vault : pour que le tech lead choisisse en connaissance de cause, cette section doit décrire chaque repository (source : product owner d'agf-studio, 2026-10-20 ; `agf-method/help/artefacts.md`).
+- Le rôle de chaque repository se lit dans la section `## Repositories` de l'architecture du vault : pour que l'utilisateur de l'espace choisisse en connaissance de cause, cette section doit décrire chaque repository (source : product owner d'agf-studio, 2026-10-20 ; `agf-method/help/artefacts.md`).
 
 ## Provenance
 
@@ -68,12 +68,12 @@ template_version: 3
   - Raison : Décisions du product owner d'agf-studio du 2026-10-22 [déclaré] : prd#d41 (tranches), ftr-004#d14 à ftr-004#d19 (progression), délai d'avertissement de 14 jours (hypothèse de ftr-007 acceptée) ; adr-025 acceptée.
   - Remplace : cap-administration#d6
   - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
-_2 décisions remplacées, voir l'historique._
+_3 décisions remplacées, voir l'historique._
 
-- **d8** · 2026-10-22 · Tout membre de l'espace choisit les repositories de code liés et saisit, renouvelle ou supprime les jetons GitLab de l'espace, un seul droit au MVP (prd#d29) ; le setup guidé est un guide de premier usage propre à chaque membre, qui en fait les étapes dans l'ordre qu'il veut, connexions comprises (ftr-004#d15, ftr-004#d17, req-046). Les mentions du tech lead comme seul à choisir les repositories et à saisir les jetons GitLab, dans l'intention, les utilisateurs servis et la frontière, ne valent plus ; la capability étant active, son texte reste tel quel et cette décision porte le changement.
-  - Raison : Choix du product owner d'agf-studio du 2026-10-22 [déclaré] : tout membre choisit les repositories et saisit les jetons GitLab (prd#d29) ; réponses ftr-004#d15 et ftr-004#d17.
-  - Remplace : cap-administration#d5
-  - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
+- **d9** · 2026-11-01 · L'utilisateur de l'espace choisit les repositories de code liés et saisit, renouvelle ou supprime les jetons GitLab de l'espace ; il y a deux rôles, utilisateur et viewer, et seul l'utilisateur lie (prd#d51). Le setup guidé reste un guide de premier usage propre à chaque utilisateur, qui en fait les étapes dans l'ordre qu'il veut, connexions comprises (ftr-004, req-046). Il n'y a plus de tech lead dans le produit ; la capability étant active, son texte reste tel quel et cette décision porte le changement.
+  - Raison : Décision du product owner d'agf-studio [déclaré] (2026-11-01) : « Pour l'instant nous utiliserons 2 rôles : utilisateur de l'espace et viewer de l'espace. » Remplace cap-administration#d8, qui disait « tout membre » avec un seul droit au MVP (prd#d29, remplacé par prd#d51).
+  - Remplace : cap-administration#d8
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 

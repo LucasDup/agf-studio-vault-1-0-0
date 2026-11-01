@@ -1,7 +1,7 @@
 ---
 id: sty-043
 type: story
-title: "Le setup guidé propose les connexions au tech lead, puis les quatre étapes collectives dans l'ordre"
+title: "Le setup guidé propose les connexions à l'utilisateur de l'espace, puis les quatre étapes collectives dans l'ordre"
 status: draft
 template_version: 3
 requirements: [req-046]
@@ -10,7 +10,7 @@ role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
 
-# sty-043 · Le setup guidé propose les connexions au tech lead, puis les quatre étapes collectives dans l'ordre
+# sty-043 · Le setup guidé propose les connexions à l'utilisateur de l'espace, puis les quatre étapes collectives dans l'ordre
 
 ## Description
 
@@ -19,7 +19,7 @@ Le contenu des étapes de connexion et de choix des repositories reste celui de 
 
 ## Critères d'acceptation
 
-- `req-046#ac1` — l'ordre des étapes et la proposition des connexions au tech lead
+- `req-046#ac1` — l'ordre des étapes et la proposition des connexions à l'utilisateur de l'espace
 
 1. **Vault illisible : aucune étape n'est montrée à faire à tort** (`sty-043#c1`)
    **Étant donné** l'espace « ABC » dont le vault ne peut pas être lu ou dont la lecture dépasse le délai
