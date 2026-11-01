@@ -2,7 +2,7 @@
 id: sty-077
 type: story
 title: "Lire les explications de la méthode installée"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-083]
 depends_on: [sty-073, sty-084]
@@ -66,4 +66,7 @@ Les critères des requirements restent entiers. Cette story ne vaut ni acceptati
   - Décidé par : coordinateur (sous mandat du product owner)
 - **d8** · 2026-11-01 · Contrôle visuel fait dans un navigateur sur l'aperçu local (rapport 24, back 8603b72 / front aa23277) : Équipe des agents (six agents installés avec icône, titre, nom et description ; étiquette « superviseur » sur le seul superviseur), Artefacts et cycles de vie (une section par type, table de / vers / conditions, statuts tels que la méthode les écrit), Personnalisation (Markdown de l'aide installée rendu, aucun script), ligne « Méthode 0.11.0 » et phrase sur la méthode installée dans l'espace, aucun contrôle d'édition, chemin « indisponible » + Réessayer reproduit, trois liens atteignables au clavier. Point à confirmer : les titres de page ne sont pas des arrêts de tabulation. Il ne reste que la chaîne depends_on (sty-073) avant done.
   - Raison : [observé] rapport 24 ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d9** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)

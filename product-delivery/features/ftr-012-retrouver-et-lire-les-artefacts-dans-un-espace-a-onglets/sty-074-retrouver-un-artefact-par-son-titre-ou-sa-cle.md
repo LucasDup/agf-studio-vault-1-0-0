@@ -2,7 +2,7 @@
 id: sty-074
 type: story
 title: Retrouver un artefact par son titre ou sa clé
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-077, req-086]
 depends_on: [sty-073]
@@ -50,4 +50,7 @@ Vérifier : jeu de titres et clés couvrant chacun des rangs, accents composés 
   - Décidé par : reviewer
 - **d3** · 2026-11-01 · Preuves réunies pour done, passage différé : les critères req-077#ac1–ac4, ac6–ac8 et req-086#ac1 (accès par la recherche) sont couverts par des specs Karma (front main 90bf5b7 ; rapports 16r et 17f : fragments de titre et d'ID, regroupement et ordre, normalisation des accents composés et décomposés, résultat vide avec saisie conservée, aucun appel hors la liste unique, clic sur un résultat) et observés sur le vrai back end dans un navigateur (rapport 18 : regroupement, filtre de statut sans effet sur la recherche, réutilisation d'onglet). Ne bloque plus que la chaîne depends_on : sty-073 doit être done d'abord.
   - Raison : [observé] rapports 16r, 17f et 18 ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d4** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)

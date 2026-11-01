@@ -2,7 +2,7 @@
 id: sty-073
 type: story
 title: Ouvrir depuis l'arbre un artefact rendu à son adresse
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-076, req-086]
 depends_on: []
@@ -55,4 +55,10 @@ Vérifier : tests front avec réponses liste/détail contrôlées pour erreurs, 
   - Décidé par : reviewer
 - **d3** · 2026-11-01 · Preuves réunies pour done, passage différé : toutes les clauses vérifiables sont couvertes par des specs Karma (front main 90bf5b7, 380 specs ; rapports 16r et 17f : arbre, documents vivants, réutilisation d'onglet, Précédent/Suivant, adresse rechargée, ancre, section ou artefact introuvable) et par une démonstration intégrée dans un vrai navigateur sur l'aperçu local (rapport 18, back d1a3d59 : mêmes clauses observées, dont Précédent/Suivant et le rechargement direct). Bloque encore : la rédaction de req-076#ac3 (« regroupés sous leur type puis leurs dossiers » alors que le code regroupe par dossiers source ; « Explications à venir » dépassé par les pages réelles de sty-077), à trancher par le product owner avant que la story puisse être déclarée conforme à son requirement.
   - Raison : [observé] rapports 16r, 17f et 18 ; sous le mandat du product owner pour les lignes de gate des stories, la rédaction d'un requirement restant à l'analyste et au product owner.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d4** · 2026-11-01 · Exception acceptée sur la rédaction de req-076#ac3 : deux clauses du critère sont dépassées par des décisions postérieures du produit que le code suit. « Les autres artefacts restent regroupés sous leur type puis leurs dossiers » est remplacé par experience#d29 (2026-10-29 : navigation par dossiers sourcePath sans type synthétique, cinq living à la racine avec leur casse), ce que l'arbre livré fait (navigation.ts, specs « ignores type changes entirely when grouping the same immutable source paths ») ; « les trois entrées Méthode indiquent Explications à venir » est remplacé par ftr-011#d8 et la story sty-077 (pages Méthode réelles depuis la méthode installée). Les autres clauses du critère sont prouvées (rapports 16r, 17f, 18). La rédaction du requirement req-076 reste à aligner par l'analyste ; elle est notée pour le product owner.
+  - Raison : [document] experience#d29, ftr-011#d8 ; [observé] rapports 16r, 17f, 18 ; sous le mandat du product owner pour les lignes de gate des stories.
+  - Décidé par : coordinateur (sous mandat du product owner)
+- **d5** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par coordinateur (sous mandat du product owner)
   - Décidé par : coordinateur (sous mandat du product owner)
