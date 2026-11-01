@@ -14,7 +14,7 @@ repositories: [agf-studio-back]
 
 ## Description
 
-Story de livraison préalable à sty-055 : le back end dispose de la connexion MongoDB et d'un service unique de persistance des espaces, indispensables au stockage des credentials, sans activer le profil complet ni modifier la phase locale en mémoire.
+Story de livraison partagée par ftr-007 et ftr-015 : le back end dispose de la connexion MongoDB et d'un service unique de persistance des espaces, indispensables au stockage des credentials et aux espaces du runtime complet, sans activer ce profil ni modifier la phase locale en mémoire.
 
 ## Critères d'acceptation
 
@@ -44,18 +44,32 @@ Story de livraison préalable à sty-055 : le back end dispose de la connexion M
    **Alors** elle termine en échec explicite dans son délai configuré
    **Et** aucune valeur de connexion sensible n'est journalisée
 
+6. **La mutation reste dans son espace** (`sty-089#c6`)
+   **Étant donné** deux espaces persistés et la version courante de chacun
+   **Quand** les repositories liés du premier sont remplacés
+   **Alors** le second espace reste inchangé
+   **Et** les autres champs du premier espace sont conservés
+
 ## Limites
 
 - Aucun endpoint de credentials ni valeur de token n'est ajouté par cette story ; leur chiffrement appartient à sty-055.
 - L'activation du runtime complet dépend de ftr-015 ; cette fondation ne doit pas remplacer le profil local par une variante partiellement persistante.
 - Les tests de persistance utilisent une vraie MongoDB isolée, avec recréation du service, et non seulement un double en mémoire.
+- La création répétée ne réinitialise pas un espace existant ; une association du même trigramme à un autre vault est refusée.
+- Le service des espaces ne possède ni les conversations ni leurs verrous d'espace ; il expose des opérations ciblées, pas un remplacement arbitraire de document.
 - L'accord d'hébergement partagé d'architecture#q29 ne bloque pas cette vérification locale.
 
 ## Références
 
 - adr-018 — agrégat espace et service unique d'écriture
+- architecture — contrat interne « Persistance des espaces et chiffrement partagé », formes et erreurs de la fondation
 - adr-025 — entrée en vigueur du profil local complet
 - sty-055 — consommateur de cette fondation
 - `agf-studio-back:pom.xml` — Spring Boot existant sans connectivité MongoDB
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/LocalChat.java` — profil local en mémoire à préserver
 
+## Décisions
+
+- **d1** · 2026-11-01 · [déclaré] Cette story de livraison sans requirement propre appartient au backlog partagé de ftr-007 et ftr-015 ; son déplacement conserve son ID, ses six critères et la dépendance de sty-055.
+  - Raison : L'orchestrateur autorise la préparation indépendante de la fondation MongoDB commune ; la frontière de persistance est documentée dans l'architecture et l'activation du runtime reste hors de cette story.
+  - Décidé par : architect

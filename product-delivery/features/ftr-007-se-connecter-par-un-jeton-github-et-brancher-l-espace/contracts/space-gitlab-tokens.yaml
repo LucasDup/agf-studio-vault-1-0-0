@@ -1,3 +1,8 @@
+x-token-rules:
+  authorization: Le backend contrôle le cookie de lancement, la session et l'appartenance courante à chaque lecture ; une mutation exige le rôle user et Origin exact, jamais viewer. Dans ftr-007 les comptes de la liste démo sont user.
+  atomicity: Tous les jetons fournis sont validés avant une écriture atomique du service des espaces ; un refus, un échec de chiffrement ou une version périmée conserve tous les jetons précédents.
+  etag: ETag fort entre guillemets de la révision entière de l'agrégat espace ; If-Match exige exactement cette valeur, sans joker ni liste ; une révision dépassée répond 412.
+  errors: Les diagnostics GitLab sont classés puis rendus en français sans corps externe brut, jeton, URL avec credential ni trace ; les journaux suivent la même règle.
 paths:
   /api/v1/spaces/{trigramme}/gitlab-tokens:
     parameters:
@@ -88,7 +93,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Tokens"
         "400":
-          description: Un jeton vide après le retrait des espaces (`token-empty`, req-043#ac9) ; GitLab n'est pas appelé.
+          description: Un jeton vide après le retrait des espaces (`token-empty`, req-043#ac9), un objet vide, un champ inconnu, une valeur nulle ou un If-Match mal formé (`invalid-request`) ; GitLab n'est pas appelé.
           content:
             application/problem+json:
               schema:
@@ -113,6 +118,12 @@ paths:
                 $ref: "#/components/schemas/Problem"
         "412":
           description: Les jetons ont changé depuis l'`ETag` envoyé (`tokens-changed`, req-043#ac7) ; rien n'est enregistré.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "428":
+          description: If-Match absent (`precondition-required`) ; aucun appel GitLab ni écriture.
           content:
             application/problem+json:
               schema:
@@ -163,7 +174,7 @@ components:
           description: Date d'expiration donnée par GitLab, AAAA-MM-JJ ; le front l'affiche en JJ/MM/AAAA (experience#d7) ; nulle pour un jeton sans expiration, que le front affiche « Sans expiration » (req-045#ac5).
         expiringSoon:
           type: boolean
-          description: Vrai quand 0 ≤ (expiresOn − aujourd'hui, au fuseau du poste) ≤ 14 jours [hypothèse], en attendant experience#q28 (req-045#ac2, req-045#ac3) ; vrai à 14 jours, faux à 15 (req-045#ac6), vrai le jour même, où `state` reste `present` (req-045#ac7) ; faux pour un jeton sans expiration ou expiré.
+          description: Vrai quand 0 ≤ (expiresOn − aujourd'hui, au fuseau du poste) ≤ 14 jours (req-045#ac2, req-045#ac3) ; vrai à 14 jours, faux à 15 (req-045#ac6), vrai le jour même, où `state` reste `present` (req-045#ac7) ; faux pour un jeton sans expiration ou expiré.
     Problem:
       type: object
       required: [title, status, code]

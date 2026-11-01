@@ -1,3 +1,9 @@
+x-session-rules:
+  launchGate: Toutes les routes restent protégées par le cookie de lancement local ; le cookie de session GitHub est distinct et ne remplace pas ce contrôle (adr-025).
+  localActivation: Le mode connexion reste désactivé par défaut ; POST, GET et DELETE répondent login-disabled si ce mode est désactivé.
+  revalidation: Après 15 minutes sans contrôle, GET /user suit exactement le classement de la connexion ; timeout, 5xx et limite 403/429 donnent 503 github-unavailable en conservant la session, les autres refus ferment la session en 401 session-expired (adr-005).
+  lifetime: Durée maximale absolue de 8 heures, sans prolongation par activité ; une nouvelle connexion remplace seulement la session du cookie reçu.
+  cookie: Cookie opaque HttpOnly, SameSite=Strict, Path=/api/v1, Secure sous HTTPS ; jamais le jeton GitHub dans une URL ; mutations soumises au contrôle Origin exact du lancement local.
 paths:
   /api/v1/session:
     post:
@@ -37,6 +43,12 @@ paths:
                 $ref: "#/components/schemas/Problem"
         "401":
           description: GitHub refuse le jeton (`github-token-rejected`, req-058#ac2).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          description: Connexion désactivée (`login-disabled`, req-058#ac12) ; GitHub n'est pas appelé.
           content:
             application/problem+json:
               schema:

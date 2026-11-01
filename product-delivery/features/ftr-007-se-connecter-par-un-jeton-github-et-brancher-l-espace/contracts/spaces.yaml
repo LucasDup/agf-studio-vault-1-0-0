@@ -42,7 +42,7 @@ components:
   schemas:
     Space:
       type: object
-      required: [trigram, vault]
+      required: [trigram, vault, role]
       properties:
         trigram:
           type: string
@@ -51,6 +51,10 @@ components:
         vault:
           type: string
           description: Nom du vault de l'espace dans la configuration, la clé des routes `vaults` (ftr-003).
+        role:
+          type: string
+          enum: [user, viewer]
+          description: Rôle courant dans cet espace ; ftr-007 rend uniquement user pour les comptes de la liste démo, sans rôle tech lead ; viewer appartient à ftr-026 et ne confère aucun droit d'écriture.
     Problem:
       type: object
       required: [title, status, code]

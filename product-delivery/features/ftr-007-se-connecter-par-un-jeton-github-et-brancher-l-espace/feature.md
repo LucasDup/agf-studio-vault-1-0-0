@@ -2,8 +2,9 @@
 id: ftr-007
 type: feature
 title: "Se connecter par un jeton GitHub et brancher l'espace démo sur le poste"
-status: validated
-template_version: 5
+status: draft
+template_version: 7
+slice: null
 kpis: []
 depends_on: [ftr-005]
 ---
@@ -43,9 +44,10 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 **Contraintes**
 
 - La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-025` et `adr-005` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
-- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par un tmpfs ; il n'est ni stocké, ni renvoyé, ni journalisé (`adr-005`, `adr-024`, `req-032`).
+- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par l'entrée standard au lancement sur le poste ; il n'est ni stocké durablement, ni renvoyé, ni journalisé (`adr-005`, `adr-024`, `req-032`).
 - Les jetons GitLab sont chiffrés au repos selon `adr-019` (`req-033`) ; connexion allumée, le back end ne démarre pas sans la clé de chiffrement ni la clé du pseudonyme (`adr-025`, `adr-018`).
-- Deux rôles dans l'espace démo : tout compte de la liste est utilisateur de l'espace et peut saisir les jetons GitLab (`prd#d51`).
+- Le produit distingue utilisateur et viewer ; dans cette tranche locale, tout compte de la liste démo est utilisateur et peut saisir les jetons GitLab (`prd#d51`). Les droits viewer et les espaces multiples sont préparés dans ftr-026.
+- La fondation persistante se construit et se teste indépendamment de l'activation : sty-089 fournit le service des espaces ; le profil local complet n'est activé qu'avec ftr-015, conformément à adr-018 et adr-025. La phase locale actuelle reste sans MongoDB.
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 
 ## Évolutions d'interface
@@ -62,12 +64,10 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 2. Un jeton vide, classique ou refusé, et GitHub injoignable ou à sa limite, sont refusés chacun avec son propre message, sans aucun espace affiché (`req-058#ac2`, `req-058#ac3`, `req-058#ac4`, `req-058#ac9`).
 3. Un compte de la liste du trigramme démo, quelle que soit la casse de son login, voit et ouvre l'espace démo ; un compte hors de la liste ou retiré de la liste ne le voit pas, son accès direct est refusé, il lit qu'il faut demander l'accès, et un vault sans espace reste fermé (`req-042#ac1` à `req-042#ac6`).
 4. Dans l'espace démo, deux jetons GitLab valides sont enregistrés sans être réaffichés ; un jeton vide, un jeton du code à portée d'écriture, un jeton du vault en lecture seule ou sur un autre repository, un jeton refusé par GitLab et une saisie concurrente ne sont pas enregistrés (`req-043#ac1` à `req-043#ac7`, `req-043#ac9`).
-5. Chaque jeton montre sa date d'expiration ou « Sans expiration », l'avertissement à 14 jours de l'échéance et l'état expiré ; un jeton qui ne se déchiffre plus avec la clé du poste est à saisir de nouveau, et une inspection du stockage ne trouve aucun jeton en clair (`req-045#ac1` à `req-045#ac5`, `req-043#ac8`, `req-033`, `req-032`).
+5. Chaque jeton montre sa date d'expiration ou « Sans expiration », l'avertissement à 14 jours de l'échéance, ses bornes à 15 jours et au jour même, et l'état expiré ; un jeton qui ne se déchiffre plus avec la clé du poste est à saisir de nouveau, et une inspection du stockage ne trouve aucun jeton en clair (`req-045#ac1` à `req-045#ac7`, `req-043#ac8`, `req-033`, `req-032`).
 
 ## Hypothèses
 
-- Le délai d'avertissement avant l'expiration d'un jeton GitLab est de 14 jours, en attendant la réponse à `experience#q28` [hypothèse].
-- La liste des comptes autorisés du trigramme démo est une liste de logins GitHub dans la configuration du poste [hypothèse].
 - Une session dure au plus 8 heures, et le jeton est revérifié après 15 minutes sans contrôle [hypothèse].
 
 ## Décisions
@@ -117,3 +117,6 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - **d14** · 2026-10-23 · Les fichiers de contrat session.yaml, spaces.yaml et space-gitlab-tokens.yaml deviennent des fichiers partiels : ils ne gardent que `paths` et `components`, sans `openapi` ni `info`, chaque valeur inchangée. Les trois lignes de « Évolutions de contrat » (sty-047, sty-048, sty-049) sont compatible et le back end sert un seul contrat, agf-studio-back:contracts/openapi.yaml : un fichier existant ne porte que les sections modifiées.
   - Raison : Même cause que ftr-005#d27 et ftr-006#d14 : un fichier OpenAPI complet sous une ligne compatible est pris par le script ci/contract pour un nouveau contrat et remplace la base du back end, ce qui a bloqué sty-033, sty-058 et sty-059. Règle de agf-architecture, « Contract changes of a feature », point 2, et adr-004 (« une feature qui change ensuite des routes écrit ses propres fichiers, avec les seules sections changées »). Comparaison des clés gardées avec les fichiers d'avant : égales.
   - Décidé par : Architect
+- **d15** · 2026-11-01 · [déclaré] sty-089 devient une fondation de livraison partagée au backlog, avec le même ID et ses six critères ; sty-055 garde sa dépendance et ftr-015 réutilise la frontière de persistance. La préparation des credentials et celle du runtime peuvent ainsi avancer sans confondre leur activation avec la construction du service des espaces.
+  - Raison : Décision de l'orchestrateur : fondation MongoDB commune aux espaces et aux credentials, sans réduction du périmètre final ni activation du profil complet avant adr-025.
+  - Décidé par : architect
