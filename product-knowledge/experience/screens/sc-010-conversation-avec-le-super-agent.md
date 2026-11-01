@@ -15,7 +15,7 @@ prototype: null
 La première version ftr-011 est locale et éphémère selon adr-081 : les descriptions partagées, authentifiées et persistantes ci-dessous restent la cible ultérieure, pas des fonctions activées par ce mode.
 
 Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée ; dans la cible, le panneau de conversation occupe le panneau droit de sc-017 et peut récupérer l'espace du panneau artefact masqué ; suivre la réponse au fil de l'eau et ouvrir la relecture sc-014 (`experience#d21`).
-Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`) ; joindre un fichier ou une archive ZIP, déposé dans `inbox/` du worktree de la conversation et qui n'entre dans la branche principale que par « OK » (`req-067`, `adr-072`)
+Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`) ; joindre un fichier ou une archive ZIP, déposé dans `inbox/` du worktree de la conversation et qui n'entre dans la branche principale que par « OK » (`req-067`, `adr-073`)
 
 ## Accès depuis
 
@@ -29,7 +29,7 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st1 | Réponse de l'agent au-delà de 10 s | Phrase « L'agent travaille encore… » et bouton « Interrompre » (`req-039`) |
 | st2 | Jeton refusé par Copilot | La conversation dit que Copilot refuse le jeton, avec la cause que Copilot donne (permission « Copilot Requests » absente, jeton d'une organisation, compte sans licence Copilot) ; rien n'est écrit dans le vault (`req-059#ac2`) |
 | st3 | Session fermée pendant un tour | Le tour est interrompu comme par « Interrompre », sans commit partiel ; seul l'utilisateur qui l'a lancée, reconnecté, reprend la conversation, avec le jeton de sa nouvelle session (`req-059#ac7`) |
-| st4 | Secret dans les changements | À la fin du tour, aucun commit n'est fait ; la conversation dit « Un secret a été trouvé dans les changements. Rien n'a été enregistré. » sans montrer le secret `[hypothèse]` pour la phrase (`req-059#ac11`, `adr-065`) |
+| st4 | Secret dans les changements | À la fin du tour, aucun commit n'est fait ; la conversation dit « Un secret a été trouvé dans les changements. Rien n'a été enregistré. » sans montrer le secret `[hypothèse]` pour la phrase (`req-059#ac11`, `adr-087`) |
 | st5 | Page Neurones lue | La réponse du super agent cite la page Neurones qu'il a lue (`req-062#ac1`) |
 | st6 | Pas de token Neurones | La conversation dit qu'il faut un token Neurones, avec un accès direct à sa saisie dans sc-013 ; le super agent ne répond pas de mémoire sur le contenu de la page, et le token d'un autre membre n'est jamais pris (`req-062#ac2`, `req-061#ac5`) |
 | st7 | Token Neurones refusé ou page devenue illisible | La conversation dit laquelle des deux causes s'applique : le token est refusé ou expiré, ou la page est supprimée ou fermée pour ce membre ; le super agent ne répond pas de mémoire sur le contenu de la page (`req-062#ac3`) |
@@ -46,7 +46,7 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st18 | Fichier trop grand | La conversation dit que le fichier dépasse 20 Mo `[hypothèse]` pour la borne ; rien n'est proposé pour lui (`req-067#ac3`) |
 | st19 | Document de même nom dans l'inbox | Avant le « OK », la conversation dit que le document « inbox/<nom> » sera remplacé, l'ancien restant dans l'historique git (`req-067#ac4`) |
 | st20 | Fichier joint puis conversation abandonnée | Rien de ce qui a été joint n'entre dans la branche principale (`req-067#ac5`, sc-010#st15) |
-| st21 | Secret dans un fichier joint | Comme st4 : aucun commit, la conversation dit qu'un secret a été trouvé, sans le montrer ; vaut aussi pour un fichier décompressé d'une archive (`req-067#ac6`, `req-067#ac12`, `adr-070`) |
+| st21 | Secret dans un fichier joint | Comme st4 : aucun commit, la conversation dit qu'un secret a été trouvé, sans le montrer ; vaut aussi pour un fichier décompressé d'une archive (`req-067#ac6`, `req-067#ac12`, `adr-087`) |
 | st22 | Archive ZIP décompressée | Les changements proposés montrent les fichiers de l'archive sous « inbox/<nom de l'archive>/ », avec leur arborescence, et jamais l'archive elle-même ; une archive dans l'archive reste un fichier (`req-067#ac7`, `req-067#ac11`) |
 | st23 | Archive trop grande ou trop nombreuse | La conversation dit que l'archive dépasse 100 Mo une fois décompressée ou 500 fichiers `[hypothèse]` pour les bornes ; aucun de ses fichiers n'est proposé (`req-067#ac8`) |
 | st24 | Archive avec un chemin hors de son dossier | La conversation dit qu'un chemin sort du dossier de l'archive (« ../ », chemin absolu, lien symbolique) ; toute l'archive est refusée et rien n'est écrit dans le worktree (`req-067#ac9`) |
@@ -60,7 +60,7 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st32 | Panneau de conversation masqué puis restauré | Conversation, position de lecture et brouillon sont conservés ; masquer ne déclenche ni abandon ni interruption (`experience#d21`) |
 | st33 | Artefact consulté différent du sujet de travail | Le repère de contexte du panneau de conversation continue de désigner son sujet de travail ; la consultation d'un autre onglet ne le change pas. Le repère permet de revenir à l'artefact de travail (`experience#d21`). |
 | st34 | Lien d'artefact dans un message | Un clic ouvre ou sélectionne l'onglet de l'artefact au centre, en rouvrant le panneau si nécessaire ; l'onglet n'est pas dupliqué (`experience#d19`) |
-| st35 | Tour ayant modifié des fichiers | La fin du tour donne accès au diff indexé avant commit. Après approbation explicite seulement, le résumé expose le SHA approuvé et sa consultation ; la fin du workflow est distincte (adr-082). |
+| st35 | Tour ayant modifié des fichiers | La fin du tour donne accès au diff indexé avant commit. Après approbation explicite seulement, le résumé expose le SHA approuvé et sa consultation ; la fin du workflow est distincte (adr-084). |
 | st36 | Conversation locale éphémère | Avant le premier envoi, annoncer que le redémarrage du serveur efface les conversations mais conserve fichiers et commits ; aucun indicateur de sauvegarde durable du conversation. |
 | st37 | Serveur local redémarré | Ancienne conversation indisponible ; ne pas récupérer, réenvoyer ni rattacher ses fichiers à une nouvelle conversation. Proposer une nouvelle conversation ; anciennes données de conversation invalidées. |
 

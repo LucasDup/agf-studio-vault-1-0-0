@@ -2,7 +2,7 @@
 id: adr-052
 type: adr
 title: "Les jetons GitLab et les conversations sont chiffrés en AES-GCM-256 avec une clé versionnée, tournée et jamais donnée aux agents"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-040

@@ -12,7 +12,7 @@ prototype: null
 
 ## Rôle
 
-Saisir, remplacer et suivre l'expiration des deux jetons GitLab de l'espace, et choisir les repositories de code à lier (`req-043`, `req-044`, `req-045`) ; tout membre de l'espace le fait (`ftr-004#d17`), et les jetons GitLab sont de la tranche locale, connexion allumée (`prd#d41`, `adr-065`).
+Saisir, remplacer et suivre l'expiration des deux jetons GitLab de l'espace, et choisir les repositories de code à lier (`req-043`, `req-044`, `req-045`) ; tout membre de l'espace le fait (`ftr-004#d17`), et les jetons GitLab sont de la tranche locale, connexion allumée (`prd#d41`, `adr-087`).
 Une fois `ftr-009` livrée : lier ou délier des pages racines Neurones et voir leur lisibilité pour soi, saisir, remplacer ou retirer son propre token Neurones, importer une page liée dans l'inbox ; lier, délier et importer passent par une conversation et « OK » (`req-060`, `req-061`, `req-063`, `adr-066`)
 
 ## Accès depuis
@@ -25,7 +25,7 @@ La navigation de l'espace ; l'étape des connexions de sc-012 ; l'accès direct 
 |---|---|---|
 | st1 | Jeton des repositories de code avec un droit d'écriture | Message d'état « Ce jeton donne un droit d'écriture sur le code. Utilisez un jeton en lecture seule. » ; rien n'est enregistré (`jrn-011#s4`) |
 | st2 | Jeton refusé par GitLab | Message d'état qui dit lequel des deux jetons est refusé et pourquoi (expiré, droits insuffisants, mauvais repository) (`jrn-011`) |
-| st3 | Jeton qui expire bientôt | Dès que l'échéance d'un jeton est à 14 jours ou moins, message d'état qui donne la date d'expiration et mène au remplacement de ce jeton ; à 15 jours, aucun avertissement (`req-045#ac2`, `req-045#ac6`, `adr-052`) |
+| st3 | Jeton qui expire bientôt | Dès que l'échéance d'un jeton est à 14 jours ou moins, message d'état qui donne la date d'expiration et mène au remplacement de ce jeton ; à 15 jours, aucun avertissement (`req-045#ac2`, `req-045#ac6`, `adr-098`) |
 | st4 | Aucun repository de code lié | La phrase « Aucun repository de code n'est lié. » ; le setup continue (`jrn-011`) `[hypothèse]` pour la phrase |
 | st5 | Jeton expiré | Message d'état qui dit que le jeton a expiré, avec sa date, et mène au remplacement (`req-045#ac4`) |
 | st6 | Jeton à saisir de nouveau | Le jeton qui ne se déchiffre plus avec la clé du poste est montré à saisir de nouveau, jamais présent (`req-043#ac8`) |

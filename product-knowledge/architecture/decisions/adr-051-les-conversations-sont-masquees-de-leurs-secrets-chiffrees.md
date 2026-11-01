@@ -2,7 +2,7 @@
 id: adr-051
 type: adr
 title: "Les conversations sont masquées de leurs secrets, chiffrées par l'application et lues par peu de personnes"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

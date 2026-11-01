@@ -2,7 +2,7 @@
 id: adr-071
 type: adr
 title: "Là où le remote du vault se lit, le back end le relit au moins toutes les 30 s et à chaque « actualiser », et avance le clone et sa copie de travail en avance rapide"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

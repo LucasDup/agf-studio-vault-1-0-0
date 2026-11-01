@@ -9,7 +9,7 @@ provenance: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-038, adr-046]
+adrs: [adr-097, adr-083]
 ---
 
 # req-035 · Toutes les connexions sont chiffrées en TLS avec vérification du certificat
@@ -29,3 +29,9 @@ sécurité
 ## Vérification
 
 Revue de la configuration à chaque version, et test qui présente un certificat invalide à chaque connexion et vérifie qu'elle est refusée ; le développeur produit le rapport.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-038, adr-046 devient adr-097, adr-083, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

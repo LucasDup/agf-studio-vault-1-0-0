@@ -2,7 +2,7 @@
 id: adr-037
 type: adr
 title: "La plateforme ajoute cinq ports à l'hexagonal : runtime d'agents, espace git, secrets, identité, mesure d'usage"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

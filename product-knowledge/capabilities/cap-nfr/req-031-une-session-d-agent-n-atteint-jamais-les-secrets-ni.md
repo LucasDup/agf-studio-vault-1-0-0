@@ -9,7 +9,7 @@ provenance: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-046, adr-047]
+adrs: [adr-083, adr-047]
 ---
 
 # req-031 · Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session
@@ -29,3 +29,9 @@ sécurité
 ## Vérification
 
 Test d'isolation automatisé, lancé à chaque nouvelle version de l'image de session, sur un environnement de recette avec deux sessions de deux utilisateurs ouvertes en même temps ; le développeur produit le rapport du test.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-046, adr-047 devient adr-083, adr-047, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

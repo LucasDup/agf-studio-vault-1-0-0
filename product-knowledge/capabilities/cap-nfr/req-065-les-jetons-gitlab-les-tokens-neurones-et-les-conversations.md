@@ -11,7 +11,7 @@ opportunities:
 features:
   - ftr-009
 replaces: req-033
-adrs: [adr-051, adr-052, adr-066]
+adrs: [adr-098, adr-066]
 ---
 
 # req-065 · Les jetons GitLab, les tokens Neurones et les conversations sont chiffrés en base

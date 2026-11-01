@@ -36,7 +36,7 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 ## Références
 
 - adr-058 — le contrat d'une feature s'écrit d'abord dans son dossier
-- adr-052 — les jetons GitLab sont chiffrés au repos
+- adr-098 — les jetons GitLab sont chiffrés au repos
 - contrat space-gitlab-tokens (`space-gitlab-tokens.yaml`) — état et saisie des jetons GitLab d'un espace
 - `agf-studio-back:contracts/openapi.yaml` — le fichier à compléter
 

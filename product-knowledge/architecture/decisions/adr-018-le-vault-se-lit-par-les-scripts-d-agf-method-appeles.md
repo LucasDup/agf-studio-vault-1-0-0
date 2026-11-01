@@ -2,7 +2,7 @@
 id: adr-018
 type: adr
 title: "Le vault se lit par les scripts d'agf-method, appelés comme processus ; le frontmatter ne s'analyse que pour le rendu"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

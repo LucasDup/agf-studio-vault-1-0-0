@@ -2,7 +2,7 @@
 id: adr-034
 type: adr
 title: "Le journal des décisions lit les entrées des artefacts et de product-delivery/history/, trié par la date de l'entrée"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-020

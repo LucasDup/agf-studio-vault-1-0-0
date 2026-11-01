@@ -10,7 +10,7 @@ slice: null
 opportunities: []
 features: [ftr-011]
 replaces: null
-adrs: [adr-082]
+adrs: [adr-084]
 ---
 
 # req-088 · Relire les changements indexés et approuver exactement leur commit
@@ -77,3 +77,6 @@ La fin de workflow et sa publication sont distinctes de cette approbation ; la c
 - **d3** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (mandat du product owner, 2026-10-31)
   - Décidé par : coordinateur (mandat du product owner, 2026-10-31)
+- **d4** · 2026-11-01 · Correction en place de la liste `adrs` : adr-082 devient adr-084, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

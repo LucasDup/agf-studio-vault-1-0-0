@@ -38,13 +38,13 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - Le setup guidé (`ftr-004`).
 - Le contrôle d'appartenance à l'organisation : un jeton du compte ne le permet pas, la liste de logins en tient lieu sur le poste, raccourci supposé pour démarrer (`adr-064`) ; il reste à `ftr-001` (`req-041`).
 - Les conversations avec la connexion allumée : jeton Copilot, commits signés, push du vault au « OK » (`req-059`, `ftr-008`).
-- La conversation avec la connexion éteinte : `ftr-002`, inchangée (`adr-065`).
+- La conversation avec la connexion éteinte : `ftr-002`, inchangée (`adr-087`).
 
 **Contraintes**
 
-- La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-065` et `adr-064` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
-- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par un tmpfs ; il n'est ni stocké, ni renvoyé, ni journalisé (`adr-064`, `adr-046`, `req-032`).
-- Les jetons GitLab sont chiffrés au repos selon `adr-052` (`req-033`) ; connexion allumée, le back end ne démarre pas sans la clé de chiffrement ni la clé du pseudonyme (`adr-065`, `adr-050`).
+- La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-087` et `adr-064` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
+- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par un tmpfs ; il n'est ni stocké, ni renvoyé, ni journalisé (`adr-064`, `adr-083`, `req-032`).
+- Les jetons GitLab sont chiffrés au repos selon `adr-098` (`req-033`) ; connexion allumée, le back end ne démarre pas sans la clé de chiffrement ni la clé du pseudonyme (`adr-087`, `adr-097`).
 - Un seul droit dans l'espace démo : tout compte de la liste peut saisir les jetons GitLab (`prd#d29`).
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 

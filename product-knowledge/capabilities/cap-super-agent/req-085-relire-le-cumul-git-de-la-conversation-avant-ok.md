@@ -10,7 +10,7 @@ slice: null
 opportunities: []
 features: [ftr-011]
 replaces: null
-adrs: [adr-082]
+adrs: [adr-084]
 ---
 
 # req-085 · Relire le cumul Git de la conversation avant « Terminer et publier »
@@ -55,7 +55,7 @@ Et le premier diff ne remplace pas ce cumul
 
 ## Hors périmètre
 
-- La portée globale de l’intégration est conservée ; adr-082 remplace le déclenchement historique et interdit la résolution automatique des conflits. « Valider et enregistrer le commit » reste une action distincte (req-088). Révisions comparées, changements survenus après la relecture, fichiers supprimés, renommés ou binaires et échecs de lecture : sc-014#q1.
+- La portée globale de l’intégration est conservée ; adr-084 remplace le déclenchement historique et interdit la résolution automatique des conflits. « Valider et enregistrer le commit » reste une action distincte (req-088). Révisions comparées, changements survenus après la relecture, fichiers supprimés, renommés ou binaires et échecs de lecture : sc-014#q1.
 
 ## Décisions
 
@@ -71,3 +71,9 @@ Et le premier diff ne remplace pas ce cumul
 - **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (sous mandat du product owner ; req-085 ne remplace rien et n'a pas de provenance)
   - Décidé par : coordinateur (sous mandat du product owner ; req-085 ne remplace rien et n'a pas de provenance)
+- **d5** · 2026-11-01 · Correction de référence : adr-082 devient adr-084 pour le déclenchement de l'intégration et l'interdiction de résoudre un conflit automatiquement. Aucun comportement, critère ni statut ne change.
+  - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
+  - Décidé par : Architect (mandat du product owner)
+- **d6** · 2026-11-01 · Correction en place de la liste `adrs` : adr-082 devient adr-084, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

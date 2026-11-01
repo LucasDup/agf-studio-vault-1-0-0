@@ -2,7 +2,7 @@
 id: adr-056
 type: adr
 title: "Chaque session d'agent démarre sur le super agent, configuré par l'espace pour prendre la voix des autres agents et exécuter leurs skills"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

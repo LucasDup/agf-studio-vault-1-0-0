@@ -2,7 +2,7 @@
 id: adr-080
 type: adr
 title: "Le diff source utilise le cœur diff2html avec le patch original et des contrôles natifs"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

@@ -2,7 +2,7 @@
 id: adr-060
 type: adr
 title: "L'historique git et le diff se lisent par JGit ; l'auteur s'affiche tel que git l'enregistre, l'identité du commit étant celle de l'utilisateur qui a demandé"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-019

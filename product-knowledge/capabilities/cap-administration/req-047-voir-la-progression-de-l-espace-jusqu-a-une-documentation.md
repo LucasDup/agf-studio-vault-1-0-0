@@ -110,7 +110,7 @@ Alors la ligne opportunity dit « 1/3 »
 ## Hors périmètre
 
 - Ce qui rend un artefact fait suit son statut de fin de documentation : active pour PRD, KPI, glossaire, capability, journey, design, experience et architecture ; pour un requirement, active ou rangé dans une feature validated, ready ou in-progress ; pour une opportunity, listée dans `promoted_opportunities` de `uv run agf-method/scripts/links.py overview`, c'est-à-dire citée par un requirement qui n'est pas retired (`promoted` est calculé, jamais un statut écrit ; `ftr-004#d25`) ; une opportunity dropped n'est comptée ni dans les faits ni dans le total (ac5).
-- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-043`) ; le délai de 60 s suit `adr-071` (remote relu au moins toutes les 30 s, progression relue par le front toutes les 30 s).
+- Le délai de lecture de 10 s est celui des appels aux scripts d'agf-method (`adr-093`) ; le délai de 60 s suit `adr-095` (remote relu au moins toutes les 30 s, progression relue par le front toutes les 30 s).
 - Le guide de premier usage (voir req-046).
 
 ## Décisions

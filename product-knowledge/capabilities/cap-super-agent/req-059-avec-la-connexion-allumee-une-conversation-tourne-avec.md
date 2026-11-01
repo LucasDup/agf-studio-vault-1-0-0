@@ -137,5 +137,5 @@ Et l'auteur du commit est celui de la configuration git du poste
 
 ## Hors périmètre
 
-- La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne dans le clone sans push et prend le jeton Copilot du poste ; avec un jeton du vault configuré, « OK » pousse comme ici (ac12, `adr-070`, `prd#d44`).
-- Le push de la branche de conversation à chaque tour, que `adr-048` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK » `[hypothèse]`.
+- La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne dans le clone sans push et prend le jeton Copilot du poste ; avec un jeton du vault configuré, « OK » pousse comme ici (ac12, `adr-087`, `prd#d44`).
+- Le push de la branche de conversation à chaque tour, que `adr-084` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK » `[hypothèse]`.

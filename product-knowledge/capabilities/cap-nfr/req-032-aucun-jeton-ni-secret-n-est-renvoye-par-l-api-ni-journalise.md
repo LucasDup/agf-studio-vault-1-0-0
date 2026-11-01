@@ -9,7 +9,7 @@ provenance: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-051, adr-052]
+adrs: [adr-098]
 ---
 
 # req-032 · Aucun jeton ni secret n'est renvoyé par l'API ni journalisé
@@ -29,3 +29,9 @@ sécurité
 ## Vérification
 
 Jetons marqueurs injectés en recette, puis recherche automatisée de leur valeur dans les réponses enregistrées, les journaux et les conversations en base ; le développeur produit le rapport à chaque version.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-051, adr-052 devient adr-098, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

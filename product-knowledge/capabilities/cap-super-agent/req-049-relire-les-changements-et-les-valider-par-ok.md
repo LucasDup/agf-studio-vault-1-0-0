@@ -55,8 +55,8 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
 
 - Le refus de fusion en cas de conflit ou d'erreur de contrôle (voir req-050).
 - Un participant invité qui clique « OK » : tranche partagée, voir `req-052#ac3`.
-- Dans la tranche locale, connexion éteinte, l'identité du commit est celle de la configuration git du poste (`adr-065`, `prd#d32`).
-- Avec la connexion allumée sur le poste, l'identité du commit vient du compte GitHub connecté et le vault est poussé au « OK » : voir `req-059` (`adr-065`).
+- Dans la tranche locale, connexion éteinte, l'identité du commit est celle de la configuration git du poste (`adr-087`, `prd#d32`).
+- Avec la connexion allumée sur le poste, l'identité du commit vient du compte GitHub connecté et le vault est poussé au « OK » : voir `req-059` (`adr-087`).
 
 ## Décisions
 
@@ -70,3 +70,6 @@ Alors aucun changement n'est fusionné dans la branche principale du vault
 - **d3** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par analyst (mandat du product owner)
   - Décidé par : analyst (mandat du product owner)
+- **d4** · 2026-11-01 · Correction de référence : les deux mentions d'adr-065 (identité du commit et push au « OK » sur le poste) citent adr-087, qui porte les deux profils. Aucun comportement, critère ni statut ne change.
+  - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
+  - Décidé par : Architect (mandat du product owner)

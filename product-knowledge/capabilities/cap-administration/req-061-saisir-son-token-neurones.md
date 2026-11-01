@@ -109,6 +109,6 @@ Et aucun écran de saisie du token n'est proposé
 
 ## Hors périmètre
 
-- Le chiffrement du token Neurones en base : `req-065`, qui remplace `req-033`, et `adr-052`.
+- Le chiffrement du token Neurones en base : `req-065`, qui remplace `req-033`, et `adr-098`.
 - L'expiration du token : Neurones ne la donne pas à la lecture `[hypothèse]` ; un token expiré se découvre à son refus (`req-062`).
 - Le token Neurones d'un utilisateur de VS Code reste dans `agf-method/.env` (`agf-method/help/neurones.md`).

@@ -2,7 +2,7 @@
 id: adr-069
 type: adr
 title: "Chaque donnée de la plateforme a un seul écrivain ; tout membre de l'espace choisit les repositories liés"
-status: proposed
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-050

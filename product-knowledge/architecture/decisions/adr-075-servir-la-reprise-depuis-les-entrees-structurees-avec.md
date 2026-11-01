@@ -2,7 +2,7 @@
 id: adr-075
 type: adr
 title: Servir la reprise depuis les entrées structurées avec une lecture bornée
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

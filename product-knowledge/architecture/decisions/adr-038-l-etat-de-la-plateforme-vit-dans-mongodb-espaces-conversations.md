@@ -2,7 +2,7 @@
 id: adr-038
 type: adr
 title: "L'état de la plateforme vit dans MongoDB : espaces, conversations, événements d'usage ; le vault reste la source des artefacts"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-027

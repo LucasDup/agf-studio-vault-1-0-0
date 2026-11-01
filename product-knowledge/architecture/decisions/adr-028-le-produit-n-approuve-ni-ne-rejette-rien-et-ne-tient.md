@@ -2,7 +2,7 @@
 id: adr-028
 type: adr
 title: "Le produit n'approuve ni ne rejette rien et ne tient aucune revue de gouvernance ni statut de rejet"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-005

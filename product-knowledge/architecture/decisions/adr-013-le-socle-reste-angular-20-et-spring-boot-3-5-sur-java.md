@@ -2,7 +2,7 @@
 id: adr-013
 type: adr
 title: "Le socle reste Angular 20 et Spring Boot 3.5 sur Java 21, en architecture hexagonale gardée par ArchUnit"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

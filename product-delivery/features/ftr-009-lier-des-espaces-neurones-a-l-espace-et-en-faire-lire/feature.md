@@ -36,13 +36,13 @@ Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-mê
 - Une synchronisation périodique des pages : tout se fait à la demande.
 - Les pièces jointes des pages.
 - L'étape « lier un espace Neurones » du guide de premier usage : `ftr-004`, une fois cette feature livrée.
-- Le profil partagé et la connexion éteinte : la feature suit le profil local connexion allumée (`adr-065`).
+- Le profil partagé et la connexion éteinte : la feature suit le profil local connexion allumée (`adr-087`).
 
 **Contraintes**
 
-- Seul agf-method écrit le vault : lier, délier et importer sont des demandes au super agent, relues et validées par « OK » (`adr-066`, `adr-042`).
+- Seul agf-method écrit le vault : lier, délier et importer sont des demandes au super agent, relues et validées par « OK » (`adr-066`, `adr-073`).
 - Deux changements d'agf-method sont nécessaires et remontés à l'umbrella : déclarer une page racine liée dans la configuration du vault, et copier une page lue dans `inbox/neurones-cache/` ; la feature ne commence pas sa construction avant qu'ils existent `[hypothèse]`.
-- Le token Neurones est chiffré selon `adr-052` et ne passe au conteneur de session que par son entrée standard (`adr-066`, `adr-064`, `req-032`).
+- Le token Neurones est chiffré selon `adr-098` et ne passe au conteneur de session que par son entrée standard (`adr-066`, `adr-064`, `req-032`).
 - Une date s'affiche en JJ/MM/AAAA (`experience#d7`).
 
 ## Évolutions d'interface

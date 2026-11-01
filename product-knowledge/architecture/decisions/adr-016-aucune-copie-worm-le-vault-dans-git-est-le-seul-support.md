@@ -2,7 +2,7 @@
 id: adr-016
 type: adr
 title: "Aucune copie WORM : le vault dans git est le seul support durable"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-003

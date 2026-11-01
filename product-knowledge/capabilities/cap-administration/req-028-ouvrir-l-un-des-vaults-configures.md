@@ -69,7 +69,7 @@ Le délai de 10 secondes est une `[hypothèse]` que le product owner confirme ; 
 
 ## Hors périmètre
 
-- Déclarer l'espace dans la configuration du poste : la configuration du profil local le porte (`adr-053`).
+- Déclarer l'espace dans la configuration du poste : la configuration du profil local le porte (`adr-087`).
 - Choisir entre plusieurs espaces, et se connecter : tranche partagée (`prd#d32`, voir `cap-acces`).
 - Lister les artefacts de l'espace ouvert (voir `cap-consultation`).
 
@@ -88,3 +88,6 @@ _1 décision remplacée, voir l'historique._
 - **d4** · 2026-10-23 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d5** · 2026-11-01 · Correction de référence : le texte citait adr-053, remplacée ; il cite adr-087, qui porte la configuration du profil local et l'espace déclaré par le trigramme. Aucun comportement, critère ni statut ne change.
+  - Raison : Consolidation des ADR autorisée par architecture#d65 ; correction de référence vivante uniquement (mission 73-B).
+  - Décidé par : Architect (mandat du product owner)

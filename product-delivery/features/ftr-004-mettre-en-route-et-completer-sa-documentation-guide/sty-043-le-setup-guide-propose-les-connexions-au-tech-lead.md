@@ -29,12 +29,12 @@ Le contenu des étapes de connexion et de choix des repositories reste celui de 
 ## Limites
 
 - À ne pas modifier : les écrans de connexion et de repositories liés, que le setup ne fait que relier.
-- À ne pas modifier : les artefacts du vault, que seule une conversation avec « OK » écrit (`adr-042`).
+- À ne pas modifier : les artefacts du vault, que seule une conversation avec « OK » écrit (`adr-073`).
 
 ## Références
 
 - jrn-012 — mettre en route notre espace
-- adr-042 — chaque étape qui écrit un artefact passe par une conversation et « OK »
+- adr-073 — chaque étape qui écrit un artefact passe par une conversation et « OK »
 - `sc-012`, `sc-012#st2`
 - `contracts/space-setup.yaml` (ftr-004) — les routes `getSpaceSetup` et `updateSpaceSetup`, à mettre en œuvre par le back end (ftr-004#q7)
 

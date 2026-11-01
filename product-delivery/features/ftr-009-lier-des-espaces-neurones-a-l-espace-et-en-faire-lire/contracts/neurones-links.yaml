@@ -42,7 +42,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: La lecture de la configuration du vault échoue ou dépasse le délai (`neurones-links-unavailable`, adr-043).
+          description: La lecture de la configuration du vault échoue ou dépasse le délai (`neurones-links-unavailable`, adr-093).
           headers:
             Retry-After:
               schema:
@@ -74,7 +74,7 @@ components:
         importedAt:
           type: [string, "null"]
           format: date
-          description: Date du dernier import dans `inbox/neurones-cache/<pageId>/`, telle que la sortie du script d'import d'agf-method la donne ; provisoirement lue dans l'en-tête des fichiers importés de la branche principale, selon adr-018 (adr-066) ; nulle si la page n'a jamais été importée (req-063#ac1, ac3).
+          description: Date du dernier import dans `inbox/neurones-cache/<pageId>/`, telle que la sortie du script d'import d'agf-method la donne ; provisoirement lue dans l'en-tête des fichiers importés de la branche principale, selon adr-093 (adr-066) ; nulle si la page n'a jamais été importée (req-063#ac1, ac3).
     Problem:
       type: object
       required: [title, status, code]

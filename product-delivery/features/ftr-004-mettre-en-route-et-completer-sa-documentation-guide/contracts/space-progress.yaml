@@ -39,7 +39,7 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
         "503":
           description: |
-            Le vault ne peut pas être lu, ou la lecture dépasse le délai (`space-progress-unavailable`, délai de 10 secondes [hypothèse], adr-043).
+            Le vault ne peut pas être lu, ou la lecture dépasse le délai (`space-progress-unavailable`, délai de 10 secondes [hypothèse], adr-093).
             Le front dit que la progression est indisponible ; aucun type n'est jamais renvoyé ni montré à faire quand le vault ne se lit pas, et aucun dernier état lu n'est montré à la place (req-047#ac6, ftr-004#d19).
           headers:
             Retry-After:

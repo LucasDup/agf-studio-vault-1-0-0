@@ -35,7 +35,7 @@ Un membre de l'espace voit sur l'accueil les dix types de la connaissance produi
 
 - jrn-012#d1 — seuls les types de la connaissance produit comptent
 - jrn-014 — compléter la documentation de notre produit
-- adr-018 — le vault se lit par les scripts d'agf-method
+- adr-093 — le vault se lit par les scripts d'agf-method
 - `contracts/space-progress.yaml` (ftr-004) — la route `getSpaceProgress`, à mettre en œuvre par le back end (ftr-004#q7)
 - `sc-015`, `sc-015#st2`, `sc-015#st3`
 

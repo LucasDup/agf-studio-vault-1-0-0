@@ -2,7 +2,7 @@
 id: adr-050
 type: adr
 title: "Chaque donnée de la plateforme a un seul écrivain ; l'espace se désigne par son trigramme ; le pseudonyme est stable et secret"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

@@ -2,7 +2,7 @@
 id: adr-055
 type: adr
 title: "La réponse d'un agent arrive au front en flux, par Server-Sent Events sur une route de la conversation ; le reste de l'API reste en requête-réponse"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

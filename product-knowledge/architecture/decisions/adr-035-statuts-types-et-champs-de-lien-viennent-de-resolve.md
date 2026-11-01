@@ -2,7 +2,7 @@
 id: adr-035
 type: adr
 title: "Statuts, types et champs de lien viennent de resolve.py --artefact ; la famille de pastille est calculée par le back end d'après le design"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-021

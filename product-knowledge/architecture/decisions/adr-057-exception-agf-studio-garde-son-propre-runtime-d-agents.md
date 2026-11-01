@@ -2,7 +2,7 @@
 id: adr-057
 type: adr
 title: "Exception : agf-studio garde son propre runtime d'agents et sa propre couche git, en double de ceux d'agf-orchestrator, jusqu'à ce que l'orchestrateur sépare ce runtime"
-status: accepted
+status: superseded
 template_version: 1
 kind: exception
 supersedes: null

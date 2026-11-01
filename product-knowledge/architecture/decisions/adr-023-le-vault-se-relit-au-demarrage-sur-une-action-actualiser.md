@@ -2,7 +2,7 @@
 id: adr-023
 type: adr
 title: "Le vault se relit au démarrage, sur une action « actualiser » et périodiquement sur le HEAD ; aucun webhook"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-011

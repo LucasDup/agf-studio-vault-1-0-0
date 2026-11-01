@@ -212,7 +212,7 @@ Et « inbox/annexe.docx » n'est dans aucun changement
 
 - Les formats admis `[hypothèse]` : `.md`, `.txt`, `.csv`, `.pdf`, `.docx`, `.xlsx`, `.pptx`, `.png`, `.jpg` et `.zip` ; la taille de 20 Mo par fichier joint, les 100 Mo et les 500 fichiers d'une archive décompressée `[hypothèse]` ; une archive dans l'archive gardée comme fichier, sans être décompressée `[hypothèse]`.
 - Le back end dépose le fichier dans `inbox/` du worktree après ses contrôles, puis l'agent écrit le résumé par `agf-inbox` dans le même worktree, avant le « OK » (`adr-073`) ; un nom simple n'a ni `/`, ni `\`, ni `..`, ni caractère de contrôle, ni point initial (`adr-073`).
-- Le contrôle des secrets porte sur le texte des formats texte (`.md`, `.txt`, `.csv`) et sur le texte extrait des `.docx`, `.xlsx`, `.pptx` et `.pdf`, contre tous les jetons du poste (`adr-070`, `adr-073`) ; l'outil d'extraction est une `[hypothèse]` ; une image (`.png`, `.jpg`) n'a pas de texte contrôlé ; le contrôle du diff avant chaque commit reste (`adr-070`).
+- Le contrôle des secrets porte sur le texte des formats texte (`.md`, `.txt`, `.csv`) et sur le texte extrait des `.docx`, `.xlsx`, `.pptx` et `.pdf`, contre tous les jetons du poste (`adr-087`, `adr-073`) ; l'outil d'extraction est une `[hypothèse]` ; une image (`.png`, `.jpg`) n'a pas de texte contrôlé ; le contrôle du diff avant chaque commit reste (`adr-087`).
 - Le résumé lui-même : `agf-inbox` l'écrit selon la méthode.
 - Le dépôt dans l'inbox d'une page Neurones (voir `req-063`).
 </content>

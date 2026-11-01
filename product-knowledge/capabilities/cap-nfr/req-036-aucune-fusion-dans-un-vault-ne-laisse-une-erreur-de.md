@@ -9,7 +9,7 @@ provenance: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-048, adr-049]
+adrs: [adr-084, adr-086]
 ---
 
 # req-036 · Aucune fusion dans un vault ne laisse une erreur de check.py
@@ -29,3 +29,9 @@ conformité
 ## Vérification
 
 Test automatisé en recette : deux conversations du même espace créent chacune un artefact du même type, puis valident l'une après l'autre ; la seconde fusion doit être bloquée tant que l'ID en double n'est pas corrigé ; le développeur le lance à chaque version.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Correction en place de la liste `adrs` : adr-048, adr-049 devient adr-084, adr-086, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

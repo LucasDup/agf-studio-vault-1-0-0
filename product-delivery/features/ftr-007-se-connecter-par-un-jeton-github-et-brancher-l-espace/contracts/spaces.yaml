@@ -17,7 +17,7 @@ paths:
                     items:
                       $ref: "#/components/schemas/Space"
         "404":
-          description: Connexion désactivée (`login-disabled`, req-058#ac12, adr-072).
+          description: Connexion désactivée (`login-disabled`, req-058#ac12, adr-087).
           content:
             application/problem+json:
               schema:

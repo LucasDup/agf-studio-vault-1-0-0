@@ -10,7 +10,7 @@ slice: null
 opportunities: []
 features: []
 replaces: null
-adrs: [adr-074, adr-047]
+adrs: [adr-093, adr-047]
 ---
 
 # req-040 · La plateforme est disponible 99,5 % du temps chaque mois
@@ -36,3 +36,6 @@ Sonde de supervision qui ouvre l'espace de test et démarre une conversation tou
 - **d1** · 2026-10-29 · Mission 21 : la référence de gouvernance adr-043 devient adr-074 après sa supersession par la méthode ; aucun comportement, critère ni statut du requirement ne change.
   - Raison : adr-074 conserve les choix de déploiement et la borne des scripts d’adr-043 ; correction de référence vivante uniquement. Les anciennes stories done et les décisions historiques ne sont pas réécrites.
   - Décidé par : analyst
+- **d2** · 2026-11-01 · Correction en place de la liste `adrs` : adr-074, adr-047 devient adr-093, adr-047, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

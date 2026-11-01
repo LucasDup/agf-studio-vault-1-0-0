@@ -2,7 +2,7 @@
 id: adr-062
 type: adr
 title: "agf-studio ne fait jamais tourner les rôles de la factory : il demande à l'orchestrateur de lancer un run pour une feature de l'espace et en relit l'état"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-061

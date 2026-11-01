@@ -2,7 +2,7 @@
 id: adr-015
 type: adr
 title: "Aucune chaîne de hash ni signature : le produit ne tient pas de journal signé"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-002

@@ -2,7 +2,7 @@
 id: adr-029
 type: adr
 title: "Aucune demande de modification n'est tenue par le produit, ni en base ni dans git"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-008

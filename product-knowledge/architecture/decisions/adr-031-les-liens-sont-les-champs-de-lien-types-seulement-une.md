@@ -2,7 +2,7 @@
 id: adr-031
 type: adr
 title: "Les liens sont les champs de lien typés seulement ; une mention d'ID dans un corps n'est pas un lien"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: adr-022

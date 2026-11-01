@@ -14,7 +14,7 @@ capabilities: [cap-acces, cap-administration]
 Le tech lead d'un trigramme, le jour où son équipe passe à agf-studio : il a l'habilitation agf-studio du trigramme et les droits Maintainer sur le vault et les repositories de code dans GitLab `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `prd#d25`, `prd#d28`).
 Il veut brancher l'espace vite, puis laisser son équipe le mettre en route `[déclaré]` (`cap-administration#d5`).
 Tout membre de l'espace peut faire les connexions ; le tech lead les fait ici parce qu'il a les droits dans GitLab `[déclaré]` (`ftr-004#d17`).
-Dans la tranche locale, il se connecte en collant un jeton GitHub fine-grained de son compte, et l'espace est celui du trigramme démo, dont la configuration du poste donne la liste des comptes autorisés `[déclaré]` (`prd#d41`, `adr-064`, `adr-065`).
+Dans la tranche locale, il se connecte en collant un jeton GitHub fine-grained de son compte, et l'espace est celui du trigramme démo, dont la configuration du poste donne la liste des comptes autorisés `[déclaré]` (`prd#d41`, `adr-064`, `adr-087`).
 
 ## Objectif
 

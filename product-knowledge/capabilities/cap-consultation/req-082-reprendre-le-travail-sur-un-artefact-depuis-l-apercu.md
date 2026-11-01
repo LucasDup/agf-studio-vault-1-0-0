@@ -10,7 +10,7 @@ slice: reprise
 opportunities: []
 features: [ftr-013]
 replaces: null
-adrs: [adr-074, adr-075, adr-076]
+adrs: [adr-093, adr-076]
 ---
 
 # req-082 · Reprendre le travail sur un artefact depuis l'aperçu du produit
@@ -93,3 +93,6 @@ Et les comptes et le filtre par statut restent accessibles indépendamment de ce
 - **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par analyst (mandat du product owner)
   - Décidé par : analyst (mandat du product owner)
+- **d3** · 2026-11-01 · Correction en place de la liste `adrs` : adr-074, adr-075, adr-076 devient adr-093, adr-076, les ADR cités étant remplacés par les ADR consolidés (architecture#d65). Aucun critère d'acceptation ne change.
+  - Raison : Les ADR cités sont passés superseded ; la liste pointe vers ceux qui portent la règle.
+  - Décidé par : Architect (mandat du product owner d'agf-studio)

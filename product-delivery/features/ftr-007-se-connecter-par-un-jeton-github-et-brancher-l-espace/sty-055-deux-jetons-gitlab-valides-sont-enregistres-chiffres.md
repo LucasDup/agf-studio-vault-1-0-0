@@ -39,7 +39,7 @@ Un membre de l'espace démo saisit le jeton du vault et le jeton du code dans l'
 
 ## Références
 
-- adr-052 — les jetons GitLab sont chiffrés au repos, avec la version de leur clé
+- adr-098 — les jetons GitLab sont chiffrés au repos, avec la version de leur clé
 - adr-084 — le jeton du code est en lecture seule (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts)
 - contrat space-gitlab-tokens (`space-gitlab-tokens.yaml`) — saisie des jetons, codes 400, 422 et 503
 - `sc-013`, `sc-013#st1`, `sc-013#st2`, `sc-013#st13`, `sc-013#st14`, `sc-013#st15`

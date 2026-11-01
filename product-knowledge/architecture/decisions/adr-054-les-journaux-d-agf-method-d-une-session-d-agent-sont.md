@@ -2,7 +2,7 @@
 id: adr-054
 type: adr
 title: "Les journaux d'agf-method d'une session d'agent sont copiés tels quels dans MongoDB à la fin de la conversation"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null

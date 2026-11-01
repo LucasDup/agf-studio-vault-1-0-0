@@ -13,7 +13,7 @@ depends_on: []
 ## Pourquoi
 
 C'est le socle de la tranche partagée (`prd#d41`) : sur le serveur, personne n'entre dans un espace sans la connexion GitHub par le SSO de l'entreprise et l'habilitation par l'annuaire (`prd#d28`, `prd#d30`) `[déclaré]`.
-Sur le poste, la connexion par un jeton collé et les jetons GitLab suffisent (`ftr-007`, `adr-065`) ; le SSO est la partie difficile, que le spike `spk-002` éprouve pour savoir s'il faut demander une ouverture à l'équipe de l'entreprise (`prd#d41`).
+Sur le poste, la connexion par un jeton collé et les jetons GitLab suffisent (`ftr-007`, `adr-087`) ; le SSO est la partie difficile, que le spike `spk-002` éprouve pour savoir s'il faut demander une ouverture à l'équipe de l'entreprise (`prd#d41`).
 Les product owners et les business analysts habilités d'un trigramme sont concernés.
 
 ## Résultat attendu
@@ -39,7 +39,7 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 **Contraintes**
 
 - La connexion GitHub doit respecter la règle OIDC de l'entreprise ou faire l'objet d'une dérogation (`architecture#q31`, `spk-002`).
-- Sur le serveur, la feature suit le profil partagé d'`adr-065` (`adr-041`).
+- Sur le serveur, la feature suit le profil partagé d'`adr-087` (`adr-041`).
 
 ## Évolutions d'interface
 
