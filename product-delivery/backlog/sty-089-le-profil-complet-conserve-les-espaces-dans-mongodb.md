@@ -2,7 +2,7 @@
 id: sty-089
 type: story
 title: Le profil complet conserve les espaces dans MongoDB par un écrivain unique
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -77,5 +77,11 @@ Story de livraison partagée par ftr-007 et ftr-015 : le back end dispose de la 
   - Raison : Revue indépendante de la préparation, du code existant et des six gates de readiness ; décision de construction confirmée par l'orchestrateur après cette revue. Aucune revue du futur code n'est revendiquée.
   - Décidé par : reviewer
 - **d3** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d4** · 2026-11-01 · Verdict global : excellent — revue de code indépendante par le run next_wave_review, sans constat bloquant, et acceptation de l'orchestrateur après réussite terminale des vérifications sur agf-studio-back@d7fa51e3894c06895283e29ec0ef6d1bc6b543ce. sty-089#c1 : nouvelle instance et nouveau client relisent la MongoDB réelle ; c2 : douze créations concurrentes et création répétée conservent le gagnant ; c3 : deux écritures CAS produisent un seul gagnant et refusent la version périmée ; c4 : démarrage applicatif réel sans client MongoDB par défaut, configuration locale inchangée et suite locale existante ; c5 : les trois opérations en panne terminent dans leur budget avec codes fixes, sans cause brute ni canary de credential dans les logs ; c6 : mutation ciblée, autre espace et champs futurs conservés. ci/unit : 793 tests dans 82 classes, zéro échec/erreur et trois skips préexistants dépendant de l'environnement ; ci/mongo : 8 tests réels, zéro échec/erreur/skip ; ci/build et git diff --check réussis. MongoDB 8.0.12 épinglée par digest, driver 5.5.1. Main intégré localement par fast-forward, sans push.
+  - Raison : Preuves : /tmp/agf-sty089-unit.log et /tmp/agf-sty089-unit/junit ; /tmp/agf-sty089-mongo-final.log et /tmp/agf-sty089-mongo-final/junit ; /tmp/agf-sty089-build.log. La revue du code est celle du run indépendant, pas une auto-approbation du builder. Tous les critères sont vérifiés ; la story conserve désormais sa forme de livraison.
+  - Décidé par : reviewer
+- **d5** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
