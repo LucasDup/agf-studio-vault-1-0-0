@@ -319,6 +319,11 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
+- **q45** · 2026-11-01 · open · Comment l'architecture gère-t-elle le caractère éphémère des pods Kubernetes ? Deux points à régler : (1) le pod de session perd son clone frais du vault, le clone de chaque repository de code et sa branche non poussée à chaque redémarrage ou éviction (adr-083 : branche poussée et branche `wip`, reprise `resume`) ; le coût du clonage à chaque création de pod (temps, bande passante GitLab, jeton de lecture) et la perte d'un tour en cours restent à mesurer ; (2) le pod du back end lui-même est éphémère : son clone de lecture du vault par espace (volume EBS d'un seul nœud, adr-095) doit se reconstruire seul au redémarrage, et les verrous et opérations durables (adr-085) ne doivent dépendre d'aucun état du pod. À décider : ce qui est persisté ailleurs que dans le pod, ce qui se reconstruit, et le délai de reprise acceptable pour l'utilisateur.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
 
 ## Décisions
 
@@ -560,3 +565,6 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **d87** · 2026-11-01 · Passage de adr-100 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par Architect (mandat du product owner d'agf-studio)
   - Décidé par : Architect (mandat du product owner d'agf-studio)
+- **d88** · 2026-11-01 · Le product owner confirme les décisions actuelles sur les clones : le back end ne garde que le clone de lecture du vault par espace, le code des repositories liés est cloné par l'auxiliaire git à la création de chaque pod de session (adr-083, adr-087, adr-095, architecture#d59). req-066 est donc à réécrire pour ne pas supposer de clone de code dans le back end.
+  - Raison : Réponse du product owner [déclaré] (2026-11-01) : « Les décisions me semblent bien ». Il demande de voir comment gérer le côté éphémère des pods Kubernetes (question ouverte ci-contre).
+  - Décidé par : product owner d'agf-studio
