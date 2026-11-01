@@ -2,7 +2,7 @@
 id: sty-087
 type: story
 title: "Un refus de lecture trop chargée écrit une ligne de journal sans pile et le front attend Retry-After avant de relire"
-status: ready
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -70,3 +70,12 @@ Quand le limiteur de lectures de la méthode refuse une lecture, le journal du b
 - **d2** · 2026-11-01 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst (confiance du product owner, 2026-11-01)
   - Décidé par : analyst (confiance du product owner, 2026-11-01)
+- **d3** · 2026-11-01 · Périmètre arrêté après la revue : les refus du limiteur sur les lectures d'accueil (reprise, question) et sur le graphe d'un artefact, trois routes où la mesure du 2026-11-01 a vu l'inondation du journal, relèvent de cette story. Les autres routes alimentées par le même limiteur (historique, repositories, journal des décisions, vue d'ensemble, liste, artefact, diff) feront l'objet d'une story de suite. Un échec réel de lecture qui n'est pas un refus du limiteur garde son avertissement avec sa pile.
+  - Raison : Revue indépendante du back (rapport 84) : la story parle du limiteur, qui est unique pour toutes les routes ; le product owner a délégué ce choix (« Je te fais confiance »).
+  - Décidé par : analyst (confiance du product owner, 2026-11-01)
+- **d4** · 2026-11-01 · Preuves et exceptions pour le passage à done. [observé] Back (4c2f48e, 757 tests, 0 échec) : c1 et c2 prouvés par RefusalLogTest et par RefusalLogEndToEndTest sur le vrai chemin du gestionnaire d'erreurs (cent refus en une seconde donnent au plus une ligne, sans pile, aucune au niveau ERROR, canari absent) ; les causes échéance dépassée et file pleine sont produites par le vrai limiteur dans HomeReadCoordinatorCauseTest ; c3 par une comparaison sur le fil du statut, de Retry-After et du corps. Front (9c2c474, 455 tests du profil compact et 2 du profil large, 0 échec) : c4 par une attente exacte de 2, 5 et 9 secondes, c5 par l'attente de 5 secondes sans en-tête, plafond de 60 s et nettoyage à la destruction. Revue indépendante des deux branches (rapports 84) puis corrections (rapports 85). Exceptions acceptées [déclaré] : la cause « places de processus pleines » nomme le rejet du pool de lecture du coordinateur, car le limiteur n'expose pas d'événement distinct pour la saturation de ses quatre places (documenté dans Javadoc) ; le front ne traite le 503 occupé que pour la lecture d'accueil, pas pour la question ; les routes historique, repositories, journal des décisions, vue d'ensemble, liste, artefact et diff passent encore par une pile à chaque refus, story de suite ; la valeur de 5 secondes de c5 reste une [hypothèse] (sty-087#d1).
+  - Raison : Passage à done après fusion de back 4c2f48e et front 9c2c474 sur main.
+  - Décidé par : analyst
+- **d5** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (mandat du product owner, après revue indépendante)
+  - Décidé par : analyst (mandat du product owner, après revue indépendante)
