@@ -2,7 +2,7 @@
 id: req-077
 type: requirement
 title: Rechercher un artefact par son titre ou son ID
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -108,3 +108,6 @@ Et un filtre de statut de l'aperçu ne limite pas cette recherche
 - **d1** · 2026-10-29 · [déclaré] ac5 conserve la recherche quand la lecture est masquée, sans exiger la présence d'une conversation dans son état initial. La preuve spécifique conversation visible est conservée dans req-079#ac9 pour ftr-011 ; aucun comportement de cette intégration n'est déclaré livré par ftr-012.
   - Raison : Le contrôle du découpage a trouvé une dépendance cachée à la conversation absente du code. Généraliser la recherche à tout masquage évite cette dépendance sans supprimer le scénario original, désormais explicite dans la tranche collaboration.
   - Décidé par : analyste, délégation du product owner
+- **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (sous mandat du product owner ; req-077 ne remplace rien et n'a pas de provenance)
+  - Décidé par : coordinateur (sous mandat du product owner ; req-077 ne remplace rien et n'a pas de provenance)

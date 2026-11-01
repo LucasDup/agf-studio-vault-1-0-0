@@ -2,7 +2,7 @@
 id: req-086
 type: requirement
 title: Lire les artefacts dans des onglets liés à leur adresse
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -93,3 +93,9 @@ Et après fermeture le focus rejoint l'onglet sélectionné ou le titre de l'ape
 ## Hors périmètre
 
 - Les quatre accès incluant conversation et invitation restent requis par req-078 dans ftr-011 ; ce requirement fournit leur socle sans les prétendre livrés.
+
+## Décisions
+
+- **d1** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (sous mandat du product owner ; req-086 ne remplace rien et n'a pas de provenance)
+  - Décidé par : coordinateur (sous mandat du product owner ; req-086 ne remplace rien et n'a pas de provenance)

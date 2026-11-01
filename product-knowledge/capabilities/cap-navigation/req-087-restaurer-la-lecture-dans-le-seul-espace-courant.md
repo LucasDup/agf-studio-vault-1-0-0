@@ -2,7 +2,7 @@
 id: req-087
 type: requirement
 title: Restaurer la lecture dans le seul espace courant
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -105,3 +105,6 @@ Et si X a été fermé puis rouvert entre-temps, seule la lecture demandée pour
 - **d3** · 2026-10-29 · Verdict global : excellent — relecture indépendante ID08 : ID04-F1 est résolu par ac5 et ac6 ; la checklist du requirement passe.
   - Raison : [document] Revue des six combinaisons R2 terminé/R1 tardif, des deux issues pendant R2 en attente et des fermetures, sélection et réouverture. ac1 à ac4 et leurs effets sont conservés. Aucune solution technique imposée, aucun test exécuté. Cette nouvelle conclusion porte sur la correction07 ; d1 et d2 restent immuables.
   - Décidé par : reviewer
+- **d4** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par coordinateur (sous mandat du product owner ; req-087 ne remplace rien et n'a pas de provenance)
+  - Décidé par : coordinateur (sous mandat du product owner ; req-087 ne remplace rien et n'a pas de provenance)
