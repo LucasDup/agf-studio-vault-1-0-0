@@ -10,13 +10,13 @@
     "interface": "conversations",
     "base": "conversations-v2.json",
     "baseVersion": "2.0.0",
-    "baseSha256": "6ac18e294a4a914c685ab06b70e0cc1d2fbc6e557c3a5e9b6825fc8f8bee9841",
+    "baseSha256": "9a71d550bb0f28ad1d43b93e78eebf1cdef5a1bc9cf2f30190f6396bcc18bcef",
     "story": "sty-101",
     "requirement": "req-101",
     "standard": "ck:2-architecture#2-3-conception-d-api-rest@a02aa42"
   },
   "x-contract-rules": {
-    "compatibility": "Supplément additif versionné à conversations-v2 2.0.0, sans modifier Operation, Snapshot, Problem, resultLocation, POST completions/confirmations ni les consentements. Références externes aux objets gelés ; le backend résout/rebase ces références lors de la fusion dans son contrat canonique. Les trois GET sont nouveaux, aucune route existante remplacée.",
+    "compatibility": "Supplément additif versionné à conversations-v2 2.0.0 ; erratum de compatibilité explicitement autorisé : Operation.cause.enum inclut JSON null conformément à nullable:true déjà déclaré. Aucun autre changement des champs, chaînes autorisées, required ou fermeture d’Operation ; Snapshot, Problem, resultLocation, POST completions/confirmations et consentements inchangés. Références externes au contrat de base dont l’empreinte est fixée ci-dessus ; le backend résout/rebase ces références lors de la fusion dans son contrat canonique. Les trois GET sont nouveaux, aucune route existante remplacée.",
     "discovery": "L’histoire et toutes les tentatives restent lisibles à chaque ouverture de conversation indépendamment du runtime/pod et de activeOperation. Le front montre les deux côtés et toutes les pages, indique un chargement incomplet jusqu’aux comptes/curseurs finaux. Aucun consentement nouveau exigeant lecture de toutes les pages. La limite de trois reprises de push ne devient jamais une limite du nombre de contrôles après correction humaine.",
     "durability": "Le backend, unique auteur, conserve les deux résultats projetés et leur manifeste atomiquement finalisé avant de rendre la tentative utilisable pour merge. Fragments orphelins ou manifeste absent ne certifient rien. Garder chaque tentative ; ne pas écraser la précédente. Même durée que l’intention durable, sans TTL inventé ni purge au nettoyage du pod. Quota réservé avant contrôle, stockage segmenté ; insuffisance explicite, aucun effacement silencieux. La réutilisation baseline exige SHA, version méthode/image et politique compatibles.",
     "limits": {

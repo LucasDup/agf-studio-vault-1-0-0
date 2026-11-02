@@ -2145,7 +2145,8 @@
               "consistency-failed",
               "cleanup-failed",
               "work-lost",
-              "request-conflict"
+            "request-conflict",
+            null
             ],
             "nullable": true
           },
