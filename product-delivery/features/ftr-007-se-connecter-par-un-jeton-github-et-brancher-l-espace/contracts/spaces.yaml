@@ -55,6 +55,13 @@ components:
           type: string
           enum: [user, viewer]
           description: Rôle courant dans cet espace ; ftr-007 rend uniquement user pour les comptes de la liste démo, sans rôle tech lead ; viewer appartient à ftr-026 et ne confère aucun droit d'écriture.
+        capabilities:
+          type: object
+          description: Disponibilités du service pour le lien espace/vault autorisé ; ne décrit ni la présence des tokens ni une habilitation (ftr-007#d29).
+          properties:
+            gitlabCredentials:
+              type: boolean
+              description: Vrai uniquement si le service explicite de credentials est activé pour ce lien. Faux ou absent interdit au front les requêtes automatiques de métadonnées, la navigation de configuration et les avertissements de tokens manquants.
     Problem:
       type: object
       required: [title, status, code]

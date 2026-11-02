@@ -39,7 +39,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "404":
-          description: Connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
+          description: Gestion des credentials désactivée pour cet espace (`gitlab-credentials-disabled`, ftr-007#d29), connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
           content:
             application/problem+json:
               schema:
@@ -111,7 +111,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "404":
-          description: Connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
+          description: Gestion des credentials désactivée pour cet espace (`gitlab-credentials-disabled`, ftr-007#d29), connexion désactivée (`login-disabled`), ou espace inconnu (`space-not-found`).
           content:
             application/problem+json:
               schema:
