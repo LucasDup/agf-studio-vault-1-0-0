@@ -2,7 +2,7 @@
 id: sty-095
 type: story
 title: "Le contrat signé valide les opérations métier de l’auxiliaire et sa fermeture gardée"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: [sty-090]
@@ -54,5 +54,11 @@ Cette story de livraison applique le contrat interne métier, nécessaire aux co
   - Raison : Revue indépendante de cette story, de ses références et des six gates ready ; critères observables, tranche bornée, portée complète et dépendances vérifiées. Aucun constat élevé ou critique. Préparation acceptée par l’orchestrateur, sans preuve d’implémentation ni approbation humaine.
   - Décidé par : reviewer
 - **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d3** · 2026-11-02 · Verdict global : excellent — sty-095 est vérifiée et intégrée localement dans agf-studio-back@39643dc. [observé] c1 : producteur et consommateur appliquent les formes fermées et refusent les résultats incompatibles ; les effets distants non prouvés restent inconnus, les noms de repositories sont corrélés exactement et les refs Git invalides n’atteignent pas un handler. c2 : close est reconnu et son handler absent reste refusé. c3 : les garanties de signature, anti-rejeu, clôture et reprise sont conservées. c4 : toutes les opérations et les deux variantes check sont contrôlées sans activation du runtime. [mesure] 607 assertions indépendantes sur le candidat a189d23, puis 369 tests combinés dans 21 classes sans échec, erreur ni test ignoré et packaging réussi sur le commit intégré.
+  - Raison : Revue finale indépendante après les trois corrections contradictoires ; comparaison des contrats acceptés et tests de frontières signées. L’orchestrateur a accepté le candidat et autorisé l’intégration locale et la clôture. Preuves : /private/tmp/agf-protocol-final-review/results.txt ; /tmp/agf-protocol-combined-tests/summary.json ; /tmp/agf-protocol-combined-build.log. Aucun handler Git, image Docker ni profil complet n’est déclaré livré par cette story.
+  - Décidé par : reviewer
+- **d4** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
