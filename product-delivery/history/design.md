@@ -17,6 +17,12 @@ Origine : design · corrected · 2026-10-29 · UX Designer · r1
   - Remplace : design#d13
   - Décidé par : product owner d’agf-studio
 
+Origine : design · replaced · 2026-11-02 · exécution headless · r1
+- **d20** · 2026-10-29 · [déclaré] Les liens sortants et entrants et le graphe local de sc-005 rejoignent la navigation gauche existante, dans « Liens de cet artefact », repliable, identifié par le titre et la clé de l’artefact courant. Les listes précèdent le graphe. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Sur grand écran, le corps bénéficie de toute la largeur ainsi libérée. À 700 px et moins, la commande de navigation existante montre la navigation gauche et son contexte ; sélectionner un artefact revient au lecteur. Navigation et lecture restent toutes deux accessibles par cette commande, avec focus utilisable. Entre 701 et 800 px, la navigation reste présente et le lecteur garde ses espacements compacts. Cette adaptation ne vaut que pour la composition lecture/navigation demandée : elle remplace ici l’ancienne exclusion sous 1280 px, sans promettre une refonte mobile générale. Le corps Markdown utilise la largeur disponible dans le panneau central, sans réserve latérale pour les liens ou le graphe et sans plafond de 72 caractères. Le lecteur a un remplissage intérieur `gutter` (24 px) au-delà de 800 px et `space-md` (16 px) à 800 px et moins, sur ses quatre côtés ; ces tokens existent déjà. La table source conserve ses identifiants entiers, par exemple cp1 ; si elle dépasse la largeur disponible, son défilement horizontal reste local et accessible au clavier.
+  - Raison : F2 de revue 30 et nouvelle direction explicite de mission 36. Les tokens gutter=24 px et space-md=16 px sont présents dans le front. Le placement courant remplace la disposition historique à droite et la largeur de req-074#ac3 pour la nouvelle lecture ; ses autres comportements et les anciens critères de ftr-010 restent conservés. Aucune modification des ADR acceptées.
+  - Décidé par : UX designer, correction auteur de mission 36
+  - Remplacée par : design#d24
+
 ## Questions ouvertes
 
 Origine : design · answered · - · - · r1

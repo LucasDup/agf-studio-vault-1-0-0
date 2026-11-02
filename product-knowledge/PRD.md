@@ -82,6 +82,8 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 
 **Dans le périmètre**
 
+Le produit est destiné au navigateur sur poste de travail uniquement `[déclaré]` (`prd#d52`, confirmation directe du product owner ; `src-010`). L'accessibilité, le clavier et le redimensionnement normal d'une fenêtre de bureau restent requis ; aucune nouvelle largeur minimale n'est fixée.
+
 *Livré*
 
 - Lire un vault agf-method : les artefacts de `product-knowledge/` et de `product-delivery/`, documents vivants compris, listés par titre, type et statut, chacun montrant son fichier source `[document]` (`src-004`) `[observé]` (`agf-studio-front:src/app/artifacts/`).
@@ -104,6 +106,8 @@ Les auditeurs et les régulateurs ne sont plus une cible : la chaîne de preuve 
 **Deux tranches** (`prd#d41`). La tranche locale, sur le poste, l'équipe pour utilisateurs : on y lit le vault, avec le graphe local d'un artefact et le journal des décisions, et on y fait écrire le super agent, avec relecture et « OK » ; on peut s'y connecter par un jeton GitHub personnel pour entrer dans l'espace du trigramme « démo », qui ouvre le vault d'agf-studio (`prd#d42`), et y saisir les jetons GitLab de l'espace, chiffrés et suivis jusqu'à leur expiration. La tranche partagée, sur serveur : la connexion GitHub par le SSO de l'entreprise et l'habilitation par l'annuaire, la mesure d'usage complète, le graphe global et les invitations.
 
 **Hors périmètre**
+
+- Le support mobile, ses adaptations d'interface et ses critères de livraison spécifiques `[déclaré]` (`prd#d52`). Les essais historiques sur téléphone restent des preuves passées, pas des obligations pour les prochaines livraisons.
 
 - La chaîne de preuve de BMAD-IHM : journal chaîné et archivé, export forensique, validation à quatre yeux, demandes de modification `[déclaré]` (Cadrage d'agf-studio, décision 3).
 - Éditer le markdown à la main dans le produit : ce sont les agents qui écrivent les artefacts `[document]` (`src-004`, section Non-goals ; product owner d'agf-studio, 2026-10-20).
@@ -230,6 +234,9 @@ _21 décisions remplacées, voir l'historique._
   - Raison : Décision du product owner d'agf-studio [déclaré] (2026-11-01) : « Pour l'instant nous utiliserons 2 rôles : utilisateur de l'espace et viewer de l'espace. Ce sera l'utilisateur ici. » en réponse à la question de savoir qui saisit les deux jetons GitLab d'un espace. Remplace prd#d29 (un seul droit, pas de droit distinct pour l'administration) ; prd#d25 (un trigramme, un espace, un vault ; jetons saisis dans un écran d'administration) et prd#d28 (l'habilitation donne l'entrée dans l'espace) restent en vigueur, la mention du tech lead de prd#d25 se lit désormais comme l'utilisateur de l'espace. Le périmètre du viewer n'est pas décidé : voir la question ouverte.
   - Remplace : prd#d29
   - Décidé par : product owner d'agf-studio
+- **d52** · 2026-11-02 · [déclaré] agf-studio est destiné au navigateur sur poste de travail uniquement. Le product owner confirme explicitement : « No mobile, we don't want mobile ». Le mobile ne fait partie ni de la cible produit ni des critères de livraison ; aucune adaptation, campagne de tests ou preuve spécifique au téléphone n'est demandée. L'accessibilité, le clavier, le redimensionnement normal d'une fenêtre de bureau et les exigences fonctionnelles restent dans le périmètre. Cette clarification ne fixe aucune nouvelle largeur minimale ni matrice de navigateurs.
+  - Raison : Instruction directe du product owner dans la conversation de livraison ; confirme l'exclusion déjà consignée dans src-010 et corrige les prescriptions compactes ambiguës des documents UX. Les anciennes preuves restent historiques et ne deviennent pas des obligations mobiles.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
 
