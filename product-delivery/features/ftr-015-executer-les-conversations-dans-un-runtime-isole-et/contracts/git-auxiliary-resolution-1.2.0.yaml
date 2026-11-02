@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: Ordres signés de l'auxiliaire git — supplément résolution 1.2.0 (proposition q2)
+  title: Ordres signés de l'auxiliaire git — supplément résolution 1.2.0 (q2, gelé par ftr-015#d25)
   version: 1.2.0
-  description: 'PROPOSITION de l''architecte, en attente de ratification par le product owner (ftr-015#q2 reste ouverte ; aucune décision enregistrée). Supplément interne additif à git-auxiliary.yaml 1.1.0 (empreinte dans x-supplement) : même point d''entrée signé POST /internal/v1/commands pour les ordres (même enveloppe, mêmes compteurs et même fence), plus un canal de lecture signé POST /internal/v1/reads hors séquence de commandes, jamais exposé au navigateur. Il porte ce que le contrat public conversations-v2-resolution-v1.json exige : restitution à la demande des versions en conflit (base, main, conversation, proposed) avec objectId et états text, absent, unsupported ; lecture directe dans les volumes du pod, sans copie durable des textes du vault (hypothèse à ratifier) ; revues resolution et integration avec evidenceDigest ; comportements des ordres resolve et abort ; merge acceptant integrationReviewId avec avance de approvedMain ; ResumePayload.approvedMain OPTIONNEL (provenance du consentement de sty-103). Les schémas portent le suffixe V12 et ne redéfinissent aucun schéma 1.1.0 ; un ordre n''y entre que par le sélecteur contract="1.2.0", sinon il est 1.1.0 à l''identique ; aucune énumération de 1.1.0 n''est étendue. Fichier non appliqué : sty-095 ou sty-103 l''appliquent après ratification.'
+  description: 'GELÉ par ftr-015#d25 (réponse à ftr-015#q2), décision de l''exécution autonome sur délégation du product owner, sur proposition de l''architecte relue par un reviewer indépendant. Supplément interne additif à git-auxiliary.yaml 1.1.0 (empreinte dans x-supplement) : même point d''entrée signé POST /internal/v1/commands pour les ordres (même enveloppe, mêmes compteurs et même fence), plus un canal de lecture signé POST /internal/v1/reads hors séquence de commandes, jamais exposé au navigateur. Il porte ce que le contrat public conversations-v2-resolution-v1.json exige : restitution à la demande des versions en conflit (base, main, conversation, proposed) avec objectId et états text, absent, unsupported ; lecture directe dans les volumes du pod, sans copie durable des textes du vault (hypothèse acceptée par ftr-015#d25) ; revues resolution et integration avec evidenceDigest ; comportements des ordres resolve et abort ; merge acceptant integrationReviewId avec avance de approvedMain ; ResumePayload.approvedMain OPTIONNEL (provenance du consentement de sty-103). Les schémas portent le suffixe V12 et ne redéfinissent aucun schéma 1.1.0 ; un ordre n''y entre que par le sélecteur contract="1.2.0", sinon il est 1.1.0 à l''identique ; aucune énumération de 1.1.0 n''est étendue. Fichier gelé mais non appliqué : sty-095 ou sty-103 l''appliquent.'
 x-supplement:
   version: 1.2.0
   interface: git-auxiliary
@@ -17,11 +17,11 @@ x-supplement:
   - req-089
   requiredBy: conversations-v2-resolution-v1.json
   ratification:
-    state: proposition
+    state: ratified
     question: ftr-015#q2
-    decision: null
-    ratifiedBy: null
-  validation: '[mesure] YAML valide, OpenAPI 3.0.3 valide, fixtures structurelles des schémas nouveaux passées. Aucune preuve d''implémentation ni revue indépendante.'
+    decision: ftr-015#d25
+    ratifiedBy: exécution headless, sur délégation du product owner (orchestrateur, 2026-11-02)
+  validation: '[mesure] YAML valide, OpenAPI 3.0.3 valide, fixtures structurelles des schémas nouveaux passées. Aucune preuve d''implémentation ; revue indépendante de la proposition, verdict final bon.'
 paths:
   /internal/v1/reads:
     post:
