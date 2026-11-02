@@ -1,0 +1,1025 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Conversations v2 — supplément rapports de completion",
+    "version": "2.1.0",
+    "description": "Extension compatible autorisée de req-101 ; supplément 1.0.0 à appliquer par le propriétaire backend dans agf-studio-back:contracts/openapi.yaml. Les objets gelés restent dans conversations-v2.json sans modification. Authentifier lancement/session et autoriser conversation/espace/rôle avant lecture, cache ou résolution de curseur ; aucun accès par possession d’UUID. Cache-Control:no-store. Lecture sans recalcul, publication, confirmation, réparation ou appel provider. Aucun repli v1."
+  },
+  "x-supplement": {
+    "version": "1.0.0",
+    "interface": "conversations",
+    "base": "conversations-v2.json",
+    "baseVersion": "2.0.0",
+    "baseSha256": "6ac18e294a4a914c685ab06b70e0cc1d2fbc6e557c3a5e9b6825fc8f8bee9841",
+    "story": "sty-101",
+    "requirement": "req-101",
+    "standard": "ck:2-architecture#2-3-conception-d-api-rest@a02aa42"
+  },
+  "x-contract-rules": {
+    "compatibility": "Supplément additif versionné à conversations-v2 2.0.0, sans modifier Operation, Snapshot, Problem, resultLocation, POST completions/confirmations ni les consentements. Références externes aux objets gelés ; le backend résout/rebase ces références lors de la fusion dans son contrat canonique. Les trois GET sont nouveaux, aucune route existante remplacée.",
+    "discovery": "L’histoire et toutes les tentatives restent lisibles à chaque ouverture de conversation indépendamment du runtime/pod et de activeOperation. Le front montre les deux côtés et toutes les pages, indique un chargement incomplet jusqu’aux comptes/curseurs finaux. Aucun consentement nouveau exigeant lecture de toutes les pages. La limite de trois reprises de push ne devient jamais une limite du nombre de contrôles après correction humaine.",
+    "durability": "Le backend, unique auteur, conserve les deux résultats projetés et leur manifeste atomiquement finalisé avant de rendre la tentative utilisable pour merge. Fragments orphelins ou manifeste absent ne certifient rien. Garder chaque tentative ; ne pas écraser la précédente. Même durée que l’intention durable, sans TTL inventé ni purge au nettoyage du pod. Quota réservé avant contrôle, stockage segmenté ; insuffisance explicite, aucun effacement silencieux. La réutilisation baseline exige SHA, version méthode/image et politique compatibles.",
+    "limits": {
+      "rawAdmission": "Inchangée : runtime auxiliaire RuntimeJson.LIMIT=1048576 octets pour l’enveloppe protocolaire entière CHECK complete et ses deux arbres ; runner stdout MAX_OUTPUT=2097152. Ne pas confondre stdout avec payload admis. TreeCheckOutput/RawFinding ne portent pas de plafond par chaîne ni de nombre de constats.",
+      "historyResponseUtf8Bytes": 1048576,
+      "attemptResponseUtf8Bytes": 1048576,
+      "findingResponseUtf8Bytes": 2097152,
+      "projectedPairUtf8Bytes": 8388608,
+      "encoding": "JSON compact UTF-8, comptage des octets encodés et non des caractères Java, pas d’échappement ASCII systématique du non-ASCII ; masquage borné sans amplification arbitraire. La projection doit représenter tout résultat actuellement accepté par la chaîne complète, requête et réponse auxiliaires comprises : aucune sous-borne arbitraire par champ/compteur. Preuve aux limites obligatoire. Toute hausse ultérieure de l’admission brute exige une preuve de capacité coordonnée. Réservation avant accumulation/parse ; ces bornes ne prouvent pas à elles seules une limite globale du heap.",
+      "existingAuxiliaryResponse": "Le CheckResult auxiliaire enrichit les constats et reste soumis à la réponse protocolaire existante de 1 MiB ; un CHECK complete admis ne garantit donc pas un CheckResult admis. Dépassement : contrôle explicitement indisponible, aucune autorisation merge, aucune déduplication/troncature, aucune hausse silencieuse du protocole. La pagination publique ne corrige pas cette limite interne préexistante. La preuve de projection couvre tout résultat effectivement accepté par la chaîne complète."
+    },
+    "secrecy": "La projection de rapport est masquée avant stockage et émission, puis chiffrée conformément à adr-019. Aucun stdout/stderr brut, stack trace, token, environnement, URL privée, chemin hôte ou copie d’artefact dans la projection/API/log. Préserver chaque occurrence et comparer les tuples bruts avant masquage ; des collisions de masquage ne doivent jamais changer le classement. Si une projection sûre ne peut être produite, unavailable/unsafe-output, aucun pass/merge. Les constats sont affichés comme texte échappé.",
+    "publication": "La preuve distante lie le résultat exact au checkId, checkedHead, mainHead, versions et exclusions. La preuve du clone observe sous son verrou le clone propre/validé du même espace et son HEAD ; publishedHead=checkedHead mais readCloneHead peut être descendant. Exiger égalité ou merge-base --is-ancestor réussi ; présence d’objet seule insuffisante. Graphe incomplet/non concluant, timeout, divergence, identité invalide ou clone sale ne donnent pas de relation. Sans preuve du clone conserver remote-proven, sans completed/fusionnee. Autorisation exacte liée à la requête/révision/revue existante ; preuve historique, pas promesse de fraîcheur actuelle. Après résultat incertain, réconciliation existante avant toute mutation, jamais de réparation via GET.",
+    "scope": "sty-101 réalise rebase machine, push gardé et handoff durable ; sty-102 réalise continuation humaine. Ce schéma représente ses tentatives sans lui attribuer une implémentation. Les scénarios req-101 dépendant de sty-102 demeurent non prouvés. Aucune activation/provider/production ou livraison globale de ftr-015 revendiquée.",
+    "privateReplay": "Clarification étroite de adr-019/adr-024 et du journal existant : seules les données structurées, parsées et validées de CHECK action=complete peuvent conserver leurs tuples exacts dans le payload privé immuable chiffré de cette commande, avec le CipherContext/AAD existant et la durée de l’intention. Ce payload n’est ni un message visible ni un rapport. Admission du seul CHECK complete alignée sur la borne existante de 1048576 octets de l’enveloppe complète ; pas de hausse générale de MAX_TEXT_BYTES, ni de plafond supposé de 1 MiB par arbre. Chiffrement obligatoire avant persistance, absence de déchiffrement public, de log, de copie stdout/stderr, de cache supplémentaire de résultat brut et de copie brute côté auxiliaire. Les buffers en clair restent transitoires et sont effacés quand maîtrisables ; la suppression/rotation suit le cycle existant de l’intention, sans nouvelle promesse de rétention ni purge empêchant la réconciliation. Les projections de rapport restent masquées avant leur stockage puis chiffrées. Les tuples originaux restent le seul fondement du classement, jamais les textes masqués. Cette permission ne vaut pour aucun autre nouveau payload brut."
+  },
+  "x-acceptance-fixtures": [
+    "Reload fusionnee avec activeOperation=null ; histoire bloquée/inconnue/sans tentative ; store indisponible ne vaut pas histoire vide.",
+    "Plus de quatre contrôles sous la même intention après corrections humaines : toutes les tentatives retrouvables, page embarquée quatre seulement ; trois retries machine toujours distincts et limités.",
+    "Deux arbres complets, baseline-only, erreurs préexistantes/exclues, warning/info, doublons et warning devenue error à tuple égal.",
+    "Pagination >100 occurrences ; curseurs croisés utilisateur/espace/opération/checkId/côté/version rejetés ; révocation entre pages ; absence de trous et comptes exacts.",
+    "Un constat proche de la borne brute, nombreux constats minimaux, non-ASCII littéral et échappements JSON ; aucune restriction de champs/compteurs ajoutée ; dépassement brute existante+1/timeout/parse incomplet jamais merge.",
+    "Marqueurs secrets dans rule/file/message : projection et logs sans secret, pas de perte d’occurrence ni collision de classement ; refus unsafe-output si projection impossible.",
+    "Pannes autour du manifeste et après push/read-clone : aucune fausse publication ni réémission ; immutable replay et intention identique.",
+    "Clone égal ou descendant prouvé accepté ; objet présent non ancêtre, graphe non concluant, mauvais espace ou clone sale refusés.",
+    "Anciens parseurs Operation/Snapshot et requêtes de consentement inchangés ; un GET ne déclenche aucun effet.",
+    "Replay privé CHECK complete : tuple contenant un marqueur secret conservé exactement après déchiffrement autorisé ; ciphertext/public/API/log/projection sans exposition ; mauvais AAD refusé ; aucune classification sur chaînes masquées. Limite CHECK spécifique, autres commandes/messages toujours aux bornes antérieures.",
+    "CHECK complete proche de 1 MiB avec beaucoup de constats courts : réponse CheckResult enrichie trop grande => unavailable, zéro merge ; distinguer cette limite interne préexistante de la capacité de la projection publique."
+  ],
+  "paths": {
+    "/api/v2/conversations/{id}/completions": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listDurableCompletionHistory",
+        "summary": "Histoire durable après reload, même activeOperation=null/fusionnee, blocked/unknown ou sans rapport",
+        "description": "Authentifier lancement/session et autoriser conversation/espace/rôle avant lecture, cache ou résolution de curseur ; aucun accès par possession d’UUID. Cache-Control:no-store. Lecture sans recalcul, publication, confirmation, réparation ou appel provider. Aucun repli v1. Histoire durable après reload, même activeOperation=null/fusionnee, blocked/unknown ou sans rapport. Ordre décroissant de séquence d’intention durable avec identifiant comme départage. Curseur lie la borne haute stable et la position ; nouveau GET sans curseur découvre les nouvelles intentions. Les états peuvent évoluer atomiquement avec revision. Réponse UTF-8 encodée au plus 1 MiB ; réduire data avec curseur si nécessaire. Une absence confirmée seule donne data=[].",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Opaque authentifié, invalide si autre utilisateur/espace/collection/snapshot. Les droits sont revalidés avant chaque accès."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Histoire durable après reload, même activeOperation=null/fusionnee, blocked/unknown ou sans rapport. Ordre décroissant de séquence d’intention durable avec identifiant comme départage. Curseur lie la borne haute stable et la position ; nouveau GET sans curseur découvre les nouvelles intentions. Les états peuvent évoluer atomiquement avec revision. Réponse UTF-8 encodée au plus 1 MiB ; réduire data avec curseur si nécessaire. Une absence confirmée seule donne data=[].",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionHistoryPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre/curseur invalide : code invalid-report-request. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "./conversations-v2.json#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "./conversations-v2.json#/components/responses/Error403"
+          },
+          "404": {
+            "description": "Ressource inconnue ou n’appartenant pas au parent : code check-report-not-found ; mêmes règles de non-divulgation v2. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stockage indisponible ou manifeste/page manquant ou corrompu : code store-unavailable ; jamais liste vide ou rapport raccourci. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/operations/{operationId}/check-reports": {
+      "parameters": [
+        {
+          "name": "operationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listDurableCompletionCheckAttempts",
+        "summary": "Découverte paginée de toutes les tentatives de cette intention completion, sans plafond total de quatre",
+        "description": "Authentifier lancement/session et autoriser conversation/espace/rôle avant lecture, cache ou résolution de curseur ; aucun accès par possession d’UUID. Cache-Control:no-store. Lecture sans recalcul, publication, confirmation, réparation ou appel provider. Aucun repli v1. Découverte paginée de toutes les tentatives de cette intention completion, sans plafond total de quatre. Ordinal décroissant. Curseur propre à cette collection lié à operationId/utilisateur/espace et borne haute stable, continuation strictement avant le dernier ordinal retourné. Il accepte le curseur attemptsPagination de l’entrée d’histoire. Métadonnées finalisées immuables, pending peut évoluer atomiquement ; revenir sans curseur pour les nouvelles tentatives. Au plus 1 MiB UTF-8 par réponse, réduire data avec curseur si nécessaire.",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Opaque authentifié, invalide si autre utilisateur/espace/collection/snapshot. Les droits sont revalidés avant chaque accès."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 4
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Découverte paginée de toutes les tentatives de cette intention completion, sans plafond total de quatre. Ordinal décroissant. Curseur propre à cette collection lié à operationId/utilisateur/espace et borne haute stable, continuation strictement avant le dernier ordinal retourné. Il accepte le curseur attemptsPagination de l’entrée d’histoire. Métadonnées finalisées immuables, pending peut évoluer atomiquement ; revenir sans curseur pour les nouvelles tentatives. Au plus 1 MiB UTF-8 par réponse, réduire data avec curseur si nécessaire.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionAttemptPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre/curseur invalide : code invalid-report-request. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "./conversations-v2.json#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "./conversations-v2.json#/components/responses/Error403"
+          },
+          "404": {
+            "description": "Ressource inconnue ou n’appartenant pas au parent : code check-report-not-found ; mêmes règles de non-divulgation v2. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stockage indisponible ou manifeste/page manquant ou corrompu : code store-unavailable ; jamais liste vide ou rapport raccourci. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/operations/{operationId}/check-reports/{checkId}": {
+      "parameters": [
+        {
+          "name": "operationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "checkId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getDurableCompletionCheckReport",
+        "summary": "Constats complets du côté demandé, immuables et bornés à 2 MiB UTF-8 encodés par réponse",
+        "description": "Authentifier lancement/session et autoriser conversation/espace/rôle avant lecture, cache ou résolution de curseur ; aucun accès par possession d’UUID. Cache-Control:no-store. Lecture sans recalcul, publication, confirmation, réparation ou appel provider. Aucun repli v1. Constats complets du côté demandé, immuables et bornés à 2 MiB UTF-8 encodés par réponse. side est obligatoire. Curseur lié à operationId/checkId/reportRevision/side/utilisateur/espace et position ; aucun mélange entre tentatives ou côtés. 200 signifie rapport disponible, pas fusion réussie. Si la borne octets réduit data, continuer par nextCursor ; ne jamais couper une occurrence ou omettre un constat.",
+        "parameters": [
+          {
+            "name": "side",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "baseline",
+                "candidate"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Opaque authentifié, invalide si autre utilisateur/espace/collection/snapshot. Les droits sont revalidés avant chaque accès."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Constats complets du côté demandé, immuables et bornés à 2 MiB UTF-8 encodés par réponse. side est obligatoire. Curseur lié à operationId/checkId/reportRevision/side/utilisateur/espace et position ; aucun mélange entre tentatives ou côtés. 200 signifie rapport disponible, pas fusion réussie. Si la borne octets réduit data, continuer par nextCursor ; ne jamais couper une occurrence ou omettre un constat.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionFindingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre/curseur invalide : code invalid-report-request. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "./conversations-v2.json#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "./conversations-v2.json#/components/responses/Error403"
+          },
+          "404": {
+            "description": "Ressource inconnue ou n’appartenant pas au parent : code check-report-not-found ; mêmes règles de non-divulgation v2. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stockage indisponible ou manifeste/page manquant ou corrompu : code store-unavailable ; jamais liste vide ou rapport raccourci. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Tentative connue non complete : code check-report-unavailable ; relire le manifeste, ne pas recalculer. Corps Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./conversations-v2.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CompletionReportPagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nextCursor"
+        ],
+        "properties": {
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "nullable": true
+          }
+        },
+        "description": "Curseur opaque authentifié lié à la collection, à son high-water mark, à l’utilisateur et à l’espace. Null seulement après toutes les entrées de cette vue ; aucune perte silencieuse."
+      },
+      "CompletionConsent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "conversationRevision",
+          "expectedHead",
+          "expectedMain"
+        ],
+        "properties": {
+          "conversationRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "expectedMain": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          }
+        },
+        "description": "Identité initiale exacte de CompletionRequest ; ne vaut pas confirmation d’un autre arbre."
+      },
+      "CompletionPublicationAuthorization": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "conversationRevision",
+          "reviewId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "description": "Requête initiale ou confirmation déjà autorisée qui couvre exactement l’effet publié. Jamais créée par une lecture."
+      },
+      "CompletionPublication": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "checkId",
+          "publishedHead",
+          "readCloneHead",
+          "readCloneRelation",
+          "observedAt",
+          "authorization"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "not-published",
+              "unknown",
+              "remote-proven",
+              "published"
+            ]
+          },
+          "checkId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "publishedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true
+          },
+          "readCloneHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true
+          },
+          "readCloneRelation": {
+            "type": "string",
+            "enum": [
+              "equal",
+              "descendant",
+              null
+            ],
+            "nullable": true
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "authorization": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requestId",
+              "conversationRevision",
+              "reviewId"
+            ],
+            "properties": {
+              "requestId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "conversationRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewId": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true
+              }
+            },
+            "description": "Requête initiale ou confirmation déjà autorisée qui couvre exactement l’effet publié. Jamais créée par une lecture.",
+            "nullable": true
+          }
+        },
+        "description": "Preuve historique, distincte du résultat du contrôle. not-published : champs de preuve null. unknown : checkId/authorization connus dès effet engagé, SHA non prouvés null. remote-proven : checkId et publishedHead prouvés, preuve du clone encore null. published : publishedHead=checkedHead du checkId ; readCloneHead égal ou descendant prouvé sous verrou du clone d’espace, avec observedAt. Seul published permet Operation.completed/fusionnee ; aucun simple objet SHA présent ne prouve la contenance."
+      },
+      "CompletionCheckAttempt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "checkId",
+          "ordinal",
+          "conversationRevision",
+          "integrationReviewId",
+          "state",
+          "reason",
+          "reportRevision",
+          "checkedHead",
+          "mainHead",
+          "methodVersion",
+          "imageDigest",
+          "excludedRules",
+          "excludedRulesDigest",
+          "startedAt",
+          "finishedAt",
+          "decision",
+          "baselineCount",
+          "candidateCount",
+          "newBlockingCount",
+          "baselineLocation",
+          "candidateLocation"
+        ],
+        "properties": {
+          "checkId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "conversationRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "integrationReviewId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "complete",
+              "unavailable"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "timeout",
+              "output-limit",
+              "invalid-output",
+              "version-mismatch",
+              "storage-unavailable",
+              "interrupted",
+              "unsafe-output",
+              null
+            ],
+            "nullable": true
+          },
+          "reportRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "nullable": true
+          },
+          "checkedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "mainHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "methodVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "imageDigest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "excludedRules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "excludedRulesDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "pass",
+              "block",
+              "unavailable"
+            ]
+          },
+          "baselineCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "candidateCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "newBlockingCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "baselineLocation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/api/v2/operations/[a-f0-9-]{36}/check-reports/[a-f0-9-]{36}\\?side=baseline$",
+            "description": "Lien relatif construit par le serveur : /api/v2/operations/{operationId propriétaire}/check-reports/{ce checkId}?side=baseline. Jamais un autre parent, contrôle ou côté.",
+            "maxLength": 1024,
+            "nullable": true
+          },
+          "candidateLocation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/api/v2/operations/[a-f0-9-]{36}/check-reports/[a-f0-9-]{36}\\?side=candidate$",
+            "description": "Lien relatif construit par le serveur : /api/v2/operations/{operationId propriétaire}/check-reports/{ce checkId}?side=candidate. Jamais un autre parent, contrôle ou côté.",
+            "maxLength": 1024,
+            "nullable": true
+          }
+        },
+        "description": "Ordre stable croissant d’allocation, représentable exactement en JavaScript ; aucune limite totale de quatre tentatives. La borne de trois reprises automatiques après rejet de push main reste indépendante. Allocation avant contrôle ; transition pending vers complete ou unavailable une seule fois. Résultat final immuable. complete : reason=null, finishedAt/reportRevision/comptes/liens non null, decision pass si newBlockingCount=0 sinon block. pending : decision=pending et reason/finishedAt/reportRevision/comptes/liens null. unavailable : decision=unavailable, reason/finishedAt non null, reportRevision/comptes/liens null. Zéro n’est jamais utilisé pour un compte inconnu. Les deux côtés sont conservés intégralement avant complete."
+      },
+      "CompletionHistoryEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "revision",
+          "createdAt",
+          "consent",
+          "attempts",
+          "attemptsPagination",
+          "attemptsLocation",
+          "publication"
+        ],
+        "properties": {
+          "operation": {
+            "$ref": "./conversations-v2.json#/components/schemas/Operation"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consent": {
+            "$ref": "#/components/schemas/CompletionConsent"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompletionCheckAttempt"
+            },
+            "maxItems": 4
+          },
+          "attemptsPagination": {
+            "$ref": "#/components/schemas/CompletionReportPagination"
+          },
+          "attemptsLocation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/api/v2/operations/[a-f0-9-]+/check-reports(?:/[^\\s]*)?$",
+            "maxLength": 1024
+          },
+          "publication": {
+            "$ref": "#/components/schemas/CompletionPublication"
+          }
+        },
+        "description": "operation.kind=completion, objet Operation inchangé. Entrée atomique liée à une intention durable, même sans contrôle ; même requestId ne crée aucune nouvelle entrée. attempts contient la première page, au plus quatre derniers contrôles en ordre ordinal décroissant, jamais toute la vie de l’intention. attemptsPagination.nextCursor continue exclusivement dans attemptsLocation=/api/v2/operations/{operation.id}/check-reports ; aucune confusion avec le curseur de l’histoire de conversation. Les corrections humaines autorisées peuvent ajouter des tentatives à cette même intention."
+      },
+      "CompletionHistoryPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompletionHistoryEntry"
+            },
+            "maxItems": 20
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CompletionReportPagination"
+          }
+        }
+      },
+      "CompletionAttemptPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "conversationId",
+          "data",
+          "pagination"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompletionCheckAttempt"
+            },
+            "maxItems": 20
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CompletionReportPagination"
+          }
+        }
+      },
+      "CompletionFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ordinal",
+          "rule",
+          "file",
+          "message",
+          "severity",
+          "disposition",
+          "redacted"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rule": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "new-blocking",
+              "preexisting",
+              "excluded",
+              "nonblocking"
+            ]
+          },
+          "redacted": {
+            "type": "boolean"
+          }
+        },
+        "description": "Une occurrence, jamais dédupliquée : ordinal stable 0..total-1 sur son côté. Tous les constats baseline, même absents du candidat, portent baseline. Candidat warning/info=>nonblocking ; error exclue=>excluded ; autre error dont le tuple brut (rule,file,message), sans ligne, existe parmi les ERREURS de baseline=>preexisting ; sinon new-blocking. Comparer avant masquage : une warning devenue error n’est pas préexistante. rule/file/message sont des projections sûres, file relatif au vault, jamais un chemin hôte ; redacted signale un masquage sans suppression d’occurrence ni changement de classement. Aucune borne nouvelle par chaîne ou nombre de constats ne réduit TreeCheckOutput admis."
+      },
+      "CompletionFindingPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "conversationId",
+          "checkId",
+          "reportRevision",
+          "side",
+          "checkedHead",
+          "mainHead",
+          "total",
+          "data",
+          "pagination"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reportRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "candidate"
+            ]
+          },
+          "checkedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "mainHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompletionFinding"
+            },
+            "maxItems": 100
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CompletionReportPagination"
+          }
+        },
+        "description": "Page d’un rapport final immuable ; aucun état de publication mutable. Les identités, SHA, côté, total et reportRevision sont identiques sur toutes ses pages. Ordinal croissant sans trou, compte exhaustif vérifiable à nextCursor=null. Jamais de rapport partiel présenté comme complet."
+      }
+    }
+  }
+}
