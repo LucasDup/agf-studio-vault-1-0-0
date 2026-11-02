@@ -71,6 +71,9 @@ L'utilisateur poursuit normalement sa conversation après une revue, avec ou san
 
 ## Références
 
+- interface conversations (`conversations-v2-review-returns-v1.json`) — retour explicite de revue sans approbation ; objets fermés historiques inchangés.
+- interface cli-continuity-control (`cli-continuity-control-v1.json`) — clôture et redémarrage signés du CLI dans le profil Docker local, selon adr-027.
+
 - req-088 — Hors périmètre : conversation utilisable pour de nouveaux tours sur la même branche ; aucune modification de ce requirement.
 - adr-020 — contexte de conversation préservé par le harnais et ses voix.
 - adr-021 — contexte d'artefact versionné par tour et événements durables, distincts de la mémoire fournisseur.

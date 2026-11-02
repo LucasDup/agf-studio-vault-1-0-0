@@ -1,0 +1,41 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Conversations v2 — retour explicite de revue", "version": "2.2.0", "description": "Supplément additif sty-107, profil local Docker adr-027. Authentification lancement/session et autorisation courante de la conversation/espace/rôle avant admission et avant effet ; Origin exact pour POST, Cache-Control:no-store. Aucun changement des objets Operation, Snapshot, Review, Context ou du contrat de reprise après panne /resumptions. Canonique : agf-studio-back:contracts/openapi.yaml."},
+  "x-supplement": {"version": "1.0.0", "interface": "conversations", "base": "conversations-v2.json", "baseVersion": "2.0.0", "baseSha256": "9a71d550bb0f28ad1d43b93e78eebf1cdef5a1bc9cf2f30190f6396bcc18bcef", "story": "sty-107", "standard": "ck:2-architecture#2-3-conception-d-api-rest@a02aa42"},
+  "x-contract-rules": {
+    "scope": "Retour normal de la revue changes courante, non approuvée, au même runtime/génération/conversation/branche. Cette route ne récupère pas un runtime perdu, ne réhydrate pas un contexte vide et ne réalise pas les boucles de résolution sty-102 ou la récupération sty-103.",
+    "admission": "Sous la garde de conversation, vérifier requestId, révision opaque exacte reçue dans la revue (sans interprétation cliente), reviewId courant, runtime encore récupérable par reprise native et aucune opération incompatible. Une revue ouverte interdit messages/nouveaux écrivains avant retour explicite ; une approbation en cours, pending-push ou résultat inconnu interdit ce retour et tout nouveau tour. Un simple changement d'écran ou fermeture du diff ne vaut pas retour serveur.",
+    "effect": "Réserver durablement l'intention et invalider l'ancienne approbation avant démarrage d'un écrivain. Retour réussi : ancien reviewId reste lisible avec approvalAllowed=false ; fichiers non approuvés et HEAD inchangés ; même contexte fournisseur effectif et contexte d'artefact courant conservés. Aucun message envoyé, commit, push, confirmation ou approbation implicite. Une nouvelle revue est nécessaire pour tout accord ultérieur, même sans nouvelle modification.",
+    "replay": "Après authentification et autorisation courantes, résoudre une intention existante avant les contrôles de fraîcheur de revue/révision : sa propre invalidation ne doit pas casser son rejeu. Même requestId et contenu : même Operation sans autre reprise ni effet. Même requestId et contenu différent : 409 request-conflict. Après effet possible et perte de réponse/stockage, conserver l'intention non résolue ; aucun succès inventé ni nouveau writer sur une nouvelle intention. Une absence de contexte fournisseur est un refus explicite runtime-unavailable, sans création de session vide.",
+    "representation": "Operation inchangée, kind=resume, reviewId égal à la revue quittée, resultHead égal au HEAD conservé si terminé, cause=null pour succès. pending/running ne prouvent aucune reprise ; completed exige les preuves, resultLocation=/api/v2/conversations/{id}. blocked/unknown utilisent les causes existantes runtime-unavailable, store-unavailable, review-outdated ou request-conflict. GET Operation existant avec Prefer:return=representation et snapshot canonique permettent de réconcilier une réponse perdue ; aucune nouvelle route /snapshot.",
+    "afterApproval": "Un prochain message explicite peut reprendre nativement le CLI seulement après approbation publiée et push de branche prouvé. Aucune reprise automatique de tour lors du polling ou d'un GET. Le commit exact et sa preuve restent ceux de l'approbation, sans nouveau commit de continuation. Contexte d'artefact modifié par PUT context existant, CAS exact ; version périmée refusée avant fournisseur.",
+    "limits": "Corps JSON UTF-8 maximal 4096 octets, aucun champ supplémentaire ni normalisation de champ absent. Admission HTTP en moins d'une seconde ; travail asynchrone, 202 Location et Operation. Toutes les erreurs/limites conservent fichiers, accord non acquis et contexte connu ; aucun repli v1. Les preuves d'intégration, courses terminales et harnais réel sont distinctes de cette validation de forme. Aucun appel fournisseur autorisé par ce supplément."
+  },
+  "paths": {
+    "/api/v2/conversations/{id}/review-returns": {
+      "parameters": [{"in": "path", "name": "id", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+      "post": {
+        "operationId": "returnFromDurableConversationReview",
+        "description": "L'utilisateur quitte explicitement la revue courante sans approuver. Ni reprise après panne ni consentement de publication. Réponse asynchrone liée à l'identité exacte de cette revue.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReviewReturnRequest"}}}},
+        "responses": {
+          "202": {"description": "Intention durable admise ; reprise non encore prouvée.", "headers": {"Location": {"required": true, "schema": {"type": "string", "pattern": "^/api/v2/operations/[0-9a-f-]{36}$"}}}, "content": {"application/json": {"schema": {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "conversations-v2.json#/components/schemas/Operation"}}}}}},
+          "400": {"$ref": "conversations-v2.json#/components/responses/Error400"},
+          "401": {"$ref": "conversations-v2.json#/components/responses/Error401"},
+          "403": {"$ref": "conversations-v2.json#/components/responses/Error403"},
+          "404": {"$ref": "conversations-v2.json#/components/responses/Error404"},
+          "409": {"$ref": "conversations-v2.json#/components/responses/Error409"},
+          "413": {"$ref": "conversations-v2.json#/components/responses/Error413"},
+          "503": {"$ref": "conversations-v2.json#/components/responses/Error503"}
+        }
+      }
+    }
+  },
+  "components": {"schemas": {
+    "ReviewReturnRequest": {"type": "object", "additionalProperties": false, "required": ["requestId", "reviewId", "revision"], "properties": {
+      "requestId": {"type": "string", "format": "uuid"},
+      "reviewId": {"type": "string", "format": "uuid"},
+      "revision": {"type": "string", "minLength": 1, "maxLength": 128}
+    }}
+  }}
+}

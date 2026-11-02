@@ -83,6 +83,7 @@ Pour une route qu'il ne décrit pas encore, la source est le dossier `contracts/
 
 | Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
 |---|---|---|---|---|---|---|---|
+| `cli-continuity-control` | fournie | protocole interne local signé | back end et processus PID1 de l'image CLI | `agf-studio-back:contracts/cli-continuity-control-v1.json` ; supplément `contracts/cli-continuity-control-v1.json` de ftr-015 | 1.0.0 | Clé technique volatile distincte du secret de pod ; HMAC requête/réponse, génération/incarnation/numéro (`adr-027`) | Vecteurs hors ligne et preuve PID1 isolée ; intégration HTTP et courses encore à prouver par sty-107 |
 | `git-auxiliary` | fournie | protocole interne | back end et image auxiliaire | enveloppe dans `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/protocol/` ; évolution dans `contracts/git-auxiliary.yaml` de ftr-015 | enveloppe 1.0 livrée ; payloads 1.1 proposés | HMAC par secret de pod, génération et numéro monotone (`adr-024`) | vecteurs signés, anti-rejeu, clôture concurrente livrés par sty-090 ; handlers métier à construire |
 | `vaults` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |
 | `vault-overview` | fournie | API | back end | `agf-studio-back:contracts/openapi.yaml` | — | — | — |

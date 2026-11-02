@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agf:cli-continuity-control:1.0.0",
+  "title": "Contrôle interne local du CLI — adr-027",
+  "description": "Protocole interne signé, jamais API navigateur ni route publique. Canonique backend : contracts/cli-continuity-control-v1.json. Docker local uniquement ; aucun nouveau droit EKS.",
+  "x-wire": {
+    "version": "1.0.0", "method": "POST", "path": "/internal/v1/cli-controls", "port": 4323,
+    "hostPort": "never-published", "maxRequestUtf8Bytes": 4096, "maxResponseUtf8Bytes": 4096,
+    "absoluteReadSeconds": 1, "descendantFenceSeconds": 3, "backendOrderDeadlineSeconds": 8,
+    "signatureHeader": "X-AGF-Control", "algorithm": "HMAC-SHA256",
+    "requestDomain": "agf-cli-control-v1/request\n", "responseDomain": "agf-cli-control-v1/response\n",
+    "signatureEncoding": "lowercase hexadecimal, exactly 64 characters",
+    "signedBytes": "UTF-8 domain bytes followed by exact HTTP body bytes; no JSON reserialization before verification. requestHash is lowercase SHA-256 of the exact request body bytes.",
+    "bootstrap": "Independent random 32-byte control key and random UUID incarnation, one initial stdin only, no control descriptors/parent environment inherited. Key only in backend and nondumpable trusted PID1 memory; never auxiliary pod secret, file, volume, log or CLI/tool process. Initial bootstrap is bounded to 4096 UTF-8 bytes and no stdin reattach exists. Key loss requires terminal container stop, not adoption.",
+    "replay": "Sequence starts at1 after initial fixed CLI launch; single serial controller. Exact same current sequence+requestHash returns retained signed receipt. Changed body at same sequence or stale/gap sequence refuses without effect. Reserve sequence before effect; retain only the last receipt because at most one backend order is outstanding. Sequence overflow refuses; never wraps or mints a new incarnation against the same running container.",
+    "states": "start only from stopped; stop kills/reaps every other PID namespace process and validates native paths at boundary. Stop success requires no descendants. Failed/uncertain fence or path validation makes state failed and never permits another start. A refused receipt never proves stopped. Retirement/generation-owner recovery stops the entire owned container and permanently invalidates this incarnation, as adr-027.",
+    "responses": "200 carries a signed Receipt bound to the exact order; unsigned 400/403/409 errors have no success meaning. Backend rejects malformed, oversize, unsigned, wrong-domain, mismatched identity/sequence/hash or contradictory outcome/state replies. Deadline or unproven stop triggers independent terminal Docker stop and refusal of protected mutation.",
+    "execution": "No arbitrary command, shell, executable path, model prompt or provider credential is accepted in a command. Fixed CLI and native tmpfs paths only. start restarts the server process, not a provider turn. stop never pauses a process for later revival. No authorization follows from network address or same UID. Logs contain no request/reply bodies, signatures or secrets."
+  },
+  "oneOf": [{"$ref": "#/$defs/Command"}, {"$ref": "#/$defs/Receipt"}],
+  "$defs": {
+    "Command": {
+      "type": "object", "additionalProperties": false,
+      "required": ["conversationId", "generation", "incarnation", "sequence", "operation"],
+      "properties": {
+        "conversationId": {"type": "string", "format": "uuid"}, "generation": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "incarnation": {"type": "string", "format": "uuid"}, "sequence": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "operation": {"type": "string", "enum": ["start", "stop"]}
+      }
+    },
+    "Receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["conversationId", "generation", "incarnation", "sequence", "operation", "requestHash", "outcome", "state"],
+      "properties": {
+        "conversationId": {"type": "string", "format": "uuid"}, "generation": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "incarnation": {"type": "string", "format": "uuid"}, "sequence": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "operation": {"type": "string", "enum": ["start", "stop"]}, "requestHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "outcome": {"type": "string", "enum": ["started", "stopped", "refused"]}, "state": {"type": "string", "enum": ["running", "stopped", "failed"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"outcome": {"const": "started"}}}, "then": {"properties": {"operation": {"const": "start"}, "state": {"const": "running"}}}},
+        {"if": {"properties": {"outcome": {"const": "stopped"}}}, "then": {"properties": {"operation": {"const": "stop"}, "state": {"const": "stopped"}}}}
+      ]
+    }
+  }
+}
