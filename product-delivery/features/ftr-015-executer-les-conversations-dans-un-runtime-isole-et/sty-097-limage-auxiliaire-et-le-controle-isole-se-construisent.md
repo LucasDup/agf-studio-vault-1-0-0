@@ -2,7 +2,7 @@
 id: sty-097
 type: story
 title: "L’image auxiliaire et le contrôle isolé se construisent avec une preuve Docker reproductible"
-status: ready
+status: done
 template_version: 4
 requirements: []
 depends_on: [sty-095]
@@ -60,5 +60,11 @@ Cette story de livraison fournit les images et la vérification Docker sans lesq
   - Raison : Revue indépendante de cette story, de ses références et des six gates ready ; critères observables, tranche bornée, portée complète et dépendances vérifiées. Aucun constat élevé ou critique. Préparation acceptée par l’orchestrateur, sans preuve d’implémentation ni approbation humaine.
   - Décidé par : reviewer
 - **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d3** · 2026-11-02 · Verdict global : excellent — sty-097 est vérifiée sur agf-studio-back@3a16ad38ffeaf7c33881745c99cd18a06ca63206 après revue indépendante du candidat 69a1b4b et autorisation d’intégration locale par l’orchestrateur. [observé] c1 : manifest et source de méthode épinglés, attestation réelle Git, Python, uv, méthode et Java 21, refus du manifest incompatible. c2 : contrôle réel sous uid/gid 10003 distinct, sans réseau, stdin, secret ni socket, racine et seul volume check en lecture ; accès au Git privé et écriture refusés. c3 : canal stdin initial borné, un attach, marqueurs fictifs absents de la configuration, des logs, de l’image et des volumes ; frames malformées refusées sans écho. c4 : dix tests CI passent sur l’arbre intégré, dont cinq Docker, et six contrôles Docker indépendants passent ; deux arbres de commits distants produisent des findings distincts, les enfants expirés sont arrêtés, les ressources étiquetées sont nettoyées ; Docker absent produit une erreur et aucun succès sauté. c5 : ancienne image Copilot identique, aucun harnais de remplacement ni activation du runtime. [mesure] Rapports /tmp/agf-sty097-integrated et /tmp/agf-sty097-independent ; zéro échec, erreur ou saut dans les runs réussis.
+  - Raison : Revue critique, cas limites et lacunes de vérification sans constat bloquant ; preuves exécutées sur Docker réel, état git propre et intégration additive sans conflit. Le mode service reste fermé jusqu’aux handlers de sty-099. La clôture ne change ni les critères ni le template et ne prétend pas à une approbation humaine.
+  - Décidé par : reviewer
+- **d4** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
