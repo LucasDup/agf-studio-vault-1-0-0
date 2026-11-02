@@ -2,7 +2,7 @@
 id: req-043
 type: requirement
 title: Saisir les jetons GitLab de l'espace
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -118,3 +118,9 @@ Et rien n'est enregistré
 - **d1** · 2026-11-01 · [déclaré] Le critère ac8 vise une donnée réellement indéchiffrable : clé indisponible ou donnée invalide. Une ancienne clé encore disponible pendant la rotation ne rend pas le jeton indéchiffrable ; adr-019 et sty-091 conservent les anciennes clés jusqu'au rechiffrement confirmé.
   - Raison : Correction demandée par l'orchestrateur après revue : req-043 est encore proposed, aucun comportement actif n'est réécrit ni retiré. La formulation antérieure confondait clé non courante et clé indisponible.
   - Décidé par : analyst
+- **d2** · 2026-11-02 · [mesure] Verdict global : bon — Tous les critères sont vérifiés sur a56d828/8baf696 et cités par des stories done : ac1/ac2/ac3/ac4/ac5/ac6/ac9 par sty-055, ac7 par sty-056, ac8 par sty-057. [déclaré] L'appelant orchestrateur confirme après inspection les deux gates conditionnelles : If `replaces` is set, the replaced requirement becomes `retired` in the same change. If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed. replaces et provenance sont null ; aucun remplacement à retirer ni provenance non vérifiée à masquer.
+  - Raison : Suivi active demandé par le skill ticket et confirmé par l'appelant reviewer, sans approbation humaine ni dispense de preuve. Verdicts de livraison sty-055#d6, sty-056#d4 et sty-057#d4 ; contrôles automatiques de couverture réussis, sans condition de clôture de la feature. Fixtures contrôlées : aucune preuve de push externe, de droit sur main protégé ou d'hébergement partagé. Aucun périmètre runtime ou req-042 ajouté.
+  - Décidé par : reviewer
+- **d3** · 2026-11-02 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

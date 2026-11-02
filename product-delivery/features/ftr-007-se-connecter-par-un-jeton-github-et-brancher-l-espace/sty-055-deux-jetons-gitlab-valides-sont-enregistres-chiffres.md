@@ -2,7 +2,7 @@
 id: sty-055
 type: story
 title: "Deux jetons GitLab valides sont enregistrés chiffrés, les autres sont refusés sans rien enregistrer"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-043]
 depends_on: [sty-049, sty-054, sty-089, sty-091]
@@ -63,6 +63,12 @@ Un utilisateur de l'espace démo saisit le jeton du vault et le jeton du code da
 _1 décision remplacée, voir l'historique._
 
 - **d5** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d6** · 2026-11-02 · [mesure] Verdict global : bon — Livraison vérifiée sur agf-studio-back@a56d828 et agf-studio-front@8baf696, intégrés localement. req-043#ac1/ac2/ac3/ac4/ac5/ac6/ac9 et sty-055#c1 sont prouvés : saisie masquée, deux valeurs chiffrées avec version de clé, aucune réaffichage ni fuite, refus atomiques selon les portées, l'expiration et le repository, et saisie vide refusée avant fournisseur. La revue indépendante gitlab_final_review des candidats 905eeda/e47a23e, avec correction CSS b2d95e5 acceptée par l'orchestrateur, est complétée par ma vérification du seul arbre intégré ; aucune seconde revue indépendante ni approbation humaine n'est prétendue.
+  - Raison : Preuves conservées dans /tmp/agf-gitlab-integration : 16 groupes desktop avec Spring, MongoDB et GitLab contrôlé utilisant de vraies annonces Git, 1338 tests backend sans échec avec 3 ignorés d'environnement, 21 tests MongoDB credentials, 36 tests du journal durable, package et build réussis, 581 tests desktop à 800 px et 5 de disposition à 1400 px réussis. Le test supplémentaire du bouton de diff à 1400 px échoue également sur la référence fdbc8fd ; historique conservé, sans le déclarer réussi. L'ancien essai large de 1088 tests reste un échec documenté. Contrat public conservé : 52 routes, 72 schémas ; seuls disponibilité optionnelle et descriptions 404 GitLab évoluent. Fixtures contrôlées uniquement : aucun push externe, aucune permission de main protégé ni hébergement partagé prouvés. Périmètre bureau prd#d52. La story ne sera pas remodelée après done.
+  - Décidé par : reviewer
+- **d7** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 

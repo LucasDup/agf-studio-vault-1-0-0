@@ -2,7 +2,7 @@
 id: sty-057
 type: story
 title: "Chaque jeton GitLab montre sa date d'expiration, l'avertissement à 14 jours, l'état expiré et l'état à saisir de nouveau"
-status: ready
+status: done
 template_version: 4
 requirements: [req-045, req-043]
 depends_on: [sty-049, sty-055]
@@ -49,5 +49,11 @@ Un membre de l'espace démo voit la date d'expiration des deux jetons GitLab, es
 _1 décision remplacée, voir l'historique._
 
 - **d3** · 2026-11-01 · Passage au statut ready confirmé pour les stories de ftr-007 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d4** · 2026-11-02 · [mesure] Verdict global : bon — req-045#ac1 à ac7 et req-043#ac8 sont vérifiés sur agf-studio-back@a56d828 et agf-studio-front@8baf696 : dates JJ/MM/AAAA, avertissement et accès au remplacement dès l'ouverture, bornes locales 15/14/0 jours, expiration passée, absence de date, et état à saisir de nouveau quand la clé est indisponible ou la donnée invalide. Les anciennes clés encore disponibles restent lisibles. Les valeurs secrètes ne sont pas affichées.
+  - Raison : Revue de livraison de l'arbre intégré fondée sur gitlab_final_review, revue indépendante des candidats acceptée par l'orchestrateur, puis mes vérifications combinées réelles dans /tmp/agf-gitlab-integration : 16 groupes desktop, tests du service des credentials et de l'interface, scénario de contexte de chiffrement invalide, zéro violation axe à 1280 px. La correction CSS b2d95e5 utilise un token existant. Aucune seconde revue indépendante ou validation humaine prétendue. Périmètre bureau prd#d52 ; aucun runtime partagé ou droit de main protégé prouvé. La story ne sera pas remodelée après done.
+  - Décidé par : reviewer
+- **d5** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer

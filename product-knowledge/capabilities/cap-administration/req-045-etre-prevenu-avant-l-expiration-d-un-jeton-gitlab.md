@@ -2,10 +2,11 @@
 id: req-045
 type: requirement
 title: Être prévenu avant l'expiration d'un jeton GitLab
-status: proposed
-template_version: 3
+status: active
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-007
@@ -87,3 +88,15 @@ Mais le jeton n'est pas montré comme expiré
 
 - La saisie du jeton de remplacement (voir req-043).
 - Le délai de 14 jours est le choix du product owner d'agf-studio du 2026-10-22 `[déclaré]`, qui confirme l'hypothèse de `ftr-007`.
+
+## Décisions
+
+- **d2** · 2026-11-02 · [mesure] Verdict global : bon — Les sept critères sont vérifiés sur a56d828/8baf696 et cités par sty-057 done. [déclaré] L'appelant orchestrateur confirme après inspection les deux gates conditionnelles : If `replaces` is set, the replaced requirement becomes `retired` in the same change. If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed. replaces et provenance sont null ; aucun remplacement à retirer ni provenance non vérifiée à masquer. Le template 4 ajoute seulement slice: null, sans changer les critères.
+  - Raison : Suivi active demandé par le skill ticket et confirmé par l'appelant reviewer après le retour des confirmations manuelles headless, sans approbation humaine ni dispense de preuve. Les bornes d'expiration et l'état indéchiffrable sont prouvés dans sty-057#d4 ; aucune condition de clôture de ftr-007, aucun périmètre runtime partagé, droit sur main protégé ou req-042 ajouté.
+  - Remplace : req-045#d1
+  - Décidé par : reviewer
+_1 décision remplacée, voir l'historique._
+
+- **d3** · 2026-11-02 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
