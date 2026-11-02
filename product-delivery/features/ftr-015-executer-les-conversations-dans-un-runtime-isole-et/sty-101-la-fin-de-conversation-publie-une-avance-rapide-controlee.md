@@ -2,7 +2,7 @@
 id: sty-101
 type: story
 title: "La fin de conversation publie une avance rapide contrôlée et rafraîchit la lecture avant succès"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-101, req-032]
 depends_on: [sty-100, sty-094]

@@ -2,7 +2,7 @@
 id: sty-102
 type: story
 title: "Une résolution et une nouvelle base sont relues avant de poursuivre la fusion"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-101]
 depends_on: [sty-101, sty-107]
