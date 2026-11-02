@@ -2,7 +2,7 @@
 id: sty-041
 type: story
 title: "Une progression incomplète laisse ouvrir une conversation et créer une feature"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
@@ -77,4 +77,10 @@ Un utilisateur de l'espace peut ouvrir une conversation et créer une feature m�
   - Décidé par : reviewer
 - **d9** · 2026-11-01 · Revue finale partielle : c1 et c3 sont vérifiés avec création réelle de conversation et sujet de type conservé ; req-080#ac3 reste respecté après retour explicite au type, annulation et refus CAS. c2 et req-047#ac4 ne sont pas encore prouvés jusqu’à la feature réellement créée par l’agent ; la story demeure in-progress. [observé] [mesure]
   - Raison : Six contrôles navigateur indépendants ont utilisé le front de production, Spring, agf-method et deux vaults Git isolés : garde-fou avant 304, annulation sans mutation, type vers espace puis type, type vers artefact puis type, version persistée et absence d’envoi automatique, refus des versions périmées et des sélections ambiguës. Preuve /tmp/agf-progression-final-verification/runtime-evidence.json ; back e3e4a71 et front 3c3640a intégrés. Aucun appel d’agent externe ni création de feature par cet agent n’a été exécuté dans cette preuve.
+  - Décidé par : reviewer
+- **d10** · 2026-11-02 · Verdict de réalisation : accepté dans la tranche locale vérifiée. c1 et c3 restent établis par d9 ; c2 est désormais prouvé par le tour réel sur le vault PRD seul, avec feature dans les changements proposés, progression toujours incomplète, aucun consentement automatique et têtes inchangées. req-047#ac4 est vérifié séparément sur la condition littérale capability 0/6 : conversation ouverte et feature effectivement créée. [observé] [mesure]
+  - Raison : Preuves retenues dans agf-studio-front:ci/evidence/sty-041/2026-11-02, commit c2d4440 sur proof/sty-041-agent-feature, sans intégration de cette preuve dans main. Le résultat original du second harness reste acceptance:false : timeout avant tout POST staged-reviews ; son écran de relecture n'est pas validé. Le fichier de feature non suivi est conservé séparément, sans modifier le final-diff.patch vide. Le premier tour établit seul la visibilité du diff de c2. L'avertissement de portée cumulative demeure une limite explicite : aucune acceptation de publication, d'autorisation partagée, de reprise durable ou de ftr-027 entière. Vérification hors ligne de 24 fichiers, empreintes, absence de secrets usuels, requêtes, têtes, nettoyage retenu et syntaxes Python/Node ; aucun nouveau tour fournisseur. sty-039 et sty-092 sont done ; aucune question ouverte sur sty-041. L'autorisation conditionnelle du coordinateur couvre sa clôture si ces critères et prérequis sont établis.
+  - Décidé par : reviewer
+- **d11** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
   - Décidé par : reviewer
