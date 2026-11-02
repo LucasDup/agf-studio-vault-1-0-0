@@ -1,0 +1,460 @@
+openapi: 3.1.0
+info:
+  title: agf-studio · évolution vault-graph
+  version: 0.3.0
+  description: >-
+    Delta révisable de ftr-016, propriétaire back end, transport conforme proposé
+    par adr-026. Réponses HTTP sous une seconde ; calcul asynchrone sous adr-015.
+    Projection dérivée de transfert chiffrée dans MongoDB existant, exception limitée
+    proposée à adr-018. Le gel attend les revues indépendantes et la preuve des budgets.
+    Aucun droit partagé nouveau, aucun filtre, aucune cible mobile.
+    Toute opération exige la session et le droit actuel du vault, répond sous une
+    seconde et porte Cache-Control no-store, erreurs et abandon compris.
+    Conserver les protections de lancement local et Origin des mutations existantes ;
+    le profil demo ne constitue pas une preuve de livraison partagée.
+security:
+  - sessionCookie: []
+paths:
+  /api/v1/vault-graphs:
+    post:
+      operationId: createVaultGraph
+      summary: Demander le graphe complet du vault autorisé
+      description: >-
+        Authentifier et autoriser le vault avant admission. Le nom du vault est une
+        donnée du corps et ne devient ni chemin ni argument de shell. Démarrer ou
+        rejoindre une agrégation du même vault encore en cours ; un résultat terminé
+        n'est jamais réutilisé. La lecture lance une fois links artefacts et une fois
+        links graph sous une révision unique et un bail de lecture. Aucun N appels
+        de graphe local, aucun parseur maison de liens. Les quatre processus et seize
+        demandes du limiteur adr-015 restent communs à toutes routes.
+        Échéance du calcul initial de dix secondes, admission et nettoyage compris,
+        arrêt 500 ms avant, sans renouvellement au polling. Chaque demandeur obtient
+        son UUID privé fourni par le client ; la mutualisation ne partage aucun
+        handle entre utilisateurs. Réserver atomiquement requestId et corps normalisé
+        avant lancement : même propriétaire/UUID/vault retrouve le même handle et son
+        expiration sans nouveau calcul ; autre corps 409, autre propriétaire 404.
+        Le rejeu est garanti pendant les cinq minutes suivant la première admission.
+        Un enregistrement expiré ne se réactive pas (404). Après purge, la garantie
+        de déduplication est terminée ; le client ne rejoue plus l'ancien UUID et
+        utilise un nouvel UUID uniquement pour une nouvelle tentative explicite.
+        Un rejeu admis retourne toujours 202 et le même Location, même si le suivi est
+        déjà completed ou failed. Les limites internes de x-resource-bounds sont
+        réservées avant lancement et communes au déploiement, sans plafond de nœuds.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [requestId, vault]
+              properties:
+                requestId: {type: string, format: uuid}
+                vault: {type: string, minLength: 1}
+      responses:
+        '202':
+          description: Demande admise ; Location désigne le suivi privé.
+          headers:
+            Location:
+              schema: {type: string}
+              description: /api/v1/vault-graphs/{requestId UUID}
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/VaultGraphRequest'}
+        '400':
+          description: Corps ou nom de vault invalide ; aucune lecture.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '401':
+          description: Session absente ou expirée ; aucune lecture.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '403':
+          description: Vault non autorisé ; aucun contenu ni métadonnée révélé.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '404':
+          description: Vault configuré introuvable, UUID d'un autre propriétaire ou demande encore enregistrée mais expirée.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '409':
+          description: Le même requestId appartient au demandeur avec un autre corps normalisé ; aucun changement.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '503':
+          description: Admission saturée ou autorisation indisponible ; aucun calcul ajouté.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+  /api/v1/vault-graphs/{requestId}:
+    parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getVaultGraphRequest
+      summary: Suivre la demande sans attendre le calcul
+      parameters:
+        - name: Prefer
+          in: header
+          required: false
+          schema: {type: string, enum: ['return=representation']}
+          description: Le navigateur demande la représentation pour éviter un 303 opaque.
+      description: >-
+        Lire l'identité actuelle et le droit de lecture du vault à chaque appel,
+        avant toute métadonnée. Un UUID d'un autre demandeur répond 404. Une instance
+        différente doit retrouver l'état sans affinité implicite. Les GET ne relancent
+        jamais le calcul ni son échéance. Toutes réponses Cache-Control no-store.
+        Par défaut completed renvoie 303 ; avec Prefer return=representation,
+        renvoyer 200 et Preference-Applied return=representation avec completed et
+        resultLocation. Le client effectue alors le GET du résultat explicitement.
+      responses:
+        '200':
+          description: Calcul en cours, ou completed avec Prefer return=representation ; polling seulement sur pending.
+          headers:
+            Preference-Applied:
+              schema: {type: string, const: 'return=representation'}
+              description: Présent si Prefer return=representation est appliqué.
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/VaultGraphRequest'}
+        '303':
+          description: Résultat complet prêt ; suivre Location après nouvelle autorisation.
+          headers:
+            Location:
+              schema: {type: string}
+              description: /api/v1/vault-graph-results/{requestId UUID}
+        '401':
+          description: Session absente ou expirée.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '403':
+          description: Droit du vault retiré ; ne pas rendre le résultat conservé.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '404':
+          description: Demande absente, abandonnée, expirée ou appartenant à un autre demandeur.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '503':
+          description: >-
+            vault-graph-unavailable : calcul échoué, échéance dépassée, worker perdu,
+            JSON invalide, révision changée ou résultat inexploitable. Aucun résultat partiel.
+            L'utilisateur peut créer une nouvelle demande explicitement.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+    delete:
+      operationId: cancelVaultGraphRequest
+      summary: Abandonner son handle et libérer son résultat
+      description: >-
+        Authentifier, vérifier le propriétaire du handle puis le droit actuel du
+        vault avant toute mutation. Un UUID d'un autre demandeur répond 404.
+        Seul le dernier demandeur annule un calcul mutualisé. Un abandon concurrent
+        avec sa fin ne ressuscite jamais le handle. Refaire DELETE est sans effet.
+        Conserver une métadonnée annulée jusqu'à expiration pour empêcher un POST
+        rejoué de ressusciter le handle ; aucune projection après le dernier abandon.
+        L'expiration nettoie aussi les handles dont le navigateur a disparu.
+      responses:
+        '204':
+          description: Handle abandonné ou déjà absent, aucune donnée retournée.
+        '401':
+          description: Session absente ou expirée.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '403':
+          description: Droit du vault retiré ; la purge bornée reste garantie par le serveur.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '404':
+          description: UUID détenu par un autre demandeur ; aucune métadonnée.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '503':
+          description: Fournisseur de droits ou stockage indisponible ; aucun effet affirmé.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+  /api/v1/vault-graph-results/{requestId}:
+    get:
+      operationId: getVaultGraphResult
+      summary: Lire le graphe complet de sa demande
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      description: >-
+        Autorisation actuelle du vault et propriété du handle requises. Pas de chemin
+        de fichier, de corps Markdown ni de jeton dans la réponse. La révision opaque
+        identifie exactement les deux lectures corrélées. Ne retourner 200 qu'avec
+        tous les points et liens validés ; aucun filtre de statut/type ni troncature.
+        Proposition : un handle expire au plus cinq minutes après la première
+        admission du job, y compris en échec ; aucun rejeu ni polling ne renouvelle
+        cette date. L'accès la vérifie avant déchiffrement et émission sans dépendre
+        du TTL MongoDB. Projection chiffrée dans MongoDB, liée au vault/révision/job,
+        inaccessible à toute nouvelle agrégation et à tout autre vault. Réserver le
+        budget de transfert avant déchiffrement ; saturation 503, jamais flux tronqué.
+      responses:
+        '200':
+          description: >-
+            Projection complète. Nodes et edges vides signifient seulement inventaire
+            vide réussi. Trier les nœuds par clé et les liens par source/cible ; union
+            triée des champs. Tous les documents vivants et capabilities restent inclus.
+          headers:
+            Cache-Control:
+              schema: {type: string, const: no-store}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/VaultGraph'}
+        '401':
+          description: Session absente ou expirée.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '403':
+          description: Droit du vault retiré.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '404':
+          description: Handle absent, abandonné, expiré ou détenu par un autre demandeur.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '409':
+          description: Calcul encore en cours ; suivre le handle, sans lancer une autre lecture.
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+        '503':
+          description: Calcul échoué ou résultat indisponible, jamais ancien ou partiel.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: agf-session
+      description: Cookie existant de LoginHttp ; contrôle du droit partagé de ftr-001 requis à chaque opération.
+  schemas:
+    VaultGraphRequest:
+      type: object
+      additionalProperties: false
+      required: [id, state, expiresAt]
+      allOf:
+        - if:
+            properties:
+              state: {const: completed}
+          then:
+            required: [resultLocation]
+          else:
+            not:
+              required: [resultLocation]
+      properties:
+        id: {type: string, format: uuid}
+        state: {type: string, enum: [pending, completed, failed, cancelled]}
+        expiresAt: {type: string, format: date-time}
+        resultLocation:
+          type: string
+          pattern: '^/api/v1/vault-graph-results/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+          description: Présent seulement pour completed ; UUID identique à id, jamais de nom fonctionnel.
+    VaultGraph:
+      type: object
+      additionalProperties: false
+      required: [revision, nodes, edges]
+      properties:
+        revision:
+          type: string
+          description: Empreinte opaque de la même révision pour l'inventaire et les liens.
+        nodes:
+          type: array
+          description: Un point par clé, artefacts présents puis cibles introuvables ; aucun centre privilégié.
+          items: {$ref: '#/components/schemas/VaultGraphNode'}
+        edges:
+          type: array
+          description: >-
+            Même convention que req-022#ac8/ac9 et req-023#ac10/ac11 : une arête par paire
+            orientée, champs fusionnés sans répétition, deux arêtes pour une citation
+            réciproque, auto-liens omis. Les citations de corps sont exclues (ac12).
+          items: {$ref: '#/components/schemas/VaultGraphEdge'}
+    VaultGraphNode:
+      type: object
+      additionalProperties: false
+      required: [key, type, title, status, missing]
+      properties:
+        key:
+          type: string
+          pattern: '^(?:(?:adr|bug|ftr|jrn|kpi|opp|req|sc|src|spk|sty)-\d{3,}|cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*|architecture|design|experience|prd|product-glossary)$'
+          description: Motifs de agf-method ids patterns, vérifiés le 2026-11-02.
+        type:
+          type: [string, 'null']
+          description: Type de la méthode, nul uniquement pour une cible absente.
+        title:
+          type: [string, 'null']
+          description: Titre de l'inventaire, nul uniquement pour une cible absente ; affiché comme texte.
+        status:
+          type: [string, 'null']
+          description: Statut brut de la méthode, nul s'il est absent ; aucun filtre de statut.
+        missing:
+          type: boolean
+          description: Vrai si la cible n'est pas dans l'inventaire ; identité visible sans lien de navigation.
+    VaultGraphEdge:
+      type: object
+      additionalProperties: false
+      required: [source, target, fields]
+      properties:
+        source: {type: string}
+        target: {type: string}
+        fields:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: {type: string}
+    Problem:
+      type: "object"
+      required:
+      - "title"
+      - "status"
+      - "code"
+      description: "Erreur `application/problem+json`, la même dans tous les contrats\
+        \ de ftr-003. `code`, `reference` et `detail`, qui tient lieu du `message`,\
+        \ suivent ck:2-architecture#2-3-conception-d-api-rest@a02aa42 [hypothèse]."
+      properties:
+        type:
+          type: "string"
+        title:
+          type: "string"
+        status:
+          type: "integer"
+        detail:
+          type: "string"
+          description: "Message en français qui nomme le vault concerné, jamais un\
+            \ chemin hors du vault ni une trace d'exécution."
+        code:
+          type: "string"
+          description: "Code applicatif de l'erreur (`vault-not-found`…)."
+        reference:
+          type: "string"
+          description: "Référence de log."
+x-interface: vault-graph
+x-resource-bounds:
+  status: Proposition à vérifier par les revues indépendantes et les mesures avant gel.
+  retention: >-
+    300 s depuis la première admission du job, sans prolongation ; les handles qui
+    le rejoignent héritent de cette expiration. Échéance de calcul 10 s, interruption
+    à 9,5 s et nettoyage inclus. Les GET n'effectuent jamais de reprise du calcul.
+  admission: >-
+    Au plus 8 jobs en calcul sur le déploiement, 4 par instance, 16 handles par job
+    et 128 handles non purgés sur le déploiement. Réservation atomique partagée avant
+    admission, y compris en concurrence entre instances ; une instance perdue ne
+    libère sa réservation qu'après échéance et arrêt certain de son worker. Chaque
+    nouvelle intention réserve un job ; rejoindre un calcul en cours ne consomme
+    qu'un handle. Les quotas existants d'adr-015 ne sont jamais contournés.
+  bytes: >-
+    Sortie CLI au plus 16 MiB par commande, contrôlée pendant la lecture avant
+    accumulation ; réponse JSON UTF-8 complète au plus 8 MiB, enveloppe comprise.
+    Document chiffré et ses métadonnées au plus 12 MiB par job, réservation de 12 MiB
+    par job ; quota total partagé 256 MiB, documents expirés non supprimés et
+    réservations compris. Métadonnées d'un handle au plus 16 KiB, incluses dans
+    ce quota ; réservation de ces 16 KiB avant admission de chaque handle.
+    Dépassement ou impossibilité de réserver : indisponibilité complète, jamais
+    sous-graphe. Aucune limite de nombre de points ou d'arêtes.
+  memory: >-
+    Budget explicite de 64 MiB par calcul et 256 MiB de calculs par instance,
+    incluant buffers CLI, parseur et représentation en construction ; vérifier
+    l'allocation avant accumulation, libérer sur toute issue. Pool de transfert
+    séparé de 32 MiB par instance (chiffré, clair et sérialisation compris), réservé
+    avant lecture du résultat. Refus 503 si sa réservation ne tient pas. Aucune
+    file de travaux ou de buffers non bornée. Ces chiffres sont une enveloppe cible
+    proposée, pas un quota heap Java par job déjà garanti : la comptabilité des
+    buffers ne borne pas à elle seule les objets du parseur. Le mécanisme vérifiable
+    de borne mémoire (parseur en flux et allocations contrôlées, ou isolation de
+    processus) reste à choisir par la revue avant gel. Preuve sous charge obligatoire.
+  deletion: >-
+    Expiration contrôlée par l'application avant toute émission ; index TTL pour
+    suppression physique et nettoyage borné des orphelins. Supprimer le DTO au dernier
+    abandon ; conserver uniquement la métadonnée cancelled jusqu'à expiration.
+    La purge TTL peut être différée ; les octets encore stockés restent comptés et
+    bloquent de nouvelles admissions si le budget est épuisé. Exclure cette collection
+    temporaire des sauvegardes ; cette configuration doit être prouvée avant livraison.
+  encryption: >-
+    DTO chiffré avant MongoDB en AES-256-GCM, nonce unique, version de clé et données
+    authentifiées vault/révision/job ; aucune valeur de titre ni relation en clair
+    dans les index ou journaux. Métadonnées minimales pour autorisation, expiration et
+    admission. TLS vérifié, compte applicatif sans administration, aucun accès MongoDB
+    du navigateur ni du runtime d'agent. Réutiliser les primitives d'adr-019.
+  validation: >-
+    Vérifier saturation interinstances, rejet avant allocation, sortie CLI dépassée,
+    mémoire bornée, résultat 8 MiB chiffré puis transféré sous une seconde sur le
+    déploiement cible, revocation entre suivi et résultat, rotation de clé, abandon
+    concurrent, perte worker et expiration à la frontière des 300 s avec TTL retardé.
+    Les valeurs sont des hypothèses de capacité, jamais une preuve de conformité.
+    Mesure préalable du vault : 358 nœuds et 639 liens de frontmatter ; 4006 citations
+    du corps exclues. Ces nombres documentent un relevé, pas des seuils produit.
+x-rendering-handoff:
+  route: /vaults/:vault/graph
+  entry: Navigation existante de l'espace, lien Graphe global ; conserver arbre et recherche.
+  surface: Surface centrale de sc-008 dans le shell ; ne pas remplacer le graphe local de la navigation.
+  loading: Chargement du graphe… ; aria-busy et état annoncé, sans ancien graphe d'un autre vault.
+  empty: Ce vault ne contient aucun artefact.
+  unavailable: Le graphe est indisponible. ; commande Réessayer ; respecter Retry-After sans boucle automatique.
+  navigation: >-
+    Un nœud présent ouvre la route d'artefact existante dans le même vault, au clic
+    ou au clavier, sans changer le sujet de conversation. Un lien HTML conserve
+    les clics modifiés. Un absent reste identifiable et annonce introuvable sans navigation.
+  accessibility: >-
+    Identité complète au focus et survol, focus visible, état non porté par la couleur
+    seule, commandes clavier de zoom et recentrage ; complément textuel accessible
+    listant les mêmes points et relations depuis la même réponse, sans seconde lecture.
+  performance: >-
+    Aucun N appels par nœud, aucune troncature silencieuse, aucune animation continue.
+    Abandonner le handle, arrêter le polling et libérer les interactions à la sortie ; ignorer toute réponse
+    d'un ancien vault. Ne pas lancer le graphe sur les autres routes. Mesurer le vrai
+    nombre de points/liens du vault courant, les Core Web Vitals de req-037 et WCAG
+    de req-038 sur bureau ; l'enveloppe de très grand graphe n'est pas spécifiée par
+    les sources et aucun plafond produit n'est créé. Le rendu peut travailler par
+    lots pour garder les commandes réactives ; ne déclarer complet qu'après tous les points.
+  testids: [global-graph, global-graph-node, global-graph-empty-message, global-graph-loading, global-graph-unavailable, global-graph-retry, global-graph-text]
