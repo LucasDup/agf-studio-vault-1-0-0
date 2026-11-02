@@ -5,7 +5,7 @@ title: "Une résolution et une nouvelle base sont relues avant de poursuivre la 
 status: ready
 template_version: 4
 requirements: [req-101]
-depends_on: [sty-101]
+depends_on: [sty-101, sty-107]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -59,3 +59,6 @@ L'utilisateur arbitre chaque conflit et confirme la somme rebasée quand main a 
 - **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-11-02 · Ajouter sty-107 aux prérequis de la continuation humaine, en conservant sty-101 : la boucle de résolution/correction exige la continuité normale du contexte fournisseur après revue. Aucun critère de résolution, nouvelle base ou attente n’est retiré ni déclaré prouvé.
+  - Raison : [déclaré] Découpage complémentaire autorisé dans ftr-015. [observé] Le reviewer indépendant du ticket signale que le seul prérequis sty-101 permettait de planifier la continuation humaine sans sa continuité fournisseur. Correction du lien aval ; état ready conservé, sty-103 inchangée.
+  - Décidé par : analyste
