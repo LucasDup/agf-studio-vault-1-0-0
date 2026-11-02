@@ -2,7 +2,7 @@
 id: sty-098
 type: story
 title: "Les intentions de conversation et leurs verrous survivent à la recréation du service"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: [sty-089, sty-091]
@@ -66,3 +66,9 @@ Cet enabler de livraison rend l'agrégat conversation et ses verrous durables av
 - **d4** · 2026-11-02 · [déclaré] Une preuve qui résout les effets inconnus permet une reprise explicite de la même génération, sous révision, propriétaire, clôture et bail actif courants, sans réallocation forcée.
   - Raison : Correction demandée par l’orchestrateur après la reproduction indépendante de UNKNOWN conservé malgré un résultat prouvé et un bail libéré. La transition refuse tout effet émis non prouvé, conserve messages, approbations, fusion et verrous, puis laisse le demandeur libérer les verrous admissibles et ouvrir un nouveau tour. Elle ne vaut ni publication, ni fusion, ni clôture de sty-098 ; une nouvelle revue indépendante reste nécessaire.
   - Décidé par : exécution headless
+- **d5** · 2026-11-02 · Verdict global : excellent — Les cinq vérifications de sty-098 sont prouvées après revue indépendante, correction des résultats inconnus et reprise explicite de la même génération ; intégration locale acceptée par l’orchestrateur.
+  - Raison : [observé] Code intégré dans agf-studio-back@944df792de74991167d82c75c42b2b2f6dfe86cc après le protocole 39643dc, sans conflit ni activation. [mesure] c1 : stockage réel MongoDB, recréation du client/service et redémarrage du conteneur conservent état, messages chiffrés et verrous. c2 : CAS concurrents, réservations de génération et séquence, contenu immuable et permis uniques d’allocation/émission. c3 : réponse d’écriture perdue puis relecture exacte, absence de permis en cas d’incertitude, aucune réémission ni repli mémoire. c4 : masquage puis chiffrement contextualisé, événements et terminal atomiques ; un effet inconnu garde l’exclusion, sa preuve autorise reprise puis nouveau tour sans perdre le terminal. c5 : expiration seule refusée, preuve de fence liée au propriétaire et au défi, anciens propriétaires refusés. La revue finale ajoute cinq sondes MongoDB indépendantes, dont reprise après redémarrage, second effet non résolu, propriétaires/révisions/générations périmés et un unique gagnant CAS. Sur l’arbre intégré : 36 tests MongoDB réels et 406 tests ciblés sur 20 classes, zéro échec/erreur/skip, package réussi. Preuves : /tmp/agf-journal-integrated-summary.json et /private/tmp/agf-journal-release-review/results.txt. Les obligations explicites du consommateur de flux et du fournisseur authentifié de fence restent leurs contrats ; aucune preuve Docker/Git/API du runtime complet n’est revendiquée. Le ticket conserve son template une fois done.
+  - Décidé par : reviewer
+- **d6** · 2026-11-02 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
