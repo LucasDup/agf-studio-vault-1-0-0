@@ -2,7 +2,7 @@
 id: sty-099
 type: story
 title: "Une conversation ouverte dans le navigateur travaille dans deux conteneurs réellement isolés"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-031, req-032, req-033]
 depends_on: [sty-095, sty-096, sty-097, sty-098]
@@ -66,3 +66,6 @@ L'utilisateur ouvre une conversation durable depuis le navigateur et voit un pre
 - **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-11-02 · [déclaré] Le navigateur demande Prefer: return=representation lors du suivi des opérations ; le serveur renvoie alors la représentation Operation existante avec HTTP 200, Preference-Applied et Cache-Control: no-store. Sans cette préférence, la redirection 303 reste inchangée.
+  - Raison : Une réponse 303 manuelle devient opaque dans Fetch et son corps ne peut pas être lu par le traceur de bureau ; clarification bornée approuvée par le superviseur.
+  - Décidé par : superviseur AGF

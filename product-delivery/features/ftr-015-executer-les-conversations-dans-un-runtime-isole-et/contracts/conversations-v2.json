@@ -1078,7 +1078,7 @@
       ],
       "get": {
         "operationId": "getDurableOperation",
-        "description": "Autoriser par conversation/espace, relire Mongo ; UUID inconnu404, store indisponible503. En état completed,303 Location vers la ressource résultat, corps Operation conservé ; le client lit sans redirection automatique et suit ensuite le lien.",
+        "description": "Autoriser par conversation/espace, relire Mongo ; UUID inconnu404, store indisponible503. En état completed,303 Location vers la ressource résultat, corps Operation conservé. Avec Prefer: return=representation, renvoyer200 et la même représentation même en état completed ; le navigateur lit resultLocation sans redirection automatique. Réponses Cache-Control: no-store.",
         "responses": {
           "200": {
             "description": "Donnée prouvée et autorisée.",
@@ -1097,10 +1097,30 @@
                   }
                 }
               }
+            },
+            "headers": {
+              "Preference-Applied": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "return=representation"
+                  ]
+                },
+                "description": "Présent quand la préférence a été appliquée."
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "303": {
-            "description": "Résultat terminal prouvé ; suivre Location après lecture du corps, jamais pour unknown/blocked/lost.",
+            "description": "Résultat terminal prouvé sans préférence return=representation ; jamais pour unknown/blocked/lost.",
             "headers": {
               "Location": {
                 "required": true,
@@ -1108,6 +1128,15 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 1024
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             },
@@ -1149,7 +1178,21 @@
           "503": {
             "$ref": "#/components/responses/Error503"
           }
-        }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Prefer",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "return=representation"
+              ]
+            },
+            "description": "Préférence de suivi lisible par Fetch dans le navigateur."
+          }
+        ]
       }
     },
     "/api/v2/conversations/{id}/artifacts/{key}": {
