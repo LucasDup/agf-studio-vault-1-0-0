@@ -58,7 +58,7 @@ paths:
         '401':
           description: Corps non authentifié ; aucune donnée du pod.
         '409':
-          description: Génération différente, lecture périmée (issuedAt), mode reprise sans fence, arrêt ou revue absent ou en cours de consommation ; ReadReplyV12 signé rejected.
+          description: Génération différente, lecture périmée (issuedAt hors ±30 s) ou rejouée (requestId déjà vu), mode reprise sans fence, arrêt ou revue absent ou en cours de consommation ; ReadReplyV12 signé rejected.
           content:
             application/json:
               schema:
@@ -68,7 +68,8 @@ paths:
         '503':
           description: Lecture indisponible ou délai de 3 s dépassé ; aucune donnée partielle.
 x-read-channel:
-  rules: 'Aucun numéro d''ordre consommé ni persisté, aucun journal d''intention, aucun verrou de conversation ni d''espace, aucune section exclusive des commandes, aucune écriture de l''agrégat conversation : la révision de la conversation ne change pas. Idempotent : mêmes entrées, même réponse tant que l''arrêt existe. L''arrêt privé (refs refs/agf/rebases/*) et l''arbre résolu d''une revue sont des objets immuables tant que l''arrêt existe : la lecture n''a besoin d''aucune exclusion, et est refusée (409 no-interrupted-rebase ou review-outdated) si resolve ou abort consomme l''arrêt. Délai absolu de 3 s, réponse sous 1 Mio. Le canal ne démarre jamais un conteneur ; il n''existe que tant que le pod vit et que l''auxiliaire a passé son fence : en mode reprise sans fence, refus recovery-fence-required.'
+  rules: 'Aucun numéro d''ordre consommé ni persisté, aucun journal d''intention, aucun verrou de conversation ni d''espace, aucune section exclusive des commandes, aucune écriture de l''agrégat conversation : la révision de la conversation ne change pas. Idempotent côté données : mêmes entrées, même réponse tant que l''arrêt existe. Anti-rejeu : l''auxiliaire garde EN MÉMOIRE SEULEMENT les requestId vus pendant la fenêtre de fraîcheur (60 s, soit deux fois la tolérance) et refuse un doublon (409 replayed-read) ; ce cache est un état volatil en lecture seule, jamais persisté, jamais journalisé, sans effet sur les commandes ; perdu au redémarrage, la fenêtre est couverte par le fence obligatoire (génération supérieure) du mode reprise. L''arrêt privé (refs refs/agf/rebases/*) et l''arbre résolu d''une revue sont des objets immuables tant que l''arrêt existe : la lecture n''a besoin d''aucune exclusion, et est refusée (409 no-interrupted-rebase ou review-outdated) si resolve ou abort consomme l''arrêt. Délai absolu de 3 s, réponse sous 1 Mio. Le canal ne démarre jamais un conteneur ; il n''existe que tant que le pod vit et que l''auxiliaire a passé son fence : en mode reprise sans fence, refus recovery-fence-required.'
+  legacyAuxiliary: 'Nouveau backend face à une image 1.1.0 : il n''envoie jamais contract ni n''appelle le canal de lecture. Si un rebase 1.1.0 rend needs-resolution avec ses textes en ligne, l''arrêt est NON RESTITUABLE : le backend jette le résultat sans le retenir, ne crée aucun reçu resolution, ordonne l''abort 1.1.0 (AbortPayload) de l''arrêt, et règle la racine par le chemin de refus existant (blocked, cause runtime-unavailable, phase resolution-unavailable). Il n''y a donc ni retrait ni accord à donner ; l''utilisateur lance une nouvelle fin (POST completions). Aucune résolution n''est jamais confirmée sur des textes que le client n''a pas pu lire par les routes de restitution.'
   backendSide: 'Un GET public de restitution lit par ce canal : pas de bail, pas d''intention, pas de CAS de l''agrégat, pas de changement de révision (donc jamais continuation-outdated causé par une lecture). Il ne démarre ni ne reprend un pod suspendu, ne relance aucun auxiliaire : pod détruit prouvé = 409 review-outdated, pod suspendu, absent non prouvé ou injoignable = 503 store-unavailable ; jamais de page partielle ni de cache.'
 x-amends:
   description: 'Sélecteur uniforme : chaque ordre dont le payload porte contract="1.2.0" suit les schémas V12 et rend le résultat V12 ; sans ce champ, l''ordre suit git-auxiliary.yaml 1.1.0 à l''identique (schémas, défauts, résultats, refus, valeurs d''énumération). Tous les nouveaux champs de requête sont donc inertes pour un appelant 1.1.0, et un résultat ne porte un champ nouveau que sur option expresse. Le backend n''envoie contract qu''à une image de l''auxiliaire qu''il sait de génération 1.2.0 par son étiquette d''image (jamais par essai et erreur) ; un auxiliaire 1.1.0 rejette tout champ inconnu, comme aujourd''hui, donc l''envoi à une image 1.1.0 est une erreur de programmation, non un cas d''exécution. Ancien backend avec nouvel auxiliaire (sty-103 c2) : payloads sans contract, comportement 1.1.0.'
@@ -344,7 +345,7 @@ components:
           oneOf:
           - $ref: '#/components/schemas/ConflictsPayloadV12'
           - $ref: '#/components/schemas/ConflictTextPayloadV12'
-      description: 'Enveloppe du canal de lecture. Pas de sequence : aucun compteur n''est consommé ni persisté. generation égale à la génération courante de l''auxiliaire ; issuedAt à moins de 5 s de l''horloge de l''auxiliaire (même hôte) [hypothèse] ; requestId unique par lecture, jamais un identifiant d''intention.'
+      description: 'Enveloppe du canal de lecture. Pas de sequence : aucun compteur n''est consommé ni persisté. generation égale à la génération courante de l''auxiliaire ; issuedAt à ±30 s de l''horloge de l''auxiliaire [hypothèse : tolère la dérive entre nœuds du profil Kubernetes, plus simple qu''un défi serveur et sans état partagé] ; requestId unique par lecture, jamais un identifiant d''intention, et neuf à chaque lecture même rejouée par le backend.'
     ReadReplyV12:
       type: object
       additionalProperties: false
@@ -379,10 +380,10 @@ components:
           enum:
           - generation-mismatch
           - stale-read
+          - replayed-read
           - invalid-payload
           - recovery-fence-required
           - review-outdated
-          - evidence-mismatch
           - no-interrupted-rebase
           - invalid-state
           - secret-detected
