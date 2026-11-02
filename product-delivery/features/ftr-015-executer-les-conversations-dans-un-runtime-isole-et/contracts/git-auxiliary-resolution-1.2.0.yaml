@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Ordres signés de l'auxiliaire git — supplément résolution 1.2.0 (proposition q2)
   version: 1.2.0
-  description: 'PROPOSITION de l''architecte, en attente de ratification par le product owner (ftr-015#q2 reste ouverte ; aucune décision enregistrée). Supplément interne additif à git-auxiliary.yaml 1.1.0 (empreinte dans x-supplement) : même point d''entrée signé POST /internal/v1/commands, même enveloppe, mêmes compteurs et même fence, jamais exposé au navigateur. Il porte ce que le contrat public conversations-v2-resolution-v1.json exige : restitution à la demande des versions en conflit (base, main, conversation, proposed) avec objectId et états text, absent, unsupported ; lecture directe dans les volumes du pod, sans copie durable des textes du vault (hypothèse à ratifier) ; revues resolution et integration avec evidenceDigest ; comportements des ordres resolve et abort ; merge acceptant integrationReviewId avec avance de approvedMain ; ResumePayload.approvedMain OPTIONNEL (provenance du consentement de sty-103). Les schémas portent le suffixe V12 et ne redéfinissent aucun schéma 1.1.0 ; un appelant 1.1.0 est inchangé. Fichier non appliqué : sty-095 ou sty-103 l''appliquent après ratification.'
+  description: 'PROPOSITION de l''architecte, en attente de ratification par le product owner (ftr-015#q2 reste ouverte ; aucune décision enregistrée). Supplément interne additif à git-auxiliary.yaml 1.1.0 (empreinte dans x-supplement) : même point d''entrée signé POST /internal/v1/commands pour les ordres (même enveloppe, mêmes compteurs et même fence), plus un canal de lecture signé POST /internal/v1/reads hors séquence de commandes, jamais exposé au navigateur. Il porte ce que le contrat public conversations-v2-resolution-v1.json exige : restitution à la demande des versions en conflit (base, main, conversation, proposed) avec objectId et états text, absent, unsupported ; lecture directe dans les volumes du pod, sans copie durable des textes du vault (hypothèse à ratifier) ; revues resolution et integration avec evidenceDigest ; comportements des ordres resolve et abort ; merge acceptant integrationReviewId avec avance de approvedMain ; ResumePayload.approvedMain OPTIONNEL (provenance du consentement de sty-103). Les schémas portent le suffixe V12 et ne redéfinissent aucun schéma 1.1.0 ; un ordre n''y entre que par le sélecteur contract="1.2.0", sinon il est 1.1.0 à l''identique ; aucune énumération de 1.1.0 n''est étendue. Fichier non appliqué : sty-095 ou sty-103 l''appliquent après ratification.'
 x-supplement:
   version: 1.2.0
   interface: git-auxiliary
@@ -22,29 +22,68 @@ x-supplement:
     decision: null
     ratifiedBy: null
   validation: '[mesure] YAML valide, OpenAPI 3.0.3 valide, fixtures structurelles des schémas nouveaux passées. Aucune preuve d''implémentation ni revue indépendante.'
-paths: {}
+paths:
+  /internal/v1/reads:
+    post:
+      operationId: readGitAuxiliary
+      description: 'Canal de lecture signé, séparé de POST /internal/v1/commands. Ne sert que conflicts et conflict-text. Signature X-AGF-Read-Signature : HMAC-SHA256 hexadécimal minuscule, avec le secret du pod déjà partagé, du préfixe UTF-8 "agf-aux-v1/read-request\nPOST\n/internal/v1/reads\n" suivi des octets exacts du corps ; réponse signée sur "agf-aux-v1/read-response\n" + statut + LF + octets exacts. Domaines distincts de ceux des commandes : une lecture signée n''est jamais une commande valide, ni l''inverse.'
+      parameters:
+      - in: header
+        name: X-AGF-Read-Signature
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadRequestV12'
+      responses:
+        '200':
+          description: Lecture authentifiée ; ReadReplyV12 signé.
+          headers:
+            X-AGF-Read-Signature:
+              required: true
+              schema:
+                type: string
+                pattern: ^[a-f0-9]{64}$
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadReplyV12'
+        '400':
+          description: Encodage ou schéma invalide ; réponse vide non signée, aucun effet.
+        '401':
+          description: Corps non authentifié ; aucune donnée du pod.
+        '409':
+          description: Génération différente, lecture périmée (issuedAt), mode reprise sans fence, arrêt ou revue absent ou en cours de consommation ; ReadReplyV12 signé rejected.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadReplyV12'
+        '413':
+          description: Corps hors limite ; réponse vide non signée.
+        '503':
+          description: Lecture indisponible ou délai de 3 s dépassé ; aucune donnée partielle.
+x-read-channel:
+  rules: 'Aucun numéro d''ordre consommé ni persisté, aucun journal d''intention, aucun verrou de conversation ni d''espace, aucune section exclusive des commandes, aucune écriture de l''agrégat conversation : la révision de la conversation ne change pas. Idempotent : mêmes entrées, même réponse tant que l''arrêt existe. L''arrêt privé (refs refs/agf/rebases/*) et l''arbre résolu d''une revue sont des objets immuables tant que l''arrêt existe : la lecture n''a besoin d''aucune exclusion, et est refusée (409 no-interrupted-rebase ou review-outdated) si resolve ou abort consomme l''arrêt. Délai absolu de 3 s, réponse sous 1 Mio. Le canal ne démarre jamais un conteneur ; il n''existe que tant que le pod vit et que l''auxiliaire a passé son fence : en mode reprise sans fence, refus recovery-fence-required.'
+  backendSide: 'Un GET public de restitution lit par ce canal : pas de bail, pas d''intention, pas de CAS de l''agrégat, pas de changement de révision (donc jamais continuation-outdated causé par une lecture). Il ne démarre ni ne reprend un pod suspendu, ne relance aucun auxiliaire : pod détruit prouvé = 409 review-outdated, pod suspendu, absent non prouvé ou injoignable = 503 store-unavailable ; jamais de page partielle ni de cache.'
 x-amends:
-  description: 'Les schémas V12 remplacent, pour la version 1.2.0 du protocole et seulement quand l''ordre les sélectionne, leur homologue de git-auxiliary.yaml 1.1.0. Les schémas 1.1.0 restent valables et inchangés : un appelant 1.1.0 ne change pas.'
-  Command.operation:
-    add:
-    - conflicts
-    - conflict-text
-  Failure.reason:
-    add:
-    - evidence-mismatch
-    - review-kind-mismatch
-    - no-interrupted-rebase
+  description: 'Sélecteur uniforme : chaque ordre dont le payload porte contract="1.2.0" suit les schémas V12 et rend le résultat V12 ; sans ce champ, l''ordre suit git-auxiliary.yaml 1.1.0 à l''identique (schémas, défauts, résultats, refus, valeurs d''énumération). Tous les nouveaux champs de requête sont donc inertes pour un appelant 1.1.0, et un résultat ne porte un champ nouveau que sur option expresse. Le backend n''envoie contract qu''à une image de l''auxiliaire qu''il sait de génération 1.2.0 par son étiquette d''image (jamais par essai et erreur) ; un auxiliaire 1.1.0 rejette tout champ inconnu, comme aujourd''hui, donc l''envoi à une image 1.1.0 est une erreur de programmation, non un cas d''exécution. Ancien backend avec nouvel auxiliaire (sty-103 c2) : payloads sans contract, comportement 1.1.0.'
+  enumerations: 'Command.operation de 1.1.0 n''est PAS étendu : les lectures nouvelles passent par le canal x-read-channel, hors enveloppe de commande. Failure.reason de 1.1.0 n''est PAS étendu non plus : les valeurs evidence-mismatch, review-kind-mismatch et no-interrupted-rebase (et les codes du canal de lecture) n''apparaissent que dans une réponse à un ordre portant contract="1.2.0" ou dans le canal de lecture ; une requête sans contract ne reçoit jamais une valeur inconnue d''un décodeur 1.1.0 strict (équivalent 1.1.0 : invalid-state).'
   operations:
     resume:
       request: ResumePayloadV12
       result: WorkspaceResult
-      note: approvedMain optionnel ; absent = comportement 1.1.0.
+      note: contract=1.2.0 requis pour approvedMain, qui est optionnel ; absent de la requête, comportement 1.1.0.
     review:
       request: ReviewPayloadV12
       result: ReviewResultV12
     rebase:
       request: RebasePayloadV12
-      result: RebaseResult (inline, défaut) | RebaseResultV12 (summary)
+      result: RebaseResult (conflictDetail inline) | RebaseResultV12 (summary, défaut sous contract)
     resolve:
       request: ResolvePayloadV12
       result: RebaseResultV12 | RebaseResult (conflictDetail inline)
@@ -52,26 +91,18 @@ x-amends:
       request: AbortPayloadV12
       result: WorkspaceResult
     merge:
-      request: MergePayload (inchangé)
+      request: MergePayloadV12
       result: MergeResultV12
-    conflicts:
-      request: ConflictsPayloadV12
-      result: ConflictsResultV12
-    conflict-text:
-      request: ConflictTextPayloadV12
-      result: ConflictTextResultV12
 x-operation-contracts:
   description: Table normative des comportements 1.2.0, en plus de x-operation-contracts de 1.1.0. Mêmes règles d'enveloppe, d'identité d'intention, de journal privé et de signature.
   rebase: 'conflictDetail=summary : au premier arrêt non résolu l''ordre rend needs-resolution, conserve l''index privé et les refs refs/agf/rebases/{requestId}/*, ne touche ni la branche ni la copie de travail, et ne lit aucun texte au-delà de la détection d''état de chaque version (mode, UTF-8, NUL, taille). Les modes 120000, gitlink et 100755 ne refusent plus path-denied : ils sont restitués unsupported. Au-delà de 1000 chemins : snapshot-too-large. Secret détecté dans un chemin ou un texte : secret-detected, aucun arrêt retenu.'
-  conflicts: 'Lecture seule à la demande : l''objet de chaque version est lu dans le git privé du pod (étapes 1, 2 et 3 de l''index privé de l''arrêt) ; proposed est lu dans l''arbre résolu de la revue indiquée, retenu dans le git privé du pod. Rien n''est copié hors du pod volume ; le backend n''en conserve aucune copie durable. Pod ou arrêt disparu : refus no-interrupted-rebase ou review-outdated.'
-  conflict-text: Lit un morceau du blob d'une version de state=text, rejette les secrets (secret-detected) et l'UTF-8 invalide ; sha256 du texte entier. Aucun cache durable.
   review: 'resolution : refuse review-kind-mismatch si stopRequestId n''est pas un arrêt en place ; exige l''écrivain arrêté ; capture l''arbre résolu de la copie de travail dans le git privé (objets retenus contre le ramasse-miettes tant que l''arrêt existe) ; tous les chemins de l''arrêt doivent y figurer ; calcule representable et evidenceDigest. integration : exige la tête rebasée poussée et main incorporé ; ne crée aucun commit.'
   resolve: 'Revalide, sous la section exclusive, la revue resolution de l''arrêt (reviewId, expectedTree, expectedWorktreeDigest, evidenceDigest égal à celui de la revue sinon evidence-mismatch) et expectedMain ; representable=false refuse invalid-state. Puis, sans éditeur ni hook, applique l''arbre relu, rejoue le commit courant avec l''identité et rewrittenAt de l''intention (message d''origine du commit rejoué [hypothèse]) et poursuit les commits restants : rebased, ou needs-resolution avec un nouveau stopRequestId. Aucun accord antérieur n''est réutilisé pour un autre arrêt. Une tête rebasée n''est jamais poussée par resolve : le backend pousse avec garde du dernier SHA poussé prouvé.'
   abort: 'N''annule que le rebase interrompu de stopRequestId (null = l''arrêt en place) : supprime l''index privé et les refs refs/agf/rebases/* de l''arrêt, laisse intacts la branche, la copie de travail, la branche distante, les approbations et toute opération unknown. Sans arrêt en place : no-interrupted-rebase (retry never). Rejeu du même requestId : même résultat.'
   merge: 'main différent de approvedMain : integrationReviewId non null exigé, de kind integration, dont head et mainHead égalent head et expectedMain ; sinon integration-required. Avec cette revue, aucune nouvelle confirmation n''est réclamée et approvedMain devient expectedMain, persisté dans le journal avec l''intention avant le push (l''accord humain est un fait indépendant de l''issue du push). null reste admis quand main égale approvedMain. MergeResultV12.approvedMain rend la valeur après l''ordre.'
   resume: 'approvedMain optionnel : s''il est présent, l''auxiliaire le valide (commit connu, égal à main ou ancêtre de main distant) et l''écrit dans l''état du workspace repris ; invalide : invalid-state. Absent : approvedMain reste non résolu et merge refuse integration-required, jamais un repli sur l''ascendance git. Le contexte de panne de sty-103 (fence, pending-push, wip) est inchangé.'
 x-verification:
-  description: 'Cas à prouver avec un vrai git, avant tout binding : arrêt à plusieurs chemins, modes 100755/120000/gitlink, UTF-8 invalide, NUL, 262144 octets et 262145 octets, caractères de 4 octets (3 morceaux), secret dans un chemin et dans un texte, 1000 et 1001 chemins ; arrêt puis pod détruit (lecture refusée, jamais vide) ; resolve avec evidenceDigest altéré, arbre modifié après revue, mauvais arrêt ; second arrêt après resolve ; abort sans arrêt, abort rejoué, branche et copie de travail inchangées ; merge avec et sans integrationReviewId, revue d''un autre main, main égal à approvedMain ; resume avec approvedMain absent, valide, inconnu, non ancêtre ; appelant 1.1.0 inchangé sur tous les ordres.'
+  description: 'Cas à prouver avec un vrai git, avant tout binding : arrêt à plusieurs chemins, modes 100755/120000/gitlink, UTF-8 invalide, NUL, 262144 octets et 262145 octets, caractères de 4 octets (3 morceaux), secret dans un chemin et dans un texte, 1000 et 1001 chemins ; arrêt puis pod détruit (lecture refusée, jamais vide) ; resolve avec evidenceDigest altéré, arbre modifié après revue, mauvais arrêt ; second arrêt après resolve ; abort sans arrêt, abort rejoué, branche et copie de travail inchangées ; merge avec et sans integrationReviewId, revue d''un autre main, main égal à approvedMain ; resume avec approvedMain absent, valide, inconnu, non ancêtre ; appelant 1.1.0 (payloads sans contract) inchangé sur tous les ordres et contre un auxiliaire 1.2.0 ; lecture par le canal pendant un tour, une fusion et un push sans changer la révision de la conversation ni consommer de numéro ; lecture en mode reprise sans fence, génération périmée, issuedAt périmé, rejeu.'
 components:
   schemas:
     ConflictVersionPresentV12:
@@ -274,7 +305,93 @@ components:
           type: integer
           minimum: 1
           maximum: 100
-      description: 'Lecture seule, sans journal d''intention, idempotente : mêmes entrées, mêmes réponses tant que l''arrêt est en place. Consomme son numéro d''ordre signé comme toute commande.'
+      description: 'Charge utile de lecture du canal /internal/v1/reads (x-read-channel), jamais d''une commande : aucun numéro d''ordre consommé, aucun journal d''intention, aucun verrou, aucune écriture de l''agrégat. Idempotente : mêmes entrées, mêmes réponses tant que l''arrêt est en place.'
+    ReadRequestV12:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      - conversationId
+      - generation
+      - requestId
+      - issuedAt
+      - operation
+      - payload
+      properties:
+        version:
+          type: integer
+          enum:
+          - 1
+        conversationId:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_-]*$
+        generation:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Counter
+        requestId:
+          type: string
+          format: uuid
+        issuedAt:
+          type: string
+          format: date-time
+        operation:
+          type: string
+          enum:
+          - conflicts
+          - conflict-text
+        payload:
+          oneOf:
+          - $ref: '#/components/schemas/ConflictsPayloadV12'
+          - $ref: '#/components/schemas/ConflictTextPayloadV12'
+      description: 'Enveloppe du canal de lecture. Pas de sequence : aucun compteur n''est consommé ni persisté. generation égale à la génération courante de l''auxiliaire ; issuedAt à moins de 5 s de l''horloge de l''auxiliaire (même hôte) [hypothèse] ; requestId unique par lecture, jamais un identifiant d''intention.'
+    ReadReplyV12:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      - conversationId
+      - generation
+      - requestId
+      - outcome
+      - data
+      properties:
+        version:
+          type: integer
+          enum:
+          - 1
+        conversationId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        generation:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Counter
+        requestId:
+          type: string
+          format: uuid
+        outcome:
+          type: string
+          enum:
+          - completed
+          - rejected
+        code:
+          type: string
+          enum:
+          - generation-mismatch
+          - stale-read
+          - invalid-payload
+          - recovery-fence-required
+          - review-outdated
+          - evidence-mismatch
+          - no-interrupted-rebase
+          - invalid-state
+          - secret-detected
+        data:
+          oneOf:
+          - $ref: '#/components/schemas/ConflictsResultV12'
+          - $ref: '#/components/schemas/ConflictTextResultV12'
+          - $ref: ./git-auxiliary.yaml#/components/schemas/Failure
+      description: Réponse signée liée à la requête. Les codes et raisons nouveaux n'existent que sur ce canal et dans les réponses aux ordres portant contract 1.2.0.
     ConflictsResultV12:
       type: object
       additionalProperties: false
@@ -389,12 +506,18 @@ components:
       type: object
       additionalProperties: false
       required:
+      - contract
       - expectedHead
       - expectedLastProvenSha
       - expectedMain
       - identity
       - rewrittenAt
       properties:
+        contract:
+          type: string
+          enum:
+          - 1.2.0
+          description: 'Sélecteur explicite et uniforme : présent, l''ordre suit 1.2.0 et son résultat est le schéma V12 ; absent, l''ordre suit git-auxiliary.yaml 1.1.0 sans aucune différence (schémas, défauts, résultats, refus).'
         expectedHead:
           type: string
           pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
@@ -434,11 +557,17 @@ components:
       type: object
       additionalProperties: false
       required:
+      - contract
       - approval
       - expectedMain
       - stopRequestId
       - evidenceDigest
       properties:
+        contract:
+          type: string
+          enum:
+          - 1.2.0
+          description: 'Sélecteur explicite et uniforme : présent, l''ordre suit 1.2.0 et son résultat est le schéma V12 ; absent, l''ordre suit git-auxiliary.yaml 1.1.0 sans aucune différence (schémas, défauts, résultats, refus).'
         approval:
           type: object
           additionalProperties: false
@@ -539,10 +668,16 @@ components:
       type: object
       additionalProperties: false
       required:
+      - contract
       - expectedHead
       - kind
       - stopRequestId
       properties:
+        contract:
+          type: string
+          enum:
+          - 1.2.0
+          description: 'Sélecteur explicite et uniforme : présent, l''ordre suit 1.2.0 et son résultat est le schéma V12 ; absent, l''ordre suit git-auxiliary.yaml 1.1.0 sans aucune différence (schémas, défauts, résultats, refus).'
         expectedHead:
           type: string
           pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
@@ -634,9 +769,15 @@ components:
       type: object
       additionalProperties: false
       required:
+      - contract
       - expectedLastProvenSha
       - stopRequestId
       properties:
+        contract:
+          type: string
+          enum:
+          - 1.2.0
+          description: 'Sélecteur explicite et uniforme : présent, l''ordre suit 1.2.0 et son résultat est le schéma V12 ; absent, l''ordre suit git-auxiliary.yaml 1.1.0 sans aucune différence (schémas, défauts, résultats, refus).'
         expectedLastProvenSha:
           type: string
           pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
@@ -644,6 +785,36 @@ components:
           type: string
           format: uuid
           nullable: true
+    MergePayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - contract
+      - head
+      - expectedMain
+      - expectedLastProvenSha
+      - checkId
+      - integrationReviewId
+      properties:
+        head:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        expectedMain:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        expectedLastProvenSha:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        checkId:
+          type: string
+          format: uuid
+        integrationReviewId:
+          type: string
+          format: uuid
+          nullable: true
+        contract:
+          type: string
+          enum:
+          - 1.2.0
+          description: 'Sélecteur explicite et uniforme : présent, l''ordre suit 1.2.0 et son résultat est le schéma V12 ; absent, l''ordre suit git-auxiliary.yaml 1.1.0 sans aucune différence (schémas, défauts, résultats, refus).'
+      description: Mêmes champs que MergePayload 1.1.0 plus le sélecteur ; integrationReviewId non null est alors accepté (voir x-operation-contracts.merge).
     MergeResultV12:
       type: object
       additionalProperties: false
@@ -668,9 +839,15 @@ components:
       type: object
       additionalProperties: false
       required:
+      - contract
       - configuration
       - expectedLastProvenSha
       properties:
+        contract:
+          type: string
+          enum:
+          - 1.2.0
+          description: 'Sélecteur explicite et uniforme : présent, l''ordre suit 1.2.0 et son résultat est le schéma V12 ; absent, l''ordre suit git-auxiliary.yaml 1.1.0 sans aucune différence (schémas, défauts, résultats, refus).'
         configuration:
           $ref: ./git-auxiliary.yaml#/components/schemas/OpenPayload
         expectedLastProvenSha:
