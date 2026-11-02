@@ -2,7 +2,7 @@
 id: sty-103
 type: story
 title: "Le runtime reprend une opération durable sans double effet ni ancien propriétaire actif"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-089]
 depends_on: [sty-100, sty-101]
