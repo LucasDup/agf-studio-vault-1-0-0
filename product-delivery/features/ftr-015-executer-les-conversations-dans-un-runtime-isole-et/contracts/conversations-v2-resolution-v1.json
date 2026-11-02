@@ -3,14 +3,13 @@
   "info": {
     "title": "Conversations v2 — continuation humaine de la fin de conversation (proposition q2)",
     "version": "2.3.0",
-    "description": "PROPOSITION de l'architecte, en attente de ratification par le product owner, avec les responsables UX et backend/frontend : ftr-015#q2 reste ouverte et aucune décision n'est enregistrée ; rien ici n'est adopté, le binding public de sty-102 attend la ratification et sa revue. Résumé : supplément additif 1.0.0, six routes nouvelles, sans toucher aux objets fermés ni aux comportements de conversations-v2.json 2.0.0. (1) Les revues resolution et integration, les confirmations et la fermeture existantes sont conservées ; la restitution complète d'un arrêt (base, ours, theirs et résolution proposée) devient un manifeste puis des morceaux de texte immuables, bornés par les limites déjà admises par la chaîne (256 Kio par version, morceaux de 128 Kio), sans troncature. (2) Un reçu enfant durable par cycle humain (resolution, integration, correction), listé par conversation, retrouve tout après rechargement sans activeOperation ni stockage navigateur. (3) Chaque arrêt de résolution exige sa revue et sa confirmation ; une nouvelle tête de main invalide l'accord et crée un nouveau reçu sous la même intention. (4) Le retrait de la demande de fin (abandon du rebase interrompu, ou refus de la nouvelle base) est une décision distincte de la fermeture irréversible, qui reste inchangée. (5) Les trois reprises automatiques de push main restent un compteur machine séparé ; les cycles humains n'ont pas de plafond. (6) La reprise de sty-103 ne change aucune route publique : sa liaison de provenance du consentement (approvedMain) est définie ici en lecture et reste à porter par un supplément interne séparé de git-auxiliary. Authentification lancement/session et autorisation conversation/espace/rôle avant lecture, cache, curseur ou admission ; Cache-Control:no-store ; aucun repli v1. Canonique : agf-studio-back:contracts/openapi.yaml."
+    "description": "PROPOSITION de l'architecte, en attente de ratification par le product owner, avec les responsables UX et backend/frontend : ftr-015#q2 reste ouverte et aucune décision n'est enregistrée ; rien ici n'est adopté, le binding public de sty-102 attend la ratification et sa revue. Résumé : supplément additif 1.0.0, sept routes nouvelles, sans toucher aux objets fermés de conversations-v2.json 2.0.0 ; il dépend du supplément interne git-auxiliary-resolution-1.2.0.yaml, écrit avec lui. (1) Les revues resolution et integration existantes sont conservées ; la restitution complète d'un arrêt (base, main, conversation et résolution proposée) est un manifeste puis des morceaux de texte, bornés (256 Kio par version, morceaux de 128 Kio, 3 au plus), sans troncature. [hypothèse à ratifier] Aucune copie durable des textes du vault : les versions sont lues à la demande dans les volumes du pod (le rebase y reste en place selon adr-024) ; la résolution proposée vient de la copie de travail de la conversation dans le pod, capturée à la revue ; pod disparu = preuve indisponible 409/503, jamais une page partielle ni en cache. (2) Un reçu enfant durable par cycle humain (resolution, integration, correction), listé par conversation, retrouve tout après rechargement sans activeOperation ni stockage navigateur. (3) Chaque décision humaine (confirmer avec evidenceDigest, continuer après correction, retirer la demande) crée une NOUVELLE Operation enfant ; l'Operation racine n'est jamais réécrite ni réinitialisée. (4) Le retrait de la demande de fin (abandon du rebase interrompu, ou refus de la nouvelle base) est distinct de la fermeture irréversible, qui reste inchangée. (5) Les trois reprises automatiques de push main restent un compteur machine séparé ; les cycles humains n'ont pas de plafond. (6) Extension de comportement déclarée : ce supplément assouplit des gardes existantes, mais seulement tant qu'un reçu ouvert existe ; sans reçu, tout consommateur existant est inchangé. (7) La reprise de sty-103 ne change aucune route publique : sa provenance du consentement (approvedMain) est définie ici et portée par ResumePayload.approvedMain, OPTIONNEL, du supplément interne. Authentification lancement/session et autorisation conversation/espace/rôle avant lecture, cache, curseur ou admission ; Cache-Control:no-store ; aucun repli v1. Canonique : agf-studio-back:contracts/openapi.yaml."
   },
   "x-supplement": {
     "version": "1.0.0",
     "interface": "conversations",
     "base": "conversations-v2.json",
     "baseVersion": "2.0.0",
-    "validation": "[mesure] OpenAPI 3.0.3 valide avec openapi-spec-validator 0.9.0 ; Problem, Operation et Approval identiques à la base ; fixtures structurelles positives et négatives des schémas nouveaux passées. Aucune preuve d'implémentation, de HTTP réel ni de revue indépendante.",
     "baseSha256": "9a71d550bb0f28ad1d43b93e78eebf1cdef5a1bc9cf2f30190f6396bcc18bcef",
     "story": "sty-102",
     "consumers": [
@@ -19,26 +18,63 @@
     ],
     "requirement": "req-101",
     "standard": "ck:2-architecture#2-3-conception-d-api-rest@a02aa42",
+    "requires": [
+      {
+        "interface": "git-auxiliary",
+        "file": "git-auxiliary-resolution-1.2.0.yaml",
+        "version": "1.2.0",
+        "baseFile": "git-auxiliary.yaml",
+        "baseVersion": "1.1.0",
+        "sha256": "8e863f7d2f51f25ecdbdbd906ad1c451f9a96d97fa9a66da36fc1520e9577793"
+      }
+    ],
+    "validation": "[mesure] OpenAPI 3.0.3 valide avec openapi-spec-validator 0.9.0 ; Problem, Operation et Approval identiques à la base ; fixtures structurelles positives et négatives des schémas nouveaux passées. Aucune preuve d'implémentation, de HTTP réel ni de revue indépendante.",
     "ratification": {
       "state": "proposition",
       "question": "ftr-015#q2",
       "decision": null,
       "ratifiedBy": null,
-      "note": "Brouillon de l'architecte (exécution headless), non adopté. Après ratification : ligne de « Évolutions d'interface » par agf-feature, confirmations Developer/UX/PM/Architect, décision de la feature, puis réponse à q2."
+      "note": "Brouillon de l'architecte (exécution headless), non adopté. Après ratification : lignes de « Évolutions d'interface » par agf-feature pour ce fichier et git-auxiliary-resolution-1.2.0.yaml, confirmations Developer/UX/PM/Architect, décision de la feature, puis réponse à q2.",
+      "toRatify": [
+        "Aucune copie durable des textes du vault ; lecture directe dans le pod (décision d'orchestration, hypothèse).",
+        "La résolution proposée vient de la copie de travail du pod, capturée à la revue.",
+        "Injection des versions dans le contexte du tour fournisseur, en mémoire du tour (adr-019, d18).",
+        "Racine jamais réécrite, restée waiting-user, non comptée comme active ; décisions portées par des Operation enfants kind=confirmation.",
+        "Extension de comportement bornée aux conversations avec reçu ouvert (six points).",
+        "evidenceDigest renvoyé par le client : preuve d'exactitude, pas de lecture humaine (risque résiduel).",
+        "Plafonds : 256 Kio par version, 1000 chemins par arrêt, 128 Kio par morceau.",
+        "Qui lance le premier tour de résolution de l'agent (message utilisateur ou système)."
+      ]
     }
   },
   "x-contract-rules": {
-    "compatibility": "Supplément additif versionné à conversations-v2 2.0.0 (empreinte ci-dessus). Six routes nouvelles, aucune route existante remplacée ni redéfinie. Les schémas Problem, Operation et Approval (que Operation référence) sont recopiés à l'identique de la base (adr-004 : fichier complet, schémas du même nom identiques) ; aucun autre schéma de la base n'est modifié. Operation (kind, state, cause, champs requis), Snapshot, Review, Context, Conversation, Event, ConfirmationRequest et ClosureRequest restent fermés et inchangés : tout ajout passe par une nouvelle ressource. Aucun nouvel événement SSE : un changement de phase d'une Operation racine suffit à relire la liste des reçus. Les phases ajoutées (correction-required, resuming, completion-withdrawn) sont du texte libre de Operation.phase ; resolution-required et integration-required existent déjà.",
+    "compatibility": "Supplément additif versionné à conversations-v2 2.0.0 (empreinte ci-dessus). Sept routes nouvelles, aucune route existante remplacée ni redéfinie. Les schémas Problem, Operation et Approval (que Operation référence) sont recopiés à l'identique de la base (adr-004 : fichier complet, schémas du même nom identiques) ; aucun autre schéma de la base n'est modifié. Operation (kind, state, cause, champs requis), Snapshot, Review, Context, Conversation, Event, ConfirmationRequest et ClosureRequest restent fermés et inchangés : tout ajout passe par une nouvelle ressource ou un nouveau schéma. Les phases ajoutées (confirming-resolution, confirming-integration, continuing-correction, withdrawing) sont du texte libre de Operation.phase ; resolution-required et integration-required existent déjà. Les changements de comportement sont ceux, et seulement ceux, de « behavioralExtension ».",
+    "behavioralExtension": {
+      "scope": "Extension de comportement, déclarée et bornée : elle ne s'applique qu'aux conversations qui ont au moins un reçu ouvert (awaiting-review, ready, confirming, unknown) et seulement aux points ci-dessous. Une conversation sans reçu ouvert, et tout consommateur qui n'appelle aucune route nouvelle sur une conversation sans reçu, se comportent exactement comme avec conversations-v2.json 2.0.0 et les deux suppléments existants.",
+      "relaxedGuards": [
+        "La garde « autre opération non réglée » (unsettledOther) ne compte plus la racine waiting-user ou blocked d'un reçu ouvert pour : messages, interruptions, revues changes et resolution, approbations changes, retours de revue ; aujourd'hui elle les refuse [observé : RuntimeConversations.send, changeContext, prepareReview].",
+        "POST reviews accepte kind=resolution et kind=integration quand la phase du reçu l'autorise ; aujourd'hui tout kind autre que changes est refusé operation-unavailable [observé : RuntimeConversations.review].",
+        "Snapshot.activeOperation désigne l'Operation enfant non réglée la plus récente, sinon null : l'attente humaine d'un reçu n'est pas une opération active (aujourd'hui la racine waiting-user l'est).",
+        "La route confirmations existante est refusée (409 evidence-digest-required) pour un reçu ouvert de kind resolution ou integration : la confirmation passe par la route du reçu.",
+        "POST closures est refusée (409 operation-unavailable) tant qu'un reçu est confirming ou unknown ; hors ces états elle règle les reçus ouverts en abandoned.",
+        "À l'entrée d'un reçu resolution ou correction, l'écrivain redevient admissible par le même mécanisme et les mêmes preuves d'arrêt que le retour de revue de sty-107 (aucun tour, message, commit ni push implicite)."
+      ],
+      "unchanged": "Operation racine (état, phase, cause, resultHead), Snapshot, Review, ConfirmationRequest, ClosureRequest, sémantique des autres routes, résultats et erreurs des consommateurs sans reçu ; le profil éphémère v1.",
+      "proof": "Chaque point est une fixture d'acceptation : même requête, avec et sans reçu ouvert, donne l'ancien résultat sans reçu."
+    },
     "scope": "Continuation humaine de la fin de conversation (sty-102, req-101) : restitution intégrale des versions en conflit et de la résolution proposée, reçu durable après rechargement, transitions, retrait de la demande de fin et fermeture, reprises automatiques et cycles humains, liaison de provenance pour la reprise après panne. Hors périmètre : l'implémentation, le texte des libellés, les écrans, l'activation du profil complet, la continuité du contexte fournisseur (sty-107, supplément review-returns inchangé), la reprise après panne elle-même (sty-103, /resumptions inchangée).",
+    "auxiliaryDependency": "Dépend de git-auxiliary-resolution-1.2.0.yaml (supplément interne additif à git-auxiliary.yaml 1.1.0, empreinte dans x-supplement.requires), écrit avec ce fichier : ordres conflicts et conflict-text (lecture à la demande), rebase/resolve en mode conflictDetail=summary, revues resolution et integration avec evidenceDigest, resolve et abort, merge avec integrationReviewId et avance de approvedMain, ResumePayload.approvedMain optionnel. Les deux fichiers sont ratifiés ensemble ; aucune route publique n'est appliquée sans les ordres internes correspondants.",
     "profile": "Ces routes appartiennent à la famille v2 et donc au seul profil local-full ; le profil éphémère (v1) ne change pas. Les états de sc-014 qui décrivent le profil éphémère (conflit sans résolution automatique, point produit) ne décrivent pas ce parcours : les états du profil runtime sont ceux du reçu ci-dessous, à porter dans les écrans par leur propriétaire UX.",
-    "discovery": "Un reçu est durable avant que l'Operation racine soit visible waiting-user (resolution, integration) ou blocked pour consistency-failed (correction), dans la même écriture atomique que la phase de fusion. GET completion-continuations?open=true retrouve les cycles ouverts par la seule conversation, sans activeOperation, sans runtime ni pod, sans localStorage ni requestId conservé ; decision.operationId retrouve l'Operation d'une décision dont la réponse est perdue. Les reçus durent autant que l'intention durable (même rétention que l'histoire des completions), sans TTL inventé ni purge au nettoyage du pod.",
+    "rootImmutability": "Aucune décision ne réinitialise une commande terminale. L'Operation racine kind=completion n'est jamais réécrite après la création du premier reçu : ni état, ni phase, ni cause, ni resultHead, ni retour de blocked ou waiting-user vers running. Continuer, confirmer et retirer créent une nouvelle Operation enfant kind=confirmation (kind existants ; Operation.kind est fermé), retrouvée par decision.operationId, qui porte l'état, la cause et le résultat de la décision. La publication finale d'une chaîne est portée par l'Operation enfant finale et par CompletionPublication de l'entrée d'histoire (supplément rapports), pas par la racine. Conséquence assumée, à ratifier : une racine restée waiting-user n'est plus comptée comme active (behavioralExtension) mais reste lisible telle quelle ; l'alternative d'un unique règlement avant de la racine est écartée par la contrainte « aucun reset ».",
+    "discovery": "Un reçu est durable avant que l'Operation racine soit visible waiting-user (resolution, integration) ou blocked pour consistency-failed (correction), dans la même écriture atomique que la phase de fusion. GET completion-continuations?open=true retrouve les cycles ouverts par la seule conversation, sans activeOperation, sans runtime ni pod, sans localStorage ni requestId conservé ; decision.operationId retrouve l'Operation enfant d'une décision dont la réponse est perdue. Les reçus durent autant que l'intention durable, sans TTL inventé ni purge au nettoyage du pod. Le reçu ne contient aucun texte du vault.",
+    "events": "Aucun nouvel événement SSE (Event.type est fermé). Chaque écriture d'un reçu est une écriture de l'agrégat conversation : la révision de la conversation change et l'événement existant de type state, qui porte la Conversation, est émis ; une seconde fenêtre relit alors la liste des reçus et voit awaiting-review devenir ready. Un événement operation d'une Operation enfant déclenche la même relecture.",
     "stateMachine": [
       {
         "from": null,
         "event": "rebase interrompu dont les conflits sont restitués par le manifeste, versions text, absent ou unsupported (racine waiting-user, phase resolution-required, cause review-outdated)",
         "to": "awaiting-review",
         "kind": "resolution",
-        "effect": "Verrou d'espace libéré ; rebase privé conservé ; stopOrdinal=n."
+        "effect": "Verrou d'espace libéré ; rebase privé conservé dans le pod ; stopOrdinal=n ; la racine n'est plus modifiée."
       },
       {
         "from": null,
@@ -52,19 +88,19 @@
         "event": "contrôle bloquant (racine blocked, phase completion-refused, cause consistency-failed, comportement existant conservé)",
         "to": "awaiting-review",
         "kind": "correction",
-        "effect": "Rapports de contrôle conservés (supplément rapports) ; verrou d'espace libéré."
+        "effect": "Rapports de contrôle conservés (supplément rapports) ; verrou d'espace libéré ; la racine reste blocked pour toujours."
       },
       {
         "from": "awaiting-review",
         "event": "POST reviews du kind du reçu terminé avec approvalAllowed=true ; pour correction, approbation de revue changes poussée et prouvée après la création du reçu",
         "to": "ready",
-        "effect": "reviewId, reviewLocation (et resolutionLocation) renseignés."
+        "effect": "reviewId, reviewLocation, evidenceDigest (resolution, integration) ou correctedHead (correction) renseignés."
       },
       {
         "from": "ready",
         "event": "retour explicite de revue admis (resolution : review-returns du reçu ; correction : review-returns sty-107 de la revue changes)",
         "to": "awaiting-review",
-        "effect": "Ancien accord invalidé avant écrivain ; rebase et main vue conservés."
+        "effect": "Ancien accord invalidé avant écrivain ; rebase et main vue conservés ; correctedHead conservé tant que la tête n'a pas changé."
       },
       {
         "from": "ready",
@@ -74,15 +110,15 @@
       },
       {
         "from": "ready",
-        "event": "confirmation (resolution, integration) ou décision continue (correction) admise",
+        "event": "confirmation du reçu (resolution, integration) ou décision continue (correction) admise",
         "to": "confirming",
-        "effect": "Racine repasse running, phase resuming ; décision enregistrée dans le reçu."
+        "effect": "Nouvelle Operation enfant kind=confirmation, phase confirming-resolution, confirming-integration ou continuing-correction ; decision renseignée ; la machine reprend le verrou d'espace sous l'enfant."
       },
       {
         "from": "confirming",
         "event": "effet prouvé : résolution appliquée et rebase avancé, ou accord integration lié au merge, ou contrôle relancé",
         "to": "settled",
-        "effect": "successorId renseigné si un nouvel arrêt est créé (nouveau stop, ou integration après rebase propre) ; la racine reprend sa course."
+        "effect": "Operation enfant completed (ou poursuivie vers l'arrêt suivant) ; successorId si un nouvel arrêt est créé ; la suite de la chaîne court sous des enfants, jamais sous la racine."
       },
       {
         "from": "confirming",
@@ -95,13 +131,13 @@
         "from": "confirming",
         "event": "refus sans effet prouvé (verrou d'espace indisponible, secret, chemin refusé, conflit non résolu)",
         "to": "ready | awaiting-review",
-        "effect": "ready si la revue reste courante, sinon awaiting-review ; l'Operation de confirmation reste blocked avec sa cause existante."
+        "effect": "ready si la revue reste courante, sinon awaiting-review ; l'Operation enfant est blocked avec sa cause existante (runtime-unavailable pour le verrou)."
       },
       {
         "from": "confirming",
         "event": "effet possible et preuve absente",
         "to": "unknown",
-        "effect": "Réconciliation par GET Operation (Prefer:return=representation) et statut distant ; aucune autre mutation ni retrait ni fermeture."
+        "effect": "Réconciliation par GET Operation (Prefer:return=representation) de l'enfant et statut distant ; aucune autre mutation, retrait ni fermeture."
       },
       {
         "from": "unknown",
@@ -113,13 +149,13 @@
         "from": "awaiting-review | ready",
         "event": "décision withdraw admise puis prouvée",
         "to": "aborted",
-        "effect": "Racine blocked, phase completion-withdrawn, cause null ; conversation en-cours ; branche, pod et travail conservés."
+        "effect": "Operation enfant completed ; conversation en-cours ; branche, pod et travail conservés ; racine inchangée."
       },
       {
         "from": "awaiting-review | ready",
         "event": "fermeture de la conversation prouvée (closures, inchangée)",
         "to": "abandoned",
-        "effect": "Reçus ouverts clos, racine blocked phase abandoned, cause null ; irréversible."
+        "effect": "Reçus ouverts clos ; irréversible ; racine inchangée."
       },
       {
         "from": "awaiting-review | ready",
@@ -130,53 +166,64 @@
       }
     ],
     "restitution": {
-      "sources": "Les quatre versions viennent des objets immuables retenus de l'arrêt : ancêtre commun (base), côté main déjà intégré (ours), commit de la conversation rejoué (theirs) et arbre résolu de la revue (proposed). Ours/theirs suivent la sémantique du rebase de l'auxiliaire [observé] : la copie est appliquée sur un index lu depuis main, donc ours est main et theirs la conversation. Les libellés affichés relèvent de l'UX ; la sémantique du contrat est celle-ci. La résolution affichée est celle de l'arbre approuvable, jamais celle de la copie de travail courante.",
-      "provenance": "Chaque version porte objectId (identifiant d'objet git de ses octets exacts, calculé selon le format d'objet du dépôt [hypothèse]) et sha256 de ses octets UTF-8. Chaque chemin est celui de l'entrée git non fusionnée, sans renommage inféré. head, mainHead et tree de la revue identifient l'arrêt ; evidenceDigest lie l'ensemble.",
-      "bounds": "Aucun plafond public nouveau : chaque version texte ≤ 262144 octets UTF-8 (limite de lecture d'un blob par l'auxiliaire, TEXT_LIMIT [observé]) ; au-delà, la version est unsupported/too-large et la revue n'est pas approuvable (en pratique la source refuse déjà un blob de conflit au-delà de cette limite ; too-large couvre aussi la version proposée). Le total d'un arrêt reste borné par les réponses auxiliaires existantes de 1 MiB (RebaseResult et ReviewResult [observé]) ; un dépassement refuse déjà snapshot-too-large à la source, sans reçu resolution. Chaque morceau ≤ 131072 octets UTF-8 (au pire 786432 octets une fois échappé en JSON, sous la borne de 1 MiB par réponse). Manifeste : 100 fichiers par page, au plus 4 versions par fichier.",
+      "retention": "[hypothèse à ratifier, décision d'orchestration] Aucune copie durable des textes du vault en base de données : ni base, ni main, ni conversation, ni proposed, ni cache, ni reçu. Le backend les lit à la demande, pour chaque requête GET, par les ordres internes conflicts et conflict-text, dans les volumes du pod où le rebase interrompu reste en place (adr-024). La résolution proposée provient de la copie de travail de la conversation dans le pod, capturée par la revue resolution dans le git privé du pod (arbre immuable tant que l'arrêt existe) : jamais relue de la copie de travail vivante après la revue. Rien n'est conservé au-delà de ce que d18 autorise déjà pour CHECK. Pod disparu ou arrêt absent : la route répond la preuve indisponible existante, 409 review-outdated ou 503 store-unavailable, jamais une page partielle, vide ou en cache. Conséquence pour les builders : le résultat de rebase conservé par le backend (aujourd'hui retenu chiffré avec ses textes [observé : RuntimeConversations, retainResult du résultat de rebase]) ne doit plus contenir de texte ; avec conflictDetail=summary il n'en reçoit plus.",
+      "agentContext": "Le CLI ne voit pas l'index privé de l'auxiliaire où vit le conflit. Pour proposer une résolution, le backend lit les versions par conflicts et conflict-text et les injecte dans le contexte du tour fournisseur, en mémoire du tour seulement : pas de message visible, pas de copie durable propre, et sous le journal du tour tel qu'il existe (adr-019) [hypothèse à ratifier avec adr-019 et d18].",
+      "sources": "Les quatre versions : base (étape 1 de l'index non fusionné), main (étape 2), conversation (étape 3) et proposed (arbre résolu de la revue). main est le côté main déjà intégré et conversation le commit de la conversation rejoué [observé : agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryCompletion.java, rebase() : read-tree main ligne 38, apply --cached --3way ligne 47, étape 2 associée à « ours » ligne 57]. Les libellés affichés relèvent de l'UX ; la sémantique du contrat est celle-ci.",
+      "provenance": "Chaque version porte objectId (identifiant d'objet git de ses octets exacts, lu dans le git privé du pod) et sha256 de ses octets UTF-8. Chaque chemin est celui de l'entrée git non fusionnée, sans renommage inféré. head, mainHead et tree de la revue identifient l'arrêt ; evidenceDigest lie l'ensemble.",
+      "bounds": "Chaque version texte ≤ 262144 octets UTF-8 (limite de lecture d'un blob par l'auxiliaire, TEXT_LIMIT [observé]) ; au-delà, unsupported/too-large et revue non approuvable. L'enveloppe auxiliaire de 1 MiB borne chaque réponse d'ordre, pas l'ensemble des conflits d'un arrêt : le résultat de rebase en mode summary ne porte aucun texte et le manifeste se pagine par fichier au niveau de l'auxiliaire comme au niveau public (100 fichiers par page, 1000 chemins par arrêt au plus, snapshot-too-large au-delà à la source). Chaque morceau ≤ 131072 octets UTF-8 coupé à une frontière de point de code : 262144 octets de caractères de 4 octets peuvent exiger 3 morceaux, d'où chunks ≤ 3 et chunk ≤ 2 ; au pire 786432 octets une fois échappé en JSON, sous la borne de 1 MiB par réponse.",
       "encoding": "application/json (UTF-8) uniquement : manifeste, morceaux et erreurs application/problem+json. Entiers ≤ 2^53-1. Texte exact, sans normalisation ; fins de ligne, BOM et espaces conservés ; coupe à une frontière de point de code. Rendre comme texte échappé (adr-017). Aucun type de média propre, flux, multipart, binaire ni pièce jointe.",
-      "kinds": "absent = représentation non applicable (la version n'existe pas) ; unsupported = existe mais non représentable (binary, invalid-utf8, nul-byte, non-regular-file, too-large) : approvalAllowed=false, aucune confirmation possible, retrait ou fermeture seulement ; preuve requise indisponible (objet retenu manquant ou empreinte différente, stockage, erreur de reconstruction) = 409 review-outdated ou 503 store-unavailable, jamais un état de version, jamais une page ou un texte partiel ou vide. Une version absent ou unsupported n'a pas de texte à lire (404 resolution-text-not-found).",
-      "completeness": "La revue n'est approuvable (approvalAllowed=true) que si tous les chemins de l'arrêt sont dans le manifeste, toutes les versions sont text ou absent, et la reconstruction a été revérifiée. Le client ne présente aucune action d'accord tant que les pages du manifeste et les morceaux utiles ne sont pas chargés et leurs empreintes vérifiées ; ce comportement n'est pas un reçu de lecture prouvé par le serveur (pas de consentement exigeant la lecture de toutes les pages, comme pour les rapports).",
-      "secrets": "Un secret détecté dans un chemin ou un texte refuse la restitution à la source (secret-detected) : pas de reçu resolution, pas de texte partiel. Tout texte retenu par le backend est chiffré selon adr-019 ; aucun texte dans une erreur, un log ou une clé de cache."
+      "kinds": "absent = représentation non applicable (la version n'existe pas) ; unsupported = existe mais non représentable (binary, invalid-utf8, nul-byte, symlink, non-regular-file, executable, too-large) : approvalAllowed=false, aucune confirmation possible, retrait ou fermeture seulement ; preuve requise indisponible (pod ou arrêt disparu, objet absent, empreinte différente, erreur de lecture) = 409 review-outdated ou 503 store-unavailable, jamais un état de version, jamais une page ou un texte partiel ou vide. Une version absent ou unsupported n'a pas de texte à lire (404 resolution-text-not-found).",
+      "completeness": "La revue n'est approuvable (approvalAllowed=true) que si tous les chemins de l'arrêt sont dans le manifeste, toutes les versions sont text ou absent, et la lecture a été revérifiée. Le client ne présente aucune action d'accord tant que les pages du manifeste et les morceaux utiles ne sont pas chargés et leurs empreintes vérifiées.",
+      "secrets": "Un secret détecté dans un chemin ou un texte refuse la restitution à la source (secret-detected) : pas de reçu resolution, pas de texte partiel. Aucun texte dans une erreur, un log ou une clé de cache."
     },
-    "reviewKinds": "resolution : revue des chemins en conflit à un arrêt ; Review.head est la tête avant rejeu, Review.mainHead la tête de main rebasée, Review.tree l'arbre résolu exact, Review.diff/files le diff de cet arbre résolu contre le côté ours [hypothèse] ; la restitution complète est le manifeste. integration : la somme exacte de la tête rebasée contre le main observé (Review.diff/files existants suffisent, aucune restitution supplémentaire) ; elle ne crée jamais de commit. Dans les deux cas : POST reviews existant, requestId et révision opaque, CLI arrêté, kind autorisé par la phase serveur ; approveDurableReview reste réservé à changes ; aucune revue n'est préparée par le serveur de sa propre initiative ni par un GET.",
-    "approveEachStop": "Chaque arrêt de résolution porte sa revue exacte et sa confirmation (POST confirmations existant, kind=resolution, operationId racine, reviewId de l'arrêt, révision) ; une confirmation ne couvre jamais un autre arrêt, un autre arbre ou une autre tête. Après application, soit un nouvel arrêt crée un nouveau reçu (rang suivant) qui exige une nouvelle revue exacte et un nouvel accord, soit le rebase s'achève, la tête rebasée est poussée avec garde du dernier SHA poussé prouvé, avant toute suite. Aucun éditeur, hook ni exécutable privilégié n'est lancé ; aucun accord antérieur n'est réutilisé.",
-    "newBase": "Si main a avancé depuis la base approuvée (provenance.approvedMain), un reçu integration est créé avec la somme exacte contre ce main. La confirmation (POST confirmations, kind=integration) lie l'accord à l'opération racine, au kind, à la revue entière et à la révision : la revue confirmée devient integrationReviewId du merge (CompletionCheckAttempt.integrationReviewId et CompletionPublicationAuthorization.reviewId existants) ; null seulement quand aucune confirmation n'était nécessaire. L'accord est à usage unique pour (tête, main) exacts : toute nouvelle tête de main avant le merge l'invalide (superseded, remote-advanced) et relance la phase sûre sous la même intention. Un contrôle exécuté en l'absence d'accord ne vaut jamais accord.",
-    "waiting": "Attendre l'utilisateur ne tient aucun verrou d'espace. Pendant un reçu resolution ou correction ouvert, messages, interruptions, revues changes et resolution, approbations changes et retours de revue sont admissibles : l'Operation racine waiting-user ou blocked n'est pas, pour eux, une opération concurrente incompatible (aujourd'hui la garde « autre opération non réglée » les refuse [observé]), et l'écrivain redevient admissible par le même mécanisme et les mêmes preuves d'arrêt des écrivains que le retour de revue de sty-107, sans tour, message, commit ni push implicite. Pendant un reçu integration aucun écrivain n'est admis : confirmer, ou retirer la demande. POST completions reste refusé tant qu'une racine non réglée existe ; closures garde sa règle propre. Seule la reprise machine (confirming) reprend le verrou d'espace ; elle recompare main d'abord. Une attente de verrou borné qui échoue est un refus sans effet (cause runtime-unavailable, phase space-busy).",
-    "correction": "Un contrôle bloquant garde la racine blocked/consistency-failed (comportement existant). Le reçu correction ouvre le cycle : échanges normaux (sty-107), revue changes, approbation exacte et push prouvé existants, puis decisions {continue} sur la tête corrigée. La même intention reçoit alors une tentative de contrôle de rang suivant (CompletionCheckAttempt.ordinal continue) sans plafond de quatre. Les erreurs préexistantes, exclues ou avertissements restent visibles comme dans le supplément rapports.",
-    "abortVersusClose": "Retirer la demande de fin (decisions {withdraw}) : conversation en-cours, branche distante telle que poussée, pod, CLI et travail approuvé conservés, nouvelle fin possible ; pour resolution, ordre interne abort gardé qui n'annule que le rebase interrompu. Fermer (closures existant, reason=abandoned) : irréversible, supprime les deux branches de la conversation sous gardes SHA, pas de reprise d'abandon, avertissement sur travail non fusionné. withdraw ne propose, n'appelle ni n'implique closures ; aucun libellé « abandon » ne doit désigner withdraw. Closures est refusée (409) tant qu'un reçu est confirming ou unknown ; sinon elle règle les reçus ouverts en abandoned.",
-    "retriesVersusHumanCycles": "Reprises automatiques machine : au plus trois nouvelles tentatives après rejet de push main ou remote-advanced, par segment machine ; le compteur (automaticRetries, 0..3) est remis à zéro à chaque continuation humaine (confirmation ou continue) et ne crée aucun reçu. Épuisées, la racine est blocked, phase retry-exhausted, comportement existant, sans reçu : une nouvelle fin est alors une nouvelle intention. Cycles humains : un reçu chacun, rang strictement croissant sans plafond (ni quatre contrôles, ni trois), chacun exigeant sa revue et son accord. Un accord humain n'est jamais consommé ni prolongé par une reprise automatique ; un nouvel observé de main après accord crée un nouvel arrêt.",
-    "resumeBinding": "La route de reprise après panne existe déjà : resumeDurableConversation, POST /api/v2/conversations/{id}/resumptions (ExpectedRevision), inchangée et sans consentement fourni par le client. Il manque une provenance du consentement pour le profil interne : ResumePayload de git-auxiliary 1.1.0 ne porte pas la base de main approuvée, et un workspace repris laisse approvedMain non résolu, ce qui interdit à raison toute publication de main par repli sur l'ascendance git [observé]. Règle liante : le backend dérive ResumePayload.approvedMain de ConsentProvenance.approvedMain (valeur durable de l'agrégat), jamais du client, jamais de git ; sans provenance, la publication reste refusée (integration-required). Les reçus integration et correction ouverts survivent à la reprise (leurs preuves sont durables) ; un reçu resolution dont l'arrêt privé n'est pas reconstructible devient superseded/runtime-recovered. Ce champ interne est un supplément séparé de git-auxiliary (1.2.0, additif, porté par sty-103), non écrit ici : autre interface (signée, interne), autre requirement (req-089), autre story, avancement parallèle à sty-102 selon le découpage ; le coupler bloquerait sty-103 sur la ratification de q2. Le présent contrat n'en définit que la source publique et durable.",
-    "idempotency": "Chaque POST porte un requestId : même requestId et corps normalisé, même Operation sans second effet ; autre corps, 409 request-conflict ; un requestId déjà utilisé sur une autre route est un conflit. Résoudre une intention existante avant les contrôles de fraîcheur, après authentification et autorisation courantes (sa propre invalidation ne casse pas son rejeu). Corps JSON UTF-8 ≤ 4096 octets, champ inconnu refusé, aucune normalisation de champ absent. Admission HTTP en moins d'une seconde ; travail asynchrone, 202 Location et Operation. Après réponse ou stockage perdus, conserver l'intention non résolue : aucun succès inventé, aucune nouvelle intention concurrente.",
+    "evidence": "Risque levé par adr-024 (« un conflit résolu sans que l'utilisateur ait vu les deux textes ») : la route de confirmation du reçu exige evidenceDigest, que le serveur compare à celui de la revue ; le client le calcule des empreintes sha256 vérifiées après lecture des morceaux. Cela prouve l'exactitude des preuves détenues par le client, pas qu'un humain les a lues : risque résiduel à ratifier par le product owner, avec la fixture d'acceptation correspondante. Pour integration, evidenceDigest couvre head, mainHead, tree, l'empreinte du diff et la liste des fichiers. Toute lecture-preuve côté serveur (accusé de lecture) est écartée : falsifiable et contraire au supplément rapports (aucun consentement exigeant la lecture de toutes les pages).",
+    "reviewKinds": "resolution : revue des chemins en conflit d'un arrêt ; Review.head est la tête avant rejeu, Review.mainHead la tête de main rebasée, Review.tree l'arbre résolu exact, Review.diff/files le diff de cet arbre contre le côté main [hypothèse] ; la restitution complète est le manifeste. integration : la somme exacte de la tête rebasée contre le main observé (Review.diff/files existants) ; elle ne crée jamais de commit. Dans les deux cas : POST reviews existant, requestId et révision opaque, CLI arrêté, kind autorisé par la phase serveur ; approveDurableReview reste réservé à changes ; aucune revue n'est préparée par le serveur de sa propre initiative ni par un GET.",
+    "approveEachStop": "Chaque arrêt de résolution porte sa revue exacte et sa confirmation (route confirmations du reçu, kind=resolution, reviewId de l'arrêt, révision, evidenceDigest) ; une confirmation ne couvre jamais un autre arrêt, un autre arbre ou une autre tête. Après application, soit un nouvel arrêt crée un nouveau reçu (rang suivant) qui exige une nouvelle revue exacte et un nouvel accord, soit le rebase s'achève, la tête rebasée est poussée avec garde du dernier SHA poussé prouvé, avant toute suite. Aucun éditeur, hook ni exécutable privilégié n'est lancé ; aucun accord antérieur n'est réutilisé.",
+    "newBase": "Si main a avancé depuis la base approuvée (provenance.approvedMain), un reçu integration est créé avec la somme exacte contre ce main. La confirmation (route du reçu, kind=integration) lie l'accord à l'opération racine, au kind, à la revue entière, à la révision et à evidenceDigest : la revue confirmée devient integrationReviewId du merge (CompletionCheckAttempt.integrationReviewId et CompletionPublicationAuthorization.reviewId existants) ; null seulement quand aucune confirmation n'était nécessaire. L'accord est à usage unique pour (tête, main) exacts : toute nouvelle tête de main avant le merge l'invalide (superseded, remote-advanced) et relance la phase sûre sous la même intention. Un contrôle exécuté en l'absence d'accord ne vaut jamais accord.",
+    "waiting": "Attendre l'utilisateur ne tient aucun verrou d'espace. Les assouplissements de garde qui rendent l'attente utilisable sont ceux de behavioralExtension. Pendant un reçu integration aucun écrivain n'est admis : confirmer, ou retirer la demande. POST completions reste refusé tant qu'une racine non réglée existe (une racine d'un reçu ouvert l'est). Seule la reprise machine (confirming) reprend le verrou d'espace ; elle recompare main d'abord. Une attente de verrou borné qui échoue est un refus sans effet : l'Operation enfant est blocked, cause runtime-unavailable, phase space-busy.",
+    "correction": "Un contrôle bloquant garde la racine blocked/consistency-failed pour toujours (comportement existant, aucun retour à running). Le reçu correction ouvre le cycle : échanges normaux (sty-107), revue changes, approbation exacte et push prouvé existants ; correctedHead est renseigné à la preuve de push et le reçu passe à ready ; puis decisions {continue} avec reviewId, expectedHead=correctedHead et expectedMain crée une Operation enfant qui exécute une tentative de contrôle de rang suivant (CompletionCheckAttempt.ordinal continue, rattachée à l'intention racine pour les rapports) sans plafond de quatre, puis la suite sûre. Les erreurs préexistantes, exclues ou avertissements restent visibles comme dans le supplément rapports.",
+    "abortVersusClose": "Retirer la demande de fin (decisions {withdraw}) : conversation en-cours, branche distante telle que poussée, pod et travail approuvé conservés, nouvelle fin possible ; pour resolution, ordre interne abort gardé qui n'annule que le rebase interrompu. Les écrivains sont arrêtés avec preuve avant l'abort. Le CLI reste dans l'état où le reçu l'a laissé : arrêté, le prochain message explicite le reprend par la reprise native de sty-107 avec le contexte fournisseur conservé, sinon refus runtime-unavailable, jamais un contexte vide. Fermer (closures existant, reason=abandoned) : irréversible, supprime les deux branches de la conversation sous gardes SHA, pas de reprise d'abandon, avertissement sur travail non fusionné. withdraw ne propose, n'appelle ni n'implique closures ; aucun libellé « abandon » ne doit désigner withdraw.",
+    "retriesVersusHumanCycles": "Reprises automatiques machine : au plus trois nouvelles tentatives après rejet de push main ou remote-advanced, par segment machine ; le compteur (automaticRetries, 0..3) est remis à zéro à chaque continuation humaine et ne crée aucun reçu. Épuisées, la racine est blocked, phase retry-exhausted, comportement existant, sans reçu : une nouvelle fin est alors une nouvelle intention. Cycles humains : un reçu chacun, rang strictement croissant sans plafond (ni quatre contrôles, ni trois), chacun exigeant sa revue et son accord. Un accord humain n'est jamais consommé ni prolongé par une reprise automatique ; un nouvel observé de main après accord crée un nouvel arrêt.",
+    "resumeBinding": "La route de reprise après panne existe déjà : resumeDurableConversation, POST /api/v2/conversations/{id}/resumptions (ExpectedRevision), inchangée et sans consentement fourni par le client. Il manquait une provenance du consentement pour le profil interne : ResumePayload de git-auxiliary 1.1.0 ne porte pas la base de main approuvée, et un workspace repris laisse approvedMain non résolu, ce qui interdit à raison toute publication de main par repli sur l'ascendance git [observé : AuxiliaryRepository.java ligne 159]. Règle liante : le backend dérive ResumePayload.approvedMain (OPTIONNEL, git-auxiliary-resolution-1.2.0.yaml) de ConsentProvenance.approvedMain (valeur durable de l'agrégat), jamais du client, jamais de git ; absent, approvedMain reste non résolu et merge refuse integration-required. Les reçus integration et correction ouverts survivent à la reprise (leurs preuves sont durables) ; un reçu resolution dont l'arrêt privé n'est pas reconstructible devient superseded/runtime-recovered. Le champ est porté par un supplément interne distinct (autre interface signée, autre requirement req-089, avancement parallèle à sty-102), écrit mais non appliqué ; le présent contrat n'en définit que la source publique et durable.",
+    "idempotency": "Chaque POST porte un requestId : même requestId et corps normalisé, même Operation enfant sans second effet ; autre corps, 409 request-conflict ; un requestId déjà utilisé sur une autre route est un conflit. Résoudre une intention existante avant les contrôles de fraîcheur, après authentification et autorisation courantes (sa propre invalidation ne casse pas son rejeu). Corps JSON UTF-8 ≤ 4096 octets, champ inconnu refusé, aucune normalisation de champ absent. Admission HTTP en moins d'une seconde ; travail asynchrone, 202 Location et Operation. Après réponse ou stockage perdus, conserver l'intention non résolue : aucun succès inventé, aucune nouvelle intention concurrente.",
     "errors": {
       "invalid-continuation-request": "400 ; paramètre, curseur ou corps invalide.",
-      "continuation-closed": "409 ; reçu settled, superseded, aborted ou abandoned.",
-      "continuation-outdated": "409 ; révision, tête ou main attendus différents de l'état durable.",
-      "review-outdated": "409 existant ; revue périmée, objet retenu manquant ou empreinte différente.",
-      "operation-unavailable": "409 existant ; décision ou revue non admissible dans cet état.",
-      "request-conflict": "409 existant ; même requestId, contenu différent.",
-      "resolution-unrepresentable": "409 ; une version est unsupported, aucune confirmation ni restitution approuvable.",
-      "continuation-not-found": "404 ; reçu inconnu ou d'une autre conversation.",
+      "continuation-closed": "409 (POST) ; reçu settled, superseded, aborted ou abandoned.",
+      "continuation-outdated": "409 (POST) ; révision, tête ou main attendus différents de l'état durable.",
+      "review-outdated": "409 existant ; revue périmée, pod ou arrêt disparu, ou empreinte différente.",
+      "operation-unavailable": "409 existant (POST) ; décision ou revue non admissible dans cet état.",
+      "request-conflict": "409 existant (POST seulement) ; même requestId, contenu différent.",
+      "evidence-mismatch": "409 (POST) ; evidenceDigest différent de celui de la revue courante du reçu.",
+      "evidence-digest-required": "409 ; confirmation d'un reçu ouvert resolution ou integration par la route confirmations existante.",
+      "resolution-unrepresentable": "409 (POST) ; une version est unsupported, aucune confirmation approuvable.",
+      "continuation-not-found": "404 ; reçu ou revue inconnus, d'une autre conversation ou d'un autre kind.",
       "resolution-text-not-found": "404 ; version absent ou unsupported, ou chunk hors plage.",
       "store-unavailable": "503 existant ; jamais liste vide ni succès."
     },
     "security": "Lecture comme écriture : jeton de lancement local et session quand activée, espace et rôle avant toute lecture, cache, curseur ou admission ; viewer sans écriture ; fournisseur d'autorisation absent = accès fermé ; Origin exact pour POST ; aucune confiance par adresse. Aucune identité, arbre, SHA de commit, branche, remote, chemin système ou génération n'est choisi par le client (la révision et les têtes attendues sont opaques ou comparées, jamais appliquées). Aucune commande auxiliaire n'est exposée au navigateur.",
-    "limits": "Corps de mutation ≤ 4096 octets UTF-8. Reçus : 20 par page, réponse ≤ 1 MiB. Manifeste : 100 fichiers par page, réponse ≤ 1 MiB. Morceau : ≤ 131072 octets UTF-8, au plus 2 morceaux par version. Toutes les erreurs et limites conservent fichiers, rebase interrompu, accords non acquis et contexte connu ; aucune coupe silencieuse. Les preuves d'intégration, courses terminales et harnais réel restent distinctes de cette validation de forme ; aucun appel fournisseur n'est autorisé par ce supplément.",
-    "uxOwnerChoices": "À trancher par l'UX avant le binding : libellés de ours/theirs/base/proposed (le contrat ne fixe que la sémantique), vue à trois ou deux colonnes, texte du retrait de la demande de fin distinct de tout libellé d'abandon, états du profil runtime de sc-014/sc-010, et si le premier tour de résolution de l'agent est lancé par un message de l'utilisateur ou par le système à l'entrée de l'arrêt [hypothèse : message de l'utilisateur, sans nouvelle route]."
+    "limits": "Corps de mutation ≤ 4096 octets UTF-8. Reçus : 20 par page, réponse ≤ 1 MiB. Manifeste : 100 fichiers par page, 1000 par arrêt, réponse ≤ 1 MiB. Morceau : ≤ 131072 octets UTF-8, au plus 3 morceaux par version. Toutes les erreurs et limites conservent fichiers, rebase interrompu, accords non acquis et contexte connu ; aucune coupe silencieuse. Les preuves d'intégration, courses terminales et harnais réel restent distinctes de cette validation de forme ; aucun appel fournisseur n'est autorisé par ce supplément.",
+    "uxOwnerChoices": "À trancher par l'UX avant le binding : libellés de base/main/conversation/proposed (le contrat ne fixe que la sémantique), vue à trois ou deux colonnes, texte du retrait de la demande de fin distinct de tout libellé d'abandon, états du profil runtime de sc-014/sc-010, et si le premier tour de résolution de l'agent est lancé par un message de l'utilisateur ou par le système à l'entrée de l'arrêt [hypothèse : message de l'utilisateur, sans nouvelle route]."
   },
   "x-acceptance-fixtures": [
-    "sty-102#c1 : rebase à plusieurs chemins en conflit ; manifeste complet ordonné, quatre versions par chemin, empreintes et morceaux recomposés égaux, rebase conservé, aucune fusion avant accord ; texte de 256 Kio + 1 octet, NUL, UTF-8 invalide et exécutable : unsupported et approvalAllowed=false.",
-    "Représentation : fichier ajouté (base absent), supprimé (proposed absent), BOM, CRLF, point de code astral coupé à la frontière d'un morceau, JSON d'échappement maximal (octets de contrôle) sous 1 MiB ; absent distinct de unsupported distinct de 503/409 (objet retenu supprimé, empreinte altérée).",
+    "sty-102#c1 : rebase à plusieurs chemins en conflit ; manifeste complet ordonné, quatre versions par chemin, empreintes et morceaux recomposés égaux, rebase conservé, aucune fusion avant accord.",
+    "Représentation : texte de 262144 octets en caractères de 4 octets coupé en 3 morceaux (chunk 0..2), 262145 octets, NUL, UTF-8 invalide, lien symbolique, gitlink, exécutable : unsupported avec la bonne raison et approvalAllowed=false ; fichier ajouté (base absent), supprimé (proposed absent), BOM, CRLF, point de code astral à la frontière d'un morceau, échappement JSON maximal sous 1 MiB.",
+    "Lecture directe : pod disparu, arrêt supprimé ou empreinte altérée entre deux pages ; 409 review-outdated ou 503, jamais une page partielle, vide ou en cache ; aucun texte du vault dans la base, les logs, les erreurs ni le reçu ; le résultat de rebase conservé par le backend ne contient aucun texte.",
+    "Contexte de l'agent : les versions lues par conflicts/conflict-text sont dans le contexte du tour fournisseur seulement ; aucun message visible ni copie durable.",
     "sty-102#c2 : résolution approuvée suivie d'un second arrêt ; nouveau reçu de rang suivant, ancienne confirmation inutilisable pour le nouvel arbre, aucun éditeur ni hook lancé.",
     "sty-102#c3 : main avancé ; reçu integration, somme exacte contre ce main, revue integration sans commit, integrationReviewId lié au merge et aux rapports ; nouvelle tête de main avant le merge : superseded/remote-advanced et nouveau reçu.",
     "sty-102#c4 : attente d'un reçu ; autre utilisateur termine sa fusion, verrou d'espace libre ; retour avec main avancé : accord invalidé, phase sûre relancée sous la même intention.",
-    "Rechargement : navigateur sans stockage, snapshot sans activeOperation, runtime suspendu ; GET open=true retrouve les reçus ; decision.operationId retrouve l'Operation d'une réponse perdue ; store indisponible donne 503, jamais data=[].",
+    "Racine intacte : après confirmer, continuer et retirer, l'Operation racine garde état, phase, cause et resultHead ; chaque décision a une Operation enfant kind=confirmation retrouvée par decision.operationId ; la racine blocked d'une correction ne repasse jamais running.",
+    "Preuve d'accord : confirmation avec evidenceDigest exact acceptée ; digest altéré, d'un autre arrêt ou périmé : 409 evidence-mismatch ; route confirmations existante sur un reçu ouvert : 409 evidence-digest-required ; revue non représentable : 409 resolution-unrepresentable ; risque résiduel (digest renvoyé sans affichage) documenté.",
+    "Rechargement : navigateur sans stockage, snapshot sans activeOperation, runtime suspendu ; GET open=true retrouve les reçus ; decision.operationId retrouve l'Operation enfant d'une réponse perdue ; store indisponible donne 503, jamais data=[] ; tri par sequence décroissant avec plusieurs intentions.",
+    "Seconde fenêtre : awaiting-review devient ready ; l'événement state existant (révision de conversation changée) provoque la relecture de la liste.",
     "Corrélation : le reçu nomme racine, conversation, arrêt, revue, révision, head et main exacts, et ne pointe pas une autre intention, un autre côté ni un autre contrôle.",
-    "Correction : contrôle bloqué (deux conversations créant le même identifiant, erreur nouvelle), racine blocked inchangée pour un ancien parseur, correction approuvée et poussée, continue ; cinquième contrôle et au-delà sous la même intention, trois reprises machine toujours distinctes et limitées.",
-    "Retrait : withdraw d'un arrêt de résolution ; rebase interrompu abandonné, branche distante et travail approuvé inchangés, racine blocked/completion-withdrawn, nouvelle fin possible ; refusé pendant confirming, unknown, pending-push ; closures reste irréversible et distincte.",
-    "Idempotence : même requestId rejoué après perte de réponse, corps différent 409, décision sur reçu clos 409, viewer 403 sans effet, corps > 4096 octets 413, champ inconnu 400.",
+    "Correction : contrôle bloqué (deux conversations créant le même identifiant, erreur nouvelle), racine blocked inchangée pour un ancien parseur, correction approuvée et poussée, correctedHead renseigné, continue avec reviewId et expectedHead ; cinquième contrôle et au-delà sous la même intention, trois reprises machine toujours distinctes et limitées.",
+    "Retrait : withdraw d'un arrêt de résolution ; rebase interrompu abandonné, branche distante et travail approuvé inchangés, nouvelle fin possible ; CLI repris par le prochain message avec le contexte fournisseur conservé (sinon refus runtime-unavailable) ; refusé pendant confirming, unknown, pending-push ; closures reste irréversible et distincte.",
+    "Idempotence : même requestId rejoué après perte de réponse, corps différent 409, décision sur reçu clos 409, viewer 403 sans effet, corps > 4096 octets 413, champ inconnu 400 ; les GET n'ont ni request-conflict ni effet.",
     "Concurrence : retour de revue et confirmation simultanés, deux onglets, deux confirmations de revues différentes du même arrêt ; un seul effet.",
-    "Compatibilité : anciens parseurs Operation, Snapshot, Review, Context, ConfirmationRequest, ClosureRequest inchangés ; les six routes sont absentes de la base ; un GET ne déclenche aucun effet, verrou ni appel fournisseur.",
-    "Provenance de reprise (lecture seule ici) : approvedMain initial = base d'approbation, avancé seulement par une confirmation integration réglée, inchangé par une confirmation de résolution ; jamais déduit de git ni fourni par le client."
+    "Extension de comportement : sur une conversation SANS reçu ouvert, messages, interruptions, revues, approbations, confirmations, closures et Snapshot.activeOperation donnent exactement les résultats de 2.0.0 ; avec un reçu ouvert, uniquement les six points de behavioralExtension changent.",
+    "Compatibilité : anciens parseurs Operation, Snapshot, Review, Context, ConfirmationRequest, ClosureRequest inchangés ; les sept routes sont absentes de la base ; un GET ne déclenche aucun effet, verrou ni appel fournisseur.",
+    "Provenance de reprise : approvedMain initial = base d'approbation, avancé seulement par une confirmation integration réglée, inchangé par une confirmation de résolution ; jamais déduit de git ni fourni par le client ; ResumePayload.approvedMain absent = comportement 1.1.0, merge refuse integration-required."
   ],
   "paths": {
     "/api/v2/conversations/{id}/completion-continuations": {
@@ -194,7 +241,7 @@
       "get": {
         "operationId": "listDurableCompletionContinuations",
         "summary": "Reçus enfants durables des intentions de completion, du plus récent au plus ancien",
-        "description": "Découverte après rechargement par la seule identité de la conversation : indépendante de Snapshot.activeOperation, du runtime/pod et de tout stockage navigateur. Ordre décroissant du rang d'allocation, identifiant en départage ; le curseur lie la borne haute stable, un GET sans curseur découvre les nouveaux reçus. open=true ne rend que awaiting-review, ready, confirming et unknown. Lecture seule : aucun recalcul, effet, verrou ni réparation. Réponse UTF-8 au plus 1 MiB. Une absence confirmée seule donne data=[] ; store indisponible donne 503.",
+        "description": "Découverte après rechargement par la seule identité de la conversation : indépendante de Snapshot.activeOperation, du runtime/pod et de tout stockage navigateur. Ordre décroissant de sequence (rang d'allocation dans la conversation) ; le curseur lie la borne haute stable, un GET sans curseur découvre les nouveaux reçus. open=true ne rend que awaiting-review, ready, confirming et unknown. Lecture seule : aucun recalcul, effet, verrou ni réparation. Réponse UTF-8 au plus 1 MiB. Une absence confirmée seule donne data=[] ; store indisponible donne 503.",
         "parameters": [
           {
             "in": "query",
@@ -259,7 +306,7 @@
             }
           },
           "400": {
-            "description": "Paramètre, curseur ou corps invalide (champ inconnu, doublon, borne) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "description": "Paramètre ou curseur invalide : code invalid-continuation-request. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -322,7 +369,7 @@
             }
           },
           "404": {
-            "description": "Conversation, reçu ou revue inconnus ou n'appartenant pas au parent ; mêmes règles de non-divulgation que v2. Problem existant.",
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -343,7 +390,7 @@
             }
           },
           "503": {
-            "description": "Dépendance indisponible, preuve requise manquante ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -390,7 +437,7 @@
       "get": {
         "operationId": "getDurableCompletionContinuation",
         "summary": "Un reçu enfant durable",
-        "description": "Relecture d'un reçu par son identifiant ; mêmes règles de lecture que la liste. Un reçu d'une autre conversation ou intention est 404.",
+        "description": "Relecture d'un reçu par son identifiant ; mêmes règles de lecture que la liste. Un reçu d'une autre conversation est 404.",
         "responses": {
           "200": {
             "description": "Reçu autorisé et prouvé.",
@@ -423,7 +470,7 @@
             }
           },
           "400": {
-            "description": "Paramètre, curseur ou corps invalide (champ inconnu, doublon, borne) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "description": "Identifiant invalide : code invalid-continuation-request. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -486,7 +533,7 @@
             }
           },
           "404": {
-            "description": "Conversation, reçu ou revue inconnus ou n'appartenant pas au parent ; mêmes règles de non-divulgation que v2. Problem existant.",
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -507,7 +554,7 @@
             }
           },
           "503": {
-            "description": "Dépendance indisponible, preuve requise manquante ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -554,7 +601,7 @@
       "post": {
         "operationId": "returnFromDurableCompletionReview",
         "summary": "Quitter une revue resolution sans l'approuver",
-        "description": "Équivalent, pour la revue d'un reçu resolution ouvert à l'état ready, du retour explicite de review-returns (sty-107), dont la portée « revue changes » reste inchangée. Une revue integration n'a pas de retour : aucun écrivain n'est admis pendant ce reçu, l'utilisateur confirme ou retire sa demande. Sous la garde de conversation : requestId, révision opaque, reviewId égal à la revue courante du reçu. Effet : l'ancien accord est invalidé durablement avant tout écrivain, la revue reste lisible avec approvalAllowed=false, le reçu revient à awaiting-review ; aucun message, commit, push, abandon de rebase ni confirmation implicite. Le rebase interrompu et la tête de main vue sont conservés. Rejeu : même requestId et corps, même Operation (kind=resume) ; autre corps, 409 request-conflict.",
+        "description": "Équivalent, pour la revue d'un reçu resolution à l'état ready, du retour explicite de review-returns (sty-107), dont la portée « revue changes » reste inchangée. Une revue integration n'a pas de retour : aucun écrivain n'est admis pendant ce reçu, l'utilisateur confirme ou retire sa demande. Sous la garde de conversation : requestId, révision opaque, reviewId égal à la revue courante du reçu. Effet : l'ancien accord est invalidé durablement avant tout écrivain, la revue reste lisible avec approvalAllowed=false, le reçu revient à awaiting-review ; aucun message, commit, push, abandon de rebase ni confirmation implicite. Le rebase interrompu et la tête de main vue sont conservés. Operation enfant kind=resume, reviewId = revue quittée. Rejeu : même requestId et corps, même Operation ; autre corps, 409 request-conflict.",
         "requestBody": {
           "required": true,
           "content": {
@@ -604,7 +651,7 @@
             }
           },
           "400": {
-            "description": "Paramètre, curseur ou corps invalide (champ inconnu, doublon, borne) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "description": "Corps invalide (champ inconnu, doublon, borne, discriminant) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -667,7 +714,7 @@
             }
           },
           "404": {
-            "description": "Conversation, reçu ou revue inconnus ou n'appartenant pas au parent ; mêmes règles de non-divulgation que v2. Problem existant.",
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -688,7 +735,7 @@
             }
           },
           "409": {
-            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, request-conflict ou resolution-unrepresentable. Problem existant, sans champ ajouté.",
+            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, evidence-mismatch, evidence-digest-required, resolution-unrepresentable ou request-conflict. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -730,7 +777,230 @@
             }
           },
           "503": {
-            "description": "Dépendance indisponible, preuve requise manquante ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/conversations/{id}/completion-continuations/{continuationId}/confirmations": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "in": "path",
+          "name": "continuationId",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "confirmDurableCompletionContinuation",
+        "summary": "Confirmer un arrêt de résolution ou la nouvelle base, preuves exactes liées",
+        "description": "Accord explicite lié au reçu, à son opération racine, à son kind, à la revue entière, à la révision et à evidenceDigest (nouveau schéma ; la route et le schéma fermé confirmations existants ne changent pas). Le serveur refuse (409 evidence-mismatch) un evidenceDigest différent de celui de la revue courante du reçu, et refuse la route confirmations existante pour un reçu ouvert de ces kinds (409 evidence-digest-required) : l'exigence d'adr-024 « un conflit résolu sans que l'utilisateur ait vu les deux textes » est ainsi vérifiée côté serveur à l'exactitude des preuves tenues par le client. Elle ne prouve pas qu'un humain les a lues : risque résiduel à ratifier. Revue non approuvable (representable=false) : 409 resolution-unrepresentable. Une nouvelle tête de main avant l'effet invalide l'accord (le reçu devient superseded). resolution : chaque arrêt a sa revue et son accord ; integration : aucun commit supplémentaire. Crée une nouvelle Operation enfant kind=confirmation (phase confirming-resolution ou confirming-integration), jamais une réécriture de la racine. Rejeu : même requestId et corps, même Operation ; autre corps, 409 request-conflict.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionConfirmationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Intention durable admise ; Operation enfant, effet non encore prouvé.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              },
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^/api/v2/operations/[0-9a-f-]{36}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Operation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corps invalide (champ inconnu, doublon, borne, discriminant) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Jeton de lancement ou session requis, vérifiés avant lecture, cache, curseur ou admission. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle ou espace interdit (viewer : aucune écriture) ; aucune information d'une autre conversation. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, evidence-mismatch, evidence-digest-required, resolution-unrepresentable ou request-conflict. Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps au-dessus de 4096 octets UTF-8 : refus avant tout effet. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -777,7 +1047,7 @@
       "post": {
         "operationId": "decideDurableCompletionContinuation",
         "summary": "Continuer après correction, ou retirer la demande de fin",
-        "description": "continue (kind=correction, état ready) : relance sous la même intention, depuis la tête corrigée approuvée et poussée dont la preuve de push est prouvée ; l'Operation renvoyée est la racine kind=completion, qui repasse de blocked à running (seule transition non monotone du contrat, réservée à une racine ayant un reçu correction ouvert), nouvelle tentative de contrôle de rang suivant. withdraw (tout reçu awaiting-review ou ready) : si kind=resolution, ordre interne abort gardé par le dernier SHA poussé prouvé, qui ne détruit ni travail approuvé, ni branche, ni opération unknown ; si integration ou correction, aucun effet git. Dans les deux cas la racine devient blocked, phase completion-withdrawn, cause null, la conversation reste en-cours, le reçu aborted, et une nouvelle fin reste possible par POST completions. Refusé (409) pendant confirming, unknown, une approbation pending-push ou une publication incertaine. withdraw ne supprime aucune branche et ne ferme pas la conversation. Rejeu : même requestId et corps, même Operation ; autre corps, 409 request-conflict.",
+        "description": "continue (kind=correction, état ready) : lance, sous la même intention, une tentative de contrôle de rang suivant puis la suite sûre depuis correctedHead, dont la revue changes et l'approbation poussée sont désignées par reviewId. withdraw (reçu awaiting-review ou ready) : écrivains arrêtés avec preuve ; si kind=resolution, ordre interne abort gardé par le dernier SHA poussé prouvé, qui ne détruit ni travail approuvé, ni branche, ni opération unknown ; si integration ou correction, aucun effet git. Dans les deux cas : nouvelle Operation enfant kind=confirmation (phase continuing-correction ou withdrawing) retrouvable par decision.operationId ; l'Operation racine n'est PAS modifiée (ni état, ni phase, ni cause) et aucune commande terminale n'est réinitialisée. La conversation reste en-cours, le reçu devient settled (continue) ou aborted (withdraw), et une nouvelle fin reste possible par POST completions. withdraw est refusé (409) pendant confirming, unknown, une approbation pending-push ou une publication incertaine ; il ne supprime aucune branche et ne ferme pas la conversation. Rejeu : même requestId et corps, même Operation ; autre corps, 409 request-conflict.",
         "requestBody": {
           "required": true,
           "content": {
@@ -790,7 +1060,7 @@
         },
         "responses": {
           "202": {
-            "description": "Intention durable admise ; Operation racine de la completion, effet non encore prouvé.",
+            "description": "Intention durable admise ; Operation enfant, effet non encore prouvé.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -827,7 +1097,7 @@
             }
           },
           "400": {
-            "description": "Paramètre, curseur ou corps invalide (champ inconnu, doublon, borne) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "description": "Corps invalide (champ inconnu, doublon, borne, discriminant) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -890,7 +1160,7 @@
             }
           },
           "404": {
-            "description": "Conversation, reçu ou revue inconnus ou n'appartenant pas au parent ; mêmes règles de non-divulgation que v2. Problem existant.",
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -911,7 +1181,7 @@
             }
           },
           "409": {
-            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, request-conflict ou resolution-unrepresentable. Problem existant, sans champ ajouté.",
+            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, evidence-mismatch, evidence-digest-required, resolution-unrepresentable ou request-conflict. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -953,7 +1223,7 @@
             }
           },
           "503": {
-            "description": "Dépendance indisponible, preuve requise manquante ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1000,7 +1270,7 @@
       "get": {
         "operationId": "getDurableResolutionManifest",
         "summary": "Manifeste de restitution complète d'une revue resolution",
-        "description": "Pour une revue kind=resolution seulement (autre kind, 404). Liste les chemins en conflit de l'arrêt et, pour chacun, l'état, la taille, les empreintes et le lien des quatre versions base, ours, theirs et proposed. Reconstruit des seuls objets immuables retenus de la revue et de leurs empreintes revérifiées, jamais de la copie de travail courante ; objet manquant ou empreinte différente : 409 review-outdated ou 503, sans remplacement ni page partielle. Lecture seule, sans verrou, sans pod ni appel fournisseur. Pages de 100 fichiers au plus, réponse UTF-8 au plus 1 MiB.",
+        "description": "Pour une revue kind=resolution seulement (autre kind, 404). Liste les chemins en conflit de l'arrêt et, pour chacun, l'état, la taille, les empreintes et le lien des quatre versions base, main, conversation et proposed. Servi à la demande par lecture directe dans les volumes du pod (git privé de l'auxiliaire : index de l'arrêt et arbre résolu de la revue), sans copie durable des textes du vault ni cache [hypothèse à ratifier]. Pod disparu, arrêt ou arbre absent, empreinte différente : 409 review-outdated ou 503, jamais une page partielle, vide ou en cache. Lecture seule, sans verrou ni appel fournisseur. Pages de 100 fichiers au plus, réponse UTF-8 au plus 1 MiB.",
         "parameters": [
           {
             "in": "query",
@@ -1047,7 +1317,7 @@
             }
           },
           "400": {
-            "description": "Paramètre, curseur ou corps invalide (champ inconnu, doublon, borne) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "description": "Paramètre ou curseur invalide : code invalid-continuation-request. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1110,7 +1380,7 @@
             }
           },
           "404": {
-            "description": "Conversation, reçu ou revue inconnus ou n'appartenant pas au parent ; mêmes règles de non-divulgation que v2. Problem existant.",
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1131,7 +1401,7 @@
             }
           },
           "409": {
-            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, request-conflict ou resolution-unrepresentable. Problem existant, sans champ ajouté.",
+            "description": "Revue périmée, objet absent du pod ou empreinte différente : code review-outdated. Aucune page partielle, aucun remplacement. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1152,7 +1422,7 @@
             }
           },
           "503": {
-            "description": "Dépendance indisponible, preuve requise manquante ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1202,7 +1472,7 @@
           "schema": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 9007199254740991
+            "maximum": 1000
           }
         },
         {
@@ -1213,8 +1483,8 @@
             "type": "string",
             "enum": [
               "base",
-              "ours",
-              "theirs",
+              "main",
+              "conversation",
               "proposed"
             ]
           }
@@ -1223,7 +1493,7 @@
       "get": {
         "operationId": "getDurableResolutionText",
         "summary": "Un morceau de texte d'une version en conflit",
-        "description": "Morceau chunk (défaut 0) d'une version de state=text du manifeste, en JSON ordinaire (application/json) : aucun type de média propre, aucun flux, aucun binaire. Les morceaux, au plus 131072 octets UTF-8 chacun, se concatènent dans l'ordre en un texte exact dont le SHA-256 est celui du manifeste ; le client ne l'accepte qu'après avoir lu les chunks morceaux et vérifié cette empreinte. Version absent ou unsupported : 404 resolution-text-not-found, jamais un texte vide ou de remplacement. Même provenance et mêmes gardes que le manifeste.",
+        "description": "Morceau chunk (défaut 0, au plus 2) d'une version de state=text du manifeste, en JSON ordinaire (application/json) : aucun type de média propre, aucun flux, aucun binaire. Les morceaux, au plus 131072 octets UTF-8 chacun et au plus 3 par version, se concatènent dans l'ordre en un texte exact dont le SHA-256 est celui du manifeste ; le client ne l'accepte qu'après avoir lu les chunks morceaux et vérifié cette empreinte. Version absent ou unsupported : 404 resolution-text-not-found, jamais un texte vide ou de remplacement. Même lecture directe dans le pod et mêmes gardes que le manifeste.",
         "parameters": [
           {
             "in": "query",
@@ -1232,14 +1502,14 @@
             "schema": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 1,
+              "maximum": 2,
               "default": 0
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Morceau prouvé, immuable.",
+            "description": "Morceau prouvé.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1260,7 +1530,7 @@
             }
           },
           "400": {
-            "description": "Paramètre, curseur ou corps invalide (champ inconnu, doublon, borne) : code invalid-continuation-request. Problem existant, sans champ ajouté.",
+            "description": "Paramètre ou curseur invalide : code invalid-continuation-request. Problem existant, sans champ ajouté.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1323,7 +1593,7 @@
             }
           },
           "404": {
-            "description": "Conversation, reçu ou revue inconnus ou n'appartenant pas au parent ; mêmes règles de non-divulgation que v2. Problem existant.",
+            "description": "Conversation, reçu ou revue inconnus, n'appartenant pas au parent, ou revue d'un autre kind : continuation-not-found. Mêmes règles de non-divulgation que v2. Problem existant. Version absent ou unsupported, ou chunk hors plage : resolution-text-not-found.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1344,7 +1614,7 @@
             }
           },
           "409": {
-            "description": "Refus d'état sans effet : continuation-closed, continuation-outdated, review-outdated, operation-unavailable, request-conflict ou resolution-unrepresentable. Problem existant, sans champ ajouté.",
+            "description": "Revue périmée, objet absent du pod ou empreinte différente : code review-outdated. Aucune page partielle, aucun remplacement. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1365,7 +1635,7 @@
             }
           },
           "503": {
-            "description": "Dépendance indisponible, preuve requise manquante ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
+            "description": "Dépendance indisponible, preuve requise manquante (pod disparu, rebase privé absent) ou corrompue : jamais liste vide, texte partiel ni succès. Problem existant.",
             "headers": {
               "Cache-Control": {
                 "required": true,
@@ -1635,7 +1905,7 @@
             "description": "Revue integration dont la confirmation a établi approvedMain ; null pour initial-approval."
           }
         },
-        "description": "Provenance de l'accord humain sur la base de main. Elle n'est jamais déduite de l'ascendance git, jamais fournie par le client, et n'avance que par une confirmation integration réglée (settled). Une confirmation de résolution ne l'avance pas."
+        "description": "Provenance de l'accord humain sur la base de main. Jamais déduite de l'ascendance git, jamais fournie par le client, avancée seulement par une confirmation integration réglée (settled). Une confirmation de résolution ne l'avance pas. Source de ResumePayload.approvedMain (git-auxiliary 1.2.0)."
       },
       "CompletionContinuation": {
         "type": "object",
@@ -1644,6 +1914,7 @@
           "id",
           "conversationId",
           "rootOperationId",
+          "sequence",
           "ordinal",
           "kind",
           "state",
@@ -1655,6 +1926,8 @@
           "reviewId",
           "reviewLocation",
           "resolutionLocation",
+          "evidenceDigest",
+          "correctedHead",
           "automaticRetries",
           "cause",
           "successorId",
@@ -1675,7 +1948,13 @@
           "rootOperationId": {
             "type": "string",
             "format": "uuid",
-            "description": "Operation kind=completion dont ce reçu est un cycle humain ; c'est l'intention initiale, jamais une nouvelle."
+            "description": "Operation kind=completion dont ce reçu est un cycle humain. La racine n'est jamais réécrite par une décision."
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Rang d'allocation dans la conversation, tous reçus et toutes intentions confondus ; clé de tri de la liste."
           },
           "ordinal": {
             "type": "integer",
@@ -1718,7 +1997,7 @@
                 "return-from-review"
               ]
             },
-            "description": "Calculé par le serveur d'après l'état, la conversation et le rôle ; vide pour un viewer. Indication, jamais une autorisation : chaque route revérifie à l'admission. return-from-review ne concerne que kind=resolution."
+            "description": "Calculé par le serveur d'après l'état, la conversation et le rôle ; vide pour un viewer. Indication, jamais une autorisation : chaque route revérifie à l'admission. confirm : kind resolution ou integration. continue : kind correction. return-from-review : kind resolution seulement."
           },
           "conversationRevision": {
             "type": "string",
@@ -1729,12 +2008,12 @@
           "head": {
             "type": "string",
             "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
-            "description": "Tête de branche de l'arrêt : résolution, tête avant rejeu ; integration, tête rebasée poussée ; correction, tête contrôlée."
+            "description": "Tête de branche de l'arrêt : resolution, tête avant rejeu ; integration, tête rebasée poussée ; correction, tête contrôlée et bloquée."
           },
           "mainHead": {
             "type": "string",
             "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
-            "description": "Tête de main observée à l'arrêt (côté ours)."
+            "description": "Tête de main observée à l'arrêt (côté main)."
           },
           "stopOrdinal": {
             "type": "integer",
@@ -1747,7 +2026,7 @@
             "type": "string",
             "format": "uuid",
             "nullable": true,
-            "description": "Revue courante de ce reçu (kind resolution ou integration), ou approbation de correction ; null tant qu'aucune n'existe."
+            "description": "Toujours la revue : resolution ou integration pour ces kinds ; pour correction, la revue changes dont l'approbation a produit correctedHead. Null tant qu'aucune n'existe."
           },
           "reviewLocation": {
             "type": "string",
@@ -1761,6 +2040,18 @@
             "maxLength": 1024,
             "nullable": true,
             "description": "Non null seulement pour kind=resolution avec revue."
+          },
+          "evidenceDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "nullable": true,
+            "description": "Empreinte des preuves de la revue courante (resolution : manifeste ; integration : somme), à renvoyer dans la confirmation. Null sans revue et pour correction."
+          },
+          "correctedHead": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "nullable": true,
+            "description": "Correction : tête de la correction approuvée et poussée avec preuve (Approval publication=proven) depuis la création du reçu ; null avant. Mutable."
           },
           "automaticRetries": {
             "type": "integer",
@@ -1806,14 +2097,15 @@
               },
               "operationId": {
                 "type": "string",
-                "format": "uuid"
+                "format": "uuid",
+                "description": "Nouvelle Operation enfant kind=confirmation de cette décision, jamais la racine."
               },
               "admittedAt": {
                 "type": "string",
                 "format": "date-time"
               }
             },
-            "description": "Dernière décision admise sur ce reçu ; permet de retrouver l'Operation après perte de réponse et de stockage navigateur."
+            "description": "Dernière décision admise ; permet de retrouver l'Operation enfant après perte de réponse et de stockage navigateur."
           },
           "provenance": {
             "$ref": "#/components/schemas/ConsentProvenance"
@@ -1827,7 +2119,7 @@
             "format": "date-time"
           }
         },
-        "description": "Reçu durable enfant d'une intention de completion : un cycle humain (arrêt de rebase, confirmation de nouvelle base, correction d'un contrôle bloqué). Créé atomiquement avec la transition de l'Operation racine, avant que celle-ci soit visible en waiting-user ou blocked. Immuable sauf state, allowedActions, conversationRevision, reviewId, reviewLocation, resolutionLocation, cause, successorId, decision, updatedAt."
+        "description": "Reçu durable enfant d'une intention de completion : un cycle humain (arrêt de rebase, confirmation de nouvelle base, correction d'un contrôle bloqué). Créé atomiquement avec la transition de l'Operation racine, avant que celle-ci soit visible en waiting-user ou blocked. Immuable sauf state, allowedActions, conversationRevision, reviewId, reviewLocation, resolutionLocation, evidenceDigest, correctedHead, cause, successorId, decision, updatedAt."
       },
       "CompletionContinuationPage": {
         "type": "object",
@@ -1884,11 +2176,11 @@
           "chunks": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 2
+            "maximum": 3
           },
           "location": {
             "type": "string",
-            "pattern": "^/api/v2/conversations/[0-9a-f-]{36}/reviews/[0-9a-f-]{36}/resolution/files/[0-9]+/versions/(base|ours|theirs|proposed)$",
+            "pattern": "^/api/v2/conversations/[0-9a-f-]{36}/reviews/[0-9a-f-]{36}/resolution/files/[0-9]+/versions/(base|main|conversation|proposed)$",
             "maxLength": 1024
           },
           "reason": {
@@ -2021,12 +2313,14 @@
               "binary",
               "invalid-utf8",
               "nul-byte",
+              "symlink",
               "non-regular-file",
+              "executable",
               "too-large"
             ]
           }
         },
-        "description": "Version existante mais non représentable en texte JSON ordinaire. Aucun contenu n'est servi ; la revue n'est pas approuvable (approvalAllowed=false) et l'utilisateur ne peut que retirer sa demande ou fermer la conversation."
+        "description": "Version existante mais non représentable en texte JSON ordinaire : binary, invalid-utf8, nul-byte, symlink, non-regular-file (gitlink), executable (adr-024 interdit un exécutable écrit par l'agent) ou too-large. Aucun contenu n'est servi ; la revue n'est pas approuvable (approvalAllowed=false) et l'utilisateur ne peut que retirer sa demande ou fermer la conversation."
       },
       "ResolutionTextVersion": {
         "oneOf": [
@@ -2073,18 +2367,18 @@
             "additionalProperties": false,
             "required": [
               "base",
-              "ours",
-              "theirs",
+              "main",
+              "conversation",
               "proposed"
             ],
             "properties": {
               "base": {
                 "$ref": "#/components/schemas/ResolutionTextVersion"
               },
-              "ours": {
+              "main": {
                 "$ref": "#/components/schemas/ResolutionTextVersion"
               },
-              "theirs": {
+              "conversation": {
                 "$ref": "#/components/schemas/ResolutionTextVersion"
               },
               "proposed": {
@@ -2093,7 +2387,7 @@
             }
           }
         },
-        "description": "Un chemin en conflit à cet arrêt. base : ancêtre commun ; ours : côté main déjà intégré ; theirs : commit de la conversation rejoué ; proposed : résolution proposée de l'arbre exact de la revue. Le chemin est celui de l'entrée git non fusionnée ; aucune renommée n'est inférée."
+        "description": "Un chemin en conflit à cet arrêt. base : ancêtre commun (étape 1) ; main : côté main déjà intégré (étape 2) ; conversation : commit de la conversation rejoué (étape 3) ; proposed : résolution proposée de l'arbre résolu de la revue. Le chemin est celui de l'entrée git non fusionnée ; aucun renommage n'est inféré."
       },
       "ResolutionManifestPage": {
         "type": "object",
@@ -2142,7 +2436,7 @@
               "fileCount": {
                 "type": "integer",
                 "minimum": 0,
-                "maximum": 9007199254740991
+                "maximum": 1000
               },
               "representable": {
                 "type": "boolean"
@@ -2157,7 +2451,8 @@
                 "required": [
                   "versionUtf8Bytes",
                   "chunkUtf8Bytes",
-                  "pageFiles"
+                  "pageFiles",
+                  "maxFiles"
                 ],
                 "properties": {
                   "versionUtf8Bytes": {
@@ -2177,11 +2472,17 @@
                     "enum": [
                       100
                     ]
+                  },
+                  "maxFiles": {
+                    "type": "integer",
+                    "enum": [
+                      1000
+                    ]
                   }
                 }
               }
             },
-            "description": "Identique sur toutes les pages (la revue est immuable). representable=false si une version est unsupported : approvalAllowed de la revue est alors false. evidenceDigest est le SHA-256 de la liste canonique des lignes « ordinal TAB chemin TAB version TAB état TAB sha256 ou - LF », triées par ordinal puis base, ours, theirs, proposed."
+            "description": "Identique sur toutes les pages (la revue est immuable). representable=false si une version est unsupported : approvalAllowed de la revue est alors false. evidenceDigest : SHA-256 du JSON compact UTF-8, clés dans l'ordre écrit, du tableau [\"agf-resolution-evidence/1\", head, mainHead, tree, [[ordinal, chemin, [[version, état, sha256 ou null, objectId ou null] pour base, main, conversation, proposed]] par fichier, par ordinal croissant]] ; les chemins sont des chaînes JSON échappées, donc sans ambiguïté."
           },
           "data": {
             "type": "array",
@@ -2219,20 +2520,20 @@
                 "type": "string",
                 "enum": [
                   "base",
-                  "ours",
-                  "theirs",
+                  "main",
+                  "conversation",
                   "proposed"
                 ]
               },
               "chunk": {
                 "type": "integer",
                 "minimum": 0,
-                "maximum": 9007199254740991
+                "maximum": 2
               },
               "chunks": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 2
+                "maximum": 3
               },
               "offset": {
                 "type": "integer",
@@ -2258,6 +2559,44 @@
           }
         }
       },
+      "CompletionConfirmationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "revision",
+          "kind",
+          "reviewId",
+          "evidenceDigest"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "resolution",
+              "integration"
+            ]
+          },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "evidenceDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "description": "Nouveau schéma de la route de confirmation du reçu : ConfirmationRequest (fermé) n'est pas modifié. evidenceDigest doit égaler celui du reçu et de la revue ; le client le recalcule des empreintes sha256 qu'il a lues et vérifiées sur le manifeste et les morceaux. L'opération racine est celle du reçu."
+      },
       "CompletionContinueRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -2265,6 +2604,7 @@
           "requestId",
           "revision",
           "decision",
+          "reviewId",
           "expectedHead",
           "expectedMain"
         ],
@@ -2284,16 +2624,22 @@
               "continue"
             ]
           },
+          "reviewId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Revue changes dont l'approbation poussée fournit la correction relue."
+          },
           "expectedHead": {
             "type": "string",
-            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "description": "Égal à correctedHead du reçu."
           },
           "expectedMain": {
             "type": "string",
             "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
           }
         },
-        "description": "Valable pour kind=correction à l'état ready seulement : relance, sous la même intention, le contrôle puis la suite sûre depuis la tête corrigée, approuvée et poussée."
+        "description": "Valable pour kind=correction à l'état ready seulement : lance, sous la même intention, le contrôle puis la suite sûre depuis la tête corrigée."
       },
       "CompletionWithdrawRequest": {
         "type": "object",

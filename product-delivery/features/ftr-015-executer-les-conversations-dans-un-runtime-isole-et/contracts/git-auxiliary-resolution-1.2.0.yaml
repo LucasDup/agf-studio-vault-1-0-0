@@ -1,0 +1,682 @@
+openapi: 3.0.3
+info:
+  title: Ordres signés de l'auxiliaire git — supplément résolution 1.2.0 (proposition q2)
+  version: 1.2.0
+  description: 'PROPOSITION de l''architecte, en attente de ratification par le product owner (ftr-015#q2 reste ouverte ; aucune décision enregistrée). Supplément interne additif à git-auxiliary.yaml 1.1.0 (empreinte dans x-supplement) : même point d''entrée signé POST /internal/v1/commands, même enveloppe, mêmes compteurs et même fence, jamais exposé au navigateur. Il porte ce que le contrat public conversations-v2-resolution-v1.json exige : restitution à la demande des versions en conflit (base, main, conversation, proposed) avec objectId et états text, absent, unsupported ; lecture directe dans les volumes du pod, sans copie durable des textes du vault (hypothèse à ratifier) ; revues resolution et integration avec evidenceDigest ; comportements des ordres resolve et abort ; merge acceptant integrationReviewId avec avance de approvedMain ; ResumePayload.approvedMain OPTIONNEL (provenance du consentement de sty-103). Les schémas portent le suffixe V12 et ne redéfinissent aucun schéma 1.1.0 ; un appelant 1.1.0 est inchangé. Fichier non appliqué : sty-095 ou sty-103 l''appliquent après ratification.'
+x-supplement:
+  version: 1.2.0
+  interface: git-auxiliary
+  base: git-auxiliary.yaml
+  baseVersion: 1.1.0
+  baseSha256: 5348cb75dd22605a08e28245d269f473c27f3e5bdf553faf2e9aeeb20789484b
+  stories:
+  - sty-102
+  - sty-103
+  requirements:
+  - req-101
+  - req-089
+  requiredBy: conversations-v2-resolution-v1.json
+  ratification:
+    state: proposition
+    question: ftr-015#q2
+    decision: null
+    ratifiedBy: null
+  validation: '[mesure] YAML valide, OpenAPI 3.0.3 valide, fixtures structurelles des schémas nouveaux passées. Aucune preuve d''implémentation ni revue indépendante.'
+paths: {}
+x-amends:
+  description: 'Les schémas V12 remplacent, pour la version 1.2.0 du protocole et seulement quand l''ordre les sélectionne, leur homologue de git-auxiliary.yaml 1.1.0. Les schémas 1.1.0 restent valables et inchangés : un appelant 1.1.0 ne change pas.'
+  Command.operation:
+    add:
+    - conflicts
+    - conflict-text
+  Failure.reason:
+    add:
+    - evidence-mismatch
+    - review-kind-mismatch
+    - no-interrupted-rebase
+  operations:
+    resume:
+      request: ResumePayloadV12
+      result: WorkspaceResult
+      note: approvedMain optionnel ; absent = comportement 1.1.0.
+    review:
+      request: ReviewPayloadV12
+      result: ReviewResultV12
+    rebase:
+      request: RebasePayloadV12
+      result: RebaseResult (inline, défaut) | RebaseResultV12 (summary)
+    resolve:
+      request: ResolvePayloadV12
+      result: RebaseResultV12 | RebaseResult (conflictDetail inline)
+    abort:
+      request: AbortPayloadV12
+      result: WorkspaceResult
+    merge:
+      request: MergePayload (inchangé)
+      result: MergeResultV12
+    conflicts:
+      request: ConflictsPayloadV12
+      result: ConflictsResultV12
+    conflict-text:
+      request: ConflictTextPayloadV12
+      result: ConflictTextResultV12
+x-operation-contracts:
+  description: Table normative des comportements 1.2.0, en plus de x-operation-contracts de 1.1.0. Mêmes règles d'enveloppe, d'identité d'intention, de journal privé et de signature.
+  rebase: 'conflictDetail=summary : au premier arrêt non résolu l''ordre rend needs-resolution, conserve l''index privé et les refs refs/agf/rebases/{requestId}/*, ne touche ni la branche ni la copie de travail, et ne lit aucun texte au-delà de la détection d''état de chaque version (mode, UTF-8, NUL, taille). Les modes 120000, gitlink et 100755 ne refusent plus path-denied : ils sont restitués unsupported. Au-delà de 1000 chemins : snapshot-too-large. Secret détecté dans un chemin ou un texte : secret-detected, aucun arrêt retenu.'
+  conflicts: 'Lecture seule à la demande : l''objet de chaque version est lu dans le git privé du pod (étapes 1, 2 et 3 de l''index privé de l''arrêt) ; proposed est lu dans l''arbre résolu de la revue indiquée, retenu dans le git privé du pod. Rien n''est copié hors du pod volume ; le backend n''en conserve aucune copie durable. Pod ou arrêt disparu : refus no-interrupted-rebase ou review-outdated.'
+  conflict-text: Lit un morceau du blob d'une version de state=text, rejette les secrets (secret-detected) et l'UTF-8 invalide ; sha256 du texte entier. Aucun cache durable.
+  review: 'resolution : refuse review-kind-mismatch si stopRequestId n''est pas un arrêt en place ; exige l''écrivain arrêté ; capture l''arbre résolu de la copie de travail dans le git privé (objets retenus contre le ramasse-miettes tant que l''arrêt existe) ; tous les chemins de l''arrêt doivent y figurer ; calcule representable et evidenceDigest. integration : exige la tête rebasée poussée et main incorporé ; ne crée aucun commit.'
+  resolve: 'Revalide, sous la section exclusive, la revue resolution de l''arrêt (reviewId, expectedTree, expectedWorktreeDigest, evidenceDigest égal à celui de la revue sinon evidence-mismatch) et expectedMain ; representable=false refuse invalid-state. Puis, sans éditeur ni hook, applique l''arbre relu, rejoue le commit courant avec l''identité et rewrittenAt de l''intention (message d''origine du commit rejoué [hypothèse]) et poursuit les commits restants : rebased, ou needs-resolution avec un nouveau stopRequestId. Aucun accord antérieur n''est réutilisé pour un autre arrêt. Une tête rebasée n''est jamais poussée par resolve : le backend pousse avec garde du dernier SHA poussé prouvé.'
+  abort: 'N''annule que le rebase interrompu de stopRequestId (null = l''arrêt en place) : supprime l''index privé et les refs refs/agf/rebases/* de l''arrêt, laisse intacts la branche, la copie de travail, la branche distante, les approbations et toute opération unknown. Sans arrêt en place : no-interrupted-rebase (retry never). Rejeu du même requestId : même résultat.'
+  merge: 'main différent de approvedMain : integrationReviewId non null exigé, de kind integration, dont head et mainHead égalent head et expectedMain ; sinon integration-required. Avec cette revue, aucune nouvelle confirmation n''est réclamée et approvedMain devient expectedMain, persisté dans le journal avec l''intention avant le push (l''accord humain est un fait indépendant de l''issue du push). null reste admis quand main égale approvedMain. MergeResultV12.approvedMain rend la valeur après l''ordre.'
+  resume: 'approvedMain optionnel : s''il est présent, l''auxiliaire le valide (commit connu, égal à main ou ancêtre de main distant) et l''écrit dans l''état du workspace repris ; invalide : invalid-state. Absent : approvedMain reste non résolu et merge refuse integration-required, jamais un repli sur l''ascendance git. Le contexte de panne de sty-103 (fence, pending-push, wip) est inchangé.'
+x-verification:
+  description: 'Cas à prouver avec un vrai git, avant tout binding : arrêt à plusieurs chemins, modes 100755/120000/gitlink, UTF-8 invalide, NUL, 262144 octets et 262145 octets, caractères de 4 octets (3 morceaux), secret dans un chemin et dans un texte, 1000 et 1001 chemins ; arrêt puis pod détruit (lecture refusée, jamais vide) ; resolve avec evidenceDigest altéré, arbre modifié après revue, mauvais arrêt ; second arrêt après resolve ; abort sans arrêt, abort rejoué, branche et copie de travail inchangées ; merge avec et sans integrationReviewId, revue d''un autre main, main égal à approvedMain ; resume avec approvedMain absent, valide, inconnu, non ancêtre ; appelant 1.1.0 inchangé sur tous les ordres.'
+components:
+  schemas:
+    ConflictVersionPresentV12:
+      type: object
+      additionalProperties: false
+      required:
+      - state
+      - bytes
+      - sha256
+      - objectId
+      - reason
+      properties:
+        state:
+          type: string
+          enum:
+          - text
+        bytes:
+          type: integer
+          minimum: 0
+          maximum: 262144
+        sha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        objectId:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        reason:
+          type: string
+          enum:
+          - null
+          nullable: true
+    ConflictVersionAbsentV12:
+      type: object
+      additionalProperties: false
+      required:
+      - state
+      - bytes
+      - sha256
+      - objectId
+      - reason
+      properties:
+        state:
+          type: string
+          enum:
+          - absent
+        bytes:
+          type: integer
+          enum:
+          - null
+          nullable: true
+        sha256:
+          type: string
+          enum:
+          - null
+          nullable: true
+        objectId:
+          type: string
+          enum:
+          - null
+          nullable: true
+        reason:
+          type: string
+          enum:
+          - null
+          nullable: true
+      description: 'Version non applicable : l''entrée n''existe pas à cette étape de l''index non fusionné (ou, pour proposed, le chemin est supprimé par la résolution).'
+    ConflictVersionUnsupportedV12:
+      type: object
+      additionalProperties: false
+      required:
+      - state
+      - bytes
+      - sha256
+      - objectId
+      - reason
+      properties:
+        state:
+          type: string
+          enum:
+          - unsupported
+        bytes:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          nullable: true
+        sha256:
+          type: string
+          enum:
+          - null
+          nullable: true
+        objectId:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+          nullable: true
+        reason:
+          type: string
+          enum:
+          - binary
+          - invalid-utf8
+          - nul-byte
+          - symlink
+          - non-regular-file
+          - executable
+          - too-large
+      description: 'L''entrée existe mais n''est pas restituable en texte : binaire, UTF-8 invalide, octet NUL, lien symbolique (120000), autre mode non régulier (gitlink), exécutable (100755, adr-024 interdit un exécutable écrit par l''agent) ou au-delà de 262144 octets. Aucun contenu n''est lu au-delà de la détection.'
+    ConflictVersionNotRequestedV12:
+      type: object
+      additionalProperties: false
+      required:
+      - state
+      - bytes
+      - sha256
+      - objectId
+      - reason
+      properties:
+        state:
+          type: string
+          enum:
+          - not-requested
+        bytes:
+          type: integer
+          enum:
+          - null
+          nullable: true
+        sha256:
+          type: string
+          enum:
+          - null
+          nullable: true
+        objectId:
+          type: string
+          enum:
+          - null
+          nullable: true
+        reason:
+          type: string
+          enum:
+          - null
+          nullable: true
+      description: 'Seulement pour proposed quand reviewId est null : aucune revue, donc aucune résolution proposée à lire.'
+    ConflictVersionV12:
+      oneOf:
+      - $ref: '#/components/schemas/ConflictVersionPresentV12'
+      - $ref: '#/components/schemas/ConflictVersionAbsentV12'
+      - $ref: '#/components/schemas/ConflictVersionUnsupportedV12'
+      - $ref: '#/components/schemas/ConflictVersionNotRequestedV12'
+      discriminator:
+        propertyName: state
+    ConflictFileV12:
+      type: object
+      additionalProperties: false
+      required:
+      - ordinal
+      - path
+      - base
+      - main
+      - conversation
+      - proposed
+      properties:
+        ordinal:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        path:
+          type: string
+          minLength: 1
+          maxLength: 1024
+        base:
+          $ref: '#/components/schemas/ConflictVersionV12'
+        main:
+          $ref: '#/components/schemas/ConflictVersionV12'
+        conversation:
+          $ref: '#/components/schemas/ConflictVersionV12'
+        proposed:
+          $ref: '#/components/schemas/ConflictVersionV12'
+      description: main = étape 2 de l'index non fusionné, conversation = étape 3, base = étape 1. proposed vaut state=not-requested tant que reviewId est null.
+    ConflictsPayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - stopRequestId
+      - reviewId
+      - afterOrdinal
+      - limit
+      properties:
+        stopRequestId:
+          type: string
+          format: uuid
+          description: UUID enfant de la commande rebase ou resolve qui a produit l'arrêt.
+        reviewId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Revue resolution dont l'arbre résolu fournit proposed ; null sans revue.
+        afterOrdinal:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+      description: 'Lecture seule, sans journal d''intention, idempotente : mêmes entrées, mêmes réponses tant que l''arrêt est en place. Consomme son numéro d''ordre signé comme toute commande.'
+    ConflictsResultV12:
+      type: object
+      additionalProperties: false
+      required:
+      - stopRequestId
+      - head
+      - mainHead
+      - fileCount
+      - files
+      - nextAfterOrdinal
+      properties:
+        stopRequestId:
+          type: string
+          format: uuid
+        head:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        mainHead:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        fileCount:
+          type: integer
+          minimum: 0
+          maximum: 1000
+        files:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/ConflictFileV12'
+        nextAfterOrdinal:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          nullable: true
+      description: 'Entrées ordonnées par ordinal croissant, page de 100 au plus ; la réponse reste sous l''enveloppe auxiliaire de 1 Mio sans texte. Rebase privé ou arbre résolu absent : refus no-interrupted-rebase / review-outdated, jamais une page vide.'
+    ConflictTextPayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - stopRequestId
+      - reviewId
+      - ordinal
+      - version
+      - chunk
+      properties:
+        stopRequestId:
+          type: string
+          format: uuid
+        reviewId:
+          type: string
+          format: uuid
+          nullable: true
+        ordinal:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        version:
+          type: string
+          enum:
+          - base
+          - main
+          - conversation
+          - proposed
+        chunk:
+          type: integer
+          minimum: 0
+          maximum: 2
+      description: 'proposed exige reviewId. Morceaux de 131072 octets UTF-8 au plus, coupés à une frontière de point de code : 262144 octets de caractères de 4 octets peuvent en exiger 3.'
+    ConflictTextResultV12:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      - chunk
+      - chunks
+      - offset
+      - bytes
+      - sha256
+      - text
+      properties:
+        version:
+          type: string
+          enum:
+          - base
+          - main
+          - conversation
+          - proposed
+        chunk:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        chunks:
+          type: integer
+          minimum: 1
+          maximum: 3
+        offset:
+          type: integer
+          minimum: 0
+          maximum: 262144
+        bytes:
+          type: integer
+          minimum: 0
+          maximum: 131072
+        sha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        text:
+          type: string
+          maxLength: 131072
+      description: 'sha256 du texte entier. Version absente ou unsupported, ou chunk hors plage : refus invalid-state ; aucun texte de remplacement.'
+    RebasePayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedHead
+      - expectedLastProvenSha
+      - expectedMain
+      - identity
+      - rewrittenAt
+      properties:
+        expectedHead:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        expectedLastProvenSha:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        expectedMain:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        identity:
+          type: object
+          additionalProperties: false
+          required:
+          - name
+          - email
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 200
+            email:
+              type: string
+              minLength: 1
+              maxLength: 254
+          description: Auteur et committer identiques ; valeurs validées sans NUL, CR ou LF, jamais obtenues de git sur le poste dans l'auxiliaire.
+        rewrittenAt:
+          type: string
+          format: date-time
+        conflictDetail:
+          type: string
+          enum:
+          - inline
+          - summary
+          default: inline
+          description: 'Optionnel. inline (défaut) : comportement 1.1.0 inchangé (RebaseResult). summary : RebaseResultV12, sans texte ; les versions se lisent par conflicts et conflict-text.'
+    ResolvePayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - approval
+      - expectedMain
+      - stopRequestId
+      - evidenceDigest
+      properties:
+        approval:
+          type: object
+          additionalProperties: false
+          required:
+          - reviewId
+          - expectedHead
+          - expectedTree
+          - expectedWorktreeDigest
+          - identity
+          - committedAt
+          - message
+          properties:
+            reviewId:
+              type: string
+              format: uuid
+            expectedHead:
+              $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+            expectedTree:
+              $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+            expectedWorktreeDigest:
+              $ref: ./git-auxiliary.yaml#/components/schemas/Digest
+            identity:
+              $ref: ./git-auxiliary.yaml#/components/schemas/Identity
+            committedAt:
+              type: string
+              format: date-time
+            message:
+              type: string
+              minLength: 1
+              maxLength: 4096
+          description: L'identité, la date UTC à la seconde et le message viennent de l'intention durable immuable ; pas d'horloge recalculée lors d'un rejeu. Message sans NUL, secrets ni options git.
+        expectedMain:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        stopRequestId:
+          type: string
+          format: uuid
+        evidenceDigest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        conflictDetail:
+          type: string
+          enum:
+          - inline
+          - summary
+          default: summary
+      description: Revue resolution du même arrêt obligatoire (approval.reviewId). evidenceDigest égal à celui de la revue, calculé par l'auxiliaire.
+    RebaseResultV12:
+      type: object
+      additionalProperties: false
+      required:
+      - state
+      - previousHead
+      - head
+      - mainHead
+      - rewrites
+      - stopRequestId
+      - conflictCount
+      properties:
+        state:
+          type: string
+          enum:
+          - rebased
+          - needs-resolution
+        previousHead:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        head:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        mainHead:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        rewrites:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - old
+            - new
+            properties:
+              old:
+                $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+              new:
+                $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        stopRequestId:
+          type: string
+          format: uuid
+          nullable: true
+          description: UUID enfant de l'arrêt ; null si rebased.
+        conflictCount:
+          type: integer
+          minimum: 0
+          maximum: 1000
+      description: 'Sans texte ni liste : l''enveloppe auxiliaire de 1 Mio ne borne plus l''ensemble des conflits d''un arrêt, qui se pagine par fichier avec conflicts. Plus de 1000 chemins en conflit : snapshot-too-large à la source.'
+    ReviewPayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedHead
+      - kind
+      - stopRequestId
+      properties:
+        expectedHead:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        kind:
+          type: string
+          enum:
+          - changes
+          - resolution
+          - integration
+        stopRequestId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Obligatoire non null pour resolution ; null sinon.
+    ReviewResultV12:
+      type: object
+      additionalProperties: false
+      required:
+      - reviewId
+      - kind
+      - head
+      - mainHead
+      - tree
+      - worktreeDigest
+      - manifestDigest
+      - diff
+      - files
+      - stopRequestId
+      - representable
+      - evidenceDigest
+      properties:
+        reviewId:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - changes
+          - resolution
+          - integration
+        head:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        mainHead:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        tree:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Sha
+        worktreeDigest:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Digest
+        manifestDigest:
+          $ref: ./git-auxiliary.yaml#/components/schemas/Digest
+        diff:
+          type: string
+        files:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - path
+            - change
+            properties:
+              path:
+                type: string
+                minLength: 1
+                maxLength: 1024
+              change:
+                type: string
+                enum:
+                - added
+                - modified
+                - deleted
+                - renamed
+              oldPath:
+                type: string
+                minLength: 1
+                maxLength: 1024
+        stopRequestId:
+          type: string
+          format: uuid
+          nullable: true
+        representable:
+          type: boolean
+        evidenceDigest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+          nullable: true
+      description: 'resolution : tree = arbre résolu capturé de la copie de travail de la conversation au moment de la revue et retenu dans le git privé du pod (jamais relu depuis la copie de travail vivante) ; diff/files = cet arbre contre le côté main ; representable=false si une version est unsupported ; evidenceDigest = SHA-256 de la liste canonique JSON ["agf-resolution-evidence/1", head, mainHead, tree, [[ordinal, chemin, [[version, état, sha256, objectId]...]]...]]. integration : tree, diff et files de la tête rebasée contre main ; evidenceDigest = SHA-256 de ["agf-integration-evidence/1", head, mainHead, tree, sha256(diff UTF-8), [[chemin, change, oldPath]...]] ; aucun commit. changes : inchangé, representable=true, evidenceDigest null.'
+    AbortPayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedLastProvenSha
+      - stopRequestId
+      properties:
+        expectedLastProvenSha:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        stopRequestId:
+          type: string
+          format: uuid
+          nullable: true
+    MergeResultV12:
+      type: object
+      additionalProperties: false
+      required:
+      - head
+      - previousMain
+      - remoteProof
+      - approvedMain
+      properties:
+        head:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        previousMain:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        remoteProof:
+          $ref: ./git-auxiliary.yaml#/components/schemas/RemoteProof
+        approvedMain:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+    ResumePayloadV12:
+      type: object
+      additionalProperties: false
+      required:
+      - configuration
+      - expectedLastProvenSha
+      properties:
+        configuration:
+          $ref: ./git-auxiliary.yaml#/components/schemas/OpenPayload
+        expectedLastProvenSha:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+        approvedMain:
+          type: string
+          pattern: ^(?:[a-f0-9]{40}|[a-f0-9]{64})$
+          description: 'OPTIONNEL. Provenance du consentement : tête de main sous laquelle les commits approuvés ont été construits ou que l''utilisateur a confirmée par une revue integration (ConsentProvenance.approvedMain du contrat public). Fournie par le seul backend depuis son agrégat durable.'
