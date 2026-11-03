@@ -40,6 +40,12 @@ L'utilisateur arbitre chaque conflit et confirme la somme rebasée quand main a 
    **Quand** un autre utilisateur termine son opération
    **Alors** le verrou d'espace est libre ; au retour, une nouvelle tête main invalide l'accord et relance la phase sûre sous la même intention
 
+5. **Écrire après un arrêt d'intégration retiré** (`sty-102#c5`)
+   **Étant donné** un reçu integration dont la demande de fin est retirée, de sorte que le reçu est aborted
+   **Quand** l'utilisateur envoie un message
+   **Alors** le message est admis comme après le retrait d'un reçu resolution ou correction, sans revue ni approbation préalable
+   **Et** le CLI, resté suspended, est repris par la reprise native de sty-107, ou le message est refusé explicitement, jamais servi avec un contexte vide
+
 ## Limites
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
@@ -49,6 +55,7 @@ L'utilisateur arbitre chaque conflit et confirme la somme rebasée quand main a 
 - interface git-auxiliary (`git-auxiliary.yaml`) — rebase, review, resolve, merge
 - interface conversations (`conversations-v2.json`) — confirmations et opérations
 - adr-024
+- ftr-015#d34 — l'écriture est de nouveau admise après un arrêt d'intégration retiré (c5)
 - sc-010
 
 ## Décisions
@@ -62,3 +69,6 @@ L'utilisateur arbitre chaque conflit et confirme la somme rebasée quand main a 
 - **d3** · 2026-11-02 · Ajouter sty-107 aux prérequis de la continuation humaine, en conservant sty-101 : la boucle de résolution/correction exige la continuité normale du contexte fournisseur après revue. Aucun critère de résolution, nouvelle base ou attente n’est retiré ni déclaré prouvé.
   - Raison : [déclaré] Découpage complémentaire autorisé dans ftr-015. [observé] Le reviewer indépendant du ticket signale que le seul prérequis sty-101 permettait de planifier la continuation humaine sans sa continuité fournisseur. Correction du lien aval ; état ready conservé, sty-103 inchangée.
   - Décidé par : analyste
+- **d5** · 2026-11-03 · [déclaré] Le critère propre sty-102#c5 est ajouté : après le retrait d'un arrêt d'intégration (reçu integration aborted), un message est admis comme après le retrait d'un reçu resolution ou correction ; le CLI reste suspended et est repris par la reprise native de sty-107 au premier message, ou le message est refusé explicitement. Il livre la règle de ftr-015#d34 (writerAdmissible n'exclut plus le kind integration pour un reçu aborted). c1 à c4 ne changent pas.
+  - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03, exécutée sans humain dans la boucle : aucun rôle n'a participé à cette décision. [document] ftr-015#d34 ; agf-ticket autorise l'ajout d'un critère propre à une story qui n'est ni done ni dropped (sty-102 est in-progress, sty-101 et sty-107 ses prérequis). [hypothèse] sty-102 possède les reçus de continuation (ftr-015#d25) ; le constructeur peut tenir c5 dans une suite de son travail en cours, et le critère ne vaut pas livraison tant qu'une revue ne l'a pas vérifié.
+  - Décidé par : exécution headless

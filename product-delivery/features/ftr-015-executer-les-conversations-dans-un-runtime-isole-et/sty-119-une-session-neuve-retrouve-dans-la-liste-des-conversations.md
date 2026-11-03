@@ -34,9 +34,9 @@ Après un redémarrage du back end, une session neuve retrouve dans la liste les
    **Et** un droit sur l'espace retiré refuse la demande sans rendre de liste
 
 3. **Runtime tenu par une autre session** (`sty-119#c3`)
-   **Étant donné** une conversation de l'utilisateur dont le runtime est vivant sous une autre de ses sessions, une autre dont l'ouverture est encore en cours dans ce back end, et d'autres conversations de l'utilisateur
+   **Étant donné** une conversation de l'utilisateur dont le runtime est vivant sous une autre de ses sessions, une autre dont l'ouverture est encore en cours dans ce back end, une troisième dont la reprise est en cours sous une autre session, et d'autres conversations de l'utilisateur
    **Quand** une seconde session de l'utilisateur liste l'espace
-   **Alors** les deux premières sont omises de la page, sans la faire échouer
+   **Alors** ces trois conversations sont omises de la page, sans la faire échouer, la reprise en cours étant omise comme l'ouverture en cours
    **Et** les autres conversations de l'utilisateur y paraissent
 
 4. **Refus qui font échouer la page** (`sty-119#c4`)
@@ -71,3 +71,6 @@ Après un redémarrage du back end, une session neuve retrouve dans la liste les
 - **d3** · 2026-11-03 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d4** · 2026-11-03 · [déclaré] sty-119#c3 gagne un cas : une conversation de l'utilisateur dont la reprise est en cours sous une autre session est omise de la page, sans la faire échouer, de la même façon qu'une ouverture en cours. Le critère liste désormais trois conversations omises (runtime vivant sous une autre session, ouverture en cours, reprise en cours) et les autres conversations de l'utilisateur y paraissent toujours.
+  - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03, exécutée sans humain dans la boucle : aucun rôle n'a participé à cette décision. [document] ftr-015#d27 (une conversation n'a qu'une session liée, la reprise par une seconde session lui prend la liaison) et sty-119#c3. [hypothèse] Le critère étend celui qui a reçu un verdict bon (sty-119#d2) et un passage ready (sty-119#d3) : la story est in-progress, le ready ne se rejoue pas et le constructeur lit le cas ajouté.
+  - Décidé par : exécution headless
