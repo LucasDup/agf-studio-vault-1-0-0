@@ -41,6 +41,12 @@ Origine : architecture · replaced · 2026-11-01 · product owner d'agf-studio �
   - Décidé par : product owner d'agf-studio
   - Remplacée par : architecture#d89
 
+Origine : architecture · replaced · 2026-11-03 · exécution headless · r1
+- **d102** · 2026-11-03 · [déclaré] L'étape 5 de la fusion d'adr-024 se lit désormais : « annonce fusionnée, CLOSE des deux refs par l'auxiliaire, puis suppression du pod ». Le back end avance le clone de lecture de l'espace en avance rapide (adr-023), annonce fusionnee, puis l'auxiliaire du pod exécute CLOSE sur les deux refs agf-studio/conv-{id}-{slug} et agf-studio/wip/conv-{id} avec gardes SHA, et le pod de session n'est supprimé qu'ensuite ; le nettoyage n'est completed que quand l'absence des deux refs et de chaque reste du pod est prouvée (sty-104#d10). adr-024 est accepté et n'est pas édité : cette décision le complète sur ce seul point, et les stories qui citent son étape 5 (sty-104, sty-122) se lisent avec elle. Aucun nouvel adr n'est ouvert.
+  - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03, exécutée sans humain dans la boucle : l'architecte n'a pas décidé et aucun rôle n'a participé à cette décision. [document] Le pod de session tient seul le jeton d'écriture et exécute les opérations de l'auxiliaire (adr-024, adr-025) : supprimer le pod avant CLOSE, comme l'écrivait l'étape 5 (« supprime le pod de session et les branches »), ne laisserait personne pour supprimer les refs. La méthode ne modifie pas un adr accepté (agf-method/ adr « never edited once accepted ») et un nouvel adr n'est pas demandé : la décision d'architecture porte l'amendement. [hypothèse] L'ordre d'adr-024 « le pod, puis les branches » repris par sty-104#d7 est remplacé par cet ordre ; l'auxiliaire est encore joignable à l'étape de CLOSE parce que le pod est vivant.
+  - Décidé par : exécution headless
+  - Remplacée par : architecture#d103
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1

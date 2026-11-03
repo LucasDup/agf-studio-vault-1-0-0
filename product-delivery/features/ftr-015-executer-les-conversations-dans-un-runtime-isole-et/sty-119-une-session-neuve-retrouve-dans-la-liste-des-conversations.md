@@ -36,7 +36,7 @@ Après un redémarrage du back end, une session neuve retrouve dans la liste les
 3. **Runtime tenu par une autre session** (`sty-119#c3`)
    **Étant donné** une conversation de l'utilisateur dont le runtime est vivant sous une autre de ses sessions, une autre dont l'ouverture est encore en cours dans ce back end, une troisième dont la reprise est en cours sous une autre session, et d'autres conversations de l'utilisateur
    **Quand** une seconde session de l'utilisateur liste l'espace
-   **Alors** ces trois conversations sont omises de la page, sans la faire échouer, la reprise en cours étant omise comme l'ouverture en cours
+   **Alors** ces trois conversations sont omises de la page, sans la faire échouer, la reprise en cours étant omise comme l'ouverture en cours, sauf pour la session qui exécute elle-même cette reprise, qui voit toujours sa conversation comme elle voit sa propre ouverture
    **Et** les autres conversations de l'utilisateur y paraissent
 
 4. **Refus qui font échouer la page** (`sty-119#c4`)
@@ -77,3 +77,6 @@ Après un redémarrage du back end, une session neuve retrouve dans la liste les
 - **d5** · 2026-11-03 · Verdict global : bon — le cas ajouté à c3 (une reprise en cours sous une autre session est omise comme une ouverture en cours) est observable et cohérent avec ftr-015#d27.
   - Raison : Revue indépendante du critère amendé, rôle reviewer nommé par la requête, exécution headless ; je n'ai pas écrit cette story. Relu : sty-119 c3 et d4, ftr-015#d27 (une conversation n'a qu'une session liée, la reprise par une seconde session prend la liaison), recovery.authorization et agf-studio-back@77669c4 (RuntimeRecords.conversations, RuntimeConversations.resume). Ce qui tient : la liste de la session neuve montre toujours les autres conversations de l'utilisateur, et les trois cas omis se préparent avec des doubles ; la page ne doit pas échouer, ce qui se vérifie. Une session suffit : un filtre et ses tests. Constats faibles. (1) c3 ne dit pas le cas d'une reprise en cours sous la session qui liste elle-même ; la lecture naturelle (elle la voit, comme sa propre conversation) est à écrire en [hypothèse] par l'analyste. (2) « reprise en cours » se lit par une Operation kind=resume non réglée ; le critère pourrait le dire. Pas de statut changé : sty-119 reste in-progress, le ready ne se rejoue pas.
   - Décidé par : reviewer
+- **d6** · 2026-11-03 · [déclaré] sty-119#c3 précise que la session qui exécute elle-même une reprise voit toujours la conversation concernée dans sa liste, comme elle voit sa propre ouverture en cours ; seules les autres sessions l'omettent.
+  - Raison : [déclaré] Instruction de l'orchestrateur, sur la délégation du product owner du 2026-11-03, après la revue indépendante de sty-119 ; aucun rôle n'a participé. [document] sty-119#c3 et sty-119#d4.
+  - Décidé par : exécution headless

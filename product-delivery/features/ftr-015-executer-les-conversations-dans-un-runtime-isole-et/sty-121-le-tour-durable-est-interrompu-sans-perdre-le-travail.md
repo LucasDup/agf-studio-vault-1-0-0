@@ -70,8 +70,8 @@ L'utilisateur interrompt le tour en cours d'une conversation durable : le back e
 8. **Une seconde approbation d'une revue déjà approuvée est refusée** (`sty-121#c8`)
    **Étant donné** une revue qui porte déjà une approbation, dans n'importe quel état, y compris LOST
    **Quand** une seconde approbation de cette revue est demandée
-   **Alors** la route répond 409 review-outdated
-   **Et** aucune Operation, aucun commit ni aucun push n'est créé, et l'approbation existante, la revue et la conversation sont inchangées
+   **Alors** la route admet la demande avec 202 et une Operation, qui devient blocked de cause review-outdated
+   **Et** aucun commit ni aucun push n'est créé, et l'approbation existante, la revue et la conversation sont inchangées
 
 ## Limites
 
@@ -84,7 +84,7 @@ L'utilisateur interrompt le tour en cours d'une conversation durable : le back e
 
 - interface conversations (`conversations-v2.json`) — `conversations-v2#interruptDurableTurn`, route sans handler dans le back end
 - interface conversations (`conversations-v2-resolution-v1.json`) — règles `x-contract-rules.interruption` : refus, idempotence, issues et garanties
-- ftr-015#d33 — la garde de la seconde approbation (c8)
+- ftr-015#d37 — la garde de la seconde approbation (c8)
 - ftr-015#d30 — l'erratum de l'interruption, avec ses hypothèses
 - adr-024 — fin de tour, verrou de conversation, une interruption conserve messages partiels et fichiers
 - adr-027 — arrêt des écrivains avec preuve
@@ -111,3 +111,7 @@ L'utilisateur interrompt le tour en cours d'une conversation durable : le back e
   - Remplace : sty-121#d4
   - Décidé par : reviewer
 _1 décision remplacée, voir l'historique._
+
+- **d6** · 2026-11-03 · [déclaré] Corrections après la revue sty-121#d5 : c8 est réécrit sur un seul observable, celui de la route existante et sans changement de contrat : la route approvals admet la demande (202) et une seconde approbation d'une revue déjà approuvée, dans n'importe quel état y compris LOST, finit en Operation blocked de cause review-outdated, sans effet ni commit (ftr-015#d37). Le cas (c) de writerAdmission que c2 suppose est écrit au contrat par l'erratum ftr-015#d36. La taille est laissée telle quelle : c8, la part la plus facile à détacher, sort de la story dans une story propre si le constructeur ne peut pas finir c1 à c8 en une session. La story reste draft.
+  - Raison : [déclaré] Instruction de l'orchestrateur, sur la délégation du product owner du 2026-11-03, après sty-121#d5 (constats 1 à 3) ; aucun rôle n'a participé. [document] sty-121#d5 ; ftr-015#d36, d37 ; conversations-v2-resolution-v1.json, revisionComparison.
+  - Décidé par : exécution headless
