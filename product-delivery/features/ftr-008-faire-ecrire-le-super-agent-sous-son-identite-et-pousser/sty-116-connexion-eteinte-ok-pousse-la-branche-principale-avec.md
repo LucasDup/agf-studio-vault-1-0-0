@@ -59,8 +59,3 @@ Un utilisateur du poste, connexion éteinte et jeton du vault configuré, voit �
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/LaunchController.java` — le lancement du profil local connexion éteinte
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-03 · open · Comment le nom et l'adresse de la configuration git du poste atteignent-ils le back end connexion éteinte ? adr-025 dit « lus par la commande de démarrage et passés au back end par son environnement » sans fixer les noms des variables (la commande de démarrage est une hypothèse), et connexion éteinte aucun adaptateur de RuntimeAccess n'existe hors des doubles de test : qui fournit le principal fixe de l'espace du poste, cette story ou l'activation de sty-106 ? La story le fait, avec des variables d'environnement à nommer par l'Architect [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : oui

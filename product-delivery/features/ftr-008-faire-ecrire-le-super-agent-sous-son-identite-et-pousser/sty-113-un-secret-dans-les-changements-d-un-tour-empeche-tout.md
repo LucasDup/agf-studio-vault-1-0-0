@@ -60,8 +60,3 @@ Un membre dont le super agent a écrit un secret dans les changements d'un tour 
 - `agf-studio-front:src/app/runtime/runtime-tracer.store.ts` — un refus `secret-detected` invalide la relecture avec un message générique
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-03 · open · Cette story attend la réponse de ftr-008#q3 : quel code ou quel champ du contrat conversations-v2 et du flux d'événements porte ce qu'elle doit dire à l'utilisateur ? Tant que l'Architect ne l'a pas écrit, la story ne peut pas démarrer, et l'acceptation de la feature ne doit pas la passer ready.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : oui

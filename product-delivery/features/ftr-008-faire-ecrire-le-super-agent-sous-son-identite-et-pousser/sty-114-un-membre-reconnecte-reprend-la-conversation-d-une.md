@@ -66,8 +66,3 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeV2Controller.java` — aucune route de reprise n'y est écrite
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-03 · open · La route de reprise du contrat v2 (POST /api/v2/conversations/{id}/resumptions, « obtenir identité/jetons actuels, fence et reprise selon ADR025 ») n'est pas écrite dans le back end, et une conversation est liée au hachage de la session qui l'a ouverte (RuntimeRecords.requireSession) : une session révoquée ne la lit plus et une autre ne la retrouve pas. Qui rattache la conversation à la nouvelle session du même pseudonyme et remet son jeton au CLI relancé : sty-104 (reprise), sty-105 (client) ou cette story ? La story s'appuie sur la route de sty-104 et ne l'écrit pas [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : oui

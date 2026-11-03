@@ -60,8 +60,3 @@ Un membre connecté qui clique sur « OK » voit sa conversation fusionnée et l
 - `agf-studio-back:docs/runtime-completion.md` — les preuves existantes de sty-101 utilisent des remotes bare locaux, sans authentification par jeton
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-03 · open · Le critère sty-111#c1 exige un remote du vault qui vérifie le jeton du vault, et ci/runtime-completion du back end ne fournit que des remotes bare locaux sans authentification, avec MongoDB et le moteur Docker. Quel service de test fournit ce remote authentifié (serveur git en HTTP avec jeton, ou double de GitLab de l'acceptation) pour que la vérification puisse tourner où la story la déclare ?
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non

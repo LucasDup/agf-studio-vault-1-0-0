@@ -60,8 +60,3 @@ Un membre connecté à l'espace démo ouvre une conversation durable, grâce au 
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/DockerConversationPods.java` — remise des secrets à l'entrée standard au lancement des deux conteneurs
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-03 · open · Qui écrit le chemin d'un artefact à la tête exacte d'une conversation (artifactPath du port Vaults) ? Le contrat décrit la lecture d'un artefact d'une conversation, avec un chemin résolu par la méthode et jamais par le client, mais aucune unité du back end ne le résout aujourd'hui pour l'accès connecté. Le fournisseur de production le fait-il par agf-method sur le clone de la conversation, ou une autre unité le porte-t-elle ? La story l'écrit dans le fournisseur [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : oui
