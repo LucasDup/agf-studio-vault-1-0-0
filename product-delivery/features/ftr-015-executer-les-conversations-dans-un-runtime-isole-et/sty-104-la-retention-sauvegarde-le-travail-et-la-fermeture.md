@@ -58,6 +58,8 @@ Le runtime suspend puis reprend le travail conservé et clôt explicitement la c
 - adr-024, adr-025
 - req-053#d3
 - sc-010, sc-016
+- agf-studio-back:docs/runtime-lifecycle.md — implémentation, commandes de validation, preuves et limites du cycle de vie
+- agf-studio-front:docs/runtime-lifecycle.md — parcours de fermeture et reprise, validations clientes et limites d’acceptation
 
 ## Décisions
 
@@ -67,3 +69,6 @@ Le runtime suspend puis reprend le travail conservé et clôt explicitement la c
 - **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-11-03 · [observé] Une première implémentation de sty-104 est intégrée localement : backend 163eadb, application revue à a757eb0 ; frontend 87dc79b, application testée à 3c53e06. Elle couvre la rétention configurable, la rotation par empreinte, la fermeture explicite et le suivi du nettoyage. Le consentement reste lié à sa révision avant la première intention CLOSE ; les gardes et preuves par ref sont conservées aux reprises, sans retirer une publication prouvée. Le statut reste in-progress ; aucune acceptation globale ni activation du profil complet n’en découle.
+  - Raison : [mesure] Revue indépendante finale du backend : 27 tests réussis, sans échec, erreur ni test ignoré. Validation cliente combinée : 114 tests réussis. Neuf scénarios navigateur et aucun constat axe. Les anomalies de fermeture après rétention et de libération du verrou d’espace après fusion ont été corrigées puis revérifiées. Les commandes et preuves détaillées figurent dans les références techniques. [document] Restent à accepter : le nettoyage terminal après un nouveau login, les sessions étant en mémoire du processus ; le parcours complet avec de vrais pods Docker et le fournisseur ; la provenance des décisions 1.2.0, non retrouvée ou incohérente entre le vault et le dépôt. La reconstruction du seul service avec sa session encore valide ne prouve pas la reprise après redémarrage complet du backend.
+  - Décidé par : analyst
