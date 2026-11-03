@@ -2,7 +2,7 @@
 id: adr-028
 type: adr
 title: "Une conversation fusionnée supprime ses deux refs par l'auxiliaire du pod avant le pod, et le reste d'adr-024 est inchangé"
-status: accepted
+status: proposed
 template_version: 1
 kind: decision
 supersedes: adr-024

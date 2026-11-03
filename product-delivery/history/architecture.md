@@ -47,6 +47,12 @@ Origine : architecture · replaced · 2026-11-03 · exécution headless · r1
   - Décidé par : exécution headless
   - Remplacée par : architecture#d103
 
+Origine : architecture · replaced · 2026-11-03 · reviewer · r1
+- **d104** · 2026-11-03 · adr-028 : accepté — revue indépendante de l'adr, rôle reviewer, exécution headless. Verdict global : bon. Lentille de vérification : l'adr nomme aucune technologie ni version ; la seule règle nouvelle (CLOSE des deux refs par l'auxiliaire du pod, puis suppression du pod, nettoyage completed seulement après l'absence prouvée des deux refs puis des restes du pod) est celle que le code de la branche sty-104-back tient (RuntimeClosure.close : pod.cleanup après CLOSE completed, cleanup unknown sinon) et que sty-104#c7 vérifie par un autre que le constructeur. Lentille adverse : deux unités qui suivent adr-028 à la lettre ne se contredisent pas sur l'ordre ; le trou qui reste (le back end meurt avant CLOSE, pod supprimé au démarrage, refs conservées, nettoyage unknown) est dit par l'adr, tenu par la ligne d'Écarts et porté par sty-122 (brouillon, question q1 à l'architecte) ; l'abandon n'est pas touché (pod conservé, sty-104#d10 b). Fidélité : adr-028 reprend adr-024 mot pour mot (diff relu), hors le titre, supersedes, l'étape 5, un paragraphe de justification, la date et le crédit.
+  - Raison : Revue indépendante de l'adr-028 seul, avec ARCHITECTURE.md et les adr accepted en contexte. Le diff avec adr-024 ne montre que le titre, le statut, supersedes, l'étape 5, un paragraphe ajouté, la date et la ligne de crédit. Tickets signalés par transition set adr-028 accepted --check-only : sty-028, 102, 104, 106, 107, 109, 111, 112, 117, 118, 119, 121 et 122. Je n'ai relevé aucun critère de sty-028, 102, 106, 107, 109, 111, 112, 117, 118, 119 ni 121 qui parle de la suppression du pod, de l'ordre des refs ou de l'étape 5 (recherche dans leur texte) : un changement limité à l'ordre de l'étape 5 ne les touche pas, ils ne citent adr-024 que pour d'autres règles. Dépendent de l'ancien ordre : sty-104 (c7 et d10, déjà écrits dans le nouvel ordre ; leurs références devraient citer adr-028) et sty-122 (limite de l'ordre). sty-101 (done, fusion) n'est pas signalé et ne porte aucun critère sur ce point. Reste un effet de bord, non bloquant : les tickets et adr qui citent adr-024 le liront superseded, sans que leur sens change.
+  - Décidé par : reviewer
+  - Remplacée par : architecture#d106
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
