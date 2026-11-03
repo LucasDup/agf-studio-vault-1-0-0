@@ -1,0 +1,94 @@
+---
+id: sty-121
+type: story
+title: "Le tour durable est interrompu sans perdre le travail écrit"
+status: draft
+template_version: 4
+requirements: [req-051, req-089]
+depends_on: [sty-099, sty-100, sty-101, sty-107]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-121 · Le tour durable est interrompu sans perdre le travail écrit
+
+## Description
+
+L'utilisateur interrompt le tour en cours d'une conversation durable : le back end arrête les écritures du tour, garde ses messages partiels et ses fichiers, laisse la conversation ouverte et inscriptible, et rend l'issue explicite par une Operation.
+
+## Critères d'acceptation
+
+- `req-051#ac3` « Interrompre arrête l'agent sans fusion » — la part du back end : l'agent s'arrête, le journal le dit et rien n'est fusionné ni publié ; le bouton et le texte de la conversation sont ceux du client (sty-105#c1).
+- `req-089#ac3` « Une ancienne session ne reprend pas les écritures » — la part d'une interruption demandée avant une reprise : elle ne touche pas le CLI de la génération courante (sty-121#c3).
+
+1. **Les écritures s'arrêtent avant le terminal et le verrou** (`sty-121#c1`)
+   **Étant donné** un tour en cours dont le CLI écrit des fichiers dans la copie de travail de la conversation
+   **Quand** l'utilisateur interrompt ce tour avec la révision qu'il vient de lire
+   **Alors** la route répond 202 en moins d'une seconde avec une Operation de kind interrupt
+   **Et** le CLI et ses processus descendants sont prouvés arrêtés avant que le terminal interrupted soit écrit, et plus aucun fichier ne change ensuite
+   **Et** le terminal interrupted est écrit dans le journal avec la libération du verrou de la conversation, jamais après
+   **Et** l'Operation n'est completed qu'une fois le terminal durable, le verrou libéré et l'Operation du tour réglée
+
+2. **Le travail écrit est conservé et la conversation reste inscriptible** (`sty-121#c2`)
+   **Étant donné** un tour interrompu après un texte partiel de l'agent et des fichiers modifiés non approuvés
+   **Quand** l'Operation d'interruption est completed
+   **Alors** le texte partiel, masqué comme tout message, est dans le journal avec le terminal interrupted, et les fichiers modifiés sont intacts dans la copie de travail
+   **Et** aucun commit, push ni fusion n'a lieu, et la tête, la branche et les approbations sont inchangées
+   **Et** la conversation n'est ni fermée ni nettoyée, et un nouveau message est admis sans revue, sans approbation ni reprise
+   **Et** ce message poursuit le contexte du fournisseur par la reprise native de sty-107, ou est refusé explicitement, jamais servi avec un contexte vide
+
+3. **Chaque refus est sans effet** (`sty-121#c3`)
+   **Étant donné** une conversation sans tour en cours, une conversation fusionnée, abandonnée ou perdue, un tour en cours dont la révision a changé depuis la lecture du client (y compris par une reprise après panne), et un requestId déjà utilisé avec une autre révision
+   **Quand** l'utilisateur demande l'interruption dans chacune de ces situations
+   **Alors** les réponses sont 409 turn-not-active, 409 conversation-closed, 409 revision-outdated et 409 request-conflict
+   **Et** aucune Operation n'est créée, aucun signal n'atteint le CLI, et le tour en cours, le journal, les revues, les approbations et les reçus sont inchangés
+
+4. **Une réponse perdue se résout par le même requestId** (`sty-121#c4`)
+   **Étant donné** une interruption admise dont la réponse 202 est perdue
+   **Quand** le client renvoie le même corps, avant puis après la fin de l'interruption
+   **Alors** il retrouve chaque fois la même Operation, dans son état courant, sans second arrêt ni second terminal
+   **Et** une demande sous un autre requestId, faite avant que la première soit réglée, est refusée 409 turn-not-active sans effet
+
+5. **Une approbation ou une fin en cours ne sont pas annulées** (`sty-121#c5`)
+   **Étant donné** une approbation en pending-push, puis une fin de conversation en cours, sans tour actif dans les deux cas
+   **Quand** l'utilisateur demande l'interruption
+   **Alors** la route répond 409 turn-not-active
+   **Et** l'approbation, son push, la fin et ses contrôles continuent sans être annulés, retardés ni modifiés
+
+6. **Un arrêt non prouvé n'est jamais présenté comme réussi** (`sty-121#c6`)
+   **Étant donné** un tour en cours dont l'arrêt des écritures ne peut pas être prouvé, ou dont le terminal ne peut pas être écrit
+   **Quand** l'utilisateur l'interrompt
+   **Alors** l'Operation devient unknown, de cause runtime-unavailable ou store-unavailable, et le verrou de la conversation est conservé
+   **Et** aucun terminal interrupted n'est annoncé et aucune autre mutation n'est admise tant que l'Operation est unknown
+
+7. **Un tour déjà terminé n'est pas interrompu a posteriori** (`sty-121#c7`)
+   **Étant donné** une interruption admise pendant que le tour se termine de lui-même
+   **Quand** le tour écrit son propre terminal avant que l'arrêt soit appliqué
+   **Alors** ce terminal reste le seul du tour et l'Operation d'interruption est completed
+   **Et** le dernier message du tour ne porte pas interrupted
+
+## Limites
+
+- À ne pas modifier : l'interruption éphémère de la famille v1 et ses consommateurs.
+- À ne pas modifier : l'état, la revue et les preuves d'un reçu ouvert dont l'agent a un tour interrompu ; une interruption n'annule jamais une approbation, une publication ni une fin de conversation.
+- Cette story ne livre ni le bouton, ni le suivi de l'Operation, ni le texte affiché : ils sont ceux de sty-105.
+
+## Références
+
+- interface conversations (`conversations-v2.json`) — `conversations-v2#interruptDurableTurn`, route sans handler dans le back end
+- interface conversations (`conversations-v2-resolution-v1.json`) — règles `x-contract-rules.interruption` : refus, idempotence, issues et garanties
+- ftr-015#d30 — l'erratum de l'interruption, avec ses hypothèses
+- adr-024 — fin de tour, verrou de conversation, une interruption conserve messages partiels et fichiers
+- adr-027 — arrêt des écrivains avec preuve
+- sc-010#st1, sc-010#st3 — le bouton « Interrompre » et le tour interrompu par la fermeture de la session
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeV2Controller.java — routes v2, aucune route d'interruption
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java — envoi, tour, arrêt du CLI d'une revue, reprise et ses refus
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/runtime/journal/RuntimeJournalService.java — le terminal d'un tour et la libération du verrou dans la même écriture
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/DockerConversationPods.java — arrêt des écrivains du pod
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeAgentFactory.java — la session du harnais n'a pas d'arrêt de tour
+
+## Décisions
+
+- **d1** · 2026-11-03 · [déclaré] sty-121 est la story du back end de l'interruption d'un tour durable (interruptDurableTurn), dans le repository agf-studio-back seul, et elle reste draft jusqu'à une revue indépendante. Titre : le tour durable est interrompu sans perdre le travail écrit. Elle cite req-051#ac3 et req-089#ac3 et porte sept vérifications propres, c1 à c7, qui reprennent les refus, l'idempotence, les issues et les garanties de l'erratum ftr-015#d30. Prérequis : sty-099, sty-100, sty-101 et sty-107. Vérification demandée de sty-100 [observé] : sty-100 n'est pas la story du tour durable, elle ajoute la revue et l'approbation d'un commit exact au-dessus d'un tour terminé (sty-100#c1 à c4) et dépend elle-même de sty-099 ; le tour durable (POST messages, tour du harnais dans le pod, événements et terminal durable) vient de sty-099#c1, et sa persistance du terminal avant la libération du verrou de sty-098#c4. Les quatre prérequis sont réels : sty-099 pour le tour, sty-100 pour l'approbation en pending-push de c5, sty-101 pour la fin de conversation de c5 (sty-101 dépend de sty-100), sty-107 pour la reprise native du contexte du fournisseur de c2. sty-098 est réglée par sty-099 et n'est pas répétée. sty-103 n'est pas un prérequis : c1 à c7 ne demandent aucune reprise après panne, et la seule mention d'une panne (c3, révision changée par une reprise) se prouve avec un double. sty-099, sty-100 et sty-101 sont done, sty-107 est in-progress. Le prérequis sty-121 de sty-105 est enregistré en sty-105#d7 ; sty-106 n'est pas modifiée, car elle dépend de sty-105 et atteint sty-121 par elle, ce qui suffit au sens de la règle des prérequis (seuls les prérequis réels, déjà ordonnés par sty-105). [hypothèse] Deux lectures de l'erratum sont reprises dans les critères et restent à confirmer par le reviewer : perdue répond 409 conversation-closed faute de 410 sur la route (c3), et la conservation du message partiel demande un changement de l'interface Session du harnais, qui n'a ni arrêt de tour ni texte partiel (ftr-015#d30, knownLimits) ; c2 le prouve avec le harnais réel ou un double qui restitue le texte reçu. [hypothèse] Aucune exigence ne dit que les messages partiels et les fichiers sont conservés : req-051#ac3 dit seulement que l'agent s'arrête sans rien fusionner, et la conservation vient d'adr-024 et du contrat gelé ; c2 en est la vérification propre à la story.
+  - Raison : [déclaré] Instruction explicite de l'orchestrateur, sur la délégation du product owner du 2026-11-02 : créer cette story dans ftr-015 après l'erratum ftr-015#d30, parce qu'aucune story de ftr-015 ne porte le handler de la route et que sty-105 (client, in-progress, critère c1 « interrompt ») en a besoin ; cette décision est prise par l'exécution autonome, aucun humain ni rôle n'y a participé. [observé] agf-studio-back@77669c4 : aucun handler de POST interruptions dans RuntimeV2Controller ni RuntimeConversations. [document] sty-099#c1, sty-098#c4, sty-100#c1 à c4, sty-107#c1 à c4 et ftr-015#d30. Aucune preuve d'implémentation, aucun statut ni verdict de revue.
+  - Décidé par : exécution headless
