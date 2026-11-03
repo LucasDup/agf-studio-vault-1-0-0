@@ -2,7 +2,7 @@
 id: sty-105
 type: story
 title: "Le client parcourt toute la conversation durable sans utiliser les actions éphémères"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-089]
 depends_on: [sty-099, sty-100, sty-101, sty-102, sty-103, sty-104]

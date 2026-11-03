@@ -2,7 +2,7 @@
 id: sty-119
 type: story
 title: "Une session neuve retrouve dans la liste des conversations durables celles de son utilisateur"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-053]
 depends_on: [sty-103]
