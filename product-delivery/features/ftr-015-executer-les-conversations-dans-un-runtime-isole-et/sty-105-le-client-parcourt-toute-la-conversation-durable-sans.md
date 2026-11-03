@@ -69,4 +69,8 @@ Le navigateur choisit explicitement la famille durable et conserve tous ses parc
   - Décidé par : exécution headless
 _1 décision remplacée, voir l'historique._
 
+- **d6** · 2026-11-03 · Verdict global : bon — seconde revue indépendante après la coupe : sty-105 redevient la story cliente c1 à c4 relue par d1 et confirmée par d2, sans changement de critère.
+  - Raison : Revue indépendante, rôle reviewer nommé par la requête, exécution headless. Relu : sty-105 en entier, d5 (qui remplace d3), l'historique, sty-106 d3, sty-119 et sty-120, et le diff 010c0b7..HEAD. Les constats de sty-105#d4 sont levés : (1) la tranche est coupée en sty-119 (back end), sty-120 (client de la reprise) et sty-105 (c1 à c4) ; (2) la fermeture de la liste est reprise par sty-119 c3 et c4 ; (3) à (5) c7, c5 et la traçabilité sont repris par sty-120 et sty-119 ; (6) d3 est remplacée par d5, dont le contenu coupé est conforme à ma proposition. Le champ repositories est revenu à [agf-studio-front], identique à la version relue en d1 et confirmée en d2 : modification à la main d'un champ que ni transition ni entries n'écrivent, non interdite par la méthode ; le statut ready n'est pas touché et se justifie, les critères n'ayant pas changé. Remarques faibles. (a) c1 cite encore « reprend » alors que le détail de la reprise passe dans sty-120 : à lire comme l'appel v2 de la reprise, sans l'attente ni les pertes. (b) sty-105 ne dépend ni de sty-119 ni de sty-120, ce qui est cohérent, mais une liste utile après redémarrage n'existe qu'avec sty-119 ; sty-106 les attend tous. Aucune preuve d'implémentation lue.
+  - Décidé par : reviewer
+
 ## Questions ouvertes
