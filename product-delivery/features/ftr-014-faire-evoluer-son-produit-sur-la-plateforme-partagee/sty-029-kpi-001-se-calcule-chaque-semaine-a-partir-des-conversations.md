@@ -2,7 +2,7 @@
 id: sty-029
 type: story
 title: "kpi-001 se calcule chaque semaine à partir des conversations, avec un pseudonyme stable"
-status: ready
+status: in-progress
 template_version: 3
 requirements: [req-054]
 depends_on: [sty-020]
