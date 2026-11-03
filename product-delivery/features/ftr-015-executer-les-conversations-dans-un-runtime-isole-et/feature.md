@@ -174,3 +174,7 @@ _1 décision remplacée, voir l'historique._
   - Posée par : exécution headless
   - Responsable : analyst
   - Bloquante : non
+- **q5** · 2026-11-03 · open · L'avis de contexte du fournisseur perdu (ftr-015#d28, sty-105#c7) doit-il survivre à un autre navigateur ou appareil, ce qui demande un fait durable côté back end ? Aucun champ de l'API ne porte aujourd'hui qu'une reprise a relancé un CLI neuf : l'Operation de reprise terminée n'est rendue que par son identifiant à qui l'a demandée, GET conversation ne rend que activeOperation et le flux d'événements ne rend pas les Operations. sty-105#c7 se limite donc au rechargement dans le même navigateur, où le client garde le fait de la reprise jusqu'au premier message envoyé [hypothèse]. Une lecture durable demanderait un changement du contrat gelé, par un champ de Conversation ou par une lecture des Operations d'une conversation, et une story du back end pour le livrer.
+  - Posée par : exécution headless
+  - Responsable : architect
+  - Bloquante : non
