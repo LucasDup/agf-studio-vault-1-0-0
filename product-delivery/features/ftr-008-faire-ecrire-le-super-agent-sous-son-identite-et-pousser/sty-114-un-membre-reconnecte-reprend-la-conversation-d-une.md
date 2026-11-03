@@ -37,6 +37,16 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
    **Alors** la conversation répond à la nouvelle session et plus à l'ancienne
    **Et** son travail approuvé et la branche de la conversation sont ceux d'avant la fermeture
 
+4. **Le CLI relancé reçoit le jeton de la nouvelle session** (`sty-114#c4`)
+   **Étant donné** « dev-a » reconnecté qui reprend la conversation
+   **Quand** le conteneur du CLI est relancé
+   **Alors** il reçoit le jeton de la nouvelle session par l'entrée standard, sans le porter dans sa configuration
+
+5. **L'ancien jeton n'est plus dans aucun conteneur** (`sty-114#c5`)
+   **Étant donné** la conversation reprise
+   **Quand** les conteneurs de la conversation sont inspectés
+   **Alors** aucun ne porte le jeton de la session fermée, ni dans son environnement ni dans sa configuration
+
 ## Limites
 
 - À ne pas modifier : la fermeture d'une session par déconnexion, expiration ou nouvelle connexion, livrée par `ftr-007` (sty-053).

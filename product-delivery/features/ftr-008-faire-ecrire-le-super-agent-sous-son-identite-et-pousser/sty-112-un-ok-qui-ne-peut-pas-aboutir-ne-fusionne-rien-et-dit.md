@@ -5,7 +5,7 @@ title: "Un « OK » qui ne peut pas aboutir ne fusionne rien et dit pourquoi, ju
 status: draft
 template_version: 4
 requirements: [req-059]
-depends_on: [sty-111, sty-108, sty-103]
+depends_on: [sty-111, sty-108, sty-103, sty-104]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -34,11 +34,11 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
    **Alors** l'état courant du jeton est contrôlé avant tout rebase
    **Et** un jeton inutilisable refuse « OK » sans toucher à la branche distante
 
-3. **Après la saisie d'un nouveau jeton du vault, « OK » repart avec lui** (`sty-112#c3`)
-   **Étant donné** un « OK » refusé pour un jeton du vault expiré, puis ce jeton remplacé par la saisie de l'espace
-   **Quand** l'utilisateur clique de nouveau sur « OK »
-   **Alors** l'auxiliaire de la conversation pousse avec le jeton remplacé, jamais avec l'ancien
-   **Et** les changements relus avant le refus sont encore là
+3. **Un jeton remplacé après l'ouverture est détecté à l'entrée de « OK »** (`sty-112#c3`)
+   **Étant donné** un jeton du vault remplacé par la saisie de l'espace après l'ouverture de la conversation
+   **Quand** l'utilisateur clique sur « OK »
+   **Alors** l'écart entre le jeton remis à l'auxiliaire et le jeton courant est détecté avant tout rebase
+   **Et** « OK » est refusé sans toucher à la branche distante, les changements relus restant à relire ; la rotation sûre de l'auxiliaire est celle de sty-104
 
 ## Limites
 
@@ -53,6 +53,7 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - adr-025 — un jeton du vault inutilisable (expiré, révoqué, refusé au push) refuse « OK » ; un pod dont un jeton GitLab a changé suit la séquence de reprise de l'auxiliaire
 - adr-024 — « OK » : un échec laisse les changements à relire, jamais une fusion annoncée
 - sty-103 — reprise de l'auxiliaire en mode reprise avec les jetons courants
+- sty-104 — rotation sûre d'un jeton GitLab changé, détecté par son empreinte (`sty-104#c2`)
 - ftr-008#q3 — contrat des raisons
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `failed` réduit chaque échec à cinq causes sans raison ; `secret-unavailable` et `push-rejected` ne disent pas lequel des jetons ni la réponse de GitLab
 - `agf-studio-front:src/app/runtime/runtime-tracer.component.ts` — `completionCause` écrit « La publication a été refusée. » et « Un accès nécessaire est indisponible. », sans raison ni lien vers la saisie du jeton
@@ -61,11 +62,15 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 
 ## Questions ouvertes
 
-- **q1** · 2026-11-03 · open · Un jeton du vault remplacé ou expiré après l'ouverture de la conversation : l'auxiliaire du pod garde le jeton remis à l'ouverture, et adr-025 prévoit de le relancer en mode reprise avec les jetons courants, après une empreinte HMAC de chaque jeton remis qu'aucune story livrée ne tient (le code ne garde aucune empreinte). Cette relance, nécessaire au critère sty-112#c3, relève-t-elle de sty-103, de cette story, ou d'une autre ? sty-112 dépend de sty-103 pour la reprise de l'auxiliaire [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
 - **q2** · 2026-11-03 · open · Le plafond de huit stories de comportement est atteint (sty-109 à sty-116, hors sty-108). Cette story réunit quatre refus de « OK » (ac4, ac5, ac8, ac10) et touche le back end et le front : faut-il la scinder en deux si une session ne la finit pas, et alors scinder aussi la feature, puisqu'elle compterait neuf stories de comportement ?
   - Posée par : exécution headless
   - Responsable : product owner
   - Bloquante : non
+- **q3** · 2026-11-03 · open · Cette story attend la réponse de ftr-008#q3 : quel code ou quel champ du contrat conversations-v2 et du flux d'événements porte ce qu'elle doit dire à l'utilisateur ? Tant que l'Architect ne l'a pas écrit, la story ne peut pas démarrer, et l'acceptation de la feature ne doit pas la passer ready.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : oui
+- **q4** · 2026-11-03 · open · La détection d'un jeton du vault remplacé après l'ouverture se fait-elle par l'empreinte HMAC de sty-104#c2 (aucune empreinte n'est gardée dans le code livré), et sty-104 expose-t-elle cet écart à l'entrée de « OK » ? sty-112#c3 s'arrête à la détection et au refus ; la rotation et la relance de l'auxiliaire sont celles de sty-104 [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : oui

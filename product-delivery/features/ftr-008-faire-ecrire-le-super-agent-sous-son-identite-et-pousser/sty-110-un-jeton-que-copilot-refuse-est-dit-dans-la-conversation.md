@@ -48,3 +48,10 @@ Un membre dont le jeton est refusé par Copilot voit la conversation dire que Co
 - ftr-008#q3 — contrat du refus
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/OpenFailureCause.java` — classe un échec d'ouverture d'après le message du SDK ; aucun motif ne reconnaît un jeton refusé
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/model/ConversationEvent.java` — l'énumération des causes d'erreur n'a pas de cause « jeton refusé »
+
+## Questions ouvertes
+
+- **q1** · 2026-11-03 · open · Cette story attend la réponse de ftr-008#q3 : quel code ou quel champ du contrat conversations-v2 et du flux d'événements porte ce qu'elle doit dire à l'utilisateur ? Tant que l'Architect ne l'a pas écrit, la story ne peut pas démarrer, et l'acceptation de la feature ne doit pas la passer ready.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : oui

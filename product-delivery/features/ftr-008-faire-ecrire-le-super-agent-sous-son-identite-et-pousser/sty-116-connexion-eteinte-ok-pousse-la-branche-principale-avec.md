@@ -21,7 +21,7 @@ Un utilisateur du poste, connexion éteinte et jeton du vault configuré, voit �
 - `req-059#ac12` « Connexion éteinte avec un jeton du vault configuré »
   Cette tranche livre la conversation et le « OK » qui poussent ; le contrôle des jetons au démarrage est sty-115.
 
-1. **Sans identité git sur le poste, aucune conversation qui écrit** (`sty-116#c1`)
+1. **Sans identité git sur le poste, aucune conversation qui écrit** `[hypothèse]` (`sty-116#c1`)
    **Étant donné** un poste connexion éteinte dont la configuration git n'a ni nom ni adresse
    **Quand** l'utilisateur ouvre une conversation qui écrit
    **Alors** l'ouverture est refusée en disant que l'identité git du poste manque
@@ -43,6 +43,8 @@ Un utilisateur du poste, connexion éteinte et jeton du vault configuré, voit �
 
 - À ne pas modifier : la conversation connexion éteinte sans jeton du vault, qui fusionne sans push (`ftr-002`).
 - À ne pas modifier : les credentials git du poste, clé SSH et credential helper, qui ne servent jamais.
+- Cette tranche s'exécute dans l'intégration explicite du runtime (`agf-studio.runtime-slice.enabled`), comme sty-115 ; l'activation du profil complet reste celle de sty-106 `[hypothèse]`.
+- `COPILOT_GITHUB_TOKEN` est lue par l'accès connexion éteinte que cette tranche écrit, non par le port des jetons GitLab.
 - L'identité git du poste est lue par la commande de démarrage et passée au back end ; la façon dont elle l'est dépend de la réponse à la question ci-dessous.
 
 ## Références
@@ -50,7 +52,7 @@ Un utilisateur du poste, connexion éteinte et jeton du vault configuré, voit �
 - sc-014#st5 — aucun jeton du vault utilisable
 - adr-025 — jetons et identité connexion éteinte ; « OK » exécuté avec le jeton du vault
 - adr-005 — canal de l'entrée standard vers le conteneur du CLI
-- sty-115 — lecture et contrôle des trois variables
+- sty-115 — lecture et contrôle des jetons GitLab du poste
 - sty-111 — « OK » qui pousse
 - sty-112 — « OK » refusé avec sa raison
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeAccess.java` — l'accès attendu par le runtime ; connexion éteinte, aucun adaptateur ne le fournit hors des doubles de test

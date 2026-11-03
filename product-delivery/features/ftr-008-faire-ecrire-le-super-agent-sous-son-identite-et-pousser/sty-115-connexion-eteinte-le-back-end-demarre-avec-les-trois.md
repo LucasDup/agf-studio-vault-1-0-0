@@ -1,7 +1,7 @@
 ---
 id: sty-115
 type: story
-title: "Connexion éteinte, le back end démarre avec les trois jetons contrôlés par GitLab ou refuse en nommant la variable refusée"
+title: "Connexion éteinte, le back end lit les jetons GitLab du poste, les fait contrôler au démarrage ou refuse en nommant la variable refusée"
 status: draft
 template_version: 4
 requirements: [req-059]
@@ -10,21 +10,21 @@ role: builder
 repositories: [agf-studio-back]
 ---
 
-# sty-115 · Connexion éteinte, le back end démarre avec les trois jetons contrôlés par GitLab ou refuse en nommant la variable refusée
+# sty-115 · Connexion éteinte, le back end lit les jetons GitLab du poste, les fait contrôler au démarrage ou refuse en nommant la variable refusée
 
 ## Description
 
-Sur un poste dont la connexion est éteinte, le back end lit les trois variables de jetons par le port de sty-108, les fait contrôler par GitLab au démarrage et refuse de démarrer en nommant la variable d'un jeton refusé, vers `req-059#ac12`.
+Sur un poste dont la connexion est éteinte, le back end lit les jetons GitLab du vault et du code dans leurs variables par le port de sty-108, les fait contrôler par GitLab au démarrage et refuse de démarrer en nommant la variable d'un jeton refusé, vers `req-059#ac12`.
 
 ## Critères d'acceptation
 
 - `req-059#ac12` « Connexion éteinte avec un jeton du vault configuré »
   Cette tranche livre le jeton du vault valide donné par la configuration du poste ; le « OK » qui pousse avec ce jeton est sty-116.
 
-1. **Les trois variables fixées par adr-025 sont les seules lues** (`sty-115#c1`)
-   **Étant donné** `COPILOT_GITHUB_TOKEN`, `AGF_STUDIO_GITLAB_VAULT_TOKEN` et `AGF_STUDIO_GITLAB_CODE_TOKEN` donnés au back end connexion éteinte
-   **Quand** le runtime ou le clone de lecture demande les jetons de l'espace du poste
-   **Alors** le port rend le jeton du vault et celui du code depuis ces variables, et le jeton GitHub depuis la première
+1. **Les deux variables GitLab fixées par adr-025 sont les seules lues par le port** (`sty-115#c1`)
+   **Étant donné** `AGF_STUDIO_GITLAB_VAULT_TOKEN` et `AGF_STUDIO_GITLAB_CODE_TOKEN` donnés au back end connexion éteinte
+   **Quand** le runtime ou le clone de lecture demande les jetons GitLab de l'espace du poste
+   **Alors** le port rend le jeton du vault et celui du code depuis ces variables
    **Et** aucune autre variable, aucun fichier du vault ni aucune configuration de `gh` n'est lu
 
 2. **Un jeton refusé par GitLab empêche le démarrage et nomme sa variable** (`sty-115#c2`)
@@ -48,6 +48,8 @@ Sur un poste dont la connexion est éteinte, le back end lit les trois variables
 
 - À ne pas modifier : la saisie des jetons GitLab, qui n'existe pas connexion éteinte (`session`, `spaces` et `space-gitlab-tokens` répondent `404` `login-disabled`).
 - À ne pas modifier : le démarrage du profil éphémère actuel, qui ne contrôle aucun jeton GitLab.
+- `COPILOT_GITHUB_TOKEN` n'est pas lue par ce port, qui ne rend que des jetons GitLab : l'accès connexion éteinte de sty-116 la lit.
+- Ces contrôles s'appliquent dans l'intégration explicite du runtime (`agf-studio.runtime-slice.enabled`) ; l'activation du profil complet reste celle de sty-106 `[hypothèse]`.
 - Le droit de pousser sur une branche principale protégée ne se vérifie pas sans pousser `[hypothèse]` (architecture#q27) : le contrôle ne le prétend pas.
 
 ## Références
