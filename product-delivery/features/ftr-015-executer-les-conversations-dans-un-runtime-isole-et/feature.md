@@ -169,3 +169,8 @@ _1 décision remplacée, voir l'historique._
   - Décidé par : exécution headless
 
 ## Questions ouvertes
+
+- **q3** · 2026-11-03 · open · Quelle story doit porter la garde explicite « une approbation existe déjà pour ce reviewId » (refus 409) de l'approbation durable ? Constat de la revue de sty-103, non bloquant : depuis la correction de l'approbation perdue (sandbox/agf-studio-back#11, 77669c4), une approbation LOST est résolue et la conversation continue. RuntimeConversations.approve(...) vérifie la révision, l'état ACTIVE, l'approbation non résolue, la dernière revue, l'invalidation de la revue et la continuation non réglée, mais pas l'existence d'une approbation du même reviewId ; seule la lecture de la revue (approvalAllowed) l'exclut. Une nouvelle demande d'approbation sur la revue d'une approbation perdue n'est donc arrêtée que par les contrôles d'arbre et d'empreinte de l'auxiliaire, sans refus explicite en amont. Aucun double effet n'est observé ni prouvé : c'est une défense en profondeur. Aucun critère ouvert ne la porte : sty-100, qui possède l'approbation, est done et ne se remanie pas ; les critères c1 à c5 de sty-104 portent la rétention, la rotation, la fermeture et le nettoyage, pas l'admission d'une approbation. Faut-il ajouter un critère à une story encore ouverte du back end (par exemple sty-104 ou sty-107#c4, qui protège déjà les écritures pendant une approbation) ou couper une petite story back end qui précède sty-106, et avec quel code de refus au contrat ?
+  - Posée par : exécution headless
+  - Responsable : analyst
+  - Bloquante : non
