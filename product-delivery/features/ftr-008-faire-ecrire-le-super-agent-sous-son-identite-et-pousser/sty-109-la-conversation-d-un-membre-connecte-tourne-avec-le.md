@@ -54,7 +54,7 @@ Un membre connecté à l'espace démo ouvre une conversation durable, grâce au 
 - À ne pas modifier : la connexion, la session et l'accès à l'espace livrés par `ftr-007`.
 - À ne pas modifier : la conversation du profil éphémère, qui reste sans connexion ni jeton de session.
 - Aucune story de front n'est écrite pour cette tranche : le parcours dans le navigateur attend le client durable de sty-105 `[hypothèse]`.
-- La comparaison des empreintes et la rotation sont sty-104 et sty-112 ; cette tranche n'écrit que les empreintes, avec la fonction d'empreinte que sty-104 réutilise.
+- La comparaison des empreintes et la rotation sont sty-118 et sty-112 ; cette tranche n'écrit que les empreintes, avec la fonction d'empreinte que sty-118 réutilise.
 - Le jeton de la session n'est ni en base, ni dans un fichier, ni dans une réponse de l'API, ni dans un journal (`req-032`).
 
 ## Références

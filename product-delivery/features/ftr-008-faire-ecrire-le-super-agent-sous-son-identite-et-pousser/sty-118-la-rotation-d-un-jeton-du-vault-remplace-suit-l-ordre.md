@@ -1,0 +1,74 @@
+---
+id: sty-118
+type: story
+title: "La rotation d'un jeton du vault remplacé suit l'ordre d'adr-025 et sonde le nouveau jeton avant toute suppression"
+status: draft
+template_version: 4
+requirements: []
+depends_on: [sty-109, sty-103, sty-104, sty-117]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-118 · La rotation d'un jeton du vault remplacé suit l'ordre d'adr-025 et sonde le nouveau jeton avant toute suppression
+
+## Description
+
+Mise en place sans requirement : sty-112 ne peut refuser « OK » pour un jeton du vault remplacé tant que le runtime ne détecte pas l'écart des empreintes et ne remet pas les jetons courants à l'auxiliaire dans l'ordre d'adr-025, en sondant le nouveau jeton avant de supprimer le pod.
+
+## Critères d'acceptation
+
+1. **Un jeton remplacé est détecté par l'empreinte de la dernière remise** (`sty-118#c1`)
+   **Étant donné** un pod dont l'agrégat garde les empreintes `gitlab-vault` et `gitlab-code` de sa dernière remise de jetons (sty-109)
+   **Quand** le runtime recalcule l'empreinte du jeton courant avec le secret du pod et la compare
+   **Alors** il dit un jeton remplacé quand elles diffèrent, ou quand l'empreinte gardée manque
+   **Et** la rotation de `sty-118#c2` n'est lancée que par cette comparaison
+
+2. **La rotation suit l'ordre d'adr-025, la sonde avant la sauvegarde** (`sty-118#c2`)
+   **Étant donné** un jeton du vault remplacé
+   **Quand** la rotation s'exécute
+   **Alors** le CLI est arrêté avec preuve de son arrêt terminal, puis l'auxiliaire est relancé en mode reprise avec les jetons courants, une nouvelle génération et un nouvel identifiant de remise, puis le fence est émis, puis la lecture `remote-probe` vérifie le nouveau jeton
+   **Et** seulement si la sonde dit `accepted`, pending-push puis le commit de travail wip sont poussés et le pod est supprimé
+
+3. **Une sonde refusée ou sans réponse ne supprime rien** (`sty-118#c3`)
+   **Étant donné** une rotation dont la sonde dit `refused`, `unreachable` ou ne répond pas
+   **Quand** la rotation s'arrête
+   **Alors** le pod et le travail non poussé sont gardés et rien n'est supprimé
+   **Et** le résultat dit « refusé » pour `refused`, et « inconnu, à rejouer » pour les deux autres
+
+4. **Le runtime passe de recovering à suspended ou unavailable** (`sty-118#c4`)
+   **Étant donné** une rotation dont le travail est sauvegardé et le pod supprimé
+   **Quand** le journal enregistre l'état du runtime
+   **Alors** la conversation n'est plus `recovering` mais `suspended`, ou `unavailable` que la reprise admet déjà, par un chemin du journal qui n'existait pas
+
+5. **Une reprise ne perd pas un travail gardé** (`sty-118#c5`)
+   **Étant donné** un pod gardé avec du travail non poussé après une sonde refusée
+   **Quand** une reprise de la conversation est demandée
+   **Alors** elle est refusée en 409 tant que ce travail n'est pas poussé
+   **Et** le travail non poussé est encore dans le pod
+
+6. **Une image antérieure à 1.3.0 n'est pas pivotée** (`sty-118#c6`)
+   **Étant donné** un auxiliaire dont l'étiquette d'image est antérieure à 1.3.0, sans `remote-probe`
+   **Quand** un jeton remplacé est détecté
+   **Alors** la rotation n'est pas lancée et le pod est gardé inchangé
+   **Et** le résultat dit « bloqué » pour un jeton remplacé
+
+## Limites
+
+- À ne pas modifier : la rétention du pod, la fermeture explicite et la rotation d'origine de sty-104 ; cette tranche s'appuie sur elles et ne les change pas.
+- La route de reprise (`POST resumptions`) est celle de sty-103 ; cette tranche ne la décrit pas, elle ne fait que la refuser tant qu'un travail gardé n'est pas poussé.
+- Le refus de « OK » qui lance la rotation et la refusal publique sont sty-112 ; le rattachement de la conversation à une nouvelle session est sty-114.
+- L'activation du profil complet de ftr-008 exige l'image 1.3.0 `[hypothèse]`.
+
+## Références
+
+- adr-025 — « Redémarrages » : un pod dont un jeton GitLab a changé suit la séquence de reprise de l'auxiliaire ; un auxiliaire en mode reprise n'accepte que fence
+- adr-027 — arrêt terminal du CLI avant toute reprise
+- adr-024 — le fence incrémente la génération sans relancer l'auxiliaire
+- interface conversations (`conversations-v2-connected-v1.json`) — règle `replacementRotation`
+- interface git-auxiliary (`git-auxiliary-secret-scan-1.3.0.yaml`) — lecture `remote-probe`, appliquée par sty-117
+- sty-103 — reprise d'une opération durable et route de reprise
+- sty-104 — suspension, commit de travail wip et rotation d'origine
+- sty-109 — écriture des empreintes et de l'identifiant de remise
+- ftr-008#d13, ftr-008#d19, ftr-008#d22, ftr-008#d23
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `refs` passe une carte vide d'empreintes ; aucune comparaison n'existe

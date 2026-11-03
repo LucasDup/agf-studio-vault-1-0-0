@@ -5,7 +5,7 @@ title: "Un membre reconnecté reprend la conversation d'une session fermée avec
 status: draft
 template_version: 4
 requirements: [req-059]
-depends_on: [sty-109, sty-104, sty-105, sty-110]
+depends_on: [sty-109, sty-103, sty-104, sty-105, sty-110]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -52,14 +52,15 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
 
 - À ne pas modifier : la fermeture d'une session par déconnexion, expiration ou nouvelle connexion, livrée par `ftr-007` (sty-053).
 - À ne pas modifier : la rétention du pod, le commit de travail sur la branche `wip` et la fermeture explicite d'une conversation (sty-104).
-- La route de reprise du contrat v2 est décrite et non implémentée ; cette tranche s'appuie sur celle de sty-104 et sur le client de sty-105 et n'en écrit pas une seconde.
+- La route de reprise du contrat v2 est décrite et non implémentée ; cette tranche s'appuie sur celle de sty-103 et sur le client de sty-105 et n'en écrit pas une seconde.
 
 ## Références
 
 - sc-010#st3
 - adr-005 — la fermeture d'une session efface son jeton et arrête ses conteneurs ; une conversation reprise relance un conteneur avec le jeton de la session qui la reprend
 - adr-025 — le conteneur du CLI est le seul arrêté à la fermeture d'une session ; l'auxiliaire reste
-- sty-104 — suspension, reprise (route `resumptions`) et fermeture explicite de la conversation
+- sty-103 — route de reprise (`POST resumptions`), dont l'admission reçoit le rattachement de session de cette tranche
+- sty-104 — suspension du pod et fermeture explicite de la conversation
 - interface conversations (`conversations-v2-connected-v1.json`) — règle `sessionRebinding` : liste et reprise d'une conversation de session fermée, appliquée par sty-110
 - ftr-008#d14
 - sty-105 — le client reprend, écrit, interrompt et ferme par les routes durables

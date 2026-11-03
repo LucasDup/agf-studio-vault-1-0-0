@@ -5,7 +5,7 @@ title: "Un « OK » qui ne peut pas aboutir ne fusionne rien et dit pourquoi, ju
 status: draft
 template_version: 4
 requirements: [req-059]
-depends_on: [sty-111, sty-108, sty-103, sty-104, sty-110, sty-113, sty-117]
+depends_on: [sty-111, sty-108, sty-103, sty-110, sty-113, sty-117, sty-118]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -39,7 +39,7 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 3. **Un jeton remplacé après l'ouverture lance la rotation de l'auxiliaire** (`sty-112#c3`)
    **Étant donné** un jeton du vault remplacé par la saisie de l'espace après l'ouverture de la conversation
    **Quand** l'utilisateur clique sur « OK »
-   **Alors** l'écart des empreintes est détecté avant tout rebase, sans toucher à la branche distante, et ce constat lance la rotation de sty-104 dans l'ordre d'adr-025
+   **Alors** l'écart des empreintes est détecté avant tout rebase, sans toucher à la branche distante, et ce constat lance la rotation de sty-118 dans l'ordre d'adr-025
    **Et** la rotation finie, la refusal est `vault-token-replaced` et les changements relus restent à relire
    **Et** si la sonde du nouveau jeton le refuse, le pod et le travail sont gardés et la refusal est `vault-token-rejected`
 
@@ -57,7 +57,7 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - adr-025 — un jeton du vault inutilisable (expiré, révoqué, refusé au push) refuse « OK » ; un pod dont un jeton GitLab a changé suit la séquence de reprise de l'auxiliaire
 - adr-024 — « OK » : un échec laisse les changements à relire, jamais une fusion annoncée
 - sty-103 — reprise de l'auxiliaire en mode reprise avec les jetons courants
-- sty-104 — rotation sûre d'un jeton GitLab changé, détecté par son empreinte (`sty-104#c2`)
+- sty-118 — détection de l'écart des empreintes et rotation de l'auxiliaire, sonde avant suppression
 - interface conversations (`conversations-v2-connected-v1.json`) — codes `vault-token-*`, `remote-unreadable` et `push-rejected`, règle `replacementRotation`
 - interface git-auxiliary (`git-auxiliary-secret-scan-1.3.0.yaml`) — `remote-probe` et cause de remote, appliquées par sty-117
 - ftr-008#d9, ftr-008#d13, ftr-008#d17, ftr-008#d22

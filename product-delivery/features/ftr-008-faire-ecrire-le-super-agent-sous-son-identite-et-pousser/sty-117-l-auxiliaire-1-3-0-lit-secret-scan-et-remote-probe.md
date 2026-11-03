@@ -14,7 +14,7 @@ repositories: [agf-studio-back]
 
 ## Description
 
-Mise en place sans requirement, qui applique l'évolution d'interface git-auxiliary 1.3.0 : sty-113, sty-112 et la rotation de sty-104 ne peuvent ni dire un secret à la fin du tour, ni sonder un jeton du vault, ni classer l'échec d'un remote tant que l'auxiliaire ne les rend pas.
+Mise en place sans requirement, qui applique l'évolution d'interface git-auxiliary 1.3.0 : sty-113, sty-112 et la rotation de sty-118 ne peuvent ni dire un secret à la fin du tour, ni sonder un jeton du vault, ni classer l'échec d'un remote tant que l'auxiliaire ne les rend pas.
 
 ## Critères d'acceptation
 
@@ -52,7 +52,7 @@ Mise en place sans requirement, qui applique l'évolution d'interface git-auxili
 
 - À ne pas modifier : les ordres et les résultats de git-auxiliary 1.1.0 et 1.2.0, le canal de lecture de 1.2.0 hors l'ajout des deux lectures, la signature, la fraîcheur et le fence.
 - Aucun texte de GitLab ni de git ne sort de l'auxiliaire.
-- Ce que le back end fait de ces lectures est sty-113 (secret à la fin du tour), sty-112 (refus de « OK ») et la rotation de sty-104.
+- Ce que le back end fait de ces lectures est sty-113 (secret à la fin du tour), sty-112 (refus de « OK ») et la rotation de sty-118.
 
 ## Références
 
