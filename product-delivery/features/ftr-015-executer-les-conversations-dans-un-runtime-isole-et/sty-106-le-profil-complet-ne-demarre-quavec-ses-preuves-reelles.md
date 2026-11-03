@@ -5,7 +5,7 @@ title: "Le profil complet ne démarre qu’avec ses preuves réelles de reprise 
 status: in-progress
 template_version: 4
 requirements: [req-031, req-032, req-033]
-depends_on: [sty-105, sty-104, sty-094]
+depends_on: [sty-105, sty-104, sty-094, sty-119, sty-120]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -62,3 +62,6 @@ L'utilisateur active explicitement le profil complet seulement après les vérif
 - **d2** · 2026-11-02 · Passage au statut ready confirmé pour les stories de ftr-015 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-11-03 · [déclaré] sty-119 et sty-120 sont ajoutées aux prérequis de sty-106, en conservant sty-105, sty-104 et sty-094 : le profil complet ne démarre qu'avec la découverte par une session neuve (sty-119) et le client de la reprise après panne (sty-120), coupés de sty-105. Aucun critère de sty-106 n'est changé, retiré ni déclaré prouvé.
+  - Raison : [déclaré] Instruction explicite de l'orchestrateur, sur la délégation du product owner du 2026-11-02, après la revue indépendante sty-105#d4 : sty-106 dépend de sty-105 et des deux nouvelles stories. Cette décision est prise par l'exécution autonome, aucun humain ni rôle n'y a participé. État ready conservé : seul le lien aval change, comme pour sty-102#d3.
+  - Décidé par : exécution headless

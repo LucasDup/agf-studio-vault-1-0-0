@@ -41,6 +41,18 @@ Origine : architecture · replaced · 2026-11-01 · product owner d'agf-studio �
   - Décidé par : product owner d'agf-studio
   - Remplacée par : architecture#d89
 
+Origine : architecture · replaced · 2026-11-03 · exécution headless · r1
+- **d102** · 2026-11-03 · [déclaré] L'étape 5 de la fusion d'adr-024 se lit désormais : « annonce fusionnée, CLOSE des deux refs par l'auxiliaire, puis suppression du pod ». Le back end avance le clone de lecture de l'espace en avance rapide (adr-023), annonce fusionnee, puis l'auxiliaire du pod exécute CLOSE sur les deux refs agf-studio/conv-{id}-{slug} et agf-studio/wip/conv-{id} avec gardes SHA, et le pod de session n'est supprimé qu'ensuite ; le nettoyage n'est completed que quand l'absence des deux refs et de chaque reste du pod est prouvée (sty-104#d10). adr-024 est accepté et n'est pas édité : cette décision le complète sur ce seul point, et les stories qui citent son étape 5 (sty-104, sty-122) se lisent avec elle. Aucun nouvel adr n'est ouvert.
+  - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03, exécutée sans humain dans la boucle : l'architecte n'a pas décidé et aucun rôle n'a participé à cette décision. [document] Le pod de session tient seul le jeton d'écriture et exécute les opérations de l'auxiliaire (adr-024, adr-025) : supprimer le pod avant CLOSE, comme l'écrivait l'étape 5 (« supprime le pod de session et les branches »), ne laisserait personne pour supprimer les refs. La méthode ne modifie pas un adr accepté (agf-method/ adr « never edited once accepted ») et un nouvel adr n'est pas demandé : la décision d'architecture porte l'amendement. [hypothèse] L'ordre d'adr-024 « le pod, puis les branches » repris par sty-104#d7 est remplacé par cet ordre ; l'auxiliaire est encore joignable à l'étape de CLOSE parce que le pod est vivant.
+  - Décidé par : exécution headless
+  - Remplacée par : architecture#d103
+
+Origine : architecture · replaced · 2026-11-03 · reviewer · r1
+- **d104** · 2026-11-03 · adr-028 : accepté — revue indépendante de l'adr, rôle reviewer, exécution headless. Verdict global : bon. Lentille de vérification : l'adr nomme aucune technologie ni version ; la seule règle nouvelle (CLOSE des deux refs par l'auxiliaire du pod, puis suppression du pod, nettoyage completed seulement après l'absence prouvée des deux refs puis des restes du pod) est celle que le code de la branche sty-104-back tient (RuntimeClosure.close : pod.cleanup après CLOSE completed, cleanup unknown sinon) et que sty-104#c7 vérifie par un autre que le constructeur. Lentille adverse : deux unités qui suivent adr-028 à la lettre ne se contredisent pas sur l'ordre ; le trou qui reste (le back end meurt avant CLOSE, pod supprimé au démarrage, refs conservées, nettoyage unknown) est dit par l'adr, tenu par la ligne d'Écarts et porté par sty-122 (brouillon, question q1 à l'architecte) ; l'abandon n'est pas touché (pod conservé, sty-104#d10 b). Fidélité : adr-028 reprend adr-024 mot pour mot (diff relu), hors le titre, supersedes, l'étape 5, un paragraphe de justification, la date et le crédit.
+  - Raison : Revue indépendante de l'adr-028 seul, avec ARCHITECTURE.md et les adr accepted en contexte. Le diff avec adr-024 ne montre que le titre, le statut, supersedes, l'étape 5, un paragraphe ajouté, la date et la ligne de crédit. Tickets signalés par transition set adr-028 accepted --check-only : sty-028, 102, 104, 106, 107, 109, 111, 112, 117, 118, 119, 121 et 122. Je n'ai relevé aucun critère de sty-028, 102, 106, 107, 109, 111, 112, 117, 118, 119 ni 121 qui parle de la suppression du pod, de l'ordre des refs ou de l'étape 5 (recherche dans leur texte) : un changement limité à l'ordre de l'étape 5 ne les touche pas, ils ne citent adr-024 que pour d'autres règles. Dépendent de l'ancien ordre : sty-104 (c7 et d10, déjà écrits dans le nouvel ordre ; leurs références devraient citer adr-028) et sty-122 (limite de l'ordre). sty-101 (done, fusion) n'est pas signalé et ne porte aucun critère sur ce point. Reste un effet de bord, non bloquant : les tickets et adr qui citent adr-024 le liront superseded, sans que leur sens change.
+  - Décidé par : reviewer
+  - Remplacée par : architecture#d106
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
@@ -358,3 +370,30 @@ Origine : architecture · dropped · 2026-11-01 · - · r1
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Sans objet : le back end clone les repositories de code liés (architecture#d89), la lecture des branches ne passe pas par un appel GitLab sans clone.
+
+Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (relais de l'entreprise) · r2
+- **q27** · 2026-10-20 · answered · Le jeton du vault a-t-il le droit de pousser en avance rapide sur la branche principale protégée de GitLab, et avec quel rôle minimal de son compte ? adr-024 fixe les prérequis de protection (main et agf-studio/*), la fusion en avance rapide et la résolution des conflits par le super agent arbitrée par l'utilisateur ; adr-024 sérialise les fusions d'un espace par le verrou d'espace ; adr-024 fait corriger par le super agent une erreur du contrôle. Reste seulement ce droit, qu'adr-025 tient pour [hypothèse] faute de pouvoir le vérifier sans pousser.
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d107
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q27 : oui, le jeton du vault peut pousser en avance rapide sur la branche principale protégée de GitLab, avec le rôle Developer ou Maintainer, le plus bas que permettent les réglages de protection de la branche.
+
+Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (relais de l'entreprise) · r2
+- **q29** · 2026-10-20 · answered · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-018) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d108
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q29 : oui, l'équipe ABD valide MongoDB pour agf-studio (adr-018), au sens de ck:4-bases-de-donnees-offre-de-service@3988ff9.
+
+Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (relais de l'entreprise) · r1
+- **q31** · 2026-10-20 · answered · La connexion par GitHub OAuth (adr-003) respecte-t-elle ck:7-securite#7-6-oidc-oauth2@6630f5f (Authorization Code avec PKCE, validation d'un jeton OIDC signé, durées de vie de la doctrine) ? GitHub OAuth n'est pas un fournisseur OIDC : si la conformité ne se prouve pas, il faut demander une dérogation à la sécurité de l'entreprise, enregistrée en décision de type exception, avant tout déploiement partagé.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d109
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q31 : oui, la connexion par GitHub OAuth (adr-003) respecte la doctrine ck:7-securite#7-6-oidc-oauth2@6630f5f ; aucune dérogation à la sécurité n'est à demander.

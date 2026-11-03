@@ -1,0 +1,440 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Conversations v2 — refus nommés et reprise sous la session courante (connexion allumée)",
+    "version": "2.4.0",
+    "description": "Décision de l'exécution autonome sur délégation du product owner (ftr-008#d9 et ses corrections ftr-008#d17 et ftr-008#d22, réponse à ftr-008#q3 et à ses relais sty-110#q1, sty-112#q3 et sty-113#q1), sans humain dans la boucle. Supplément additif 1.0.0 à conversations-v2.json 2.0.0 : une lecture nouvelle, GET /api/v2/conversations/{id}/refusals, qui dit pourquoi une Operation n'a pas abouti, avec une cause rangée dans une énumération fermée (Copilot, GitLab) et jamais le texte du fournisseur, un code distinct pour un jeton du vault absent, expiré, illisible, refusé ou remplacé et pour un secret trouvé (req-059#ac2, ac4, ac5, ac8, ac11) ; et des clarifications de comportement, sans schéma ni route de plus, sur la liste et la reprise d'une conversation dont la session s'est fermée (req-059#ac7), sur la rotation qui suit un jeton remplacé et sur la lecture d'un artefact à la tête d'une conversation. Operation, Event, Message, Snapshot, Conversation et Problem restent fermés et inchangés : Event.type énumère error, mais le back end n'émet aucun événement error en v2 et Event n'a aucun champ de code ; les refus vivent sur Operation.cause, énumération fermée que ce supplément ne touche pas. L'énumération ErrorCode de la famille v1 (conversations.yaml de ftr-002) ne change pas non plus : le profil éphémère n'a aucun jeton de session. Un compte retiré de la liste garde le 403 space-forbidden existant. Interface entière des conversations v2 ; aucun accès navigateur à l'auxiliaire. Canonique : agf-studio-back:contracts/openapi.yaml."
+  },
+  "x-supplement": {
+    "version": "1.0.0",
+    "interface": "conversations",
+    "base": "conversations-v2.json",
+    "baseVersion": "2.0.0",
+    "baseSha256": "9a71d550bb0f28ad1d43b93e78eebf1cdef5a1bc9cf2f30190f6396bcc18bcef",
+    "story": "sty-110",
+    "consumers": [
+      "sty-112",
+      "sty-113",
+      "sty-114"
+    ],
+    "requirement": "req-059",
+    "feature": "ftr-008",
+    "standard": "ck:2-architecture#2-3-conception-d-api-rest@a02aa42",
+    "requires": [
+      {
+        "interface": "git-auxiliary",
+        "file": "git-auxiliary-secret-scan-1.3.0.yaml",
+        "version": "1.3.0",
+        "baseFile": "git-auxiliary-resolution-1.2.0.yaml",
+        "baseVersion": "1.2.0",
+        "sha256": "c968b05113248640abc3e55d12889b1f0eb97d3e95d330b929c82b033b6b6fe4",
+        "usedBy": "sty-113 seulement, pour dire un secret à la fin du tour"
+      }
+    ],
+    "ratification": {
+      "state": "ratified",
+      "question": "ftr-008#q3",
+      "relays": [
+        "sty-110#q1",
+        "sty-112#q3",
+        "sty-113#q1"
+      ],
+      "decision": "ftr-008#d9",
+      "ratifiedBy": "exécution headless, sur délégation du product owner (orchestrateur, 2026-11-02)",
+      "note": "Gelé comme binding des refus de req-059. Le binding d'implémentation, les libellés et les états d'écran restent aux responsables back end, front end et UX. Reste à enregistrer à l'Accept : la confirmation de chaque évolution d'interface par le Developer, l'UX designer, le PM et l'Architect.",
+      "correctedBy": [
+        "ftr-008#d17",
+        "ftr-008#d22"
+      ],
+      "accepted": [
+        "Les refus sont lus dans une ressource à part (GET refusals) et non dans un champ de plus d'Operation, d'Event ou de Message, que les clients livrés valident fermés.",
+        "Un seul fichier porte les refus et la clarification de reprise, parce que les stories qui les consomment sont les mêmes.",
+        "La cause d'un refus de Copilot ou de GitLab est une classification fermée, sans texte du fournisseur : « la cause donnée par Copilot » et « la raison donnée par GitLab » de req-059#ac2, ac4 et ac8 s'entendent comme cette classification [hypothèse à confirmer par le product owner, question de suivi du product owner sur ftr-008] ; la classification est à prouver avec le vrai harnais et un vrai GitLab.",
+        "La détection d'un secret à la fin d'un tour passe par la lecture secret-scan de git-auxiliary-secret-scan-1.3.0.yaml ; sans elle, le secret est dit à la préparation de la relecture.",
+        "Limite : un artefact créé ou déplacé par la conversation et absent de main n'est pas lisible par GET artifacts/{key} ; il se lit par la relecture (x-contract-rules.artifactRead).",
+        "Un compte retiré de la liste garde le 403 space-forbidden existant ; aucun refus nommé de plus."
+      ]
+    },
+    "validation": "[mesure] OpenAPI 3.0.3 valide (openapi-spec-validator 0.9.0) pour ce fichier et pour git-auxiliary-secret-scan-1.3.0.yaml ; Problem identique à la base (comparaison JSON canonique) ; fixtures structurelles positives et négatives de OperationRefusal (code inventé, champ en plus, source inconnue, reason absent, texte libre refusé) passées. Aucune preuve d'implémentation ni de HTTP réel ; revues indépendantes ftr-008#d16 et ftr-008#d21, corrections de ftr-008#d17 et ftr-008#d22."
+  },
+  "x-contract-rules": {
+    "compatibility": "Supplément additif versionné à conversations-v2 2.0.0 (empreinte ci-dessus). Une route nouvelle, aucune route existante remplacée ni redéfinie. Le schéma Problem est recopié à l'identique de la base (adr-004 : fichier complet, schémas du même nom identiques) ; aucun autre schéma de la base n'est modifié ni recopié. Operation (kind, state, phase, cause, champs requis), Event, Message, Snapshot, Conversation, Review, Context et Page restent fermés et inchangés : tout ajout passe par une nouvelle ressource. Aucun nouvel événement SSE. Les changements de comportement sont ceux, et seulement ceux, de « sessionRebinding ».",
+    "scope": "Dire pourquoi une Operation n'a pas abouti, avec la cause du fournisseur quand il en donne une, pour les refus de req-059 : un jeton refusé par Copilot, un push ou une relecture de la branche distante refusés par GitLab, un jeton du vault inutilisable, un secret dans les changements ; et rattacher une conversation à la nouvelle session de son utilisateur à la reprise. Hors périmètre : le libellé de chaque message, les écrans, la saisie des jetons (ftr-007), les autres refus d'ouverture (politique d'organisation, modèle refusé, CLI absent), qui gardent leur traitement actuel, sans refus nommé.",
+    "refusalModel": "Une refusal est un fait durable lié à une Operation. Elle est écrite dans le même enregistrement et la même écriture que l'état final de l'Operation (blocked, ou completed pour secret-found d'un tour), jamais après : une Operation ne devient pas observable blocked pour l'un de ces refus sans sa refusal, et si l'écriture échoue l'Operation reste non résolue. Aucune refusal pour une Operation unknown (un push sans réponse n'est pas un refus, sc-014#st7) ni pour une Operation lost. Au plus une refusal par Operation ; une nouvelle tentative est une nouvelle Operation avec la sienne. Elle ne change rien à Operation.state, phase ni cause, dont le sens reste celui de la base. Rien n'est écrit dans le vault, commité ni fusionné quand une refusal est enregistrée (req-059#ac2, ac4, ac5, ac8, ac11). Même durée que l'Operation, sans TTL inventé.",
+    "codes": {
+      "copilot-token-refused": "Operation open, turn ou resume. Copilot refuse le jeton GitHub de la session pour une raison d'authentification ou d'autorisation. reason {source copilot} avec la cause permission-missing (permission « Copilot Requests » absente), organization-token (jeton d'une organisation), license-missing (compte sans licence Copilot) ou unknown (req-059#ac2, sc-010#st2). Un refus par la politique de l'organisation, un modèle refusé, un CLI absent ou un autre échec d'ouverture n'est pas ce code et garde son traitement actuel.",
+      "vault-token-absent": "Operation completion. L'espace n'a aucun jeton du vault enregistré. reason null. Constaté à l'entrée de « OK », avant tout contact avec le remote et avant tout rebase (req-059#ac5, sc-014#st5).",
+      "vault-token-expired": "Operation completion. Le jeton du vault enregistré a dépassé sa date d'expiration. reason null ; la date est lue par le client sur space-gitlab-tokens (ftr-007), non répétée ici (sc-013#st5). Même moment de contrôle.",
+      "vault-token-unreadable": "Operation completion. Le jeton du vault enregistré ne se déchiffre plus avec la clé courante : il est à saisir de nouveau. reason null (req-043#ac8, sc-013#st6). Même moment de contrôle.",
+      "vault-token-rejected": "Operation completion. GitLab refuse le jeton du vault lui-même (authentification refusée : expiré, révoqué ou supprimé, que git ne distingue pas) à la relecture de la branche distante ou au push (adr-025), à la relecture, au push ou à la sonde de la rotation (replacementRotation). reason null : la cause est le code.",
+      "vault-token-replaced": "Operation completion. Le jeton du vault courant de l'espace n'est pas celui que l'auxiliaire du pod a reçu à l'ouverture ou à sa dernière relance : l'empreinte HMAC gardée dans l'agrégat (adr-025) diffère, une empreinte absente valant écart [hypothèse]. reason null. Constaté à l'entrée de « OK », avant tout rebase ; rien n'est touché sur la branche distante, les changements relus restent à relire (sty-112#c3). Ce refus est écrit à la fin de la rotation de « replacementRotation », qui lance et qui rend la reprise admissible.",
+      "remote-unreadable": "Operation completion. La branche principale distante ne se relit pas (req-059#ac8, sc-014#st6) pour une raison qui n'est pas le jeton lui-même. reason {source gitlab} avec la cause permission-denied, repository-not-found, rate-limited, unreachable ou unknown. Rien n'est fusionné.",
+      "push-rejected": "Operation completion (push de la branche principale). GitLab refuse le push. Même nom que Operation.cause=push-rejected, qu'elle précise. reason {source gitlab} avec la cause protected-branch, non-fast-forward, permission-denied, repository-not-found, rate-limited ou unknown (req-059#ac4, sc-014#st4). Un push resté sans réponse, ou rangé unreachable, n'est pas ce code : l'Operation reste unknown jusqu'à la relecture du remote (req-059#ac9), et si celle-ci ne répond pas, remote-unreadable avec la cause unreachable.",
+      "secret-found": "Operation turn ou review. Les changements non commités contiennent un secret connu du back end ou un motif de secret reconnu (adr-025, adr-019). reason null : ni le secret, ni un fragment, ni un chemin ou un nom de fichier qui le porte. Aucun commit n'est fait. Operation.cause d'une review garde sa valeur actuelle (review-outdated) : seul ce code dit qu'un secret en est la cause (req-059#ac11, sc-010#st4, sc-010#st21)."
+    },
+    "reasonCauses": "Une cause est un choix dans une énumération fermée, jamais un texte du fournisseur : le texte d'un SDK ou de GitLab peut contenir un jeton, un chemin, une adresse de remote ou un secret renvoyé par un crochet, et les masquer après coup ne le prouve pas (OpenFailureCause.message du code rend déjà une phrase du produit, jamais le message brut). Copilot : le back end range l'échec du SDK ou du CLI dans les causes copilot. GitLab : l'auxiliaire range l'échec du fetch ou du push dans RemoteCauseV13 (git-auxiliary-secret-scan-1.3.0.yaml, x-remote-reason) et le back end le transmet sans le retoucher. Ce qui ne se range pas est unknown. Aucun masque n'est donc nécessaire sur ce champ ; le masque d'adr-019 et le retrait de credential d'adr-010 restent exigés partout ailleurs où un texte du fournisseur serait lu, aucun n'étant ici rendu ni journalisé. Les libellés dits à l'utilisateur sont ceux de l'UX, un par cause.",
+    "classification": "[hypothèse] Copilot : aucun libellé réel n'est établi pour un jeton refusé (OpenFailureCause ne reconnaît que la politique, le modèle et le CLI) ; la classification se fait d'abord sur le statut ou le type structuré que le SDK rend, sinon sur des motifs qui ne valent qu'après preuve. GitLab : git rend 401 pour un jeton expiré comme révoqué. Preuves obligatoires avant binding : les trois refus de Copilot avec le vrai harnais, un jeton du vault révoqué, un GitLab injoignable, une branche protégée, un rejet non fast-forward et un 429 avec un vrai remote. Ce qui ne se classe pas est unknown : jamais un faux code ni une phrase générique à la place d'une cause connue.",
+    "replacementRotation": "Le refus vault-token-replaced est aussi l'événement qui lance la rotation sûre de sty-104#c2 (adr-025, « Redémarrages »), dans la même intention. L'Operation completion reste running (phase libre, par exemple rotating-credentials) jusqu'au bout, car sa refusal est écrite avec son état final. Ordre, qui suit adr-025 et adr-027 (un auxiliaire relancé en mode reprise n'accepte que fence) : (1) le CLI est arrêté et son arrêt terminal prouvé ; (2) l'auxiliaire est relancé en mode reprise avec les jetons courants, une nouvelle génération et un nouvel identifiant de remise (attach) ; (3) fence ; (4) sonde : lecture remote-probe de git-auxiliary-secret-scan-1.3.0.yaml, qui vérifie que le nouveau jeton du vault est accepté ; (5) seulement si la sonde dit accepted : pending-push puis commit de travail wip poussés, pod supprimé, et la refusal est vault-token-replaced ; si la sonde dit refused, le pod et le travail sont gardés, rien n'est supprimé, et la refusal est vault-token-rejected (le jeton saisi est faux) ; si elle dit unreachable ou ne répond pas, pod et travail sont gardés, l'Operation passe unknown sans refusal et la rotation se rejoue. Une image antérieure à 1.3.0 n'a pas de sonde : la rotation n'est pas lancée, le pod est gardé inchangé, l'Operation est blocked avec vault-token-replaced et l'activation du profil complet de ftr-008 exige l'image 1.3.0 [hypothèse]. Après (5), Conversation.runtime est celui d'un pod supprimé après sauvegarde du travail, que la base admet à la reprise : suspended, ou unavailable, que resumptions admet déjà ; le passage de recovering à cet état est un chemin NOUVEAU du journal (il n'assigne SUSPENDED qu'à la création et runtimeState rend unavailable hors ACTIVE) [observé : RuntimeJournalService, RuntimeConversations], que construit sty-104. Le client montre la refusal, suit Conversation.runtime jusqu'à suspended ou unavailable, puis offre la reprise, qui crée un pod avec les jetons courants et de nouvelles empreintes ; « OK » se redemande ensuite. Si la séquence échoue, les états existants perdue ou unknown disent ce qui est resté ; la refusal ne les masque pas. Le déclenchement par la saisie d'un jeton n'est pas exigé.",
+    "discovery": "GET /api/v2/conversations/{id}/refusals liste les refus de la conversation, du plus récent au plus ancien, par la seule identité de la conversation : sans activeOperation, sans runtime ni pod, sans stockage du navigateur. operationId filtre sur une Operation. L'identifiant d'une Operation turn est le turnId du Message terminal [observé : RuntimeV2Controller.messageJson, RuntimeConversations.turn] ; celui d'une Operation open, resume, approval ou completion est le Location de la requête, ou l'historique des completions. Le client lit les refus après chaque événement end et chaque Operation observée blocked : une Operation turn complete peut porter secret-found. Lecture seule : aucun recalcul, effet, verrou ni réparation ; une absence confirmée donne data=[], un store indisponible 503, jamais une liste vide.",
+    "secretFound": "Le secret est dit à la première occasion que l'architecture permet. (1) Fin de tour : quand l'image de l'auxiliaire annonce 1.3.0 ou plus, le back end ordonne secret-scan (git-auxiliary-secret-scan-1.3.0.yaml) après la preuve que les écrivains du tour sont arrêtés et avant d'émettre l'événement end ; s'il rend secret-found, il enregistre la refusal sur l'Operation turn, qui reste completed avec terminal complete, et aucune revue n'est ouverte, aucun écrivain n'est bloqué. (2) Préparation d'une relecture (POST reviews, kind changes) : les contrôles de l'auxiliaire refusent comme aujourd'hui (secret-detected) ; l'Operation review devient blocked avec la refusal secret-found. Une relecture demandée après (1) reste refusée tant que le secret est dans les changements (sty-113#c3). Une image plus ancienne n'a que (2). too-large ou un délai de secret-scan n'enregistre rien : ni propre, ni secret.",
+    "vaultToken": "Les trois états d'un jeton inutilisable que le port de lecture des jetons rend (sty-108#c2 : absent, expiré, illisible) sont lus par le runtime à chaque « OK », avant tout rebase (sty-112#c2), et mènent aux codes vault-token-absent, vault-token-expired et vault-token-unreadable. Pour vault-token-absent, -expired, -unreadable et -rejected le client mène à l'accès direct à la saisie des jetons de l'espace (route space-gitlab-tokens de ftr-007, sc-013), sans route ni champ de plus ici ; pour vault-token-replaced il suit la rotation puis offre la reprise (replacementRotation). Connexion éteinte, la saisie n'existe pas (space-gitlab-tokens répond 404 login-disabled) : le client dit que le jeton est à corriger dans la configuration du poste (sty-116#c3). Empreintes : seuls les jetons GitLab du vault et du code ont une empreinte (adr-025) ; le jeton GitHub n'en a pas (adr-005 le garde en mémoire de session).",
+    "sessionRebinding": {
+      "scope": "Clarification de comportement des deux routes de base listDurableConversations et resumeDurableConversation, sans schéma ni route de plus, pour req-059#ac7. Connexion allumée seulement ; connexion éteinte, aucune session n'existe.",
+      "list": "GET /api/v2/spaces/{trigramme}/conversations rend, pour l'utilisateur de la requête (son pseudonyme, adr-018) dans cet espace, les conversations liées à sa session courante et celles qu'une de ses sessions fermées (révoquées) avait ouvertes et qui sont ouvertes encore. Jamais celles d'un autre pseudonyme ni celles d'une autre session du même pseudonyme encore active. Une conversation rendue ainsi a runtime suspended ou unavailable ; Conversation reste inchangée.",
+      "resume": "POST /api/v2/conversations/{id}/resumptions, admise par un utilisateur autorisé de l'espace (session, rôle et espace vérifiés avant toute lecture), rattache la conversation à la session de la requête quand, ensemble : le pseudonyme est celui de la conversation ; la session qui la lie est révoquée ; la conversation n'est pas close. Le rattachement est un échange conditionnel unique (ancien lien attendu) fait dans l'admission de l'intention de reprise, rejoué à l'identique par le même requestId. Tout autre cas répond comme une conversation inconnue (404 not-found) et ne lance aucun conteneur : un autre utilisateur, une autre session encore active du même utilisateur, une conversation inconnue. Le conteneur du CLI relancé reçoit le jeton de la session de la requête par l'entrée standard (adr-005, adr-025) ; l'ancien jeton n'existe plus dans aucun conteneur, le CLI qui le portait ayant été arrêté à la fermeture de sa session. Aucune autre reprise ne change : fence, génération, mode reprise de l'auxiliaire et pending-push suivent adr-025.",
+      "get": "Tant qu'elle n'est pas rattachée, une conversation d'une session fermée n'est lisible par la nouvelle session que dans la liste ; sa lecture par identifiant, ses flux et ses mutations répondent 404 not-found [hypothèse]."
+    },
+    "artifactRead": "Limite explicite de getDurableConversationArtifact, qui dit « résoudre la clé méthode au HEAD exact » : le chemin d'un artefact est résolu par le back end avec la lecture d'artefacts qu'il a déjà (ArtifactReaderPort sur le clone de lecture de l'espace, adr-023, comme GET artifact), puis l'ordre read signé de l'auxiliaire lit ce chemin à la tête exacte de la conversation, seule source du contenu (adr-024). Conséquence : un artefact créé ou déplacé par la conversation, absent du clone de lecture à ce chemin, répond 404 not-found [hypothèse] ; il se lit par la relecture (Review.files et diff). Un chemin absent à la tête répond 409 review-outdated comme aujourd'hui.",
+    "errors": {
+      "invalid-refusal-request": "400 ; paramètre, curseur ou operationId invalide.",
+      "not-found": "404 ; conversation inconnue ou refusée à l'utilisateur, mêmes règles de non-divulgation que v2.",
+      "store-unavailable": "503 existant ; jamais liste vide."
+    },
+    "security": "Jeton de lancement local et session quand activée, espace et rôle avant toute lecture, cache ou curseur ; fournisseur d'autorisation absent = accès fermé ; aucune confiance par adresse. Cache-Control: no-store. Aucune identité, branche, remote, chemin système ou génération n'est choisi par le client. Aucune commande auxiliaire n'est exposée au navigateur.",
+    "limits": "Page de 20 refusals au plus, réponse UTF-8 de 1 MiB au plus ; aucun texte libre du fournisseur.",
+    "uxOwnerChoices": "À trancher par l'UX avant le binding : le libellé de chaque code, l'ordre des messages quand plusieurs refus se suivent, l'état d'écran de chaque code (sc-010#st2, sc-010#st4, sc-014#st4, st5, st6, st8) et la place de l'accès direct à la saisie ; le contrat ne fixe que le sens."
+  },
+  "x-acceptance-fixtures": [
+    "sty-110#c1 : jeton sans « Copilot Requests », jeton d'organisation, compte sans licence : trois refusals copilot-token-refused avec les causes permission-missing, organization-token et license-missing, sur l'Operation open ou turn blocked.",
+    "sty-110#c2 et sty-112#c1 : un échec de Copilot ou de GitLab dont le texte contient le jeton de la session, du vault ou du code : aucune réponse, aucun journal ni enregistrement ne contient ce texte, seule la cause fermée en sort.",
+    "sty-110#c3 : politique d'organisation, modèle refusé, CLI absent : aucune refusal, traitement actuel inchangé.",
+    "sty-112#c2 : jeton du vault absent, expiré, illisible puis valide : trois codes vault-token-*, aucun contact avec le remote, rien de touché sur la branche distante.",
+    "sty-112#c3 : jeton remplacé après l'ouverture : vault-token-replaced avant tout rebase ; empreinte absente : même résultat.",
+    "req-059#ac4, ac8 : branche protégée, rejet non fast-forward, 429, 404, GitLab injoignable, jeton refusé : push-rejected, remote-unreadable ou vault-token-rejected avec la cause fermée correspondante, rien de fusionné, changements à relire.",
+    "req-059#ac9 : push sans réponse : aucune refusal tant que le remote n'a pas tranché.",
+    "req-059#ac10 : compte retiré de la liste : 403 space-forbidden existant à l'admission et sur GET refusals ; aucun refus nommé.",
+    "vault-token-replaced : la rotation s'enchaîne dans l'ordre CLI arrêté avec preuve, auxiliaire en mode reprise, fence, sonde remote-probe, wip poussé, pod supprimé ; Conversation.runtime atteint suspended ou unavailable et POST resumptions est admise ; sur un pod vivant sans rotation elle répond toujours 409.",
+    "Rotation avec un nouveau jeton faux : la sonde dit refused, le pod et le travail wip sont gardés, la refusal est vault-token-rejected ; sonde sans réponse : unknown, rien de supprimé.",
+    "Image d'auxiliaire d'étiquette 1.3.0, 1.2.9, 1.10.0 et illisible : le back end choisit 1.3.0, 1.2.0, 1.3.0 et 1.1.0.",
+    "sty-113#c1 à c4 : jeton de la session, du vault, du code, secret du pod et motif reconnu, y compris dans un nom de fichier : secret-found sans chemin ni nom, aucun commit ; texte proche d'un secret : rien ; auxiliaire 1.2.0 : secret dit à la relecture seulement.",
+    "sty-114#c1 à c5 : reprise par le même pseudonyme après session révoquée : rattachée, CLI relancé avec le jeton de la nouvelle session ; autre utilisateur ou autre session active du même utilisateur : 404 not-found, aucun conteneur lancé.",
+    "Pagination et filtre operationId ; curseur croisé conversation, utilisateur ou espace refusé ; révocation entre deux pages ; aucune ressource de refusal pour une Operation unknown ou lost.",
+    "Anciens parseurs Operation, Event, Message, Snapshot et Problem inchangés ; un GET ne déclenche aucun effet."
+  ],
+  "paths": {
+    "/api/v2/conversations/{id}/refusals": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listDurableConversationRefusals",
+        "summary": "Les refus nommés des Operations de la conversation, du plus récent au plus ancien",
+        "description": "Découverte après rechargement par la seule identité de la conversation (x-contract-rules.discovery). Ordre décroissant de recordedAt puis d'identifiant ; le curseur lie la borne haute stable. operationId ne rend que le refus de cette Operation. Lecture seule. Réponse UTF-8 au plus 1 MiB. Une absence confirmée seule donne data=[] ; store indisponible donne 503.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "operationId",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page de refusals autorisées et prouvées.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusalPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre ou curseur invalide : code invalid-refusal-request. Problem existant, sans champ ajouté.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Jeton de lancement ou session requis, vérifiés avant lecture, cache ou curseur. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle ou espace interdit ; aucune information d'une autre conversation. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Conversation inconnue ou refusée à l'utilisateur : not-found. Mêmes règles de non-divulgation que v2. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dépendance indisponible : store-unavailable, jamais liste vide. Problem existant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "OperationRefusal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "conversationId",
+          "code",
+          "reason",
+          "recordedAt"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "copilot-token-refused",
+              "vault-token-absent",
+              "vault-token-expired",
+              "vault-token-unreadable",
+              "vault-token-rejected",
+              "vault-token-replaced",
+              "remote-unreadable",
+              "push-rejected",
+              "secret-found"
+            ]
+          },
+          "reason": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "cause"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "copilot",
+                  "gitlab"
+                ]
+              },
+              "cause": {
+                "type": "string",
+                "enum": [
+                  "license-missing",
+                  "non-fast-forward",
+                  "organization-token",
+                  "permission-denied",
+                  "permission-missing",
+                  "protected-branch",
+                  "rate-limited",
+                  "repository-not-found",
+                  "unknown",
+                  "unreachable"
+                ]
+              }
+            },
+            "description": "La cause rangée dans une énumération fermée, jamais le texte du fournisseur ; null quand le code se suffit. copilot-token-refused porte toujours source copilot et une cause parmi permission-missing, organization-token, license-missing ou unknown (permission « Copilot Requests » absente ; jeton d'une organisation ; compte sans licence ; refus non rangé). push-rejected et remote-unreadable portent toujours source gitlab et une cause de la classification de l'auxiliaire (permission-denied, protected-branch, non-fast-forward, repository-not-found, rate-limited, unreachable, unknown : git-auxiliary-secret-scan-1.3.0.yaml, x-remote-reason ; token-rejected y est le code vault-token-rejected). Tous les autres codes : null (x-contract-rules.codes)."
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Le refus nommé d'une Operation, écrit avec son état final. Il précise Operation.cause, qui garde la valeur que le runtime lui donne aujourd'hui et que le client ne déduit jamais du code. Sens des codes et Operation concernées dans x-contract-rules.codes."
+      },
+      "RefusalPagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nextCursor"
+        ],
+        "properties": {
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "nullable": true
+          }
+        },
+        "description": "Curseur opaque authentifié lié à la conversation, à son high-water mark, à l'utilisateur et à l'espace ; null seulement après la dernière entrée de la vue. Aucune perte silencieuse."
+      },
+      "RefusalPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/OperationRefusal"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/RefusalPagination"
+          }
+        }
+      }
+    }
+  }
+}
