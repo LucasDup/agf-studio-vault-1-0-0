@@ -269,24 +269,9 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : UX Designer
   - Bloquante : non
   - À revoir le : 2026-11-15
-- **q27** · 2026-10-20 · open · Le jeton du vault a-t-il le droit de pousser en avance rapide sur la branche principale protégée de GitLab, et avec quel rôle minimal de son compte ? adr-024 fixe les prérequis de protection (main et agf-studio/*), la fusion en avance rapide et la résolution des conflits par le super agent arbitrée par l'utilisateur ; adr-024 sérialise les fusions d'un espace par le verrou d'espace ; adr-024 fait corriger par le super agent une erreur du contrôle. Reste seulement ce droit, qu'adr-025 tient pour [hypothèse] faute de pouvoir le vérifier sans pousser.
-  - Posée par : product owner d'agf-studio
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
 - **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-025, adr-024, prd#q15).
   - Posée par : Architect
   - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q29** · 2026-10-20 · open · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-018) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
-  - Posée par : Architect
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q31** · 2026-10-20 · open · La connexion par GitHub OAuth (adr-003) respecte-t-elle ck:7-securite#7-6-oidc-oauth2@6630f5f (Authorization Code avec PKCE, validation d'un jeton OIDC signé, durées de vie de la doctrine) ? GitHub OAuth n'est pas un fournisseur OIDC : si la conformité ne se prouve pas, il faut demander une dérogation à la sécurité de l'entreprise, enregistrée en décision de type exception, avant tout déploiement partagé.
-  - Posée par : Architect
-  - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q32** · 2026-10-20 · open · Spring Boot 3.5 n'est plus maintenu en open source depuis le 2026-06-30 (3.5.16, dernière version) [document] (spring.io, 2026-06-25) : la revue de l'exception adr-002 du 2026-11-15 passe-t-elle à Spring Boot 4, et donc à la version de Spring Data MongoDB qui va avec (adr-018), avant la première story ?
@@ -632,3 +617,15 @@ _3 décisions remplacées, voir l'historique._
   - Raison : Acceptation tentée puis annulée dans le même passage : la porte de l'adr passe, mais la règle ticket-cites-replaced-adr rend une erreur par ticket in-progress ou ready qui cite adr-024, soit six erreurs et treize avertissements. Les corriger revient à éditer des tickets en cours de construction ou déjà ready (sty-102, 104, 106, 107, 119, 121) pour un changement qui ne touche que l'ordre de l'étape 5, ce que seuls sty-104 et sty-122 portent. Je ne l'accepte donc pas sans que l'orchestrateur ait décidé de ces citations. Conditions pour l'accepter : mettre adr-028 à la place d'adr-024 dans les références des six tickets (je les ai relus : leur sens ne change pas), puis relancer transition set adr-028 accepted --confirm avec ce verdict. Le contenu de l'adr n'est pas en cause. Les décisions architecture#d104 et sty-121#d7 restent lisibles ; d104 est remplacée par celle-ci.
   - Remplace : architecture#d104
   - Décidé par : reviewer
+- **d107** · 2026-11-03 · [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q27 : oui, le jeton du vault peut pousser en avance rapide sur la branche principale protégée de GitLab, avec le rôle Developer ou Maintainer, le plus bas que permettent les réglages de protection de la branche.
+  - Raison : Réponse donnée en personne par le product owner, qui relaie l'entreprise, le 2026-11-03. Elle lève l'[hypothèse] d'adr-025 sur ce droit. Le choix entre Developer et Maintainer suit les réglages de protection effectivement posés (main et agf-studio/*, adr-024) : l'architecte le fixe au provisionnement.
+  - Décidé par : product owner d'agf-studio (relais de l'entreprise)
+- **d108** · 2026-11-03 · [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q29 : oui, l'équipe ABD valide MongoDB pour agf-studio (adr-018), au sens de ck:4-bases-de-donnees-offre-de-service@3988ff9.
+  - Raison : Réponse donnée en personne par le product owner, qui relaie l'entreprise, le 2026-11-03. Le provisionnement (conteneur en local, MongoDB Atlas sur AWS) reste à faire dans les conditions de la contrainte d'entreprise (TLS, pas de compte d'administration).
+  - Décidé par : product owner d'agf-studio (relais de l'entreprise)
+- **d109** · 2026-11-03 · [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q31 : oui, la connexion par GitHub OAuth (adr-003) respecte la doctrine ck:7-securite#7-6-oidc-oauth2@6630f5f ; aucune dérogation à la sécurité n'est à demander.
+  - Raison : Réponse donnée en personne par le product owner, qui relaie l'entreprise, le 2026-11-03. La conformité est déclarée, non prouvée dans le vault : [hypothèse] aucune preuve écrite (PKCE, durées de vie) n'est jointe, à joindre si la revue de sécurité la demande.
+  - Décidé par : product owner d'agf-studio (relais de l'entreprise)
+- **d110** · 2026-11-03 · [déclaré] (product owner d'agf-studio, 2026-11-03) architecture#q28 (pratiques EKS, Kubernetes et CloudFront) n'est pas répondue : le product owner la donnera plus tard. Elle reste ouverte et non bloquante. Elle n'est pas nécessaire pour accepter le périmètre de ftr-014 ; elle l'est avant de construire les stories de déploiement partagé (ftr-014, « Terminé quand » n° 5).
+  - Raison : Instruction du product owner du 2026-11-03, consignée par l'analyste (exécution headless) ; aucune question n'est fermée ici.
+  - Décidé par : exécution headless

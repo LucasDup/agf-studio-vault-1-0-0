@@ -370,3 +370,30 @@ Origine : architecture · dropped · 2026-11-01 · - · r1
   - Bloquante : non
   - À revoir le : 2026-11-20
   - Raison : Sans objet : le back end clone les repositories de code liés (architecture#d89), la lecture des branches ne passe pas par un appel GitLab sans clone.
+
+Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (relais de l'entreprise) · r2
+- **q27** · 2026-10-20 · answered · Le jeton du vault a-t-il le droit de pousser en avance rapide sur la branche principale protégée de GitLab, et avec quel rôle minimal de son compte ? adr-024 fixe les prérequis de protection (main et agf-studio/*), la fusion en avance rapide et la résolution des conflits par le super agent arbitrée par l'utilisateur ; adr-024 sérialise les fusions d'un espace par le verrou d'espace ; adr-024 fait corriger par le super agent une erreur du contrôle. Reste seulement ce droit, qu'adr-025 tient pour [hypothèse] faute de pouvoir le vérifier sans pousser.
+  - Posée par : product owner d'agf-studio
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d107
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q27 : oui, le jeton du vault peut pousser en avance rapide sur la branche principale protégée de GitLab, avec le rôle Developer ou Maintainer, le plus bas que permettent les réglages de protection de la branche.
+
+Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (relais de l'entreprise) · r2
+- **q29** · 2026-10-20 · answered · L'équipe ABD valide-t-elle MongoDB pour agf-studio (conteneur en local, MongoDB Atlas sur AWS, adr-018) ? La contrainte ck:4-bases-de-donnees-offre-de-service@3988ff9 impose de la contacter avant tout choix ou provisionnement.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d108
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q29 : oui, l'équipe ABD valide MongoDB pour agf-studio (adr-018), au sens de ck:4-bases-de-donnees-offre-de-service@3988ff9.
+
+Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (relais de l'entreprise) · r1
+- **q31** · 2026-10-20 · answered · La connexion par GitHub OAuth (adr-003) respecte-t-elle ck:7-securite#7-6-oidc-oauth2@6630f5f (Authorization Code avec PKCE, validation d'un jeton OIDC signé, durées de vie de la doctrine) ? GitHub OAuth n'est pas un fournisseur OIDC : si la conformité ne se prouve pas, il faut demander une dérogation à la sécurité de l'entreprise, enregistrée en décision de type exception, avant tout déploiement partagé.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : architecture#d109
+  - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q31 : oui, la connexion par GitHub OAuth (adr-003) respecte la doctrine ck:7-securite#7-6-oidc-oauth2@6630f5f ; aucune dérogation à la sécurité n'est à demander.
