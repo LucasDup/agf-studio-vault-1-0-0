@@ -178,3 +178,7 @@ _1 décision remplacée, voir l'historique._
   - Posée par : exécution headless
   - Responsable : architect
   - Bloquante : non
+- **q6** · 2026-11-03 · open · Le texte de x-contract-rules.recovery.knownLimits, point 1, de conversations-v2-resolution-v1.json dit que « sty-105 [est] la story cliente » de la découverte par une session neuve : ce n'est plus exact, la découverte est livrée par sty-119 (back end) et le client de la reprise après panne par sty-120 (sty-105 ne garde que c1 à c4). Faut-il corriger ce texte par un erratum de plus, avec son empreinte ? Les contrats de ftr-015 sont gelés et d'autres fichiers les épinglent : l'analyste ne les change pas.
+  - Posée par : exécution headless
+  - Responsable : architect
+  - Bloquante : non

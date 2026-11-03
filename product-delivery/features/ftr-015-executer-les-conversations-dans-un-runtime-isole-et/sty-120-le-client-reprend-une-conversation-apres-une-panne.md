@@ -1,0 +1,79 @@
+---
+id: sty-120
+type: story
+title: "Le client reprend une conversation après une panne et dit ce que la reprise a perdu"
+status: draft
+template_version: 4
+requirements: [req-053, req-089]
+depends_on: [sty-103, sty-119]
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-120 · Le client reprend une conversation après une panne et dit ce que la reprise a perdu
+
+## Description
+
+Le navigateur reprend une conversation après une panne du back end, distingue chaque refus et chaque perte, et dit à l'utilisateur, avant qu'il n'écrive, que le Super agent repart sans le contexte du fournisseur.
+
+## Critères d'acceptation
+
+- `req-053#ac2` « Reprendre une conversation suspendue » — la demande de reprise, son suivi et son attente.
+- `req-053#ac3` « Travail nécessaire à la reprise perdu » — la perte de la conversation, dite sans clone vide.
+- `req-089#ac2` « Une publication impossible est visible » — la perte partielle, où l'approbation perdue est dite.
+
+Le critère `sty-120#c4` ne cite aucun requirement : l'avis du contexte perdu vient de ftr-015#d28, qu'aucun requirement ne porte encore.
+
+1. **Reprise suivie jusqu'au bout** (`sty-120#c1`)
+   **Étant donné** une conversation non close dont le runtime est suspendu, indisponible ou inconnu
+   **Quand** l'utilisateur demande la reprise
+   **Alors** le client relit la révision, envoie la reprise et suit l'Operation jusqu'à un état terminal
+   **Et** la phase awaiting-lease-expiry est montrée comme une attente, sans erreur ni seconde reprise
+   **Et** après cinq minutes d'attente sans fin, le client relit la conversation puis retente la reprise avec un requestId neuf
+   **Et** un état unknown ou blocked n'est jamais présenté comme une reprise réussie
+
+2. **Demande neuve ou renvoi** (`sty-120#c2`)
+   **Étant donné** une demande de reprise partie sans qu'aucune réponse soit reçue, puis une demande faite après un refus, un état unknown ou un état blocked
+   **Quand** le client envoie chacune
+   **Alors** le renvoi de la demande sans réponse garde son requestId et rend la même Operation
+   **Et** la nouvelle demande de l'utilisateur prend un requestId neuf
+
+3. **Refus et pertes distincts** (`sty-120#c3`)
+   **Étant donné** une reprise refusée ou une Operation lost de cause work-lost
+   **Quand** le client rend le résultat
+   **Alors** conversation-closed, revision-outdated (relire puis redemander), runtime-running (relire), work-lost en 410, la perte partielle (la conversation continue, l'approbation perdue est dite) et la perte de la conversation sont dits séparément
+   **Et** aucun clone vide ni appel v1 ne remplace le travail perdu
+
+4. **Contexte du fournisseur perdu** (`sty-120#c4`)
+   **Étant donné** une Operation de reprise terminée completed, ou lost de cause work-lost, pour une conversation dont l'état est en cours ou en attente de « OK »
+   **Quand** l'utilisateur peut de nouveau écrire
+   **Alors** le client lui dit, avant qu'il n'écrive, que le Super agent repart sans le contexte du fournisseur et que l'historique visible est conservé
+   **Et** l'avis reste affiché jusqu'à l'envoi de son premier message, y compris après un rechargement de la page
+   **Et** il n'apparaît ni pour une conversation fusionnée ou perdue par la reprise ni pour une continuation après revue
+
+## Limites
+
+- L'avis n'est pas rétabli après la fermeture de l'onglet, ni dans un autre navigateur ou sur un autre appareil : aucun champ de l'API ne porte le fait qu'une reprise a relancé un CLI neuf (ftr-015#q5).
+- Le client ne branche que sur le kind, l'état et la cause de l'Operation et sur l'état de la conversation, jamais sur le texte de la phase.
+- Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
+
+## Références
+
+- interface conversations (`conversations-v2-resolution-v1.json`) — reprise après panne, x-contract-rules.recovery
+- interface conversations (`conversations-v2.json`) — reprise et opérations, `conversations-v2#resumeDurableConversation`
+- ftr-015#d27, ftr-015#d28, ftr-015#d29
+- adr-025, sty-107#c6
+- sc-010, sc-016
+
+## Décisions
+
+- **d1** · 2026-11-03 · [déclaré] sty-120 est coupée de sty-105 et porte seule le client de la reprise après panne : le suivi de l'Operation de reprise avec son attente bornée, la distinction entre renvoi et nouvelle demande, les refus et pertes distincts, et l'avis du contexte du fournisseur perdu. [hypothèse] Le critère c4 discrimine l'avis sur l'état de la conversation (en cours ou en attente de « OK », ni fusionnée ni perdue) et sur le kind, l'état et la cause de l'Operation, jamais sur la phase, texte libre selon le contrat. [hypothèse] Pour que l'avis survive à une fermeture de l'onglet pendant l'attente, il faudrait garder le fait à la demande de reprise et non à l'état terminal ; ce que fait le client dans le navigateur n'étant pas un champ de l'API, c4 se limite au rechargement de la page et la suite (fermeture de l'onglet, autre navigateur ou appareil) va dans les Limites, avec ftr-015#q5. [hypothèse] Le critère c4 n'a pas de requirement, la story le dit : l'avis vient de ftr-015#d28, qu'aucun requirement ne porte ; faire porter ce comportement par un requirement relève de l'analyse des besoins (agf-capability).
+  - Raison : [déclaré] Instruction explicite de l'orchestrateur, sur la délégation du product owner du 2026-11-02, après la revue indépendante sty-105#d4 (constats 1, 3, 4 et 5) : couper sty-105 selon la coupe du reviewer. Cette décision est prise par l'exécution autonome, aucun humain ni rôle n'y a participé. [document] conversations-v2-resolution-v1.json, x-contract-rules.recovery : phases (le client ne branche que sur kind, state et cause, et l'attente d'awaiting-lease-expiry est bornée par un bail de cinq minutes ; au-delà, le client peut relire la conversation et retenter par un nouveau requestId), refusals (même requestId et même révision, même Operation ; même requestId avec une autre révision, 409 request-conflict), outcomes, nativeContext et client. ftr-015#d28 pour l'avis. req-053#ac2 et ac3, req-089#ac2 pour les critères c1 à c3. [observé] sc-010 (st36 et st37) ne décrit que la conversation locale éphémère et le serveur redémarré de la phase locale ; ni sc-010 ni sc-016 n'ont d'écran pour l'attente de reprise, les refus et pertes de reprise ni l'avis : une question non bloquante est posée au propriétaire UX.
+  - Décidé par : exécution headless
+
+## Questions ouvertes
+
+- **q1** · 2026-11-03 · open · Quels écrans et quels textes pour la reprise après panne : l'attente awaiting-lease-expiry, chaque refus et chaque perte (conversation fusionnée, révision périmée, runtime déjà actif, travail perdu, approbation perdue) et l'avis que le Super agent repart sans le contexte du fournisseur (ftr-015#d28) ? Ni sc-010 ni sc-016 ne les décrivent : leurs états st36 et st37 ne couvrent que la conversation locale éphémère. Sans écran, le constructeur devine la mise en page.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non

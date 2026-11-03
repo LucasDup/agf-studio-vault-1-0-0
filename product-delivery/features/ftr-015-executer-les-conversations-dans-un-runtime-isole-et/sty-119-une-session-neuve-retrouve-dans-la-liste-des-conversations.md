@@ -1,0 +1,67 @@
+---
+id: sty-119
+type: story
+title: "Une session neuve retrouve dans la liste des conversations durables celles de son utilisateur"
+status: draft
+template_version: 4
+requirements: [req-053]
+depends_on: [sty-103]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-119 · Une session neuve retrouve dans la liste des conversations durables celles de son utilisateur
+
+## Description
+
+Après un redémarrage du back end, une session neuve retrouve dans la liste les conversations de son utilisateur dans l'espace, sans en lier ni en reprendre aucune.
+
+## Critères d'acceptation
+
+- `req-053#ac1` « La liste montre l'état de chaque conversation » — la découverte par une session neuve, sans exposer ni un autre utilisateur ni un espace non autorisé.
+- `req-053#ac2` « Reprendre une conversation suspendue » — la liste permet à une session neuve de retrouver la conversation à reprendre ; la reprise elle-même est celle de sty-103.
+
+1. **Découverte par une session neuve** (`sty-119#c1`)
+   **Étant donné** un back end redémarré et une session neuve d'un utilisateur qui a, dans l'espace, des conversations de tous états liées à la session morte
+   **Quand** elle liste les conversations de l'espace
+   **Alors** la liste rend toutes les conversations de cet utilisateur dans cet espace avec leur état, y compris celles liées à la session morte
+   **Et** la lecture ne lie, ne reprend ni ne modifie aucune conversation
+
+2. **Frontières de la liste** (`sty-119#c2`)
+   **Étant donné** une conversation d'un autre utilisateur du même espace et une conversation du même utilisateur dans un autre espace
+   **Quand** une session neuve de l'utilisateur liste l'espace
+   **Alors** aucune de ces deux conversations n'y paraît
+   **Et** un droit sur l'espace retiré refuse la demande sans rendre de liste
+
+3. **Runtime tenu par une autre session** (`sty-119#c3`)
+   **Étant donné** une conversation de l'utilisateur dont le runtime est vivant sous une autre de ses sessions, une autre dont l'ouverture est encore en cours dans ce back end, et d'autres conversations de l'utilisateur
+   **Quand** une seconde session de l'utilisateur liste l'espace
+   **Alors** les deux premières sont omises de la page, sans la faire échouer
+   **Et** les autres conversations de l'utilisateur y paraissent
+
+4. **Refus qui font échouer la page** (`sty-119#c4`)
+   **Étant donné** une session révoquée ou un droit sur l'espace retiré pendant la lecture d'une page, ou une lecture de conversation dont le résultat est incertain
+   **Quand** la liste est lue
+   **Alors** toute la page échoue avec le refus d'origine
+   **Et** aucune ligne n'est omise à la place de ce refus
+
+## Limites
+
+- La route, le schéma et les champs de la liste ne changent pas ; le contrat dit déjà « conversations autorisées de l'espace ».
+- La reprise, sa règle de lecture et le rattachement d'une session neuve restent ceux de sty-103 (ftr-015#d27).
+- La liste d'une conversation fusionnée, abandonnée ou perdue ne change pas non plus : elle paraît avec son état.
+
+## Références
+
+- interface conversations (`conversations-v2.json`) — liste des conversations, `conversations-v2#listDurableConversations`
+- ftr-015#d27 et ftr-015#d29 (limite connue 1) — rattachement d'une session neuve et découverte à livrer
+- adr-024, adr-025
+- sc-016
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeRecords.java — la liste est filtrée par la session liée
+- agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java — liste, règle de lecture d'une session neuve et ouverture (le journal existe avant le runtime vivant)
+
+## Décisions
+
+- **d1** · 2026-11-03 · [déclaré] sty-119 est coupée de sty-105 et porte seule la pièce du back end de la découverte par une session neuve : la liste des conversations durables (listDurableConversations) rend celles de l'utilisateur dans l'espace sans exiger la session liée, et tout refus d'autorisation fait échouer la page, la seule omission par ligne étant celle d'une conversation au runtime tenu par une autre session (vivant, ou en cours d'ouverture dans ce back end). Elle cite req-053#ac1 et req-053#ac2. [hypothèse] Double propriété avec sty-028 (ftr-014, draft, req-053#ac1 à ac5) levée ainsi : sty-119 possède le comportement du back end de la liste sur le runtime de ftr-015, pour les parties de req-053#ac1 (une session neuve voit ses conversations et seulement les siennes) et de req-053#ac2 (elle les retrouve pour les reprendre) ; sty-028 garde l'état affiché de chaque conversation, la rétention configurable, l'abandon et la perte (ac3 à ac5) et consomme cette liste sans la réimplémenter. Le vault ne change pas sty-028 ici, de la feature ftr-014 non acceptée : si elle livre sa propre liste, elle dépend de sty-119.
+  - Raison : [déclaré] Instruction explicite de l'orchestrateur, sur la délégation du product owner du 2026-11-02, après la revue indépendante sty-105#d4 (constat 1, coupe proposée ; constat 2, fermeture de c8 ; constat 5, double propriété). Cette décision est prise par l'exécution autonome, aucun humain ni rôle n'y a participé. [observé] agf-studio-back@77669c4 : RuntimeRecords.conversations filtre sur sessionHash et RuntimeConversations.list appelle authorize, qui exige la session liée ; la page refuse tout (RuntimeConversationListTest) ; readable relance le refus d'origine (404 ou 401) pour un runtime vivant lié à une autre session, donc un traitement ligne par ligne de ce statut avalerait aussi une session révoquée en cours de page ou un droit retiré ; dans open, le journal est créé avant la mise en live du runtime, donc une ouverture en cours se lirait comme non vivante. [document] ftr-015#d29, limite connue 1 : la découverte d'une session neuve est un écart de listDurableConversations à livrer. req-053#ac1 et ac2 ; sty-028, Références : le contrat conversations est réutilisé depuis ftr-015. [hypothèse] L'omission d'une ouverture en cours est la lecture la plus prudente : la conversation appartient encore à la session qui l'ouvre ; elle devient lisible dès que l'ouverture s'achève ou que le back end redémarre. Index de la requête (kind, pseudonyme, espace, date) moins sélectif sans le filtre de session : à mesurer par le constructeur, sans changer la page.
+  - Décidé par : exécution headless
