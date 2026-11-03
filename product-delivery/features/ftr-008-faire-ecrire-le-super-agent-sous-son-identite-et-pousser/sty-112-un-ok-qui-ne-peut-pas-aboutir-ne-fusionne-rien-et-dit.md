@@ -66,9 +66,10 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - `agf-studio-front:src/app/app.routes.ts` — la route de saisie des jetons GitLab d'un vault existe déjà
 - `agf-studio-front:src/app/session/session-state.ts` — un `403` `space-forbidden` fait déjà passer l'application à l'état « accès refusé »
 
-## Questions ouvertes
+## Décisions
 
-- **q2** · 2026-11-03 · open · Le plafond de huit stories de comportement est atteint (sty-109 à sty-116, hors sty-108). Cette story réunit quatre refus de « OK » (ac4, ac5, ac8, ac10) et touche le back end et le front : faut-il la scinder en deux si une session ne la finit pas, et alors scinder aussi la feature, puisqu'elle compterait neuf stories de comportement ?
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non
+- **d1** · 2026-11-03 · [déclaré] Réponse à sty-112#q2 : sty-112 reste entière. Elle n'est scindée en une story du back end et une story du front que si une seule session de construction ne peut pas la finir ; la scission est alors faite par l'exécution qui le constate, et la scission de la feature qui en résulte (neuf stories de comportement, au-delà du plafond indicatif de huit) est acceptée d'avance. Les critères c1 à c4 et les refus de req-059 (ac4, ac5, ac8, ac10) ne changent pas.
+  - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03 (« pour le reste je vous fais confiance »), exécutée sans humain dans la boucle : aucun rôle n'a participé à cette décision. [hypothèse] Garder la story entière évite un découpage prématuré ; le signal de scission (une session ne la finit pas) est un fait de construction, non une prévision de l'analyste. ftr-008#q5 (ftr-008#d26) laisse sty-110 et sty-112 inchangées, donc la taille de sty-112 ne grandit pas.
+  - Décidé par : exécution headless
+
+## Questions ouvertes

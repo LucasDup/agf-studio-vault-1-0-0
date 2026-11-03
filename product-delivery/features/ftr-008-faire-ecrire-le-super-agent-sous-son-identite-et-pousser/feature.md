@@ -137,10 +137,8 @@ _3 décisions remplacées, voir l'historique._
   - Raison : Une dépendance de ftr-015 à ftr-008 aurait fermé un cycle entre features (ftr-008 dépend de ftr-015) ; correction demandée par l'orchestrateur.
   - Remplace : ftr-008#d24
   - Décidé par : exécution headless
+- **d26** · 2026-11-03 · [déclaré] Réponse à ftr-008#q5 : la classification fermée suffit. req-059#ac2, ac4 et ac8 sont remplis par la cause fermée de Copilot et la raison fermée de GitLab, rangées par le back end et par l'auxiliaire (ftr-008#d17), et non par le texte du fournisseur, qui n'est jamais dit à l'utilisateur ni écrit dans la réponse, l'Operation ou le journal. ftr-008#d17 est conservée telle quelle. sty-110 et sty-112 ne changent pas : aucun champ de texte du fournisseur, aucun critère de masque ou de troncature et aucune nouvelle version du contrat ne sont à écrire.
+  - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03 (« pour le reste je vous fais confiance »), exécutée sans humain dans la boucle : aucun rôle n'a participé à cette décision. [document] ftr-008#d17 : une énumération fermée garde l'invariant d'adr-019 et d'adr-010 sans reposer sur un masque de texte libre ; git-auxiliary interdit déjà de rendre un stderr. [hypothèse] Une cause fermée remplit « la cause donnée par Copilot » et « la raison donnée par GitLab » au sens de req-059 ; si le product owner exigeait un jour le texte, sty-110 et sty-112 seraient à refaire, ce que cette réponse écarte.
+  - Décidé par : exécution headless
 
 ## Questions ouvertes
-
-- **q5** · 2026-11-03 · open · req-059#ac2, ac4 et ac8 disent « la cause donnée par Copilot » et « la raison donnée par GitLab » : une classification fermée (par exemple « branche protégée », « permission « Copilot Requests » absente ») suffit-elle, ou le texte même du fournisseur doit-il être dit à l'utilisateur ? La classification évite qu'un jeton, un chemin ou un secret renvoyé par un crochet sorte dans la conversation [hypothèse] (ftr-008#d17). Si le texte du fournisseur est exigé, sty-110 et sty-112 seront à refaire : champ de texte masqué à la source dans l'auxiliaire et le back end, critères de masque et de troncature, nouvelle version du contrat.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : non
