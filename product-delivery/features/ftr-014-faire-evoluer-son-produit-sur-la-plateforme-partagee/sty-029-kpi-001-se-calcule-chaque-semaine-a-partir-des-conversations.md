@@ -2,7 +2,7 @@
 id: sty-029
 type: story
 title: "kpi-001 se calcule chaque semaine à partir des conversations, avec un pseudonyme stable"
-status: in-progress
+status: blocked
 template_version: 3
 requirements: [req-054]
 depends_on: [sty-020]
@@ -62,3 +62,10 @@ Les responsables du produit lisent kpi-001 pour chaque semaine calendaire, calcu
 - **d8** · 2026-10-23 · Passage au statut ready confirmé pour les stories de ftr-002 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Questions ouvertes
+
+- **q1** · 2026-11-03 · open · ftr-014 doit être acceptée par le product manager (agf-feature, Accept) avant que sty-029 reprenne : la feature est draft (ftr-014#d1 : son périmètre attend l'auxiliaire git et le pod Docker d'adr-025 et les réponses de l'entreprise ; ftr-014#d2 : son acceptation exige les preuves partagées) et ftr-014#q1, ouverte, n'est pas levée. La story a été démarrée à tort : agf-method acceptait in-progress sans contrôler la feature, alors que ready exige l'acceptation (feature-not-accepted). Sa spécification précède le journal durable de ftr-015 : après l'acceptation, elle demande une nouvelle revue indépendante avant ready.
+  - Posée par : exécution headless
+  - Responsable : product manager
+  - Bloquante : oui
