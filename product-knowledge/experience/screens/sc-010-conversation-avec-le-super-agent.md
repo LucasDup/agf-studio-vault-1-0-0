@@ -12,7 +12,7 @@ prototype: null
 
 ## Rôle
 
-La première version ftr-011 est locale et éphémère selon adr-009 : les descriptions partagées, authentifiées et persistantes ci-dessous restent la cible ultérieure, pas des fonctions activées par ce mode.
+Le mode local éphémère de ftr-011 reste distinct du mode durable de ftr-015. Le panneau durable livré est intégré à la coque ; il ne se réduit plus à un formulaire de diagnostic. Les états historiques de collaboration, fichiers joints et Neurones ci-dessous conservent leur portée de requirement : cette mise à jour visuelle ne les déclare pas tous réalisés.
 
 Discuter avec le super agent, qui prend la voix des autres agents (`prd#d34`), à plusieurs membres de l'espace dans la tranche partagée ; dans la cible, le panneau de conversation occupe le panneau droit de sc-017 et peut récupérer l'espace du panneau artefact masqué ; suivre la réponse au fil de l'eau et ouvrir la relecture sc-014 (`experience#d21`).
 Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisateur (`req-059`, `ftr-008`) ; une fois `ftr-009` livrée, le super agent lit à la demande les pages Neurones liées à l'espace, avec le token Neurones du membre, comme preuve (`req-062`) ; joindre un fichier ou une archive ZIP, déposé dans `inbox/` du worktree de la conversation et qui n'entre dans la branche principale que par « OK » (`req-067`, `adr-007`)
@@ -20,7 +20,7 @@ Connexion allumée, la conversation tourne avec le jeton GitHub de son utilisate
 ## Accès depuis
 
 Le bouton de conversation de la navigation ou de la page d'un artefact (sc-004) ; une ligne de sc-016 ; une étape de sc-012 ou de sc-015 ; lier, délier ou importer une page Neurones dans sc-013 (sc-013#st12)
-Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-017 restaure la conversation en cours (`experience#d21`).
+Quand le panneau de conversation est masqué, la bande de réouverture à droite de sc-017 restaure la conversation en cours (`experience#d21`).
 
 ## États
 
@@ -63,6 +63,10 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | st35 | Tour ayant modifié des fichiers | La fin du tour donne accès au diff indexé avant commit. Après approbation explicite seulement, le résumé expose le SHA approuvé et sa consultation ; la fin du workflow est distincte (adr-024). |
 | st36 | Conversation locale éphémère | Avant le premier envoi, annoncer que le redémarrage du serveur efface les conversations mais conserve fichiers et commits ; aucun indicateur de sauvegarde durable du conversation. |
 | st37 | Serveur local redémarré | Ancienne conversation indisponible ; ne pas récupérer, réenvoyer ni rattacher ses fichiers à une nouvelle conversation. Proposer une nouvelle conversation ; anciennes données de conversation invalidées. |
+| st38 | Ouverture durable en cours | Une progression explique la préparation ; le premier message explicitement soumis reste en attente jusqu’à vérification de l’ouverture et du contexte. Il peut être gardé en brouillon. |
+| st39 | État durable à relire | Une icône nommée « Actualiser l’état de la conversation » apparaît après interruption des lectures ou résultat non vérifié ; elle ne renvoie aucun message. Une demande de mutation incertaine garde sa commande textuelle distincte « Vérifier la même demande ». |
+| st40 | Tour refusé ou fournisseur indisponible | Formulation sûre selon la cause structurée reconnue ; aucune erreur brute ni cause de licence supposée. La reprise et le menu du compte restent accessibles si leur état l’autorise ; aucun renvoi automatique. |
+| st41 | Publication prouvée, nettoyage incomplet | La réussite de publication reste visible ; le nettoyage en attente, inconnu ou échoué est annoncé séparément. |
 
 ## Éléments et identifiants de test
 
@@ -109,8 +113,26 @@ Quand le panneau de conversation est masqué, l'accès en bas à droite de sc-01
 | Avis de durée de conversation locale (proposé) | `conversation-memory-notice` |
 | Message de serveur redémarré (proposé) | `conversation-runtime-changed` |
 | Ouvrir une nouvelle conversation locale (proposé) | `conversation-new-local` |
+| Panneau durable (présent dans le code) | `durable-conversation-panel` |
+| Fil durable (présent dans le code) | `durable-messages` |
+| Compositeur durable (présent dans le code) | `durable-message` |
+| Envoi explicite durable (présent dans le code) | `durable-send` |
+| Préparation initiale (présent dans le code) | `durable-opening-progress` |
+| Activité concise (présent dans le code) | `durable-activity` |
+| Explication d’opération (présent dans le code) | `durable-operation-feedback` |
+| Relire l’état sans envoi (présent dans le code) | `durable-operation-read` |
+| Vérifier la même mutation (présent dans le code) | `durable-reconcile` |
+| Reprise proposée (présent dans le code) | `durable-resume` |
+| Ouvrir la relecture des fichiers connus (présent dans le code) | `durable-review` |
 
 ## Interactions
+
+[observé] Front `4140e0b`, `runtime-conversation-pane`, `runtime-workspace-flow` et `runtime-conversation-store`. Le fil et le compositeur persistant partagent une colonne centrée ; les auteurs sont explicites, les références connues ouvrent l’artefact de la conversation au centre et la prose utilise le rendu sûr commun. La consultation n’efface pas le brouillon ni ne change le sujet de travail.
+
+La barre des changements apparaît seulement si un compte positif de fichiers est établi sur la version courante. Elle ne simule pas de trace d’outil ni de changement pour un simple échange. Le détail des identifiants et du cycle de vie reste repliable. Une progression normale n’affiche ni bouton permanent de relecture d’état ni avis répété ; l’icône de récupération apparaît seulement quand une vérification manuelle est nécessaire. Un flux sain encore actif ne devient pas une erreur à l’expiration du seul budget de sondage.
+
+Un résultat de tour terminé mais encore non vérifié garde les écritures bloquées jusqu’à une lecture cohérente. Une reprise explicite ne renvoie pas l’ancien message. Abandonner exige une confirmation liée à l’état relu ; un changement de conversation ou de révision invalide l’intention précédente. Les gardes de consentement, de brouillon et d’effet inconnu priment sur la disponibilité visuelle d’un contrôle.
+
 
 En mode local éphémère uniquement, la découverte local-spaces fournit le runtimeId. Son changement efface l’état client des anciennes conversations et leurs brouillons, sans toucher les onglets de lecture du vault. Le message distingue perte des conversations et conservation des fichiers/Git. Masquer, restaurer ou reconnecter dans le même processus garde la conversation ; redémarrer ne la garde pas. Pas d’écran de récupération ou de rétention ajouté.
 
@@ -119,7 +141,7 @@ Travailler sur cet artefact change explicitement le contexte, null affichant Esp
 Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne change pas le contexte du panneau de conversation (`experience#d21`).
 Dans ftr-011, « Travailler sur cet artefact » demande explicitement le changement ; le repère désigne l'artefact ou « Espace entier ». Un brouillon est conservé par conversation et contexte. Si A contient un brouillon non vide, une confirmation explique qu'il reste avec A : Annuler conserve A et son brouillon ; Confirmer sélectionne B avec son propre brouillon. Changer de contexte ne change jamais le cumul Git de la conversation ni les questions de A.
 La fermeture du panneau est un masquage ; les commandes « Interrompre » et « Abandonner » gardent leurs effets propres.
-La réouverture utilise le bouton fixe en bas à droite « Ouvrir la conversation », sans notification ni ouverture automatique ; sans conversation existante il ouvre la surface de démarrage sans envoyer de message. Cette fonction est hors ftr-012.
+La bande de réouverture restaure le panneau à droite sans notification inventée ni envoi automatique ; sans conversation existante, elle ouvre la surface de démarrage.
 Un tour modificateur ne crée aucun commit automatique. « Relire les changements » prépare le diff indexé dans sc-014 ; « Valider et enregistrer le commit » approuve son seul instantané. D’autres tours peuvent continuer dans la même branche, initialement feat/test. « Terminer et publier » déclenche séparément synchronisation main, fusion et push ; aucun succès avant preuve distante. Aucun SHA n’est annoncé avant approbation réussie, ni pour un échange sans modification.
 Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvre sa lecture normale dans sc-004. Dans les deux cas, le contexte de travail reste stable.
 
@@ -140,5 +162,8 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 - **d5** · 2026-10-29 · Mission47 : aucun SHA ou commit annoncé à la simple fin d’un tour. La conversation propose de relire l’index puis d’approuver son commit exact ; les tours suivants restent sur la branche. Terminer et publier est séparé, avec état réel de synchronisation/fusion/push. La perte des conversations au redémarrage et la conservation Git restent explicites.
   - Raison : But utilisateur prioritaire, sans faux statut de publication ni modification de contexte implicite.
   - Décidé par : UX designer, auteur mission47
+- **d6** · 2026-11-03 · [observé] Le panneau durable intègre le fil, les auteurs, les liens connus, le contexte et un compositeur persistant dans la coque. Une progression saine ne montre pas de commande permanente de relecture ; une icône nommée ne paraît que pour une vérification nécessaire. La vérification d’une mutation incertaine reste une commande textuelle distincte. Les changements sont affichés seulement après preuve courante d’un compte positif ; reprise, abandon et publication gardent leurs confirmations et barrières d’incertitude.
+  - Raison : Demandes du product owner d’alignement sur la maquette, de conversation utilisable, puis de simplification de la commande de relecture. Front 4140e0b ; vérifications de garde et fixtures conservées, sans preuve générale de fournisseur réel ni ajout de traces d’outils fictives.
+  - Décidé par : UX designer, réconciliation des demandes du product owner
 
 ## Questions ouvertes

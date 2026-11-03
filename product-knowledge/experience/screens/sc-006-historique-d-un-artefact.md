@@ -16,7 +16,7 @@ Lire les modifications avec leur date, leur auteur et leur résumé, et le diff 
 
 ## Accès depuis
 
-Le lien Historique situé après le corps Markdown complet de la page de l’artefact (sc-004). La proposition de chronologie décrite en question ouverte ne change pas cette vue existante.
+La vue Historique de la barre de sc-004, à côté de Contenu, Propriétés, Liens et Journal. L’adresse existante `/artifacts/:key/history` ouvre cette même vue dans l’onglet retenu ; elle ne crée plus une page de lecture distincte.
 
 ## États
 
@@ -32,6 +32,7 @@ Le lien Historique situé après le corps Markdown complet de la page de l’art
 
 | Élément | data-testid |
 |---|---|
+| Vue Historique conservée dans le lecteur (présent dans le code) | `artifact-history-view` |
 | Liste des modifications | `artifact-history-list` |
 | Une modification | `artifact-history-entry` |
 | Date d'une modification | `artifact-history-entry-date` |
@@ -49,6 +50,16 @@ Le lien Historique situé après le corps Markdown complet de la page de l’art
 | Pastille d'un changement de statut | `artifact-history-diff-status-badge` |
 | Message d'absence de différence | `artifact-history-no-difference-message` |
 
+## Interactions
+
+La frise montre les versions réelles, de la plus récente à la plus ancienne, avec date, auteur et sujet du commit. Les marqueurs s’alignent sur ceux du Journal ; une version choisie remplit son point en navy, sans encadrer toute l’entrée.
+
+Les cases natives sélectionnent deux versions pour la comparaison ; une version unique conserve le traitement de première version. Le diff reste une comparaison de mots dans le corps rendu : fond vert pour les ajouts, rouge pour les retraits, avec retrait barré et annonces textuelles pour ne pas porter le sens par la seule couleur. Les deux statuts et Passage suivant gardent leurs fonctions. Ce diff ne se confond pas avec les fichiers sources de sc-014.
+
+Le titre et l’onglet de l’artefact restent montés pendant la consultation. Précédent/Suivant et le rechargement rétablissent la vue depuis son adresse ; retourner à Contenu ne crée pas de deuxième onglet. Les sélections de versions conservées en mémoire sont revalidées à la prochaine lecture de l’historique. Une vue inactive ne poursuit pas ses requêtes. Journal reste une vue distincte : aucune correspondance entre commit et décision n’est déduite.
+
+[observé] Front `4140e0b`, composants `artifact-page`, `artifact-history` et `decision-log` ; vérification sur données de test isolées à 800 et 1440 px : vues, navigation précédente/suivante, rechargement, comparaison et absence de débordement. Ces observations ne valent ni acceptation globale des stories ni preuve d’un fournisseur réel.
+
 ## Décisions
 
 - **d2** · 2026-10-23 · La phrase qui date les changements au-dessus du diff a un identifiant de test, `artifact-history-diff-heading`, et la commande « Passage suivant » un autre, `artifact-history-diff-next`.
@@ -60,6 +71,9 @@ _1 décision remplacée, voir l'historique._
 - **d3** · 2026-10-29 · [proposition, non adoptée] La coordination recommande un seul accès Historique en pied de lecture, ouvrant au centre une chronologie filtrable : modifications Git avec date/auteur/sujet puis diff ; décisions de méthode, remplacements et questions résolues vers leur détail. Le retour conserverait la position de lecture. Git resterait la source des versions et aucun lien commit–décision ne serait déduit. Les questions ouvertes et toutes les entrées historiques resteraient accessibles. Le choix entre cette chronologie unifiée et deux vues distinctes reste à confirmer ; les contrôles actuels Historique et Journal sont conservés en attendant.
   - Raison : Provenance : proposition de la coordination après les demandes utilisateur « repenser l’historique » et « Et pour historique ». Aucune préférence explicite n’a confirmé le modèle ; ni nouveau requirement ni feature ni changement de req-024 à req-026.
   - Décidé par : UX designer, correction auteur de mission 36
+- **d4** · 2026-11-03 · [observé] Historique est une vue du même artefact : titre et onglet conservés, route /artifacts/:key/history toujours valide, cases de comparaison et diff dans la même lecture. La frise reste distincte du Journal ; aucun rapprochement commit–décision n’est déduit. Le point choisi est rempli en navy, sans contour de toute l’entrée. Les retraits du diff de mots restent barrés sur fond rouge, avec annonces textuelles.
+  - Raison : Demande du product owner d’intégrer Historique au lecteur puis vérifications isolées au front 4140e0b : précédent/suivant, rechargement, comparaison et largeur à 800/1440 px. La proposition de chronologie unifiée sc-006#q1 demeure une possibilité future non adoptée, non un blocage de la vue livrée.
+  - Décidé par : UX designer, réconciliation des demandes du product owner
 
 ## Questions ouvertes
 

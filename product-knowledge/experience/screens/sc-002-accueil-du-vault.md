@@ -14,18 +14,20 @@ prototype: null
 
 Lire l'aperçu : le nombre d'artefacts par type et par statut, regroupés en cours, prévu et en vigueur, et lister les artefacts d'un statut (`req-030`)
 La cible est un récapitulatif de l'état du produit qui incite à reprendre un travail concret, par exemple répondre aux questions ouvertes d'une capability ; une invitation ouvre d'abord l'artefact concerné (`experience#d20`).
-Dans ftr-012, l'arbre de sc-017 remplace la liste exhaustive systématique ; les comptes et le filtre de req-030 restent sur l'aperçu et ouvrent la liste filtrée de sc-003 au centre. ftr-013 ajoute les invitations ; demande libre et raccourcis conversationnels restent la cible de ftr-011. Aucun faux état « aucune question » dans la tranche navigation.
+L’arbre remplace la liste exhaustive systématique. L’accueil livré commence par une demande de conversation ; les reprises, l’activité et les volumes restent des données réelles distinctes, sans envoi ni attribution personnelle supposés.
 
 ## Composition de l’accueil
 
-La photo IMG_4850 du 2026-10-29 inspire l’espace de respiration, une invitation claire et des actions courtes [document]. Son nom personnel, sa marque, ses dépenses et courbes ne sont pas des données du produit.
+[déclaré] L’alignement demandé reprend la maquette de référence (src-010, src-013) avec les données réellement disponibles. [observé] Front `4140e0b`, `vault-page`, `vault-overview` et `vault-activity`.
 
-1. Nom du produit lu dans le PRD ; à défaut, nom de l’espace configuré. Titre « Reprendre le travail sur votre produit ». L’espace reste identifié.
-2. Bloc unique « Questions à poursuivre » : première invitation avec l’action principale « Ouvrir la question », puis au plus deux invitations secondaires avec lien « Ouvrir ». Titre d’artefact, clé, texte de question, date et mention « Bloquante » si vraie ; le texte revient à la ligne. Pas de file dupliquée « Attend votre réponse » : aucune attribution personnelle ni attente d’agent n’est déduite des questions documentaires.
-3. Cible ftr-011 : accès « Que souhaitez-vous faire ? », puis « Cadrer un besoin », « Préciser une question », « Comprendre la méthode ». Ils ouvrent la conversation à droite et préparent un brouillon visible et éditable, jamais envoyé implicitement. La demande libre appartient à son compositeur ; aucune seconde conversation n’est créée au centre. Dans ftr-013, simple mention « La conversation sera disponible dans une prochaine étape », sans champ factice ni bouton d’envoi.
-4. « Artefacts du produit » : groupes et comptes par type/statut de design#cp15. Les pastilles de statut gardent leur filtre vers sc-003 ; les groupes sont informatifs. Ce sont des volumes, pas un pourcentage de réalisation. Ni courbes, ni consommation, ni score sans source et période réelles.
+1. Identité du produit et demande libre dans une colonne centrale aérée ; l’envoi est explicite, avec un bouton circulaire et un contexte de travail visible.
+2. « Questions à poursuivre » : au plus trois liens compacts vers les références sélectionnées par le serveur. Le texte complet se lit dans l’artefact ciblé ; aucune attribution personnelle ni attente d’agent n’est déduite.
+3. « Activité » : période de 60 jours UTC, bande quotidienne et trois tuiles avec petits histogrammes. « Vos conversations » porte sur la session authentifiée courante ; « Commits » sur l’historique principal du vault ; « Artefacts produits » sur les créations encore présentes dans le catalogue. Un renommage ne constitue pas une création. Ce n’est pas une mesure globale de tous les membres ni un indicateur de performance.
+4. « Artefacts du produit » conserve les volumes par type/statut et le filtre vers sc-003. La progression de la méthode reste consultable séparément ; aucun pourcentage de réalisation n’est déduit de l’activité.
 
-Sur petite largeur, les blocs s’empilent dans cet ordre sans défilement horizontal. Une seule action visuellement principale ; filtres utilisables au clavier, focus visible et retours asynchrones annoncés sans voler le focus.
+Le chargement des invitations, de l’activité Git et des conversations est indépendant. Une source inconnue ou indisponible affiche son état, jamais un faux zéro ; la bande indique quand ses données sont partielles. Les dates et comptes quotidiens sont lisibles au clavier et par leur nom accessible. Une petite commande Actualiser est proposée lorsqu’une lecture doit être reprise. Aucune note d’implémentation Git ne surcharge le bas des tuiles.
+
+Sur une fenêtre de bureau compacte, les blocs s’empilent sans débordement du document. La navigation, la saisie et les liens restent utilisables au clavier.
 
 ## Accès depuis
 
@@ -37,6 +39,9 @@ L'espace ouvert par sc-001 ; la navigation commune de sc-017 (`experience#d20`).
 |---|---|---|
 | st1 | Chargement | Message d'état « Chargement… » à la place de l'aperçu `[hypothèse]` |
 | st2 | Vault sans artefact | Message d'état « Ce vault ne contient aucun artefact. » ; aucun compte, et la liste n'a rien à montrer (`req-015#ac3`, `req-030#ac3`) (vaut aussi pour la liste de sc-003) |
+| st3 | Activité en lecture | Période et attente annoncées, aucun zéro provisoire. |
+| st4 | Activité partielle ou indisponible | Chaque source conserve son état ; les comptes connus restent distincts des tirets et du message d’indisponibilité. |
+| st5 | Session ou espace changé, autorisation de lancement requise | Les lectures actives sont annulées et les anciens résultats effacés ; aucune activité de la session précédente n’est présentée. |
 
 ## Éléments et identifiants de test
 
@@ -55,6 +60,12 @@ L'espace ouvert par sc-001 ; la navigation commune de sc-017 (`experience#d20`).
 | État de la lecture des invitations | `vault-home-resume-status` |
 | Relancer la lecture | `vault-home-resume-retry` |
 | Question courante ou archivée dans la lecture centrale | `artifact-resolved-question` |
+| Activité des 60 jours (présent dans le code) | `vault-activity` |
+| Période d’activité (présent dans le code) | `activity-period` |
+| Conversations de la session (présent dans le code) | `activity-conversations` |
+| Commits du vault (présent dans le code) | `activity-commits` |
+| Artefacts produits (présent dans le code) | `activity-artifacts` |
+| Actualiser l’activité (présent dans le code) | `activity-retry` |
 
 ## Interactions
 
@@ -75,7 +86,7 @@ Une question ouverte devient visible. Une question répondue, abandonnée ou dé
 | Résolution au clic indisponible | Erreur réessayable dans la lecture ciblée ; jamais assimilée à une question close ou ouverte |
 | Nouvelle sélection ou changement d’espace | Les réponses dépassées ne changent ni espace, ni onglet actif, ni focus, conformément à req-087 |
 
-Les raccourcis futurs suivent req-080 : contexte visible, confirmation avant changement avec brouillon ; Annuler conserve contexte et brouillon précédents. Une invitation seule ne déplace jamais le contexte de conversation.
+Les raccourcis conversationnels suivent req-080 : contexte visible, confirmation avant changement avec brouillon ; Annuler conserve contexte et brouillon précédents. Une invitation seule ne déplace jamais le contexte de conversation.
 
 ## Décisions
 
@@ -88,8 +99,10 @@ Les raccourcis futurs suivent req-080 : contexte visible, confirmation avant cha
 - **d3** · 2026-10-29 · [déclaré] Les comptes et le filtre restent dans l'aperçu ; la liste filtrée est au centre. Dans ftr-011 seulement, au plus trois invitations, une par artefact, triées bloquantes puis anciennes puis clé/question ; données indisponibles distinctes de zéro question. Ouvrir n'envoie rien.
   - Raison : Mission 01 ; req-082 précise les critères sans modifier req-030.
   - Décidé par : UX et produit, délégation du product owner
-- **d4** · 2026-10-29 · [déclaré] Mission 11 : la référence photographique conduit à l’identité du produit, une invitation principale et au plus deux autres dans « Questions à poursuivre », puis les volumes et filtres existants. ftr-013 livre la reprise sans conversation ; ftr-011 garde la demande libre et les raccourcis qui préparent un brouillon à droite. La résolution au clic montre aussi les questions archivées.
-  - Raison : Le produit invite à une action réelle sans inventer attribution personnelle, avancement, consommation ni conversation disponible. Les décisions antérieures restent conservées ; la livraison de req-082 est désormais portée par ftr-013.
-  - Décidé par : UX designer, délégation du product owner
+- **d5** · 2026-11-03 · [déclaré] L’accueil reprend la composition de la maquette avec demande libre en premier, liens compacts vers les questions à poursuivre, activité réelle puis volumes d’artefacts. [observé] Les trois tuiles et la bande portent sur 60 jours UTC : conversations de la session courante, commits du vault et artefacts créés encore présents. Les sources restent indépendantes ; indisponibilité ou lecture partielle ne devient jamais zéro. Aucun score ou consommation n’est inventé.
+  - Raison : Alignement demandé sur la maquette et demande explicite de graphiques d’activité ; front 4140e0b, composants vault-page/vault-overview/vault-activity. Les invitations gardent leur résolution exacte, leur ordre et l’absence d’envoi implicite.
+  - Remplace : sc-002#d4
+  - Décidé par : UX designer, réconciliation des demandes du product owner
+_1 décision remplacée, voir l'historique._
 
 ## Questions ouvertes

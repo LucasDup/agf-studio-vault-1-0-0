@@ -16,7 +16,7 @@ Lire les décisions et les questions du vault, du plus récent au plus ancien, c
 
 ## Accès depuis
 
-Le bloc Journal des décisions, fermé par défaut, situé après le corps Markdown complet de la lecture de l’artefact qui possède des entrées courantes ou historiques. Le titre précise sa clé ; filtrer les entrées de l'API existante par origin, sans perdre celles dont source vaut history. Aucun accès générique dans la navigation. En cas d'erreur, présenter l'indisponibilité et Réessayer ; ne pas conclure à un journal vide.
+La vue Journal de la barre de sc-004, dans le même onglet que Contenu et Historique. La frise est visible directement, sans accordéon préalable. Les entrées de l’API restent filtrées par origin égal à la clé canonique, y compris celles dont la source est history. Aucun accès générique dans la navigation ; indisponibilité et vide restent distincts.
 
 ## États
 
@@ -34,7 +34,10 @@ Le bloc Journal des décisions, fermé par défaut, situé après le corps Markd
 
 | Élément | data-testid |
 |---|---|
-| Accès au journal dans le contexte de l’artefact | `decision-log-nav-link` |
+| Ancien accès au journal, conservé comme repère historique | `decision-log-nav-link` |
+| Vue Journal du lecteur (présent dans le code) | `artifact-journal-view` |
+| Journal direct (présent dans le code) | `artifact-journal` |
+| Actualiser ou réessayer le journal (présent dans le code) | `artifact-journal-refresh` |
 | Liste du journal des décisions | `decision-log-list` |
 | Une entrée du journal | `decision-log-entry` |
 | Date d'une entrée | `decision-log-entry-date` |
@@ -50,7 +53,13 @@ Le bloc Journal des décisions, fermé par défaut, situé après le corps Markd
 
 ## Interactions
 
-Historique et Journal des décisions se trouvent tous deux après le corps Markdown complet dans la lecture de l’artefact ; le journal est fermé par défaut, avec les états vide, indisponible et Réessayer distincts. Son ouverture et la position du lecteur se conservent lors du masquage/restauration ; une ancre explicite du corps garde sa priorité. Les entrées courantes, historiques et les questions ouvertes restent accessibles, filtrées par l’origine exacte de l’artefact. Le texte long et les métadonnées du journal se replient sans troncature ni débordement du lecteur. Aucun regroupement Git/méthode n’est implicitement adopté par ce placement.
+La frise affiche directement les décisions et questions, de la plus récente à la plus ancienne, avec un marqueur creux, le type, la référence, la date, l’état ou la raison historique et le texte. Le rôle, la source, les remplacements et les déplacements restent accessibles ; le texte est échappé et se replie sans troncature.
+
+Une petite commande à icône porte le nom accessible et l’infobulle « Actualiser le journal », ou « Réessayer le journal » après erreur. Elle est désactivée pendant la lecture. Aucun grand bouton textuel ni retour à l’aperçu n’est ajouté sous la frise. La barre de vues permet de revenir à Contenu ou Historique.
+
+Quitter la vue, masquer l’onglet ou changer d’espace/session annule la lecture active et empêche une ancienne réponse d’être affichée dans le nouveau contexte. Une ancre du document conserve sa priorité et ouvre Contenu. Les mêmes entrées courantes/historiques et questions ouvertes restent visibles : la présentation ne fusionne pas le journal avec l’historique Git.
+
+[observé] Front `4140e0b`, composants `artifact-page`, `artifact-history` et `decision-log` ; vérification sur données de test isolées à 800 et 1440 px : vues, navigation précédente/suivante, rechargement, comparaison et absence de débordement. Ces observations ne valent ni acceptation globale des stories ni preuve d’un fournisseur réel.
 
 ## Décisions
 
@@ -60,6 +69,8 @@ Historique et Journal des décisions se trouvent tous deux après le corps Markd
 - **d2** · 2026-10-29 · Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
   - Raison : Le contexte est porté par origin dans le contrat existant, historique compris.
   - Décidé par : UX designer
-- **d3** · 2026-10-29 · [déclaré] Historique et Journal des décisions se trouvent tous deux après le corps Markdown complet dans la lecture de l’artefact ; le journal est fermé par défaut, avec les états vide, indisponible et Réessayer distincts. Son ouverture et la position du lecteur se conservent lors du masquage/restauration ; une ancre explicite du corps garde sa priorité. Les entrées courantes, historiques et les questions ouvertes restent accessibles, filtrées par l’origine exacte de l’artefact. Le texte long et les métadonnées du journal se replient sans troncature ni débordement du lecteur. Aucun regroupement Git/méthode n’est implicitement adopté par ce placement.
-  - Raison : Placement et repli éprouvés sur le frontend 5849729 par report34 ; ceci n’adopte pas une nouvelle chronologie ni une correspondance entre commit et décision.
-  - Décidé par : UX designer, correction auteur de mission 36
+- **d4** · 2026-11-03 · [déclaré] La vue Journal de l’artefact montre directement sa frise, sans accordéon ni retour à l’aperçu en pied. Une petite icône Actualiser/Réessayer avec nom accessible remplace le grand bouton. Filtrage d’origine, ordre, dates, rôles, états, raisons historiques, remplacements et destinations restent visibles. Une vue inactive annule sa lecture ; indisponibilité n’est jamais assimilée au vide.
+  - Raison : Demande explicite du product owner à partir de l’écran Journal. Front 4140e0b ; observations isolées à 800/1440 px, sans débordement ni violation axe détectée dans ces fixtures. Ce constat ne modifie ni les données ni les statuts des artefacts.
+  - Remplace : sc-007#d3
+  - Décidé par : UX designer, réconciliation des demandes du product owner
+_1 décision remplacée, voir l'historique._

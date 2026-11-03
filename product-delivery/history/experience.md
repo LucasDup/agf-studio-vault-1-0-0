@@ -67,6 +67,19 @@ Origine : experience · replaced · 2026-11-02 · exécution headless · r1
   - Décidé par : UX designer, correction auteur de mission 36
   - Remplacée par : experience#d31
 
+Origine : experience · replaced · 2026-11-03 · UX designer, réconciliation des demandes du product owner · r1
+- **d31** · 2026-11-02 · [déclaré] Les liens sortants et entrants et le graphe local de sc-005 restent dans la navigation gauche existante, dans « Liens de cet artefact », repliable et identifié par le titre et la clé de l’artefact courant. Le graphe interactif précède son complément de liens textuels accessibles, conformément à experience#d30 et sc-005#d4. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Le corps bénéficie de la largeur ainsi libérée. La cible est le navigateur sur poste de travail uniquement (prd#d52) : les prescriptions spécifiques de navigation à 700 px et moins ne sont plus des obligations produit ni des critères de livraison. Le redimensionnement d’une fenêtre de bureau, l’accès aux commandes, le clavier et le focus restent dans le périmètre, sans nouvelle largeur minimale. Historique et Journal des décisions restent après le corps Markdown complet de l’artefact ; le journal est fermé par défaut, avec les états vide, indisponible et Réessayer distincts. Son ouverture et la position du lecteur se conservent lors du masquage/restauration ; une ancre explicite du corps garde sa priorité. Les entrées courantes, historiques et les questions ouvertes restent accessibles, filtrées par l’origine exacte de l’artefact. Le texte long et les métadonnées se replient sans troncature ni débordement. Aucun regroupement Git/méthode n’est implicitement adopté.
+  - Raison : Confirmation directe du product owner : « No mobile, we don't want mobile » (prd#d52), déjà documentée par src-010. La décision remplacée est conservée dans l’historique ; les autres comportements de navigation, de lecture et d’accessibilité sont maintenus.
+  - Remplace : experience#d28
+  - Décidé par : exécution headless
+  - Remplacée par : experience#d32
+
+Origine : experience · replaced · 2026-11-03 · UX designer, réconciliation des demandes du product owner · r1
+- **d29** · 2026-10-29 · Mission 44 : navigation par dossiers sourcePath sans type synthétique, cinq living à la racine avec leur casse, clé redondante masquée et commandes attachées aux onglets selon design. La conversation locale signale sa durée limitée au serveur et distingue redémarrage de simple masquage/reconnexion ; fichiers et Git restent sur disque. Aucun nouvel écran de récupération ; chronologie unifiée non adoptée.
+  - Raison : [déclaré] Choix utilisateur local sans persistance et direction UI ; état des implémentations non évalué ici.
+  - Décidé par : UX designer, auteur mission 44
+  - Remplacée par : experience#d33
+
 ## Questions ouvertes
 
 Origine : experience · corrected · - · - · r1

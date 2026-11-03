@@ -23,6 +23,33 @@ Origine : design · replaced · 2026-11-02 · exécution headless · r1
   - Décidé par : UX designer, correction auteur de mission 36
   - Remplacée par : design#d24
 
+Origine : design · replaced · 2026-11-03 · UX designer, réconciliation des demandes du product owner · r1
+- **d23** · 2026-10-31 · Le fichier de tokens du front (`src/tokens.css`) déclare désormais toute la palette du design system (photon-tint, photon-strong, cyan, orange, pink, green et leurs tint/strong, chart-context, chart-highlight, chart-band) aux valeurs de src-005, plus les ajouts d'agf-studio proposés au design system par la revue de la maquette (rampe de graphique chart-1 à chart-4, couleurs de diff diff-add/diff-del et leurs fonds, surface-soft, line-soft, durées dur/dur-fast et courbe ease). Aucun usage ne change : le diff du front reste en navy-tint et surface, le lanceur de conversation en navy, le seul bouton principal en sun ; `design.spec.ts` vérifie les valeurs et l'absence d'usage des couleurs de diff. Les tokens de dimensions de la coque de la maquette (rail-w, strip-w, pane-head-h, row-h, icon-btn) ne sont pas portés : le front n'a pas de rail. Décision du product owner.
+  - Raison : la maquette validée le 2026-10-31 (`inbox/revue-app-agf-studio-2026-10-31/maquette/index.html`, revue dans `src-013`) et le front construit divergent sur quatre points : bouton principal sun partout contre navy comme accent de travail ; panneau de conversation permanent contre lanceur flottant ouvrant une colonne ; rail et onglets contre panneau de navigation avec recherche ; diff aux couleurs git contre navy-tint/surface. Porter les tokens arrête la divergence sur la couleur sans préjuger du reste : rejoindre la maquette est une refonte de coque, pas un restylage. Les quatre points et les huit choix de la § 5 de la revue restent au product owner ; ils relèvent de design#q15, design#q17, design#q25 et design#q26.
+  - Alternatives écartées : porter aussi les usages de la maquette (diff git, bouton principal sun sur le lanceur) : écarté, ce sont des décisions ouvertes (design#q25). Ne rien porter et laisser la maquette seule porter la palette : écarté, les deux fichiers dérivent déjà. Faire de la maquette la source des tokens : écarté, req-068 fait du fichier de tokens du front le seul endroit où une valeur s'écrit.
+  - À revoir le : à la réponse du product owner aux choix de la § 5 de la revue, au plus tard à la prochaine revue de design#d1.
+  - Décidé par : product owner d'agf-studio
+  - Remplacée par : design#d25
+
+Origine : design · replaced · 2026-11-03 · UX designer, réconciliation des demandes du product owner · r1
+- **d24** · 2026-11-02 · [déclaré] Les liens sortants et entrants et le graphe local de sc-005 restent dans la navigation gauche existante, dans « Liens de cet artefact », repliable et identifié par le titre et la clé de l’artefact courant. Le graphe interactif précède son complément de liens textuels accessibles, conformément à experience#d30 et sc-005#d4. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Le corps bénéficie de la largeur ainsi libérée. La cible est le navigateur sur poste de travail uniquement (prd#d52) : les prescriptions spécifiques de navigation à 700 px et moins ne sont plus des obligations produit ni des critères de livraison. Le redimensionnement d’une fenêtre de bureau, l’accès aux commandes, le clavier et le focus restent dans le périmètre, sans nouvelle largeur minimale. Le corps Markdown utilise la largeur disponible dans le panneau central, sans réserve latérale pour les liens ou le graphe et sans plafond de 72 caractères. Les espacements existants gutter et space-md restent ceux des fenêtres de bureau ; leur adaptation ne vaut pas engagement de support mobile. La table source conserve ses identifiants entiers, par exemple cp1 ; son défilement horizontal reste local et accessible au clavier.
+  - Raison : Confirmation directe du product owner : « No mobile, we don't want mobile » (prd#d52), déjà documentée par src-010. La décision remplacée est conservée dans l’historique ; les autres comportements de navigation, de lecture et d’accessibilité sont maintenus.
+  - Remplace : design#d20
+  - Décidé par : exécution headless
+  - Remplacée par : design#d26
+
+Origine : design · replaced · 2026-11-03 · UX designer, réconciliation des demandes du product owner · r1
+- **d18** · 2026-10-29 · cp35 emploie diff2html 3.4.56 core unifié selon adr-017, avec fichiers et commandes natifs accessibles. Les ajouts sont marqués + et un fond navy-tint ; les retraits sont marqués − et un texte barré sur surface, sans couleur signifiant un jugement métier. Le patch original reste accessible. Retour à la lecture et navigation de fichiers selon sc-014 ; aucune extension à sc-006.
+  - Raison : Choix délégué sur l’évaluation source du rapport 18 ; tokens existants, pas de nouvelle couleur.
+  - Décidé par : UX designer
+  - Remplacée par : design#d27
+
+Origine : design · corrected · 2026-11-03 · - · r1
+- **d27** · 2026-11-03 · [observé] La relecture durable présente des cartes de fichiers sources, des gouttières +/− et le patch complet ; la liste reste celle du manifeste. Ajouts et retraits emploient les fonds vert/rouge de la maquette et ne portent aucun jugement métier. Le diff source n’utilise pas le barré ; l’historique de mots le conserve pour les retraits, avec annonces textuelles. L’identité de la revue, son intégralité et les gardes d’accord exact restent inchangées.
+  - Raison : Alignement demandé sur la maquette (src-010, src-013), réalisé et vérifié au front 4140e0b. Le lecteur durable conserve les parties non structurées et le texte source original ; l’historique ne perd pas le sens des retraits au profit de la seule couleur.
+  - Remplace : design#d18
+  - Décidé par : UX designer, réconciliation des demandes du product owner
+
 ## Questions ouvertes
 
 Origine : design · answered · - · - · r1

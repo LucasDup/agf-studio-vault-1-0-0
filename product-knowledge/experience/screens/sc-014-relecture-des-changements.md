@@ -12,7 +12,7 @@ prototype: null
 
 ## Rôle
 
-Relire le diff natif de l’index avant tout commit, approuver cet instantané puis, séparément, terminer explicitement le workflow pour synchroniser main, fusionner et pousser (adr-024, req-088). Consulter les commits déjà approuvés et leur cumul reste possible. Les anciens états de compte/profil partagé décrivent leur cible historique, sans activer l’authentification en local.
+Relire le diff natif de l’index avant tout commit, approuver cet instantané puis, séparément, terminer explicitement le workflow pour synchroniser main, fusionner et pousser (adr-024, req-088). Consulter les commits déjà approuvés et leur cumul reste possible. Les profils local éphémère et durable conservent leurs contrats propres ; les raffinements visuels ne modifient ni l’authentification ni les gardes d’approbation.
 
 ## Accès depuis
 
@@ -65,12 +65,25 @@ Relire le diff natif de l’index avant tout commit, approuver cet instantané p
 | Approuver le commit indexé (proposé) | `change-review-commit-button` |
 | Message de révision périmée (proposé) | `change-review-stale-message` |
 | Point produit du conflit (proposé) | `change-review-conflict-point` |
+| Centre durable de lecture/relecture (présent dans le code) | `durable-center` |
+| Cartes de diff durable (présent dans le code) | `durable-review-diff` |
+| Source brute complète (présent dans le code) | `durable-review-raw` |
+| Confirmation de lecture complète (présent dans le code) | `durable-review-confirm` |
+| Approbation de l’instantané (présent dans le code) | `durable-approve` |
+| Confirmation de publication (présent dans le code) | `durable-publication-confirm` |
+| Terminer et publier en durable (présent dans le code) | `durable-publish` |
+| Publication prouvée (présent dans le code) | `durable-publication-success` |
 
 ## Interactions
 
+[observé] Front `4140e0b`, `runtime-workspace-center` et `runtime-review-diff`. La relecture durable est au centre, conversation et brouillon toujours accessibles. Chaque fichier reconnu a une carte dépliable avec nom, lignes et gouttières +/− ; ajouts et retraits utilisent les fonds vert/rouge de la maquette, sans barrer les lignes sources. Les noms de la liste restent ceux du manifeste reçu, même si une partie du diff source ne peut être structurée. Préambules, binaires et contenu non reconnu ne sont pas perdus : le diff source complet est consultable et conserve ses octets.
+
+La confirmation de lecture porte sur tous les fichiers, pas seulement la carte ouverte. « Valider et enregistrer » approuve l’instantané exact ; « Terminer et publier » reste séparé. Une publication prouvée n’est pas présentée comme échouée parce que le nettoyage est encore incomplet. Les vérifications sur fixtures ne prouvent pas à elles seules une publication réelle.
+
+
 La première relecture porte sur l’index Git natif, pas sur un commit créé avant l’accord. Le bouton d’approbation cite reviewId/revision ; HEAD, index ou worktree modifié invalide l’accord. État vide complet, diff incomplet et erreur restent distincts ; ni faux commit ni autorisation en cas de limite atteinte. Les fichiers sources entiers, renommages, suppressions et binaires sont identifiés, avec diff original accessible et rendu échappé selon adr-017. Le focus revient à la commande d’ouverture quand le lecteur est fermé.
 
-Après commit approuvé, l’utilisateur peut poursuivre la conversation sur la même branche. « Terminer et publier » n’est pas ce bouton : il requiert les changements approuvés et aucun travail restant non committé, synchronise main en fast-forward propre, fusionne sans résolution automatique puis pousse. Le succès n’est annoncé qu’après vérification distante. Conflit ou erreur : afficher la phase et conserver le travail ; ouvrir un point produit réel sur le conflit par la méthode, sans nouvel écran de résolution. Aucun retry automatique après redémarrage. Identifiants existants conservés ; les nouveaux contrôles sont proposés, sans preuve de code.
+Après commit approuvé, l’utilisateur peut poursuivre la conversation sur la même branche. « Terminer et publier » n’est pas ce bouton : il requiert les changements approuvés et aucun travail restant non committé, synchronise main en fast-forward propre, fusionne sans résolution automatique puis pousse. Le succès n’est annoncé qu’après vérification distante. Conflit ou erreur : afficher la phase et conserver le travail ; ouvrir un point produit réel sur le conflit par la méthode, sans nouvel écran de résolution. Aucun retry automatique après redémarrage. Identifiants historiques conservés ; les contrôles de la surface durable constatés dans le code sont distingués des propositions.
 
 ## Décisions
 
@@ -80,5 +93,8 @@ Après commit approuvé, l’utilisateur peut poursuivre la conversation sur la 
 - **d2** · 2026-10-29 · Cycle local mission47 : revue indexée avant commit, approbation exacte avec refus de révision périmée, consultation de commits approuvés et fin distincte Terminer et publier. États st15–st18 ajoutés, anciens identifiants conservés ; nouveaux IDs stage-button, commit-button, stale-message et conflict-point sous change-review proposés. Conflit sans résolution automatique et vrai point produit ; push rejeté/inconnu jamais déclaré publié.
   - Raison : Adr-082 et req-088, but utilisateur prioritaire ; le delta ne prétend pas satisfaire les anciennes revues ou les preuves d’exécution.
   - Décidé par : UX designer, auteur mission47
+- **d3** · 2026-11-03 · [observé] La relecture durable montre les cartes de fichiers et leurs lignes sources +/− avec une liste fidèle au manifeste et un accès au diff source complet, y compris ses parties non structurées. La conversation reste visible. La confirmation porte sur toute la revue et l’instantané exact ; publication et nettoyage conservent des résultats distincts.
+  - Raison : Alignement demandé sur la maquette puis tests de reconstruction exacte du diff au front 4140e0b. Changement de présentation seulement : aucune approbation, preuve distante ou correction automatique inventée.
+  - Décidé par : UX designer, réconciliation des demandes du product owner
 
 ## Questions ouvertes

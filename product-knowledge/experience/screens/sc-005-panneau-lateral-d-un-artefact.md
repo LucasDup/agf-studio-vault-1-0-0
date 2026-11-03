@@ -1,14 +1,14 @@
 ---
 id: sc-005
 type: screen
-title: "Panneau latéral d'un artefact"
+title: "Liens d’un artefact"
 status: draft
 template_version: 2
 journeys: [jrn-007, jrn-008]
 prototype: null
 ---
 
-# sc-005 · Panneau latéral d'un artefact
+# sc-005 · Liens d’un artefact
 
 ## Rôle
 
@@ -16,7 +16,7 @@ Voir les liens sortants et entrants et le graphe local
 
 ## Accès depuis
 
-Depuis le bloc repliable « Liens de cet artefact » dans la navigation gauche de sc-017, pour la lecture courante de sc-004, sur poste de travail.
+Depuis la vue Liens de sc-004, dans l’onglet de l’artefact de la branche principale. Cette vue remplace le bloc de la navigation gauche ; elle ne crée aucune quatrième colonne.
 
 ## États
 
@@ -25,17 +25,18 @@ Depuis le bloc repliable « Liens de cet artefact » dans la navigation gauche d
 | st1 | Aucun lien sortant | La phrase « Cet artefact n'a aucun lien sortant. » (`req-020#ac2`) |
 | st2 | Aucun lien entrant | La phrase « Aucun artefact ne pointe vers celui-ci. » (`req-021#ac3`) |
 | st3 | Lien vers un ID absent du vault | L'ID s'affiche marqué « introuvable », à côté des liens qui se résolvent (`req-020#ac3`), et le graphe local montre un point « introuvable » relié à l'artefact (`req-022#ac4`) `[hypothèse]` |
-| st4 | Artefact sans lien | Le graphe local montre un seul point, l'artefact lui-même (`req-022#ac3`) |
+| st4 | Artefact sans lien | Le graphe dit « Aucun lien direct. » ; les listes donnent leurs états vides. Une citation de l’artefact vers lui-même ne crée pas de voisin. `[observé]` |
 | st5 | Liens indisponibles | Quand la lecture des liens échoue ou dépasse le délai, le graphe local dit « Les liens de cet artefact sont indisponibles pour le moment. » `[hypothèse]` pour la phrase, sans montrer un graphe réduit au seul point de l'artefact ; le corps de la page de l'artefact reste affiché (`req-022#ac6`) |
 | st6 | Point introuvable choisi | La page de l'artefact reste affichée, et un message dit « L'artefact <ID> est introuvable dans le vault. », avec l'ID du point choisi `[hypothèse]` pour la phrase (`req-022#ac10`) |
-| st7 | Liens repliés | Le titre et la clé de l’artefact courant restent visibles dans la navigation ; ouvrir restitue le graphe et son complément de liens, sans annoncer une absence de liens. |
-| st8 | Navigation compacte | La commande de navigation de sc-017 donne accès au bloc et aux artefacts ; choisir un artefact retourne à la lecture. |
+| st7 | Liens repliés | État historique du bloc latéral, conservé pour ses références ; la vue Liens n’utilise plus ce repli. Son absence à l’écran ne signifie pas absence de liens. |
+| st8 | Navigation compacte | Les artefacts restent accessibles par sc-017 ; la vue Liens suit la largeur du lecteur, avec des libellés et commandes accessibles. |
 
 ## Éléments et identifiants de test
 
 | Élément | data-testid |
 |---|---|
-| Bloc des liens de l’artefact dans la navigation gauche | `artifact-links-panel` |
+| Ancien bloc latéral, conservé comme repère historique | `artifact-links-panel` |
+| Vue active des liens (présent dans le code) | `artifact-links-view` |
 | Commande de repli des liens (proposé) | `artifact-links-toggle` |
 | Titre et clé de l’artefact courant (proposé) | `artifact-links-context` |
 | Liste des liens sortants | `artifact-links-outgoing` |
@@ -59,11 +60,13 @@ Depuis le bloc repliable « Liens de cet artefact » dans la navigation gauche d
 
 ## Interactions
 
-Les liens sortants et entrants et le graphe local de sc-005 rejoignent la navigation gauche existante, dans « Liens de cet artefact », repliable, identifié par le titre et la clé de l’artefact courant. Le petit graphe interactif est la vue principale de « Liens de cet artefact » à gauche : artefact courant au centre, voisins en cercles, traits actualisés quand un voisin est déplacé. Zoom, déplacement du fond et recentrage restent locaux à la vue ; survol ou focus souligne les connexions, clic ou Entrée ouvre la cible canonique sans changer le contexte de conversation. Les listes de liens natifs restent un complément dépliable accessible, après le graphe. Aucun nouveau graphe global, profondeur API ou choix de bibliothèque. Clavier : nœuds accessibles, zoom/recentrage par boutons nommés et déplacement par commandes clavier ; les listes offrent la même navigation sans glisser. Réduction des mouvements respectée, sans animation continue imposée. Un changement d’artefact invalide la réponse et les interactions de l’ancien contexte ; introuvable, absence de lien, chargement et erreur restent distincts. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Sur grand écran, le corps bénéficie de toute la largeur ainsi libérée.
+Le graphe local précède les listes sortantes et entrantes dans la vue Liens. Le centre est une capsule portant la clé de l’artefact ; les voisins sont des points libellés, les flèches conservent le sens réel des relations. Zoom, déplacement et recentrage sont locaux ; le survol ou le focus rend les connexions du nœud lisibles. Les noms complets restent accessibles même si un libellé est raccourci. Les listes textuelles restent consultables sans glisser le graphe.
 
-Le support et la vérification sont ceux du poste de travail (`prd#d52`, `experience#d31`). Les anciennes prescriptions de navigation aux largeurs de téléphone ne sont plus des critères de cet écran. Le redimensionnement normal de la fenêtre, l'accès aux liens, le clavier, le focus et la conservation du contexte restent requis.
+Une relation vers soi-même est omise du graphe, sans réécrire le document source. Les relations de deux champs vers la même paire et dans le même sens restent regroupées ; les sens opposés sont distincts. L’absence de voisin, un ID introuvable et un échec de lecture sont trois états différents.
 
-Le repli masque le contenu sans le confondre avec une absence de liens. La commande annonce son état déplié/replié et fonctionne au clavier. Les identifiants existants de liens et de graphe sont conservés.
+Seule la vue Liens de l’onglet actif charge les relations. Changer de vue, d’artefact, de session ou d’espace invalide les lectures précédentes ; aucun résultat périmé n’est attribué au nouveau contexte. Un clic sur un voisin ouvre la cible canonique sans changer le sujet de travail de la conversation.
+
+[observé] Front `4140e0b`, `artifact-local-graph.component` et `artifact-page.component` ; suppression des liens vers soi-même vérifiée dans `agf-studio-back`, `GetArtifactGraphService` et son test dédié. Le support reste le poste de travail (prd#d52), avec clavier, focus et redimensionnement de fenêtre ; aucune prise en charge mobile n’est ajoutée.
 
 ## Décisions
 
@@ -76,8 +79,9 @@ Le repli masque le contenu sans le confondre avec une absence de liens. La comma
 - **d4** · 2026-10-29 · Direction explicite mission47 : petit graphe interactif principal dans le contexte gauche, artefact courant centré, voisins circulaires déplaçables, traits à jour, zoom/pan/recentrage, connexions au survol/focus et ouverture canonique. Liens natifs en complément dépliable. Manquant/vide/indisponible, clavier/mouvement réduit, contexte périmé et identifiants existants conservés. Commandes zoom-in/zoom-out/recenter et list-toggle ajoutées comme IDs proposés.
   - Raison : [déclaré] Petit graph dynamique comme Obsidian ; pas de quatrième colonne, graphe global, nouvelle profondeur d’API ou bibliothèque imposée. Front32a implémente, aucune clôture revendiquée.
   - Décidé par : UX designer, auteur mission47
-- **d5** · 2026-11-02 · [déclaré] Les liens sortants et entrants et le graphe local de sc-005 restent dans la navigation gauche existante, dans « Liens de cet artefact », repliable et identifié par le titre et la clé de l’artefact courant. Le graphe interactif précède son complément de liens textuels accessibles, conformément à experience#d30 et sc-005#d4. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Le corps bénéficie de la largeur ainsi libérée. La cible est le navigateur sur poste de travail uniquement (prd#d52) : les prescriptions spécifiques de navigation à 700 px et moins ne sont plus des obligations produit ni des critères de livraison. Le redimensionnement d’une fenêtre de bureau, l’accès aux commandes, le clavier et le focus restent dans le périmètre, sans nouvelle largeur minimale.
-  - Raison : Confirmation directe du product owner : « No mobile, we don't want mobile » (prd#d52), déjà documentée par src-010. La décision remplacée est conservée dans l’historique ; les autres comportements de navigation, de lecture et d’accessibilité sont maintenus.
-  - Remplace : sc-005#d3
-  - Décidé par : exécution headless
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
+
+- **d6** · 2026-11-03 · [déclaré] Les liens de l’artefact sont dans la vue Liens du lecteur, et non dans la navigation. Graphe local puis listes textuelles conservent directions, cibles canoniques, erreurs distinctes du vide et commandes accessibles. [observé] La vue active seule charge ses données ; quitter l’artefact, la session ou l’espace écarte les résultats précédents. Les liens vers soi-même sont omis du graphe, sans réécrire la source. Le support reste desktop, sans quatrième colonne ni support mobile.
+  - Raison : Demande explicite de déplacer « Liens de l’artefact » dans son onglet, complétée par l’alignement du graphe sur la maquette. Front 4140e0b et GetArtifactGraphService côté serveur ; garanties de contexte et de clavier conservées. Les anciens identifiants de test restent documentés comme historiques ou proposés, les vrais nouveaux repères sont nommés.
+  - Remplace : sc-005#d5
+  - Décidé par : UX designer, réconciliation des demandes du product owner

@@ -12,7 +12,7 @@ prototype: null
 
 ## Rôle
 
-Lire le frontmatter en tags et en pastille de statut, le corps rendu et le chemin du fichier source
+Lire le corps rendu, ses repères et ses propriétés, puis consulter les liens, les versions et les décisions du même artefact.
 L'artefact s'ouvre dans un onglet du panneau central de sc-017 ; sa lecture peut accompagner le travail avec le super agent (`experience#d21`).
 
 ## Accès depuis
@@ -46,17 +46,26 @@ L'arbre ou la recherche de sc-017, un lien d'artefact du panneau de conversation
 | Section absente (proposé) | `artifact-page-anchor-missing` |
 | Erreur de lecture (proposé) | `artifact-page-error` |
 | Réessayer la lecture (proposé) | `artifact-page-retry` |
+| Vue Contenu (présent dans le code) | `artifact-view-content` |
+| Vue Propriétés (présent dans le code) | `artifact-view-properties` |
+| Vue Liens (présent dans le code) | `artifact-view-links` |
+| Vue Journal (présent dans le code) | `artifact-view-journal` |
 
 ## Interactions
 
-Le corps utilise toute la largeur disponible dans son panneau après les espacements de design#cp9 ; liens et graphe sont dans la navigation gauche de sc-017.
+La lecture conserve un titre, une ligne de repères et une barre de vues : Contenu, Propriétés, Liens, Historique et Journal. Le chemin source reste consultable dans Propriétés, sans dominer le texte. Le document est centré, plafonné à 104 caractères environ ; seuls les paragraphes d’une colonne suffisamment large sont justifiés. Titres, listes, tables, blocs de code et conversation restent lisibles sans justification forcée (design#cp9).
 
-Historique et Journal des décisions se trouvent tous deux après le corps Markdown complet dans la lecture de l’artefact ; le journal est fermé par défaut, avec les états vide, indisponible et Réessayer distincts. Son ouverture et la position du lecteur se conservent lors du masquage/restauration ; une ancre explicite du corps garde sa priorité. Les entrées courantes, historiques et les questions ouvertes restent accessibles, filtrées par l’origine exacte de l’artefact. Le texte long et les métadonnées du journal se replient sans troncature ni débordement du lecteur. Aucun regroupement Git/méthode n’est implicitement adopté par ce placement.
+Liens ouvre sc-005 dans le même onglet, sans panneau dans la navigation. Historique ouvre sc-006 dans le même lecteur, avec son titre conservé ; Journal montre directement la frise sc-007, sans accordéon ni bouton de retour en pied de document. Chaque vue charge ses données lorsqu’elle est active. Une erreur n’est jamais présentée comme une liste vide.
 
-L'arbre, la recherche et le panneau de conversation sélectionnent l'onglet déjà ouvert ou en ouvrent un sans doublon ; si le panneau est masqué, ils le rouvrent sur l'artefact demandé (`experience#d19`).
-Un lien qui désigne une section prime sur la position mémorisée et ouvre le passage après rendu ; une section absente ouvre st5. Une lecture restaurée relit le détail ; absence et échec ne montrent jamais un ancien corps comme courant.
-Consulter cet artefact ne change pas implicitement le contexte de travail du panneau de conversation (`experience#d21`).
-Les gestes pour répondre à une question depuis l'artefact et pour relire une proposition dans ce panneau restent à préciser ; sc-014 conserve la relecture avant « OK ».
+L’adresse de l’historique reste `/artifacts/:key/history` ; les vues Propriétés, Liens et Journal utilisent `?view=properties|links|journal`. Précédent, Suivant et un rechargement retrouvent la vue demandée. Une ancre explicite ouvre Contenu et prime sur la vue ou la position mémorisée. Dans une version issue d’une conversation, les vues disponibles se limitent aux données de cette version : aucune relation ni histoire de la branche principale n’est présentée comme celle du travail en cours.
+
+Les références connues du catalogue, y compris dans le code en ligne, et les liens Markdown vers un chemin source reconnu deviennent des liens natifs. Une référence inconnue ou ambiguë reste du texte ; les blocs de code ne deviennent pas des liens. Un clic principal ouvre l’artefact dans le lecteur ; les clics modifiés gardent le comportement du navigateur. Les ancres correspondent à un vrai titre ou à une entrée dN/qN du document ; pour une question de la branche principale, le résolveur courant/historique reste l’autorité.
+
+Le HTML brut reste échappé et le rendu assaini. Les blocs de code reconnus reçoivent une coloration syntaxique ; sinon leur texte reste affiché sans coloration. Le chargement différé de la coloration conserve le texte, les liens de titres, les repères de lecture et la position. Le code et les tables qui débordent ont un défilement local accessible au clavier.
+
+L’arbre, la recherche et les liens réutilisent l’onglet existant ou en ouvrent un sans doublon ; ils restaurent le lecteur si nécessaire. Consulter un autre artefact ne change pas le sujet de travail ni le brouillon de la conversation.
+
+[observé] Front `4140e0b`, composants `artifact-page`, `artifact-history` et `decision-log` ; vérification sur données de test isolées à 800 et 1440 px : vues, navigation précédente/suivante, rechargement, comparaison et absence de débordement. Ces observations ne valent ni acceptation globale des stories ni preuve d’un fournisseur réel.
 
 ## Décisions
 
@@ -66,6 +75,8 @@ Les gestes pour répondre à une question depuis l'artefact et pour relire une p
 - **d2** · 2026-10-29 · [déclaré] Le corps Markdown rendu occupe la largeur réellement disponible dans le panneau de lecture, après ses espacements et la place des liens et du graphe associés. La limite de 72 caractères ne s’applique plus à ce lecteur ; élargir seulement sa coque en gardant le corps étroit ne satisfait pas cette direction. Les liens associés et le graphe restent accessibles et conservent leur rôle.
   - Raison : Direction explicite du product owner, complément de mission 24 ; frontend28 réalise cet ajustement après frontend25. Supplante seulement le regroupement générique des types living et la restriction 72 caractères du lecteur courant, sans nouvelle fonctionnalité ni modification des décisions de collaboration.
   - Décidé par : UX designer et produit, instruction du product owner
-- **d3** · 2026-10-29 · [déclaré] Historique et Journal des décisions se trouvent tous deux après le corps Markdown complet dans la lecture de l’artefact ; le journal est fermé par défaut, avec les états vide, indisponible et Réessayer distincts. Son ouverture et la position du lecteur se conservent lors du masquage/restauration ; une ancre explicite du corps garde sa priorité. Les entrées courantes, historiques et les questions ouvertes restent accessibles, filtrées par l’origine exacte de l’artefact. Le texte long et les métadonnées du journal se replient sans troncature ni débordement du lecteur. Aucun regroupement Git/méthode n’est implicitement adopté par ce placement. Le corps reprend la largeur libérée et les espacements de design#cp9, sans liens ni graphe à droite.
-  - Raison : Direction utilisateur et preuve bornée report34 pour le footer seulement ; conserver identités canoniques, scroll et priorité des ancres. Ne pas présenter le futur déplacement à gauche comme déjà livré.
-  - Décidé par : UX designer, correction auteur de mission 36
+- **d4** · 2026-11-03 · [déclaré] La page d’artefact a une barre de vues Contenu, Propriétés, Liens, Historique et Journal. Journal montre directement la frise ; Historique conserve le même lecteur, sa route et son titre. L’ancre explicite reste prioritaire et ouvre Contenu. Les métadonnées et la source sont consultables dans Propriétés ; une version de conversation ne récupère pas implicitement l’histoire ou les relations de la branche principale.
+  - Raison : Demandes explicites du product owner puis observation du front 4140e0b : mêmes onglet et titre, précédent/suivant, rechargement et comparaison vérifiés sur fixtures à 800 et 1440 px. Remplace le placement sous le corps et le repli du journal, sans perdre ses entrées historiques.
+  - Remplace : sc-004#d3
+  - Décidé par : UX designer, réconciliation des demandes du product owner
+_1 décision remplacée, voir l'historique._

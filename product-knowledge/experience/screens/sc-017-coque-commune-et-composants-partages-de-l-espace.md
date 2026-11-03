@@ -27,8 +27,8 @@ Tout écran de l'espace : le bandeau `design#cp12` s'ouvre en tête de chacun, e
 | st2 | Écran sans contenu | Le message d'état `design#cp8` dit une phrase et donne une sortie, sous le bandeau (`req-071#ac3`, `req-071#ac4`, `req-071#ac5`, `req-071#ac6`) |
 | st3 | Artefact et panneau de conversation visibles | Arbre à gauche, onglets d'artefacts au centre et panneau de conversation à droite (`experience#d21`) |
 | st4 | Panneau artefact masqué | Le panneau de conversation récupère l'espace ; l'arbre, un lien du panneau de conversation ou un résultat de recherche rouvre le panneau sur l'artefact choisi, sans doublonner son onglet (`experience#d19`) |
-| st5 | Panneau de conversation masqué | Le contenu central récupère l'espace ; un accès en bas à droite permet de restaurer la conversation et le brouillon sans nouvelle conversation (`experience#d21`) |
-| st6 | Deux panneaux masqués | Arbre, recherche et « Afficher la lecture » restent accessibles ; la zone centrale montre « Choisissez un artefact ou affichez la lecture ». Dans ftr-011, « Ouvrir la conversation » reste en bas à droite. Dans ftr-012, la conversation n'est pas disponible et aucun faux contrôle de conversation n'est affiché. |
+| st5 | Panneau de conversation masqué | Le contenu central récupère l'espace ; une bande à droite permet de restaurer la conversation et le brouillon sans nouvelle conversation (`experience#d21`) |
+| st6 | Deux panneaux masqués | Arbre, recherche et restauration restent accessibles ; une bande à droite rouvre la conversation. Sans conversation active, elle mène au démarrage sans envoyer de message ; aucune surface vide n’est présentée comme une conversation déjà ouverte. |
 | st7 | Résultats de recherche | Recherche sur le titre ou l'ID, même partiel ; titre, type et statut, regroupés entre Product Knowledge et Product Delivery ; un résultat ouvre ou sélectionne l'onglet central (`experience#d19`) |
 | st8 | Recherche sans résultat | Un message dit qu'aucun artefact ne correspond ; la saisie reste disponible pour être corrigée. Proposition de texte `[hypothèse]` : « Aucun artefact ne correspond à cette recherche. » |
 | st9 | Panneau artefact restauré | Les onglets conservés retrouvent leur position de lecture ; si la restauration vient d'un lien, de l'arbre ou de la recherche, l'artefact demandé est sélectionné (`experience#d21`) |
@@ -36,8 +36,10 @@ Tout écran de l'espace : le bandeau `design#cp12` s'ouvre en tête de chacun, e
 | st11 | Recherche en attente | « Chargement des artefacts… » ; saisie conservée (req-077#ac8). |
 | st12 | Recherche en erreur | « Impossible de charger les artefacts » et Réessayer ; aucun faux résultat vide (req-077#ac8). |
 | st13 | Onglets nombreux | Menu « Tous les onglets » listant les onglets et leur fermeture ; actif indiqué (req-086#ac6). |
-| st14 | Méthode non disponible dans la tranche navigation | Trois entrées visibles, chacune avec « Explications à venir » ; pas de lien mort ni de faux document (req-076#ac3). |
+| st14 | Méthode non disponible dans la tranche navigation | État historique conservé ; la surface actuelle lit la méthode installée et affiche une erreur réessayable si elle est indisponible, sans faux document. |
 | st15 | Arbre vide ou indisponible | Section vide après succès ; attente ou erreur réessayable avant succès, distinctes de l'absence (req-076#ac4). |
+| st16 | Méthode installée disponible | Rôles, schémas, transitions et personnalisation réels avec version ; choix d’un type ou statut sans mutation du vault. |
+| st17 | Conversation seule | Aucun lecteur actif : le fil occupe la zone disponible ; ouvrir un artefact ou une relecture rétablit le partage. |
 
 ## Éléments et identifiants de test
 
@@ -76,24 +78,31 @@ Chaque identifiant de ce tableau est porté par le composant lui-même, une seul
 | Menu de tous les onglets (proposé) | `shell-artifact-tabs-overflow` |
 | Indisponibilité des explications Méthode (proposé) | `shell-method-unavailable` |
 | Attente ou erreur de l'arbre (proposé) | `shell-tree-state` |
+| Titre de la rubrique Méthode (présent dans le code) | `method-help-title` |
+| Version de méthode (présent dans le code) | `method-help-version` |
+| Rôle installé (présent dans le code) | `method-help-agent` |
+| Préparer une demande au rôle (présent dans le code) | `method-agent-ask` |
+| Type de la carte (présent dans le code) | `method-relationship-node` |
+| Relation de schéma (présent dans le code) | `method-relationship-edge` |
+| Statut du cycle (présent dans le code) | `method-lifecycle-state` |
+| Conditions du statut (présent dans le code) | `method-state-detail` |
 
 ## Interactions
 
 La barre d’onglets est compacte : la fermeture reste attachée à son onglet, la liste des onglets et le masquage du panneau à la même barre, sans commandes flottantes détachées. Les noms accessibles, le clavier et le focus restent ceux de sc-017 ; aucun déplacement de commande ne ferme un autre onglet, ne réinitialise la lecture ni ne perd le brouillon ou la conversation.
 
-Les liens sortants et entrants et le graphe local de sc-005 rejoignent la navigation gauche existante, dans « Liens de cet artefact », repliable, identifié par le titre et la clé de l’artefact courant. Le petit graphe interactif est la vue principale de « Liens de cet artefact » à gauche : artefact courant au centre, voisins en cercles, traits actualisés quand un voisin est déplacé. Zoom, déplacement du fond et recentrage restent locaux à la vue ; survol ou focus souligne les connexions, clic ou Entrée ouvre la cible canonique sans changer le contexte de conversation. Les listes de liens natifs restent un complément dépliable accessible, après le graphe. Aucun nouveau graphe global, profondeur API ou choix de bibliothèque. Clavier : nœuds accessibles, zoom/recentrage par boutons nommés et déplacement par commandes clavier ; les listes offrent la même navigation sans glisser. Réduction des mouvements respectée, sans animation continue imposée. Un changement d’artefact invalide la réponse et les interactions de l’ancien contexte ; introuvable, absence de lien, chargement et erreur restent distincts. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Sur grand écran, le corps bénéficie de toute la largeur ainsi libérée.
+Les relations d’un artefact sont désormais dans sa vue Liens (sc-005), sans bloc contextuel dans le rail. Le rail chaud conserve l’identité, les actions, la navigation des conversations et l’arbre ; le menu du compte est en pied. La conversation et le lecteur se redimensionnent par leur séparateur. Sans document actif, le fil utilise l’espace disponible ; ouvrir un document ou une relecture rétablit le partage sans perdre le brouillon.
 
-Le support et la vérification sont ceux du poste de travail (`prd#d52`, `experience#d31`). Les anciennes prescriptions de navigation aux largeurs de téléphone ne sont plus des critères de cet écran. Le redimensionnement normal de la fenêtre, l'accès aux commandes, le clavier, le focus et la conservation des onglets, brouillons et conversations restent requis.
+Tous les artefacts suivent les dossiers réels de sourcePath, documents vivants compris. Leur casse et leur clé canonique sont conservées ; les clés redondantes ne se répètent pas. Une séparation Connaissance/Livraison facilite le repérage sans inventer de dossier métier. Repositories liés garde son accès propre ; Journal reste dans l’artefact.
 
-Les artefacts dont le type installé porte id_rule=living (architecture, design, experience, prd, product-glossary) sont des feuilles directement sous leur racine Product Knowledge ou Product Delivery déterminée par sourcePath, sans groupe de type ni dossier intermédiaire propre à ces feuilles. Leur libellé conserve la casse du nom de fichier source : ARCHITECTURE, DESIGN, EXPERIENCE, PRD, PRODUCT-GLOSSARY dans ce vault. Il ne se déduit pas en mettant la clé canonique en minuscules. Les artefacts non living suivent uniquement les dossiers réels de sourcePath sous Product Knowledge ou Product Delivery, sans groupes synthétiques par type : les requirements restent avec leur capability et les stories avec leur feature. Les cinq living restent directement sous leur racine, avec la casse source ARCHITECTURE, DESIGN, EXPERIENCE, PRD, PRODUCT-GLOSSARY. Une feuille ne répète pas la clé sur une seconde ligne si son libellé est égal à cette clé sans tenir compte de la casse ; la clé canonique et la cible ne changent pas. Aucun fichier déplacé, aucun ID renommé. Aucun fichier n’est déplacé ou renommé et aucune clé canonique ne change.
+La recherche est un dialogue : saisie titre/ID, résultats, chargement et erreur distincts. Échap ferme en un geste même si la saisie est remplie, puis rend le focus au déclencheur. Ouvrir un résultat sélectionne le lecteur sans changer le contexte de travail.
 
-Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
+Agents montre les rôles réellement installés, leurs portraits disponibles, mission, principes et skills. « Lui demander » prépare un brouillon, pas une réponse simulée. Méthode montre les documents vivants, la carte des liens entre types, le propriétaire, les statuts, transitions et conditions de la méthode installée. Le type sélectionné met en évidence ses relations ; les boucles vers soi-même sont omises de la carte, sans supprimer leur déclaration du détail. Le cycle de vie et sa table restent consultables au clavier ; la personnalisation montre le texte installé. Version, chargement, absence et erreur réessayable restent explicites.
 
-Les trois rubriques pédagogiques de Méthode ouvrent au centre une liste de rôles, une liste de types dépliables avec statuts et transitions expliquées, ou le texte de personnalisation. Chaque rubrique montre la version installée et distingue chargement, contenu, indisponibilité avec Réessayer. Repositories liés reste une entrée distincte, sans prétendre être une explication pédagogique.
+[observé] Front `4140e0b`, composants `workspace`, `analyst-sidebar`, `method-help`. Les nouveaux repères constatés dans le code sont déclarés ci-dessus ; les anciens identifiants proposés restent tels quels tant que leur correspondance n’est pas établie. La conservation des onglets est en mémoire dans l’espace courant ; un rechargement rétablit la cible adressée, pas une collection d’onglets présumée persistante.
 
-Les règles d'ouverture commune, d'onglets et de restauration sont celles de l'experience ; les identifiants ci-dessus sont proposés pour la cible, pas constatés dans le code.
-Le bandeau conserve l'identité de l'espace ; l'arbre porte la navigation de la cible.
-La tranche ftr-012 applique req-076, req-077, req-086 et req-087 ; ftr-011 ajoute la conversation. La recherche utilise toute la liste même si un filtre de statut est actif. La conservation est en mémoire dans le seul espace courant ; changer d'espace réinitialise cet état, recharger ne restaure que la cible de l'adresse.
+Le support reste le navigateur sur poste de travail (prd#d52). Les vérifications à 800, 1100 et 1440 px sont des redimensionnements de fenêtre ; elles ne créent aucune promesse de support mobile.
+
 Les sections et dossiers sont des boutons repliables avec état annoncé ; les feuilles sont des liens. Tab parcourt les contrôles, Entrée active, Espace replie/déplie. La barre utilise les rôles onglets, flèches gauche/droite et Début/Fin déplacent le focus, Entrée sélectionne ; Suppr ferme l'onglet focalisé. Le menu de débordement est utilisable par Tab/Entrée et Échap le referme en rendant le focus à son déclencheur. La fermeture et la restauration suivent req-086 et req-087.
 
 ## Décisions
@@ -116,10 +125,11 @@ Les sections et dossiers sont des boutons repliables avec état annoncé ; les f
 - **d7** · 2026-10-29 · Le contexte gauche présente désormais d’abord le petit graphe interactif, avec liens textuels dépliables en complément selon sc-005. Arbre sourcePath, cinq living/casse, onglets compacts, padding/footer et contexte de conversation inchangés ; aucune quatrième colonne ni nouvelle API de profondeur.
   - Raison : Dernière direction utilisateur ; réconciliation de l’ancienne règle listes-first, historique conservé.
   - Décidé par : UX designer, auteur mission47
-- **d8** · 2026-11-02 · [déclaré] Les liens sortants et entrants et le graphe local de sc-005 restent dans la navigation gauche existante, dans « Liens de cet artefact », repliable et identifié par le titre et la clé de l’artefact courant. Le graphe interactif précède son complément de liens textuels accessibles, conformément à experience#d30 et sc-005#d4. Arbre, recherche, Méthode, Product Knowledge et Product Delivery restent accessibles ; aucune quatrième colonne ni panneau de liens à droite. Changer d’onglet actualise ce contexte sans changer celui de la conversation ; masquer la lecture conserve sa dernière cible, et un espace sans artefact courant ne montre pas les liens d’un autre artefact. Le corps bénéficie de la largeur ainsi libérée. La cible est le navigateur sur poste de travail uniquement (prd#d52) : les prescriptions spécifiques de navigation à 700 px et moins ne sont plus des obligations produit ni des critères de livraison. Le redimensionnement d’une fenêtre de bureau, l’accès aux commandes, le clavier et le focus restent dans le périmètre, sans nouvelle largeur minimale.
-  - Raison : Confirmation directe du product owner : « No mobile, we don't want mobile » (prd#d52), déjà documentée par src-010. La décision remplacée est conservée dans l’historique ; les autres comportements de navigation, de lecture et d’accessibilité sont maintenus.
-  - Remplace : sc-017#d5
-  - Décidé par : exécution headless
-_1 décision remplacée, voir l'historique._
+_2 décisions remplacées, voir l'historique._
+
+- **d9** · 2026-11-03 · [déclaré] Les liens de l’artefact sont dans sa vue Liens, pas dans le rail. [observé] La coque livrée garde un rail chaud, actions et conversations, compte en pied, recherche en dialogue et arbre sourcePath pour tous les artefacts. Le lecteur et la conversation se partagent une largeur réglable ; sans lecteur, la conversation prend la place disponible. Agents et Méthode montrent les rôles et schémas installés ; aucune boucle vers soi-même n’est dessinée dans la carte des types. Le support reste desktop, avec clavier, focus et contexte conservés.
+  - Raison : Réconciliation des demandes de parité avec la maquette et des raffinements suivants au front 4140e0b. Remplace le placement gauche des relations, conserve prd#d52 et l’absence de quatrième colonne. La documentation distingue désormais observations et anciens repères proposés.
+  - Remplace : sc-017#d8
+  - Décidé par : UX designer, réconciliation des demandes du product owner
 
 ## Questions ouvertes
