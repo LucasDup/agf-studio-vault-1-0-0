@@ -5,7 +5,7 @@ title: "Un « OK » qui ne peut pas aboutir ne fusionne rien et dit pourquoi, ju
 status: draft
 template_version: 4
 requirements: [req-059]
-depends_on: [sty-111, sty-108, sty-103, sty-104]
+depends_on: [sty-111, sty-108, sty-103, sty-104, sty-110, sty-113, sty-117]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -22,11 +22,13 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - `req-059#ac5` « Un espace sans jeton du vault utilisable »
 - `req-059#ac8` « La branche distante ne se relit pas »
 - `req-059#ac10` « Un compte retiré de la liste »
+  Le compte retiré garde le `403` `space-forbidden` à l'admission de « OK » et à la lecture des refus ; aucune refusal n'est écrite pour lui.
 
-1. **La raison de GitLab ne laisse échapper aucun jeton** (`sty-112#c1`)
-   **Étant donné** un refus de GitLab dont le texte contient le jeton du vault ou celui du code
-   **Quand** la conversation dit la raison du refus
-   **Alors** le jeton est masqué dans le message, dans l'opération et dans le journal
+1. **Seule la cause fermée de GitLab sort** (`sty-112#c1`)
+   **Étant donné** un refus de GitLab dont le texte brut contient le jeton du vault ou celui du code
+   **Quand** la refusal est lue
+   **Alors** elle porte le code (`push-rejected` ou `remote-unreadable`) et la cause fermée classée par l'auxiliaire
+   **Et** ni la réponse, ni l'opération, ni le journal ne contiennent aucun texte de GitLab ni aucun jeton
 
 2. **Le jeton du vault est relu à chaque « OK »** (`sty-112#c2`)
    **Étant donné** un jeton du vault valide à l'ouverture de la conversation, puis expiré ou à saisir de nouveau
@@ -34,17 +36,19 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
    **Alors** l'état courant du jeton est contrôlé avant tout rebase
    **Et** un jeton inutilisable refuse « OK » sans toucher à la branche distante
 
-3. **Un jeton remplacé après l'ouverture est détecté à l'entrée de « OK »** (`sty-112#c3`)
+3. **Un jeton remplacé après l'ouverture lance la rotation de l'auxiliaire** (`sty-112#c3`)
    **Étant donné** un jeton du vault remplacé par la saisie de l'espace après l'ouverture de la conversation
    **Quand** l'utilisateur clique sur « OK »
-   **Alors** l'écart entre le jeton remis à l'auxiliaire et le jeton courant est détecté avant tout rebase
-   **Et** « OK » est refusé sans toucher à la branche distante, les changements relus restant à relire ; la rotation sûre de l'auxiliaire est celle de sty-104
+   **Alors** l'écart des empreintes est détecté avant tout rebase, sans toucher à la branche distante, et ce constat lance la rotation de sty-104 dans l'ordre d'adr-025
+   **Et** la rotation finie, la refusal est `vault-token-replaced` et les changements relus restent à relire
+   **Et** si la sonde du nouveau jeton le refuse, le pod et le travail sont gardés et la refusal est `vault-token-rejected`
 
 ## Limites
 
 - À ne pas modifier : le push d'un « OK » qui réussit et la fusion annoncée seulement après le push (sty-111).
 - À ne pas modifier : la saisie et l'affichage des jetons GitLab de l'espace (`ftr-007`) ; cette tranche y mène seulement par un accès direct.
-- Les champs et codes qui portent la raison de GitLab et l'état du jeton dépendent de la réponse à ftr-008#q3.
+- La cause de GitLab est une classification fermée `[hypothèse]` à prouver avec un vrai GitLab ; si le texte de GitLab doit être dit, la question ftr-008#q5 refait cette tranche.
+- Une image auxiliaire antérieure à 1.3.0 n'a pas de sonde : la rotation n'est pas lancée, « OK » est bloqué avec `vault-token-replaced`.
 
 ## Références
 
@@ -54,7 +58,9 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - adr-024 — « OK » : un échec laisse les changements à relire, jamais une fusion annoncée
 - sty-103 — reprise de l'auxiliaire en mode reprise avec les jetons courants
 - sty-104 — rotation sûre d'un jeton GitLab changé, détecté par son empreinte (`sty-104#c2`)
-- ftr-008#q3 — contrat des raisons
+- interface conversations (`conversations-v2-connected-v1.json`) — codes `vault-token-*`, `remote-unreadable` et `push-rejected`, règle `replacementRotation`
+- interface git-auxiliary (`git-auxiliary-secret-scan-1.3.0.yaml`) — `remote-probe` et cause de remote, appliquées par sty-117
+- ftr-008#d9, ftr-008#d13, ftr-008#d17, ftr-008#d22
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `failed` réduit chaque échec à cinq causes sans raison ; `secret-unavailable` et `push-rejected` ne disent pas lequel des jetons ni la réponse de GitLab
 - `agf-studio-front:src/app/runtime/runtime-tracer.component.ts` — `completionCause` écrit « La publication a été refusée. » et « Un accès nécessaire est indisponible. », sans raison ni lien vers la saisie du jeton
 - `agf-studio-front:src/app/app.routes.ts` — la route de saisie des jetons GitLab d'un vault existe déjà

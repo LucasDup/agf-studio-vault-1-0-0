@@ -5,7 +5,7 @@ title: "Un membre reconnecté reprend la conversation d'une session fermée avec
 status: draft
 template_version: 4
 requirements: [req-059]
-depends_on: [sty-109, sty-104, sty-105]
+depends_on: [sty-109, sty-104, sty-105, sty-110]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -36,6 +36,7 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
    **Quand** il reprend la conversation de la session fermée
    **Alors** la conversation répond à la nouvelle session et plus à l'ancienne
    **Et** son travail approuvé et la branche de la conversation sont ceux d'avant la fermeture
+   **Et** avant cette reprise, la liste des conversations de l'espace rend déjà à « dev-a » les conversations ouvertes de sa session fermée, jamais celles d'un autre membre ni d'une autre session encore active
 
 4. **Le CLI relancé reçoit le jeton de la nouvelle session** (`sty-114#c4`)
    **Étant donné** « dev-a » reconnecté qui reprend la conversation
@@ -58,7 +59,9 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
 - sc-010#st3
 - adr-005 — la fermeture d'une session efface son jeton et arrête ses conteneurs ; une conversation reprise relance un conteneur avec le jeton de la session qui la reprend
 - adr-025 — le conteneur du CLI est le seul arrêté à la fermeture d'une session ; l'auxiliaire reste
-- sty-104 — suspension, reprise et fermeture explicite de la conversation
+- sty-104 — suspension, reprise (route `resumptions`) et fermeture explicite de la conversation
+- interface conversations (`conversations-v2-connected-v1.json`) — règle `sessionRebinding` : liste et reprise d'une conversation de session fermée, appliquée par sty-110
+- ftr-008#d14
 - sty-105 — le client reprend, écrit, interrompt et ferme par les routes durables
 - interface conversations (`conversations-v2.json`) — reprise d'une conversation durable
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `stopSession` interrompt les écrivains de la session fermée et marque l'ouverture « session-stopped »

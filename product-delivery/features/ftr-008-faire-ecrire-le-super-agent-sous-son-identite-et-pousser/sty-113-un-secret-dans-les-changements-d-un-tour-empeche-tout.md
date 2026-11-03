@@ -5,7 +5,7 @@ title: "Un secret dans les changements d'un tour empêche tout commit et le dit 
 status: draft
 template_version: 4
 requirements: [req-059]
-depends_on: [sty-109, sty-100, sty-110]
+depends_on: [sty-109, sty-100, sty-110, sty-117]
 role: builder
 repositories: [agf-studio-back, agf-studio-front]
 ---
@@ -28,13 +28,14 @@ Un membre dont le super agent a écrit un secret dans les changements d'un tour 
 2. **Le secret n'est montré nulle part** (`sty-113#c2`)
    **Étant donné** un secret trouvé dans un fichier, y compris dans le nom du fichier
    **Quand** la conversation le dit
-   **Alors** ni le message, ni l'événement, ni le journal, ni la réponse de l'API ne contiennent le secret ni un nom de fichier qui le porte
+   **Alors** la refusal `secret-found` ne porte ni chemin ni extrait
+   **Et** ni la réponse, ni l'opération, ni le journal ne contiennent le secret ni un nom de fichier qui le porte
 
 3. **La conversation le dit à la fin du tour, sans attendre la relecture** (`sty-113#c3`)
    **Étant donné** un tour terminé dont les changements contiennent un secret
    **Quand** le tour se termine
-   **Alors** la conversation dit qu'un secret a été trouvé et que rien n'a été enregistré, avant que l'utilisateur demande une relecture
-   **Et** une relecture demandée ensuite reste refusée tant que le secret est dans les changements
+   **Alors** l'opération du tour porte la refusal `secret-found`, lue par `secret-scan` de l'auxiliaire 1.3.0, avant que l'utilisateur demande une relecture
+   **Et** une relecture demandée ensuite reste refusée avec la même refusal tant que le secret est dans les changements
 
 4. **Les changements sans secret ne sont pas gênés** (`sty-113#c4`)
    **Étant donné** des changements qui contiennent un texte proche d'un secret mais qui n'en est pas un, comme un identifiant de commit
@@ -46,7 +47,8 @@ Un membre dont le super agent a écrit un secret dans les changements d'un tour 
 - À ne pas modifier : la relecture exacte, l'approbation et le commit déterministe de sty-100 quand il n'y a aucun secret.
 - À ne pas modifier : le profil éphémère, dont le contrôle des secrets dit déjà le fichier et la vérification qui l'a refusé.
 - Le jeton de la session n'est pas remis à l'auxiliaire : sa reconnaissance repose sur le motif `github_pat_` du jeton accepté `[hypothèse]`.
-- La façon dont la fin de tour porte ce message dépend de la réponse à ftr-008#q3.
+- La refusal `secret-found` n'est écrite que pour les opérations de tour et de relecture ; l'approbation garde son refus actuel `secret-detected`.
+- Avec une image auxiliaire antérieure à 1.3.0, `secret-scan` n'existe pas : le secret est dit à la relecture, avec le même code.
 
 ## Références
 
@@ -54,7 +56,9 @@ Un membre dont le super agent a écrit un secret dans les changements d'un tour 
 - adr-025 — avant chaque commit, le diff est contrôlé contre tous les jetons que le back end connaît et contre les secrets reconnus ; un diff qui en contient un est refusé
 - adr-019 — masque des secrets reconnus
 - sty-100 — l'approbation refuse un secret détecté sans créer de commit
-- ftr-008#q3 — contrat de la fin de tour
+- interface conversations (`conversations-v2-connected-v1.json`) — code `secret-found`, appliqué par sty-110
+- interface git-auxiliary (`git-auxiliary-secret-scan-1.3.0.yaml`) — lecture `secret-scan`, appliquée par sty-117
+- ftr-008#d9, ftr-008#d17
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryRepository.java` — `rejectSecrets` reconnaît les motifs de jetons et les secrets que l'auxiliaire porte, au moment de la relecture et de l'approbation
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `failed` range `secret-detected` sous la cause `review-outdated` : l'utilisateur ne voit pas qu'un secret est en cause
 - `agf-studio-front:src/app/runtime/runtime-tracer.store.ts` — un refus `secret-detected` invalide la relecture avec un message générique
