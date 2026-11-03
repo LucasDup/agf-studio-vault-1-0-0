@@ -2,7 +2,7 @@
 id: sty-120
 type: story
 title: "Le client reprend une conversation après une panne et dit ce que la reprise a perdu"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-053, req-089]
 depends_on: [sty-103, sty-119]

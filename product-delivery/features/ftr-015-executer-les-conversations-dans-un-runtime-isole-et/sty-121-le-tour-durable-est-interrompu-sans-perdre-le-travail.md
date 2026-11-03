@@ -2,7 +2,7 @@
 id: sty-121
 type: story
 title: "Le tour durable est interrompu sans perdre le travail écrit"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-051, req-089]
 depends_on: [sty-099, sty-100, sty-101, sty-107]
