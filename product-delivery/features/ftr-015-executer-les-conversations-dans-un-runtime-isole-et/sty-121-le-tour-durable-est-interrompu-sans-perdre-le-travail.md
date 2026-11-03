@@ -2,7 +2,7 @@
 id: sty-121
 type: story
 title: "Le tour durable est interrompu sans perdre le travail écrit"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-051, req-089]
 depends_on: [sty-099, sty-100, sty-101, sty-107]
@@ -115,3 +115,9 @@ _1 décision remplacée, voir l'historique._
 - **d6** · 2026-11-03 · [déclaré] Corrections après la revue sty-121#d5 : c8 est réécrit sur un seul observable, celui de la route existante et sans changement de contrat : la route approvals admet la demande (202) et une seconde approbation d'une revue déjà approuvée, dans n'importe quel état y compris LOST, finit en Operation blocked de cause review-outdated, sans effet ni commit (ftr-015#d37). Le cas (c) de writerAdmission que c2 suppose est écrit au contrat par l'erratum ftr-015#d36. La taille est laissée telle quelle : c8, la part la plus facile à détacher, sort de la story dans une story propre si le constructeur ne peut pas finir c1 à c8 en une session. La story reste draft.
   - Raison : [déclaré] Instruction de l'orchestrateur, sur la délégation du product owner du 2026-11-03, après sty-121#d5 (constats 1 à 3) ; aucun rôle n'a participé. [document] sty-121#d5 ; ftr-015#d36, d37 ; conversations-v2-resolution-v1.json, revisionComparison.
   - Décidé par : exécution headless
+- **d7** · 2026-11-03 · Verdict global : bon — revue indépendante après corrections : c8 a un seul observable (202 puis Operation blocked de cause review-outdated, sans commit), le cas (c) de writerAdmission est au contrat (ftr-015#d36) et c1 à c8 se vérifient sans lire le code ; la taille reste le risque, avec la coupe de c8 prévue par sty-121#d6.
+  - Raison : Revue indépendante, rôle reviewer nommé par la requête, exécution headless ; je n'ai pas écrit cette story. Relu : sty-121 (c2, c8, d5, d6), ftr-015#d36 et d37, x-contract-rules.writerAdmission (cas (a), (b), (c) présents, (c) = Operation interrupt la plus récente completed et aucune revue depuis, reprise native de sty-107 ou refus explicite) et agf-studio-back@77669c4 (RuntimeConversations.approve : une approbation périmée est refusée dans le travail asynchrone, par failed(operation, ..., approval-failed), cause review-outdated ; writerAdmissible : le cas (c) reste à écrire, ce que c2 teste). Constat 1 (c8 ambigu) levé ; constat 2 (writerAdmission sans (c)) levé ; constat 3 (taille) accepté avec un plan de coupe, ce que je tiens pour suffisant puisque c8 se détache sans toucher c1 à c7. Rien de nouveau introduit : c8 reste cohérent avec revisionComparison et errors, et son 202 est celui de la route. Faible : c8 devrait nommer la révision envoyée (la courante) pour que seule la garde d'existence, non la comparaison de révision, puisse produire le refus ; sans effet bloquant. Les références du ticket citent adr-024, désormais superseded par adr-028 : sans effet sur son sens.
+  - Décidé par : reviewer
+- **d8** · 2026-11-03 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
