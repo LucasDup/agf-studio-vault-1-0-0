@@ -3,7 +3,7 @@ id: opp-013
 type: opportunity
 title: "Lire le frontmatter d'un artefact en tags et en pastilles de statut"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-consultation
 kpis: []

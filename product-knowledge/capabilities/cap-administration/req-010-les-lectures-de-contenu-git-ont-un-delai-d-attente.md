@@ -3,9 +3,10 @@ id: req-010
 type: requirement
 title: Les lectures de contenu Git ont un délai d'attente et un coupe-circuit
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-004
 features: []

@@ -3,7 +3,7 @@ id: opp-018
 type: opportunity
 title: "Voir les repositories liés au produit"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-administration
 kpis: []

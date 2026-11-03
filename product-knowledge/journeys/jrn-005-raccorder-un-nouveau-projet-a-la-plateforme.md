@@ -3,7 +3,7 @@ id: jrn-005
 type: journey
 title: "Raccorder un nouveau projet à la plateforme"
 status: retired
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-administration, cap-consultation]
 ---
 
@@ -22,15 +22,15 @@ La journey se termine quand le projet est onboardé, ses artefacts sont indexés
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Ouvre l'écran « Provisioning » de l'administration. | Les projets déjà onboardés s'affichent avec leur état de synchronisation, et deux actions : « Onboarder un nouveau projet » et « Journal système ». `[observé]` (`bmad-ihm:frontend/src/app/features/admin/provisioning/provisioning.component.html`) | cap-acces, cap-administration |
-| s2 | Clique sur « Onboarder un nouveau projet ». | Un formulaire en quatre étapes s'ouvre : « Identité projet », « Source Git & credentials Vault », « Mapping rôles ↔ groupes Ping Identity », « Récapitulatif & validation ». `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/onboarding-wizard.component.html`) | cap-administration |
-| s3 | Renseigne le nom du projet, sa description d'au moins 20 caractères et le sponsor banque. | Le nom est vérifié et refusé s'il est déjà pris par un autre projet. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/project-identity-step/project-identity-step.component.html`) | cap-administration |
-| s4 | Saisit l'adresse du dépôt Git, choisit le secret du coffre dans la liste et clique sur « Tester la connexion ». | Le fournisseur Git est reconnu à l'adresse, le secret n'est jamais affiché en clair et le message « Connexion au dépôt vérifiée avec succès » apparaît. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/git-vault-step/git-vault-step.component.html`) | cap-administration |
-| s5 | Associe à chaque rôle (Lecteur, Validateur, Auditeur, Admin) les groupes de l'annuaire, puis clique sur « Vérifier les groupes ». | Le message « Tous les groupes ont été vérifiés » apparaît. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/role-mapping-step/role-mapping-step.component.html`) | cap-administration, cap-acces |
-| **s6** | Relit le récapitulatif et clique sur « Confirmer l'onboarding ». | Le projet est onboardé : le nombre d'artefacts indexés sur le total s'affiche, avec les éventuels avertissements. `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/review-step/review-step.component.html`) | cap-administration, cap-consultation |
-| s7 | Prévient l'équipe que son projet est onboardé. | Hors produit. `[document]` (Journey 5) | hors produit |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Ouvre l'écran « Provisioning » de l'administration. | Les projets déjà onboardés s'affichent avec leur état de synchronisation, et deux actions : « Onboarder un nouveau projet » et « Journal système ». | cap-acces, cap-administration | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/provisioning/provisioning.component.html`) |
+| s2 | Clique sur « Onboarder un nouveau projet ». | Un formulaire en quatre étapes s'ouvre : « Identité projet », « Source Git & credentials Vault », « Mapping rôles ↔ groupes Ping Identity », « Récapitulatif & validation ». | cap-administration | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/onboarding-wizard.component.html`) |
+| s3 | Renseigne le nom du projet, sa description d'au moins 20 caractères et le sponsor banque. | Le nom est vérifié et refusé s'il est déjà pris par un autre projet. | cap-administration | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/project-identity-step/project-identity-step.component.html`) |
+| s4 | Saisit l'adresse du dépôt Git, choisit le secret du coffre dans la liste et clique sur « Tester la connexion ». | Le fournisseur Git est reconnu à l'adresse, le secret n'est jamais affiché en clair et le message « Connexion au dépôt vérifiée avec succès » apparaît. | cap-administration | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/git-vault-step/git-vault-step.component.html`) |
+| s5 | Associe à chaque rôle (Lecteur, Validateur, Auditeur, Admin) les groupes de l'annuaire, puis clique sur « Vérifier les groupes ». | Le message « Tous les groupes ont été vérifiés » apparaît. | cap-administration, cap-acces | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/role-mapping-step/role-mapping-step.component.html`) |
+| **s6** | Relit le récapitulatif et clique sur « Confirmer l'onboarding ». | Le projet est onboardé : le nombre d'artefacts indexés sur le total s'affiche, avec les éventuels avertissements. | cap-administration, cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/steps/review-step/review-step.component.html`) |
+| s7 | Prévient l'équipe que son projet est onboardé. | Hors produit. | hors produit | `[document]` (Journey 5) |
 
 ## Moment clé
 

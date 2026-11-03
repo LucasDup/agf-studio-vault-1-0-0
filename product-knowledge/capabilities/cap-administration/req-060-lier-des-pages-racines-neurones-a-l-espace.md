@@ -3,9 +3,10 @@ id: req-060
 type: requirement
 title: Lier des pages racines Neurones à l'espace
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-029
 features:

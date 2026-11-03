@@ -3,9 +3,10 @@ id: req-046
 type: requirement
 title: Suivre le setup guidé de l'espace
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-004

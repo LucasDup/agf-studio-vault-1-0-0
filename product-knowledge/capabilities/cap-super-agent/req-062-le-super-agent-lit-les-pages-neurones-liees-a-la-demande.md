@@ -3,9 +3,10 @@ id: req-062
 type: requirement
 title: Le super agent lit les pages Neurones liées à la demande
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-029
 features:

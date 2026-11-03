@@ -3,7 +3,7 @@ id: jrn-012
 type: journey
 title: "Mettre en route notre espace"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-administration, cap-super-agent]
 ---
 
@@ -22,13 +22,13 @@ Au départ, l'espace est branché mais vide de connaissance produit.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Se connecte et entre dans l'espace, depuis le message de l'utilisateur de l'espace | Le super agent l'accueille et son guide s'ouvre sur la première étape non faite, avec celles que l'équipe a déjà faites montrées faites | cap-acces, cap-super-agent, req-046#ac1, req-046#ac2 |
-| s2 | Suit l'étape « voici les repositories liés » | Les repositories liés à l'espace, avec le rôle de chacun ; l'étape est faite dès qu'un repository est lié | req-027, req-046#ac2 |
-| s3 | Suit l'étape « voici ton inbox » et y dépose ses documents | Les documents déposés, puis un résumé de chacun par l'agent ; l'étape inbox est faite dès qu'un document y est déposé (`ftr-004#d16`) | cap-administration, cap-super-agent |
-| s4 | Ajuste avec l'agent la configuration d'agf-method de l'espace | La configuration de l'espace mise à jour par l'agent ; l'étape est faite quand le setup d'agf-method est enregistré (`ftr-004#d16`) | cap-administration, cap-super-agent |
-| s5 | Démarre avec l'agent la connaissance du produit | **Un premier PRD en brouillon, fusionné dans le vault ; toutes les étapes faites, la progression prend la place du guide** | cap-super-agent, req-046#ac7, req-047#ac7 |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Se connecte et entre dans l'espace, depuis le message de l'utilisateur de l'espace | Le super agent l'accueille et son guide s'ouvre sur la première étape non faite, avec celles que l'équipe a déjà faites montrées faites | cap-acces, cap-super-agent, req-046#ac1, req-046#ac2 | [document] req-046 |
+| s2 | Suit l'étape « voici les repositories liés » | Les repositories liés à l'espace, avec le rôle de chacun ; l'étape est faite dès qu'un repository est lié | req-027, req-046#ac2 | [document] req-027, req-046 |
+| s3 | Suit l'étape « voici ton inbox » et y dépose ses documents | Les documents déposés, puis un résumé de chacun par l'agent ; l'étape inbox est faite dès qu'un document y est déposé (`ftr-004#d16`) | cap-administration, cap-super-agent | [document] ftr-004#d16 |
+| s4 | Ajuste avec l'agent la configuration d'agf-method de l'espace | La configuration de l'espace mise à jour par l'agent ; l'étape est faite quand le setup d'agf-method est enregistré (`ftr-004#d16`) | cap-administration, cap-super-agent | [document] ftr-004#d16 |
+| s5 | Démarre avec l'agent la connaissance du produit | **Un premier PRD en brouillon, fusionné dans le vault ; toutes les étapes faites, la progression prend la place du guide** | cap-super-agent, req-046#ac7, req-047#ac7 | [document] req-046, req-047 |
 
 ## Moment clé
 

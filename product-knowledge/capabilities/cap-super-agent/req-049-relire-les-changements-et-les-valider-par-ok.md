@@ -3,9 +3,10 @@ id: req-049
 type: requirement
 title: Relire les changements et les valider par OK
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-002

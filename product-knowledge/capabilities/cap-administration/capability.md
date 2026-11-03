@@ -3,7 +3,8 @@ id: cap-administration
 type: capability
 title: Administration des espaces
 status: active
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-administration · Administration des espaces

@@ -3,9 +3,10 @@ id: req-056
 type: requirement
 title: Faire tourner le super agent par le harnais réutilisé, agents et skills d'agf-method chargés
 status: active
-template_version: 3
+template_version: 4
 kind: non-functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-002

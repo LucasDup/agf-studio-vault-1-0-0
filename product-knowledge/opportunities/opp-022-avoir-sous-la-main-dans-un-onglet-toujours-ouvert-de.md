@@ -3,7 +3,7 @@ id: opp-022
 type: opportunity
 title: "Avoir sous la main, dans un onglet toujours ouvert, de quoi capter, demander et rédiger à partir de la connaissance du produit"
 status: new
-template_version: 2
+template_version: 3
 capabilities: []
 kpis: []
 ---

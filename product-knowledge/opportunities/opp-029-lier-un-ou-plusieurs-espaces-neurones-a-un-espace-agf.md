@@ -3,7 +3,7 @@ id: opp-029
 type: opportunity
 title: "Lier un ou plusieurs espaces Neurones à un espace agf-studio"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-administration
 kpis: []

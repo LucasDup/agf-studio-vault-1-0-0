@@ -3,9 +3,10 @@ id: req-007
 type: requirement
 title: Un échec de capture de snapshot déclenche un signal d'alerte
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-002
 features: []

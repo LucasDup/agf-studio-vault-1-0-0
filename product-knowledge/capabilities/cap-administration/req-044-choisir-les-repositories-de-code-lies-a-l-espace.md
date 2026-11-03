@@ -3,9 +3,10 @@ id: req-044
 type: requirement
 title: Choisir les repositories de code liés à l'espace
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-018
 features:

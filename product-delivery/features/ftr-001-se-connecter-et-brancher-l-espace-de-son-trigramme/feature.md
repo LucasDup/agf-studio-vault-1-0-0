@@ -3,7 +3,8 @@ id: ftr-001
 type: feature
 title: Se connecter et brancher l'espace de son trigramme
 status: draft
-template_version: 5
+template_version: 7
+slice: null
 kpis: []
 depends_on: []
 ---

@@ -3,9 +3,10 @@ id: req-017
 type: requirement
 title: Rendre le frontmatter en tags et en pastilles de statut
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-013
 features:

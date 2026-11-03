@@ -3,7 +3,7 @@ id: opp-005
 type: opportunity
 title: "Gérer plusieurs projets avec des droits différenciés par projet"
 status: dropped
-template_version: 2
+template_version: 3
 capabilities:
   - cap-administration
   - cap-acces

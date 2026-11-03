@@ -3,9 +3,10 @@ id: req-014
 type: requirement
 title: Le panneau du guide par rôle utilise les tokens de design
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-003
 features: []

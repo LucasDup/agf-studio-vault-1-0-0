@@ -3,7 +3,8 @@ id: cap-demandes-modification
 type: capability
 title: Demandes de modification
 status: retired
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-demandes-modification · Demandes de modification

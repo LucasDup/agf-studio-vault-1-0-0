@@ -3,9 +3,10 @@ id: req-030
 type: requirement
 title: Voir l'aperçu d'un vault
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-020
 features:

@@ -3,9 +3,10 @@ id: req-029
 type: requirement
 title: Discuter avec le super agent à côté d'un artefact
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-019
 features:

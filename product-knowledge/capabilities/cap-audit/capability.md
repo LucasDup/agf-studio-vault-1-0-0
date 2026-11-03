@@ -3,7 +3,8 @@ id: cap-audit
 type: capability
 title: Audit et export forensique
 status: retired
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-audit · Audit et export forensique

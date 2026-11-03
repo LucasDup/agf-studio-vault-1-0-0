@@ -3,9 +3,10 @@ id: req-067
 type: requirement
 title: Joindre un fichier à une conversation pour le déposer dans l'inbox
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-004

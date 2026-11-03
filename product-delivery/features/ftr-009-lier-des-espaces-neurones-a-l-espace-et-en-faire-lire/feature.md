@@ -3,7 +3,8 @@ id: ftr-009
 type: feature
 title: "Lier des espaces Neurones à l'espace et en faire lire ou importer les pages"
 status: draft
-template_version: 5
+template_version: 7
+slice: null
 kpis: []
 depends_on: [ftr-007, ftr-008]
 ---

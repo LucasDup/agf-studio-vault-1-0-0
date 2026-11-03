@@ -237,6 +237,9 @@ _21 décisions remplacées, voir l'historique._
 - **d52** · 2026-11-02 · [déclaré] agf-studio est destiné au navigateur sur poste de travail uniquement. Le product owner confirme explicitement : « No mobile, we don't want mobile ». Le mobile ne fait partie ni de la cible produit ni des critères de livraison ; aucune adaptation, campagne de tests ou preuve spécifique au téléphone n'est demandée. L'accessibilité, le clavier, le redimensionnement normal d'une fenêtre de bureau et les exigences fonctionnelles restent dans le périmètre. Cette clarification ne fixe aucune nouvelle largeur minimale ni matrice de navigateurs.
   - Raison : Instruction directe du product owner dans la conversation de livraison ; confirme l'exclusion déjà consignée dans src-010 et corrige les prescriptions compactes ambiguës des documents UX. Les anciennes preuves restent historiques et ne deviennent pas des obligations mobiles.
   - Décidé par : exécution headless
+- **d53** · 2026-11-03 · Le MCP est reporté pour le moment [déclaré] (product owner, 2026-11-03). La réalisation continue sur le produit sans travaux MCP ; la cible est conservée pour un réexamen explicite du product owner. Cette pause est portée par ftr-022#d1 et opp-025, sans retrait définitif du besoin.
+  - Raison : Instruction du product owner pendant le nettoyage et la reprise de la réalisation. Le report temporaire précise la priorité actuelle sans réécrire la vision historique.
+  - Décidé par : PM
 
 ## Questions ouvertes
 

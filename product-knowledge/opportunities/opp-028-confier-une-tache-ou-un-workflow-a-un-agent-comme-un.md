@@ -3,7 +3,7 @@ id: opp-028
 type: opportunity
 title: "Confier une tâche ou un workflow à un agent, comme un développeur prend un ticket"
 status: new
-template_version: 2
+template_version: 3
 capabilities: []
 kpis: []
 ---

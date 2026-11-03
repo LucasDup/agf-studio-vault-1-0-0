@@ -3,7 +3,7 @@ id: opp-016
 type: opportunity
 title: "Voir l'historique d'un artefact et ses changements en diff en ligne"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-historique
 kpis: []

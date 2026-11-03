@@ -50,3 +50,8 @@ Alors le résultat dit l'indisponibilité sans inventer de contenu
 - opp-025, demande du product owner du 2026-10-21, issue de src-002 [document].
 - Les précisions de comportement sont une proposition de préparation et restent à valider avec la feature [hypothèse].
 
+## Décisions
+
+- **d1** · 2026-11-03 · [déclaré] Le requirement reste proposed et conserve son périmètre ainsi que ses liens. Sa livraison MCP est reportée avec ftr-022 et ne fait pas partie des travaux à démarrer, conformément à ftr-022#d1 et prd#d53 ; sa reprise attend une décision explicite du product owner.
+  - Raison : Le product owner demande de mettre le MCP de côté pour le moment ; ce report ne retire pas le besoin ni ses critères.
+  - Décidé par : analyst

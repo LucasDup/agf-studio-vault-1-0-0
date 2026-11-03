@@ -3,9 +3,10 @@ id: req-028
 type: requirement
 title: Ouvrir l'espace déclaré dans la configuration
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-020
 features:

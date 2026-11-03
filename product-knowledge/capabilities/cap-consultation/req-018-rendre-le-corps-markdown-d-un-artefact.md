@@ -3,9 +3,10 @@ id: req-018
 type: requirement
 title: Rendre le corps markdown d'un artefact
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-013
   - opp-020

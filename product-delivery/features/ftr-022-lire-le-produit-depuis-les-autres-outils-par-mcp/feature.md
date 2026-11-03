@@ -14,7 +14,7 @@ depends_on: []
 ## Pourquoi
 
 opp-025 porte ce besoin de la cible du PRD, sans feature qui permette d'en préparer la livraison [document].
-Cette préparation rend le périmètre vérifiable sans prétendre qu'il est accepté pour le build.
+Le product owner reporte le MCP pour le moment [déclaré] (2026-11-03). Cette feature reste en brouillon, hors des travaux à démarrer ; son périmètre est conservé pour un réexamen explicite ultérieur.
 
 ## Résultat attendu
 
@@ -49,6 +49,12 @@ Un membre retrouve par MCP les mêmes données autorisées que celles qu'il cons
 ## Hypothèses
 
 - Le périmètre proposé précise la cible décrite par opp-025 ; il doit être confronté aux choix de produit encore ouverts avant toute validation [hypothèse].
+
+## Décisions
+
+- **d1** · 2026-11-03 · Le MCP est reporté pour le moment [déclaré] (product owner, 2026-11-03). ftr-022 reste draft et ne fait pas partie des travaux à démarrer. Son périmètre et req-095 sont conservés pour un réexamen explicite ; aucune construction ni écriture par MCP n'est autorisée par ce report.
+  - Raison : Le product owner demande de nettoyer le vault puis de reprendre la réalisation, en écartant le MCP pour le moment. Une pause n'est pas un abandon définitif : opp-025 est parked, tandis que la feature reste draft car son cycle de vie ne possède pas de statut de pause.
+  - Décidé par : PM
 
 ## Questions ouvertes
 

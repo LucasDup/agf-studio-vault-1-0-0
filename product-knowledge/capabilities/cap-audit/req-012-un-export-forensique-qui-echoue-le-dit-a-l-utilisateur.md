@@ -3,9 +3,10 @@ id: req-012
 type: requirement
 title: Un export forensique qui échoue le dit à l'utilisateur
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-003
 features: []

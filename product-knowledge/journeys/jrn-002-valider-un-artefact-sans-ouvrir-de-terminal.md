@@ -3,7 +3,7 @@ id: jrn-002
 type: journey
 title: "Valider un artefact sans ouvrir de terminal"
 status: retired
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-consultation, cap-validation, cap-journal-preuve]
 ---
 
@@ -23,15 +23,15 @@ La journey se termine quand l'approbation figure dans l'historique de l'artefact
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Se connecte par l'annuaire de la banque. | Il arrive sur « Mes artefacts à valider », avec ses projets et le tableau « À valider ». `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/validator-dashboard/validator-dashboard.component.html`) | cap-acces |
-| s2 | Repère l'artefact dans le tableau « À valider » et clique sur « Ouvrir ». | La page de l'artefact s'ouvre. `[observé]` (même fichier) | cap-consultation |
-| s3 | Lit le contenu rendu et les métadonnées de l'artefact. | Le contenu est rendu en lecture, avec ses métadonnées à côté et l'historique d'événements. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`) | cap-consultation |
-| s4 | Clique sur « Commenter », écrit son commentaire et clique sur « Publier le commentaire ». | Le message « Commentaire enregistré » s'affiche et le commentaire apparaît en tête de l'historique. `[observé]` (`bmad-ihm:frontend/src/app/shared/components/approval-cta-cluster/approval-cta-cluster.component.ts`) | cap-validation |
-| s5 | Clique sur « Approuver » et choisit le type d'approbation : Design, Compliance ou Architecture. | Le sélecteur de type s'ouvre, puis « Approuvé » suivi du type apparaît dès la confirmation. `[observé]` (même fichier) | cap-validation |
-| **s6** | Confirme son approbation. | Le message « Approbation enregistrée — entrée tracée journal » s'affiche et l'approbation rejoint l'historique avec son empreinte. `[observé]` (même fichier) | cap-validation, cap-journal-preuve |
-| s7 | Revient sur l'artefact après l'approbation d'un second Validateur. | « Approuver » est désactivé avec l'infobulle « Déjà approuvé — le seuil four-eyes requis est atteint pour cette version du document », et l'artefact porte le statut de validation validé. `[observé]` (même fichier ; `bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html`) | cap-validation |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Se connecte par l'annuaire de la banque. | Il arrive sur « Mes artefacts à valider », avec ses projets et le tableau « À valider ». | cap-acces | `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/validator-dashboard/validator-dashboard.component.html`) |
+| s2 | Repère l'artefact dans le tableau « À valider » et clique sur « Ouvrir ». | La page de l'artefact s'ouvre. | cap-consultation | `[observé]` (même fichier) |
+| s3 | Lit le contenu rendu et les métadonnées de l'artefact. | Le contenu est rendu en lecture, avec ses métadonnées à côté et l'historique d'événements. | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`) |
+| s4 | Clique sur « Commenter », écrit son commentaire et clique sur « Publier le commentaire ». | Le message « Commentaire enregistré » s'affiche et le commentaire apparaît en tête de l'historique. | cap-validation | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/approval-cta-cluster/approval-cta-cluster.component.ts`) |
+| s5 | Clique sur « Approuver » et choisit le type d'approbation : Design, Compliance ou Architecture. | Le sélecteur de type s'ouvre, puis « Approuvé » suivi du type apparaît dès la confirmation. | cap-validation | `[observé]` (même fichier) |
+| **s6** | Confirme son approbation. | Le message « Approbation enregistrée — entrée tracée journal » s'affiche et l'approbation rejoint l'historique avec son empreinte. | cap-validation, cap-journal-preuve | `[observé]` (même fichier) |
+| s7 | Revient sur l'artefact après l'approbation d'un second Validateur. | « Approuver » est désactivé avec l'infobulle « Déjà approuvé — le seuil four-eyes requis est atteint pour cette version du document », et l'artefact porte le statut de validation validé. | cap-validation | `[observé]` (même fichier ; `bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html`) |
 
 ## Moment clé
 

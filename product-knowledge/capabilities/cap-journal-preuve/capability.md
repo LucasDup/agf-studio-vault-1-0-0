@@ -3,7 +3,8 @@ id: cap-journal-preuve
 type: capability
 title: Journal d'approbations et preuve
 status: retired
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-journal-preuve · Journal d'approbations et preuve

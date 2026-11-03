@@ -3,7 +3,7 @@ id: jrn-008
 type: journey
 title: "Comprendre un requirement par ses liens, son historique et ses décisions"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [cap-consultation, cap-navigation, cap-historique]
 ---
 
@@ -22,15 +22,15 @@ La journey réussit quand le business analyst peut dire pourquoi le requirement 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Choisit le requirement dans la liste des artefacts du vault ouvert | La page du requirement s'affiche avec son titre et son type | req-016#ac1 |
-| s2 | Lit le corps du requirement | L'énoncé et les critères d'acceptation sont rendus, avec le chemin du fichier source | req-018, req-019 |
-| s3 | Lit les liens sortants | Les features, les opportunities et les autres artefacts que le requirement cite sont listés, chacun avec son ID, son titre et son statut | req-020#ac1 |
-| s4 | Lit les liens entrants | Les artefacts qui citent le requirement sont listés, chacun avec son ID, son titre et son statut | req-021#ac1 |
-| s5 | Ouvre l'historique du requirement | La liste des modifications s'affiche, de la plus récente à la plus ancienne, avec la date et l'auteur de chacune | req-024#ac1 |
-| s6 | Choisit deux versions dans l'historique | Le diff en ligne s'affiche : les passages retirés et ajoutés se voient dans le texte, sans syntaxe technique | req-025#ac1, req-025#ac2 |
-| **s7** | **Passe de l'historique au journal des décisions** | **Les décisions et les questions du vault s'affichent, du plus récent au plus ancien, chacune avec l'artefact dont elle vient, sa date, son texte, le rôle qui l'a écrite, son état ou sa raison, et la décision qu'elle remplace** | **req-026#ac1, req-026#ac2, req-026#ac3, req-026#ac5** |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Choisit le requirement dans la liste des artefacts du vault ouvert | La page du requirement s'affiche avec son titre et son type | req-016#ac1 | [document] req-016 |
+| s2 | Lit le corps du requirement | L'énoncé et les critères d'acceptation sont rendus, avec le chemin du fichier source | req-018, req-019 | [document] req-018, req-019 |
+| s3 | Lit les liens sortants | Les features, les opportunities et les autres artefacts que le requirement cite sont listés, chacun avec son ID, son titre et son statut | req-020#ac1 | [document] req-020 |
+| s4 | Lit les liens entrants | Les artefacts qui citent le requirement sont listés, chacun avec son ID, son titre et son statut | req-021#ac1 | [document] req-021 |
+| s5 | Ouvre l'historique du requirement | La liste des modifications s'affiche, de la plus récente à la plus ancienne, avec la date et l'auteur de chacune | req-024#ac1 | [document] req-024 |
+| s6 | Choisit deux versions dans l'historique | Le diff en ligne s'affiche : les passages retirés et ajoutés se voient dans le texte, sans syntaxe technique | req-025#ac1, req-025#ac2 | [document] req-025 |
+| **s7** | **Passe de l'historique au journal des décisions** | **Les décisions et les questions du vault s'affichent, du plus récent au plus ancien, chacune avec l'artefact dont elle vient, sa date, son texte, le rôle qui l'a écrite, son état ou sa raison, et la décision qu'elle remplace** | **req-026#ac1, req-026#ac2, req-026#ac3, req-026#ac5** | [document] req-026 |
 
 ## Moment clé
 

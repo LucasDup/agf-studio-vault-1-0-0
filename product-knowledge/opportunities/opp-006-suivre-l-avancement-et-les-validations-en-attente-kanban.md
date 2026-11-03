@@ -3,7 +3,7 @@ id: opp-006
 type: opportunity
 title: "Suivre l'avancement et les validations en attente : kanban, tableaux de bord de portefeuille, notifications"
 status: dropped
-template_version: 2
+template_version: 3
 capabilities:
   - cap-consultation
   - cap-validation

@@ -3,9 +3,10 @@ id: req-001
 type: requirement
 title: Les quatre scénarios d'acceptation réglementaires bloquent la branche par défaut
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-010
 features: []

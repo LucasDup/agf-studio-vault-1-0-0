@@ -3,7 +3,7 @@ id: jrn-001
 type: journey
 title: "Préparer la preuve d'un contrôle en exportant l'archive forensique"
 status: retired
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-consultation, cap-journal-preuve, cap-audit]
 ---
 
@@ -22,16 +22,16 @@ La journey part de la connexion de l'Auditeur et se termine quand l'archive est 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Se connecte par l'annuaire de la banque. | Il arrive sur le « Cockpit forensique » : nombre de projets sous supervision, dépôts injoignables, intégrité de la chaîne. `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.html`) | cap-acces |
-| s2 | Clique sur la tuile du projet contrôlé. | La liste des artefacts du projet s'ouvre, avec filtres de statut, de phase et de type. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html`) | cap-consultation |
-| s3 | Filtre la liste sur les statuts utiles au contrôle et ouvre le PRD. | Le PRD est rendu avec ses métadonnées dans un panneau latéral. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`) | cap-consultation |
-| s4 | Lit le panneau « Historique d'événements » du PRD. | Chaque approbation montre qui, quand, le type d'approbation, le commentaire et l'empreinte de l'entrée. `[observé]` (`bmad-ihm:frontend/src/app/shared/components/audit-trail-panel/audit-trail-panel.component.html`) | cap-consultation, cap-journal-preuve |
-| s5 | Regarde l'état de chaîne affiché sous l'historique. | Un indicateur dit si la chaîne est intègre, rompue ou anormale. `[observé]` (même fichier) | cap-journal-preuve |
-| **s6** | Clique sur « Exporter pour audit ». | Le bouton passe à « Export en cours… », puis l'archive forensique est téléchargée et un message de confirmation s'affiche. `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.ts`) | cap-audit |
-| s7 | Vérifie l'archive signée avec des outils standards, hors du produit. | Hors produit : la vérification se fait dans le terminal de l'Auditeur. `[document]` (Journey 1) | hors produit |
-| s8 | Transmet l'archive au contrôleur. | Hors produit. `[document]` (Journey 1) | hors produit |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Se connecte par l'annuaire de la banque. | Il arrive sur le « Cockpit forensique » : nombre de projets sous supervision, dépôts injoignables, intégrité de la chaîne. | cap-acces | `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.html`) |
+| s2 | Clique sur la tuile du projet contrôlé. | La liste des artefacts du projet s'ouvre, avec filtres de statut, de phase et de type. | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html`) |
+| s3 | Filtre la liste sur les statuts utiles au contrôle et ouvre le PRD. | Le PRD est rendu avec ses métadonnées dans un panneau latéral. | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`) |
+| s4 | Lit le panneau « Historique d'événements » du PRD. | Chaque approbation montre qui, quand, le type d'approbation, le commentaire et l'empreinte de l'entrée. | cap-consultation, cap-journal-preuve | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/audit-trail-panel/audit-trail-panel.component.html`) |
+| s5 | Regarde l'état de chaîne affiché sous l'historique. | Un indicateur dit si la chaîne est intègre, rompue ou anormale. | cap-journal-preuve | `[observé]` (même fichier) |
+| **s6** | Clique sur « Exporter pour audit ». | Le bouton passe à « Export en cours… », puis l'archive forensique est téléchargée et un message de confirmation s'affiche. | cap-audit | `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.ts`) |
+| s7 | Vérifie l'archive signée avec des outils standards, hors du produit. | Hors produit : la vérification se fait dans le terminal de l'Auditeur. | hors produit | `[document]` (Journey 1) |
+| s8 | Transmet l'archive au contrôleur. | Hors produit. | hors produit | `[document]` (Journey 1) |
 
 ## Moment clé
 

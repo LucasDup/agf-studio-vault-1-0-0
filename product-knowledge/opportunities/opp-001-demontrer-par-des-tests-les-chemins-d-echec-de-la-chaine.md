@@ -3,7 +3,7 @@ id: opp-001
 type: opportunity
 title: "Démontrer par des tests les chemins d'échec de la chaîne de preuve et combler les trous de couverture"
 status: dropped
-template_version: 2
+template_version: 3
 capabilities:
   - cap-journal-preuve
   - cap-audit

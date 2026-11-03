@@ -3,9 +3,10 @@ id: req-003
 type: requirement
 title: Une entrée du journal n'est pas écrite quand le service de signature est indisponible
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-001
 features: []

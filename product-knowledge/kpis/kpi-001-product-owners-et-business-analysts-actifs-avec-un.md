@@ -3,7 +3,7 @@ id: kpi-001
 type: kpi
 title: "Product owners et business analysts actifs avec un agent chaque semaine"
 status: active
-template_version: 2
+template_version: 3
 scope: product
 contributes_to: null
 ---

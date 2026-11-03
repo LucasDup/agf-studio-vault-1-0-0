@@ -3,7 +3,7 @@ id: opp-023
 type: opportunity
 title: "Relire ce qu'on a écrit, vérifier les règles métier dans le code et répondre à toute question depuis un seul poste"
 status: new
-template_version: 2
+template_version: 3
 capabilities: []
 kpis: []
 ---

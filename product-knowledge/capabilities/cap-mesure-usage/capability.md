@@ -3,7 +3,8 @@ id: cap-mesure-usage
 type: capability
 title: Mesure d'usage
 status: active
-template_version: 3
+template_version: 4
+without_journey: null
 ---
 
 # cap-mesure-usage · Mesure d'usage

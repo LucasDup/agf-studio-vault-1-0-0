@@ -3,9 +3,10 @@ id: req-026
 type: requirement
 title: Afficher le journal des décisions d'un produit
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-017
 features:

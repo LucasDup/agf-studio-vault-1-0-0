@@ -3,7 +3,7 @@ id: opp-019
 type: opportunity
 title: "Discuter avec le super agent à côté d'un artefact"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-super-agent
 kpis: []

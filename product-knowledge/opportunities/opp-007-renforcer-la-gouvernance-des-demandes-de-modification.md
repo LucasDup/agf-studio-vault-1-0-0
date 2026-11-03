@@ -3,7 +3,7 @@ id: opp-007
 type: opportunity
 title: "Renforcer la gouvernance des demandes de modification : séparation des tâches organisationnelle et workflow avancé"
 status: dropped
-template_version: 2
+template_version: 3
 capabilities:
   - cap-validation
   - cap-demandes-modification

@@ -3,7 +3,7 @@ id: jrn-003
 type: journey
 title: "Se voir refuser l'approbation d'un artefact dont on est l'auteur"
 status: retired
-template_version: 3
+template_version: 4
 capabilities: [cap-consultation, cap-validation, cap-journal-preuve]
 ---
 
@@ -22,12 +22,12 @@ La journey se termine quand le Validateur sait qui doit approuver à sa place et
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Rouvre l'artefact en revue dont il est l'auteur du commit. | La page de l'artefact affiche « Commenter », « Rejeter » et « Approuver ». `[observé]` (`bmad-ihm:frontend/src/app/shared/components/approval-cta-cluster/approval-cta-cluster.component.html`) | cap-consultation |
-| **s2** | Essaie d'utiliser « Approuver ». | « Approuver » est grisé, et son infobulle explique que l'auteur ne peut pas approuver son propre artefact. `[observé]` (même fichier) | cap-validation |
-| s3 | Copie l'adresse de l'artefact et la transmet à un autre Validateur. | Hors produit : l'échange se fait dans la messagerie de l'équipe. `[document]` (Journey 3) | hors produit |
-| s4 | Revient plus tard sur l'artefact. | L'historique d'événements montre l'approbation donnée par l'autre Validateur. `[document]` (Journey 3) | cap-validation, cap-journal-preuve |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Rouvre l'artefact en revue dont il est l'auteur du commit. | La page de l'artefact affiche « Commenter », « Rejeter » et « Approuver ». | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/approval-cta-cluster/approval-cta-cluster.component.html`) |
+| **s2** | Essaie d'utiliser « Approuver ». | « Approuver » est grisé, et son infobulle explique que l'auteur ne peut pas approuver son propre artefact. | cap-validation | `[observé]` (même fichier) |
+| s3 | Copie l'adresse de l'artefact et la transmet à un autre Validateur. | Hors produit : l'échange se fait dans la messagerie de l'équipe. | hors produit | `[document]` (Journey 3) |
+| s4 | Revient plus tard sur l'artefact. | L'historique d'événements montre l'approbation donnée par l'autre Validateur. | cap-validation, cap-journal-preuve | `[document]` (Journey 3) |
 
 ## Moment clé
 

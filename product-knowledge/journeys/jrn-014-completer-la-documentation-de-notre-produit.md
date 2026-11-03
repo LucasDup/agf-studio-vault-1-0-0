@@ -3,7 +3,7 @@ id: jrn-014
 type: journey
 title: "Compléter la documentation de notre produit"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-administration, cap-super-agent]
 ---
 
@@ -21,15 +21,15 @@ Au départ, la connaissance produit n'a qu'une partie de ses types d'artefacts.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Entre dans l'espace | La progression : pour chaque type de la connaissance produit, dans l'ordre de la méthode, un compte « faits / total » lu sur les statuts (« PRD complet », « 0/6 », « 30/50 ») | cap-acces, req-047#ac1, req-047#ac5 |
-| s2 | Choisit le prochain type manquant dans la progression | La conversation avec le super agent s'ouvre, qui prend la voix de l'agent qui écrit ce type | cap-super-agent, req-047#ac4 |
-| s3 | Travaille avec le super agent, qui s'appuie sur l'inbox, le PRD et le code des repositories liés | Les changements proposés, affichés pour relecture | cap-super-agent |
-| s4 | Relit les changements et clique sur « OK » | L'artefact est fusionné dans le vault, et la ligne de son type le compte dans la progression | cap-super-agent, req-047#ac7 |
-| s5 | Recommence avec les types restants, ou laisse un collègue les prendre | La progression partagée de l'espace, mise à jour après chaque fusion d'un collègue | req-047#ac7 |
-| s6 | Remplit le dernier type manquant | **Chaque type est au vert, et la progression dit « Documentation complète »** | req-047#ac2 |
-| s7 | Demande au super agent ce qu'il reste à livrer | Le super agent répond d'après les requirements encore proposed et propose une feature s'il en reste (`jrn-014#d1`, `jrn-014#d2`) ; la progression n'a pas changé d'état | cap-super-agent |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Entre dans l'espace | La progression : pour chaque type de la connaissance produit, dans l'ordre de la méthode, un compte « faits / total » lu sur les statuts (« PRD complet », « 0/6 », « 30/50 ») | cap-acces, req-047#ac1, req-047#ac5 | [document] req-047 |
+| s2 | Choisit le prochain type manquant dans la progression | La conversation avec le super agent s'ouvre, qui prend la voix de l'agent qui écrit ce type | cap-super-agent, req-047#ac4 | [document] req-047 |
+| s3 | Travaille avec le super agent, qui s'appuie sur l'inbox, le PRD et le code des repositories liés | Les changements proposés, affichés pour relecture | cap-super-agent | [hypothèse] Travail collectif décrit dans le contexte |
+| s4 | Relit les changements et clique sur « OK » | L'artefact est fusionné dans le vault, et la ligne de son type le compte dans la progression | cap-super-agent, req-047#ac7 | [document] req-047 |
+| s5 | Recommence avec les types restants, ou laisse un collègue les prendre | La progression partagée de l'espace, mise à jour après chaque fusion d'un collègue | req-047#ac7 | [document] req-047 |
+| s6 | Remplit le dernier type manquant | **Chaque type est au vert, et la progression dit « Documentation complète »** | req-047#ac2 | [document] req-047 |
+| s7 | Demande au super agent ce qu'il reste à livrer | Le super agent répond d'après les requirements encore proposed et propose une feature s'il en reste (`jrn-014#d1`, `jrn-014#d2`) ; la progression n'a pas changé d'état | cap-super-agent | [document] jrn-014#d1, jrn-014#d2 |
 
 ## Moment clé
 

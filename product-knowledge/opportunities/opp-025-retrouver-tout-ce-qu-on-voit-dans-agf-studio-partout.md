@@ -2,8 +2,8 @@
 id: opp-025
 type: opportunity
 title: "Retrouver tout ce qu'on voit dans agf-studio, partout où l'on travaille, par un serveur MCP"
-status: new
-template_version: 2
+status: parked
+template_version: 3
 capabilities: []
 kpis: []
 ---
@@ -28,3 +28,13 @@ Voir aussi : opp-019.
 ## Demandes
 
 - **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : c'est fait d'un MCP et d'un front, donc tout ce qu'ils voient est disponible partout où ils vont. `[déclaré]`
+
+## Disposition
+
+Mise en pause le 2026-11-03 : Le product owner demande de reporter le MCP pour le moment pendant le nettoyage puis la reprise de la réalisation du produit [déclaré] (2026-11-03). Le besoin est conservé, sans lancement de travaux MCP. À revoir : Décision explicite du product owner de reprendre le MCP.
+
+## Décisions
+
+- **d1** · 2026-11-03 · Mise en pause le 2026-11-03 : Le product owner demande de reporter le MCP pour le moment pendant le nettoyage puis la reprise de la réalisation du produit [déclaré] (2026-11-03). Le besoin est conservé, sans lancement de travaux MCP. À revoir : Décision explicite du product owner de reprendre le MCP.
+  - Raison : Le product owner demande de reporter le MCP pour le moment pendant le nettoyage puis la reprise de la réalisation du produit [déclaré] (2026-11-03). Le besoin est conservé, sans lancement de travaux MCP.
+  - Décidé par : PM

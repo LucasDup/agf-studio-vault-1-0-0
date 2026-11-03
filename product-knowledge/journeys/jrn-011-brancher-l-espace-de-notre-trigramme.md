@@ -3,7 +3,7 @@ id: jrn-011
 type: journey
 title: "Brancher l'espace de notre trigramme"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-administration]
 ---
 
@@ -23,14 +23,14 @@ Au départ, l'espace du trigramme n'est pas branché.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Se connecte avec son compte GitHub d'entreprise | Sur le poste, l'écran où il colle son jeton GitHub, puis l'espace du trigramme démo ; sur le serveur, le SSO de l'entreprise, puis la liste des espaces auxquels il a accès | req-058#ac1, req-042, cap-acces |
-| s2 | Ouvre l'espace de son trigramme | Son guide de premier usage s'ouvre sur la première étape non faite, celle des connexions | req-046#ac1 |
-| s3 | Génère dans GitLab un jeton en lecture et écriture sur le vault et un jeton en lecture seule sur les repositories de code | Les deux jetons et leur date d'expiration, dans GitLab | hors produit |
-| s4 | Saisit les deux jetons dans l'écran d'administration de l'espace | Les jetons sont acceptés après contrôle, dont celui que le jeton des repositories de code est bien en lecture seule ; ils ne sont plus jamais réaffichés | req-043#ac1, req-045#ac1 |
-| s5 | Choisit les repositories de code à lier, en lisant le rôle de chacun | **Le vault et les repositories choisis sont reliés à l'espace** | req-044 |
-| s6 | Copie le message prêt à envoyer que propose agf-studio et le poste dans le canal de son équipe | Un message avec le lien de l'espace, qui invite l'équipe à suivre le setup guidé (`jrn-011#d1`) | cap-administration |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Se connecte avec son compte GitHub d'entreprise | Sur le poste, l'écran où il colle son jeton GitHub, puis l'espace du trigramme démo ; sur le serveur, le SSO de l'entreprise, puis la liste des espaces auxquels il a accès | req-058#ac1, req-042, cap-acces | [document] req-058, req-042 |
+| s2 | Ouvre l'espace de son trigramme | Son guide de premier usage s'ouvre sur la première étape non faite, celle des connexions | req-046#ac1 | [document] req-046 |
+| s3 | Génère dans GitLab un jeton en lecture et écriture sur le vault et un jeton en lecture seule sur les repositories de code | Les deux jetons et leur date d'expiration, dans GitLab | hors produit | [déclaré] prd#d25, contexte de la journey |
+| s4 | Saisit les deux jetons dans l'écran d'administration de l'espace | Les jetons sont acceptés après contrôle, dont celui que le jeton des repositories de code est bien en lecture seule ; ils ne sont plus jamais réaffichés | req-043#ac1, req-045#ac1 | [document] req-043, req-045 |
+| s5 | Choisit les repositories de code à lier, en lisant le rôle de chacun | **Le vault et les repositories choisis sont reliés à l'espace** | req-044 | [document] req-044 |
+| s6 | Copie le message prêt à envoyer que propose agf-studio et le poste dans le canal de son équipe | Un message avec le lien de l'espace, qui invite l'équipe à suivre le setup guidé (`jrn-011#d1`) | cap-administration | [document] jrn-011#d1 |
 
 ## Moment clé
 

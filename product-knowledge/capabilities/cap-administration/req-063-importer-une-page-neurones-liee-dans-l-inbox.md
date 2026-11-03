@@ -3,9 +3,10 @@ id: req-063
 type: requirement
 title: Importer une page Neurones liée dans l'inbox
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-029
 features:

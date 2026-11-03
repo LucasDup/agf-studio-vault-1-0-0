@@ -3,9 +3,10 @@ id: req-059
 type: requirement
 title: "Avec la connexion allumée, une conversation tourne avec le jeton de son utilisateur et « OK » pousse le vault"
 status: proposed
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-008

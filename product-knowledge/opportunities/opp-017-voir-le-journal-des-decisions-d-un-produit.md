@@ -3,7 +3,7 @@ id: opp-017
 type: opportunity
 title: "Voir le journal des décisions d'un produit"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-historique
 kpis: []

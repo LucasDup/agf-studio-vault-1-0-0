@@ -3,9 +3,10 @@ id: req-011
 type: requirement
 title: Une copie WORM en échec transitoire est retentée avant d'être signalée
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-001
   - opp-004

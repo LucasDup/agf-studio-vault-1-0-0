@@ -3,7 +3,7 @@ id: jrn-006
 type: journey
 title: "Demander la modification d'un artefact déjà terminé"
 status: retired
-template_version: 3
+template_version: 4
 capabilities: [cap-consultation, cap-demandes-modification, cap-validation, cap-journal-preuve]
 ---
 
@@ -22,16 +22,16 @@ La journey se termine quand la demande est validée et que l'artefact d'origine 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Ouvre l'artefact au statut `done` depuis la liste des artefacts du projet. | La page de l'artefact affiche son contenu, ses métadonnées et un bouton « Demander modification ». `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.html`) | cap-consultation, cap-demandes-modification |
-| s2 | Clique sur « Demander modification ». | La fenêtre « Demander une modification » s'ouvre avec les champs Titre, Description, Impact et, non modifiable, l'artefact parent. `[observé]` (`bmad-ihm:frontend/src/app/shared/components/change-request-form/change-request-form.component.html`) | cap-demandes-modification |
-| s3 | Renseigne le titre et la description, et choisit le niveau d'impact. | Les compteurs de caractères suivent la saisie et « Créer la demande » devient disponible. `[observé]` (même fichier) | cap-demandes-modification |
-| **s4** | Clique sur « Créer la demande ». | Le message « Demande de modification créée avec succès » s'affiche avec une action « Voir » ; l'artefact d'origine reste `done`. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`) | cap-demandes-modification |
-| s5 | Ouvre « Changements en cours » du projet par l'icône du rail des projets. | Le tableau liste la demande avec son artefact parent, son auteur, sa date, son impact et son statut. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/changes-list/changes-list.component.html`) | cap-demandes-modification |
-| s6 | Fait valider la demande par deux Validateurs distincts de son auteur, comme dans jrn-002. | La demande suit la validation à quatre yeux ; l'artefact d'origine repasse en revue à la première approbation, puis redevient `done` à la validation complète, et chaque transition entre dans le journal d'approbations. `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ParentChildTransitionSynchronizer.java`) | cap-validation, cap-journal-preuve, cap-demandes-modification |
-| s7 | Retourne sur l'artefact d'origine. | Un badge relie l'artefact à sa demande de modification. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.html`) | cap-demandes-modification, cap-consultation |
-| s8 | Une personne de l'équipe développe la modification dans le dépôt Git. | Hors produit : le développement suit le flux habituel du dépôt. `[document]` (Journey 6) | hors produit |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Ouvre l'artefact au statut `done` depuis la liste des artefacts du projet. | La page de l'artefact affiche son contenu, ses métadonnées et un bouton « Demander modification ». | cap-consultation, cap-demandes-modification | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.html`) |
+| s2 | Clique sur « Demander modification ». | La fenêtre « Demander une modification » s'ouvre avec les champs Titre, Description, Impact et, non modifiable, l'artefact parent. | cap-demandes-modification | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/change-request-form/change-request-form.component.html`) |
+| s3 | Renseigne le titre et la description, et choisit le niveau d'impact. | Les compteurs de caractères suivent la saisie et « Créer la demande » devient disponible. | cap-demandes-modification | `[observé]` (même fichier) |
+| **s4** | Clique sur « Créer la demande ». | Le message « Demande de modification créée avec succès » s'affiche avec une action « Voir » ; l'artefact d'origine reste `done`. | cap-demandes-modification | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.ts`) |
+| s5 | Ouvre « Changements en cours » du projet par l'icône du rail des projets. | Le tableau liste la demande avec son artefact parent, son auteur, sa date, son impact et son statut. | cap-demandes-modification | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/changes-list/changes-list.component.html`) |
+| s6 | Fait valider la demande par deux Validateurs distincts de son auteur, comme dans jrn-002. | La demande suit la validation à quatre yeux ; l'artefact d'origine repasse en revue à la première approbation, puis redevient `done` à la validation complète, et chaque transition entre dans le journal d'approbations. | cap-validation, cap-journal-preuve, cap-demandes-modification | `[observé]` (`bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/change/ParentChildTransitionSynchronizer.java`) |
+| s7 | Retourne sur l'artefact d'origine. | Un badge relie l'artefact à sa demande de modification. | cap-demandes-modification, cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.html`) |
+| s8 | Une personne de l'équipe développe la modification dans le dépôt Git. | Hors produit : le développement suit le flux habituel du dépôt. | hors produit | `[document]` (Journey 6) |
 
 ## Moment clé
 

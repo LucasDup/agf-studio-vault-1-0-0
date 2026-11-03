@@ -3,9 +3,10 @@ id: req-013
 type: requirement
 title: Le nom d'un fichier téléchargé suit la RFC 5987 pour les caractères non ASCII
 status: retired
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-003
 features: []

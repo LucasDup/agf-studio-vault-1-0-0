@@ -3,7 +3,7 @@ id: jrn-007
 type: journey
 title: "Lire une feature avec ses requirements et ses stories"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-administration, cap-consultation, cap-navigation]
 ---
 
@@ -22,15 +22,15 @@ La journey réussit quand le product owner a lu la feature et en a ouvert un art
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Ouvre l'application | L'aperçu de l'espace déclaré dans la configuration s'affiche (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 |
-| s2 | Parcourt son vault | Le vault s'ouvre sur son aperçu, et la liste des artefacts s'affiche dessous, chaque ligne montrant le type, le titre, la pastille de statut et le chemin du fichier source | req-028#ac2, req-030#ac1, req-015#ac1, req-019#ac1 |
-| s3 | Repère une feature dans la liste et la choisit | La page de la feature s'affiche avec son titre et son type | req-016#ac1 |
-| s4 | Lit le haut de la page | Le statut est une pastille, le type et les ID liés sont des tags, et aucun YAML n'est visible | req-017#ac1, req-017#ac2 |
-| s5 | Lit le corps de la feature | Le texte de la feature est rendu, et le chemin de son fichier source est indiqué | req-018, req-019 |
-| **s6** | **Consulte les liens entrants de la feature** | **Les requirements et les stories qui la citent sont listés, chacun avec son ID, son titre et son statut** | **req-021#ac1** |
-| s7 | Choisit un requirement dans le graphe local à côté de la feature | La page de ce requirement s'affiche | req-022#ac1, req-022#ac2 |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Ouvre l'application | L'aperçu de l'espace déclaré dans la configuration s'affiche (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 | [document] req-028 |
+| s2 | Parcourt son vault | Le vault s'ouvre sur son aperçu, et la liste des artefacts s'affiche dessous, chaque ligne montrant le type, le titre, la pastille de statut et le chemin du fichier source | req-028#ac2, req-030#ac1, req-015#ac1, req-019#ac1 | [document] req-028, req-030, req-015, req-019 |
+| s3 | Repère une feature dans la liste et la choisit | La page de la feature s'affiche avec son titre et son type | req-016#ac1 | [document] req-016 |
+| s4 | Lit le haut de la page | Le statut est une pastille, le type et les ID liés sont des tags, et aucun YAML n'est visible | req-017#ac1, req-017#ac2 | [document] req-017 |
+| s5 | Lit le corps de la feature | Le texte de la feature est rendu, et le chemin de son fichier source est indiqué | req-018, req-019 | [document] req-018, req-019 |
+| **s6** | **Consulte les liens entrants de la feature** | **Les requirements et les stories qui la citent sont listés, chacun avec son ID, son titre et son statut** | **req-021#ac1** | [document] req-021 |
+| s7 | Choisit un requirement dans le graphe local à côté de la feature | La page de ce requirement s'affiche | req-022#ac1, req-022#ac2 | [document] req-022 |
 
 ## Moment clé
 

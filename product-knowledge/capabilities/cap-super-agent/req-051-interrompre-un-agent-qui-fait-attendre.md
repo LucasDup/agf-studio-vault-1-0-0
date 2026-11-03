@@ -3,9 +3,10 @@ id: req-051
 type: requirement
 title: Interrompre un agent qui fait attendre
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities: []
 features:
   - ftr-002

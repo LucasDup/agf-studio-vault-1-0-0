@@ -2,7 +2,7 @@
 id: sty-104
 type: story
 title: "La rétention sauvegarde le travail et la fermeture nettoie seulement les branches autorisées"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-089, req-032]
 depends_on: [sty-103, sty-102]

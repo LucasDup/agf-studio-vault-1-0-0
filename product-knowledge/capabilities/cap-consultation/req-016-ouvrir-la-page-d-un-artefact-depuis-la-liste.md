@@ -3,9 +3,10 @@ id: req-016
 type: requirement
 title: Ouvrir la page d'un artefact depuis la liste
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-020
 features:

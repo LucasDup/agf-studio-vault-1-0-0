@@ -3,7 +3,7 @@ id: sc-008
 type: screen
 title: "Graphe global"
 status: draft
-template_version: 1
+template_version: 2
 journeys: [jrn-009]
 prototype: null
 ---

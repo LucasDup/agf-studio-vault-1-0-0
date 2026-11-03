@@ -3,9 +3,10 @@ id: req-019
 type: requirement
 title: Montrer le fichier source de chaque artefact
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-020
 features:

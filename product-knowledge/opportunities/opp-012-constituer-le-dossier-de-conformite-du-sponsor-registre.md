@@ -3,7 +3,7 @@ id: opp-012
 type: opportunity
 title: "Constituer le dossier de conformité du sponsor : registre des tiers ICT, pré-revue de la Direction des Risques et de la Conformité, sign-off sécurité"
 status: dropped
-template_version: 2
+template_version: 3
 capabilities:
   - cap-nfr
   - cap-audit

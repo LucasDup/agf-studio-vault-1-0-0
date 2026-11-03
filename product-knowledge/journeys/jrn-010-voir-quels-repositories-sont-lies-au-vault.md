@@ -3,7 +3,7 @@ id: jrn-010
 type: journey
 title: "Voir quels repositories sont liés au vault"
 status: draft
-template_version: 3
+template_version: 4
 capabilities: [cap-acces, cap-administration]
 ---
 
@@ -21,11 +21,11 @@ La journey réussit quand le product owner lit, pour chaque repository lié, son
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements |
-|---|---|---|---|
-| s1 | Ouvre l'application | L'aperçu de l'espace déclaré dans la configuration s'affiche (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 |
-| s2 | Parcourt son vault | Le vault s'ouvre sur son aperçu, avec la liste de ses artefacts dessous | req-028#ac2, req-030#ac1 |
-| **s3** | **Ouvre l'affichage des repositories** | **Chaque repository lié est listé avec son nom, son remote et sa branche** | **req-027#ac1** |
+| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+|---|---|---|---|---|
+| s1 | Ouvre l'application | L'aperçu de l'espace déclaré dans la configuration s'affiche (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 | [document] req-028 |
+| s2 | Parcourt son vault | Le vault s'ouvre sur son aperçu, avec la liste de ses artefacts dessous | req-028#ac2, req-030#ac1 | [document] req-028, req-030 |
+| **s3** | **Ouvre l'affichage des repositories** | **Chaque repository lié est listé avec son nom, son remote et sa branche** | **req-027#ac1** | [document] req-027 |
 
 ## Moment clé
 

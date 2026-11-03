@@ -3,9 +3,10 @@ id: req-022
 type: requirement
 title: Afficher le graphe local à côté d'un artefact
 status: active
-template_version: 3
+template_version: 4
 kind: functional
 provenance: null
+slice: null
 opportunities:
   - opp-014
 features:

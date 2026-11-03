@@ -3,7 +3,7 @@ id: opp-021
 type: opportunity
 title: "Voir le statut de synchronisation de la documentation avec l'outil de documentation rétro"
 status: new
-template_version: 2
+template_version: 3
 capabilities:
   - cap-administration
 kpis: []

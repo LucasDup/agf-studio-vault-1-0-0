@@ -3,7 +3,8 @@ id: ftr-002
 type: feature
 title: Faire évoluer son produit en discutant avec un agent
 status: done
-template_version: 5
+template_version: 7
+slice: null
 kpis: []
 depends_on: []
 ---
