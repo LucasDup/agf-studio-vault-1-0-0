@@ -1,0 +1,68 @@
+---
+id: req-107
+type: requirement
+title: Lire les types et les statuts de la liste et de la page avec les mots de la méthode
+status: proposed
+template_version: 4
+kind: functional
+provenance: null
+slice: null
+opportunities:
+  - opp-032
+features: []
+replaces: null
+adrs: []
+---
+
+# req-107 · Lire les types et les statuts de la liste et de la page avec les mots de la méthode
+
+## Requirement
+
+Quand le système affiche le type et le statut d'un artefact dans la liste, sur sa page ou dans son historique, il doit les écrire comme la méthode installée les écrit, de la même façon sur l'accueil, et offrir pour chacun la même explication à la demande (`req-105`).
+
+## Critères d'acceptation
+
+### ac1 · La liste écrit les mots de la méthode et offre leur explication
+
+```gherkin
+Étant donné un artefact de type `requirement` au statut `in-progress`
+Quand sa ligne `artifact-list-row` s'affiche
+Alors `artifact-list-row-type` écrit « requirement » et la pastille `artifact-list-row-status` écrit « in-progress », sans traduction
+Et chacun des deux offre `method-explanation-trigger`
+```
+
+### ac2 · La page écrit les mêmes mots
+
+```gherkin
+Étant donné le même artefact
+Quand sa page s'affiche
+Alors le tag `artifact-page-tag` écrit « requirement » et `artifact-page-status-badge` écrit « in-progress »
+Et ces deux textes sont identiques à ceux de la ligne de la liste et de l'accueil
+```
+
+### ac3 · La même explication partout
+
+```gherkin
+Étant donné le statut `in-progress` d'un `feature`, dont l'explication de l'accueil est « E1 »
+Quand la personne ouvre l'explication de ce statut dans la liste, sur la page, puis dans l'historique
+Alors `method-explanation-text` écrit « E1 » dans les trois écrans
+```
+
+### ac4 · Un statut hors des familles du design garde son mot
+
+```gherkin
+Étant donné un artefact de type `adr` au statut `accepted`, que les familles du design ne rangent pas (`req-070#ac3`)
+Quand sa ligne et sa page s'affichent
+Alors la pastille écrit « accepted » et offre son explication lue dans la méthode installée
+```
+
+## Sources
+
+- Revue du premier usage par un product owner novice, 2026-10-31 (`src-014`, § 2) [observé].
+- `prd#d54` [déclaré], `design#cp1` : les types et les statuts sont les mots de la méthode, avec leur explication à la demande, et non une traduction ; `ftr-028` (« Terminé quand » 4) ; `req-017`, `req-070`, `req-073`.
+
+## Hors périmètre
+
+- Les couleurs et les familles de la pastille : `req-070`, `req-017`.
+- Le contenu de l'explication et son indisponibilité : `req-105`.
+- Des libellés français : un feedback à la méthode (`prd#d54`).

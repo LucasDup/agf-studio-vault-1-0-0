@@ -1,0 +1,84 @@
+---
+id: req-105
+type: requirement
+title: Expliquer à la demande un type, un statut ou une transition
+status: proposed
+template_version: 4
+kind: functional
+provenance: null
+slice: null
+opportunities:
+  - opp-032
+features: []
+replaces: null
+adrs: []
+---
+
+# req-105 · Expliquer à la demande un type, un statut ou une transition
+
+## Requirement
+
+Quand le système affiche un type, un statut ou une transition d'artefact, il doit écrire sa valeur comme la méthode installée dans le vault l'écrit et offrir, à la demande, l'explication que cette méthode en donne, lue par ses commandes.
+Si la méthode installée ne donne pas l'explication, alors le système doit dire qu'elle est indisponible, sans texte de remplacement.
+
+## Critères d'acceptation
+
+### ac1 · L'explication d'un type vient de la définition installée
+
+```gherkin
+Étant donné un vault dont la méthode installée définit le type `capability` avec une description « D1 »
+Quand la personne ouvre l'explication du type `capability` par `method-explanation-trigger`
+Alors `method-explanation-text` écrit « D1 »
+Et `method-explanation-source` nomme la définition du type dans la méthode installée
+Et quand la définition installée devient « D2 » et que la page est rechargée, le même contrôle écrit « D2 »
+```
+
+### ac2 · L'explication d'un statut dit son sens et d'où l'on y arrive
+
+```gherkin
+Étant donné un artefact de type `feature` au statut `ready`
+Quand la personne ouvre l'explication de son statut
+Alors `method-explanation-text` écrit le sens que la méthode installée donne à `ready` pour ce type
+Et il liste les statuts que la méthode permet d'atteindre depuis `ready`, écrits tels que la méthode les écrit
+```
+
+### ac3 · L'explication d'une transition dit ce qu'elle demande
+
+```gherkin
+Étant donné une transition `draft` vers `ready` affichée dans l'historique d'un artefact de type `feature`
+Quand la personne ouvre l'explication de cette transition
+Alors `method-explanation-text` écrit les conditions que la méthode installée pose pour entrer dans `ready`
+```
+
+### ac4 · Une explication absente est dite indisponible
+
+```gherkin
+Étant donné une méthode installée dont la lecture de l'explication d'un statut échoue ou ne donne rien
+Quand la personne ouvre l'explication de ce statut
+Alors `method-explanation-unavailable` dit que l'explication est indisponible
+Et aucun texte générique n'est présenté comme celui de la méthode installée
+```
+
+### ac5 · Ouvrir l'explication ne change rien d'autre
+
+```gherkin
+Étant donné l'aperçu d'un espace, dont la pastille `active` du type `requirement` sert à choisir un statut (`req-072`)
+Quand la personne ouvre l'explication de ce statut au clavier, puis la ferme par Échap
+Alors le choix de statut n'a pas changé
+Et le focus revient sur le contrôle d'explication
+Et aucune écriture n'a été faite dans le vault
+```
+
+## Sources
+
+- Revue du premier usage par un product owner novice, 2026-10-31 (`src-014`, § 2 et § 6) [observé] : statuts et types en anglais et en capitales, sans explication.
+- `prd#d54` [déclaré] : tout libellé ou toute explication d'un type, d'un statut ou d'une transition vient des définitions, du glossaire et de l'aide de la méthode installée ; `ftr-028#d2`.
+- Sources de la méthode : définitions des types (`agf-method resolve --artefact <type>`), aide « Cycles de vie des artefacts » (`agf-method/help/cycles-de-vie.md`), glossaire de la méthode (`agf-method/glossary.md`) [document].
+
+## Hors périmètre
+
+- Une traduction des valeurs : des libellés français sont un feedback à la méthode, pas un dictionnaire dans agf-studio (`prd#d54`).
+- Les rubriques Méthode, qui expliquent la méthode entière : `req-083`.
+- La pastille elle-même et ses couleurs : `req-070`.
+- Les phrases exactes de l'explication : ce sont celles de la méthode.
+- Le contrôle d'explication dans la liste et la page : `req-107`.
