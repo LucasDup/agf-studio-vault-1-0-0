@@ -45,6 +45,7 @@ Le filtre de statut reste dans sc-002 et affiche sc-003 au centre sous les compt
 ## Interactions
 
 Un artefact ouvert depuis la liste rejoint les onglets centraux de sc-017 selon la même règle que l'arbre et la recherche.
+Pour ftr-028 : le type et la pastille de statut d'une ligne s'écrivent comme la méthode installée les écrit et portent le contrôle d'explication de sc-017#st18, qui n'ouvre pas la ligne (`req-107#ac1`, `prd#d54`).
 La recherche par titre et ID est portée par sc-017 ; la liste n'est plus la navigation exhaustive au bas de l'accueil (`experience#d19`).
 
 ## Décisions
@@ -55,3 +56,6 @@ La recherche par titre et ID est portée par sc-017 ; la liste n'est plus la nav
 - **d2** · 2026-10-23 · L'ID d'une ligne de la liste, que la ligne de ftr-010 écrit en plus du type, du titre, du statut et du fichier source, a un identifiant de test : `artifact-list-row-id`.
   - Raison : Le juge de test de ftr-010 a marqué à clarifier req-073#ac3, dont le scénario lit l'ID d'une ligne (req-073#ac3) sans qu'aucun écran ne le déclare. Lire l'ID dans le texte de `artifact-list-row` ne dit pas quel texte est l'ID.
   - Décidé par : UX designer
+- **d3** · 2026-11-05 · Le type et le statut d'une ligne de la liste s'écrivent comme la méthode installée les écrit et portent le contrôle d'explication de sc-017#st18, distinct de l'ouverture de la ligne ; aucun état ni identifiant propre à sc-003 ne s'ajoute.
+  - Raison : prd#d54 et req-107#ac1 : les mots de la méthode et leur explication à la demande, au lieu d'une traduction (design#cp1 tel que précisé).
+  - Décidé par : UX Designer, sur prd#d54

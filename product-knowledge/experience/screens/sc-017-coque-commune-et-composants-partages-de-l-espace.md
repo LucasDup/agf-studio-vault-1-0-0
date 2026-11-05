@@ -40,6 +40,10 @@ Tout écran de l'espace : le bandeau `design#cp12` s'ouvre en tête de chacun, e
 | st15 | Arbre vide ou indisponible | Section vide après succès ; attente ou erreur réessayable avant succès, distinctes de l'absence (req-076#ac4). |
 | st16 | Méthode installée disponible | Rôles, schémas, transitions et personnalisation réels avec version ; choix d’un type ou statut sans mutation du vault. |
 | st17 | Conversation seule | Aucun lecteur actif : le fil occupe la zone disponible ; ouvrir un artefact ou une relecture rétablit le partage. |
+| st18 | Explication d'un type, d'un statut ou d'une transition ouverte | Le panneau d'explication s'ouvre à côté du mot, au clic, à Entrée ou à Espace sur son contrôle ; il écrit l'explication lue dans la méthode installée et nomme sa source ; Échap le ferme et rend le focus au contrôle ; rien n'est écrit dans le vault et le choix de statut de l'aperçu ne change pas (`req-105#ac1`, `req-105#ac2`, `req-105#ac3`, `req-105#ac5`) |
+| st19 | Explication indisponible | Le panneau dit « Cette explication est indisponible. » `[hypothèse]` pour la phrase, sans texte de remplacement ni explication générique ; le mot lui-même reste écrit comme la méthode l'écrit (`req-105#ac4`) |
+| st20 | Livraison : titre d'une feature illisible | La ligne de l'arbre écrit le nom de dossier seul et s'ouvre comme les autres (`req-108#ac3`) |
+| st21 | Bienvenue retrouvée | Le lien « Bienvenue » de la navigation rouvre le bloc de bienvenue de sc-002 après qu'il a été masqué, sans effacer la reprise du travail (`req-103#ac6`) |
 
 ## Éléments et identifiants de test
 
@@ -86,6 +90,14 @@ Chaque identifiant de ce tableau est porté par le composant lui-même, une seul
 | Relation de schéma (présent dans le code) | `method-relationship-edge` |
 | Statut du cycle (présent dans le code) | `method-lifecycle-state` |
 | Conditions du statut (présent dans le code) | `method-state-detail` |
+| Contrôle d'explication d'un type, d'un statut ou d'une transition (proposé) | `method-explanation-trigger` |
+| Panneau d'explication (proposé) | `method-explanation` |
+| Texte de l'explication, tel que la méthode l'écrit (proposé) | `method-explanation-text` |
+| Source de l'explication : définition, aide ou glossaire de la méthode installée (proposé) | `method-explanation-source` |
+| Explication indisponible (proposé) | `method-explanation-unavailable` |
+| Titre d'une feature dans l'arbre de la livraison (proposé) | `shell-tree-artifact-title` |
+| Nom de dossier d'une feature dans l'arbre de la livraison (proposé) | `shell-tree-artifact-name` |
+| Lien « Bienvenue » de la navigation (proposé) | `shell-welcome-link` |
 
 ## Interactions
 
@@ -98,6 +110,12 @@ Tous les artefacts suivent les dossiers réels de sourcePath, documents vivants 
 La recherche est un dialogue : saisie titre/ID, résultats, chargement et erreur distincts. Échap ferme en un geste même si la saisie est remplie, puis rend le focus au déclencheur. Ouvrir un résultat sélectionne le lecteur sans changer le contexte de travail.
 
 Agents montre les rôles réellement installés, leurs portraits disponibles, mission, principes et skills. « Lui demander » prépare un brouillon, pas une réponse simulée. Méthode montre les documents vivants, la carte des liens entre types, le propriétaire, les statuts, transitions et conditions de la méthode installée. Le type sélectionné met en évidence ses relations ; les boucles vers soi-même sont omises de la carte, sans supprimer leur déclaration du détail. Le cycle de vie et sa table restent consultables au clavier ; la personnalisation montre le texte installé. Version, chargement, absence et erreur réessayable restent explicites.
+
+**Explication à la demande** (`req-105`, `prd#d54`). Un type, un statut ou une transition est écrit comme la méthode installée l'écrit, sans traduction ni majuscule ajoutée à la valeur, et porte un contrôle d'explication discret, distinct de l'action de la pastille (le choix d'un statut de l'aperçu reste son propre bouton, `req-072`). L'explication est lue à l'ouverture dans la méthode installée par ses commandes : la définition du type, l'aide des cycles de vie (sens du statut, statuts atteignables, conditions d'une transition) et le glossaire de la méthode ; agf-studio n'écrit, ne résume ni ne traduit aucun de ces textes, et la source est nommée sous l'explication. Le même composant sert l'accueil, la liste, la page et l'historique, et dit la même chose partout (`req-107#ac3`). Une explication que la méthode ne donne pas est dite indisponible, jamais remplacée (st19). L'aspect du panneau suit `design#q15` (infobulles non définies) : en attendant, il reprend les jetons du message d'état `design#cp8` à plus petite échelle `[hypothèse]`.
+
+**Titres dans la livraison** (`req-108`). Chaque feature de l'arbre écrit son titre, puis son nom de dossier en `ink-muted` ; le titre est celui de l'artefact, lu dans le catalogue.
+
+**Bienvenue** (`req-103`). Un lien « Bienvenue » en tête de l'arbre rouvre le bloc de sc-002 ; il ne reste pas affiché une fois le bloc masqué.
 
 [observé] Front `4140e0b`, composants `workspace`, `analyst-sidebar`, `method-help`. Les nouveaux repères constatés dans le code sont déclarés ci-dessus ; les anciens identifiants proposés restent tels quels tant que leur correspondance n’est pas établie. La conservation des onglets est en mémoire dans l’espace courant ; un rechargement rétablit la cible adressée, pas une collection d’onglets présumée persistante.
 
@@ -131,5 +149,8 @@ _2 décisions remplacées, voir l'historique._
   - Raison : Réconciliation des demandes de parité avec la maquette et des raffinements suivants au front 4140e0b. Remplace le placement gauche des relations, conserve prd#d52 et l’absence de quatrième colonne. La documentation distingue désormais observations et anciens repères proposés.
   - Remplace : sc-017#d8
   - Décidé par : UX designer, réconciliation des demandes du product owner
+- **d10** · 2026-11-05 · [déclaré] Un type, un statut ou une transition s'affiche partout comme la méthode installée l'écrit, avec un contrôle d'explication à la demande distinct de la pastille : sc-017#st18 à st19 et huit identifiants de test (method-explanation-*, shell-tree-artifact-title, shell-tree-artifact-name, shell-welcome-link). L'explication est lue à l'ouverture dans la définition du type, l'aide des cycles de vie et le glossaire de la méthode installée, et sa source est nommée ; une explication absente est dite indisponible, jamais remplacée. Les titres des features entrent dans l'arbre de la livraison (st20) et le lien « Bienvenue » rouvre l'accueil guidé (st21). L'aspect du panneau reste sous design#q15.
+  - Raison : prd#d54 (agf-studio est un viewer d'agf-method : aucun dictionnaire ni traduction propres), qui précise design#cp1 : les mots de la méthode et leur explication à la demande ; req-105, req-107, req-108 et req-103 de ftr-028. La revue du premier usage (src-014) a relevé des statuts et des types sans explication.
+  - Décidé par : UX Designer, sur prd#d54
 
 ## Questions ouvertes

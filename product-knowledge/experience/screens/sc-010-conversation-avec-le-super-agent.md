@@ -67,6 +67,10 @@ Quand le panneau de conversation est masqué, la bande de réouverture à droite
 | st39 | État durable à relire | Une icône nommée « Actualiser l’état de la conversation » apparaît après interruption des lectures ou résultat non vérifié ; elle ne renvoie aucun message. Une demande de mutation incertaine garde sa commande textuelle distincte « Vérifier la même demande ». |
 | st40 | Tour refusé ou fournisseur indisponible | Formulation sûre selon la cause structurée reconnue ; aucune erreur brute ni cause de licence supposée. La reprise et le menu du compte restent accessibles si leur état l’autorise ; aucun renvoi automatique. |
 | st41 | Publication prouvée, nettoyage incomplet | La réussite de publication reste visible ; le nettoyage en attente, inconnu ou échoué est annoncé séparément. |
+| st42 | Conversation éteinte sur le serveur (`reason` `runtime-disabled`) | Un panneau d'indisponibilité remplace le champ de saisie : la cause en une phrase (« La conversation avec l'assistant est éteinte sur ce serveur. » `[hypothèse]` pour la phrase), ce qu'il y a à faire en mots simples (« Pour l'allumer, il faut changer un réglage de ce serveur, puis le redémarrer. Lire le produit n'en dépend pas. » `[hypothèse]`) et un détail technique replié ; aucun « Actualiser », car une nouvelle lecture ne change rien (`req-102#ac1`, `req-102#ac4`, `req-102#ac5`, `ftr-028#d5`) |
+| st43 | Activation de la conversation incomplète (`reason` `activation-incomplete`) | Même panneau, autre cause (« La conversation se prépare, elle n'est pas encore prête. » `[hypothèse]`) ; « Actualiser » est proposé, parce qu'une nouvelle lecture peut changer la cause ; quand la découverte répond prête, le panneau disparaît et la conversation s'ouvre (`req-102#ac2`) |
+| st44 | Cause inconnue (autre `reason` ou aucune) | Même panneau : « La conversation n'est pas disponible pour le moment. » `[hypothèse]`, sans nommer de cause ; « Actualiser » est proposé ; le front ne devine ni Docker, ni jeton, ni version (`req-102#ac3`, `architecture#d119`) |
+| st45 | Détail technique de l'indisponibilité ouvert | Le détail dit le réglage du serveur à changer et ce que l'activation demande ; il est replié par défaut et n'est jamais le premier texte lu (`req-102#ac4`) |
 
 ## Éléments et identifiants de test
 
@@ -124,6 +128,11 @@ Quand le panneau de conversation est masqué, la bande de réouverture à droite
 | Vérifier la même mutation (présent dans le code) | `durable-reconcile` |
 | Reprise proposée (présent dans le code) | `durable-resume` |
 | Ouvrir la relecture des fichiers connus (présent dans le code) | `durable-review` |
+| Panneau d'indisponibilité de la conversation (proposé) | `conversation-unavailable` |
+| Cause de l'indisponibilité, choisie d'après `reason` (proposé) | `conversation-unavailable-cause` |
+| Ce qu'il y a à faire (proposé) | `conversation-unavailable-action` |
+| Détail technique replié (proposé) | `conversation-unavailable-detail` |
+| Actualiser la découverte, absent pour `runtime-disabled` (proposé) | `conversation-unavailable-refresh` |
 
 ## Interactions
 
@@ -137,6 +146,8 @@ Un résultat de tour terminé mais encore non vérifié garde les écritures blo
 En mode local éphémère uniquement, la découverte local-spaces fournit le runtimeId. Son changement efface l’état client des anciennes conversations et leurs brouillons, sans toucher les onglets de lecture du vault. Le message distingue perte des conversations et conservation des fichiers/Git. Masquer, restaurer ou reconnecter dans le même processus garde la conversation ; redémarrer ne la garde pas. Pas d’écran de récupération ou de rétention ajouté.
 
 Travailler sur cet artefact change explicitement le contexte, null affichant Espace entier ; la confirmation de req-080 garde le brouillon de A et attend le CAS avant de montrer B. Un tour en cours interdit ce changement. Une invitation ouvre d’abord la question puis propose un brouillon à envoyer explicitement. Les références et les cibles qN proviennent des entrées validées, avec source worktree visible. Le cumul de toutes les questions et modifications reste dans la même conversation ; un seul contexte actif, aucune sélection multi-artefacts.
+
+**Conversation indisponible** (`req-102`, `ftr-028#d4`, `ftr-028#d5`). Le panneau est écrit pour un product owner seul, compréhensible par n'importe qui : une phrase de cause, une phrase de ce qu'il y a à faire, aucun nom de réglage, de commande ou de variable, aucun rôle à qui s'adresser ; le réglage du serveur et ce que l'activation demande sont dans le détail replié. La cause est choisie d'après la valeur de `reason` de la découverte des capacités de conversation, que le front lisait sans l'afficher ; il ne la déduit pas d'une erreur ni d'un message (`architecture#d119`). « Actualiser » n'est offert que si une nouvelle lecture peut changer la cause (st43, st44). Tant que le panneau est affiché, aucun champ de saisie n'est proposé, aucun message n'est envoyé et aucune conversation n'est créée ; la page de l'artefact reste lisible (`req-029`). Les phrases sont du texte du produit, pas des mots de la méthode : `prd#d54` ne s'y applique pas. Ces mots sont des propositions `[hypothèse]` ; les critères vérifient l'élément et la cause, pas la phrase.
 
 Le sujet de travail et l'artefact consulté sont distincts ; ouvrir un lien ne change pas le contexte du panneau de conversation (`experience#d21`).
 Dans ftr-011, « Travailler sur cet artefact » demande explicitement le changement ; le repère désigne l'artefact ou « Espace entier ». Un brouillon est conservé par conversation et contexte. Si A contient un brouillon non vide, une confirmation explique qu'il reste avec A : Annuler conserve A et son brouillon ; Confirmer sélectionne B avec son propre brouillon. Changer de contexte ne change jamais le cumul Git de la conversation ni les questions de A.
@@ -165,5 +176,8 @@ Le lien de changement ouvre la relecture Git de sc-014 ; le lien d'artefact ouvr
 - **d6** · 2026-11-03 · [observé] Le panneau durable intègre le fil, les auteurs, les liens connus, le contexte et un compositeur persistant dans la coque. Une progression saine ne montre pas de commande permanente de relecture ; une icône nommée ne paraît que pour une vérification nécessaire. La vérification d’une mutation incertaine reste une commande textuelle distincte. Les changements sont affichés seulement après preuve courante d’un compte positif ; reprise, abandon et publication gardent leurs confirmations et barrières d’incertitude.
   - Raison : Demandes du product owner d’alignement sur la maquette, de conversation utilisable, puis de simplification de la commande de relecture. Front 4140e0b ; vérifications de garde et fixtures conservées, sans preuve générale de fournisseur réel ni ajout de traces d’outils fictives.
   - Décidé par : UX designer, réconciliation des demandes du product owner
+- **d7** · 2026-11-05 · [déclaré] Une conversation indisponible a un panneau qui remplace le champ de saisie, avec trois causes (sc-010#st42 à st44) choisies d'après la valeur de reason de la découverte des capacités de conversation : éteinte sur le serveur (runtime-disabled, sans « Actualiser »), activation incomplète (activation-incomplete, avec « Actualiser ») et cause inconnue (autre valeur ou aucune, sans cause devinée, avec « Actualiser »). Principe de formulation : mots simples compréhensibles par un product owner seul, une phrase de cause, une phrase de ce qu'il y a à faire, aucun nom de réglage ni de commande ni de rôle à qui s'adresser ; le réglage du serveur est dans un détail technique replié (st45). Cinq identifiants de test s'ajoutent. Aucune opération nouvelle ; les phrases restent des propositions.
+  - Raison : ftr-028#d4 et prd#d55 (lone PO, compréhensible par n'importe qui), ftr-028#d5 et architecture#d119 (la cause est une observation du back end, le front choisit le texte d'après la valeur), req-102 ; revue du premier usage (src-014 § 4). prd#d54 ne s'applique pas : ces phrases sont du texte du produit, pas des mots de la méthode.
+  - Décidé par : UX Designer, sur prd#d54
 
 ## Questions ouvertes

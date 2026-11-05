@@ -57,6 +57,8 @@ La lecture conserve un titre, une ligne de repères et une barre de vues : Conte
 
 Liens ouvre sc-005 dans le même onglet, sans panneau dans la navigation. Historique ouvre sc-006 dans le même lecteur, avec son titre conservé ; Journal montre directement la frise sc-007, sans accordéon ni bouton de retour en pied de document. Chaque vue charge ses données lorsqu’elle est active. Une erreur n’est jamais présentée comme une liste vide.
 
+Pour ftr-028 : le tag du type et la pastille de statut de la page, ainsi que le statut et la transition de chaque entrée de l'historique, s'écrivent comme la méthode installée les écrit et portent le contrôle d'explication de sc-017#st18, avec le même texte que l'accueil et la liste (`req-107#ac2`, `req-107#ac3`, `prd#d54`).
+
 L’adresse de l’historique reste `/artifacts/:key/history` ; les vues Propriétés, Liens et Journal utilisent `?view=properties|links|journal`. Précédent, Suivant et un rechargement retrouvent la vue demandée. Une ancre explicite ouvre Contenu et prime sur la vue ou la position mémorisée. Dans une version issue d’une conversation, les vues disponibles se limitent aux données de cette version : aucune relation ni histoire de la branche principale n’est présentée comme celle du travail en cours.
 
 Les références connues du catalogue, y compris dans le code en ligne, et les liens Markdown vers un chemin source reconnu deviennent des liens natifs. Une référence inconnue ou ambiguë reste du texte ; les blocs de code ne deviennent pas des liens. Un clic principal ouvre l’artefact dans le lecteur ; les clics modifiés gardent le comportement du navigateur. Les ancres correspondent à un vrai titre ou à une entrée dN/qN du document ; pour une question de la branche principale, le résolveur courant/historique reste l’autorité.
@@ -80,3 +82,7 @@ L’arbre, la recherche et les liens réutilisent l’onglet existant ou en ouvr
   - Remplace : sc-004#d3
   - Décidé par : UX designer, réconciliation des demandes du product owner
 _1 décision remplacée, voir l'historique._
+
+- **d5** · 2026-11-05 · Le tag de type, la pastille de statut et les statuts et transitions de l'historique de la page d'un artefact portent le contrôle d'explication de sc-017#st18 et disent la même chose que l'accueil et la liste ; aucun état ni identifiant propre à sc-004 ne s'ajoute.
+  - Raison : prd#d54 et req-107#ac2, req-107#ac3 : les mots de la méthode et leur explication à la demande, au lieu d'une traduction (design#cp1 tel que précisé).
+  - Décidé par : UX Designer, sur prd#d54

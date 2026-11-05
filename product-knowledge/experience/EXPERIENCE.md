@@ -98,6 +98,9 @@ Les valeurs de statut en anglais comme `in-progress` sont écrites telles que la
 | Composant | Où | Règles de comportement |
 |---|---|---|
 | Pastille de statut | sc-002, sc-003, sc-004, sc-005 | Lecture seule ; le mot du statut est toujours écrit ; son nom accessible dit « Statut : » suivi du mot ; le même statut a la même pastille quel que soit le type (`req-017#ac3`) |
+| Explication d'un type, d'un statut ou d'une transition | sc-002, sc-003, sc-004, sc-006, sc-017 | À la demande, par un contrôle distinct de la pastille (clic, Entrée ou Espace ; Échap ferme et rend le focus) ; le mot s'écrit comme la méthode installée l'écrit ; le texte et sa source viennent de la méthode installée par ses commandes, jamais d'un dictionnaire d'agf-studio ; une explication absente est dite indisponible, sans texte de remplacement (`req-105`, `prd#d54`) |
+| Panneau d'une conversation indisponible | sc-010 | Remplace le champ de saisie ; cause d'après `reason` en mots simples, ce qu'il y a à faire, détail technique replié ; « Actualiser » seulement si une nouvelle lecture peut changer la cause (`req-102`) |
+| Bloc de bienvenue | sc-002 | Premier usage seulement, masquable, retrouvé par le lien « Bienvenue » ; trois gestes dont le premier est le prochain pas du vault ; n'envoie rien (`req-103`) |
 | Tag de frontmatter | sc-004 | Un tag pour le type (`req-017#ac1`) ; les champs de lien ne sont pas des tags, ils sont dans la liste des liens de sc-005 (`req-017#ac2`) ; un tag ne s'ouvre pas `[observé]` (`experience#d10`) ; aucune ligne `clé: valeur` ni `---` n'est visible |
 | Ligne d'artefact | sc-003 | Un clic ou Entrée ouvre l'artefact dans un onglet central (`req-016#ac1`, `experience#d19`) ; sc-003 conserve la consultation par type, titre et statut et le chemin source (`req-015`, `req-019#ac1`). La cible de navigation est l'arbre, et non une liste exhaustive sous l'accueil ; la place des filtres existants reste à préciser. |
 | Tuile d'indicateur | sc-002 | Lecture seule ; une tuile par groupe, en cours, prévu et en vigueur, avec son compte (`req-030#ac4`, groupes à confirmer, `experience#d2`) |
@@ -270,6 +273,9 @@ _10 décisions remplacées, voir l'historique._
   - Raison : Réconciliation de la coque livrée au front 4140e0b avec la maquette et les demandes suivantes. Aucun fichier source du vault n’est déplacé, aucune identité renommée, aucune chronologie Git/méthode unifiée adoptée.
   - Remplace : experience#d29
   - Décidé par : UX designer, réconciliation des demandes du product owner
+- **d34** · 2026-11-05 · [déclaré] Trois règles de comportement s'ajoutent aux composants pour le premier usage : l'explication à la demande d'un type, d'un statut ou d'une transition, lue dans la méthode installée ; le panneau d'une conversation indisponible, qui dit sa cause d'après reason et n'offre « Actualiser » que si une nouvelle lecture peut la changer ; le bloc de bienvenue du premier usage, masquable et retrouvé par la navigation. Les écrans sc-002, sc-003, sc-004, sc-010 et sc-017 les portent. L'aspect du panneau d'explication reste sous design#q15.
+  - Raison : prd#d54 (viewer d'agf-method : aucun dictionnaire ni traduction propres), prd#d55, ftr-028#d2 à d5, req-102, req-103, req-105 ; revue du premier usage (src-014).
+  - Décidé par : UX Designer, sur prd#d54
 
 ## Questions ouvertes
 
