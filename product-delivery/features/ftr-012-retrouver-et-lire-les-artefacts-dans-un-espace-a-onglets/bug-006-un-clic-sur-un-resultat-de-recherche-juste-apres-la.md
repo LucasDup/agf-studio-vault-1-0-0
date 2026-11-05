@@ -1,0 +1,54 @@
+---
+id: bug-006
+type: bug
+title: "Un clic sur un résultat de recherche juste après la saisie n'ouvre rien"
+status: draft
+template_version: 3
+severity: P3
+requirements: [req-077]
+depends_on: []
+---
+
+# bug-006 · Un clic sur un résultat de recherche juste après la saisie n'ouvre rien
+
+## Description
+
+Dans la recherche d'un artefact par son titre ou son ID, un clic sur un résultat fait juste après la saisie n'a rien ouvert, deux fois sur la revue ; un second clic, ou un clic quand le champ n'avait plus le focus, a fonctionné `[observé]`.
+Attendu : un clic sur un résultat affiché ouvre l'artefact, quel que soit le moment où il est fait (req-077) `[hypothèse]`.
+Sévérité P3 `[hypothèse]` : un second clic suffit, mais un nouveau venu peut croire la recherche en panne.
+
+## Reproduction
+
+1. Ouvrir la recherche de l'espace, saisir un fragment de titre ou d'ID.
+2. Cliquer sans attendre sur le premier résultat affiché.
+3. Obtenu : rien ne s'ouvre, deux fois sur la revue `[observé]`. Attendu : l'artefact s'ouvre à son adresse.
+
+La cause n'est pas établie et la reproduction est irrégulière : la revue ne dit ni le nombre d'essais ni le délai entre la saisie et le clic.
+Elle n'a pas été rejouée sur le `main` d'aujourd'hui. Le premier geste est de la rejouer avec un clic immédiat après chaque frappe, et de noter le résultat.
+
+## Hypothèse de cause
+
+La liste de résultats se redessine entre la saisie et le clic (lecture d'ac8 de req-077, attente et nouvelle tentative), si bien que le clic vise un élément remplacé `[hypothèse]`.
+Le focus du champ ou la fermeture du panneau au moment du clic peut aussi absorber le premier clic `[hypothèse]`.
+
+## Critères d'acceptation
+
+1. **Le comportement attendu est respecté**
+   **Étant donné** une recherche dont les résultats viennent de s'afficher après une saisie
+   **Quand** l'utilisateur clique sur un résultat sans attendre
+   **Alors** l'artefact s'ouvre à son adresse, conformément à req-077
+2. **Des tests couvrent la condition trouvée et corrigée**
+   **Étant donné** la suite de tests
+   **Quand** elle s'exécute
+   **Alors** un test qui échoue avant la correction et passe après couvre un clic immédiatement après la saisie, champ encore focalisé, et un test couvre le clic après une nouvelle frappe pendant l'attente des résultats
+3. **Ou : aucun changement n'est nécessaire, preuve à l'appui**
+   **Étant donné** la reproduction
+   **Quand** elle est exécutée sur le code actuel
+   **Alors** le clic ouvre toujours l'artefact, ou le signalement ne se reproduit pas, avec les essais consignés dans une décision ; ce critère remplace 1 et 2
+
+## Références
+
+- req-077 — rechercher un artefact par son titre ou son ID (ac1, ac2, ac8)
+- ftr-012, sty-074 — la recherche dans l'espace à onglets
+- src-014 (§ 5) — les deux échecs observés
+- agf-studio-front:src/app/workspace/workspace.component.html — la fenêtre de recherche et sa liste de résultats `[observé]`
