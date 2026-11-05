@@ -2,7 +2,7 @@
 id: adr-030
 type: adr
 title: "Le pod de session est jetable : sa perte coûte au plus le tour en cours et se répare sans attendre l'échéance d'un bail, et le back end se remplace sans toucher aux pods"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: null
@@ -111,4 +111,4 @@ La session persistée du SDK contient l'historique, les résultats d'outils et l
 
 ## Décidé par
 
-Proposition de l'Architect, sur demande du coordinateur, en attente de la décision du product owner
+product owner d'agf-studio, sur proposition de l'Architect (2026-11-05)
