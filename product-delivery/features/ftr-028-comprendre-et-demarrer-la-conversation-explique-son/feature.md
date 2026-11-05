@@ -117,14 +117,14 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d12** · 2026-11-05 · The architect has also reviewed the feature, because it touches the architecture (it changes an interface, or it or a requirement naming it cites an adr).
   - Raison : Revue de l'architecte de la ligne d'interface consignée en ftr-028#d11 : compatible, aucune opération nouvelle ; le point de validation du front et `dependency-unavailable` sont au découpage (ftr-028#q7).
   - Décidé par : Architect
+- **d13** · 2026-11-05 · Les libellés des statuts, des types et des transitions sont ceux que donne la méthode installée (`agf-method resolve --artefact <type>`, champ `label`, et `gates_fr`) : agf-studio les affiche tels quels, en français donc, et montre l'identifiant technique dans le panneau d'explication, jamais une table de traduction propre au produit. Aucun feedback à agf-method n'est nécessaire. Décidé par : product owner d'agf-studio, 2026-11-05.
+  - Raison : Réponse du product owner d'agf-studio à ftr-028#q6, 2026-11-05 : le libellé est lu par la commande de la méthode, donc dans le précepte prd#d54 ; elle précise ftr-028#d2, dont la phrase sur un feedback à agf-method ne s'applique plus.
+  - Décidé par : product owner d'agf-studio
+- **d14** · 2026-11-05 · Tranché au découpage : l'Architect choisit entre une sonde réelle et le retrait de la valeur `dependency-unavailable` ; d'ici là le front la traite comme une cause inconnue.
+  - Raison : Réponse du product owner d'agf-studio à ftr-028#q7, 2026-11-05 ; le choix reste à l'Architect, au découpage de ftr-028.
+  - Décidé par : product owner d'agf-studio
+- **d15** · 2026-11-05 · Points moyens et faibles de la revue (ftr-028#d7, R8 à R12) : le panneau d'indisponibilité est le même pour tout membre, sans mention de rôle ; la « première fois » est mémorisée par navigateur et par espace, et un stockage bloqué revient à une première fois ; les noms accessibles des compteurs traitent le singulier et le zéro ; un identifiant de test est ajouté pour le contrôle d'explication dans l'historique ; les quatre petits écarts de R12 sont repris. Ces points sont appliqués par l'Analyst et l'UX Designer avant le découpage, sans nouvelle validation. Décidé par : product owner d'agf-studio, 2026-11-05.
+  - Raison : Décision du product owner d'agf-studio, 2026-11-05, sur les constats R8 à R12 de la revue consignée en ftr-028#d7.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
-
-- **q6** · 2026-11-05 · open · La méthode installée donne déjà un libellé français à chaque statut (`agf-method resolve --artefact <type>`, `status.<statut>.label` : par exemple `draft` « Brouillon », `in-progress` « En cours », `proposed` « Proposé »), et ses gates en français (`gates_fr`). req-105 et req-107 écrivent pourtant le statut par son identifiant anglais (« in-progress »), et ftr-028#d2 suppose qu'un libellé français serait un feedback à agf-method. Faut-il afficher le libellé de la méthode (lu par la commande, sans dictionnaire propre à agf-studio, donc dans le précepte prd#d54) à côté ou à la place de l'identifiant ? Les types n'ont pas de libellé dans la sortie de la commande.
-  - Posée par : reviewer
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q7** · 2026-11-05 · open · Faut-il, pour `dependency-unavailable` (déclarée au contrat `conversations-v2.json`, jamais émise), une sonde réelle dans le back end ou le retrait de l'énumération (architecture#d119) ? Et le front, qui valide aujourd'hui `reason` contre une liste fermée (`runtime-model.ts`) et rejette toute autre valeur, doit-il accepter toute chaîne pour que req-102#ac3 tienne et qu'une cause ajoutée plus tard reste compatible ?
-  - Posée par : Architect
-  - Responsable : Architect, au découpage de ftr-028
-  - Bloquante : non
