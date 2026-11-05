@@ -46,8 +46,3 @@ Cette story applique l'évolution compatible de l'interface vault-overview : cha
 - `agf-studio-back:contracts/openapi.yaml` — schéma `Overview`, groupes sans liste de statuts aujourd'hui
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-05 · open · La liste des statuts de chaque groupe de l'aperçu est un champ ajouté de façon compatible à l'interface vault-overview, que la ligne « Évolutions d'interface » de ftr-028 ne porte pas encore (elle ne porte que conversations). Faut-il ajouter cette ligne (nature compatible, confirmée avec le Developer, le UX designer, le PM et l'Architect), ou le front peut-il écrire ce que compte une tuile autrement sans connaître le rattachement des statuts aux groupes (prd#d54) ?
-  - Posée par : analyste
-  - Responsable : Architect
-  - Bloquante : oui
