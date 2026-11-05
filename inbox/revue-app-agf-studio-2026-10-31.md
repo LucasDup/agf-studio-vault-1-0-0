@@ -7,9 +7,9 @@ Les agents la citent, ils ne la modifient pas.
 
 Version revue : agf-studio-front `bd19903`, agf-studio-back `2f2a11b` (profil `local`), agf-method 0.11.0, vault de 363 artefacts.
 Captures à 1440 px de large, dans `revue-app-agf-studio-2026-10-31/captures/` : `avant-*` pour l'application construite, `apres-*` pour la maquette retenue.
-Maquette cliquable dans `revue-app-agf-studio-2026-10-31/maquette/index.html`, construite sur les vraies données du vault (artefacts, front matter, historique git).
+Maquette cliquable dans `inbox/maquette/index.html`, construite sur les vraies données du vault (artefacts, front matter, historique git).
 Elle charge mermaid et highlight.js depuis un CDN ; le bouton « Maquette · états », en bas à gauche, montre les états d'erreur et le vault vide.
-Les quatre façons de distinguer les agents sont comparées dans `revue-app-agf-studio-2026-10-31/maquette/agents-variantes.html` (variante D retenue).
+Les quatre façons de distinguer les agents sont comparées dans `inbox/maquette/agents-variantes.html` (variante D retenue).
 Captures et maquette restent sur le poste du product owner : le vault ne versionne que les fichiers `.md` de l'inbox (`.gitignore`).
 Le mobile n'est pas une cible d'agf-studio `[déclaré]` (« No mobile », confirmé : l'application se lit sur un poste de travail seulement) ; la revue n'a donc porté sur aucune largeur de téléphone.
 

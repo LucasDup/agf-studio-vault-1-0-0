@@ -1,7 +1,7 @@
 # Revue de la maquette agf-studio face au design system Agentic Factory · 2026-10-31
 
 Document source déposé dans l'inbox le 2026-10-31, après la séance de revue écran par écran (`inbox/revue-app-agf-studio-2026-10-31.md`).
-Il examine la maquette cliquable retenue (`revue-app-agf-studio-2026-10-31/maquette/index.html`) sous trois angles demandés par le product owner : la conformité au design system « Agentic Factory » (`src-005`, copie dans `inbox/design-system-agentic-factory.md`), ce que le design system devrait gagner pour servir une application, et l'expérience d'usage.
+Il examine la maquette cliquable retenue (`inbox/maquette/index.html`) sous trois angles demandés par le product owner : la conformité au design system « Agentic Factory » (`src-005`, copie dans `inbox/design-system-agentic-factory.md`), ce que le design system devrait gagner pour servir une application, et l'expérience d'usage.
 Ce qui est vu sur la maquette est `[observé]` ; ce que le design system ou le vault dit est `[document]` ; ce qui est proposé est `[hypothèse]`, à trancher par le product owner.
 
 Conditions : maquette servie en local, Chrome, 1440 × 900, tous les écrans ouverts (accueil, PRD et ses cinq sous-onglets, feature ftr-002 et story sty-020, conversation « Passer ftr-011 à ready », relecture, liste des conversations, les quatre pages Méthode, menu de l'espace, mention `@`, rail replié, états « espace introuvable », « jeton refusé », « connexion perdue »). Feuille de style lue en entier (lignes 7 à 839), scripts lus pour la coque, l'accueil, la page d'un artefact et les liens.

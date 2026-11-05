@@ -4,7 +4,4 @@ agf-method/.env
 agf-method/logs/
 __pycache__/
 /repositories/
-inbox/**
-!inbox/**/
-!inbox/**/*.md
-!inbox/captures/**
+.DS_Store

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents · variantes</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+:root { --background: #fff; --surface: #f5f3ed; --ink: #4b3c3c; --ink-muted: #6e6a5f; --line: #e3dfd5; --navy: #1d418a; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 400 15px/1.5 "Hanken Grotesk", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; }
+h1 { font: 600 32px/1.15 "Bricolage Grotesque", sans-serif; margin: 0 0 6px; }
+.lead { color: var(--ink-muted); margin: 0 0 28px; max-width: 80ch; }
+section { border-top: 1px solid var(--line); padding: 22px 0 26px; }
+h2 { font: 600 20px/1.25 "Bricolage Grotesque", sans-serif; margin: 0 0 4px; }
+h2 code { font: 500 13px/1 "JetBrains Mono", monospace; color: var(--ink-muted); margin-right: 8px; }
+.why { color: var(--ink-muted); margin: 0 0 16px; max-width: 90ch; font-size: 14px; }
+.row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.ag { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.ag .n { font-weight: 600; font-size: 14px; } .ag .r { font-size: 12px; color: var(--ink-muted); margin-top: -8px; }
+.frame { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
+.frame img { width: 78px; position: relative; z-index: 1; }
+.bg { position: absolute; inset: 0; background: var(--tint); }
+.ring .bg { border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--strong); }
+.sh-circle .bg { border-radius: 50%; }
+.sh-square .bg { border-radius: 18px; inset: 6px; }
+.sh-hex .bg { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
+.sh-arch .bg { border-radius: 56px 56px 10px 10px; inset: 0 10px; }
+.sh-oct .bg { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.sh-pill .bg { border-radius: 999px; inset: 14px 0; }
+.neutral .bg { border-radius: 50%; background: var(--surface); }
+.badge { position: absolute; z-index: 2; right: 6px; bottom: 6px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: var(--tint); box-shadow: 0 0 0 2.5px var(--strong), 0 0 0 5px #fff; }
+.small { display: flex; align-items: center; gap: 22px; margin-top: 16px; padding: 10px 14px; background: var(--surface); border-radius: 8px; flex-wrap: wrap; font-size: 13px; }
+.small .label { font: 500 11px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-muted); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 999px; background: #fff; font-weight: 600; }
+.mini { position: relative; width: 28px; height: 28px; display: inline-grid; place-items: center; flex: none; }
+.mini img { width: 18px; position: relative; z-index: 1; }
+.mini .bg { inset: 0; }
+.mini .badge { width: 14px; height: 14px; font-size: 8px; right: -3px; bottom: -3px; box-shadow: 0 0 0 1.5px var(--strong), 0 0 0 3px #fff; }
+.ring .mini .bg { box-shadow: inset 0 0 0 1.5px var(--strong); }
+.mini.sh-square .bg { border-radius: 7px; inset: 2px; } .mini.sh-arch .bg { border-radius: 14px 14px 4px 4px; inset: 0 3px; } .mini.sh-pill .bg { inset: 5px 0; } .mini.ring .bg { box-shadow: inset 0 0 0 1.5px var(--strong); }
+.note { font-size: 13px; color: var(--ink-muted); margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Agents · quatre façons de les distinguer</h1>
+<p class="lead">Les six agents de la méthode, dessinés avec l’agent du design system Agentic Factory. Chaque variante est montrée à la taille de la page Équipe des agents, puis à la taille d’une mention ou d’un message dans la conversation, où la différence compte le plus.</p>
+<div id="v"></div>
+<p class="note">La variante D va contre le design system (« No other colour enters an illustration ») ; l’œil n’est pas recoloré (« never recolour the eye »). Les couleurs viennent de la palette : photon, sun, navy, pink, cyan et orange, avec leurs teintes claires.</p>
+</main>
+<script>
+const IDS = ['agf-super-agent', 'agf-pm', 'agf-analyst', 'agf-ux-designer', 'agf-architect', 'agf-dev'];
+const A = [
+  ['hello', 'Alex', 'Supervisor', '🦸', '#eaf8e8', '#317c25', 'circle'],
+  ['presenting', 'John', 'Product Manager', '📋', '#fff2bf', '#c9a000', 'square'],
+  ['thinking', 'Mary', 'Business Analyst', '📊', '#dfe4ef', '#1d418a', 'hex'],
+  ['happy', 'Sally', 'UX Designer', '🎨', '#f7e3e9', '#c83764', 'arch'],
+  ['rest', 'Winston', 'Architect', '🏗️', '#dbf2fb', '#00729d', 'oct'],
+  ['idle', 'Amelia', 'Developer', '💻', '#fcecdb', '#a75500', 'pill'],
+];
+const V = [
+  ['D', 'Le corps de l’agent coloré', 'body', 'Choix du product owner : le corps et les mains prennent la couleur de l’agent ; l’œil, ses reflets et les accessoires restent ceux du design system. Va contre la règle « No other colour enters an illustration ».'],
+  ['A', 'Une couleur par agent', 'ring', 'Un disque clair de la couleur de l’agent, cerclé de sa couleur forte. Le plus simple : la couleur suffit à reconnaître l’agent, même en petit.'],
+  ['B', 'Une couleur et une forme par agent', 'shape', 'La couleur, plus une forme propre à chaque rôle (cercle, carré, hexagone, arche, octogone, pilule). Reste lisible sans la couleur, pour les daltoniens et en impression.'],
+  ['C', 'Un badge de rôle', 'badge', 'Le même fond neutre pour tous, et un badge avec l’icône que la méthode donne déjà à chaque agent (🦸 📋 📊 🎨 🏗️ 💻). Reprend un signe que les utilisateurs voient dans Copilot.'],
+];
+const frame = (a, kind, mini) => {
+  const [mood, , , icon, tint, strong, shape] = a;
+  const cls = kind === 'ring' ? 'ring' : kind === 'shape' ? 'sh-' + shape : 'neutral';
+  const src = kind === 'body' ? IDS[A.indexOf(a)] : mood;
+  return `<span class="${mini ? 'mini' : 'frame'} ${kind === 'body' ? '' : cls}" style="--tint:${tint};--strong:${strong}">${kind === 'body' ? '' : '<span class="bg"></span>'}<img src="agents/${src}.svg" alt="">${kind === 'badge' ? `<span class="badge">${icon}</span>` : ''}</span>`;
+};
+document.getElementById('v').innerHTML = V.map(([id, title, kind, why]) => `<section><h2><code>${id}</code>${title}</h2><p class="why">${why}</p>
+  <div class="row">${A.map((a) => `<div class="ag ${kind === 'ring' ? 'ring' : ''}">${frame(a, kind)}<span class="n">${a[1]}</span><span class="r">${a[2]}</span></div>`).join('')}</div>
+  <div class="small ${kind === 'ring' ? 'ring' : ''}"><span class="label">En conversation</span>${A.map((a) => `<span class="chip">${frame(a, kind, true)}@${a[2]}</span>`).join('')}</div></section>`).join('');
+</script>
+</body>
+</html>

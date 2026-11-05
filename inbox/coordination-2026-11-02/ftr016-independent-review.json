@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-02",
+  "kind": "retained independent review; not a product decision",
+  "scope": [
+    "ftr-016#q4",
+    "ftr-016#q5",
+    "proposed adr-026",
+    "contracts/vault-graph.yaml"
+  ],
+  "verdict": "passable; not freeze-ready pending memory mechanism and retention decision",
+  "mongodb_choice": "already decided; not reopened",
+  "findings": [
+    {
+      "severity": "high",
+      "kind": "known q5 proof gate",
+      "evidence": [
+        "product-delivery/features/ftr-016-parcourir-le-graphe-global-du-vault/feature.md:89",
+        "repositories/agf-studio-back/src/main/java/fr/bpifrance/agfstudio/infrastructure/out/method/AgfMethodProcessLimiter.java:145",
+        "repositories/agf-studio-back/src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodProgressReader.java:41"
+      ],
+      "finding": "readAllBytes precedes 16MiB check; readTree allocation is not bounded by output bytes. No proof of 64MiB/calculation, 256MiB/instance or 32MiB transfers.",
+      "engineering_proposal": "Controlled allocation streaming representation or isolated worker with enforceable system memory limit, including parent buffers/native memory/CLI; Xmx alone is not total memory proof. Reserve transfer budget until completion.",
+      "proof": "four concurrent calculations; small-object and escaped-string adversarial JSON near16MiB; result8MiB; slow clients; cancellation and quota release"
+    },
+    {
+      "severity": "medium",
+      "kind": "pending product/security choice",
+      "evidence": [
+        "product-knowledge/architecture/decisions/adr-026-lire-le-graphe-global-par-une-ressource-asynchrone.md:35"
+      ],
+      "finding": "300s application access expiry does not guarantee physical deletion in300s when TTL/cleaner fails; quotas bound volume only.",
+      "decision_pending": "Coordinator/user retention preference; no decision recorded in product artifacts.",
+      "proof": "disable TTL/cleaner; check denial at300s, no renewal, counted bytes, exact release on resumed cleanup"
+    },
+    {
+      "severity": "medium",
+      "kind": "replay edge case",
+      "evidence": [
+        "product-delivery/features/ftr-016-parcourir-le-graphe-global-du-vault/contracts/vault-graph.yaml:33"
+      ],
+      "finding": "A job t0, B joins t9, first202 lost, purge t301, B retries t305: unknown inherited expiry can recreate job under old UUID.",
+      "proposal": "conservative <=290s client replay window from first send under current10s joining limit, or explicitly longer per-handle replay tombstone; contract clarification required"
+    }
+  ],
+  "authorization": "Each handle operation already requires current identity, owner and current vault right; explicit guard needed for UUID routes. No extra spec defect found.",
+  "limits": [
+    "static review; no capacity proof",
+    "no shared authorization or production activation proven",
+    "no new product decisions; retention preference pending"
+  ],
+  "next_assignment": "Bounded q5 proof prototype while retention preference is pending"
+}

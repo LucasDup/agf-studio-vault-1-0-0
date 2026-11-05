@@ -51,4 +51,4 @@ L'application paraît calme et soignée, on sent un vrai produit. Mais un nouvea
 
 ## 7. Ce qui n'a pas pu être testé
 
-Les agents, cœur du produit, n'ont pas été essayés : la conversation est éteinte dans le profil local par défaut et l'activer demande un jeton et Docker, hors de portée d'un PO. La maquette (`revue-app-agf-studio-2026-10-31/maquette/`) prévoit la conversation au premier plan ; aujourd'hui, la première expérience d'un nouvel utilisateur en est privée `[observé]`.
+Les agents, cœur du produit, n'ont pas été essayés : la conversation est éteinte dans le profil local par défaut et l'activer demande un jeton et Docker, hors de portée d'un PO. La maquette (`inbox/maquette/`) prévoit la conversation au premier plan ; aujourd'hui, la première expérience d'un nouvel utilisateur en est privée `[observé]`.

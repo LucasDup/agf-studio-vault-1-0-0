@@ -1,0 +1,1001 @@
+{
+  "goal": "Continue AGF Studio feature by feature using dedicated Herdr agents; record blockers and advance independent work",
+  "date": "2026-11-02",
+  "status": "active",
+  "delivery_audit": "/tmp/agf-delivery-audit-20261102.json",
+  "integration_baselines": {
+    "backend": {
+      "branch": "main",
+      "sha": "8724ff302a2b47d218e4161d11eeba08e1504baf",
+      "worktree": "repositories/agf-studio-back"
+    },
+    "frontend": {
+      "branch": "main",
+      "sha": "6197b68f0691b35fa6b7037e3ab17c578dc2ab57",
+      "worktree": "repositories/agf-studio-front-wt/main-integration"
+    },
+    "acceptance": {
+      "branch": "main",
+      "sha": "0d0dd39"
+    }
+  },
+  "agents": [
+    {
+      "name": "delivery-audit",
+      "pane": "w5:pF",
+      "task": "Finish separate fixture source/type guards and test-only report adapter; owning agf-ticket synchronization sty101 in-progress and normal sty102 start preparation. No provider calls.",
+      "worktree": "repositories/agf-studio-back-wt/sty-107-provider-continuity",
+      "frontend_worktree": "repositories/agf-studio-front-wt/sty-107-provider-continuity",
+      "branch": "build/sty-107-provider-continuity"
+    },
+    {
+      "name": "feature-builder",
+      "pane": "w5:pG",
+      "task": "Implement isolated combined backend from accepted 01d246f and e91b6de; freeze commit and evidence for independent review.",
+      "branch": "integration/sty-101-107",
+      "worktree": "repositories/agf-studio-back-wt/sty-101-107-integration",
+      "base_sha": "8724ff302a2b47d218e4161d11eeba08e1504baf",
+      "prior_dirty_files_preserved": true,
+      "last_recovery": "Verified threadsystemError/modelcapacity endedturn; sameexistinghandle resumedwithoutmodeloverride andHerdrgetconfirmedworking."
+    },
+    {
+      "name": "approval-review",
+      "pane": "w5:pH",
+      "task": "Frozen accepted frontend2b4f228; separate browser harness waits reviewed backend/adapter. Prepare /tmp-only sty102 architecture/UX contract proposal through owning skills while waiting.",
+      "branch": "integration/sty-101-107",
+      "worktree": "repositories/agf-studio-front-wt/sty-101-107-integration",
+      "base_sha": "e7f9ccd",
+      "provider_attempts_used": 2,
+      "candidate_worktree": "repositories/agf-studio-front-wt/sty-101-completion-ui"
+    }
+  ],
+  "findings": [
+    {
+      "item": "sty-100 frontend",
+      "state": "independently-accepted-and-integrated",
+      "detail": "aaa7d46 preserves retry identity on oversize/503; frontend main e7f9ccd also retains lifecycle test commit d685812. Combined checks:648 unit,5 layout,14 browser cases and production build pass. Both main worktrees clean. Browser contract proof is synthetic."
+    },
+    {
+      "item": "late CLI start after shutdown",
+      "state": "independently-accepted-and-integrated",
+      "detail": "e631602 adds stop flag and late-start regressions plus preserved lifecycle proof. 99 focused tests passed; checkpoint broad gate1410 tests reported,0 failures/errors,7 skips. Final reviewer independently reran relevant guards."
+    },
+    {
+      "item": "sty-100 approval persistence R1",
+      "state": "independently-accepted-and-integrated",
+      "detail": "8724ff3 preserves known commit/pending push or explicit reconciliation-required and same request identity without redispatch. Ten storage-fault cases plus original reviewer reproduction were red; targeted final30 tests pass. Independent final17 tests pass and retained source/log hashes verified. No automatic recovery or production activation claimed. Evidence in backend container/runtime-acceptance/evidence/2026-11-02/approval-persistence-r1.json; final review /tmp/agf-backend-review-20261102.json."
+    },
+    {
+      "item": "sty-100 and sty-053 closeout",
+      "state": "both-scoped-stories-done",
+      "detail": "sty100done9f4b9e4 with acceptedreq089recoveryexception preservingsty103. sty053done dc606a9 after independent exact7criterion audit, noexception; historicalHTTPrestart lacks selfpinnedSHA, dev-a/b andac11provedcomposedtests notactualtwo-tab, controlledGitHub/clock. Owningagf-ticket/agf-git changedsty053/historyonly; req058proposedunchanged, nofeaturepromotion."
+    },
+    {
+      "item": "ordinary conversation continuation",
+      "state": "sty107-immutable-checkpoints-under-independent-review",
+      "detail": "Backend e91b6debfee06ece14c2940f919a88ecee3f6c06 and frontend6225b840efd2f9256233b9eb8b2d100b0e8aebff committed clean on build/sty-107-provider-continuity. Owner103Java/9Python+signedsupervisorHTTP and662frontunit/7continuation/14approvalbrowser. Three independent reviews assigned: supervisor/native/security, durable coordinator, UI. Runtime source frozen; separate owned native fixture/newimage/dryrun preparation continues. No real provider/native-memory acceptance or main integration."
+    },
+    {
+      "item": "sty-041 c2",
+      "state": "done-and-proof-integrated",
+      "detail": "Owning agf-ticket closed sty041 at vault1f2bae1 after scoped independent criterion review. Original c1/c3 d9, new PRD-only c2 and separate literal req047ac4 proof accepted; limitations preserved. Front main6197b68 retains proof c2d4440."
+    },
+    {
+      "item": "req-047 ac4 exact scenario",
+      "state": "criterion-accepted-with-overall-run-failure-preserved",
+      "detail": "Independent review confirms actual0/6 conversation opening and feature creation. Later harness review-screen step remains failed/untested; original result false and empty final-diff preserved. This acceptance does not claim full second-run browser success or publication behavior. No extra provider call."
+    },
+    {
+      "item": "sty-101",
+      "state": "report-checkpoint-under-independent-review",
+      "detail": "All original machine findings and batching independently accepted through ef51925. Report routes/durable seed adapter committed d62348c; owner focused 3 tests pass without skips. Two independent reviews cover storage/security/cursors/bounds and orchestration/report-before-merge faults. No full story acceptance or main merge."
+    },
+    {
+      "item": "ftr-016",
+      "state": "mechanism-evidence-independently-accepted-full-aggregation-unproved",
+      "detail": "Immutable93-file /tmp/ftr016-readiness-review-20261102, manifestSHA2564f910b8590acb6f908ec9e8ef367eea4512bd7c223d4b15345f2dd8e0776f106. Authoritative rss-run-04: bounded full JSON trees OOM at64MiB heap; token streaming passes, large valid single title substantially increases heap; single-envelope8MiB GCM OOM at32MiB,64KiB chunk two-pass passes32MiB and rejects corrupt final tag before emission. Exact heap/RSS/NMT distinctions and limitations preserved, no whole-pipeline/concurrency/latency acceptance. Latejoiner lost202 replay requires distinct result/dedup/purge clocks and bounded transit window. Both retention policies pending. Dedicated session continues isolated full join/dedup/projection compared to ample-heap oracle, report-fix replay takes priority. Independent93-file audit and exact four replay-model cases accepted within mechanism scope; chunk emission is counter+digest, not HTTP. Fullgraph compiled checkpoint not yet executed."
+    },
+    {
+      "item": "sty-105/106",
+      "state": "not-implemented",
+      "detail": "Full client migration, production authority composition and activation remain separate required work."
+    },
+    {
+      "item": "sty101 completion-report contract gap",
+      "state": "contract-frozen-builders-binding",
+      "detail": "Vault6aa16e1: conversations-v2-completion-reports-v1.json, ftr015d17-d19. Three additive GETs, reload history independent activeOperation, paged attempts without lifetime cap, immutable complete findings and explicit publication/readclone proof. OpenAPI +15 schema fixtures passed; root adversarial acceptance. Private validated CHECK complete exact tuples only in existing encrypted immutable command, reports masked then encrypted. Backend must narrow raised private cap from all CHECK to action=complete. No implementation acceptance inferred."
+    },
+    {
+      "item": "sty101 rebase/retry scope",
+      "state": "resolved-implementation-underway",
+      "detail": "Independent review rejected no-op-only rebase/zero-retry scope. sty101 owns real conflict-free machine rebase, guarded branch push, durable changed-base handoff and up to3 main-push-race retries under same intent. sty102 owns human conflict/integration-diff consent continuation; no implicit consent or blanket main-advance refusal."
+    },
+    {
+      "item": "sty101 frontend P2 stale completion proof",
+      "state": "independently-accepted-candidate",
+      "detail": "c33c214 on build/sty-101-completion-ui clears prior verified head before every fresh snapshot. Independent store assertions cover missing mainHead, nonmerged state, active-operation read failure and proof restoration;37 completion tests green. Worktree clean verified; report/history binding and integrated backend acceptance still pending."
+    },
+    {
+      "item": "inherited Operation.cause nullable enum",
+      "state": "fixed-and-validated",
+      "detail": "Vault2a379a7 / ftr015d20 appends JSON null only to Operation.cause enum, updates supplement base fingerprint.22 validator fixtures include same actual completed Operation/history red before and green after, all10 existing causes and invalid/closed/required controls. Independent reviewer reproduced one-field fix; root inspected finaldelta and exact report. Backend canonical mirror remains builder responsibility. Evidence /tmp/agf-sty101-nullability-erratum-validation.json."
+    },
+    {
+      "item": "sty101 frontend report binding",
+      "state": "independently-accepted-candidate-integration-pending",
+      "detail": "Exactcc6189b fixes d7f356e P2stale finalizedattempt/P3oldreaderror. Independent11/11Chrome tests including original2byte-identical repro pass; extra9metadata/inflight cases preserve identicalfinalpages and clear/abort changedmetadata/late responses. Green /private/tmp/sty101-report-recheck-cc6189b/reports/junit/karma-compact.xml; historicalred preserved. Owner124runtime+7browser/build gates. No mainmerge/backendacceptance; proof branch advancedcc6189b and integrationharness resumed."
+    },
+    {
+      "item": "sty101 actual HTTP/browser report integration",
+      "state": "scoped-evidence-independently-accepted-fix-replay-pending",
+      "detail": "Proof7054c65 on immutable d62348c / accepted frontendcc6189b passes10 scoped HTTP/browser checks: exact real completion/history/equal readclone proof, separately blocked seeded6attempts/36pages/205rows eachside, unread page503 preserving100/205 incomplete, durable revoke401 and UIclear. Independent source/dependency/artifact hashes and Docker cleanup verified. MockMvc+controlled principal/pod/check dependencies; no productionauth/provider/method proof. Earlier failed runs unchanged. Backend defects/final-fix replay remain open."
+    },
+    {
+      "item": "sty101 report history projection fault",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "d62348c complete manifest then history update failure leaves discovery complete/pass but history pending with null counts/links and no older cursor. Operation blocks, no merge. Independent6 targeted cases:5 pass1 fail0errors/skips; publication before/after faults and actual readclone descendant pass. Red /tmp/sty101-report-orchestration-independent.log. Builder authorized isolated fix+regression; d62348c reviews and integration continue pinned. Final coordinator verdict9 cases7pass2fail0errors/skips; second P2 is provenance stage accounting, logged separately. Isolated3147c4 uses bounded authoritative attempt composition; owner5pass0skip, original independent recheck assigned. Independent3147c4 original unchanged repro, persistent cache failure/no GET writes, deterministic revision and seventh attempt latest4/older3:3passed0fail/errors/skips /tmp/sty101-history-fix-independent.log."
+    },
+    {
+      "item": "sty101 report provenance stage deadline",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "d62348c imageDigest/report begin uses preceding65s transport stage. Valid REBASE50s+image lookup40s with live leases blocks before CHECK. /tmp/sty101-report-provenance-independent.log:3tests2pass1fail; separate bounded stage required. Existing transport budget must not be blindly lengthened. Fix77652f63a70e552b3c3e34d4bcd1a72fbb40fdf7 creates bounded60s stage, transport65s unchanged. Owner4pass0skip; independent recheck active. Independent77652f6 three cases pass0fail/errors/skips: original50+40 succeeds, live-owner overrun blocks/releases, actual expiry retains exclusion/no dispatch/replay. /tmp/sty101-provenance-fix-independent.log."
+    },
+    {
+      "item": "sty101 report masking and missing discovery records",
+      "state": "fix-committed-independent-recheck-running",
+      "detail": "Storage-only6tests:2positivepass4red at d62348c. Private /opt path and uppercase HTTPS credential URL remain unmasked; missing known attempt yields200shortened5/6, missing history yields200empty despite surviving durable records. Contract requires503 on missing/corrupt manifest/page. /tmp/agf-report-storage-independent.log; test /tmp/agf-report-review-crpt_wfp/src/test/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeReportStorageIndependentTest.java. Isolated fix18c5c93073d99ba7e737c39159d133658fc1e2d0: counters/identity catalog and keyed domain-bound metadata+ordered-ref authentication; owner16pass0skip. Auxiliary independent recheck assigned; old untagged prototype rows503, fresh disposable seed required."
+    },
+    {
+      "item": "sty101 immutable manifest integrity",
+      "state": "fix-committed-independent-recheck-running",
+      "detail": "Coordinated plaintext manifest refs+count mutation certifies100/205 with no next cursor. Requires privileged DB mutation, not unprivileged exploit. Builder to bind immutable metadata/counts/ordered refs authentically and fail closed under frozen corrupted-manifest contract; no broader malicious-admin protection claimed. Isolated fix18c5c93073d99ba7e737c39159d133658fc1e2d0: counters/identity catalog and keyed domain-bound metadata+ordered-ref authentication; owner16pass0skip. Auxiliary independent recheck assigned; old untagged prototype rows503, fresh disposable seed required."
+    },
+    {
+      "item": "sty101 retry exhaustion handoff semantics",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "Two real Git tests pass on archivedd62348c: initial rejected MERGE plus exactly3 machine restarts,4uniqueREBASE intents, no fourth retry/merge/check; last permitted successful rebase stops at actual consent. Exhausted refusals still end waiting-user/integration-required with original retainedWaitingMain, not prepared current base. Owner flags gap; independent scope review requested before correction. /tmp/sty101-retry-exhaustion-first.log and /tmp/sty101-retry-exhaustion-d62348c/.../RuntimeCompletionRetryExhaustionTest.java. Independent red2cases1pass1fail0errors/skips: /tmp/sty101-retry-semantics-independent.log. Correct outcome after3refused restarts: blocked/remote-advanced/retry-exhausted, blocked merge and null waitingMain; preserve same intent/checkhistory/proven lock release/replay budget. Successful final permitted rebase still actual consent. No enum/schema expansion. Fix6ff3decc0fa159739e74914ae7e1c03ca93a1c5a independently accepted3cases0fail/skip incl unchanged semanticrepro and boundedfreshconversationreread (oldstalesnapshot); required immediateSPACErelease unchanged. /tmp/sty101-retry-fix-independent.log."
+    },
+    {
+      "item": "sty101 report admission replay race",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "18c5c93 concurrent same-operation reports.admit performs absent-read, sequence increment, unique insert twice:1historyrow/durableSequence2, permanent history503. Original7storage probes pass. /tmp/agf-report-admission-race-independent.log, /tmp/agf-report-fix-review-pfhil_4s/.../RuntimeReportAdmissionRaceIndependentTest.java. Builder to make durable allocation idempotent per operation without weakening missing-record detection. Fix7c285fb483facd33420f8df044aacf832075ed1f uses durable CAS pending reservation exactordinal+row, marker/history before clear, crossinstance completion, no GETrepair/gap relaxation. Owner22pass0skip /tmp/sty101-admission-fix-green.log; original reviewer recheck active. Independent7c285fb21tests0fail/errors/skips: originalbarrierrace1row/sequence1,8faultwindows/freshinstance,8callers2instances,11inheritedstoragepositives. /tmp/agf-report-admission-fix-independent.log. PublicHTTP/MERGE proof remains owner scope, not included in independent count."
+    },
+    {
+      "item": "sty107 frontend completed return proof",
+      "state": "both-findings-independently-accepted",
+      "detail": "6225b84 accepts completed resume missing/wrong preservedHEAD, nonnullcause or nullcanonicalresultLocation then running snapshot unlocks composer/discards review.6repros coverPOST/GETpoll/parsedSSE;32focused6red26green. /tmp/sty107-front-review-6225b840/src/app/runtime/runtime-continuation-independent.spec.ts; independent-final.log/reports-final/junit/karma-compact.xml. Owner authorized isolated guard/regression; sameimmutable intent and review must remain on contradiction. Fix755b0f94e18ed86b690d06dd506ce14a542a17a7; owner696combined/48finalfocused/11continuationbrowser/14approvalbrowser green, original6red retained, isolatedrecheck active. All66focused independentcasesgreen on755, but newcross-tabcase strandsreturnAbarrier whenrefreshreplacesdisplayedopwithlaterturnB: no retryUI/readA/eventacceptance. 3racecontrols2pass1fail. Newisolatedfixassigned; /tmp/sty107-front-recheck-755b0f94/src/app/runtime/runtime-continuation-races-independent.spec.ts. Final2401d947f71541baf13bd968545c4f8d1660ded3 passes75independentfocused tests, original6malformedproofcases+cross-tabcaseunchanged; source/evidencehashesverified. No newPOST neededtoreconcileA, neweroperation/laterreview preserved; isolatedUIacceptanceonly."
+    },
+    {
+      "item": "generated OpenAPI missing shared responses",
+      "state": "independently-accepted-generated-contract-fix",
+      "detail": "Actual ci/contract at6ff3de with verifiedofficialyq4.45.1/oasdiff1.35.0 and independentexpected8724+vault2a379a7 fails unresolvedcomponents.responses. VersionedContractCustomizer copiespaths/tags/schemas only. Ownerauthorized isolatedserializerfix+focusedregression, no schema change. Red /tmp/sty101-final-6ff3dec/contract.log, generated-openapi.yaml, contract-status.json; owned18080closed. Minimalcomponents3ef0eb0+rootextensions01d246f40028d5dd48e1d16859801e5af0af61c7. Actualci/contractgreen; independentapprovedunion reconstruction/oasdiff/395refs/3rootextensions andofficialtoolchecksums pass. Onlyproductiondelta from6ff iscustomizer, no browserrerunrequired. /tmp/sty101-serializer-independent-audit/audit.json."
+    },
+    {
+      "item": "combined frontend historical return replaces completion retry",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "87941838 historical contradictory return A overwrote newer unresolved completion C. Original independent reproduction retained unchanged SHA256 6182478491dfc5109cbec6f379e665f30e83cd24d626d2f4e41a3ea2a2510052. Narrow 2b4f228 guard restores retry only while return is still current/awaiting proof and no other pending intent owns it. Owner original red1/8, extended red2/18; intermediate over-narrow guard195/196 retained, final196 runtime +16 completion browser +11 continuation browser pass. Independent immutable recheck assigned; no self-acceptance. Independent final64/64 pass: original8 +50 existing controls +6 completion settlement probes. Obsolete A never replaces C or leaves stale barrier; all hashes verify. Only synthetic UI acceptance."
+    },
+    {
+      "item": "combined backend CHECK success across terminal cleanup",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "0f2ab35 check validates retirement before finally/removeOwned; terminal tombstone during bounded cleanup still returns successful CHECK. Deterministic1fail0errors /tmp/sty101107-retirement-cleanup-agent-review.log; original DockerCombinedRetirementReviewTest in /tmp/sty101107-mechanism-0f2ab35-76lrfe9f. Narrow lifecycle boundary defect; no unsafe MERGE demonstrated. Builder to retain cleanup/tracking/limits and check retirement after cleanup before return. Owner original byte-identical repro red1/0errors then final51 targeted green; intermediate added-test assertion-placement failure retained. Independent cleanup-only recheck active; deadline P2 still open. Independent exactf4e20 original repro +12 controls pass13/13 zero errors/skips; /tmp/sty101107-cleanup-fix-independent.json. Deadline P2 still open.",
+      "fix_sha": "f4e20d9964c531ea363eba31d631dbc914bab397"
+    },
+    {
+      "item": "combined backend known native suspension deadline becomes unknown",
+      "state": "independently-accepted-scoped-fix",
+      "detail": "0f2ab35 controlled86s suspension exceeds85s stage while both300s leases live; stop proven/no rebase/check/merge yet unknown/reconciliation-required and space ACTIVE. Required known blocked/completion-deadline and released space; paired actual301s expiry correctly remains unknown/ACTIVE. Original2cases1fail0errors0skip /tmp/sty101107-suspension-deadline-review.log; RuntimeCombinedMechanismDeadlineReviewTest in same archive. Builder to preserve actual ownership/effect uncertainty and physical stop, no deadline relaxation. Owner defers runtimeUnavailable until durable known root REJECTED/REFUSED/NONE and both lease releases only when stop proven and owner known; retirementUnproven retains uncertainty even metadata write failure. Original red retained;95 focused green including originalpair+five durable controls. Independent exact046 recheck active.",
+      "fix_sha": "0467048562080a5045523b77d2c613731121916f"
+    }
+  ],
+  "rules": [
+    "Re-poll live Herdr handles before assuming work stopped; this file does not prove liveness.",
+    "Frontend root checkout is user branch ui-review-priority-1, not integration main.",
+    "No feature/story completion claimed from partial or synthetic evidence.",
+    "No external push or deployment performed during this resumed coordination."
+  ],
+  "previous_goal_turn": "Progress: final046 real Docker gate passed/full inventory frozen; fresh046/e9c1 protocol3turn and actualimagegate passed; corrected browser8a99 independently accepted and actual2turn journey authorized. Sty103 internal work and owning security/matrix proposal delegated on isolated input; no provider/main changes.",
+  "proof_candidate": {
+    "branch": "proof/sty-041-agent-feature",
+    "sha": "c2d4440",
+    "state": "integrated in frontend main6197b68; offline24-file proof verifier and syntax passed"
+  },
+  "vault_head": "ee70956fb12e0b42f904e4294d5b40dcbaa40ed6",
+  "live_observation": "Herdr verified feature-builder running final ordinary gate in /tmp/agf-combined-final-0467048 (actual Maven log advancing); delivery-audit working/waiting explicit Docker slot; frontend exactbuild and runner frozen, separate sty102v2 revision next. Auxiliary final runner review assigned.",
+  "backend_machine_candidate": {
+    "sha": "ef51925",
+    "branch": "build/sty-101-completion",
+    "state": "Machine and batch changes through ef51925 independently accepted; report/storage checkpoint and full integrated acceptance pending."
+  },
+  "frontend_report_candidate": {
+    "sha": "cc6189b2313e0fb51d4cde364aff747fea4f46cc",
+    "branch": "build/sty-101-completion-ui",
+    "state": "independently accepted scoped frontend; integrated backend acceptance pending; unmerged"
+  },
+  "sty107_candidate": {
+    "backend_sha": "e91b6debfee06ece14c2940f919a88ecee3f6c06",
+    "backend_worktree": "repositories/agf-studio-back-wt/sty-107-provider-continuity",
+    "frontend_worktree": "repositories/agf-studio-front-wt/sty-107-provider-continuity",
+    "branch": "build/sty-107-provider-continuity",
+    "state": "All isolated backend mechanism/coordinator and finalfrontend2401 scopes accepted; combinedcandidate/protocolharness and realproviderproof remain required.",
+    "reload_limitation": "Running snapshot after successful return permits direct message. Suspended UI reload lacks latest review identity in frozen Snapshot, so fresh review and explicit return are required; backend still accepts current proven approval continuation. No GET automatically resumes. Limitation awaits final candidate review, no schema expansion requested.",
+    "provider_harness_preparation": "Offline3logical-turn native driver inspected; full owned fixture provisioning, provider-free protocol dry run, exact hashes and independent harness review required before bounded authorization request. No calls authorized.",
+    "frontend_sha": "2401d947f71541baf13bd968545c4f8d1660ded3",
+    "coordinator_review": {
+      "sha": "e91b6debfee06ece14c2940f919a88ecee3f6c06",
+      "state": "scoped independent acceptance",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log": "/tmp/sty107-coordinator-independent.log",
+      "limits": "provider-free durable coordinator behavior only; supervisor/native history/frontend/story excluded."
+    },
+    "mechanism_review_progress": "e91b6de48Java+9Python and live restricted-container fence/signedHTTP proof green; final scoped verdict pending. Old immutable image with archive supervisor readonly, no fresh nativeimage/providerproof.",
+    "mechanism_review": {
+      "sha": "e91b6debfee06ece14c2940f919a88ecee3f6c06",
+      "state": "independently accepted provider-free mechanism scope",
+      "java_tests": 48,
+      "python_tests": 9,
+      "evidence": [
+        "/tmp/agf-sty107-mechanism-independent-tests.log",
+        "/tmp/agf-sty107-live-fence-independent.json",
+        "/tmp/agf-sty107-http-independent.json"
+      ],
+      "limits": "Old immutableimage+archive supervisor readonly; freshnativeimage/realprovidercontinuity unproved."
+    },
+    "frontend_fix_sha": "2401d947f71541baf13bd968545c4f8d1660ded3",
+    "frontend_review": "Independently accepted75focused; bothP2sresolved, syntheticUI/reloadlimitation scope only.",
+    "native_preflight": {
+      "assessment": "/tmp/agf-sty107-native-fixture-e91b6de/preflight-assessment.json",
+      "passed_run": "/tmp/agf-sty107-native-fixture-e91b6de/runs/agf-sty107-8234c5775a24/reports",
+      "state": "Independently accepted e91 provider-free preparation scope:127dependencies/448buildinputs/5imageIDs/executedrunner/prompt hashes/context1-2-2/cleanupverify. Fourharnesscorrectionsrequired beforecombineddryrun; realprovidercontinuity unproved.",
+      "required_fixes": [
+        "Immutable scannerimage pin",
+        "GitHTTP confinedtoownednetwork ratherthan0.0.0.0",
+        "Retainattempted+forwardedsends;4thattemptfail",
+        "Protocolimage sourceSHA/digestmatchcombinedcandidate asbackend/native images do"
+      ],
+      "provider_calls": 0,
+      "remaining": "Freshreviewedcombinedimage/pins+revisedrunnerdryrun, separatelygatedrealbootstrap andexplicit3turnuserauthorization.",
+      "audit": "/tmp/sty107-native-fixture-independent-audit.json"
+    }
+  },
+  "report_integration_proof": {
+    "sha": "7054c65614ed7dc9c05bca7dd1582dd0f0ad0eff",
+    "branch": "proof/sty-101-report-integration",
+    "state": "Independent scoped evidence acceptance7054c65:14addedci files,13artifact/harness hashes,450backend files,127dependencies,10checks,cleanup verified. Backend defects and fixed-checkpoint replay remain open.",
+    "new_run": {
+      "backend_sha": "d62348c0814c37abad42328633194b65abcf42ad",
+      "state": "Independently accepted scoped evidence at7054c65; no full backend/story acceptance.",
+      "passed": [
+        "real history/publication",
+        "6 attempt discovery",
+        "36 finding pages",
+        "both205-row browser ends"
+      ],
+      "limitation": "Seeded reports have controlled provenance; no provider/full servlet-filter proof. Run01 startup failure and run02 wrong-segment fault timeout retained unchanged. Backend review findings require final fixed-checkpoint replay.",
+      "evidence": "/tmp/sty101-report-integration-v2-run-03/evidence",
+      "additional_passed": [
+        "missing next-page segment503 retains100/205 incomplete",
+        "durable revoke401 snapshot/history/attempts/both sides and browser content clear"
+      ]
+    },
+    "previous_proof_sha": "27934fc60307fbdcc22b66d13cd3b704192f95be",
+    "fixed_checkpoint_replay": {
+      "backend_sha": "18c5c93073d99ba7e737c39159d133658fc1e2d0",
+      "state": "Independent scoped evidence acceptance783f130:6newfiles, unchangedharness/history, hashes127dependencies399backendfiles,10checks36pages/cleanup. Does not clear admissionrace or retrysemantics; next replay waits consolidatedfix.",
+      "preserve_previous_proof": "7054c65614ed7dc9c05bca7dd1582dd0f0ad0eff",
+      "proof_sha": "783f130898fdc09891b583aa4471236e98325dd5",
+      "report": "ci/evidence/sty-101/report-integration-fixed-18c5c93/summary.json"
+    },
+    "latest_replay_sha": "d44dd6ffe2338c6d9cd22d92c6d5d55698bf5b4f",
+    "final_6ff_replay": {
+      "backend_sha": "6ff3decc0fa159739e74914ae7e1c03ca93a1c5a",
+      "proof_sha_short": "d44dd6f",
+      "state": "Independently accepted scoped10checkproof, hashes127dependencies456backendfiles/history/cleanupverified.01d246f serializer-onlyproductiondelta accepted; no redundantbrowserrerun.",
+      "report": "ci/evidence/sty-101/report-integration-final-6ff3dec/summary.json",
+      "published_readclone_head": "a86e7a206609ca0fa77194b6044d30ddc089eb37",
+      "proof_sha": "d44dd6ffe2338c6d9cd22d92c6d5d55698bf5b4f"
+    }
+  },
+  "backend_report_candidate": {
+    "sha": "01d246f40028d5dd48e1d16859801e5af0af61c7",
+    "branch": "build/sty-101-completion",
+    "parent": "ef51925",
+    "state": "Final isolated backend inputs and scoped gates independently accepted; combined integration underway, no full sty101 story acceptance.",
+    "contract_mirror_verified": {
+      "base_sha256": "9a71d550bb0f28ad1d43b93e78eebf1cdef5a1bc9cf2f30190f6396bcc18bcef",
+      "supplement_sha256": "5e5e83aca6af4e86ccc7efb4e21fe12e5704949b1bd2ca588ee077fe3813e260"
+    },
+    "gate_plan": "/tmp/sty101-final-gate-plan-d62348c.md",
+    "contract_test": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "reason": "Exact approved base+supplement path union/schema refs now checked; source unchanged. Prior19-test failure retained.",
+      "log": "/tmp/sty101-contract-union-green.log",
+      "state": "corrected-test-only-commit",
+      "fix_sha": "bfd95006b71c7fa988b9671804d68e7d4f40f064"
+    },
+    "history_fix_sha": "3147c4df850134d036c70e83eaf8b257f7119d48",
+    "provenance_fix_sha": "77652f63a70e552b3c3e34d4bcd1a72fbb40fdf7",
+    "history_fix_state": "independently accepted scoped3147c4 with3tests",
+    "provenance_fix_state": "independently accepted scoped77652f6 with3tests",
+    "storage_fix_sha": "18c5c93073d99ba7e737c39159d133658fc1e2d0",
+    "storage_recheck_progress": "Original7 storage/capacity probes independently green at18c5c93; possible same-request admission/counter race under reproduction, no final acceptance yet.",
+    "admission_fix_sha": "7c285fb483facd33420f8df044aacf832075ed1f",
+    "admission_fix_state": "independently accepted7c285fb21tests",
+    "retry_fix_sha": "6ff3decc0fa159739e74914ae7e1c03ca93a1c5a",
+    "retry_fix_state": "independently accepted3cases",
+    "serializer_fix_sha": "01d246f40028d5dd48e1d16859801e5af0af61c7",
+    "final_runtime_first_run": {
+      "path": "/tmp/sty101-final-01d246f",
+      "state": "owned harness failure retained; Mongo restart changed ephemeral hostport, later clients used staleURI; ownedJVM17085 stopped after threaddump, same source rerun planned fixed uniqueloopbackport.",
+      "passed_before_harness_issue": "MongoRuntimeJournalTest38cases; not finalaggregateacceptance."
+    },
+    "fresh_check_image": "sha256:f64056f3d323a43709333c28e367b73a9ec29d6e3ef4dbe6b8ce338bd0abe5ac",
+    "final_handoff": {
+      "path": "/tmp/sty101-isolated-final-evidence/HANDOFF.md",
+      "state": "Clean01d246f verified; final gates/inventory accepted as combined input with precise skips.",
+      "ordinary": {
+        "tests": 1422,
+        "failures": 0,
+        "errors": 0,
+        "skips": 7,
+        "xml": 130
+      },
+      "runtime": {
+        "tests": 598,
+        "failures": 0,
+        "errors": 0,
+        "skips": 1,
+        "xml": 38
+      },
+      "fresh_image": {
+        "docker_tests": 1,
+        "python_tests": 7,
+        "image": "sha256:f64056f3d323a43709333c28e367b73a9ec29d6e3ef4dbe6b8ce338bd0abe5ac"
+      },
+      "limits": "Scopes overlap; no summed unique-case total. Sty102-dependent full story proof still outstanding."
+    }
+  },
+  "integration_baselines_verified_unchanged": {
+    "backend": "8724ff302a2b47d218e4161d11eeba08e1504baf",
+    "frontend": "6197b68f0691b35fa6b7037e3ab17c578dc2ab57",
+    "vault": "4c940fc5c4e41760e543f331e510d275ebe35cde"
+  },
+  "ftr016_readiness": {
+    "package": "/tmp/ftr016-readiness-review-20261102",
+    "manifest_sha256": "4f910b8590acb6f908ec9e8ef367eea4512bd7c223d4b15345f2dd8e0776f106",
+    "review": "Independently accepted mechanism evidence only; full aggregation/transfer/concurrency/lifecycle still unproved.",
+    "retention_choice": null,
+    "next_work": "Frozen feasibility packages retained. No further memory probes while combined application integration takes priority; q4/q5 and retention choices remain open.",
+    "full_graph_checkpoint": {
+      "path": "/tmp/ftr016-full-graph-20261102/checkpoint.json",
+      "state": "GraphProbe compiled, not executed; no full aggregation claim. Preserved for prioritized18c5c93 browser replay."
+    },
+    "full_graph_package": {
+      "path": "/tmp/ftr016-full-graph-review-20261102",
+      "manifest_sha256": "61937f724824a13297a34d9251e15d8678b938008de2ed6d1c825ba92ff6743b",
+      "state": "Independently accepted retained-fixture feasibility:112files/sixcases/Javaoracle plus independentPython reconstruction verify. Production memory/disk/spill/security/sharedload and wording/retention clocks still pending."
+    },
+    "ordering_gap": "Contract global key order versus present-then-missing prose needs explicit resolution before freeze; owner to quote exact clauses/recommend in technical proposal.",
+    "technical_proposal": {
+      "path": "/tmp/ftr016-q4-q5-proposal-20261102/checkpoint.json",
+      "state": "review-only pending; executablebounds/content+illustrativeframe/blockrounding doesnotadoptquota,64MiB unchanged; recommendsglobalkeyorder, no retentionchoice/productedit."
+    },
+    "next_probe": null,
+    "cgroup_package": {
+      "path": "/tmp/ftr016-cgroup-review-20261102",
+      "manifest_sha256": "ddee06f5c6fc32e896ad818912499b4fdc8050a44df88335def2a06518190bf0",
+      "state": "Independent evidence acceptance of failedinstrumentedconfiguration:23files+16source refs verified,bothJava137/OOM1,observerexit0separate,largefieldexactoutputstillcorrectlyrejectedwithoutsuccessfulJavaexit; cleanupabsentverified. Observer/initchargedinsidebudget; noJava-aloneimpossibility/productionqualification. q4/q5open,no moreruns/limitpolicychanges."
+    }
+  },
+  "integration_composition_audit": {
+    "state": "read-only analysis active",
+    "backend_inputs": [
+      "6ff3decc0fa159739e74914ae7e1c03ca93a1c5a",
+      "e91b6debfee06ece14c2940f919a88ecee3f6c06"
+    ],
+    "frontend_inputs": [
+      "cc6189b2313e0fb51d4cde364aff747fea4f46cc",
+      "6225b840efd2f9256233b9eb8b2d100b0e8aebff"
+    ],
+    "preliminary": "Backend9overlapfiles/3textconflicts; frontend5overlapfiles/3textconflicts. Criticalsemanticseam: sharedstopCli gains resumable supervisor even in textuallyclean RuntimeConversations merge; lifecyclelock mustretainsty101check tracking/cleanup+60s/2MiB limits andsty107 terminalinterruption behavior. No integration edits/acceptance.",
+    "frontend_updated_audit": "/tmp/agf-combined-frontend-readonly-audit-20261102.json",
+    "frontend_current_warning": "Originalmergeanalysis predates755receiptguards; usefuturefinalreviewedreceiptfix. ContextCAS mustrevokecompletionconsent synchronously andblockcompletionwhilecontextUncertain; newconsentafterauthoritative refresh."
+  },
+  "combined_front_candidate": {
+    "branch": "integration/sty-101-107",
+    "worktree": "repositories/agf-studio-front-wt/sty-101-107-integration",
+    "base": "d44dd6ffe2338c6d9cd22d92c6d5d55698bf5b4f",
+    "merge_input": "2401d947f71541baf13bd968545c4f8d1660ded3",
+    "state": "Independently accepted scoped synthetic combined UI at 2b4f228:64/64 targeted tests, original byte-identical repro and six completed/blocked settlement controls; actual combined backend/provider evidence pending.",
+    "sha": "2b4f2287930a99b015868a199fe71e35302e373d",
+    "previous_sha": "87941838fed39155e6b6a1c951a1faae1072434d",
+    "report": "ci/evidence/sty-101-107/late-return-ownership-fix/report.json",
+    "review": {
+      "tests": 64,
+      "failures": 0,
+      "archive_sha256": "a6ec0d3af89d3991d894753f08850b9a81681fd24a2eb515c9160ebf1333aaaa",
+      "evidence": "/tmp/sty101-107-front-recheck-2b4f2287",
+      "limits": "Synthetic UI only; no backend/provider/story acceptance."
+    }
+  },
+  "combined_back_candidate": {
+    "branch": "integration/sty-101-107",
+    "worktree": "repositories/agf-studio-back-wt/sty-101-107-integration",
+    "base": "01d246f40028d5dd48e1d16859801e5af0af61c7",
+    "merge_input": "e91b6debfee06ece14c2940f919a88ecee3f6c06",
+    "state": "Exact0467048 independently accepted within combined implementation scopes: coordinator0f9, cleanupf4 13 with unchanged source, deadline0469. Actual final gates/images/HTTP-browser remain required, no full story/provider acceptance.",
+    "sha": "0467048562080a5045523b77d2c613731121916f",
+    "checkpoint": "/tmp/agf-combined-freeze/checkpoint.json",
+    "timing": "75s native suspension /85s stage; signed order remains8s incl lock/reply and supervisor1s read/3s reap;135s outer composes signed fence with terminal CLI fallback, terminal renewal120s per resource.5minTTL/10minaggregate unchanged; independently reviewing composition.",
+    "mechanism_review_recovery": "Reviewer authoritative terminal remote-compaction model-capacity failure; resumed same agent/model and list_agents confirms running. Existing evidence preserved, no timeout-triggered restart or model override.",
+    "coordinator_review": {
+      "state": "Scoped acceptance only",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary": "/tmp/sty101107-back-review-0f2ab35a/independent-review-summary.json",
+      "sha256": "4f61ffac5976545927e731fa3669103216c76d11e2c4a60fb9cdf5e89136bcda",
+      "limits": "Local real signed HTTP/Git/Mongo, synthetic provider/check hooks. Mechanism findings independently remain open."
+    },
+    "cleanup_fix_sha": "f4e20d9964c531ea363eba31d631dbc914bab397",
+    "cleanup_review": {
+      "sha": "f4e20d9964c531ea363eba31d631dbc914bab397",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "evidence": "/tmp/sty101107-cleanup-fix-independent.json",
+      "state": "Accepted cleanup scope only"
+    },
+    "deadline_fix_checkpoint": "/tmp/agf-combined-retirement-fix/final-checkpoint.json",
+    "deadline_fix_tests": "/tmp/agf-combined-deadline-final-green",
+    "deadline_review": {
+      "sha": "0467048562080a5045523b77d2c613731121916f",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "evidence": "/tmp/sty101107-deadline-fix-independent.json",
+      "detail": "Original86/301 unchanged;7 independent durable faults/leases/stop/metadata/next-turn/replay probes. Native context cannot restart even deferred retirement metadata write fails.8081 free."
+    },
+    "final_ordinary_gate": {
+      "tests": 1491,
+      "failures": 0,
+      "errors": 0,
+      "skips": 7,
+      "xmlFiles": 134,
+      "summary": "/tmp/agf-combined-final-0467048/ordinary-junit-summary.json",
+      "state": "Passed, root inspected exact summary/skips. Three Mongo lifecycle skips are covered by running separate runtime suite; old actual-method/OS/live-stop opt-in cases not claimed fresh here."
+    },
+    "final_runtime_gate": {
+      "tests": 713,
+      "failures": 0,
+      "errors": 0,
+      "skips": 1,
+      "xmlFiles": 45,
+      "state": "Passed, root inspected summary. Sole actual Docker check opt-in queued in dedicated fresh-image gate.",
+      "root": "/tmp/agf-combined-final-0467048/full-runtime"
+    },
+    "pre_image_milestone": {
+      "state": "Ordinary1491/runtime713/freshpackage/actualci-contract passed; scopes overlap, no summed unique-test claim. Actual Docker check starting; final fixture/browser/provider proof pending.",
+      "package_log": "/tmp/agf-combined-final-0467048/package.log",
+      "contract_status": "/tmp/agf-combined-final-0467048/contract-gate/contract-status.json",
+      "contract_exit": 0,
+      "owned_port18080_closed": true,
+      "owned_mongo_removed": true,
+      "source_file_count": 484,
+      "source_tar_sha256_prefix": "f93579a9",
+      "image_build_slot": "feature-builder until explicit release"
+    },
+    "final_gates": {
+      "state": "All owner provider-free gates passed; independent final artifact audit active, no fullstory/provider acceptance.",
+      "root": "/tmp/agf-combined-final-0467048",
+      "inventory_sha256": "bbd826263be1e3ba376e538590358eb2119bb183e04a5ddc17ec537b01ffa7aa",
+      "source_files": 484,
+      "fresh_class_resources": 707,
+      "packaged_dependencies": 57,
+      "build_test_dependencies": 127,
+      "ordinary": "1491/0fail/0errors/7skip",
+      "runtime": "713/0fail/0errors/1skip",
+      "actual_contract": "exit0 emptydiff and owned18080closed",
+      "fresh_docker_check": "1passed0skip; initial missingAGF_TEST_METHOD_SOURCE setup failure retained beforecheckcontainer, same image configuredrerun passed",
+      "fresh_image": "sha256:20d66d35b1955149c97173c1257c6fbcfbdcd801fbb95dfa76c4901dfd3b7eb7",
+      "actual_image_gate": "49 files+wheel exact",
+      "cleanup": "ownedMongo/inspection/proofcheck containers removed; Docker slot released",
+      "independent_audit": {
+        "path": "/tmp/agf-combined-final-0467048-independent-audit/audit-result.json",
+        "sha256": "30de99d83065ef06b8bfe0f8b1dce9a11952666f7eecef747a1f9671de84425d",
+        "state": "Independently accepted within recorded scope; no real provider or full story acceptance."
+      }
+    }
+  },
+  "combined_proof_preparation": {
+    "state": "Exact backend046/frontend2b/fixturee9 accepted for scoped provider-free proof. Independent protocol audit passed. First actual browser run failed; bounded diagnostic and observer-only harness patch preparing, no rerun authorized.",
+    "native_fixture": "/tmp/agf-sty107-combined-fixture/readiness.json",
+    "remaining_source_binding_fix": "Owner reports both fixes done: built_source binding and strict textual bootstrap,26 guards including malformed types. Independent fixture recheck active. Test-only completion/report/readclone adapter still being wired.",
+    "provider_calls": 0,
+    "browser_readiness": "/tmp/agf-sty101107-browser-preparation/readiness.json",
+    "fixture_guard_review": {
+      "state": "Both remaining source/type findings independently accepted;26 compiled bootstrap-only controls pass, no services/provider. Original four readiness guards intact.",
+      "archive": "/tmp/sty107-fixture-final-recheck-i4_3c3yy",
+      "runner_sha256": "6d0abf4f708a60d7b2c49ae59ef7dbce7d93aee32e22404dad57b7300ad27f0b",
+      "bootstrap_source_sha256": "a17b0dfcd5b01f74c8ae3e503ede0a189dcef8adafa3c9c86e9c714f98a79334",
+      "remaining": "Owner to refresh readiness.json stale6 count/old Java and probe hashes against authoritative reports/guard-probe-strict.json26 before final adapter freeze."
+    },
+    "image_provenance_gap": {
+      "state": "Observed in builder post-review inventory; fixture owner assigned preparation correction before any image/application run.",
+      "detail": "Existing fixture overlays current Java on older auxiliary image without copying frozen Python check runner. Actual check/auxiliary source bytes must match frozen combined archive; source labels alone insufficient.",
+      "owners": [
+        "feature-builder: exact paths/hash inventory",
+        "delivery-audit: fixture build/source verification"
+      ],
+      "acceptance": "No new combined image/check/method proof claimed.",
+      "additional_adapter_gap": "Builder inspected acceptance-entrypoint.py: serves only UID10002 while Pod.check uses same auxiliary image as UID10003/check. Fixture must route check to unchanged frozen runtime_image.main before serve bootstrap; overlay hash/independent review required, not production source edit."
+    },
+    "post_review_inventory": {
+      "path": "/tmp/agf-combined-postreview",
+      "state": "481 frozen source files,57 dependency JAR hashes, SDK1.0.25/CLI1.0.102/trusted method pin prepared; static approved contract union matches0f2ab35. Scripts syntax only, no combined gate run."
+    },
+    "fixture_review": {
+      "pin": "87e1e77b38dbc46fe36d7f569f05eb06458cdfd39a761545f2921d18984dbe33",
+      "path": "/tmp/agf-sty107-combined-fixture/readiness.json",
+      "state": "Independently accepted scoped image-gate fix at exacte9c1d0df. Original wrong-entrypoint stops before services;30 supplied+9 independent image-content/config/cleanup+4 native-preflight cases pass. No Docker/build/app/provider execution; actual image verification still required.",
+      "previous_pin": "af549fe41ad0afbf03454c3e1ffd89039153487cd531332942451b49d7f867c1",
+      "preliminary_gap": "Actual stopped-image bytes checked only auxiliary, backend/native/protocol content+effective entrypoint/role UID gates need audit completion. No image/app/provider run.",
+      "reproduction": "/tmp/sty107-combined-fixture-review-mht355kb/offline-image-gate-probe.json",
+      "role_mapping": "Frozen production serve10002:10001; check10003:10003, networknone/read-only mount. Verify image config/default and explicit overrides separately.",
+      "limits": "Offline AST/mocked Docker probes only; no images/services/provider run.",
+      "final_evidence": "/tmp/sty107-combined-fixture-review-mht355kb/review.json",
+      "fix_pin": "e9c1d0df15c3dda8fb3f601bbc82c42e8e57c409a692d0cd2aa383debb8bab98",
+      "fix_detail": "Actual files/trees for backend/native/protocol/aux; default Entrypoint/User/Cmd and stopped effective serve/check UID/command/network/mount/stdin restrictions before service startup.",
+      "fix_review": "/tmp/sty107-image-gate-recheck-xh_0ayjf/review.json"
+    },
+    "next_gate": "Wait exact046 backend ande9c1 fixture independent acceptance, then repin/rebuild frozen archive/classes/deps/gate inventory before fresh image contents/actual contract/HTTP-browser.0f scripts remain historical; never reuse stale compiled classes.",
+    "browser_runner": {
+      "path": "/tmp/agf-sty101107-browser-preparation",
+      "manifest_sha256": "012ef4c77c576160b6014893c6cc09cf60468d218abe4c67ce4e55ff126853bf",
+      "state": "Independent replacement8a99 accepted: both originalP2 counterexamples closed,18Python+13stale+3indcleanup pass. Actual browser2turn authorized using exact046/e9c1/2b and fresh4624 shared manifest, each run verifies actual images/cleanup.",
+      "frontend_build": "/private/tmp/agf-sty101107-frontend-2b4f228-20261102/frontend-build.json",
+      "frontend_build_sha256": "7bcc1ebff307148f4d789a0be43cd9cc074ca81edecdf04706c49fcc0fbb13bc",
+      "frontend_build_state": "Independent exact frontend archive338 sources, dependency inventory/lock and11 static files verified against7bcc1ebf.12 orchestration+2 transport controls pass; both P2s independently reproduced.",
+      "remaining": "Runner verdict plus actual fresh image manifest/content gate; then separate2turn browser journey. No provider.",
+      "review": "/tmp/sty101107-browser-review-vxwubjv6/review.json",
+      "findings": [
+        "Stale review-return is async202 then blocked/review-return-refused/review-outdated, not immediate409; harness must poll bound operation and prove unchanged review/Git.",
+        "Malformed/incomplete handshake reparsed in finally bypasses owner process cleanup and final failed result; optional validated handshake/best-effort notification must not interrupt cleanup/evidence."
+      ],
+      "replacement_manifest_sha256": "8a99a9500f06477d3d1e65a4120c205f6dbabcde5fd0bc1c355d75e77381ffdf",
+      "replacement_review": "/tmp/sty101107-browser-recheck-fq7361bc/review.json",
+      "diagnostic_preparation": {
+        "state": "Independently accepted for scoped harness preparation only. All3 original findings closed; no application rerun or product acceptance authorized.",
+        "preserve_first_failure": true,
+        "preserve_accepted_8a_source": true,
+        "production_changes": false,
+        "pending_review_findings": [
+          {
+            "source": "root source review",
+            "finding": "Driver browser-result and http-observations writes precede guaranteed cleanup; write failure must not bypass actual client cleanup.",
+            "state": "Closed by exact b01df946 independent recheck."
+          },
+          {
+            "source": "auxiliary independent pure-helper reproduction",
+            "finding": "Equal inner/outer capture deadlines can discard already retained actual return frames; scaled repro frames2/saved0/cleaned1.",
+            "state": "Closed by exact b01df946 independent recheck."
+          },
+          {
+            "source": "auxiliary independent pure-helper reproduction",
+            "finding": "Separate last-request record and last-completed response map can bind review revision28 to revision23 hash under reverse completion.",
+            "state": "Closed by exact b01df946 independent recheck."
+          }
+        ],
+        "snapshot": "/tmp/agf-sty101107-browser-preparation-b01df9-snapshot",
+        "manifest_sha256": "b01df946c7cad6d55828f56f80ecf27f5b637813dbcfed82c6d540b0194f552d",
+        "root_verified_manifest_entries": 57,
+        "report": "/tmp/agf-sty101107-browser-preparation-b01df9-snapshot/diagnostic-observer-report.json",
+        "owner_reported_tests": {
+          "node_offline": 48,
+          "python_offline": 18,
+          "loopback_transport": 7,
+          "syntax": 17
+        },
+        "unchanged_pins_root_verified": {
+          "frontend": "2b4f2287930a99b015868a199fe71e35302e373d",
+          "backend": "0467048562080a5045523b77d2c613731121916f",
+          "frontend_backend_clean": true,
+          "fixture": "e9c1d0df15c3dda8fb3f601bbc82c42e8e57c409a692d0cd2aa383debb8bab98",
+          "frontend_build": "7bcc1ebff307148f4d789a0be43cd9cc074ca81edecdf04706c49fcc0fbb13bc",
+          "image_manifest": "4624ee3e8f777b54097f5fabea1d88eb010d4936b962090c50cbff5d80b9d3b1",
+          "prior_runner_snapshot": "8a99a9500f06477d3d1e65a4120c205f6dbabcde5fd0bc1c355d75e77381ffdf"
+        },
+        "independent_review": "/tmp/sty101107-b01df9-independent-v_voh7vv/review.json",
+        "independent_review_sha256": "abdb6f2171deb8205c2720bea80078876a3dce06bc87416e8b38a52b7f9ddaf4",
+        "independent_tests": {
+          "node_offline": 48,
+          "python_offline": 18,
+          "loopback_transport": 7,
+          "module_syntax": 8
+        },
+        "execution_authorized": false,
+        "documentation_qualification": "README clearing claim is broader than implemented complete-response failure paths: early streaming/upstream errors/>8MiB preserve old helper entry. Independent characterization found no reachable whole-journey false pass; exact front invalidates review on failure and final actual approval remains required. Frozen package preserved; review records qualification."
+      }
+    },
+    "authorized_execution": {
+      "backend": "0467048562080a5045523b77d2c613731121916f",
+      "fixture": "e9c1d0df15c3dda8fb3f601bbc82c42e8e57c409a692d0cd2aa383debb8bab98",
+      "frontend": "2b4f2287930a99b015868a199fe71e35302e373d",
+      "scope": "Fresh isolated final ordinary/runtime/package/actualcontract/fresh-check gates; fixture fresh immutable images and actual stopped-content/config gate, provider-free native3turn protocol journey and separate browser2turn journey once runner binding reviewed. Coordinate heavy Docker builds; unique owned resources/fresh DB; retain all failures and cleanup.",
+      "prohibited": "No real provider/native mode or real credential read; no authorizationID, main merge, external push or production activation."
+    },
+    "build_sequence": "Confirmed dedicated owners: feature-builder ordinary/runtime/package/actualcontract then fresh auxiliary two-tree check first; explicit Docker slot release to delivery-audit for one shared exact046/e9c1 manifest/native3turn protocol, reused by separate browser2turn run. No duplicate backend image builds.",
+    "actual_protocol_run": {
+      "state": "Owner first-run provider-free3turn protocol passed; root inspected assessment/hashes; independent fresh proof audit active. Browser2turn remains separate.",
+      "manifest": "/private/tmp/agf-sty107-combined-fixture/builds/046704856208-1bc13cdf/manifest.json",
+      "manifest_sha256": "4624ee3e8f777b54097f5fabea1d88eb010d4936b962090c50cbff5d80b9d3b1",
+      "reports": "/private/tmp/agf-sty107-combined-fixture/runs/agf-sty107-1e88f05b9ebd/reports",
+      "assessment_sha256": "7ab9888e5b50bda4a72ef17fb10b340691f00161d9ab1c05ccd22c6dfaf7a862",
+      "gate": "4customimages/1188actualbytechecks/6stoppedprofiles; declared auxbase unchanged, no swap to20d",
+      "attempted": 3,
+      "forwarded": 3,
+      "contexts": [
+        1,
+        2,
+        2
+      ],
+      "retirement": true,
+      "cleanup": true,
+      "remaining": [],
+      "provider_calls": 0,
+      "real_provider_continuity_proven": false,
+      "independent_audit": {
+        "path": "/tmp/sty107-combined-protocol-independent-audit.json",
+        "sha256": "5cc955bb2f3b14373128fe93452e2fb71ac0cf38e7f6ca8f3fa3cdea1f96ed44",
+        "state": "Independently accepted within recorded scope; no real provider or full story acceptance."
+      }
+    },
+    "first_actual_browser_run": {
+      "result": "/tmp/agf-sty101107-run-2b4f228-0467048-first/result.json",
+      "overall": false,
+      "provider_calls": 0,
+      "first_turn_review_no_autoapproval": true,
+      "return_statuses": [
+        202,
+        202
+      ],
+      "same_uuid_and_body": true,
+      "submitted_revision": "23",
+      "extra_direct_review_revision": "28",
+      "terminal_response_retained": false,
+      "diagnosis": "Source-supported harness observer-effect inference: extra GET advances technical revision by five; actual missing terminal refusal remains unproved.",
+      "analysis": "/tmp/sty101107-first-browser-return-analysis.json",
+      "client_cleanup": true,
+      "retirement": true,
+      "fixture_cleanup": true,
+      "completion_report_acceptance": false,
+      "next": "Prepare bounded pre-cleanup actual return/snapshot/op/UI/screenshot evidence and observe actual UI-served Review without extra GET; independent review before any rerun."
+    },
+    "diagnostic_replay_02": {
+      "state": "Actual run completed overallfalse. Independent read-only scoped evidence audit assigned; isolated report-selection harness correction assigned, no next run authorized yet.",
+      "gate": "/tmp/agf-sty101107-diagnostic-02-approved-gate.json",
+      "gate_sha256": "0d51a4904c59290b7b3c078c7e920d02fa3e71e0f9823c1fa54f193e3cc38e6c",
+      "output": "/tmp/agf-sty101107-run-2b4f228-0467048-diagnostic-02",
+      "runner": "b01df946c7cad6d55828f56f80ecf27f5b637813dbcfed82c6d540b0194f552d",
+      "scope": "Exactly2provider-free protocol turns, unchanged046/2b/e9 and shared4624 images, per-run actual image gate, bounded diagnostics+owned cleanup. No rebuild/source change/retry loop/provider/native mode.",
+      "priority": "Browser holds resource slot;103 stays transcript/CAS/private tests, frontend proposal edits paused until run handoff.",
+      "handoff": "/tmp/agf-sty101107-diagnostic-02-analysis/handoff.json",
+      "handoff_sha256": "1a781f3d6f516edca804de61182cbb1331358a1dcb9e0c0b7c3dda59615834f3",
+      "actual_positive_evidence": "6journey checks incl immutable return, context reread, stale refusal, explicit branch approval, completion/history/main/readclone. Actual1check3findings/side2pages; controlled6attempts205side36HTTPpages read.",
+      "not_executed": "Seeded report UI end pages, partial503, revoke/UIclear and owner post-browser flow assertions.",
+      "failure": "TypeError message argument undefined during report UI selection. Exact frozen selectEntry reproduces error with old row before refreshed target; actual failed-run stack absent. Source-supported timing explanation, no product defect claimed.",
+      "diagnostics": "captureComplete true, both retained replies+current snapshot/correlated op+UI/error/disabled flags+screenshot captured before cleanup.",
+      "cleanup": "client/retirement/fixture true, ownerremaining[], provider0; resource slot released.",
+      "independent_audit": {
+        "path": "/tmp/agf-sty101107-diagnostic-02-independent-audit/audit-result.json",
+        "sha256": "bef135c273e3f98efd09c53bf4f476aeff71a6c80b8d778e06e4bf883922a5aa",
+        "verdict": "Accurate partial evidence; overallfailed.6journeychecks and38reportHTTP records verified; seededUIends/503/revoke/ownerpostflow absent. Genericselector race reproduced but exactactualsite not recovered. Allrecordedcleanuptrue."
+      }
+    },
+    "report_selection_fix": {
+      "snapshot": "/tmp/agf-sty101107-browser-selection-329523-snapshot",
+      "manifest_sha256": "3295231b1cacfe5998bdacf495dcea8d5f8c2eb28b0e993bb58ac1f86cab49c2",
+      "root_verified_files": 72,
+      "state": "Independent priority selection fix review assigned; no fresh app replay authorized yet.",
+      "scope": "reports.mjs+copy list+new exactoperation/revision/selectedconsent/page and15attempt-provenance readiness helper; single30s deadline, explicit stage/messages.",
+      "owner_validation": "10Chrome syntheticDOM+48offline+18Python+19syntax; original timing/ordinal mismatch reds retained.",
+      "preservation": "Transport/driver/journey/diagnostics/cleanup unchangedb01; both actualfailures preserved."
+    }
+  },
+  "sty102_readiness_audit": {
+    "state": "Independent exact readiness map complete: integration-confirmation and internal mechanisms can start; three public contract seams and UX profile mapping require owner clarification. Dedicated approval-review preparing /tmp-only architecture/UX proposal while backend reviews/adapter prep continue.",
+    "rule": "agf-ticket SKILL.md:95 and story artefact.toml:48 allow prerequisites done OR in-progress. sty101 was ready, sty107 in-progress; sty101 in-progress check passes without confirmations.",
+    "action": "Owning analyst/agf-ticket to synchronize actual sty101 work to in-progress, then normal sty102 check/start. Preserve all dependencies and seven req101 cases; no done/waiver or feature promotion.",
+    "check": "0 errors,0 warnings; two history info. No confirmations on in-progress gates, no done/exception/promotion.",
+    "remaining": "Public conflict versions, exact correction/continuation and abort contract boundaries under read-only review; no builder-invented APIs.",
+    "interim_contract_seams": [
+      "Closed public Review/ArtifactRead does not yet specify complete ours/theirs conflict representation despite private RebaseResult containing it.",
+      "No explicit public abort-rebase intention; closures abandon whole conversation. Need owning route mapping or additive clarification, not invented builder behavior.",
+      "Correction approval/push must resume the same completion intention and unbounded logical attempts; public association/trigger needs narrow clarification.",
+      "sty107 review-returns explicitly excludes sty102 loops; cannot silently widen it. UX sc014 local-conflict-abort prose needs explicit profile split from full-runtime ADR024."
+    ],
+    "handoff": "/tmp/sty102-readiness-independent-20261102.json",
+    "scope": "No new business requirement; preserve same completion intention, all seven req101 cases, existing confirmation API, bounded abort without silent closure, full conflict text provenance. No contract/source mutation authorized before owning question/answer/review.",
+    "handoff_sha256": "5df90854adc4a8bb32078f26e06fb09fa784b7a831022fc6dbd4196099fae0fd",
+    "owner_proposal": {
+      "path": "/tmp/sty102-owner-proposal-20261102",
+      "state": "Independent revision required: lost202 reload receipt-discovery P2, embedded kind/root correlation negatives, explicit root/child command transitions, unresolved full-text coverage bound/paging, precise media negotiation. Owner assigned /tmp-only v2 after browser runner freeze.",
+      "validation": "24 synthetic schema/semantic examples pass; no actual machine/Git/HTTP/provider proof.",
+      "surfaces": "One completion-returns collection (resolve/correct/abort-rebase), opt-in GET representations embedding unchanged DTOs, existing integration confirmations unchanged.",
+      "unratified": "Wire forms, projection byte bounds, root abort/continuation lifecycle and UX profile split remain gates.",
+      "review": "/tmp/sty102-proposal-independent-review-20261102/independent-review.json",
+      "review_sha256": "5e3b3b608206d2273f2b4c264497b51e95e85cac59298b8ec406abf1b5c3a236",
+      "v2_status": "Previously authorized /tmp-only v2 drafting resumed after accepted diagnostic b01 freeze; preserve v1 and review, no product/schema ratification or app run.",
+      "v2": {
+        "path": "/tmp/sty102-owner-proposal-v2-34d7af-snapshot",
+        "manifest_sha256": "34d7af4976bbd6a7eec81a25bfb4d2336f4b3df0c5651c62436f567a5442e14f",
+        "owner_reported_files": 48,
+        "state": "Direction substantially addresses v1;2proposal-model corrections P2state grant/P3media grammar required before sharedcontract freeze. Owner preparing isolated correction; no ratification.",
+        "owner_tests": "45 semantic/schema/paging +26protocol/lifecycle;41receipts/6correction cycles; synthetic6MiB/96chunks, not runtime admission/heap proof.",
+        "constraints": "v1/review and b01/failed app run unchanged; ftr015#q2 open; no app/provider/service/product/source/status change.",
+        "preliminary_review": {
+          "manifest_files_verified": 48,
+          "owner_controls_independently_green": "45+26",
+          "confirmed_gap": "R2 proposal continuation validator grants canEdit for unknown/reconciliation-required, completed or failed completion root in conversation-resolution mode, or current snapshot fusionnee; missing state/phase/mode/current-conversation compatibility guard.",
+          "evidence": "/tmp/sty102-v2-independent-review-34d7af/independent-semantic-results.json",
+          "scope": "Proposal semantic-model gap only, no running-backend bypass.",
+          "action": "Owner assigned isolated guard correction and closed/lost negatives, preserving34d; wait remaining D1/D2/D3 before replacement freeze.",
+          "additional_gap": "D3 parser accepts malformed media tokens alongside a supported type despite promised400; validates q but not token grammar. Duplicate exact ranges/conflictingq need explicit tested rule.",
+          "sound_directions": "R1 durable request/currentReturn/history; D1 complete bounded manifest/chunks removing global4MiB cap; D2 monotonic commands/6cycles and abort/native-readiness separation. These remain proposal models only."
+        },
+        "independent_review": "/tmp/sty102-v2-independent-review-34d7af/independent-review-v2.json",
+        "independent_review_sha256": "4dd63ebc7e68e3cc2a28e89d4d619fdae24d40719717f005a6abf8aaef792368"
+      },
+      "corrected": {
+        "path": "/tmp/sty102-owner-proposal-corrected-941ea6-snapshot",
+        "manifest_sha256": "941ea6737ddf989c6100d19c93bd58d2d58782192ca7115385dda56ed2383a6b",
+        "root_verified_files": 81,
+        "state": "Originalstate/media findings closed in model; oneP3 receipt/history consistency correction remains. Queued after actual browser handoff.",
+        "owner_validation": "113offline; exact8independent probes unchanged now deny4invalidgrants/rejectincompletepage/3Accept400. Original13compatibility/9media/4page failures preserved.",
+        "scope": "Shared state/phase/cause/mode/current permission guard; media grammar+duplicate rule; initial-page watermark/cursor consistency. Base schema unchanged.",
+        "limits": "No app/provider/product changes or runtime/CAS/cursor/storage/source-exhaustiveness proof; ftr015#q2 remains open.",
+        "review": "/tmp/sty102-corrected-independent-review-941ea6/independent-corrected-review.json",
+        "review_sha256": "cb9700485430ae4c127488a88b37738bbd19375b16c4cefea1cf652900ec3543",
+        "independent": "81hashes/113controls/original8probe verified;9newpositives pass,2receiptwindownegatives fail.",
+        "remaining_finding": "Current receipt must lie within watermark and agree exactly at its sequence if inside returned page; allow oldercurrent receipt outside newestpage.",
+        "mapping_limit": "null-active logical-root mapping is proposed for future owner ratification/implementation, not observed backend behavior."
+      },
+      "window_correction": {
+        "path": "/tmp/sty102-owner-proposal-window-395e5e-snapshot",
+        "manifest_sha256": "395e5eb5da99beec4393d982cf60cbbde8370c1cdb752f6717f59b27ac2d8763",
+        "state": "Scoped proposal correction independently accepted; no contract/runtime/story ratification.",
+        "owner_tests": "94files;124controls includingunchanged11reviewer tests; original8probes+12syntax. No schema/runtime ratification.",
+        "review": "/tmp/sty102-window-independent-review-395e5e/independent-window-review.json",
+        "review_sha256": "692879c13b9e79f1b7d9462b5bea14bcaf189c0ca0548c64e976611ea5ca6944",
+        "validation": "94hashes/124controls/original8probes pass; validolderwindow/state/media workflows intact.",
+        "next": "Delivery-audit assigned /tmp-only owning architecture promotion/binding plan and exactremaining recommendations; ftr015#q2open."
+      }
+    },
+    "feature_question": {
+      "id": "ftr-015#q2",
+      "commit": "1ae0a9ca2ff877eb41daddb6f3f045f8af434865",
+      "state": "Owning agf-feature question recorded, feature.md+5lines only; no contract/criteria/deps decisions. Initial scoped check1error because feature still ready with openq2,0warnings+preexistingKPIinfo.",
+      "followup": "Completed owning normal ready->in-progress transition; only status line changed. Root inspected exact diff. Openq2 byte-identical; no contract/spec/acceptance/deps/criteria changes, no done/ratification.",
+      "status_sync_commit": "35e0396d2cdac500e267be8fb2c4c37e7991093c",
+      "check": "0 errors,0 warnings,0 info after sync. Original ready+openq2 red retained /tmp/ftr015-q2-ready-original-check-20261102.json and1ae0a9c."
+    }
+  },
+  "sty103_readiness_audit": {
+    "state": "Independent source-linked readiness map accepted for preparation; eligible normal start. Builder after046 inventory authorized owning ticket start+NEW isolated build/sty-103-runtime-recovery from046 for specified internal reconciliation/RESUME/SAVE_WIP/FENCE and crash tests, preserving fullreq089. No public auth/phase invention.",
+    "handoff": "/tmp/sty103-readiness-0467048-20261102.json",
+    "owner_proposal": {
+      "path": "/tmp/sty103-architecture-security-proposal-20261102.md",
+      "state": "Corrected preparation direction independently accepted; public recovery binding remains gated. Addendum A fixes read eligibility; C preserves mandatory stop after FENCE timeout. B exact private approval provenance and D terminal result/cause discovery after lost202/reload unresolved.",
+      "review": "/tmp/sty103-architecture-security-independent-review-20261102.json",
+      "review_sha256": "d6fda33e4ee6a275c533fb2040dda927b40c9e5f80fc42bbc5f328c6c5741aa6",
+      "addenda": [
+        "/tmp/sty103-architecture-security-addendum-20261102.md",
+        "/tmp/sty103-architecture-security-binding-gaps-20261102.md"
+      ]
+    },
+    "normal_start": {
+      "commit": "ee70956fb12e0b42f904e4294d5b40dcbaa40ed6",
+      "scope": "One story status line only; root git-show verified. Normal owning gate no manual confirmations.",
+      "branch": "build/sty-103-runtime-recovery",
+      "base": "0467048562080a5045523b77d2c613731121916f",
+      "owner_checkpoint_reported": "aa83c73",
+      "limits": "26 focused fence tests owner-reported; no full crash recovery acceptance or public binding decision. Combined046 unchanged."
+    },
+    "internal_foundation": {
+      "owner_reported_checkpoint": "7d617fe",
+      "prior": "aa83c73",
+      "reported_tests": "228 passed, zero failure/error/skip",
+      "log": "/tmp/sty103-aux-recovery-foundation-tests.log",
+      "proof_scope": "One actual child-JVM halt after WIP publication; lost-ACK journal fault injected, not actual crash. Full orchestration/auth/public binding incomplete.",
+      "review": "completion_reports_review independently assigned; no acceptance yet.",
+      "next_owner_checkpoint_reported": "b7673bc",
+      "independent_finding": {
+        "severity": "P2",
+        "pin": "7d617fe067419795ab497f9b8e76321f8b569109",
+        "repro": "/tmp/sty103-independent-review-7d617fe/src/test/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/RecoveryIndependentReviewTest.java",
+        "log": "/tmp/sty103-independent-review-7d617fe/independent-recovery-run01.log",
+        "detail": "Dirty WIP W(parentH), revert to H, SAVE_WIP clean does not supersede W; subsequent RESUME(H) resurrects discarded work.",
+        "state": "Relayed owner for isolated exact-guarded durable supersession fix and unchanged red→green; no scope acceptance yet."
+      },
+      "fix_checkpoint": "c00bdec09845732cfdd8e3675b4ae5307bc11901",
+      "fix_review": {
+        "state": "Scoped WIP P2 fix c00bdec independently accepted; no broader103/b767/crash-matrix acceptance.",
+        "artifact": "/tmp/sty103-independent-recheck-c00bdec/independent-evidence/review-result.json",
+        "sha256": "03238b1e340bc30b8b4a15a58e130a7327adffbc04a5911f586d0f97a397ccb1",
+        "tests": "8 focused +2 actual Git race probes passed; original unchanged."
+      },
+      "latest_owner_reported_checkpoint": "8f9f5d24a84c643a294a36a70621288ea17a4670",
+      "latest_owner_reported_proof": "52 tests green including 9 actual child-JVM halts before intent/intent durable/effect returned before result persistence for APPROVE/branch PUSH/main MERGE. Controlled check outputs; push cases remote proof only, no backend settlement/readclone/Docker/provider claim. Independent review not yet assigned for this next checkpoint.",
+      "next_independent_review": {
+        "pin": "8f9f5d24a84c643a294a36a70621288ea17a4670",
+        "inventory": "/tmp/sty103-checkpoint-8f9f5d/manifest.json",
+        "scope": "b767 remote evidence witnesses and9 actual child-JVM crash windows, private isolated review assigned; full recovery/public binding remains incomplete.",
+        "state": "Scoped auxiliary remote proof and named crash boundaries accepted; full103/backend settlement/public binding incomplete.",
+        "artifact": "/tmp/sty103-independent-review-8f9f5d2/independent-evidence/review-result.json",
+        "sha256": "8fd4c8898dbb769f41c67708e71892e10f75b8ab5376394ecf5cd25f53f5aba0",
+        "validation": "14 focused pass incl9actual child-JVM halts and3independent probes. Owner52-test gate verified, scopes overlap and are not summed.",
+        "preservation": "488 archived files and internal contract unchanged. No Docker/provider/main writes.",
+        "remaining": "Authenticated original-intent remote proof with missing journal, exact MERGE check/consent restoration, public terminal receipt discovery, fresh-session binding and actual backend recovery remain owed."
+      }
+    },
+    "missing_journal_proof_gap": {
+      "path": "/tmp/sty103-restoration-remote-proof-gap-20261102.json",
+      "sha256": "74f3e9ed96c9ee1ecdc468f5523fbcb0cbc37243e45e64386aecad11d80a559f",
+      "state": "Owning source analysis received; STATUS only targetRequestId, absent auxiliary journal yields absent/not-read. No inference of no push, no recovered MERGE check/consent. Exact authorized original-intent remote comparison binding remains unresolved."
+    },
+    "resource_plan": {
+      "path": "/tmp/sty103-resource-takeover-plan-8f9f5d.md",
+      "sha256": "a8207a0184676347e8b2847e08f0cbb3b2549a01da7cca26977b7bff63674072",
+      "root_direction": "Existing internal103 authorization covers separately committed bounded inventory/retained-resource handle and transcript/clock tests. Preserve normal verifyOwned, exact old IDs and backend-death proof, CLI physical stop first. Explicit trusted retained-volume new-container launch must preserve creation identity separately from accepted fence generation; immutable argv is not mutable.",
+      "execution": "No real Docker/app/provider run authorized by this plan; exact durable relaunch design review still needed.",
+      "bindings": "Public consent/discovery/auth/missing-journal proof gaps unchanged."
+    },
+    "resource_checkpoint": {
+      "pin": "07656e22c1a2d65ce69888b6fed32a79fd73bfe3",
+      "state": "Independent changes requested:40owner tests green,3independent transcript races red. Isolated boundary fix assigned.",
+      "owner_tests": "40 passed:14transcript/clock+26normalpod; /tmp/sty103-retained-resources-final-tests.log",
+      "scope": "Pure transcript/clock offline tests, no Docker/app/provider. Full lease/FenceProofPort production binding remains absent.",
+      "limits": "No create/start/attach/remove/rebind; no production FenceProofPort, durable descriptor/leases, relaunch/mount-image gate or real Docker proof. Normal ownership/startup reportedly unchanged; exact review verifies.",
+      "independent_repro": "/tmp/sty103-retained-independent-38lytis1/source/src/test/java/fr/bpifrance/agfstudio/infrastructure/runtime/RetainedResourcesIndependentReviewTest.java",
+      "independent_log": "/tmp/sty103-retained-independent-38lytis1/independent-tests.log",
+      "findings": [
+        "Authority revoked during final CLI name read still permits stop.",
+        "Authority revoked during final auxiliary name read still dispatches FENCE; post-check rejects too late.",
+        "Retirement tombstone set during final auxiliary name read still permits FENCE dispatch."
+      ],
+      "fix": {
+        "pin": "02b2fdfbdf3bad47456c007911714f2acf9ae4bc",
+        "state": "Scoped correction independently accepted; bothP2 closed.",
+        "source_change": "Fresh authority after daemon reads; effect-admission mutex shared with pre-lifecycle retirement tombstone; post-effect checks/uncertain-fence lockout preserved.",
+        "owner_tests": "43 passed: original3 unchanged+40existing; /tmp/sty103-retained-admission-fix-tests.log",
+        "original_test_sha256": "edd4d89013bdb6aee6c9f93d3505d84f65b6e509d3dc29b513c68174e40ce87c",
+        "review": "/tmp/sty103-retained-fix-independent-sap7xj55/review.json",
+        "review_sha256": "98bc35d010dd049535023b8dd24072466a638a2ab7de2313edbed68cedc3d43e",
+        "independent_tests": "47pass0skip: unchanged3+existing40+4state-based admission/retirement probes. No callback-count-only acceptance.",
+        "remaining": "Full durable descriptor/lease/FenceProofPort/mount-image/relaunch/realDocker and aggregate caller bounds remain outside scope."
+      }
+    },
+    "resource_relaunch_design": {
+      "path": "/tmp/sty103-retained-relaunch-design-07656e2.md",
+      "sha256": "a6268f98e238267559df7af015e8d296e9f6a644de99d3cbe38f92604a8dc95d",
+      "state": "Independent engineering direction accepted for isolated internal implementation with5required bindings, no physical/app/provider execution authorization.",
+      "preliminary_review": "Direction compatible; requires durable attach dispatch/ambiguous outcome, attempt-aware reload after source removal, fence-pending renewal without business authority, retiring replacement actors before shared-volume deletion, full command/attach teardown budgets. Final design verdict pending; no realDocker.",
+      "independent_review": "/tmp/sty103-retained-relaunch-independent-review-07656e2.json",
+      "review_sha256": "093c8a47c76ba12846ea7ba51c22d74d74b23269e9f74de5d78ea618442a3ffe",
+      "required": [
+        "Durable start/attach claim and no ambiguous reattach.",
+        "Attempt-aware second-crash loader with distinct source/replacement identity.",
+        "Narrow FENCE_REQUIRED CAS/renewal without granting business ACTIVE.",
+        "Exact argv/origins/image/mount/network proof; retire replacements before shared-resource deletion.",
+        "Full output/reap/attach deadline accounting."
+      ],
+      "root_direction": "Separate internal commits and deterministic transcript/CAS/clock tests under existing103 scope; preserve frozen02b while its own recheck completes. Public bindings remain gated.",
+      "addendum": {
+        "path": "/tmp/sty103-retained-relaunch-addendum-02b2fdf.md",
+        "sha256": "b0a02bd20e25db37b77831d6da5938f24a21b30b1f5c55e4d03d021f2615bf2b",
+        "root_review": "Concretizes five accepted engineering obligations; internal implementation/tests may proceed. Final budgets require actual success/abort paths and owned bounded launch/write/late cleanup; no exact final constants or real execution authorized."
+      }
+    },
+    "pending_fence_renewal": {
+      "pin": "ae38823759408eefdbf25d37b3c59b99daa36641",
+      "base": "02b2fdfbdf3bad47456c007911714f2acf9ae4bc",
+      "state": "Independently accepted for scoped pending-fence renewal; no actionable defect confirmed.",
+      "owner_tests": "37green:9new deterministic CAS/clock/fault+28existing; /tmp/sty103-pending-fence-renewal-tests.log",
+      "limits": "No Mongo/Docker/app/provider or production/public wiring; actor-claim/attempt implementation still in progress.",
+      "review_focus": "Exact nonexpired pending challenge, FENCE_REQUIRED retained, no business authority, preserve prior writer/unknown exclusion, scope-isolated CAS, storage ambiguity.",
+      "review": "/tmp/sty103-pending-fence-independent-review-ae38823.json",
+      "review_sha256": "a4d196cc099c2d92ab3135669d291f51faa9c9a7ba234dff2df791d9add27385",
+      "independent_validation": "20 passed0fail0error0skip:11reviewer+9committed. Owner37 overlaps; do not sum.",
+      "clock_qualification": "Expiry checked at admission, not atomic storage commit. Live-admitted renewal may finish after old expiry; competing completed takeover wins CAS and stale challenge cannot renew. No ACTIVE or fencing proof granted.",
+      "remaining": "Durable attempts/relaunch/public recovery bindings and actual Mongo/Docker integration outside acceptance."
+    },
+    "recovery_attempt_ledger": {
+      "pin": "b2cc3657aef2604226a17cf57d85eb39894527f5",
+      "base": "ae38823759408eefdbf25d37b3c59b99daa36641",
+      "state": "Independent changes requested: one confirmed P2, isolated fix assigned.",
+      "owner_tests": "47green(10new) /tmp/sty103-recovery-attempt-tests-green.log; first5 fixture-revision errors preserved separately, not product regression proof.",
+      "scope": "Private encrypted attempt ledger under conversation CAS, one-use resource claims and second-takeover lineage/rebind.",
+      "limits": "No actual Docker config/stop proof, no space-CAS join or production/public wiring. Descriptor/attempt loader and bounded process controller still pending.",
+      "review": "/tmp/sty103-independent-review-b2cc365/independent-evidence/review-result.json",
+      "review_sha256": "7cc07c1680eaeee963b843d2ca433c079aac9be6c9c99bf2b500b07c1d011f28",
+      "finding": "CREATE claim then crash before creation, followed by sender retirement/name absence, cannot record terminal absence without invented containerID; next replacement blocked. Need explicit durable absence outcome preserving original claim.",
+      "independent_tests": "14targeted:13pass1error/red;494 archived files unchanged.",
+      "original_probe_sha256": "1aeb75b100d4c18ba9cf70880a156dceb51b538b652dc32b93b1291808e7b839",
+      "fix": {
+        "pin": "8727185d4c14dfb72947fa54b3c40e21efd1e1c9",
+        "state": "Scoped terminal-absence correction independently accepted.",
+        "scope": "Explicit durable terminalAbsence with encrypted proof for claimed CREATE/no actor; preserve claim/null ID, reject late effects, allow next unique higher technical attempt only after trusted proof.",
+        "owner_tests": "54green /tmp/sty103-terminal-absence-fix-tests.log, original4case source byte-identical plus3fault/late-effect controls.",
+        "original_source_sha256": "1aeb75b100d4c18ba9cf70880a156dceb51b538b652dc32b93b1291808e7b839",
+        "limits": "Physical absence and sender retirement are trusted fixture inputs; no realDocker/controller/full103 acceptance.",
+        "review": "/tmp/sty103-independent-recheck-8727185/independent-evidence/review-result.json",
+        "review_sha256": "be0fc2dbd0984a93c9e3954de3470d832bd62b0581fcd3f692ee212768071e1e",
+        "independent_tests": "19focused pass including byte-identical original4case and second-takeover/lostACK/readback controls."
+      }
+    },
+    "attach_controller": {
+      "pin": "d54bdbb7a918f286cbfe7b251f99e6e76ae4c7aa",
+      "state": "Independent changes requested: one P2, isolated fix assigned.",
+      "owner_tests": "97green:7new process-double+47journal+43retained/Pod; /tmp/sty103-recovery-attach-tests.log",
+      "scope": "Owned sender launch/write/reap budgets, late-handle tombstone, bounded pools and unresolved sender tracking.",
+      "limits": "Unwired; sender proof is not actual container stop. Ordinary launch/fullstage budgets, descriptor loader and actual Docker/Mongo remain pending. Parent ledgerP2 not accepted by this review.",
+      "review": "/tmp/sty103-attach-independent-wuctu5_l/review.json",
+      "review_sha256": "0a3039378d142f1896b61737f2ccbb0d8396c6fc3e646884f1f0b50d33d6449a",
+      "finding": "Append-only flights impose lifetime cap: attach17 refuses after16successful attaches with allsenders proven terminal. Reclaim only proven-terminal/no-launch entries; retain unknown/live/blocked writer and8/16 outstanding bounds.",
+      "independent_tests": "7owner+4indpositive pass; one17thattach capacity probe red.",
+      "original_probe": "/tmp/sty103-attach-independent-wuctu5_l/RecoveryAttachIndependentReviewTest.java",
+      "original_probe_sha256": "4cb7acdc2fbbb4575e3a5e9655a16d4f5f45ff41c33758805cdf5e42110eb231",
+      "fix": {
+        "pin": "a90cc6e27a333223c870f9e891ebbf449223cc83",
+        "state": "Scoped capacity fix independently accepted.",
+        "owner_tests": "41green /tmp/sty103-attach-capacity-fix-tests.log; exactoriginal5 +3negativecapacity controls +normalPod.",
+        "scope": "Prune only proven-terminal flights under admission; publish admitted before execute; retain uncertain/live/blocked senders and8/16 bounds.",
+        "review": "/tmp/sty103-attach-fix-independent-qm_e0pel/review.json",
+        "review_sha256": "1d7a420fbf675bfe3cdc4dd2ea07315b4c7305daf00e5cfa7b71bc80911ceef8",
+        "independent": "42pass0skip incl unchanged5, saturation8blocked+24rejections, latehandle0secret, freshadmission.8/16bounds unchanged."
+      }
+    },
+    "descriptor_inspector": {
+      "pin": "43915b2efa5ef8de6b47924bbbb2c7a7a1d0934b",
+      "inventory": "/tmp/sty103-internal-checkpoint-43915b2/manifest.json",
+      "inventory_sha256": "9965114530ab4bacc0be4c9ae101e58f4ec189512b0de97bb696d301cc7911fc",
+      "state": "Independent changes requested:1P2healthcheck omission; isolated fix assigned.",
+      "owner_tests": "136green /tmp/sty103-resource-inspector-final-tests.log incl23inspector+source-removalCAS.",
+      "limits": "Bounded Reads adapter contract only; no actual Docker adapter/create/start/FENCE or fullstage/public binding.",
+      "review": "/tmp/sty103-independent-review-43915b2/independent-evidence/review-result.json",
+      "review_sha256": "e7132c2476fab2a21547aaaaea023e8f587efa43716ed5c4a5479e1716c78465",
+      "finding": "Config.Healthcheck omitted from expectedprofile/comparison permits extra execution in knownID/lostcreate candidates. Freeze exact policy inclabsent/disabled; reject mismatch.",
+      "independent_tests": "28targeted:26green2red,500archivedfiles unchanged; commands only transcripts, no actual healthcheck execution.",
+      "original_probe_sha256": "032237f34533fd8fa7960807882a18fcce14f0f421f82f3b3c37b57d962c69f1",
+      "fix": {
+        "pin": "408767b5b8eef8a796387e4a9ec50136fc4d94dc",
+        "state": "Scoped healthcheck correction independently accepted.",
+        "owner_tests": "50green /tmp/sty103-healthcheck-profile-fix-tests.log incl original4case unchanged+7policycontrols+readtests.",
+        "scope": "ABSENT/DISABLED exact expected healthcheck, no executable policy or mismatch adoption; no actualDocker.",
+        "review": "/tmp/sty103-independent-recheck-408767b/independent-evidence/review-result.json",
+        "review_sha256": "54ea9dfa1a2cf1d0b45e4c61262c1e57aabff0ff335003232164c5edab0fbcce",
+        "independent_tests": "23focused green incl byte-identical original4; absent/null/disabled0/malformed/unknown/nonzero/mismatch/legacy/identity verified.505files unchanged.",
+        "limits": "Transcript-only; normalPod byte-identical046. No inheritedread-adapter/full103/actualDocker acceptance."
+      }
+    },
+    "read_adapter": {
+      "pin": "9c3b4536c2366be714289f23df6f740185ea5f7e",
+      "state": "Scoped read-process/daemon-adapter foundation independently accepted, no new finding.",
+      "owner_tests": "39green /tmp/sty103-bounded-daemon-read-tests.log",
+      "limits": "Unwired read-only adapter; no childDocker/app/provider/Mongo. Inherited inspectorP2 excluded; full budgets/mutation sender/fullrecovery not accepted.",
+      "review": "/tmp/sty103-daemon-read-independent-xnmqa7j9/review.json",
+      "review_sha256": "a36c8e6dced6649cce3530ff3687f34f02797a0316754c8aeb34d2f3dbe3d905",
+      "independent_tests": "22green0skip:6ownerprocess+10adapter+6independent; exact64KiBmultibyte/overflow, blockedclose/drain/latehandles/rejections/recovery, guardloss/identity/absence.",
+      "qualification": "Trusted configured executable assumedDocker (argv0 notattested). Fullstage/aggregate/metadata/guard/mutation budgets and actualDocker excluded; normalPod/LocalCommands unchanged."
+    }
+  }
+}

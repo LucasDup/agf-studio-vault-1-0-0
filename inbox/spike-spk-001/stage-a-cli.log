@@ -1,0 +1,16 @@
+● skill(agf-opportunity)
+● Resolve skill configuration and persistent facts (shell)
+● List open sessions (shell)
+● Initialize session log with slug (shell)
+● List existing opportunities (shell)
+● Read opp-018-voir-les-repositories-lies-au-produit.md
+● Allocate next opportunity ID (shell)
+● Read template.md
+● Create opp-029-exporter-les-repositories-lies-d-un-espace-en-csv.md +20
+● Check opportunity file validity (shell)
+● Log created opportunity (shell)
+● Close session log (shell)
+● Log outcome event (shell)
+● Display created opportunity (shell)
+AI Credits 16.42 (56s)
+Tokens     ↑ 704.5k (642.3k cached, 62.2k written) • ↓ 4.4k
