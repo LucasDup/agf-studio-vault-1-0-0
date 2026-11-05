@@ -2,7 +2,7 @@
 id: sty-114
 type: story
 title: "Un membre reconnecté reprend la conversation d'une session fermée avec le jeton de sa nouvelle session"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-109, sty-103, sty-104, sty-105, sty-110]
@@ -74,5 +74,8 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
 - **d1** · 2026-11-05 · adr-030 et architecture#d117 (2026-11-05) nomment la ref de travail agf-studio/conv-{id}/draft ; le texte est aligné, le critère ne change pas.
   - Raison : [document] adr-030 (accepté) et architecture#d117 (2026-11-05) : la ref « wip » devient la ref agf-studio/conv-{id}/draft. Seul le vocabulaire du texte vivant change.
   - Décidé par : analyst
+- **d2** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
 
 ## Questions ouvertes

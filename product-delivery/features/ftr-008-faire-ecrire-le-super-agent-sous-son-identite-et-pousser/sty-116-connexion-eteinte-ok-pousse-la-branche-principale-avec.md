@@ -2,7 +2,7 @@
 id: sty-116
 type: story
 title: "Connexion éteinte, « OK » pousse la branche principale avec le jeton du vault du poste sous l'identité git du poste"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-115, sty-111, sty-112]
@@ -57,5 +57,11 @@ Un utilisateur du poste, connexion éteinte et jeton du vault configuré, voit �
 - sty-112 — « OK » refusé avec sa raison
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeAccess.java` — l'accès attendu par le runtime ; connexion éteinte, aucun adaptateur ne le fournit hors des doubles de test
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/LaunchController.java` — le lancement du profil local connexion éteinte
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
 
 ## Questions ouvertes

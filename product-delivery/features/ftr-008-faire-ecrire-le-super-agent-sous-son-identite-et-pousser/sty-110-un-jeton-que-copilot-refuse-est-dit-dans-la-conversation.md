@@ -2,7 +2,7 @@
 id: sty-110
 type: story
 title: "Un jeton que Copilot refuse est dit dans la conversation avec sa cause"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-109]
@@ -57,5 +57,11 @@ Un membre dont le jeton est refusé par Copilot voit la conversation dire que Co
 - ftr-008#d9, ftr-008#d17 — contrat des refus et classification fermée
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/OpenFailureCause.java` — classe un échec d'ouverture d'après le message du SDK ; aucun motif ne reconnaît un jeton refusé
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/model/ConversationEvent.java` — l'énumération du profil éphémère, qui ne change pas
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
 
 ## Questions ouvertes

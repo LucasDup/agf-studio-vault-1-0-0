@@ -2,7 +2,7 @@
 id: sty-118
 type: story
 title: "La rotation d'un jeton du vault remplacé suit l'ordre d'adr-025 et sonde le nouveau jeton avant toute suppression"
-status: draft
+status: ready
 template_version: 4
 requirements: []
 depends_on: [sty-109, sty-103, sty-104, sty-117]
@@ -81,3 +81,6 @@ Mise en place sans requirement : sty-112 ne peut refuser « OK » pour un jeton 
 - **d2** · 2026-11-05 · adr-030 et architecture#d117 (2026-11-05) nomment la ref de travail agf-studio/conv-{id}/draft ; le texte est aligné, le critère ne change pas.
   - Raison : [document] adr-030 (accepté) et architecture#d117 (2026-11-05) : la ref « wip » devient la ref agf-studio/conv-{id}/draft. Seul le vocabulaire du texte vivant change.
   - Décidé par : analyst
+- **d3** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)

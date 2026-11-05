@@ -2,7 +2,7 @@
 id: sty-115
 type: story
 title: "Connexion éteinte, le back end lit les jetons GitLab du poste, les fait contrôler au démarrage ou refuse en nommant la variable refusée"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-108]
@@ -60,3 +60,9 @@ Sur un poste dont la connexion est éteinte, le back end lit les jetons GitLab d
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/gitlab/GitlabHttpVerifier.java` — contrôle déjà un jeton du vault et du code auprès de GitLab pour la saisie de `ftr-007`
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/readclone/ReadCloneConfiguration.java` — le port du clone de lecture lit aujourd'hui une variable dont le nom est configuré par espace
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/space/SpacePersistenceConfig.java` — composition du document espace, que le profil connexion éteinte n'utilise pas pour les jetons
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)

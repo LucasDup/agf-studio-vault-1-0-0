@@ -2,7 +2,7 @@
 id: sty-108
 type: story
 title: "Le back end lit les jetons GitLab de l'espace par un seul port, depuis le document espace chiffré"
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-055]
@@ -54,3 +54,9 @@ Mise en place sans requirement : la première conversation connectée ne peut re
 - sty-055 — les deux jetons GitLab sont enregistrés chiffrés
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/gitlab/GitlabCredentialsService.java` — chiffre et déchiffre les jetons pour la saisie et l'état ; ne rend jamais le jeton en clair à un consommateur
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/runtime/conversation/RuntimeCredentials.java` — le lot de jetons que le runtime attend (GitHub, vault, code facultatif)
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
