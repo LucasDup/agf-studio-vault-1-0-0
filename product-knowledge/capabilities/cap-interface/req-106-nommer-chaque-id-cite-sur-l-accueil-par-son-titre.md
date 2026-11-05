@@ -2,7 +2,7 @@
 id: req-106
 type: requirement
 title: Nommer chaque ID cité sur l'accueil par son titre
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -75,3 +75,6 @@ Et aucun titre n'est inventé et le reste de l'invitation s'affiche
 - **d1** · 2026-11-05 · Un ID connu du catalogue dont le titre est illisible ou vide s'écrit seul, avec son lien, sans titre inventé : phrase ajoutée à l'énoncé et critère ac4.
   - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat faible R12 de la revue ftr-028#d7.
   - Décidé par : Analyst
+- **d2** · 2026-11-05 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst

@@ -2,7 +2,7 @@
 id: sty-128
 type: story
 title: "Chaque chiffre de l'accueil dit ce qu'il compte"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-104]
 depends_on: [sty-124, sty-125]

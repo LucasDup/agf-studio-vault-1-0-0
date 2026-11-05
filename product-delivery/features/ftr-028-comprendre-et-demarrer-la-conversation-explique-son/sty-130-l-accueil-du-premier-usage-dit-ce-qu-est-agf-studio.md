@@ -2,7 +2,7 @@
 id: sty-130
 type: story
 title: "L'accueil du premier usage dit ce qu'est agf-studio et propose les gestes pour commencer"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-103]
 depends_on: [sty-129]

@@ -2,7 +2,7 @@
 id: req-108
 type: requirement
 title: Montrer le titre de chaque feature dans la navigation de la livraison
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -59,3 +59,9 @@ Et la ligne s'ouvre comme les autres
 - L'ordre et le regroupement par statut des features : non demandés par `ftr-028`.
 - Les titres dans la recherche : `req-077`.
 - Les IDs cités sur l'accueil : `req-106`.
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst
