@@ -1,4 +1,4 @@
-# Annex for the builder briefs 01–05 (ftr-028 wave 1)
+# Annex for the builder briefs (ftr-028 waves 1 and 2)
 
 Every builder brief includes this annex. The brief wins where they differ.
 
@@ -24,15 +24,15 @@ Every builder brief includes this annex. The brief wins where they differ.
 
 ## Gates (the evidence)
 
-Front, in your worktree (dependencies are already installed; `ci/unit` runs `npm ci` again, that is expected):
+Front, in your worktree (dependencies are already installed; `ci/unit` runs `npm ci` again, that is expected). The `ci/*` scripts use relative paths: run each one in a subshell, `bash -c 'cd <wt> && AGF_REPORTS_DIR=<wt>/reports/<sty> bash ci/<gate>'`. The initial-bundle budget is 1.5 MB (error) with a 500 kB warning (`angular.json`, product owner's decision 2026-11-05); four component CSS files already exceed the 4 kB warning budget (warnings only, pre-existing). Both Karma profiles must be fully green on your branch: `main` `9d2f70f` is green (compact 1455, wide 13).
 
 | Command | Expected |
 |---|---|
-| `AGF_REPORTS_DIR=<wt>/reports/<sty> bash <wt>/ci/unit` | `$?=0`; quote the two Karma summary lines (`Executed N of N SUCCESS` for the compact and the wide profile) |
-| `bash <wt>/ci/lint` | `$?=0` (ESLint against `lint-baseline.json` then Prettier `--check`); fix with `npm --prefix <wt> run format` on the files you changed only |
-| `AGF_REPORTS_DIR=<wt>/reports/<sty> bash <wt>/ci/build` | `$?=0` |
+| `bash -c 'cd <wt> && AGF_REPORTS_DIR=<wt>/reports/<sty> bash ci/unit'` | `$?=0`; quote the two Karma summary lines (`TOTAL: N SUCCESS` for the compact and the wide profile) |
+| `bash -c 'cd <wt> && bash ci/lint'` | `$?=0` (ESLint against `lint-baseline.json` then Prettier `--check`); fix with `npm --prefix <wt> run format` on the files you changed only |
+| `bash -c 'cd <wt> && AGF_REPORTS_DIR=<wt>/reports/<sty> bash ci/build'` | `$?=0`; quote the « Initial total » size line |
 
-Back, in your worktree:
+Back, in your worktree (same subshell form). Known pre-existing failure on `main`: `LocalEvolutionGitTest.theTokenReachesGitOnlyThroughTheAskpassChannelAndNowhereElse` (bug-007); name it, do not touch it:
 
 | Command | Expected |
 |---|---|
