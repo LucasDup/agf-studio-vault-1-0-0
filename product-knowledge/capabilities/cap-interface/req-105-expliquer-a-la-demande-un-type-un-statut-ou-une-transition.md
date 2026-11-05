@@ -95,3 +95,6 @@ Et aucune écriture n'a été faite dans le vault
 - **d2** · 2026-11-05 · req-105#ac2 : le statut s'affiche par son libellé (`label`) de la méthode installée, et le panneau d'explication écrit l'identifiant du statut ; req-105#ac1 : le panneau écrit l'identifiant du type ; req-105#ac3 : les conditions viennent de `gates_fr`. Les statuts atteignables sont écrits par leur libellé. La phrase sur un feedback à la méthode est retirée du hors périmètre.
   - Raison : Décision ftr-028#d13 du product owner d'agf-studio, 2026-11-05 : libellés lus par la méthode, identifiant technique dans le panneau d'explication, aucune table propre au produit.
   - Décidé par : Analyst
+- **d3** · 2026-11-06 · [hypothèse] req-105#ac5 : après un clic hors du panneau, le focus reste où la personne a cliqué (R3 P2, sty-127) ; la source est à mettre à jour par l'Analyst. Échap rend toujours le focus au contrôle d'explication. Le critère dit encore que le focus revient sur le contrôle dans les deux cas ; le code et ses tests, fusionnés en front 98dc2e7, ne le font plus pour le clic extérieur.
+  - Raison : Écart entre le texte du critère et le comportement construit par sty-127 (correction de focus du R3 P2) ; le texte du critère n'est pas réécrit ici. Délégation du product owner, 2026-11-06.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)

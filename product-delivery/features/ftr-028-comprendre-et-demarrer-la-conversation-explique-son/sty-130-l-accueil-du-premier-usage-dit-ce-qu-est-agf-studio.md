@@ -2,7 +2,7 @@
 id: sty-130
 type: story
 title: "L'accueil du premier usage dit ce qu'est agf-studio et propose les gestes pour commencer"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-103]
 depends_on: [sty-129]
@@ -47,3 +47,9 @@ Cette story ajoute en tête de l'accueil un bloc de bienvenue qui dit en quelque
 - **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
   - Décidé par : analyst (délégation du product owner, 2026-11-05)
+- **d2** · 2026-11-06 · Preuves et exceptions pour le passage à done. [observé] Front (agf-studio-front, commits 857716a et bd0b8ed, fusionnés en 24b241d) : req-103#ac1, #ac2, #ac3, #ac4, #ac5, #ac7 et #ac8 prouvés dans vault-welcome.component.spec.ts, avec un test d'intégration dans vault-page.component.spec.ts (le bloc est placé au-dessus de vault-home-resume-section, sans requête supplémentaire). Portes sur main après la fusion : profil compact 1481 tests, profil large 13, ci/lint 0, ci/build 0 (bundle initial 1,01 Mo). Revue indépendante R9 : fusionner, aucun P0 ni P1. Conception : nouveau composant app-vault-welcome ; jeton WELCOME_ROLE (src/app/welcome-role.ts, app.config.ts) parce que artifacts/ ne peut pas importer session/ ; l'étape « Commencer une conversation » donne le focus à #home-message ou émet l'évènement open-conversation existant (l'unique « Ouvrir la conversation » de bug-005 est gardé) ; les textes produit (titre « Bienvenue dans agf-studio », introduction, étapes) sont dans le rapport 12-sty-130.md, pour le designer UX. Exceptions acceptées [déclaré] : (R9 P2) quand aucun rôle n'est connu, l'étape de conversation reste (ouverture sûre pour ac5), sans test ; [hypothèse] la présence du PRD est un type `prd` d'effectif supérieur à zéro dans l'aperçu, non vérifiée contre un back-end qui tourne ; le bloc ne s'affiche qu'une fois la reprise réglée (P3).
+  - Raison : Passage à done après fusion de front 24b241d sur main, après revue indépendante R9.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d3** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)

@@ -18,12 +18,13 @@ repositories: [agf-studio-back]
 Sur ce Mac, le test qui vérifie que le jeton n'atteint git que par le canal askpass et nulle part ailleurs échoue sur le `main` du back, alors que les autres tests passent.
 La suite unitaire complète du back n'est donc jamais entièrement verte ici, ce qui masque une régression réelle.
 Sévérité P3 : aucun usage du produit n'est touché, seul le signal de la suite est dégradé.
+Le comportement cassé est le signal de la suite de tests elle-même, non une exigence documentée : aucun requirement n'est cité.
 
 ## Reproduction
 
 1. Environnement : ce Mac, `main` du back à `a6f131c` intact, puis à `a387127` après la fusion de sty-124.
 2. Lancer la suite unitaire complète (`ci/unit`).
-3. Obtenu : 1850 tests passent et un échoue, le test du canal askpass, avec le message « the probe never saw this engine's askpass helper in a git child ==> expected: <false> but was: <true> » (ligne 742 du test).
+3. Obtenu : 1850 tests passent et un échoue, le test du canal askpass, avec le message « the probe never saw this engine's askpass helper in a git child ==> attendu false, obtenu true » (ligne 742 du test).
 4. Attendu : le test passe.
 5. Sur `a387127` : `Tests run: 1851, Failures: 1, Errors: 0, Skipped: 23`. Le même échec est observé sur `a6f131c`, avant sty-124.
 

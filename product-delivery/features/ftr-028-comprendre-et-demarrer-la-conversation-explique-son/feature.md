@@ -2,7 +2,7 @@
 id: ftr-028
 type: feature
 title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
-status: in-progress
+status: done
 template_version: 7
 slice: premier-usage
 kpis: []
@@ -167,5 +167,11 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d28** · 2026-11-05 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
   - Raison : confirmé par PM (délégation du product owner, 2026-11-05)
   - Décidé par : PM (délégation du product owner, 2026-11-05)
+- **d29** · 2026-11-06 · Preuves et exceptions pour le passage à done. [observé] Les dix stories de la feature sont done, chacune avec une décision de preuves (sty-123#d3, sty-124#d3, sty-125#d3, sty-129#d4, sty-132#d2, sty-126#d3, sty-127#d2, sty-128#d2, sty-130#d2, sty-131#d3) ; tous les merges sont des --no-ff sur agf-studio-front main (base 9d2f70f), revus par un reviewer indépendant (R6 à R10 pour la vague 2). Porte de la vague, relevée par le coordinateur le 2026-11-06 00:45Z : front main 7e2132f après la dernière fusion, ci/unit compact 1517 tests 0 échec, large 13 / 0, ci/lint rc=0, ci/build rc=0 (bundle initial 1,01 Mo) ; aucun worktree ni branche non fusionnée ; rien n'est poussé. Le verdict reste ftr-028#d27. Hypothèses laissées au product owner ou au designer UX [hypothèse] : (1) sty-125#d1 : le sens d'un statut est ce que la méthode donne (genre, conditions, statuts atteignables), sans phrase de définition ajoutée ; (2) sty-128 : le mot du type est mis au pluriel par une heuristique du front pour obtenir « 20 requirements » de req-104#ac3, ce qui s'écarte de ftr-028#d13 (le type tel que la méthode l'écrit) ; (3) sty-126 : le détail replié nomme le réglage agf-studio.runtime / local-full, pris du code du back, et les textes d'action sont la formulation du builder ; (4) sty-130 : quand aucun rôle n'est connu, l'étape de conversation reste, et la présence du PRD est un type prd d'effectif supérieur à zéro, non vérifiée contre un back-end qui tourne ; (5) sty-131 : les libellés « Bienvenue » et « Masquer » sont à confirmer (l'id sc-017 est « proposé ») ; (6) req-105#ac5 : après un clic hors du panneau le focus reste où la personne a cliqué, la source étant à mettre à jour par l'Analyst (req-105#d3). Suites des transitions : req-047, req-102, req-103, req-104, req-105, req-107 à passer active par agf-capability (req-106 et req-108 le sont déjà).
+  - Raison : Passage de la feature à done après la clôture de la vague 2 et de ses preuves ; délégation du product owner, 2026-11-06.
+  - Décidé par : PM (délégation du product owner, 2026-11-06)
+- **d30** · 2026-11-06 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
+  - Raison : confirmé par PM (délégation du product owner, 2026-11-06)
+  - Décidé par : PM (délégation du product owner, 2026-11-06)
 
 ## Questions ouvertes
