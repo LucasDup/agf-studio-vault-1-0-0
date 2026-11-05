@@ -33,7 +33,7 @@ La frontière suivie est le premier contact : l'accueil du vault (sc-002), le pa
 
 - Le panneau de conversation éteinte dit en une phrase pourquoi elle l'est, qui peut l'activer et ce qu'il faut, et ne propose pas « Actualiser » quand une nouvelle lecture ne peut rien changer (opp-031).
 - L'accueil d'une personne qui ouvre l'application pour la première fois dit en quelques lignes ce qu'est agf-studio, ce que contient son vault et trois premiers gestes, puis laisse place à la reprise du travail (opp-030).
-- L'interface emploie des mots du métier : chaque compteur dit ce qu'il compte, chaque ID cité est accompagné de son titre, la livraison montre les titres des features, types et statuts s'affichent dans les mots que le product owner arrête (opp-032).
+- L'interface emploie des mots du métier : chaque compteur dit ce qu'il compte, chaque ID cité est accompagné de son titre, la livraison montre les titres des features, types et statuts s'affichent avec les mots de la méthode installée et leurs explications, lus par les commandes de la méthode, sans dictionnaire propre à agf-studio (opp-032, `prd#d54`, `ftr-028#d2`).
 
 **Hors périmètre**
 
@@ -69,7 +69,7 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 1. Le panneau de conversation dit pourquoi elle est éteinte et qui peut l'activer, et aucun bouton « Actualiser » n'est proposé tant qu'une nouvelle lecture ne peut rien changer (`req-029`, requirement à écrire).
 2. L'accueil de la première ouverture dit en quelques lignes ce qu'est agf-studio et propose trois premiers gestes, sans que la personne ait lu la méthode (requirement à écrire).
 3. Chaque compteur de l'accueil dit ce qu'il compte, et chaque ID cité sur l'accueil est accompagné de son titre (requirement à écrire).
-4. Les types et les statuts s'affichent dans les mots arrêtés par le product owner, de la même façon sur l'accueil, la liste, la page d'un artefact et l'historique (`req-070`, requirement à écrire).
+4. Les types et les statuts s'affichent avec les mots de la méthode installée, de la même façon sur l'accueil, la liste, la page d'un artefact et l'historique, et leur explication vient de la méthode (`req-070`, `prd#d54`, requirement à écrire).
 5. La navigation de la livraison montre le titre de chaque feature avant son nom de dossier (requirement à écrire).
 
 ## Hypothèses
@@ -82,26 +82,19 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d1** · 2026-11-05 · La feature regroupe les opportunities opp-030, opp-031 et opp-032 ; opp-033 (onglets après rechargement) et opp-034 (répondre à une question) n'y entrent pas [hypothèse]. Raison : les trois premières se jouent dans le premier contact et ne demandent pas de décision d'architecture, hors la cause d'extinction (ftr-028#q4) ; opp-033 lève une limite décidée (req-086, req-087) et opp-034 dépend de la conversation disponible (opp-031).
   - Raison : Les trois premières se jouent dans le premier contact et demandent aucune décision d'architecture avant le contrat de la cause d'extinction ; opp-033 lève une limite décidée (req-086, req-087) et opp-034 dépend de la conversation disponible (opp-031). Revue du premier usage (src-014) lue le 2026-11-05.
   - Décidé par : PM
+- **d2** · 2026-11-05 · Les types, les statuts et les transitions s'affichent avec les mots de la méthode installée, tels qu'elle les définit, et tout libellé ou toute explication qui les accompagne est lu dans ses définitions, son glossaire et son aide par les commandes `agf-method` ; agf-studio n'écrit aucun dictionnaire ni aucune traduction. « L'interface parle le langage du métier » veut donc dire : l'interface montre les mots de la méthode installée et leurs explications, lus par les commandes de la méthode. Si des libellés français sont voulus, le besoin est un feedback à agf-method (un libellé dans ses définitions), pas une couche de traduction dans le produit. Cela tranche la décision 7 de src-013 § 5 et lève la proposition « traduire à l'écran » de ftr-028#q1.
+  - Raison : Précepte du product owner d'agf-studio du 2026-11-05 : « agf-studio is a viewer on top of agf-method, it should not include or add any extra logic. » Consigné dans prd#d54, qui étend prd#d5 et prd#d48.
+  - Décidé par : product owner d'agf-studio
+- **d3** · 2026-11-05 · ftr-028 vient juste après les travaux Kubernetes et ftr-015, comme première feature d'interface, avant ftr-004 (qui reste, plus tard) et le reste du travail d'interface (prd#d55, qui étend prd#d47). L'accueil du premier usage suit la décision 8.4.1 de src-013 (« Un accueil qui part du produit ») et précède le guide de ftr-004 [hypothèse] : le product owner a répondu « oui » à une question composée (suivre 8.4.1 ou la précéder ; précéder ou remplacer le guide de ftr-004) ; seule la précédence est lue ici, à confirmer quand l'analyste écrit les requirements.
+  - Raison : Réponses « ok » (q2) et « oui » (q3) du product owner d'agf-studio, 2026-11-05 ; le PRD porte l'ordre de livraison dans prd#d55.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-11-05 · Le panneau d'une conversation indisponible s'adresse à un product owner seul : il est écrit en mots simples, compréhensible par n'importe qui, sans supposer de prérequis technique ni de tech lead à qui s'adresser.
+  - Raison : Réponse du product owner d'agf-studio, 2026-11-05 : « lone PO, it has to be understandable by anyone ». Consigné aussi dans prd#d55.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
 
-- **q1** · 2026-11-05 · open · Les types et les statuts s'affichent-ils traduits en français (« Brouillon », « Actif ») ou restent-ils les valeurs de la méthode, en capitales (`design#cp1`, `design#d5`) ? C'est la décision 7 de la revue de la maquette (`src-013`, § 5) : la maquette montre les statuts traduits, le design et le glossaire de la méthode écrivent les valeurs en anglais. Sans cette réponse, le quatrième contrôle « Terminé quand » ne peut pas être écrit. Proposition : traduire à l'écran et garder la valeur de la méthode dans l'infobulle et dans la recherche [hypothèse].
-  - Posée par : PM
-  - Responsable : product owner d'agf-studio
-  - Bloquante : oui
-- **q2** · 2026-11-05 · open · Où cette feature se place-t-elle dans l'ordre de livraison de `prd#d47` ? Proposition : juste après les travaux Kubernetes et `ftr-015`, comme première feature d'interface, avant la reprise de `ftr-004`, `ftr-009` et `ftr-001` [hypothèse]. `prd#d47` met aujourd'hui `ftr-004`, `ftr-013` et `ftr-010` en attente et ne la connaît pas ; une réponse appelle une nouvelle décision du PRD par `agf-prd`.
-  - Posée par : PM
-  - Responsable : product owner d'agf-studio
-  - Bloquante : oui
-- **q3** · 2026-11-05 · open · L'accueil du premier usage respecte-t-il la décision en attente 8.4.1 de la revue de la maquette (`src-013`, § 8.4, « Un accueil qui part du produit, pas d'une page blanche »), qui change la silhouette de l'accueil, ou la précède-t-il ? Le choix change ce que le deuxième contrôle « Terminé quand » montre. Lien à trancher avec `ftr-004` : l'accueil de cette feature précède-t-il le guide en quatre étapes de `ftr-004` ou le remplace-t-il pour qui n'en a pas besoin (opp-030) ?
-  - Posée par : PM
-  - Responsable : product owner d'agf-studio
-  - Bloquante : oui
 - **q4** · 2026-11-05 · open · Le front peut-il dire pourquoi la conversation est éteinte avec ce que le back end donne aujourd'hui, ou faut-il une cause dans le contrat ? Le front lit le mode du serveur et un refus `local-mode-disabled` (404) sans distinguer le réglage manquant, Docker absent ou le jeton Copilot absent [observé]. Si le contrat change, la feature l'écrit dans « Évolutions d'interface » avec l'architecte.
   - Posée par : PM
   - Responsable : Architect
-  - Bloquante : non
-- **q5** · 2026-11-05 · open · À qui s'adresse le panneau d'une conversation éteinte : à un product owner seul, ou à une équipe dont un tech lead active la conversation ? La revue propose « Demandez à votre tech lead » ; le profil local par défaut n'a peut-être pas de tech lead [hypothèse]. La réponse fixe ce que le panneau dit (qui contacter, ou le réglage à faire soi-même).
-  - Posée par : PM
-  - Responsable : product owner d'agf-studio
   - Bloquante : non
