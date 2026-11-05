@@ -62,7 +62,7 @@ Un membre connecté à l'espace démo ouvre une conversation durable, grâce au 
 - adr-005 — le jeton GitHub passe au conteneur du CLI par l'entrée standard ; la première story qui livre `req-059#ac1` vérifie ce canal
 - adr-025 — une empreinte HMAC par jeton GitLab remis, datée par la remise ; le jeton GitHub n'en a pas (ftr-008#d19, ftr-008#d22)
 - ftr-008#d11, ftr-008#d18 — résolution du chemin d'un artefact et limite assumée
-- adr-024 — l'auteur et le committer d'un commit approuvé sont l'utilisateur de la conversation
+- adr-028 — l'auteur et le committer d'un commit approuvé sont l'utilisateur de la conversation
 - adr-025 — identité connexion allumée : nom du compte GitHub ou login, adresse `<id>+<login>@users.noreply.github.com`
 - sty-099 — la première conversation durable dans deux conteneurs isolés
 - sty-108 — le port des jetons GitLab que le fournisseur appelle
@@ -71,5 +71,11 @@ Un membre connecté à l'espace démo ouvre une conversation durable, grâce au 
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/LoginRuntimeAccess.java` — adaptateur réel de l'accès : son nom de principal est le login, jamais le nom du compte ; son port `Vaults` n'a aucune implémentation hors tests
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/login/LoginRuntimeSessionConfiguration.java` — l'accès réel n'est créé que si un bean `Vaults` existe, donc jamais en production aujourd'hui
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/DockerConversationPods.java` — remise des secrets à l'entrée standard au lancement des deux conteneurs
+
+## Décisions
+
+- **d1** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst
 
 ## Questions ouvertes

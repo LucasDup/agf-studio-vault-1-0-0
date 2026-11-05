@@ -38,7 +38,7 @@ L'utilisateur retrouve ses conversations autorisées, reprend une exécution sus
 
 ## Références
 
-- adr-024 et adr-025 — la rétention borne le pod ; l'abandon explicite clôt la conversation et supprime ses branches
+- adr-028 et adr-025 — la rétention borne le pod ; l'abandon explicite clôt la conversation et supprime ses branches
 - ftr-015 — runtime durable et famille publique v2, prérequis de la plateforme
 - contrat conversations (`conversations-v2.json`) — liste et état d'une conversation, réutilisé depuis ftr-015
 - `sc-016`
@@ -81,3 +81,6 @@ L'utilisateur retrouve ses conversations autorisées, reprend une exécution sus
 - **d11** · 2026-11-01 · La story revient draft et ses checks ciblent désormais la suspension reprenable et l’abandon définitif de req-053#d3. La reprise attend le runtime durable de ftr-015 ; le découpage de ftr-014 attribuera ses stories d’interface et prérequis locaux avant nouvelle acceptation. Les anciennes preuves et décisions sont conservées comme historique, non comme validation de cette correction.
   - Raison : Revue indépendante du contrat runtime et correction de périmètre autorisée par l’orchestrateur ; accepted adr-024/025 postérieurs aux choix historiques.
   - Décidé par : reviewer
+- **d12** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst

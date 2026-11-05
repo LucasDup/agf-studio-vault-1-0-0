@@ -55,7 +55,7 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - sc-014#st4, sc-014#st5, sc-014#st6, sc-014#st8
 - sc-013#st5, sc-013#st6 — les deux états de jeton vers lesquels l'accès direct mène
 - adr-025 — un jeton du vault inutilisable (expiré, révoqué, refusé au push) refuse « OK » ; un pod dont un jeton GitLab a changé suit la séquence de reprise de l'auxiliaire
-- adr-024 — « OK » : un échec laisse les changements à relire, jamais une fusion annoncée
+- adr-028 — « OK » : un échec laisse les changements à relire, jamais une fusion annoncée
 - sty-103 — reprise de l'auxiliaire en mode reprise avec les jetons courants
 - sty-118 — détection de l'écart des empreintes et rotation de l'auxiliaire, sonde avant suppression
 - interface conversations (`conversations-v2-connected-v1.json`) — codes `vault-token-*`, `remote-unreadable` et `push-rejected`, règle `replacementRotation`
@@ -71,5 +71,8 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
 - **d1** · 2026-11-03 · [déclaré] Réponse à sty-112#q2 : sty-112 reste entière. Elle n'est scindée en une story du back end et une story du front que si une seule session de construction ne peut pas la finir ; la scission est alors faite par l'exécution qui le constate, et la scission de la feature qui en résulte (neuf stories de comportement, au-delà du plafond indicatif de huit) est acceptée d'avance. Les critères c1 à c4 et les refus de req-059 (ac4, ac5, ac8, ac10) ne changent pas.
   - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03 (« pour le reste je vous fais confiance »), exécutée sans humain dans la boucle : aucun rôle n'a participé à cette décision. [hypothèse] Garder la story entière évite un découpage prématuré ; le signal de scission (une session ne la finit pas) est un fait de construction, non une prévision de l'analyste. ftr-008#q5 (ftr-008#d26) laisse sty-110 et sty-112 inchangées, donc la taille de sty-112 ne grandit pas.
   - Décidé par : exécution headless
+- **d2** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst
 
 ## Questions ouvertes

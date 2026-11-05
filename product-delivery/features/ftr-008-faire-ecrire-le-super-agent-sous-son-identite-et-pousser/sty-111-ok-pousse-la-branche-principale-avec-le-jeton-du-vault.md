@@ -49,7 +49,7 @@ Un membre connecté qui clique sur « OK » voit sa conversation fusionnée et l
 
 ## Références
 
-- adr-024 — « OK » : relire `origin/main`, rebaser, avancer `main` en avance rapide, pousser avec garde, annoncer après la preuve du remote
+- adr-028 — « OK » : relire `origin/main`, rebaser, avancer `main` en avance rapide, pousser avec garde, annoncer après la preuve du remote
 - adr-025 — « OK » exécuté par l'auxiliaire avec le jeton du vault ; la fusion n'est jamais faite sans push
 - sty-101 — la fin de conversation publie une avance rapide contrôlée ; une réponse perdue laisse l'opération inconnue jusqu'à la relecture du remote
 - sty-108 — port des jetons GitLab
@@ -58,5 +58,11 @@ Un membre connecté qui clique sur « OK » voit sa conversation fusionnée et l
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryCompletion.java` — push de la branche principale avec garde de bail et relecture du remote
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryProcess.java` — le jeton n'existe que dans l'environnement de l'appel git, par un en-tête, jamais dans la configuration du dépôt
 - `agf-studio-back:docs/runtime-completion.md` — les preuves existantes de sty-101 utilisent des remotes bare locaux, sans authentification par jeton
+
+## Décisions
+
+- **d1** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst
 
 ## Questions ouvertes

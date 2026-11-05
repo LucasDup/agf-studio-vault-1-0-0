@@ -42,14 +42,14 @@ Quand le back end meurt avant d'avoir envoyé CLOSE pour une conversation fusion
 - Cette story est obligatoire avant la production : sans elle, une conversation close dont le back end est mort avant CLOSE garde ses deux refs et un nettoyage unknown, sans rien qui puisse les supprimer (sty-104, limite acceptée).
 - La conversation perdue n'entre pas ici : sa reprise relève de sty-103.
 - La conversation abandonnée n'entre pas ici : son pod est conservé et le balayage de reprise du nettoyage rejoue CLOSE (sty-104#d10) ; cette story ne le change pas.
-- Le mécanisme (qui tient le jeton d'écriture, quel espace de travail) n'est pas décidé : adr-024 et adr-025 disent que seul le pod tient ce jeton. C'est sty-122#q1, à l'architecte ; la story reste draft tant qu'elle est ouverte.
+- Le mécanisme (qui tient le jeton d'écriture, quel espace de travail) n'est pas décidé : adr-028 et adr-025 disent que seul le pod tient ce jeton. C'est sty-122#q1, à l'architecte ; la story reste draft tant qu'elle est ouverte.
 
 ## Références
 
 - interface git-auxiliary (`git-auxiliary.yaml`) — close
 - interface conversations (`conversations-v2.json`) — fermeture et état du nettoyage
 - sty-104#c3, sty-104#c4, sty-104#c6, sty-104#c7
-- adr-024, adr-025
+- adr-028, adr-025
 
 ## Décisions
 
@@ -65,6 +65,9 @@ Quand le back end meurt avant d'avoir envoyé CLOSE pour une conversation fusion
 - **d4** · 2026-11-03 · Verdict global : passable — revue indépendante des corrections : la story est limitée aux conversations fusionnées, c3 a un identifiant d'instance persisté, mais elle reste draft tant que sty-122#q1 (mécanisme, à l'architecte) est ouverte.
   - Raison : Revue indépendante, rôle reviewer nommé par la requête, exécution headless ; je n'ai pas écrit cette story. Relu : sty-122 (c1 à c3, Limites, d3, q1), sty-104 (c6, Limites, d10) et RuntimeClosure.close (un abandon laisse le pod, le balayage rejoue CLOSE). Constats 1 (abandon) et 3 (instance) levés. Constat 2 (mécanisme) : q1 expose bien les trois options et leur coût, mais tant qu'elle est ouverte, c1 (« par le mécanisme que sty-122#q1 fixe ») ne se vérifie pas sans le constructeur et la porte ready échoue par script (question ouverte). Rien à confirmer ligne par ligne avant la réponse. À la réponse, relire c1 et ajouter le critère propre à l'option (a) : seul CLOSE admis. Le critère c3 dépend d'un identifiant d'instance qui doit exister dans le journal ou l'agrégat ; le constructeur le vérifiera. Faible : l'adr-028 accepté fait de cette story le lieu du trou restant, ce que ses Limites devraient citer.
   - Décidé par : reviewer
+- **d5** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst
 
 ## Questions ouvertes
 

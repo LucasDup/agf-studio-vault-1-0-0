@@ -48,7 +48,7 @@ L'utilisateur active explicitement le profil complet seulement après les vérif
 
 - interface conversations (`conversations-v2.json`) — découverte et tous les parcours
 - interface git-auxiliary (`git-auxiliary.yaml`) — garanties consommées
-- adr-018, adr-019, adr-024, adr-025
+- adr-018, adr-019, adr-028, adr-025
 - sc-010, sc-016
 - agf-studio-back:ci/unit — ne prouve pas seul Docker
 - agf-studio-front:ci/unit — tests navigateur
@@ -65,3 +65,6 @@ L'utilisateur active explicitement le profil complet seulement après les vérif
 - **d3** · 2026-11-03 · [déclaré] sty-119 et sty-120 sont ajoutées aux prérequis de sty-106, en conservant sty-105, sty-104 et sty-094 : le profil complet ne démarre qu'avec la découverte par une session neuve (sty-119) et le client de la reprise après panne (sty-120), coupés de sty-105. Aucun critère de sty-106 n'est changé, retiré ni déclaré prouvé.
   - Raison : [déclaré] Instruction explicite de l'orchestrateur, sur la délégation du product owner du 2026-11-02, après la revue indépendante sty-105#d4 : sty-106 dépend de sty-105 et des deux nouvelles stories. Cette décision est prise par l'exécution autonome, aucun humain ni rôle n'y a participé. État ready conservé : seul le lien aval change, comme pour sty-102#d3.
   - Décidé par : exécution headless
+- **d4** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst

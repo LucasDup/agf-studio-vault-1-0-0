@@ -57,9 +57,15 @@ Mise en place sans requirement, qui applique l'évolution d'interface git-auxili
 ## Références
 
 - interface git-auxiliary (`git-auxiliary-secret-scan-1.3.0.yaml`) — lectures `secret-scan` et `remote-probe`, cause de remote des ordres `rebase` et `merge`
-- adr-024 — l'auxiliaire est le seul à parler au remote et à ne rendre aucun texte brut
+- adr-028 — l'auxiliaire est le seul à parler au remote et à ne rendre aucun texte brut
 - adr-025 — jeton du vault inutilisable, séquence de reprise de l'auxiliaire
 - sty-102 — le canal de lecture signé 1.2.0 que cette tranche étend
 - ftr-008#d9, ftr-008#d17, ftr-008#d22
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/DockerConversationPods.java` — `auxiliaryContract` compare l'étiquette à l'égalité avec 1.2.0 et rendrait 1.1.0 pour 1.3.0
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryCompletion.java` — fetch et push du remote, dont l'échec n'est pas classé
+
+## Décisions
+
+- **d1** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
+  - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst
