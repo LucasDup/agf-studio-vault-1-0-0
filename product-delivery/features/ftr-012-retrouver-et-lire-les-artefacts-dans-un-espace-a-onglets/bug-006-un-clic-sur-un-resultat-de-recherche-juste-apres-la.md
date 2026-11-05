@@ -2,11 +2,13 @@
 id: bug-006
 type: bug
 title: "Un clic sur un résultat de recherche juste après la saisie n'ouvre rien"
-status: draft
+status: ready
 template_version: 3
 severity: P3
 requirements: [req-077]
 depends_on: []
+role: builder
+repositories: [agf-studio-front]
 ---
 
 # bug-006 · Un clic sur un résultat de recherche juste après la saisie n'ouvre rien
@@ -19,12 +21,12 @@ Sévérité P3 `[hypothèse]` : un second clic suffit, mais un nouveau venu peut
 
 ## Reproduction
 
-1. Ouvrir la recherche de l'espace, saisir un fragment de titre ou d'ID.
-2. Cliquer sans attendre sur le premier résultat affiché.
-3. Obtenu : rien ne s'ouvre, deux fois sur la revue `[observé]`. Attendu : l'artefact s'ouvre à son adresse.
+1. Ouvrir un espace, puis la recherche (`data-testid="shell-artifact-search-action"`) ; saisir un fragment de titre ou d'ID dans `data-testid="shell-artifact-search-input"`.
+2. Cliquer sans attendre, le champ gardant le focus, sur le premier `data-testid="shell-artifact-search-result"`.
+3. Obtenu : rien ne s'ouvre, deux fois sur la revue `[observé]`. Attendu : l'artefact s'ouvre à son adresse (`bug-006#c1`).
 
 La cause n'est pas établie et la reproduction est irrégulière : la revue ne dit ni le nombre d'essais ni le délai entre la saisie et le clic.
-Elle n'a pas été rejouée sur le `main` d'aujourd'hui. Le premier geste est de la rejouer avec un clic immédiat après chaque frappe, et de noter le résultat.
+Elle n'a pas été rejouée sur le `main` d'aujourd'hui. Le premier geste est de la rejouer avec un clic immédiat après chaque frappe (test de composant du front), et de noter le résultat.
 
 ## Hypothèse de cause
 
@@ -52,3 +54,12 @@ Le focus du champ ou la fermeture du panneau au moment du clic peut aussi absorb
 - ftr-012, sty-074 — la recherche dans l'espace à onglets
 - src-014 (§ 5) — les deux échecs observés
 - agf-studio-front:src/app/workspace/workspace.component.html — la fenêtre de recherche et sa liste de résultats `[observé]`
+
+## Décisions
+
+- **d1** · 2026-11-05 · Lignes de la porte ready confirmées après lecture indépendante du ticket : The reproduction can be followed by someone who was not in the conversation, with actual and expected values. | The cause hypothesis names where the defect likely lives and prescribes no fix. | `severity` is set, with a one-line reason in the body. | `requirements` lists the requirement(s) the bug breaks, or the description says the broken behaviour is not documented yet. | The acceptance criteria are runnable and include the tests-cover-the-fix criterion and the no-change-needed criterion.
+  - Raison : lecture indépendante du ticket, critères observables, repository et rôle nommés
+  - Décidé par : reviewer
+- **d2** · 2026-11-05 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

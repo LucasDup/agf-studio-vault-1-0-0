@@ -2,11 +2,13 @@
 id: bug-005
 type: bug
 title: "Deux boutons ouvrent la conversation sur l'accueil quand elle est disponible"
-status: draft
+status: ready
 template_version: 3
 severity: P3
 requirements: []
 depends_on: []
+role: builder
+repositories: [agf-studio-front]
 ---
 
 # bug-005 · Deux boutons ouvrent la conversation sur l'accueil quand elle est disponible
@@ -20,13 +22,13 @@ Sévérité P3 `[hypothèse]` : rien n'est bloqué, la confusion est mineure.
 
 ## Reproduction
 
-1. Démarrer le back end avec la conversation éphémère allumée (`agf-studio.runtime=local-ephemeral`), ouvrir l'accueil d'un espace.
-2. Compter les boutons qui ouvrent la conversation.
-3. Obtenu : deux, « Ouvrir la conversation » dans la page et « Conversation » au coin `[observé]`. Attendu : un seul.
+1. Démarrer le back end avec la conversation éphémère allumée (`agf-studio.runtime=local-ephemeral`) et ouvrir l'accueil d'un espace (`/vaults/<vault>`).
+2. Compter les éléments qui ouvrent la conversation : le bouton « Ouvrir la conversation » de la page, sous « Quelle est la suite ? », et le lanceur « Conversation » du coin (`data-testid="conversation-open"`).
+3. Obtenu : deux éléments ouvrent la conversation `[observé]`. Attendu : un seul (`bug-005#c1`).
 
 La revue du 2026-10-31 a vu les deux boutons ; la lecture du code du front sur `main` montre que la page affiche son bouton quand la conversation est éphémère et que la conversation latérale pose son lanceur dans le coin, sans qu'aucun des deux ne cède la place à l'autre `[observé]`.
-Elle n'a pas été rejouée dans un navigateur, la conversation éphémère demandant Docker et un jeton.
-Dans le profil local par défaut, où la conversation est éteinte, la page affiche sa zone de saisie et le coin ne porte pas de bouton : le cas de la revue ne se reproduit pas à l'identique `[observé]`.
+Elle n'a pas été rejouée dans un navigateur, la conversation éphémère demandant Docker et un jeton ; le test de composant la rejoue en simulant le mode `local-ephemeral` des capacités.
+Dans le profil local par défaut, où la conversation est éteinte, la page affiche sa zone de saisie (`data-testid="home-message"`) et le coin ne porte pas de bouton : le cas de la revue ne se reproduit pas à l'identique `[observé]`.
 
 ## Hypothèse de cause
 
@@ -54,3 +56,12 @@ La page d'accueil et la conversation latérale décident chacune de leur propre 
 - src-014 (§ 5) — les deux boutons vus à la revue
 - agf-studio-front:src/app/artifacts/vault-page.component.ts — le bouton de la page, mode éphémère `[observé]`
 - agf-studio-front:src/app/conversation/side-chat.component.html — le lanceur du coin `[observé]`
+
+## Décisions
+
+- **d1** · 2026-11-05 · Lignes de la porte ready confirmées après lecture indépendante du ticket : The reproduction can be followed by someone who was not in the conversation, with actual and expected values. | The cause hypothesis names where the defect likely lives and prescribes no fix. | `severity` is set, with a one-line reason in the body. | `requirements` lists the requirement(s) the bug breaks, or the description says the broken behaviour is not documented yet. | The acceptance criteria are runnable and include the tests-cover-the-fix criterion and the no-change-needed criterion.
+  - Raison : lecture indépendante du ticket, critères observables, repository et rôle nommés
+  - Décidé par : reviewer
+- **d2** · 2026-11-05 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
