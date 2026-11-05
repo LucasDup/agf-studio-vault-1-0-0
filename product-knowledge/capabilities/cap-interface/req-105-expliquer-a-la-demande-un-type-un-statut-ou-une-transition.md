@@ -9,7 +9,7 @@ provenance: null
 slice: null
 opportunities:
   - opp-032
-features: []
+features: [ftr-028]
 replaces: null
 adrs: []
 ---

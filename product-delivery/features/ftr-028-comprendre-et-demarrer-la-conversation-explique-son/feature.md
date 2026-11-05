@@ -31,7 +31,7 @@ La frontière suivie est le premier contact : l'accueil du vault (sc-002), le pa
 
 **Dans le périmètre**
 
-- Le panneau de conversation éteinte dit en une phrase pourquoi elle l'est, qui peut l'activer et ce qu'il faut, et ne propose pas « Actualiser » quand une nouvelle lecture ne peut rien changer (opp-031).
+- Le panneau de conversation éteinte dit en une phrase pourquoi elle l'est et ce qu'il y a à faire, en mots simples, et ne propose pas « Actualiser » quand une nouvelle lecture ne peut rien changer (opp-031).
 - L'accueil d'une personne qui ouvre l'application pour la première fois dit en quelques lignes ce qu'est agf-studio, ce que contient son vault et trois premiers gestes, puis laisse place à la reprise du travail (opp-030).
 - L'interface emploie des mots du métier : chaque compteur dit ce qu'il compte, chaque ID cité est accompagné de son titre, la livraison montre les titres des features, types et statuts s'affichent avec les mots de la méthode installée et leurs explications, lus par les commandes de la méthode, sans dictionnaire propre à agf-studio (opp-032, `prd#d54`, `ftr-028#d2`).
 
@@ -45,32 +45,34 @@ La frontière suivie est le premier contact : l'accueil du vault (sc-002), le pa
 
 **Contraintes**
 
-- Les mots du vault (types, statuts, IDs, chemins) sont écrits tels quels par le design (`design#cp1`) ; tout autre affichage suit une décision du product owner et corrige le design, il ne le contourne pas.
+- Les mots du vault (types, statuts, IDs, chemins) sont écrits tels quels par le design (`design#cp1`), avec leur explication à la demande lue dans la méthode installée (`prd#d54`) ; tout autre affichage suit une décision du product owner et corrige le design, il ne le contourne pas.
 - Le profil local par défaut est celui de la revue : la conversation y est éteinte, et le panneau doit y être juste sans rien supposer du réglage `[observé]`.
 - La feature se place dans l'ordre de `prd#d47` : proposition, juste après les travaux Kubernetes et ftr-015, comme première feature d'interface ; `prd#d47` y met en attente ftr-004, ftr-013 et ftr-010 ; ftr-013 et ftr-010 sont `done` aujourd'hui, ftr-004 reste `draft` `[document]`.
 
-## Requirements à écrire ou à modifier
-
-Aucun requirement ne nomme encore cette feature `[observé]`. À écrire par `agf-capability`, en `proposed`, avant de la passer `validated` :
-
-- cap-super-agent : le panneau d'une conversation éteinte dit sa cause et qui peut l'activer, et ne propose pas d'action sans effet ; prolonge `req-029` (« Si le super agent ne peut pas répondre, … ») `[hypothèse]`.
-- cap-administration : l'accueil du premier usage ; prolonge `req-046` et `req-047` sans les reprendre `[hypothèse]`.
-- cap-interface : chaque compteur dit ce qu'il compte, chaque ID cité porte son titre, les mots de statut et de type suivent la décision du product owner ; prolonge `req-070` `[hypothèse]`.
-- cap-consultation : la livraison montre les titres des features ; `req-083` couvre déjà la rubrique Méthode, qui n'est plus « à venir » dans le code de `main` `[observé]`.
-
 ## Évolutions d'interface
 
-Aucune. À confirmer par l'architecte : si le panneau doit dire pourquoi la conversation est éteinte, le front peut avoir besoin d'une cause que le back end ne donne pas aujourd'hui (voir ftr-028#q4).
+Aucune opération nouvelle (`ftr-028#d5`, `architecture#d119`). Une évolution du contrat de la découverte des capacités de conversation :
+
+| Interface | Fichier | Nature | Story |
+|---|---|---|---|
+| `conversations` | `agf-studio-back:contracts/conversations-v2.json` | compatible | |
+
+Le fichier est celui du back end, qui reste la référence ; il n'est pas copié ici. Schéma `Capabilities` (champ `reason`).
+
+- Le front lit `reason` et choisit le texte d'après sa valeur (`runtime-disabled`, `activation-incomplete`, toute autre valeur ou son absence) ; il n'affiche pas « Actualiser » pour `runtime-disabled` (`req-102`).
+- `dependency-unavailable`, déclarée au contrat et jamais émise, est soit émise par une sonde réelle, soit retirée de l'énumération : le choix est de l'architecte au moment du découpage ; tant qu'elle n'est pas émise, le front la traite comme une cause inconnue (`req-102#ac3`).
+- Une cause nouvelle (Docker absent, méthode non supportée, jeton Copilot absent) n'entre dans l'énumération qu'avec l'observation qui la produit, par évolution additive : hors de cette feature.
+- La colonne « Story » reste vide jusqu'au découpage.
 
 ## Terminé quand
 
 Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local par défaut :
 
-1. Le panneau de conversation dit pourquoi elle est éteinte et qui peut l'activer, et aucun bouton « Actualiser » n'est proposé tant qu'une nouvelle lecture ne peut rien changer (`req-029`, requirement à écrire).
-2. L'accueil de la première ouverture dit en quelques lignes ce qu'est agf-studio et propose trois premiers gestes, sans que la personne ait lu la méthode (requirement à écrire).
-3. Chaque compteur de l'accueil dit ce qu'il compte, et chaque ID cité sur l'accueil est accompagné de son titre (requirement à écrire).
-4. Les types et les statuts s'affichent avec les mots de la méthode installée, de la même façon sur l'accueil, la liste, la page d'un artefact et l'historique, et leur explication vient de la méthode (`req-070`, `prd#d54`, requirement à écrire).
-5. La navigation de la livraison montre le titre de chaque feature avant son nom de dossier (requirement à écrire).
+1. Le panneau de conversation dit en mots simples pourquoi elle est éteinte et ce qu'il y a à faire, et aucun bouton « Actualiser » n'est proposé tant qu'une nouvelle lecture ne peut rien changer (`req-102#ac1`, `req-102#ac2`, `req-102#ac3`, `req-102#ac4`, `req-102#ac5`).
+2. L'accueil de la première ouverture dit en quelques lignes ce qu'est agf-studio et propose trois premiers gestes, le premier étant le prochain pas du vault, sans que la personne ait lu la méthode (`req-103#ac1`, `req-103#ac2`, `req-103#ac3`, `req-103#ac6`).
+3. Chaque compteur de l'accueil dit ce qu'il compte, et chaque ID cité sur l'accueil est accompagné de son titre (`req-104#ac1`, `req-104#ac2`, `req-104#ac3`, `req-106#ac1`, `req-106#ac2`).
+4. Les types et les statuts s'affichent avec les mots de la méthode installée, de la même façon sur l'accueil, la liste, la page d'un artefact et l'historique, et leur explication à la demande vient de la méthode (`req-105#ac1`, `req-105#ac2`, `req-105#ac3`, `req-107#ac1`, `req-107#ac2`, `req-107#ac3`, `prd#d54`).
+5. La navigation de la livraison montre le titre de chaque feature avant son nom de dossier (`req-108#ac1`, `req-108#ac2`).
 
 ## Hypothèses
 
@@ -94,5 +96,8 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d5** · 2026-11-05 · Le front peut dire pourquoi la conversation est éteinte sans nouveau champ pour les cas que le back end observe aujourd'hui : la découverte `GET /api/v2/conversation-capabilities` renvoie `mode` (`reading`, `local-ephemeral`, `local-full`), `activation` (`unavailable` ou `ready`) et `reason` (`runtime-disabled` quand le runtime est éteint, `activation-incomplete` quand `local-full` n'est pas prêt). Le front valide déjà `reason` (`runtime-model.ts`) mais le jette : le panneau dit seulement « Les conversations ne sont pas disponibles dans ce profil. ». Le profil local par défaut (`reading`) renvoie `runtime-disabled`, donc la cause du premier usage est déjà dite. En revanche, Docker absent, images ou version de la méthode non supportées font échouer le démarrage du back end (préflight), sans réponse de découverte, et l'absence de jeton Copilot est propre à l'utilisateur et n'est pas observée à la découverte : le panneau ne peut pas les distinguer, et ne doit pas les deviner. À écrire dans « Évolutions d'interface » quand l'analyste écrit les requirements : (1) aucune opération nouvelle ; (2) le front lit `reason` et choisit le texte à partir de sa valeur, et n'affiche pas « Actualiser » pour `runtime-disabled` ; (3) `dependency-unavailable`, déclarée au contrat mais jamais émise, est soit émise par une sonde réelle soit retirée ; (4) une cause nouvelle (par exemple `docker-unavailable`, `provider-token-missing`, `method-version-unsupported`) n'entre au contrat qu'avec l'observation qui la produit, par ajout à l'énumération de `reason`. Règle de contrat : architecture#d119. Le texte de « comment l'activer » est un texte de produit (réglage du serveur), pas un mot de la méthode : prd#d54 ne s'y applique pas.
   - Raison : Lecture de `agf-studio-back` `main` (`RuntimeV2Controller`, `RuntimeSliceConfiguration`, `RuntimeProductionConfiguration`, `conversations-v2.json`) et du front (`workspace.component.ts`, `runtime-model.ts`, `side-chat.component`) par l'architecte, 2026-11-05.
   - Décidé par : Architect
+- **d6** · 2026-11-05 · Les requirements de la feature sont écrits : req-102 (cap-super-agent), req-103 (cap-administration), req-104, req-105 et req-106 (cap-interface), req-107 et req-108 (cap-consultation), tous proposed et rangés dans la feature. « Terminé quand » cite leurs critères ; « Évolutions d'interface » porte la ligne de la découverte des capacités de conversation (interface conversations, conversations-v2.json, compatible, aucune opération nouvelle, reason lu par le front, dependency-unavailable émise ou retirée au découpage). Le périmètre dit « ce qu'il y a à faire » et non « qui peut l'activer », par ftr-028#d4 ; les trois gestes du bloc de bienvenue concilient « trois premiers gestes » et « un prochain pas » : le premier est le prochain pas. Le comportement de cap-interface est écrit en trois requirements (compteurs, explication à la demande, ID avec titre) parce qu'un requirement porte un seul comportement.
+  - Raison : ftr-028#d2 à d5 ; req-102 à req-108 ; architecture#d119 ; écrans sc-002, sc-010, sc-017 mis à jour (sc-010#d7, sc-002#d6, sc-017#d10).
+  - Décidé par : PM, sur la lecture de l'Analyst et de l'UX Designer
 
 ## Questions ouvertes
