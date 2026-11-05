@@ -28,7 +28,7 @@ Mise en place sans requirement : sty-112 ne peut refuser « OK » pour un jeton 
    **Étant donné** un jeton du vault remplacé
    **Quand** la rotation s'exécute
    **Alors** le CLI est arrêté avec preuve de son arrêt terminal, puis l'auxiliaire est relancé en mode reprise avec les jetons courants, une nouvelle génération et un nouvel identifiant de remise, puis le fence est émis, puis la lecture `remote-probe` vérifie le nouveau jeton
-   **Et** seulement si la sonde dit `accepted`, pending-push puis le commit de travail wip sont poussés et le pod est supprimé
+   **Et** seulement si la sonde dit `accepted`, pending-push puis le commit de travail de la ref `agf-studio/conv-{id}/draft` sont poussés et le pod est supprimé
 
 3. **Une sonde refusée ou sans réponse ne supprime rien** (`sty-118#c3`)
    **Étant donné** une rotation dont la sonde dit `refused`, `unreachable` ou ne répond pas
@@ -68,7 +68,7 @@ Mise en place sans requirement : sty-112 ne peut refuser « OK » pour un jeton 
 - interface conversations (`conversations-v2-connected-v1.json`) — règle `replacementRotation`
 - interface git-auxiliary (`git-auxiliary-secret-scan-1.3.0.yaml`) — lecture `remote-probe`, appliquée par sty-117
 - sty-103 — reprise d'une opération durable et route de reprise
-- sty-104 — suspension, commit de travail wip et rotation d'origine
+- sty-104 — suspension, commit de travail sur la ref `draft` et rotation d'origine
 - sty-109 — écriture des empreintes et de l'identifiant de remise
 - ftr-008#d13, ftr-008#d19, ftr-008#d22, ftr-008#d23
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `refs` passe une carte vide d'empreintes ; aucune comparaison n'existe
@@ -77,4 +77,7 @@ Mise en place sans requirement : sty-112 ne peut refuser « OK » pour un jeton 
 
 - **d1** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
   - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
+  - Décidé par : analyst
+- **d2** · 2026-11-05 · adr-030 et architecture#d117 (2026-11-05) nomment la ref de travail agf-studio/conv-{id}/draft ; le texte est aligné, le critère ne change pas.
+  - Raison : [document] adr-030 (accepté) et architecture#d117 (2026-11-05) : la ref « wip » devient la ref agf-studio/conv-{id}/draft. Seul le vocabulaire du texte vivant change.
   - Décidé par : analyst

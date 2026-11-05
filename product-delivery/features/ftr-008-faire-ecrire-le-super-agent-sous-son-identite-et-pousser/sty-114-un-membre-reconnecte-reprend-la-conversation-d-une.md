@@ -51,7 +51,7 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
 ## Limites
 
 - À ne pas modifier : la fermeture d'une session par déconnexion, expiration ou nouvelle connexion, livrée par `ftr-007` (sty-053).
-- À ne pas modifier : la rétention du pod, le commit de travail sur la branche `wip` et la fermeture explicite d'une conversation (sty-104).
+- À ne pas modifier : la rétention du pod, le commit de travail sur la ref `agf-studio/conv-{id}/draft` et la fermeture explicite d'une conversation (sty-104).
 - La route de reprise du contrat v2 est décrite et non implémentée ; cette tranche s'appuie sur celle de sty-103 et sur le client de sty-105 et n'en écrit pas une seconde.
 
 ## Références
@@ -68,5 +68,11 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeConversations.java` — `stopSession` interrompt les écrivains de la session fermée et marque l'ouverture « session-stopped »
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeRecords.java` — `requireSession` lie une conversation au hachage de la session qui l'a ouverte : une session révoquée ne la lit plus, une autre ne la retrouve pas
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeV2Controller.java` — aucune route de reprise n'y est écrite
+
+## Décisions
+
+- **d1** · 2026-11-05 · adr-030 et architecture#d117 (2026-11-05) nomment la ref de travail agf-studio/conv-{id}/draft ; le texte est aligné, le critère ne change pas.
+  - Raison : [document] adr-030 (accepté) et architecture#d117 (2026-11-05) : la ref « wip » devient la ref agf-studio/conv-{id}/draft. Seul le vocabulaire du texte vivant change.
+  - Décidé par : analyst
 
 ## Questions ouvertes
