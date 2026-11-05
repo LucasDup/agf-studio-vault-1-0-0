@@ -2,7 +2,7 @@
 id: ftr-028
 type: feature
 title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
-status: draft
+status: validated
 template_version: 7
 slice: premier-usage
 kpis: []
@@ -125,6 +125,12 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
   - Décidé par : product owner d'agf-studio
 - **d15** · 2026-11-05 · Points moyens et faibles de la revue (ftr-028#d7, R8 à R12) : le panneau d'indisponibilité est le même pour tout membre, sans mention de rôle ; la « première fois » est mémorisée par navigateur et par espace, et un stockage bloqué revient à une première fois ; les noms accessibles des compteurs traitent le singulier et le zéro ; un identifiant de test est ajouté pour le contrôle d'explication dans l'historique ; les quatre petits écarts de R12 sont repris. Ces points sont appliqués par l'Analyst et l'UX Designer avant le découpage, sans nouvelle validation. Décidé par : product owner d'agf-studio, 2026-11-05.
   - Raison : Décision du product owner d'agf-studio, 2026-11-05, sur les constats R8 à R12 de la revue consignée en ftr-028#d7.
+  - Décidé par : product owner d'agf-studio
+- **d16** · 2026-11-05 · Passage au statut validated confirmé : La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions. ; L'Architect a aussi relu la feature, parce qu'elle touche l'architecture (elle change une interface, ou elle ou un requirement qui la nomme cite un adr).
+  - Raison : confirmé par product-owner
+  - Décidé par : product-owner
+- **d17** · 2026-11-05 · Validée par le product owner d'agf-studio le 2026-11-05 : finalité, périmètre, requirements req-102 à req-108, écrans sc-002, sc-003, sc-004, sc-010, sc-017 et ligne d'interface relus ; place dans l'ordre de livraison selon prd#d55.
+  - Raison : Les lignes de revue du passage à validated (ftr-028#d16) sont satisfaites par les décisions du reviewer et de l'Architect ftr-028#d8, d9, d10 et d12, sur le verdict ftr-028#d7 ; les réponses du product owner sont ftr-028#d13 à d15.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes
