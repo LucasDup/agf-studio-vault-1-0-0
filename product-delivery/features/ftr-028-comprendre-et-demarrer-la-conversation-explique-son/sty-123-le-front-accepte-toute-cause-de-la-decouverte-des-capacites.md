@@ -2,7 +2,7 @@
 id: sty-123
 type: story
 title: "Le front accepte toute cause de la découverte des capacités de conversation"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: []
@@ -53,5 +53,11 @@ Cette story de livraison applique côté front l'évolution compatible de l'inte
   - Raison : ftr-028#d20 demande à l'analyste de reprendre les stories draft ; le retrait de la valeur est porté par sty-124 et suit sty-123 (ftr-028#d11, point 4).
   - Décidé par : analyst
 - **d2** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
+- **d3** · 2026-11-05 · Preuves et exceptions pour le passage à done. [observé] Front (agf-studio-front, commit d849466, fusionné sur main par --no-ff en d8cb8e6) : c1 et c2 prouvés par deux tests de src/app/runtime/runtime-client.spec.ts qui citent sty-123#c1 et sty-123#c2 (valeur inconnue acceptée, `reason` absente normalisée à `null`, un nombre toujours refusé, `ready` avec une cause refusé, les deux valeurs connues et `null` gardées telles quelles) ; c3 par le diff (`git diff --stat 8a78296..d849466` ne liste que runtime-model.ts et runtime-client.spec.ts). Portes de la branche : profil compact `Executed 1432 of 1432 SUCCESS`, ci/lint 0, ci/build 0. Revue indépendante R1 : fusionner, 36 lignes modifiées, aucun P0 ni P1. Exception : aucune.
+  - Raison : Passage à done après fusion de front d8cb8e6 sur main, après revue indépendante.
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
+- **d4** · 2026-11-05 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
   - Décidé par : analyst (délégation du product owner, 2026-11-05)

@@ -2,7 +2,7 @@
 id: ftr-028
 type: feature
 title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
-status: ready
+status: in-progress
 template_version: 7
 slice: premier-usage
 kpis: []

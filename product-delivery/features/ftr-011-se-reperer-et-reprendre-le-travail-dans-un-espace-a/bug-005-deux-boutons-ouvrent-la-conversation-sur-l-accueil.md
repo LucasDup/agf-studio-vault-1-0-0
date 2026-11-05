@@ -77,3 +77,6 @@ La page d'accueil et la conversation latérale décident chacune de leur propre 
 - **d6** · 2026-11-05 · Ligne de la porte done confirmée, critère 3 (aucun changement nécessaire, preuve dans la décision d3) : specs « bug-005 » de workspace-chat-layout.spec.ts, fusionnées sur la branche principale du front au commit 8a78296. Either criteria 1 and 2 hold, or criterion 3 holds with its evidence recorded as a decision.
   - Raison : relecture indépendante du coordinateur (diff html/css + specs), fusion 8a78296, gates ci/lint, Karma 1430, build et csp verts
   - Décidé par : reviewer
+- **d7** · 2026-11-05 · Corrigé et clos. [observé] Le main du front à 8a78296 échouait à son propre ci/unit au profil large (1400 px) sur le test « bug-005: the home has a single entry to the conversation, before and after the panel is hidden » (workspace-chat-layout.spec.ts:628, « home, panel open: Expected 1 to be 0 »), reproduit par le coordinateur sur main intact. Cause : le bouton propre de l'accueil (vault-page.component.ts:28) reste visible à côté du lecteur en largeur large. Correctif : commit 67554b0 (une règle CSS dans workspace-layout.css), fusionné en db2a665 ; profil large `13 of 13 SUCCESS` ensuite.
+  - Raison : Régression du critère de ce bug au profil large, corrigée sur le front.
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
