@@ -1,0 +1,43 @@
+---
+id: sty-130
+type: story
+title: "L'accueil du premier usage dit ce qu'est agf-studio et propose les gestes pour commencer"
+status: draft
+template_version: 4
+requirements: [req-103]
+depends_on: [sty-129]
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-130 · L'accueil du premier usage dit ce qu'est agf-studio et propose les gestes pour commencer
+
+## Description
+
+Cette story ajoute en tête de l'accueil un bloc de bienvenue qui dit en quelques lignes ce qu'est agf-studio et ce que contient le vault, et propose les gestes dont la cible existe, le premier étant le prochain pas du vault, vers req-103 ; le masquage et le retour au bloc sont dans la story suivante.
+
+## Critères d'acceptation
+
+- `req-103#ac1` « Le bloc dit ce qu'est le produit et ce que contient le vault »
+- `req-103#ac2` « Trois gestes, le premier calculé sur l'état du vault »
+- `req-103#ac3` « Sans question ouverte, le premier geste suit le vault »
+- `req-103#ac4` « Un vault vide »
+- `req-103#ac5` « Un viewer n'a pas le geste de conversation »
+- `req-103#ac7` « Afficher le bloc ne bloque rien et n'envoie rien »
+- `req-103#ac8` « Un geste sans cible est omis »
+
+## Limites
+
+- À ne pas modifier : la reprise du travail et son calcul (`req-082`), et la progression de l'espace (`req-047`).
+- À ne pas modifier : le guide de mise en route en quatre étapes de `ftr-004`, que le bloc précède sans le refaire.
+- Le front choisit les gestes d'après l'état que le vault donne (question à reprendre, PRD présent, rôle de la personne) ; il n'en invente aucun.
+
+## Références
+
+- sc-002#st6 — premier usage ; sc-002#st7 — sans question à reprendre ; sc-002#st8 — vault vide ; sc-002#st9 — viewer
+- sc-002 — identifiants `vault-home-welcome`, `vault-home-welcome-intro`, `vault-home-welcome-step`
+- ftr-028#d3 — l'accueil du premier usage précède le guide de `ftr-004`
+- ftr-028#d6 — les trois gestes concilient « trois premiers gestes » et « un prochain pas »
+- `agf-studio-front:src/app/artifacts/vault-overview.component.html` — accueil, qui commence aujourd'hui par la reprise du travail
+- `agf-studio-front:src/app/artifacts/resumption.service.ts` — invitation de reprise qui fournit le premier geste
+- `agf-studio-front:src/app/artifacts/vault-overview.service.ts` — compte du vault pour le texte du bloc

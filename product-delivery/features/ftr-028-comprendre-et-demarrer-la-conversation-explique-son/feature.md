@@ -55,14 +55,14 @@ Aucune opération nouvelle (`ftr-028#d5`, `architecture#d119`). Une évolution d
 
 | Interface | Fichier | Nature | Story |
 |---|---|---|---|
-| `conversations` | `agf-studio-back:contracts/conversations-v2.json` | compatible | |
+| `conversations` | `agf-studio-back:contracts/conversations-v2.json` | compatible | sty-123 |
 
 Le fichier est celui du back end, qui reste la référence ; il n'est pas copié ici. Schéma `Capabilities` (champ `reason`).
 
 - Le front lit `reason` et choisit le texte d'après sa valeur (`runtime-disabled`, `activation-incomplete`, toute autre valeur ou son absence) ; il n'affiche pas « Actualiser » pour `runtime-disabled` (`req-102`).
 - `dependency-unavailable`, déclarée au contrat et jamais émise, est soit émise par une sonde réelle, soit retirée de l'énumération : le choix est de l'architecte au moment du découpage ; tant qu'elle n'est pas émise, le front la traite comme une cause inconnue (`req-102#ac3`).
 - Une cause nouvelle (Docker absent, méthode non supportée, jeton Copilot absent) n'entre dans l'énumération qu'avec l'observation qui la produit, par évolution additive : hors de cette feature.
-- La colonne « Story » reste vide jusqu'au découpage.
+- La colonne « Story » porte la story qui applique chaque ligne (ftr-028#d18).
 
 ## Terminé quand
 
@@ -132,5 +132,13 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d17** · 2026-11-05 · Validée par le product owner d'agf-studio le 2026-11-05 : finalité, périmètre, requirements req-102 à req-108, écrans sc-002, sc-003, sc-004, sc-010, sc-017 et ligne d'interface relus ; place dans l'ordre de livraison selon prd#d55.
   - Raison : Les lignes de revue du passage à validated (ftr-028#d16) sont satisfaites par les décisions du reviewer et de l'Architect ftr-028#d8, d9, d10 et d12, sur le verdict ftr-028#d7 ; les réponses du product owner sont ftr-028#d13 à d15.
   - Décidé par : product owner d'agf-studio
+- **d18** · 2026-11-05 · Découpe de la feature : huit stories de comportement du front (sty-125 balle traçante, sty-126, sty-127, sty-128, sty-129, sty-130, sty-131, sty-132) et deux stories d'interface comptées à part, sty-123 (front, conversations : le front accepte toute cause) et sty-124 (back end, vault-overview : chaque groupe annonce ses statuts). Ordre : sty-123, sty-124, sty-125, sty-126, sty-127, sty-128, sty-129, sty-130, sty-131, sty-132. Parallèle : sty-125, sty-129 et sty-132 n'ont aucun prérequis. Les libellés, les types et les explications se lisent par la route method-help (rubrique lifecycles) déjà servie par le back end : aucune story du back end pour eux. Aucune story ne cite sty-106 : le panneau d'indisponibilité tient dans le profil reading. dependency-unavailable : le front la traite comme une cause inconnue (ftr-028#d14) ; le choix de l'Architect est la question ftr-028#q8, sans effet sur le découpage. Écart de périmètre : sty-124 ajoute un champ compatible à l'interface vault-overview, que la ligne d'interface de la feature ne porte pas ; la ligne et la confirmation sont à l'Architect (sty-124#q1, bloquante pour sty-124), la feature reste validated (D93). Hypothèse [hypothèse] : le sens d'un statut est ce que la méthode donne (genre, conditions, statuts atteignables), sty-125#d1.
+  - Raison : Découpage par l'analyste sur la lecture des requirements req-102 à req-108, des écrans sc-002, sc-003, sc-004, sc-010, sc-017 et du code de agf-studio-front et agf-studio-back (MethodHelpProjection, OverviewGroup, runtime-model.ts, vault-overview.component) ; ftr-028#d13 et d14.
+  - Décidé par : analyste
 
 ## Questions ouvertes
+
+- **q8** · 2026-11-05 · open · La valeur `dependency-unavailable` de `reason` : l'Architect choisit entre une sonde réelle qui l'émet et le retrait de la valeur de l'énumération (ftr-028#d14). Le découpage ne dépend pas de ce choix : le front la traite comme une cause inconnue (sty-123, sty-126), et aucune story du back end n'est cut pour elle.
+  - Posée par : analyste
+  - Responsable : Architect
+  - Bloquante : non
