@@ -2,7 +2,7 @@
 id: sty-123
 type: story
 title: "Le front accepte toute cause de la découverte des capacités de conversation"
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: []
@@ -52,3 +52,6 @@ Cette story de livraison applique côté front l'évolution compatible de l'inte
 - **d1** · 2026-11-05 · [déclaré] La story est alignée sur ftr-028#d20 : les critères sty-123#c2 et sty-123#c3 ne citent plus `dependency-unavailable` comme valeur déclarée, le front la traite comme une cause inconnue, et son retrait du contrat revient à sty-124.
   - Raison : ftr-028#d20 demande à l'analyste de reprendre les stories draft ; le retrait de la valeur est porté par sty-124 et suit sty-123 (ftr-028#d11, point 4).
   - Décidé par : analyst
+- **d2** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)

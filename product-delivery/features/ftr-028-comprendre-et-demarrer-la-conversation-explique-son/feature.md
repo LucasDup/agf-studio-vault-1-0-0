@@ -2,7 +2,7 @@
 id: ftr-028
 type: feature
 title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
-status: validated
+status: ready
 template_version: 7
 slice: premier-usage
 kpis: []
@@ -142,5 +142,30 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d20** · 2026-11-05 · `dependency-unavailable` est retirée de l'énumération de `Capabilities.reason` (`agf-studio-back:contracts/conversations-v2.json`) : aucune sonde réelle ne l'émet (le back end ne l'émet nulle part, `RuntimeV2Controller` renvoie `runtime-disabled` ou `activation-incomplete`), et architecture#d119 veut qu'une valeur ne soit déclarée que si le back end peut l'émettre. Retirer une valeur jamais émise ne casse aucun lecteur. Aucune sonde n'est ajoutée : une cause qui naîtrait d'une observation réelle entrerait plus tard par ajout à l'énumération, hors de cette feature (ftr-028, « Évolutions d'interface »). Le retrait est porté par sty-124, la seule story du back end de la feature : sty-123 ne touche que le front et s'interdit tout changement du contrat du back end (sty-123#c3). Il passe après sty-123 (ordre de ftr-028#d18), pour que le front à jour ait cessé de citer la valeur avant qu'elle ne quitte le contrat (ftr-028#d11, point 4). Conséquence pour le découpage, à reprendre par l'Analyst dans les stories `draft` : sty-124 gagne un critère (le contrat des conversations ne déclare plus `dependency-unavailable` et le back end n'en émet toujours aucune) et, dans ses Limites, l'exception au « contrat de l'aperçu » ; sty-123#c2 et #c3 ne citent plus `dependency-unavailable` comme valeur déclarée (le front la traite comme une cause inconnue) ; la colonne « Story » de la ligne `conversations` porte sty-123 et sty-124.
   - Raison : Réponse à ftr-028#q8, choix confié à l'Architect par ftr-028#d14 : architecture#d119 (une valeur n'est déclarée que si le back end peut l'émettre), ftr-028#d11 (point 4), lecture de `conversations-v2.json`, du back end (aucune émission) et de `runtime-model.ts`, sty-123#c3, 2026-11-05. Une sonde réelle serait une nouvelle story du back end sans besoin du product owner.
   - Décidé par : Architect
+- **d21** · 2026-11-05 · Confirmation par le rôle Developer de la « Évolutions d'interface » de ftr-028 : interface `conversations` (`agf-studio-back:contracts/conversations-v2.json`, compatible, sty-123 et sty-124)
+  - Raison : Lecture de la ligne contre ftr-028#d11, d19 et d20 : changement additif ou retrait d'une valeur jamais émise, réalisable par sty-123 (front) puis sty-124 (back end), sans casser de lecteur.
+  - Décidé par : Developer (délégation du product owner, 2026-11-05)
+- **d22** · 2026-11-05 · Confirmation par le rôle Developer de la « Évolutions d'interface » de ftr-028 : interface `vault-overview` (`agf-studio-back:contracts/openapi.yaml`, compatible, sty-124)
+  - Raison : Lecture de la ligne contre ftr-028#d19 : champ additif lu dans les définitions de la méthode, réalisable par sty-124, un lecteur qui l'ignore lit l'aperçu comme avant.
+  - Décidé par : Developer (délégation du product owner, 2026-11-05)
+- **d23** · 2026-11-05 · Confirmation par le rôle UX designer de la « Évolutions d'interface » de ftr-028 : interface `conversations` (`agf-studio-back:contracts/conversations-v2.json`, compatible, sty-123 et sty-124)
+  - Raison : Le panneau d'indisponibilité choisit son texte d'après la valeur de `reason` et traite toute autre valeur comme une cause inconnue (req-102#ac3, ftr-028#d20) : la ligne sert le parcours.
+  - Décidé par : UX designer (délégation du product owner, 2026-11-05)
+- **d24** · 2026-11-05 · Confirmation par le rôle UX designer de la « Évolutions d'interface » de ftr-028 : interface `vault-overview` (`agf-studio-back:contracts/openapi.yaml`, compatible, sty-124)
+  - Raison : La liste des statuts de chaque groupe permet à la tuile d'écrire ce qu'elle compte (req-104#ac2, sc-002) : la ligne sert le parcours.
+  - Décidé par : UX designer (délégation du product owner, 2026-11-05)
+- **d25** · 2026-11-05 · Confirmation par le rôle PM de la « Évolutions d'interface » de ftr-028 : interface `conversations` (`agf-studio-back:contracts/conversations-v2.json`, compatible, sty-123 et sty-124)
+  - Raison : La ligne sert req-102 et ne change aucune opération (ftr-028#d5, d20) ; le retrait de `dependency-unavailable` est dans le périmètre de la feature (ftr-028#d14, d20).
+  - Décidé par : PM (délégation du product owner, 2026-11-05)
+- **d26** · 2026-11-05 · Confirmation par le rôle PM de la « Évolutions d'interface » de ftr-028 : interface `vault-overview` (`agf-studio-back:contracts/openapi.yaml`, compatible, sty-124)
+  - Raison : La ligne sert req-104#ac2 et reste dans le périmètre de la feature (ftr-028#d19).
+  - Décidé par : PM (délégation du product owner, 2026-11-05)
+- **d27** · 2026-11-05 · Verdict : acceptée — Verdict global : bon. Revue de la décision d'acceptation de ftr-028 pour le build : la feature est cohérente, découpée en dix stories couvertes, et ses interfaces sont confirmées.
+  - Raison : Dimensions : Découpage solide (dix stories, couverture vérifiée par le script, ordre et prérequis de ftr-028#d18) ; Interfaces solide (lignes `conversations` et `vault-overview` confirmées par l'Architect, le Developer, le UX designer et le PM, ftr-028#d11, d19, d21 à d26) ; Stories correcte (sty-123 et sty-124 reprises sur ftr-028#d20 par l'Analyst avant l'acceptation, sty-123#d1 et sty-124#d1). Décisions relues depuis `validated` : d18 (découpe en dix stories, jugée cohérente avec les requirements req-102 à req-108), d19 (champ additif de `vault-overview`, compatible), d20 (retrait de `dependency-unavailable`, porté par sty-124 après sty-123 : l'ordre garde un front à jour avant le retrait), d21 à d26 (confirmations) et les deux décisions d'alignement de sty-123 et sty-124. Constats : [Stories] faible · Hypothèse portée par sty-125#d1 (le sens d'un statut est ce que la route des cycles de vie renvoie ; la méthode n'ajoute pas de phrase de définition) (sty-125#d1) — tagguée `[hypothèse]`, admise par le gate (D110). Correction : à confirmer par le product owner. [Feature] faible · Hypothèses du niveau feature ftr-028#d1 et d3 et deux items de « Hypothèses » restent à confirmer par le product owner (ftr-028). Correction : aucune avant le build, elles ne bloquent pas.
+  - Décidé par : PM (délégation du product owner, 2026-11-05)
+  - Verdict : acceptée
+- **d28** · 2026-11-05 · Passage au statut ready confirmé : Le skill breakdown a découpé les stories de la feature. ; Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. ; Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation.
+  - Raison : confirmé par PM (délégation du product owner, 2026-11-05)
+  - Décidé par : PM (délégation du product owner, 2026-11-05)
 
 ## Questions ouvertes

@@ -2,7 +2,7 @@
 id: sty-125
 type: story
 title: "Le type et le statut de l'aperçu offrent leur explication, lue dans la méthode installée"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-105]
 depends_on: []
@@ -56,3 +56,6 @@ Cette story est la balle traçante : elle lit le libellé et l'explication d'un 
 - **d1** · 2026-11-05 · [hypothèse] Pour un statut, « le sens que la méthode donne » (req-105#ac2) est ce que la route des cycles de vie renvoie : le genre du statut (`kind`), les conditions pour y entrer (`gates`, tirées de `gates_fr`) et les statuts atteignables depuis lui ; la méthode installée ne donne pas de phrase de définition par statut. Le front n'ajoute aucune phrase.
   - Raison : Lecture de MethodHelpProjection (agf-studio-back) et de agf-method/help/cycles-de-vie.md au découpage de ftr-028 : aucune définition par statut n'y est écrite, seulement les portes d'entrée par transition. À confirmer par le product owner à la lecture de la découpe.
   - Décidé par : analyste
+- **d2** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)

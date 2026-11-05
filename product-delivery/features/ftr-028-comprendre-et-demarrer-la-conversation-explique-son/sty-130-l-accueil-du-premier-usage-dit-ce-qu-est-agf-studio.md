@@ -2,7 +2,7 @@
 id: sty-130
 type: story
 title: "L'accueil du premier usage dit ce qu'est agf-studio et propose les gestes pour commencer"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-103]
 depends_on: [sty-129]
@@ -41,3 +41,9 @@ Cette story ajoute en tête de l'accueil un bloc de bienvenue qui dit en quelque
 - `agf-studio-front:src/app/artifacts/vault-overview.component.html` — accueil, qui commence aujourd'hui par la reprise du travail
 - `agf-studio-front:src/app/artifacts/resumption.service.ts` — invitation de reprise qui fournit le premier geste
 - `agf-studio-front:src/app/artifacts/vault-overview.service.ts` — compte du vault pour le texte du bloc
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)

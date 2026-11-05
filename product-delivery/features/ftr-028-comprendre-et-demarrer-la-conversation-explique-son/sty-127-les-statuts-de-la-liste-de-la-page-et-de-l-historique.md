@@ -2,7 +2,7 @@
 id: sty-127
 type: story
 title: "La liste, la page et l'historique écrivent les types et les statuts avec les mots de la méthode et les expliquent"
-status: draft
+status: ready
 template_version: 4
 requirements: [req-105, req-107]
 depends_on: [sty-125]
@@ -40,3 +40,9 @@ Cette story reprend le libellé et le contrôle d'explication de la balle traça
 - `agf-studio-front:src/app/artifacts/artifact-list.component.html` — ligne de la liste
 - `agf-studio-front:src/app/artifacts/artifact-page.component.html` — tag et pastille de la page
 - `agf-studio-front:src/app/artifacts/artifact-history.component.html` — statut et transition de chaque entrée de l'historique
+
+## Décisions
+
+- **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)

@@ -2,7 +2,7 @@
 id: sty-124
 type: story
 title: "Le back end dit quels statuts chaque groupe de l'aperçu additionne"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-104]
 depends_on: []
@@ -56,5 +56,8 @@ Cette story applique l'évolution compatible de l'interface vault-overview : cha
 - **d1** · 2026-11-05 · [déclaré] La story est alignée sur ftr-028#d20 : le critère sty-124#c3 ajoute le retrait de `dependency-unavailable` du contrat des conversations (le back end n'en émet toujours aucune), et les Limites nomment cette exception au contrat de l'aperçu.
   - Raison : ftr-028#d20 demande à l'analyste de reprendre les stories draft ; sty-124 est la seule story du back end de la feature.
   - Décidé par : analyst
+- **d2** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-028 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
+  - Décidé par : analyst (délégation du product owner, 2026-11-05)
 
 ## Questions ouvertes
