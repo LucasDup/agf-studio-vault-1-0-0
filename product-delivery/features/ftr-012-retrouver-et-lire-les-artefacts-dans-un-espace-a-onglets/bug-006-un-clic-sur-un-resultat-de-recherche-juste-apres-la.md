@@ -2,7 +2,7 @@
 id: bug-006
 type: bug
 title: "Un clic sur un résultat de recherche juste après la saisie n'ouvre rien"
-status: ready
+status: in-progress
 template_version: 3
 severity: P3
 requirements: [req-077]
@@ -63,3 +63,6 @@ Le focus du champ ou la fermeture du panneau au moment du clic peut aussi absorb
 - **d2** · 2026-11-05 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-11-05 · [observé] Critère 3 : le signalement ne se reproduit pas sur le front ba8e2b2. Trois rejouements au pointeur réel (test à la souris dans Chrome, résultat touché au point où il est dessiné, mousedown puis mouseup puis click, le focus passant du champ au lien) ouvrent l'artefact : clic juste après la frappe, le champ focalisé ; clic après trois frappes enchaînées ; clic sur un résultat arrivé alors que la liste des artefacts se chargeait encore. Sur la branche fix/bug-005-006 (commit 245c693), preuve : workspace.component.spec.ts, trois tests « bug-006 ». Pas de nombre d'essais ni de délai dans la revue ; une piste non traitée : seuls le titre et l'ID du résultat sont dans le lien, un clic sur le type, la pastille de statut ou le remplissage de la ligne n'ouvre rien .
+  - Raison : Aucun changement n'est justifié sans reproduction ; la piste de la ligne cliquable est à décider par le product owner.
+  - Décidé par : analyste

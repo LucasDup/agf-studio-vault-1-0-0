@@ -2,7 +2,7 @@
 id: bug-005
 type: bug
 title: "Deux boutons ouvrent la conversation sur l'accueil quand elle est disponible"
-status: ready
+status: in-progress
 template_version: 3
 severity: P3
 requirements: []
@@ -65,3 +65,6 @@ La page d'accueil et la conversation latérale décident chacune de leur propre 
 - **d2** · 2026-11-05 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d3** · 2026-11-05 · [observé] Critère 3 : aucun changement du code n'est nécessaire. Le lanceur du coin est masqué sur l'accueil quand la conversation est fermée depuis le front c586f80 (2026-11-03), postérieur à la revue du 2026-10-31 (front 65ea5cb) ; l'accueil en mode local-ephemeral n'a que le bouton « Ouvrir la conversation » de la page, avant l'ouverture et après « Masquer », et une page autre que l'accueil garde le lanceur seul. Rejoué sur la branche fix/bug-005-006 (commit 90fb460), preuve : workspace-chat-layout.spec.ts, deux tests « bug-005 », qui passent sur le code actuel. Le design garde l'entrée de l'accueil (sc-002 : l'accueil commence par une demande de conversation) et le lanceur fixe des autres pages (sc-017#d2).
+  - Raison : Le bug 005 décrit un état antérieur à c586f80 ; les tests verrouillent l'état actuel.
+  - Décidé par : analyste
