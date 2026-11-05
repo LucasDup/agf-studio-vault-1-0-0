@@ -20,6 +20,7 @@ adrs: []
 
 Tant que la conversation n'est pas disponible, le système doit afficher dans le panneau de conversation la cause lue dans la découverte des capacités de conversation (son champ `reason`), en mots simples, avec ce qu'il y a à faire, et ne proposer l'action « Actualiser » que si une nouvelle lecture peut changer cette cause.
 Si la découverte ne donne aucune cause connue, alors le système doit dire que la conversation n'est pas disponible sans nommer de cause.
+Si la découverte elle-même échoue, alors le système doit dire que l'état de la conversation n'a pas pu être lu, sans nommer de cause, et proposer « Actualiser ».
 
 ## Critères d'acceptation
 
@@ -40,7 +41,8 @@ Mais l'élément `conversation-unavailable-refresh` n'est pas affiché
 Quand un membre de l'espace ouvre le panneau de conversation
 Alors le texte de `conversation-unavailable-cause` est différent de celui de `reason` `runtime-disabled`
 Et `conversation-unavailable-refresh` est affiché
-Et quand la découverte répond ensuite `activation` `ready`, le panneau d'indisponibilité disparaît et la conversation s'ouvre
+Et quand la personne actionne `conversation-unavailable-refresh` et que la découverte répond ensuite `activation` `ready`, le panneau d'indisponibilité disparaît et la conversation s'ouvre
+Et quand la découverte répond de nouveau `unavailable`, le panneau reste affiché, sans message ni conversation créés
 ```
 
 ### ac3 · Une cause inconnue n'est pas devinée
@@ -55,8 +57,8 @@ Et `conversation-unavailable-refresh` est affiché
 ### ac4 · Des mots simples, le détail technique à la demande
 
 ```gherkin
-Étant donné la découverte qui répond `reason` `runtime-disabled`
-Quand un membre de l'espace lit le panneau
+Étant donné la découverte qui répond `reason` `runtime-disabled`, puis `reason` `activation-incomplete`
+Quand un membre de l'espace lit le panneau, pour chacune des deux causes
 Alors `conversation-unavailable-cause` et `conversation-unavailable-action` ne contiennent ni nom de réglage, ni nom de commande, ni nom de variable, et ne désignent aucun rôle à qui s'adresser
 Et `conversation-unavailable-detail` est replié par défaut et, ouvert, donne le réglage du serveur à changer
 ```
@@ -69,6 +71,16 @@ Quand un membre de l'espace ouvre le panneau, puis tente d'écrire
 Alors aucun champ `conversation-input` n'est proposé et aucun message n'est envoyé
 Et aucune conversation n'est créée
 Et la page de l'artefact affichée à côté reste lisible
+```
+
+### ac6 · La lecture de la découverte échoue
+
+```gherkin
+Étant donné un serveur dont la lecture de la découverte des capacités de conversation échoue (réponse en erreur, délai dépassé ou serveur injoignable)
+Quand un membre de l'espace ouvre le panneau de conversation
+Alors `conversation-unavailable-cause` dit que l'état de la conversation n'a pas pu être lu, sans nommer de cause
+Et `conversation-unavailable-refresh` est affiché
+Et aucun champ `conversation-input` n'est proposé et aucun message n'est envoyé
 ```
 
 ## Sources

@@ -45,7 +45,7 @@ Et il liste les statuts que la méthode permet d'atteindre depuis `ready`, écri
 ### ac3 · L'explication d'une transition dit ce qu'elle demande
 
 ```gherkin
-Étant donné une transition `draft` vers `ready` affichée dans l'historique d'un artefact de type `feature`
+Étant donné une transition `validated` vers `ready` affichée dans l'historique d'un artefact de type `feature`
 Quand la personne ouvre l'explication de cette transition
 Alors `method-explanation-text` écrit les conditions que la méthode installée pose pour entrer dans `ready`
 ```
@@ -53,7 +53,7 @@ Alors `method-explanation-text` écrit les conditions que la méthode installée
 ### ac4 · Une explication absente est dite indisponible
 
 ```gherkin
-Étant donné une méthode installée dont la lecture de l'explication d'un statut échoue ou ne donne rien
+Étant donné une méthode installée dont la lecture de l'explication d'un statut échoue, dépasse le délai ou ne donne rien
 Quand la personne ouvre l'explication de ce statut
 Alors `method-explanation-unavailable` dit que l'explication est indisponible
 Et aucun texte générique n'est présenté comme celui de la méthode installée

@@ -49,6 +49,7 @@ Et les deux autres ouvrent le PRD du produit, puis la conversation
 Étant donné un vault sans question ouverte à reprendre et dont le PRD existe
 Quand l'accueil s'affiche pour la première fois
 Alors le premier geste ouvre le PRD du produit
+Et `vault-home-welcome-step` compte deux gestes, le PRD puis la conversation, sans répéter le PRD
 Et aucun geste ne désigne un travail inexistant
 ```
 
@@ -86,6 +87,16 @@ Et quand elle ouvre `shell-welcome-link` dans la navigation, le bloc s'affiche d
 Quand la personne ouvre un artefact par la navigation sans suivre aucun geste
 Alors l'artefact s'ouvre
 Et aucune conversation n'est créée et aucun message n'est envoyé
+```
+
+### ac8 · Un geste sans cible est omis
+
+```gherkin
+Étant donné un vault non vide, sans question ouverte à reprendre et sans PRD
+Quand l'accueil s'affiche pour la première fois à un utilisateur de l'espace
+Alors `vault-home-welcome-step` ne propose que les gestes dont la cible existe, ici la conversation
+Et aucun geste n'ouvre une page absente
+Et un viewer, dans le même cas, voit `vault-home-welcome-intro` sans aucun geste
 ```
 
 ## Sources
