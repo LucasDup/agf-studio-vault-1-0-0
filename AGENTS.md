@@ -29,3 +29,12 @@ below to behave like the super-agent of this method but this is not mandatory.
     operations. Copilot-specific UI, permissions, and hooks are not automatically
     configured in Codex; keep the active Codex permission boundaries.
 ```
+
+## Git housekeeping (mandatory)
+
+- `main` of the vault and of each repository under `repositories/` is the only long-lived branch. It is the same line on this Mac, on GitLab and on GitHub (same commits, same hashes): every commit is made with the configured git identity, and nothing on `main` is rewritten.
+- A change is built on one short-lived branch, `build/<ticket-id>-<slug>` or `fix/<slug>`, from the tip of `main`, in a worktree under `repositories/<repo>-wt/<branch-slug>/`; never under `/private/tmp` or anywhere else.
+- A branch lives until its review and merge; its worktree and the branch, local and remote, are removed in the same step as the merge. An abandoned branch is deleted the day it is abandoned.
+- Before any merge or push, `git branch --no-merged main` and `git worktree list` are read and anything stale is removed first.
+- The vault keeps nothing untracked: no repository copy under `inbox/`, which holds documents only.
+- After a history reset, GitHub `main` is realigned once by a force-push; otherwise every push is fast-forward only.
