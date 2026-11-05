@@ -2,7 +2,7 @@
 id: req-102
 type: requirement
 title: Dire pourquoi la conversation n'est pas disponible et quoi faire
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -112,3 +112,6 @@ Et aucun élément du panneau ne nomme le rôle de la personne ni ne la renvoie 
 - **d1** · 2026-11-05 · Le panneau d'indisponibilité est le même pour tout membre, sans mention de rôle : critère ac7 ajouté (viewer et autre membre voient les mêmes éléments, sans rôle nommé), et le nom du champ `reason` sorti de l'énoncé vers les sources. Aucun critère existant ne disait le contraire.
   - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R8 et le constat faible sur `reason` de la revue ftr-028#d7.
   - Décidé par : Analyst
+- **d2** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst

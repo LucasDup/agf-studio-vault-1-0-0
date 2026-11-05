@@ -2,7 +2,7 @@
 id: req-107
 type: requirement
 title: Lire les types et les statuts de la liste et de la page avec les mots de la méthode
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -75,3 +75,6 @@ Alors la pastille écrit le libellé que la méthode installée donne à `accept
 - **d2** · 2026-11-05 · req-107#ac1, #ac2 et #ac4 : la liste, la page et l'historique écrivent le statut par son libellé (`label`) que la méthode installée donne, le type tel que la méthode l'écrit ; l'identifiant du statut se lit dans le panneau d'explication ; req-107#ac3 inchangé, la même explication partout.
   - Raison : Décision ftr-028#d13 du product owner d'agf-studio, 2026-11-05 (réponse à ftr-028#q6) ; précise ftr-028#d2.
   - Décidé par : Analyst
+- **d3** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst

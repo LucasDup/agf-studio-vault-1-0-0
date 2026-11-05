@@ -2,7 +2,7 @@
 id: req-103
 type: requirement
 title: Accueillir une personne au premier usage en quelques lignes
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -121,3 +121,6 @@ Et un viewer, dans le même cas, voit `vault-home-welcome-intro` sans aucun gest
 - **d1** · 2026-11-05 · req-103#ac6 : la « première fois » est mémorisée par navigateur et par espace ; un stockage bloqué revient à une première fois, sans erreur ; après le lien « Bienvenue », un rechargement ne réaffiche pas le bloc. La source est mise à jour.
   - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R9 et constat faible sur le rechargement de la revue ftr-028#d7.
   - Décidé par : Analyst
+- **d2** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst

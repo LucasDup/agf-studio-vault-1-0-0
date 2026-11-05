@@ -2,7 +2,7 @@
 id: req-047
 type: requirement
 title: Voir la progression de l'espace jusqu'à une documentation complète
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -123,3 +123,6 @@ Alors la ligne opportunity dit « 1/3 »
 - **d3** · 2026-11-01 · Verdict global : excellent — précision, observabilité et périmètre solides ; les neuf critères distinguent les types absents, exclus, les opportunities promues, la complétude, l'indisponibilité et la fraîcheur distante. Le droit d'ouvrir une conversation reste celui du membre : la progression ne l'élargit pas. Aucun critère n'est retiré.
   - Raison : Revue indépendante demandée par le coordinateur ; checklist requirement et lecture des ADR-015/023/025, puis lentilles adversarial et edge-case-hunter. Les chemins techniques de lecture conditionnelle, d'accès et de cohérence de révision sont explicités dans le contrat de ftr-027, pas comme nouveaux comportements produit.
   - Décidé par : reviewer
+- **d4** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst

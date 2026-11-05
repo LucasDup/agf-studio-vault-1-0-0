@@ -2,7 +2,7 @@
 id: req-105
 type: requirement
 title: Expliquer à la demande un type, un statut ou une transition
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -98,3 +98,6 @@ Et aucune écriture n'a été faite dans le vault
 - **d3** · 2026-11-06 · [hypothèse] req-105#ac5 : après un clic hors du panneau, le focus reste où la personne a cliqué (R3 P2, sty-127) ; la source est à mettre à jour par l'Analyst. Échap rend toujours le focus au contrôle d'explication. Le critère dit encore que le focus revient sur le contrôle dans les deux cas ; le code et ses tests, fusionnés en front 98dc2e7, ne le font plus pour le clic extérieur.
   - Raison : Écart entre le texte du critère et le comportement construit par sty-127 (correction de focus du R3 P2) ; le texte du critère n'est pas réécrit ici. Délégation du product owner, 2026-11-06.
   - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d4** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst

@@ -2,7 +2,7 @@
 id: req-104
 type: requirement
 title: Dire sur l'accueil ce que chaque chiffre compte
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -70,3 +70,6 @@ Et la mise en forme du nombre est celle du front, non un mot de la méthode
 - **d2** · 2026-11-05 · req-104#ac1 et #ac3 : le statut s'écrit par son libellé (`label`) que la méthode installée donne, lu par `agf-method resolve --artefact <type>` ; le type s'écrit comme la méthode l'écrit (elle ne lui donne pas de libellé) ; aucune table de traduction dans agf-studio.
   - Raison : Décision ftr-028#d13 du product owner d'agf-studio, 2026-11-05 (réponse à ftr-028#q6) ; signalé par le rapport de VLT-49.
   - Décidé par : Analyst
+- **d3** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst
+  - Décidé par : analyst
