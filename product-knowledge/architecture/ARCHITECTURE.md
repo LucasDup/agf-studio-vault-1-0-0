@@ -631,3 +631,21 @@ _3 décisions remplacées, voir l'historique._
 - **d110** · 2026-11-03 · [déclaré] (product owner d'agf-studio, 2026-11-03) architecture#q28 (pratiques EKS, Kubernetes et CloudFront) n'est pas répondue : le product owner la donnera plus tard. Elle reste ouverte et non bloquante. Elle n'est pas nécessaire pour accepter le périmètre de ftr-014 ; elle l'est avant de construire les stories de déploiement partagé (ftr-014, « Terminé quand » n° 5).
   - Raison : Instruction du product owner du 2026-11-03, consignée par l'analyste (exécution headless) ; aucune question n'est fermée ici.
   - Décidé par : exécution headless
+- **d111** · 2026-11-05 · Passage de adr-028 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner
+  - Décidé par : product owner
+- **d112** · 2026-11-05 · Passage de adr-029 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par product owner
+  - Décidé par : product owner
+- **d113** · 2026-11-05 · EKS : le back end sur EKS est le même cœur (image, domaine, journal, protocole signé, opérations durables) mais pas le même chemin de reprise : la pile de relance sur volumes retenus reste dans l'adapter Docker et n'est pas portée. Tant que le spike EKS (SP-1 : images sous `restricted`, secrets montés, contrôle sous un autre utilisateur, NetworkPolicy, temps de démarrage p95 ≤ 20 s images présentes, comportement à la perte d'un nœud) n'a pas réussi, le MVP est « Docker sur un hôte unique » et l'accès à un cluster est demandé à l'équipe AWS (architecture#q28). Cette décision précise adr-025 sans le modifier. Décidé par : product owner d'agf-studio.
+  - Raison : revue contradictoire de l'architecture logicielle du 2026-11-04 (inbox/revue-architecture-logicielle-2026-11-04.md, § 8) et revue de préparation à Kubernetes (rapport ARCH-02) ; le chemin de reprise sur volumes retenus est propre à Docker et sa portabilité sur EKS n'est pas prouvée.
+  - Décidé par : product owner d'agf-studio
+- **d114** · 2026-11-05 · v1 : le retrait de l'API de conversation v1 est daté au jour où sty-106 est prouvée ; d'ici là v1 est marquée `deprecated` dans `contracts/openapi.yaml` par une story. Décidé par : product owner d'agf-studio.
+  - Raison : revue contradictoire de l'architecture logicielle du 2026-11-04 (inbox/revue-architecture-logicielle-2026-11-04.md, § 8) et revue de préparation à Kubernetes (rapport ARCH-02) ; deux versions de l'API de conversation coexistent et le retrait de v1 ne doit pas dépendre d'une date arbitraire.
+  - Décidé par : product owner d'agf-studio
+- **d115** · 2026-11-05 · Couches : adr-012 s'étend au runtime. Un ADR de couches qui ramène `infrastructure/runtime` sous l'hexagone est écrit avant toute nouvelle story du runtime (hors corrections de reprise déjà planifiées). Décidé par : product owner d'agf-studio.
+  - Raison : revue contradictoire de l'architecture logicielle du 2026-11-04 (inbox/revue-architecture-logicielle-2026-11-04.md, § 8) et revue de préparation à Kubernetes (rapport ARCH-02) ; le runtime échappe aujourd'hui aux règles de dépendance d'adr-012.
+  - Décidé par : product owner d'agf-studio
+- **d116** · 2026-11-05 · Socle : Spring Boot passe tout de suite au dernier correctif 3.5.x et nginx à une branche supportée, avec digests épinglés. Spring Boot 4 et Angular sont décidés à la revue d'adr-002 le 2026-11-15. Décidé par : product owner d'agf-studio.
+  - Raison : revue contradictoire de l'architecture logicielle du 2026-11-04 (inbox/revue-architecture-logicielle-2026-11-04.md, § 8) et revue de préparation à Kubernetes (rapport ARCH-02) ; les versions du socle doivent rester supportées et reproductibles, les montées majeures attendent la revue d'adr-002.
+  - Décidé par : product owner d'agf-studio

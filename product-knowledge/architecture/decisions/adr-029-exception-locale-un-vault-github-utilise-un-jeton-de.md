@@ -2,7 +2,7 @@
 id: adr-029
 type: adr
 title: "Exception locale : un vault GitHub utilise un jeton de repository distinct du jeton de connexion Copilot"
-status: proposed
+status: accepted
 template_version: 1
 kind: exception
 supersedes: null

@@ -2,7 +2,7 @@
 id: adr-024
 type: adr
 title: "Une conversation tourne dans son pod de session sur sa branche agf-studio/conv-{id}-{slug}, poussée à chaque commit approuvé, et fusionne en avance rapide sur « OK » par des opérations durables, après un agf-method check de l'arbre rebasé"
-status: accepted
+status: superseded
 template_version: 1
 kind: decision
 supersedes: null
