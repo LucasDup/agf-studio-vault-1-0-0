@@ -2,7 +2,7 @@
 id: bug-005
 type: bug
 title: "Deux boutons ouvrent la conversation sur l'accueil quand elle est disponible"
-status: in-progress
+status: done
 template_version: 3
 severity: P3
 requirements: []
@@ -68,3 +68,12 @@ La page d'accueil et la conversation latérale décident chacune de leur propre 
 - **d3** · 2026-11-05 · [observé] Critère 3 : aucun changement du code n'est nécessaire. Le lanceur du coin est masqué sur l'accueil quand la conversation est fermée depuis le front c586f80 (2026-11-03), postérieur à la revue du 2026-10-31 (front 65ea5cb) ; l'accueil en mode local-ephemeral n'a que le bouton « Ouvrir la conversation » de la page, avant l'ouverture et après « Masquer », et une page autre que l'accueil garde le lanceur seul. Rejoué sur la branche fix/bug-005-006 (commit 90fb460), preuve : workspace-chat-layout.spec.ts, deux tests « bug-005 », qui passent sur le code actuel. Le design garde l'entrée de l'accueil (sc-002 : l'accueil commence par une demande de conversation) et le lanceur fixe des autres pages (sc-017#d2).
   - Raison : Le bug 005 décrit un état antérieur à c586f80 ; les tests verrouillent l'état actuel.
   - Décidé par : analyste
+- **d4** · 2026-11-05 · Ligne de la porte done confirmée, critère 3 (aucun changement nécessaire, preuve dans la décision d3) : specs « bug-005 » de workspace-chat-layout.spec.ts, fusionnées sur la branche principale du front au commit 8a78296. Either criteria 1 and 2 hold, or criterion 3 holds with its evidence recorded as a decision.
+  - Raison : relecture indépendante du coordinateur (diff html/css + specs), fusion 8a78296, gates ci/lint, Karma 1430, build et csp verts
+  - Décidé par : reviewer
+- **d5** · 2026-11-05 · Passage au statut done confirmé : Soit les critères 1 et 2 sont tenus, soit le critère 3 est tenu et sa preuve est enregistrée dans une décision.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d6** · 2026-11-05 · Ligne de la porte done confirmée, critère 3 (aucun changement nécessaire, preuve dans la décision d3) : specs « bug-005 » de workspace-chat-layout.spec.ts, fusionnées sur la branche principale du front au commit 8a78296. Either criteria 1 and 2 hold, or criterion 3 holds with its evidence recorded as a decision.
+  - Raison : relecture indépendante du coordinateur (diff html/css + specs), fusion 8a78296, gates ci/lint, Karma 1430, build et csp verts
+  - Décidé par : reviewer

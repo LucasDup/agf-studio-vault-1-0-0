@@ -2,7 +2,7 @@
 id: bug-006
 type: bug
 title: "Un clic sur un résultat de recherche juste après la saisie n'ouvre rien"
-status: in-progress
+status: done
 template_version: 3
 severity: P3
 requirements: [req-077]
@@ -69,3 +69,12 @@ Le focus du champ ou la fermeture du panneau au moment du clic peut aussi absorb
 - **d4** · 2026-11-05 · [observé] Corrigé : la ligne entière ouvre l'artefact (commit 23f6da0, branche fix/bug-005-006). Le lien de la ligne contient maintenant le titre, l'ID, le type et la pastille ; le remplissage appartient au lien, qui reste le seul élément focalisable du résultat. Preuve : workspace.component.spec.ts, test « bug-006 : un clic sur le remplissage ou la pastille de la ligne ouvre l'artefact », qui échoue sur l'ancien balisage et passe après. Critère 1 ; les trois rejouements de d3 restent verts. Ceci remplace le critère 3 retenu en d3 pour bug-006.
   - Raison : La piste de d3 (seuls titre et ID dans le lien) est traitée à la demande du coordinateur.
   - Décidé par : analyste
+- **d5** · 2026-11-05 · Ligne de la porte done confirmée, critère 1 (les tests couvrent la correction, d4) : la ligne entière ouvre l'artefact, commit 8a78296 sur la branche principale du front ; le test de la ligne échoue sur l'ancien balisage. Either criteria 1 and 2 hold, or criterion 3 holds with its evidence recorded as a decision.
+  - Raison : relecture indépendante du coordinateur (diff html/css + specs), fusion 8a78296, gates ci/lint, Karma 1430, build et csp verts
+  - Décidé par : reviewer
+- **d6** · 2026-11-05 · Passage au statut done confirmé : Soit les critères 1 et 2 sont tenus, soit le critère 3 est tenu et sa preuve est enregistrée dans une décision.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d7** · 2026-11-05 · Ligne de la porte done confirmée, critère 1 (les tests couvrent la correction, d4) : la ligne entière ouvre l'artefact, commit 8a78296 sur la branche principale du front ; le test de la ligne échoue sur l'ancien balisage. Either criteria 1 and 2 hold, or criterion 3 holds with its evidence recorded as a decision.
+  - Raison : relecture indépendante du coordinateur (diff html/css + specs), fusion 8a78296, gates ci/lint, Karma 1430, build et csp verts
+  - Décidé par : reviewer
