@@ -18,7 +18,7 @@ adrs: []
 
 ## Requirement
 
-Quand le système affiche un type, un statut ou une transition d'artefact, il doit écrire sa valeur comme la méthode installée dans le vault l'écrit et offrir, à la demande, l'explication que cette méthode en donne, lue par ses commandes.
+Quand le système affiche un type, un statut ou une transition d'artefact, il doit l'écrire comme la méthode installée dans le vault l'écrit (pour un statut, son libellé français) et offrir, à la demande, l'explication que cette méthode en donne, lue par ses commandes.
 Si la méthode installée ne donne pas l'explication, alors le système doit dire qu'elle est indisponible, sans texte de remplacement.
 
 ## Critères d'acceptation
@@ -29,6 +29,7 @@ Si la méthode installée ne donne pas l'explication, alors le système doit dir
 Étant donné un vault dont la méthode installée définit le type `capability` avec une description « D1 »
 Quand la personne ouvre l'explication du type `capability` par `method-explanation-trigger`
 Alors `method-explanation-text` écrit « D1 »
+Et le panneau `method-explanation` écrit l'identifiant du type, `capability`
 Et `method-explanation-source` nomme la définition du type dans la méthode installée
 Et quand la définition installée devient « D2 » et que la page est rechargée, le même contrôle écrit « D2 »
 ```
@@ -38,8 +39,11 @@ Et quand la définition installée devient « D2 » et que la page est rechargé
 ```gherkin
 Étant donné un artefact de type `feature` au statut `ready`
 Quand la personne ouvre l'explication de son statut
-Alors `method-explanation-text` écrit le sens que la méthode installée donne à `ready` pour ce type
-Et il liste les statuts que la méthode permet d'atteindre depuis `ready`, écrits tels que la méthode les écrit
+Alors le statut est affiché par son libellé (`label`) que la méthode installée donne à `ready` pour ce type, lu par `agf-method resolve --artefact feature`
+Et le panneau `method-explanation` écrit l'identifiant du statut, `ready`
+Et `method-explanation-text` écrit le sens que la méthode installée donne à `ready` pour ce type
+Et il liste les statuts que la méthode permet d'atteindre depuis `ready`, chacun écrit par son libellé (`label`)
+Et aucun libellé ne vient d'une table de traduction d'agf-studio (`ftr-028#d13`)
 ```
 
 ### ac3 · L'explication d'une transition dit ce qu'elle demande
@@ -47,7 +51,7 @@ Et il liste les statuts que la méthode permet d'atteindre depuis `ready`, écri
 ```gherkin
 Étant donné une transition `validated` vers `ready` affichée dans l'historique d'un artefact de type `feature`
 Quand la personne ouvre l'explication de cette transition
-Alors `method-explanation-text` écrit les conditions que la méthode installée pose pour entrer dans `ready`
+Alors `method-explanation-text` écrit les conditions que la méthode installée pose pour entrer dans `ready` (`gates_fr` de `agf-method resolve --artefact feature`)
 ```
 
 ### ac4 · Une explication absente est dite indisponible
@@ -77,7 +81,7 @@ Et aucune écriture n'a été faite dans le vault
 
 ## Hors périmètre
 
-- Une traduction des valeurs : des libellés français sont un feedback à la méthode, pas un dictionnaire dans agf-studio (`prd#d54`).
+- Une traduction des valeurs par agf-studio : les libellés français sont ceux de la méthode installée (`label`), pas un dictionnaire dans agf-studio (`prd#d54`, `ftr-028#d13`).
 - Les rubriques Méthode, qui expliquent la méthode entière : `req-083`.
 - La pastille elle-même et ses couleurs : `req-070`.
 - Les phrases exactes de l'explication : ce sont celles de la méthode.
@@ -87,4 +91,7 @@ Et aucune écriture n'a été faite dans le vault
 
 - **d1** · 2026-11-05 · req-105#ac5 : l'ouverture de l'explication est vérifiée au pointeur (fermeture par un clic hors de l'explication) comme au clavier ; le choix de statut ne change dans aucun des deux cas.
   - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat faible R12 de la revue ftr-028#d7.
+  - Décidé par : Analyst
+- **d2** · 2026-11-05 · req-105#ac2 : le statut s'affiche par son libellé (`label`) de la méthode installée, et le panneau d'explication écrit l'identifiant du statut ; req-105#ac1 : le panneau écrit l'identifiant du type ; req-105#ac3 : les conditions viennent de `gates_fr`. Les statuts atteignables sont écrits par leur libellé. La phrase sur un feedback à la méthode est retirée du hors périmètre.
+  - Raison : Décision ftr-028#d13 du product owner d'agf-studio, 2026-11-05 : libellés lus par la méthode, identifiant technique dans le panneau d'explication, aucune table propre au produit.
   - Décidé par : Analyst

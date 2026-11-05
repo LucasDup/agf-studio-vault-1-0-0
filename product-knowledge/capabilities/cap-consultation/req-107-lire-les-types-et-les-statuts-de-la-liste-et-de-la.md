@@ -27,7 +27,7 @@ Quand le système affiche le type et le statut d'un artefact dans la liste, sur 
 ```gherkin
 Étant donné un artefact de type `requirement` au statut `in-progress`
 Quand sa ligne `artifact-list-row` s'affiche
-Alors `artifact-list-row-type` écrit « requirement » et la pastille `artifact-list-row-status` écrit « in-progress », sans traduction
+Alors `artifact-list-row-type` écrit « requirement » et la pastille `artifact-list-row-status` écrit le libellé (`label`) que la méthode installée donne à `in-progress` pour ce type, « En cours » dans la méthode installée ici, lu par `agf-method resolve --artefact requirement`, sans table de traduction d'agf-studio
 Et chacun des deux offre `method-explanation-trigger`
 ```
 
@@ -36,7 +36,7 @@ Et chacun des deux offre `method-explanation-trigger`
 ```gherkin
 Étant donné le même artefact
 Quand sa page s'affiche
-Alors le tag `artifact-page-tag` écrit « requirement » et `artifact-page-status-badge` écrit « in-progress »
+Alors le tag `artifact-page-tag` écrit « requirement » et `artifact-page-status-badge` écrit le libellé de `in-progress`, comme dans la liste
 Et ces deux textes sont identiques à ceux de la ligne de la liste et de l'accueil
 ```
 
@@ -53,7 +53,7 @@ Alors `method-explanation-text` écrit « E1 » dans les trois écrans
 ```gherkin
 Étant donné un artefact de type `adr` au statut `accepted`, que les familles du design ne rangent pas (`req-070#ac3`)
 Quand sa ligne et sa page s'affichent
-Alors la pastille écrit « accepted » et offre son explication lue dans la méthode installée
+Alors la pastille écrit le libellé que la méthode installée donne à `accepted` pour le type `adr` et offre son explication lue dans la méthode installée, qui écrit l'identifiant `accepted`
 ```
 
 ## Sources
@@ -65,10 +65,13 @@ Alors la pastille écrit « accepted » et offre son explication lue dans la mé
 
 - Les couleurs et les familles de la pastille : `req-070`, `req-017`.
 - Le contenu de l'explication et son indisponibilité : `req-105`.
-- Des libellés français : un feedback à la méthode (`prd#d54`).
+- Une table de libellés propre à agf-studio : les libellés sont ceux de la méthode installée (`prd#d54`, `ftr-028#d13`).
 
 ## Décisions
 
 - **d1** · 2026-11-05 · req-107#ac3 cite l'identifiant de test `artifact-history-explanation-trigger` pour ouvrir l'explication dans l'historique ; l'identifiant est ajouté à sc-004 par l'UX Designer.
   - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R11 de la revue ftr-028#d7.
+  - Décidé par : Analyst
+- **d2** · 2026-11-05 · req-107#ac1, #ac2 et #ac4 : la liste, la page et l'historique écrivent le statut par son libellé (`label`) que la méthode installée donne, le type tel que la méthode l'écrit ; l'identifiant du statut se lit dans le panneau d'explication ; req-107#ac3 inchangé, la même explication partout.
+  - Raison : Décision ftr-028#d13 du product owner d'agf-studio, 2026-11-05 (réponse à ftr-028#q6) ; précise ftr-028#d2.
   - Décidé par : Analyst

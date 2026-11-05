@@ -18,7 +18,7 @@ adrs: []
 
 ## Requirement
 
-Quand le système affiche sur l'accueil d'un espace un chiffre d'artefacts, il doit écrire avec lui ce qu'il compte : l'unité (des artefacts) et les statuts qu'il additionne, ou le type et le statut de son compte.
+Quand le système affiche sur l'accueil d'un espace un chiffre d'artefacts, il doit écrire avec lui ce qu'il compte : l'unité (des artefacts) et les statuts qu'il additionne, ou le type et le statut de son compte, les statuts étant écrits par le libellé que la méthode installée leur donne.
 
 ## Critères d'acceptation
 
@@ -28,7 +28,7 @@ Quand le système affiche sur l'accueil d'un espace un chiffre d'artefacts, il d
 Étant donné un espace dont le groupe « en cours » additionne 8 artefacts aux statuts `in-progress` et `blocked`
 Quand l'accueil s'affiche
 Alors la tuile `vault-home-count-tile` du groupe « en cours » écrit « 8 »
-Et `vault-home-count-tile-scope` de cette tuile écrit « artefacts » et les statuts `in-progress` et `blocked`
+Et `vault-home-count-tile-scope` de cette tuile écrit « artefacts » et les libellés (`label`) que la méthode installée donne aux statuts `in-progress` et `blocked`
 Et le nom accessible de la tuile dit le chiffre et ce qu'il compte, et accorde l'unité : pour 1 artefact elle est au singulier, pour 0 elle dit qu'aucun artefact n'a ces statuts
 ```
 
@@ -45,8 +45,8 @@ Alors la somme est égale au chiffre de la tuile
 ```gherkin
 Étant donné un type `requirement` qui compte 20 artefacts `active`
 Quand l'accueil s'affiche
-Alors le compte `vault-home-type-status-count` de cette ligne a pour nom accessible le chiffre 20, le type et le statut, par exemple « 20 requirements au statut active »
-Et le type et le statut y sont écrits avec les mots de la méthode installée, sans mot ajouté par agf-studio
+Alors le compte `vault-home-type-status-count` de cette ligne a pour nom accessible le chiffre 20, le type et le statut, par exemple « 20 requirements au statut Actif »
+Et le type y est écrit comme la méthode installée l'écrit et le statut y est écrit par son libellé (`label`), lu par `agf-method resolve --artefact requirement`, sans table de traduction ni mot ajouté par agf-studio (`ftr-028#d13`)
 Et pour un compte de 1 le nom accessible est au singulier, et pour un compte de 0 il dit qu'aucun artefact de ce type n'a ce statut
 Et la mise en forme du nombre est celle du front, non un mot de la méthode
 ```
@@ -66,4 +66,7 @@ Et la mise en forme du nombre est celle du front, non un mot de la méthode
 
 - **d1** · 2026-11-05 · req-104#ac1 et #ac3 : le nom accessible accorde l'unité au singulier (1) et dit qu'aucun artefact n'a ces statuts pour 0 ; le type et le statut y gardent les mots de la méthode installée, sans mot ajouté par agf-studio, et la mise en forme du nombre est celle du front.
   - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R10 de la revue ftr-028#d7.
+  - Décidé par : Analyst
+- **d2** · 2026-11-05 · req-104#ac1 et #ac3 : le statut s'écrit par son libellé (`label`) que la méthode installée donne, lu par `agf-method resolve --artefact <type>` ; le type s'écrit comme la méthode l'écrit (elle ne lui donne pas de libellé) ; aucune table de traduction dans agf-studio.
+  - Raison : Décision ftr-028#d13 du product owner d'agf-studio, 2026-11-05 (réponse à ftr-028#q6) ; signalé par le rapport de VLT-49.
   - Décidé par : Analyst
