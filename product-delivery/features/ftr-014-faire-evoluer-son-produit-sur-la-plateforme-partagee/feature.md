@@ -13,7 +13,7 @@ depends_on: [ftr-001, ftr-015]
 
 ## Pourquoi
 
-ftr-002 livre la conversation avec le super agent sur le poste (tranche locale, `prd#d32`). Ce qui requiert des utilisateurs, une persistance et un serveur partagé est séparé d'elle : la liste et la reprise des conversations avec leur rétention, la mesure de `kpi-001` et le parcours de plateforme d'`adr-024` [document].
+ftr-002 livre la conversation avec le super agent sur le poste (tranche locale, `prd#d32`). Ce qui requiert des utilisateurs, une persistance et un serveur partagé est séparé d'elle : la liste et la reprise des conversations avec leur rétention, la mesure de `kpi-001` et le parcours de plateforme d'`adr-028` [document].
 La conservation des journaux de la méthode est exclue depuis le retrait de req-055 et l'abandon de sty-030.
 
 ## Résultat attendu
@@ -30,7 +30,7 @@ Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé
 
 - La liste des conversations avec leur état, la reprise après suspension et l'abandon explicite définitif (`req-053`). La rétention du pod ne clôt pas la conversation.
 - La mesure de `kpi-001` sur les conversations avec un pseudonyme stable, compté une seule fois entre espaces (`req-054`, `req-057`, `cap-mesure-usage#d2`).
-- Le parcours de plateforme de la fin de workflow : pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase et avance rapide seule, résolution de conflit par le super agent, contrôle de tout le vault (`adr-024`) `[hypothèse]`, à découper à l'acceptation.
+- Le parcours de plateforme de la fin de workflow : pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase et avance rapide seule, résolution de conflit par le super agent, contrôle de tout le vault (`adr-028`) `[hypothèse]`, à découper à l'acceptation.
 
 **Hors périmètre**
 
@@ -85,5 +85,9 @@ Réutiliser la famille durable de ftr-015 ; l'habilitation et le déploiement pa
   - Remplace : ftr-014#d6
   - Décidé par : exécution headless
 _1 décision remplacée, voir l'historique._
+
+- **d8** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change.
+  - Raison : Mise à jour de la citation dans la description de la feature.
+  - Décidé par : PM
 
 ## Questions ouvertes

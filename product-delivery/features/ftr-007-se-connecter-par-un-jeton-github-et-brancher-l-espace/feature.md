@@ -44,7 +44,7 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 **Contraintes**
 
 - La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-025` et `adr-005` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
-- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par l'entrée standard au lancement sur le poste ; il n'est ni stocké durablement, ni renvoyé, ni journalisé (`adr-005`, `adr-024`, `req-032`).
+- Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par l'entrée standard au lancement sur le poste ; il n'est ni stocké durablement, ni renvoyé, ni journalisé (`adr-005`, `adr-028`, `req-032`).
 - Les jetons GitLab sont chiffrés au repos selon `adr-019` (`req-033`) ; connexion allumée, le back end ne démarre pas sans la clé de chiffrement ni la clé du pseudonyme (`adr-025`, `adr-018`).
 - Le produit distingue utilisateur et viewer ; dans cette tranche locale, tout compte de la liste démo est utilisateur et peut saisir les jetons GitLab (`prd#d51`). Les droits viewer et les espaces multiples sont préparés dans ftr-026.
 - La fondation persistante se construit et se teste indépendamment de l'activation : sty-089 fournit le service des espaces ; le profil local complet n'est activé qu'avec ftr-015, conformément à adr-018 et adr-025. La phase locale actuelle reste sans MongoDB.
@@ -167,5 +167,8 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - **d30** · 2026-11-02 · [déclaré] Le demandeur racine autorise la migration du cookie opaque de session vers Path=/api afin de couvrir /api/v1 et /api/v2. Une connexion réussie et une déconnexion réussie expirent aussi l’ancien cookie homonyme Path=/api/v1. HttpOnly, SameSite=Strict, Secure sous HTTPS, le launch gate et le contrôle Origin exact restent exigés. Les cookies de session ambigus ne donnent aucune authentification ; la déconnexion invalide les credentials de tous les identifiants de session valides reçus et n’expire les deux chemins qu’après arrêt prouvé de leurs conteneurs. En cas d’échec de cet arrêt, DELETE répond 503 session-unavailable : les credentials sont invalidés et les références opaques sont conservées uniquement pour réessayer le nettoyage, sans authentification utilisable. Cette adaptation est le prérequis anticipé de sty-105 nécessaire à sty-053 ; elle ne livre ni l’activation sty-106 ni la feature complète.
   - Raison : [observé] Le Path=/api/v1 du contrat source excluait les routes /api/v2 ; la réalisation de sty-053 expose un arrêt de conteneur qui peut échouer et ne doit jamais être annoncé terminé. Migration et réponse d’échec autorisées explicitement par l’orchestrateur, sémantique confirmée avec le réalisateur. Protection du cookie maintenue selon ck:7-securite#7-5-securite-frontend-typescript/stockage-des-tokens-cote-client@9530241 [document]. La revue indépendante du contrat et de l’implémentation reste à exécuter ; aucun statut ni verdict de revue n’est changé.
   - Décidé par : architect
+- **d31** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change.
+  - Raison : Mise à jour de la citation dans les contraintes de la feature.
+  - Décidé par : PM
 
 ## Questions ouvertes

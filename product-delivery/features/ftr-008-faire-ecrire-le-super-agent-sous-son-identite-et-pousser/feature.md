@@ -37,12 +37,12 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 
 - La connexion, l'espace démo et la saisie des jetons GitLab : `ftr-007`.
 - La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne sans push.
-- Le push de la branche de conversation à chaque tour, que `adr-024` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK ».
+- Le push de la branche de conversation à chaque tour, que `adr-028` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK ».
 
 **Contraintes**
 
-- Le jeton GitHub passe au conteneur de session par son entrée standard, jamais par sa configuration ; un conteneur ne porte que le jeton de la session qui l'a lancé (`adr-005`, `adr-024`, `req-032`).
-- Le push suit `adr-025` : relecture de la branche distante, fusion selon `adr-024`, fusion dite faite seulement après le push.
+- Le jeton GitHub passe au conteneur de session par son entrée standard, jamais par sa configuration ; un conteneur ne porte que le jeton de la session qui l'a lancé (`adr-005`, `adr-028`, `req-032`).
+- Le push suit `adr-025` : relecture de la branche distante, fusion selon `adr-028`, fusion dite faite seulement après le push.
 
 ## Évolutions d'interface
 
@@ -140,5 +140,8 @@ _3 décisions remplacées, voir l'historique._
 - **d26** · 2026-11-03 · [déclaré] Réponse à ftr-008#q5 : la classification fermée suffit. req-059#ac2, ac4 et ac8 sont remplis par la cause fermée de Copilot et la raison fermée de GitLab, rangées par le back end et par l'auxiliaire (ftr-008#d17), et non par le texte du fournisseur, qui n'est jamais dit à l'utilisateur ni écrit dans la réponse, l'Operation ou le journal. ftr-008#d17 est conservée telle quelle. sty-110 et sty-112 ne changent pas : aucun champ de texte du fournisseur, aucun critère de masque ou de troncature et aucune nouvelle version du contrat ne sont à écrire.
   - Raison : [déclaré] Direction donnée par l'orchestrateur, sur la délégation du product owner du 2026-11-03 (« pour le reste je vous fais confiance »), exécutée sans humain dans la boucle : aucun rôle n'a participé à cette décision. [document] ftr-008#d17 : une énumération fermée garde l'invariant d'adr-019 et d'adr-010 sans reposer sur un masque de texte libre ; git-auxiliary interdit déjà de rendre un stderr. [hypothèse] Une cause fermée remplit « la cause donnée par Copilot » et « la raison donnée par GitLab » au sens de req-059 ; si le product owner exigeait un jour le texte, sty-110 et sty-112 seraient à refaire, ce que cette réponse écarte.
   - Décidé par : exécution headless
+- **d27** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change.
+  - Raison : Mise à jour de la citation dans le périmètre de la feature.
+  - Décidé par : PM
 
 ## Questions ouvertes

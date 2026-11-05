@@ -24,7 +24,7 @@ Un utilisateur retrouve le travail approuvé de sa conversation après un redém
 
 **Dans le périmètre**
 
-- Le runtime local complet des conversations et sa reprise selon adr-024 et adr-025.
+- Le runtime local complet des conversations et sa reprise selon adr-028 et adr-025.
 - L'état durable des espaces et conversations, le chiffrement et les verrous nécessaires au runtime selon adr-018 et adr-019.
 - La publication avec les seuls credentials prévus, l'isolation des sessions et le contrôle avant fusion.
 - L'activation du profil complet seulement quand ces garanties sont vérifiées ensemble.
@@ -38,7 +38,7 @@ Un utilisateur retrouve le travail approuvé de sa conversation après un redém
 
 **Contraintes**
 
-- Réutiliser le harnais existant ; appliquer adr-024 et adr-025 sans remplacer l'auxiliaire par le git du poste.
+- Réutiliser le harnais existant ; appliquer adr-028 et adr-025 sans remplacer l'auxiliaire par le git du poste.
 - Le profil local actuel garde ses garanties tant que le profil complet ne peut pas être activé.
 - L'accord d'hébergement de MongoDB en entreprise reste architecture#q29 ; il ne constitue pas une preuve de validation du runtime local.
 
@@ -193,5 +193,8 @@ _3 décisions remplacées, voir l'historique._
 - **d39** · 2026-11-03 · Verdict global : bon — revue indépendante des errata ftr-015#d36 à d38 : les trois constats de ftr-015#d35 sur le contrat sont levés, le hash 82f84d05026e est exact et aucune correction n'introduit d'écart nouveau.
   - Raison : Revue indépendante, rôle reviewer nommé par la requête, exécution headless ; je n'ai pas écrit ces errata. Hash recalculé : conversations-v2-resolution-v1.json vaut 82f84d05026e0e3b9c03bd408a9a2f39748f61494f91553f4bcd190fe19c75ef, valeur de d36 ; l'entrée d36 existe dans x-supplement.errata ; aucune autre empreinte du vault n'épingle ce fichier. d36 : (1) writerAdmission porte les trois cas (a), (b), (c), (b) précisant qu'un reçu integration ne l'ouvre que s'il est aborted, ce qui est cohérent avec writerAdmissible (qui tient (a) et (b) hors integration, le (c) et l'integration aborted restant à livrer par sty-121 et sty-102#c5, comme le texte le dit) ; (2) partialClose dit Operation completed, cause cleanup-failed, nettoyage unknown, ce que RuntimeClosure.Result.cleanup rend sur sty-104-back (default -> completed, cleanup-unknown, cleanup-failed, unknown) ; (3) nativeContext nomme sty-120#c4. d37 remplace d33 et lève l'ambiguïté de sty-121#c8, conforme à approve (échec asynchrone, cause review-outdated) ; d38 corrige la citation de d32. Constats faibles, non bloquants : le texte de d36 écrit « répondu UNKNOWN (503) par l'auxiliaire », ce qui est un code de l'auxiliaire et non de la route, lecture exacte mais à ne pas confondre avec la réponse HTTP ; le commentaire de writerAdmission dit encore que le code ne tient pas la règle de d34, vrai jusqu'à sty-102#c5.
   - Décidé par : reviewer
+- **d40** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change.
+  - Raison : Mise à jour de la citation dans le périmètre de la feature.
+  - Décidé par : PM
 
 ## Questions ouvertes
