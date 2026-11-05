@@ -30,11 +30,16 @@ Cette story applique l'évolution compatible de l'interface vault-overview : cha
    **Quand** il lit un aperçu, vide ou non
    **Alors** les champs, les comptes et l'ordre qu'il lit déjà sont inchangés
    **Et** pour un vault sans artefact, les groupes restent vides comme avant, sans liste inventée
+3. **Le contrat des conversations ne déclare plus `dependency-unavailable`** (`sty-124#c3`)
+   **Étant donné** le contrat des conversations du back end (`agf-studio-back:contracts/conversations-v2.json`, schéma `Capabilities`, champ `reason`)
+   **Quand** cette story est livrée
+   **Alors** `dependency-unavailable` n'y est plus déclarée
+   **Et** le back end n'émet toujours aucune `dependency-unavailable` : `RuntimeV2Controller` renvoie `runtime-disabled` ou `activation-incomplete` (`ftr-028#d20`)
 
 ## Limites
 
 - À ne pas modifier : le rattachement des statuts aux groupes (`req-030`), le calcul des comptes par type et par statut, et les libellés « en cours », « prévu », « en vigueur », qui restent au front.
-- À ne pas modifier : les autres opérations du contrat de l'aperçu.
+- À ne pas modifier : les autres opérations du contrat de l'aperçu ; seule exception, le retrait de `dependency-unavailable` du contrat des conversations (`sty-124#c3`, `ftr-028#d20`).
 
 ## Références
 
@@ -44,5 +49,12 @@ Cette story applique l'évolution compatible de l'interface vault-overview : cha
 - sc-002#st11 — tuile qui écrit les statuts qu'elle additionne
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/model/OverviewGroup.java` — le rattachement des statuts aux groupes vit dans le back end, hors du contrat
 - `agf-studio-back:contracts/openapi.yaml` — schéma `Overview`, groupes sans liste de statuts aujourd'hui
+- ftr-028#d20 — `dependency-unavailable` retirée de l'énumération de `Capabilities.reason`, jamais émise par le back end
+
+## Décisions
+
+- **d1** · 2026-11-05 · [déclaré] La story est alignée sur ftr-028#d20 : le critère sty-124#c3 ajoute le retrait de `dependency-unavailable` du contrat des conversations (le back end n'en émet toujours aucune), et les Limites nomment cette exception au contrat de l'aperçu.
+  - Raison : ftr-028#d20 demande à l'analyste de reprendre les stories draft ; sty-124 est la seule story du back end de la feature.
+  - Décidé par : analyst
 
 ## Questions ouvertes

@@ -24,7 +24,7 @@ Cette story de livraison applique côté front l'évolution compatible de l'inte
    **Alors** la lecture réussit et la cause est celle d'une cause inconnue
    **Et** elle n'est pas traitée comme une découverte en échec
 2. **Les causes connues et les refus de forme restent tenus** (`sty-123#c2`)
-   **Étant donné** une découverte qui répond `reason` `runtime-disabled`, `activation-incomplete` ou `dependency-unavailable`, ou `reason` nul
+   **Étant donné** une découverte qui répond `reason` `runtime-disabled` ou `activation-incomplete`, ou `reason` nul
    **Quand** le front lit la découverte
    **Alors** il retient la valeur telle que le back end l'écrit
    **Mais** une découverte `ready` qui porte une cause, ou dont `mode` ou `activation` est hors des valeurs déclarées, reste refusée comme avant
@@ -32,7 +32,7 @@ Cette story de livraison applique côté front l'évolution compatible de l'inte
    **Étant donné** le fichier de contrat des conversations du back end
    **Quand** cette story est livrée
    **Alors** aucune opération, aucun schéma ni aucune valeur du fichier n'a changé
-   **Et** `dependency-unavailable` reste déclarée : l'émettre ou la retirer est le choix de l'Architect (`ftr-028#d14`)
+   **Et** le front traite `dependency-unavailable` comme une cause inconnue, et son retrait du contrat revient à `sty-124` (`ftr-028#d20`)
 
 ## Limites
 
@@ -43,6 +43,12 @@ Cette story de livraison applique côté front l'évolution compatible de l'inte
 
 - ftr-028 — interface conversations (`conversations-v2.json`), schéma Capabilities, champ `reason`
 - ftr-028#d11 — point de conception 3 : le front rejette aujourd'hui toute valeur hors des trois déclarées
-- ftr-028#d14 — `dependency-unavailable` traitée comme une cause inconnue tant qu'elle n'est pas émise
+- ftr-028#d20 — `dependency-unavailable` retirée du contrat par sty-124 ; le front la traite comme une cause inconnue
 - architecture#d119 — une cause est une observation du back end, jamais un texte du front
 - `agf-studio-front:src/app/runtime/runtime-model.ts` — validation actuelle de `reason` dans la lecture de la découverte
+
+## Décisions
+
+- **d1** · 2026-11-05 · [déclaré] La story est alignée sur ftr-028#d20 : les critères sty-123#c2 et sty-123#c3 ne citent plus `dependency-unavailable` comme valeur déclarée, le front la traite comme une cause inconnue, et son retrait du contrat revient à sty-124.
+  - Raison : ftr-028#d20 demande à l'analyste de reprendre les stories draft ; le retrait de la valeur est porté par sty-124 et suit sty-123 (ftr-028#d11, point 4).
+  - Décidé par : analyst
