@@ -20,6 +20,7 @@ adrs: []
 
 Quand le système cite sur l'accueil d'un espace l'ID d'un artefact connu du catalogue, il doit écrire son titre à côté de l'ID.
 Si l'ID n'est pas connu du catalogue, alors le système doit l'écrire seul, sans lien.
+Si l'ID est connu mais que son titre est illisible ou vide, alors le système doit l'écrire seul, avec son lien.
 
 ## Critères d'acceptation
 
@@ -49,6 +50,15 @@ Alors `vault-home-ref-id` écrit « ftr-999 » sans `vault-home-ref-title` ni li
 Et aucun titre n'est inventé
 ```
 
+### ac4 · Un ID connu au titre illisible reste un ID lié
+
+```gherkin
+Étant donné une invitation qui cite `ftr-011`, connu du catalogue, dont le titre est vide ou illisible
+Quand l'accueil s'affiche
+Alors `vault-home-ref-id` écrit « ftr-011 » avec son lien, sans `vault-home-ref-title`
+Et aucun titre n'est inventé et le reste de l'invitation s'affiche
+```
+
 ## Sources
 
 - Revue du premier usage par un product owner novice, 2026-10-31 (`src-014`, § 2 et § 3) [observé] : la première question cite sty-055, ftr-007 et architecture#q29, « il faut cliquer pour savoir de quoi il s'agit ».
@@ -59,3 +69,9 @@ Et aucun titre n'est inventé
 - Les IDs cités dans le corps d'un artefact : `req-081` pour la conversation, `req-018` pour le rendu.
 - La réécriture de la question elle-même, écrite par exemple en jetons GitLab : c'est le contenu du vault.
 - La livraison dans la navigation : `req-108`.
+
+## Décisions
+
+- **d1** · 2026-11-05 · Un ID connu du catalogue dont le titre est illisible ou vide s'écrit seul, avec son lien, sans titre inventé : phrase ajoutée à l'énoncé et critère ac4.
+  - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat faible R12 de la revue ftr-028#d7.
+  - Décidé par : Analyst

@@ -44,7 +44,7 @@ Et ces deux textes sont identiques à ceux de la ligne de la liste et de l'accue
 
 ```gherkin
 Étant donné le statut `in-progress` d'un `feature`, dont l'explication de l'accueil est « E1 »
-Quand la personne ouvre l'explication de ce statut dans la liste, sur la page, puis dans l'historique
+Quand la personne ouvre l'explication de ce statut dans la liste, sur la page, puis dans l'historique par `artifact-history-explanation-trigger`
 Alors `method-explanation-text` écrit « E1 » dans les trois écrans
 ```
 
@@ -66,3 +66,9 @@ Alors la pastille écrit « accepted » et offre son explication lue dans la mé
 - Les couleurs et les familles de la pastille : `req-070`, `req-017`.
 - Le contenu de l'explication et son indisponibilité : `req-105`.
 - Des libellés français : un feedback à la méthode (`prd#d54`).
+
+## Décisions
+
+- **d1** · 2026-11-05 · req-107#ac3 cite l'identifiant de test `artifact-history-explanation-trigger` pour ouvrir l'explication dans l'historique ; l'identifiant est ajouté à sc-004 par l'UX Designer.
+  - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R11 de la revue ftr-028#d7.
+  - Décidé par : Analyst

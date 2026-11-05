@@ -18,7 +18,7 @@ adrs: []
 
 ## Requirement
 
-Tant que la conversation n'est pas disponible, le système doit afficher dans le panneau de conversation la cause lue dans la découverte des capacités de conversation (son champ `reason`), en mots simples, avec ce qu'il y a à faire, et ne proposer l'action « Actualiser » que si une nouvelle lecture peut changer cette cause.
+Tant que la conversation n'est pas disponible, le système doit afficher dans le panneau de conversation la cause lue dans la découverte des capacités de conversation, en mots simples, avec ce qu'il y a à faire, et ne proposer l'action « Actualiser » que si une nouvelle lecture peut changer cette cause.
 Si la découverte ne donne aucune cause connue, alors le système doit dire que la conversation n'est pas disponible sans nommer de cause.
 Si la découverte elle-même échoue, alors le système doit dire que l'état de la conversation n'a pas pu être lu, sans nommer de cause, et proposer « Actualiser ».
 
@@ -83,11 +83,21 @@ Et `conversation-unavailable-refresh` est affiché
 Et aucun champ `conversation-input` n'est proposé et aucun message n'est envoyé
 ```
 
+### ac7 · Le même panneau pour tout membre
+
+```gherkin
+Étant donné la conversation indisponible pour une cause connue, puis pour une cause inconnue
+Quand un viewer, puis un autre membre de l'espace, ouvrent le panneau de conversation
+Alors `conversation-unavailable-cause`, `conversation-unavailable-action` et `conversation-unavailable-refresh` sont les mêmes pour les deux
+Et aucun élément du panneau ne nomme le rôle de la personne ni ne la renvoie à un autre rôle
+```
+
 ## Sources
 
 - Revue du premier usage par un product owner novice, 2026-10-31 (`src-014`, § 4 et § 6) [observé] : « La conversation n'est pas disponible sur ce serveur » avec un bouton « Actualiser » sans effet.
 - `ftr-028#d4` (le panneau s'adresse à un product owner seul, en mots simples), `ftr-028#d5` (la découverte porte déjà `reason`), `prd#d55` [déclaré] ; règle de contrat `architecture#d119` : la cause est une observation du back end, jamais un texte libre.
-- Valeurs de `reason` : `agf-studio-back` `conversations-v2.json`, schéma `Capabilities` [document].
+- La cause est le champ `reason` de la découverte ; ses valeurs : `agf-studio-back` `conversations-v2.json`, schéma `Capabilities` [document].
+- `ftr-028#d15` [déclaré] : le panneau est le même pour tout membre de l'espace, sans mention de rôle.
 
 ## Hors périmètre
 
@@ -96,3 +106,9 @@ Et aucun champ `conversation-input` n'est proposé et aucun message n'est envoy�
 - L'activation technique elle-même (`ftr-015`).
 - `prd#d54` ne s'applique pas ici : le texte de la cause et de ce qu'il y a à faire est un texte du produit (réglage du serveur), pas un mot de la méthode.
 - Les phrases exactes sont une proposition du design (`sc-010`), les critères vérifient l'élément et la cause, pas la phrase.
+
+## Décisions
+
+- **d1** · 2026-11-05 · Le panneau d'indisponibilité est le même pour tout membre, sans mention de rôle : critère ac7 ajouté (viewer et autre membre voient les mêmes éléments, sans rôle nommé), et le nom du champ `reason` sorti de l'énoncé vers les sources. Aucun critère existant ne disait le contraire.
+  - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R8 et le constat faible sur `reason` de la revue ftr-028#d7.
+  - Décidé par : Analyst

@@ -78,6 +78,9 @@ Et le bloc ne propose aucune écriture
 Quand la personne le masque par `vault-home-welcome-dismiss`, puis recharge l'accueil
 Alors `vault-home-welcome` n'est plus affiché et l'accueil commence par la reprise du travail
 Et quand elle ouvre `shell-welcome-link` dans la navigation, le bloc s'affiche de nouveau
+Et quand elle recharge l'accueil après ce lien, le bloc n'est plus affiché
+Et la mémoire du masquage est propre au navigateur et à l'espace : dans un autre espace ou un autre navigateur, le bloc s'affiche comme à la première fois
+Mais quand le stockage du navigateur est bloqué, le bloc s'affiche comme à la première fois et aucune erreur n'est montrée
 ```
 
 ### ac7 · Afficher le bloc ne bloque rien et n'envoie rien
@@ -103,7 +106,7 @@ Et un viewer, dans le même cas, voit `vault-home-welcome-intro` sans aucun gest
 
 - Revue du premier usage par un product owner novice, 2026-10-31 (`src-014`, § 2 et § 6) [observé] : rien ne dit ce qu'est agf-studio, ce qu'est un vault ni par où commencer.
 - Revue de la maquette, décision 8.4.1 « Un accueil qui part du produit » (`src-013`, § 8.4.1) [document] ; `ftr-028#d3`, `prd#d55` [déclaré].
-- Le masquage est retenu par le navigateur de la personne, commodité propre à chaque lecteur : agf-studio n'écrit rien dans le vault pour cela (`prd#d54`) ; « première fois » et « se retrouve depuis la navigation » sont des `[hypothèse]` de `ftr-028`.
+- Le masquage est retenu par le navigateur de la personne, commodité propre à chaque lecteur : agf-studio n'écrit rien dans le vault pour cela (`prd#d54`) ; « se retrouve depuis la navigation » est une `[hypothèse]` de `ftr-028` ; la « première fois » est fixée par `ftr-028#d15` [déclaré] : mémorisée par navigateur et par espace, un stockage bloqué revient à une première fois.
 
 ## Hors périmètre
 
@@ -112,3 +115,9 @@ Et un viewer, dans le même cas, voit `vault-home-welcome-intro` sans aucun gest
 - La reprise du travail et son calcul : `req-082`.
 - Les phrases exactes du bloc : proposition du design (`sc-002`).
 - Le contenu du vault, par exemple une première question écrite en jetons GitLab : c'est un artefact, pas l'interface.
+
+## Décisions
+
+- **d1** · 2026-11-05 · req-103#ac6 : la « première fois » est mémorisée par navigateur et par espace ; un stockage bloqué revient à une première fois, sans erreur ; après le lien « Bienvenue », un rechargement ne réaffiche pas le bloc. La source est mise à jour.
+  - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat R9 et constat faible sur le rechargement de la revue ftr-028#d7.
+  - Décidé par : Analyst

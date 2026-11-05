@@ -63,8 +63,8 @@ Et aucun texte générique n'est présenté comme celui de la méthode installé
 
 ```gherkin
 Étant donné l'aperçu d'un espace, dont la pastille `active` du type `requirement` sert à choisir un statut (`req-072`)
-Quand la personne ouvre l'explication de ce statut au clavier, puis la ferme par Échap
-Alors le choix de statut n'a pas changé
+Quand la personne ouvre l'explication de ce statut au clavier, puis la ferme par Échap, et de même au pointeur, puis la ferme en cliquant hors de l'explication
+Alors le choix de statut n'a pas changé, dans les deux cas
 Et le focus revient sur le contrôle d'explication
 Et aucune écriture n'a été faite dans le vault
 ```
@@ -82,3 +82,9 @@ Et aucune écriture n'a été faite dans le vault
 - La pastille elle-même et ses couleurs : `req-070`.
 - Les phrases exactes de l'explication : ce sont celles de la méthode.
 - Le contrôle d'explication dans la liste et la page : `req-107`.
+
+## Décisions
+
+- **d1** · 2026-11-05 · req-105#ac5 : l'ouverture de l'explication est vérifiée au pointeur (fermeture par un clic hors de l'explication) comme au clavier ; le choix de statut ne change dans aucun des deux cas.
+  - Raison : Texte du product owner d'agf-studio du 2026-11-05 (ftr-028#d15), constat faible R12 de la revue ftr-028#d7.
+  - Décidé par : Analyst
