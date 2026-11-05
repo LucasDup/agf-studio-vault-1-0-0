@@ -1,0 +1,107 @@
+---
+id: ftr-028
+type: feature
+title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
+status: draft
+template_version: 7
+slice: premier-usage
+kpis: []
+depends_on: [ftr-010, ftr-011, ftr-013]
+---
+
+# ftr-028 · Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier
+
+## Pourquoi
+
+Le product owner veut, après les travaux Kubernetes, « continuer à travailler vers la meilleure UI / UX » `[déclaré]` (2026-11-05), et le PRD donne pour vision une interface fluide, claire, soignée et vraiment moderne (`prd#d37`).
+La preuve la plus directe de l'écart est la revue du premier usage par un product owner novice, qui dit une application calme et soignée mais « une armoire bien rangée », pas un endroit où commencer `[observé]` (`src-014`).
+Trois demandes en sortent, que les features livrées ne couvrent pas : comprendre pourquoi la conversation est éteinte et comment l'activer (opp-031), être accueilli en quelques lignes (opp-030), lire l'interface avec les mots du métier (opp-032).
+Les product owners et les business analysts qui découvrent agf-studio sont concernés ; aujourd'hui leur première expérience est privée de la conversation, le cœur du produit `[observé]`.
+
+## Résultat attendu
+
+Une personne qui ne connaît pas la méthode ouvre agf-studio pour la première fois, comprend ce que c'est, sait par quoi commencer, lit l'écran sans traduire son jargon, et sait dire pourquoi la conversation est éteinte quand elle l'est.
+
+Aucun KPI n'est proposé : kpi-001 mesure l'usage hebdomadaire avec un agent, trop loin de ce premier contact pour que cette feature le déplace seule `[hypothèse]`.
+Le résultat se démontre en rejouant la revue du premier usage avec une personne qui ne connaît pas la méthode.
+
+## Périmètre
+
+La frontière suivie est le premier contact : l'accueil du vault (sc-002), le panneau de conversation (sc-010) et les composants partagés qui disent un statut, un type ou un compteur (sc-017, sc-003, sc-004) ; la feature n'ajoute aucun écran `[hypothèse]`.
+
+**Dans le périmètre**
+
+- Le panneau de conversation éteinte dit en une phrase pourquoi elle l'est, qui peut l'activer et ce qu'il faut, et ne propose pas « Actualiser » quand une nouvelle lecture ne peut rien changer (opp-031).
+- L'accueil d'une personne qui ouvre l'application pour la première fois dit en quelques lignes ce qu'est agf-studio, ce que contient son vault et trois premiers gestes, puis laisse place à la reprise du travail (opp-030).
+- L'interface emploie des mots du métier : chaque compteur dit ce qu'il compte, chaque ID cité est accompagné de son titre, la livraison montre les titres des features, types et statuts s'affichent dans les mots que le product owner arrête (opp-032).
+
+**Hors périmètre**
+
+- Le guide de mise en route en quatre étapes (connexions, repositories liés, inbox, démarrage), qui reste dans `ftr-004` ; cette feature écrit l'accueil qui précède ou remplace ce guide pour qui n'en a pas besoin, sans le refaire.
+- Le bouton « Répondre » sur une question (opp-034) et les onglets retrouvés après un rechargement (opp-033) : deux demandes distinctes, laissées à des features suivantes.
+- Les huit décisions de la revue de la maquette (`src-013`, § 5) : elles sont au product owner ; cette feature en dépend pour les statuts (décision 7) et ne les tranche pas.
+- La réécriture des artefacts eux-mêmes, par exemple une première question à poursuivre écrite en jetons GitLab : c'est le contenu du vault, pas l'interface.
+- L'activation technique de la conversation : cette feature dit comment l'activer, elle ne la simplifie pas (`ftr-015`).
+
+**Contraintes**
+
+- Les mots du vault (types, statuts, IDs, chemins) sont écrits tels quels par le design (`design#cp1`) ; tout autre affichage suit une décision du product owner et corrige le design, il ne le contourne pas.
+- Le profil local par défaut est celui de la revue : la conversation y est éteinte, et le panneau doit y être juste sans rien supposer du réglage `[observé]`.
+- La feature se place dans l'ordre de `prd#d47` : proposition, juste après les travaux Kubernetes et ftr-015, comme première feature d'interface ; `prd#d47` y met en attente ftr-004, ftr-013 et ftr-010 ; ftr-013 et ftr-010 sont `done` aujourd'hui, ftr-004 reste `draft` `[document]`.
+
+## Requirements à écrire ou à modifier
+
+Aucun requirement ne nomme encore cette feature `[observé]`. À écrire par `agf-capability`, en `proposed`, avant de la passer `validated` :
+
+- cap-super-agent : le panneau d'une conversation éteinte dit sa cause et qui peut l'activer, et ne propose pas d'action sans effet ; prolonge `req-029` (« Si le super agent ne peut pas répondre, … ») `[hypothèse]`.
+- cap-administration : l'accueil du premier usage ; prolonge `req-046` et `req-047` sans les reprendre `[hypothèse]`.
+- cap-interface : chaque compteur dit ce qu'il compte, chaque ID cité porte son titre, les mots de statut et de type suivent la décision du product owner ; prolonge `req-070` `[hypothèse]`.
+- cap-consultation : la livraison montre les titres des features ; `req-083` couvre déjà la rubrique Méthode, qui n'est plus « à venir » dans le code de `main` `[observé]`.
+
+## Évolutions d'interface
+
+Aucune. À confirmer par l'architecte : si le panneau doit dire pourquoi la conversation est éteinte, le front peut avoir besoin d'une cause que le back end ne donne pas aujourd'hui (voir ftr-028#q4).
+
+## Terminé quand
+
+Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local par défaut :
+
+1. Le panneau de conversation dit pourquoi elle est éteinte et qui peut l'activer, et aucun bouton « Actualiser » n'est proposé tant qu'une nouvelle lecture ne peut rien changer (`req-029`, requirement à écrire).
+2. L'accueil de la première ouverture dit en quelques lignes ce qu'est agf-studio et propose trois premiers gestes, sans que la personne ait lu la méthode (requirement à écrire).
+3. Chaque compteur de l'accueil dit ce qu'il compte, et chaque ID cité sur l'accueil est accompagné de son titre (requirement à écrire).
+4. Les types et les statuts s'affichent dans les mots arrêtés par le product owner, de la même façon sur l'accueil, la liste, la page d'un artefact et l'historique (`req-070`, requirement à écrire).
+5. La navigation de la livraison montre le titre de chaque feature avant son nom de dossier (requirement à écrire).
+
+## Hypothèses
+
+- Les trois demandes se livrent ensemble parce qu'elles se jouent dans le même premier contact ; livrées séparément, la personne novice buterait encore sur les deux autres `[hypothèse]`.
+- L'accueil guidé se montre à la première ouverture seulement, et se retrouve depuis la navigation ensuite, comme le guide de `ftr-004` (`ftr-004#d25`) `[hypothèse]`.
+
+## Décisions
+
+- **d1** · 2026-11-05 · La feature regroupe les opportunities opp-030, opp-031 et opp-032 ; opp-033 (onglets après rechargement) et opp-034 (répondre à une question) n'y entrent pas [hypothèse]. Raison : les trois premières se jouent dans le premier contact et ne demandent pas de décision d'architecture, hors la cause d'extinction (ftr-028#q4) ; opp-033 lève une limite décidée (req-086, req-087) et opp-034 dépend de la conversation disponible (opp-031).
+  - Raison : Les trois premières se jouent dans le premier contact et demandent aucune décision d'architecture avant le contrat de la cause d'extinction ; opp-033 lève une limite décidée (req-086, req-087) et opp-034 dépend de la conversation disponible (opp-031). Revue du premier usage (src-014) lue le 2026-11-05.
+  - Décidé par : PM
+
+## Questions ouvertes
+
+- **q1** · 2026-11-05 · open · Les types et les statuts s'affichent-ils traduits en français (« Brouillon », « Actif ») ou restent-ils les valeurs de la méthode, en capitales (`design#cp1`, `design#d5`) ? C'est la décision 7 de la revue de la maquette (`src-013`, § 5) : la maquette montre les statuts traduits, le design et le glossaire de la méthode écrivent les valeurs en anglais. Sans cette réponse, le quatrième contrôle « Terminé quand » ne peut pas être écrit. Proposition : traduire à l'écran et garder la valeur de la méthode dans l'infobulle et dans la recherche [hypothèse].
+  - Posée par : PM
+  - Responsable : product owner d'agf-studio
+  - Bloquante : oui
+- **q2** · 2026-11-05 · open · Où cette feature se place-t-elle dans l'ordre de livraison de `prd#d47` ? Proposition : juste après les travaux Kubernetes et `ftr-015`, comme première feature d'interface, avant la reprise de `ftr-004`, `ftr-009` et `ftr-001` [hypothèse]. `prd#d47` met aujourd'hui `ftr-004`, `ftr-013` et `ftr-010` en attente et ne la connaît pas ; une réponse appelle une nouvelle décision du PRD par `agf-prd`.
+  - Posée par : PM
+  - Responsable : product owner d'agf-studio
+  - Bloquante : oui
+- **q3** · 2026-11-05 · open · L'accueil du premier usage respecte-t-il la décision en attente 8.4.1 de la revue de la maquette (`src-013`, § 8.4, « Un accueil qui part du produit, pas d'une page blanche »), qui change la silhouette de l'accueil, ou la précède-t-il ? Le choix change ce que le deuxième contrôle « Terminé quand » montre. Lien à trancher avec `ftr-004` : l'accueil de cette feature précède-t-il le guide en quatre étapes de `ftr-004` ou le remplace-t-il pour qui n'en a pas besoin (opp-030) ?
+  - Posée par : PM
+  - Responsable : product owner d'agf-studio
+  - Bloquante : oui
+- **q4** · 2026-11-05 · open · Le front peut-il dire pourquoi la conversation est éteinte avec ce que le back end donne aujourd'hui, ou faut-il une cause dans le contrat ? Le front lit le mode du serveur et un refus `local-mode-disabled` (404) sans distinguer le réglage manquant, Docker absent ou le jeton Copilot absent [observé]. Si le contrat change, la feature l'écrit dans « Évolutions d'interface » avec l'architecte.
+  - Posée par : PM
+  - Responsable : Architect
+  - Bloquante : non
+- **q5** · 2026-11-05 · open · À qui s'adresse le panneau d'une conversation éteinte : à un product owner seul, ou à une équipe dont un tech lead active la conversation ? La revue propose « Demandez à votre tech lead » ; le profil local par défaut n'a peut-être pas de tech lead [hypothèse]. La réponse fixe ce que le panneau dit (qui contacter, ou le réglage à faire soi-même).
+  - Posée par : PM
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
