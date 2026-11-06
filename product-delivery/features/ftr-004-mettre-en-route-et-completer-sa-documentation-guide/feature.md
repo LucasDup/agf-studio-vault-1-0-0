@@ -173,6 +173,9 @@ _7 décisions remplacées, voir l'historique._
 - **d35** · 2026-11-01 · Le coordinateur approuve [déclaré] le transfert de req-047 et des stories sty-039 à sty-042 vers ftr-027. La mise en route conserve req-046, req-066 et req-067, sans abandon ; elle consommera la progression de ftr-027. Le runtime complet et son activation sont portés par ftr-015, conformément à l'entrée en vigueur d'adr-025. Le dépôt de documents reste à réconcilier avec prd#q24 et architecture#q44 avant toute construction.
   - Raison : Séparation autorisée pour construire les parties indépendantes en parallèle et corriger le faux état ready de l'ancien découpage.
   - Décidé par : exécution headless
+- **d36** · 2026-11-06 · [hypothèse] Première tranche du guide, hors de la feature : sty-137 (back, contrat `space-setup` tel qu'écrit, étapes connexions, inbox et démarrage calculées sur les faits livrés par ftr-007 et le vault ; l'étape repositories liés reste à faire jusqu'à req-066) et sty-138 (front, sc-012 st8 à st14, saut et reprise par membre). La feature reste draft : q17 et q18 restent ouvertes, les stories sty-043 à sty-046 restent à redécouper, et le guide ne peut pas atteindre termine dans cette tranche.
+  - Raison : Décidé par le product owner le 2026-11-06 (« Guide slice on existing facts »), sur proposition du coordinateur.
+  - Décidé par : analyst, sous délégation du product owner, 2026-11-06
 
 ## Questions ouvertes
 

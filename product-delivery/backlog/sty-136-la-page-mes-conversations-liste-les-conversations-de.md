@@ -63,3 +63,6 @@ Le membre ouvre une page « Mes conversations » qui liste les conversations dur
 - **d4** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
   - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d5** · 2026-11-06 · Répond à la question produit de d3 : les cinq libellés de sty-136#c1 l'emportent ; le menu du panneau de conversation s'aligne par sty-140#c1.
+  - Raison : Décision du product owner du 2026-11-06, consignée avec design#d33.
+  - Décidé par : analyst, sous délégation du product owner, 2026-11-06
