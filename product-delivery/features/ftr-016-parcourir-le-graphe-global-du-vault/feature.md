@@ -74,6 +74,9 @@ Un membre autorisé parcourt tous les artefacts du vault courant, y compris les 
 - **d3** · 2026-11-02 · [déclaré] Le coordinateur retient MongoDB existant pour une projection dérivée temporaire de transfert nodes/edges, liée au vault, à sa révision et au job ; c'est une exception limitée à l'interdiction de copie d'adr-018, pas une absence de copie. Aucun Markdown, frontmatter brut ou second référentiel éditable. La proposition d'expiration passe de 60 secondes à cinq minutes pour la revue indépendante ; aucun gel ni breakdown avant les revues d'architecture et adversariale.
   - Raison : Instruction explicite de reprise : autorisation sur chaque accès, bornes d'octets/mémoire/jobs, expiration applicative stricte et purge TTL, absence de réutilisation entre vaults, chiffrement et dépendances partagées ftr-001/ftr-003 explicites.
   - Décidé par : exécution headless
+- **d4** · 2026-11-06 · [hypothèse] La première marche du graphe global est la story autonome sty-135 sur le profil local : une lecture synchrone `GET /api/v1/vaults/{vault}/graph` qui réutilise `links artefacts` et `links graph` sous le limiteur existant et le schéma de nœuds et de traits de `vault-graph.yaml` (plus `family`). Le contrat asynchrone, la projection temporaire et adr-026 restent ceux de la tranche partagée ; q1, q4 et q5 restent ouvertes.
+  - Raison : Livrer le graphe global sur le profil local sans attendre l'habilitation partagée ni le contrat asynchrone, sous délégation du product owner (2026-11-06).
+  - Décidé par : analyst, sous délégation du product owner, 2026-11-06
 
 ## Questions ouvertes
 
@@ -81,7 +84,7 @@ Un membre autorisé parcourt tous les artefacts du vault courant, y compris les 
   - Posée par : exécution headless
   - Responsable : Architect et UX Designer
   - Bloquante : oui
-  - Réponse partielle : ftr-016#d2
+  - Réponse partielle : ftr-016#d2, ftr-016#d4
 - **q4** · 2026-11-02 · open · La revue indépendante confirme-t-elle adr-026 (exception de projection temporaire à adr-018), les cinq minutes de rétention proposées et les bornes d'octets/mémoire/jobs du contrat, ainsi que les preuves d'habilitation partagée ftr-001 et de lecture ftr-003 avant livraison ? Le choix MongoDB est fixé par ftr-016#d3 ; sa réalisation et l'enveloppe doivent être vérifiées avant gel.
   - Posée par : exécution headless
   - Responsable : Architect et reviewer indépendant

@@ -1,0 +1,56 @@
+---
+id: sty-134
+type: story
+title: "Un diagramme mermaid du corps d'un artefact est dessiné"
+status: in-progress
+template_version: 4
+requirements: [req-018]
+depends_on: []
+role: builder
+repositories: [agf-studio-front]
+---
+
+# sty-134 · Un diagramme mermaid du corps d'un artefact est dessiné
+
+## Description
+
+Un bloc ```mermaid du corps d'un artefact est dessiné comme un diagramme, dans les polices et les couleurs du design, avec sa source disponible, comme le fait la maquette (req-018).
+
+## Critères d'acceptation
+
+1. **Le diagramme est dessiné** (`sty-134#c1`)
+   **Étant donné** un artefact dont le corps contient un bloc de code `mermaid` valide
+   **Quand** sa page s'affiche
+   **Alors** le bloc est remplacé par le diagramme dessiné, dans la police de lecture et les couleurs des tokens
+   **Et** le reste du corps se rend comme avant
+2. **Le code reste disponible** (`sty-134#c2`)
+   **Étant donné** un diagramme dessiné
+   **Alors** un repli « Voir le code du diagramme » montre la source du bloc
+3. **Un diagramme invalide ne casse pas la page** (`sty-134#c3`)
+   **Étant donné** un bloc `mermaid` que le moteur refuse
+   **Quand** la page s'affiche
+   **Alors** la source du bloc reste visible comme code, sans message d'erreur du navigateur
+   **Et** le reste de la page se rend
+4. **Aucun chargement externe** (`sty-134#c4`)
+   **Étant donné** la page d'un artefact avec un diagramme
+   **Alors** le moteur de dessin est servi par l'application elle-même, chargé seulement quand un diagramme est présent
+   **Et** la taille du bundle initial ne change pas
+
+## Limites
+
+- À ne pas modifier : la coloration du code des autres langages ; le rendu du diff et de l'historique.
+
+## Références
+
+- design#d6, design#d11 (polices servies par le front, même règle), src-013 §3.13
+- architecture — deux blocs `mermaid` dans `product-knowledge/architecture/ARCHITECTURE.md`
+- `agf-studio-front:src/app/artifacts/markdown.ts` — le rendu du corps
+
+## Décisions
+
+- **d1** · 2026-11-06 · [hypothèse] Le moteur mermaid est un fragment chargé à la demande, servi par l'application sans CDN, selon design#d30 ; la décision est à relire par l'Architect (dépendance ajoutée).
+  - Raison : Le coordinateur fixe le mode de chargement pour le builder : le bundle initial ne change pas.
+  - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d2** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
+  - Décidé par : analyst, sous délégation du product owner, 2026-11-06
