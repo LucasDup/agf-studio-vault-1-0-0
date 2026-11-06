@@ -2,7 +2,7 @@
 id: bug-008
 type: bug
 title: "Des tailles et des ombres écrites en dur hors de tokens.css"
-status: in-progress
+status: done
 template_version: 3
 severity: P3
 requirements: [req-068]
@@ -59,3 +59,11 @@ Les composants ont été écrits depuis les valeurs en pixels de la maquette, av
 - **d2** · 2026-11-06 · Passage au statut ready confirmé : La reproduction peut être suivie par quelqu'un qui n'était pas dans la conversation, avec les valeurs obtenues et attendues. ; L'hypothèse de cause nomme l'endroit où se trouve probablement le défaut et ne prescrit aucun correctif. ; La sévérité (`severity`) est renseignée, avec une raison en une ligne dans le corps. ; Le champ `requirements` liste le ou les requirements que le bug casse, ou la description dit que le comportement cassé n'est pas encore documenté. ; Les critères d'acceptation sont exécutables et incluent le critère que les tests couvrent le correctif et le critère qu'aucun changement n'est nécessaire.
   - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d4** · 2026-11-06 · Passage au statut done confirmé : Soit les critères 1 et 2 sont tenus, soit le critère 3 est tenu et sa preuve est enregistrée dans une décision.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d5** · 2026-11-06 · Preuve de clôture de bug-008 : les merges front `13f463f` (première moitié : 25 feuilles de style, vérificateur `ci/check-tokens.mjs` lancé par `ci/lint`, 720 violations sur la base ramenées à 0) et `c267e5c` (seconde moitié : les six `workspace/*.css`, 174 à 0, exemption retirée). Portes sur `main` du front à `c267e5c` : Karma compact 1569 tests, 0 échec ; Karma large 13, 0 échec ; lint 0 avec `check-tokens: clean` ; build 1,04 Mo pour le bundle initial (budget 1,5 Mo). Revues : R2 (corriger d'abord, puis merge après un tour de correction) et, pour la seconde moitié, la lecture du diff-stat par le coordinateur. [hypothèse] Huit tailles de police passent à l'échelle typographique nommée (48 vers kpi, 24 vers h2, 20 vers h3, 11 et 13 vers label ; liste dans le rapport 02-bug-008 de la coordination du 2026-11-06, section « Font sizes moved to the type scale ») et environ 70 marges intérieures sont arrondies à l'échelle (10 vers 8, 14 vers 16, 22 vers 24, 18 vers 16, 2 px au plus), comme design#d29 l'entend ; rayons 6 vers 8, 5 vers 4, 1,2 vers 1 ; la feuille de style du panneau de conversation est coupée en deux pour tenir sous le budget de 8 ko par feuille de composant ; les conditions `@media` et `@container` restent littérales ; 51 tokens nommés par rôle sont ajoutés à `tokens.css`. Aucune comparaison de captures n'a été faite : suite pour le UX designer, un passage visuel sur les trois plus grands écrans.
+  - Raison : Remplace d3 : la même preuve sans le chemin d'un fichier de l'inbox, que la règle evidence-in-inbox refuse. Les critères 1 et 2 sont tenus par le vérificateur (720 puis 174 violations à 0) et par les portes vertes ; les arrondis sont des hypothèses à vérifier à l'œil.
+  - Remplace : bug-008#d3
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+_1 décision remplacée, voir l'historique._

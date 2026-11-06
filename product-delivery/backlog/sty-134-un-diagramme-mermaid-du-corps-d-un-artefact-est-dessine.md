@@ -2,7 +2,7 @@
 id: sty-134
 type: story
 title: "Un diagramme mermaid du corps d'un artefact est dessiné"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-018]
 depends_on: []
@@ -54,3 +54,9 @@ Un bloc ```mermaid du corps d'un artefact est dessiné comme un diagramme, dans 
 - **d2** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d3** · 2026-11-06 · Preuve de clôture de sty-134 : merge front `6b8219b` (mermaid 11.17.2 épinglé, moteur en chunk chargé à la demande, niveau de sécurité strict, thème tiré des tokens, figure avec « Voir le code du diagramme », un diagramme invalide garde son code). Revue R4 : merge (des fences hostiles n'injectent rien, contrôle de la CSP propre). [hypothèse] Le code de liaison ajoute environ 1,3 ko au bundle initial (1,01 puis 1,02 Mo), accepté comme dans l'intention de c4 (le moteur lui-même en est exclu). Suites : un second diagramme invalide sur une page journalise une erreur console venue de la file du moteur ; une balise img dans les libellés HTML n'est arrêtée que par la CSP de production ; la figure est émise mais pas dessinée dans les pages de méthode, les panneaux runtime et le diff (aucune fence mermaid n'y existe aujourd'hui) ; la dépendance est à relayer à l'Architect (design#d30).
+  - Raison : Les critères de la story sont tenus par les tests de la branche et par la revue R4 ; les suites sont des risques mineurs notés pour la suite.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d4** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)

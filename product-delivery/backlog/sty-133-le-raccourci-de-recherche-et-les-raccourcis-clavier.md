@@ -2,7 +2,7 @@
 id: sty-133
 type: story
 title: "Le raccourci de recherche et les raccourcis clavier sont indiqués à l'écran"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-069]
 depends_on: []
@@ -60,3 +60,9 @@ Dans la coque, le membre voit le raccourci clavier de chaque action qui en a un 
 - **d2** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d3** · 2026-11-06 · Preuve de clôture de sty-133 : merge front `4418f8c` (une table `workspace/shortcuts.ts` lue par l'écouteur et par la feuille ; ⌘K ou Ctrl+K, ⌘B, ⌘J, ⌘\, ⌘⇧←/→, ⌘⌫, `?` ; indications en `kbd` sur l'action de recherche du rail, en `title` et `aria-keyshortcuts` ailleurs ; pied de la palette « ↑ ↓ choisir · ⏎ ouvrir · Échap fermer »). Revue R3 : merge. [hypothèse] Suites : le bouton de fermeture propre au panneau de conversation ne porte pas d'indication ⌘J (son fichier appartient au panneau runtime) ; ⌘\ demande Option ou AltGr sur les claviers français et l'écouteur rejette `altKey` (question de design sur design#d31) ; palette ouverte, `?` empile la feuille et les raccourcis des panneaux agissent derrière elle (question de design).
+  - Raison : Les critères de la story sont tenus par les tests de la branche et par la revue R3 ; les trois suites relèvent du UX designer ou du product owner, pas de cette tranche.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d4** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)

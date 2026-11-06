@@ -2,7 +2,7 @@
 id: sty-136
 type: story
 title: "La page Mes conversations liste les conversations de l'espace et leur état"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-053]
 depends_on: []
@@ -57,3 +57,9 @@ Le membre ouvre une page « Mes conversations » qui liste les conversations dur
 - **d2** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d3** · 2026-11-06 · Preuve de clôture de sty-136 : merge front `0688b57` (route `vaults/:vault/my-conversations`, page dans `src/app/shared/`, cinq libellés français dans `runtime/conversation-state.ts`, pagination « Voir la suite », la ligne s'ouvre par le chemin du rail, lien dans le rail et dans le menu du panneau ; le profil éphémère affiche « Les conversations durables ne sont pas disponibles dans ce profil. »). Revue R6 : merge, avec un tour de correction pour l'état éphémère. Question produit [hypothèse] : le menu du panneau de conversation écrit encore « En cours / À relire / Publiée / Abandonnée / Indisponible » alors que la page écrit les cinq libellés de la story ; un seul vocabulaire doit l'emporter (product owner). Suite : le rail ne colore que `en-cours`, `fusionnee` et un état `bloquee` que l'analyseur n'émet jamais.
+  - Raison : Les critères de la story sont tenus par les tests de la branche et par la revue R6 après correction ; le désaccord de vocabulaire est une décision du product owner, pas un défaut de la tranche.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d4** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
