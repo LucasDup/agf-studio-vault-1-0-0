@@ -176,6 +176,12 @@ _7 décisions remplacées, voir l'historique._
 - **d36** · 2026-11-06 · [hypothèse] Première tranche du guide, hors de la feature : sty-137 (back, contrat `space-setup` tel qu'écrit, étapes connexions, inbox et démarrage calculées sur les faits livrés par ftr-007 et le vault ; l'étape repositories liés reste à faire jusqu'à req-066) et sty-138 (front, sc-012 st8 à st14, saut et reprise par membre). La feature reste draft : q17 et q18 restent ouvertes, les stories sty-043 à sty-046 restent à redécouper, et le guide ne peut pas atteindre termine dans cette tranche.
   - Raison : Décidé par le product owner le 2026-11-06 (« Guide slice on existing facts »), sur proposition du coordinateur.
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d37** · 2026-11-06 · [hypothèse] Deuxième tranche du guide, hors de la feature, décidée par le product owner le 2026-11-06 (« Do wave 3 », quatre choix sur proposition du coordinateur) : sty-142 (back, contrat `space-code-repositories` tel qu'écrit, lier, cloner, délier, refus ; liste liée dans l'agrégat espace connexion allumée et dans un fichier du poste connexion éteinte), sty-143 (back, relecture toutes les 30 s, nettoyage au démarrage, retrait d'un repository non déclaré) et sty-144 (front, sc-012 st15 à st34). L'étape repositories liés est faite quand au moins un repository est lié et à jour (ftr-004#d25) ; le guide peut atteindre termine. q18 est répondue ; q17 reste ouverte ; sty-043 à sty-046 restent à redécouper.
+  - Raison : Décision du product owner du 2026-11-06 (« Do wave 3 »), quatre choix de périmètre proposés par le coordinateur.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d38** · 2026-11-06 · Frontière confirmée : le back end garde un clone de lecture du vault par espace et un clone en lecture seule de chaque repository de code lié, dans `code/{trigramme}/{name}/` de son dossier des données (architecture#d89, architecture#d92, req-066#d1, adr-023, adr-025) ; les clones du pod de session de ftr-015 sont distincts et ne montent jamais ceux du back end (adr-024). Les lignes d'ARCHITECTURE.md qui disent encore le contraire (contrat `space-code-repositories` à écrire, Écarts adr-023 et adr-004) sont corrigées à la clôture de la vague qui livre sty-142. Le redécoupage de sty-043 à sty-046 reste à faire.
+  - Raison : Réponse à ftr-004#q18, donnée par l'architecte sous délégation du product owner (2026-11-06).
+  - Décidé par : architect (délégation du product owner, 2026-11-06)
 
 ## Questions ouvertes
 
@@ -186,10 +192,5 @@ _7 décisions remplacées, voir l'historique._
 - **q17** · 2026-11-01 · open · Quel cycle de vie est retenu pour les documents approuvés : originaux et résumé dans inbox/ du vault comme l'ancien req-067, ou originaux hors du vault avec empreinte, référence et résumé ? prd#q24 est toujours ouverte et architecture#q44 exclut montage et docker cp pour le pod. Arrêter destination, droits, retrait avant approbation et conservation/suppression avant de valider conversation-attachments ; les contrôles de sécurité de req-067 restent requis dans les deux cas.
   - Posée par : exécution headless
   - Responsable : product owner et architecte
-  - Bloquante : oui
-  - À revoir le : 2026-11-08
-- **q18** · 2026-11-01 · open · Le redécoupage doit créer les stories d'interface et de liaison/clonage, puis couvrir req-046/066/067 avec les quatre stories de guide réconciliées ; les anciens verdicts ne valent pas acceptation de ce nouveau périmètre. Confirmer la frontière clones de lecture du back end / clones du pod de ftr-015 : la section Contrats de l'architecture contient encore l'ancien refus de clone backend alors que architecture#d89 et ftr-004#d33 demandent ces clones.
-  - Posée par : exécution headless
-  - Responsable : architecte et analyste
   - Bloquante : oui
   - À revoir le : 2026-11-08
