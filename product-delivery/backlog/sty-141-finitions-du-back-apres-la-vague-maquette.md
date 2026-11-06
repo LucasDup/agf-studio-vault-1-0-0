@@ -2,7 +2,7 @@
 id: sty-141
 type: story
 title: "Finitions du back après la vague maquette"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-023]
 depends_on: []
@@ -47,3 +47,9 @@ Le back end reprend les écarts restés après la lecture du graphe global (jour
 - **d1** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d2** · 2026-11-06 · Preuve de sty-141 : fusion back `9cb5211` (--no-ff), porte : `Tests run: 1937, Failures: 1` = le bug-007 connu, build 0. `reports/` est ignoré ; `ci/local-dev --vault <chemin> --space <trigramme> [--port] [--build]` démarre le back sur le profil local sans Docker ni MongoDB et imprime la commande du front ; section « Lancement local sans Docker » du README ; refus du graphe du vault via le `RefusalLog` limité en débit ; test de file pleine avec `Retry-After`. Revue R6 : fusion, avec son propre démarrage de `ci/local-dev` (health 200, vaults 200, overview 200, arrêt propre). [hypothèse] Suites : le README dit `mvn` là où le script lance `./mvnw` ; pas de test sur la formulation du délai dépassé ; le test c2 est au niveau du handler ; un port autre que 8080 demande de changer le proxy du front.
+  - Raison : Les critères sont vérifiés par la porte de la fusion et la revue R6.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d3** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)

@@ -2,7 +2,7 @@
 id: sty-137
 type: story
 title: "Le guide de premier usage se calcule sur les faits de l'espace"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-046]
 depends_on: []
@@ -73,3 +73,9 @@ Le back end calcule le guide de premier usage de chaque membre, ses quatre étap
 - **d1** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst, sous délégation du product owner, 2026-11-06
   - Décidé par : analyst, sous délégation du product owner, 2026-11-06
+- **d2** · 2026-11-06 · Preuve de sty-137 : fusion back `79a8d43` (--no-ff), porte back : `Tests run: 1970, Failures: 1` = le bug-007 connu, `ci/build` 0 ; 73 tests ciblés verts ; `ci/unit` : bug-007 seul. `GET` et `PATCH /api/v1/spaces/{trigramme}/setup` selon le contrat `space-setup`, copié à l'identique dans `contracts/openapi.yaml`. Faits : parcours de l'inbox sans suivre les liens, PRD par type d'artefact, connexions d'après les deux états de jeton GitLab ou les jetons de l'environnement, repositories liés constant à faire ; le saut est stocké par membre dans `~/.agf-studio/guides/<trigramme>.json` via `agf-studio.guide.state-dir`, jamais dans le vault ; ETag sur le trigramme, la révision, les quatre états et le saut ; 503 `space-setup-unavailable` avec `Retry-After`, 404, 400 `setup-change-invalid`. Revue R2 : fusion. [hypothèse] Suites : un PATCH stocke le saut avant que la lecture du vault puisse échouer, donc un 503 sur PATCH peut avoir déjà écrit le saut (le contrat dit que rien ne change : à corriger avec la tranche de req-066) ; le chemin avec connexion activée est relu, non piloté en HTTP ; le motif de trigramme accepté est plus large que `^[a-z]{3}$` du contrat ; un fichier d'état corrompu bloque PATCH jusqu'à sa suppression ; connexion éteinte, le mode environnement exige les deux jetons GitLab (le jeton de code est facultatif dans la consigne : le product owner à confirmer) ; les stores de gel archunit gagnent les trois lignes du nouveau service et les arêtes contrôleur vers LoginAccess sous les exceptions existantes ; `ci/contract` demande `yq` sur ce Mac.
+  - Raison : Les critères c1 à c8 sont vérifiés par les tests ciblés, la porte back et la revue R2.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d3** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
