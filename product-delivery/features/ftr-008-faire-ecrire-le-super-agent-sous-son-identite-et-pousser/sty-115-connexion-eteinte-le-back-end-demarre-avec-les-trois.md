@@ -2,7 +2,7 @@
 id: sty-115
 type: story
 title: "Connexion éteinte, le back end lit les jetons GitLab du poste, les fait contrôler au démarrage ou refuse en nommant la variable refusée"
-status: ready
+status: done
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-108]
@@ -66,3 +66,16 @@ Sur un poste dont la connexion est éteinte, le back end lit les jetons GitLab d
 - **d1** · 2026-11-05 · Passage au statut ready confirmé pour les stories de ftr-008 : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
   - Décidé par : analyst (délégation du product owner, 2026-11-05)
+_3 décisions remplacées, voir l'historique._
+
+- **d5** · 2026-11-06 · Preuves et exceptions pour le passage à done. [observé] Back (agf-studio-back, commits 74a66c4, 363951b et 36439ff, fusionnés en b0410fe sur main, fusion --no-ff, base a387127) : sty-115#c1 à #c4 prouvés par des tests @Tag dans GitLabEnvironmentTokensTest (2) et GitLabStartupTokenCheckTest (6) ; ArchitectureRulesTest (6) vert. Après la fusion, ci/unit : Tests run 1903, Failures 1 (l'unique échec est le test préexistant du bug-007, LocalEvolutionGitTest, theTokenReachesGitOnlyThroughTheAskpassChannelAndNowhereElse) ; ci/build rc=0 ; ci/contract sort en 2 sur ce Mac faute de yq, le contrat est prouvé par OpenApiContractTest, ContractCoverageTest et RuntimeV2ContractTest. Revue indépendante R13 : fusionner, P3 seulement. Conception : GitLabEnvironmentTokens, second adaptateur du port de sty-108, lit exactement AGF_STUDIO_GITLAB_VAULT_TOKEN et AGF_STUDIO_GITLAB_CODE_TOKEN par une recherche injectable, prête des tampons remis à zéro, ABSENT pour une variable manquante ou vide ; GitLabStartupTokenCheck (@PostConstruct, GitlabTokenVerifier) : un jeton refusé fait échouer le démarrage en nommant sa variable et le code d'échec, jamais une valeur ; le jeton du vault manquant fait échouer, le jeton du code manquant non ; GitLabEnvironmentTokensConfiguration, active quand agf-studio.runtime-slice.enabled est vrai et agf-studio.login.enabled ne l'est pas (la cible de vérification est l'unique entrée de agf-studio.gitlab.bindings, pour éviter un cycle de paquets infrastructure) ; RuntimeProductionConfiguration inchangée (son contrôle préalable exige la connexion allumée sous local-full : le profil complet sans connexion reste l'[hypothèse] de sty-106). Exceptions acceptées [déclaré] (P3 de R13) : un 503 ou un délai dépassé de GitLab au démarrage fait aussi échouer le démarrage (échec fermé, à confirmer contre adr-025 l.37) ; le test de contexte Spring se saute quand la variable est posée sur la machine ; rien ne consomme encore l'adaptateur d'environnement hors la vérification (sty-116). Rien n'est poussé.
+  - Raison : Passage à done après la fusion de back b0410fe sur main et la revue indépendante R13, sur la délégation du product owner ; remplace sty-115#d4, texte de travail erroné.
+  - Remplace : sty-115#d4
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d6** · 2026-11-06 · Texte de travail sans valeur, remplacé : les preuves de sty-115 pour done sont dans la décision d5.
+  - Raison : Écrit par erreur pendant la rédaction ; remplace sty-115#d2 pour ne laisser qu'une décision de preuves en vigueur.
+  - Remplace : sty-115#d2
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d7** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
