@@ -2,7 +2,7 @@
 id: sty-144
 type: story
 title: "L'étape des repositories liés propose Lier et Délier"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-066, req-046]
 depends_on: []
@@ -69,5 +69,11 @@ Le guide de premier usage liste les repositories déclarés dans son étape des 
 ## Décisions
 
 - **d1** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d2** · 2026-11-06 · Preuve de sty-144 : fusion front `f9ac921` (--no-ff), portes : compact 1608/0, wide 13, lint « no new violations » avec `check-tokens: clean`, build 1.06 MB. L'étape liste les repositories déclarés dans le guide, « Lier » / « Délier », « Clonage en cours… », les phrases de sc-012 st17 à st20, st29 et st34, une relecture toutes les 5 s tant qu'un repository est `clonage`, une relecture du guide quand l'ensemble lié change, boutons désactivés jusqu'à `Retry-After`. Revue R3 : fusion. [hypothèse] Suites : un échec de lecture de la liste cache les lignes jusqu'à la réouverture de l'étape (pas de relecture) ; la phrase de repli sur un autre refus d'écriture reprend la phrase d'échec propre au guide (absente de sc-012) ; `retry()` ne fait rien tant que la requête propre au guide est en vol ; aucune spec sur le sondage suspendu pendant l'occupation ; les réponses de lien et de délien après destruction ont été reliées à la destruction par sty-146.
+  - Raison : Les critères sont vérifiés par les portes de la fusion et la revue R3.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d3** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
   - Décidé par : analyst (délégation du product owner, 2026-11-06)

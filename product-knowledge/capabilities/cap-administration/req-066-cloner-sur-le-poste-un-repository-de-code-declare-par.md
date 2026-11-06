@@ -2,7 +2,7 @@
 id: req-066
 type: requirement
 title: Cloner sur le poste un repository de code déclaré par le vault
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -173,4 +173,7 @@ Et « api » est montré lié pour les deux membres, sans erreur pour aucun
   - Décidé par : product owner d'agf-studio
 - **d2** · 2026-11-06 · [hypothèse] L'exigence passe à active : sty-142 et sty-143 la construisent, sty-144 porte son interface dans le guide. Deux hypothèses à confirmer par le product owner : (1) connexion éteinte, la liste des repositories liés d'un espace est un fichier JSON par espace sous le dossier des données du poste (`~/.agf-studio/data` par défaut, configurable), jamais dans le vault, la liste restant la vérité et le clone sa matérialisation (adr-018, adr-025) ; (2) sur le profil local, le jeton du code est la variable `AGF_STUDIO_GITLAB_CODE_TOKEN` du poste, lue même sans la tranche runtime, pour que le poste du développeur puisse lier un repository.
   - Raison : Décidé par le product owner le 2026-11-06 (« JSON file per space like the guide skip »).
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d3** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
   - Décidé par : analyst (délégation du product owner, 2026-11-06)

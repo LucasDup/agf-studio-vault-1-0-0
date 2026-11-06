@@ -2,7 +2,7 @@
 id: sty-143
 type: story
 title: "Les repositories liés sont relus, nettoyés au démarrage et verrouillés"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-066, req-046]
 depends_on: []
@@ -55,5 +55,11 @@ Le back end relit les remotes des repositories liés au moins toutes les 30 s, r
 ## Décisions
 
 - **d1** · 2026-11-06 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d2** · 2026-11-06 · Preuve de sty-143 : fusion back `d0067c5` (--no-ff), porte : `Tests run: 1999, Failures: 1` = le bug-007 connu, build 0. Un cycle par `agf-studio.code-clones.interval` (30 s par défaut) : un clone lié est avancé en fast-forward seulement, sur place, `revision` et `lastReadAt` mis à jour ; une relecture en échec garde le clone et note `lastReadError` code-token-refused ou remote-unreachable ; un repository en `echec` est recloné au cycle suivant ; au démarrage, le dossier de préparation, les dossiers sans nom lié et les noms liés sans clone complet sont nettoyés ou reclonés ; un nom lié que le vault ne déclare plus est délié et son clone supprimé, jamais sur un échec de lecture de la liste déclarée. Un remote réécrit de force laisse le clone intact (prouvé). Revue R4 : un premier tour de correction (P1 : un test Spring liant un espace `demo` lançait le nettoyage de démarrage sur le vrai `~/.agf-studio/data` du développeur), corrigé par l'interrupteur `agf-studio.code-clones.enabled` (vrai par défaut), chaque contexte de test pointant `agf-studio.code-clones.data-directory` sur `target/test-code-clones` et désactivant l'ordonnanceur ; puis fusion après la relecture. [hypothèse] Suites : connexion allumée sans `local-spaces`, l'ordonnanceur ne fait rien (le profil partagé n'a ni relecture, ni reprise, ni nettoyage au démarrage : une prochaine story doit lui fournir les espaces de l'agrégat) ; un remote réécrit est noté `remote-unreachable` faute d'autre valeur dans l'énumération du contrat ; un jeton absent à la relecture est noté `code-token-refused` ; un dossier lié qui n'est pas un clone lisible reste `clonage` jusqu'au délien ; `lastReadError` n'existe qu'en mémoire ; un dossier `.staging` lui-même lien symbolique serait suivi ; aucun contexte Spring n'exerce le vrai câblage de l'ordonnanceur car tous le désactivent ; un DELETE derrière une longue relecture attend puis répond 503 alors que son worker reste bloqué sur le verrou.
+  - Raison : Les critères sont vérifiés par la porte de la fusion et la revue R4.
+  - Décidé par : analyst (délégation du product owner, 2026-11-06)
+- **d3** · 2026-11-06 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-06)
   - Décidé par : analyst (délégation du product owner, 2026-11-06)
