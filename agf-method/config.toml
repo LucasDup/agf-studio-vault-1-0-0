@@ -4,15 +4,15 @@ factory = true
 
 [[repositories]]
 name = "agf-studio-back"
-remote = "https://github.com/sandbox/agf-studio-back.git"
+remote = "https://agf-loop.invalid/agf-studio/agf-studio-back.git"
 branch = "main"
 
 [[repositories]]
 name = "agf-studio-front"
-remote = "https://github.com/sandbox/agf-studio-front.git"
+remote = "https://agf-loop.invalid/agf-studio/agf-studio-front.git"
 branch = "main"
 
 [[repositories]]
 name = "agf-studio-acceptance"
-remote = "https://github.com/sandbox/agf-studio-acceptance.git"
+remote = "https://agf-loop.invalid/agf-studio/agf-studio-acceptance.git"
 branch = "main"

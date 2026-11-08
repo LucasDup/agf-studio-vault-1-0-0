@@ -5,3 +5,6 @@ agf-method/logs/
 __pycache__/
 /repositories/
 .DS_Store
+# Coding-agent configuration other than Copilot is refused by GitLab: kept local, never tracked.
+.claude/
+CLAUDE.md
