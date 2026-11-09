@@ -35,6 +35,9 @@ Aucun test d'architecture ne garde les sens de dépendance dans `agf-studio-back
 
 La couche externe s'appelle `infrastructure` (`infrastructure/in`, `infrastructure/out`), comme `ck:2-architecture#2-1-architecture-hexagonale-java@4853a77` la nomme.
 
+![Architecture d'agf-studio : front Angular, back end hexagonal, pod de session, clone de lecture, MongoDB, GitHub et vault sur GitLab](diagrams/architecture-agf-studio.png)
+*Vue d'ensemble d'agf-studio, de la première version locale à la cible ; le schéma Mermaid qui suit fixe les sens de dépendance.*
+
 ```mermaid
 flowchart LR
   entrants["infrastructure/in (web) ; runtime (contrôleur v2) ; login, gitlab, repository"] --> app["application ; domain/runtime (cœur d'écriture)"]
