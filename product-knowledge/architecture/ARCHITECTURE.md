@@ -17,17 +17,17 @@ Le vault reste la seule source des artefacts : un artefact n'y change que par le
 Le même back end tourne sous un profil local et un profil partagé ; le profil local a deux réglages, connexion éteinte par défaut, ou connexion allumée par un jeton GitHub fine-grained collé (`adr-025`, `adr-005`) ; l'API locale n'est ouverte qu'au navigateur qui a échangé le jeton de lancement (`adr-025`).
 Le back end et le front end ne se rencontrent que par l'API HTTP du back end (« Interfaces »).
 
-**Les ports.** 19 interfaces `*Port` existent `[observé]` (`find agf-studio-back:src/main/java -name '*Port.java'`). 10 sont dans `domain/port/outbound/` (`AgentSessionPort`, `ArtifactHistoryPort`, `ArtifactReaderPort`, `ArtifactVersionPort`, `DecisionLogPort`, `IncomingLinksPort`, `SecretCipherPort`, `VaultActivityPort`, `VaultCatalogPort`, `VaultRepositoriesPort`) ; 9 vivent avec leur sous-domaine : `domain/login/` (`GitHubIdentityPort`, `SpaceCapabilitiesPort`), `domain/progress/` (`LocalSpaceBindingsPort`, `ProgressReaderPort`), `domain/readclone/` (`SpaceRepositoryGitPort`, `VaultCredentialsPort`), `domain/runtime/journal/` (`FenceProofPort`, `JournalStorePort`), `domain/space/` (`SpaceStorePort`). `AgentRuntimePort`, `IdentityPort`, `UsageEventPort`, `GitLabTokenPort` et `FactoryRunPort` n'existent pas. Les ports entrants (`...UseCase`, 11) sont sous `domain/port/inbound/`.
-Aucun test d'architecture ne garde les sens de dépendance dans `agf-studio-back` `[observé]` (`grep -c archunit agf-studio-back:pom.xml` = 0 sur `main`) ; une branche en cours (`fix/arch-guards`, « Freeze adr-012 dependency violations with ArchUnit ») l'ajoute avec un fichier de violations gelées, non fusionnée au 2026-11-05 (`architecture#q1`).
+**Les ports.** 28 interfaces `*Port` existent `[observé]` (`find agf-studio-back:src/main/java -name '*Port.java'`). 12 sont dans `domain/port/outbound/` (`AgentSessionPort`, `ArtifactHistoryPort`, `ArtifactReaderPort`, `ArtifactVersionPort`, `DecisionLogPort`, `GitLabTokenPort`, `IncomingLinksPort`, `SecretCipherPort`, `VaultActivityPort`, `VaultCatalogPort`, `VaultGraphPort`, `VaultRepositoriesPort`) ; 16 vivent avec leur sous-domaine : `domain/codeclone/` (`CodeClonePort`, `CodeRepositoriesFactsPort`, `CodeTokenPort`, `LinkedRepositoriesPort`), `domain/guide/` (`GuideConnectionsPort`, `GuideSkipPort`, `VaultGuideFactsPort`), `domain/login/` (`GitHubIdentityPort`, `SpaceCapabilitiesPort`), `domain/progress/` (`LocalSpaceBindingsPort`, `ProgressReaderPort`), `domain/readclone/` (`SpaceRepositoryGitPort`, `VaultCredentialsPort`), `domain/runtime/journal/` (`FenceProofPort`, `JournalStorePort`), `domain/space/` (`SpaceStorePort`). `AgentRuntimePort`, `IdentityPort`, `UsageEventPort` et `FactoryRunPort` n'existent pas. Les ports entrants (`...UseCase`, 12) sont sous `domain/port/inbound/`.
+Un test d'architecture garde les sens de dépendance dans `agf-studio-back` `[observé]` (`grep -c -i archunit agf-studio-back:pom.xml` = 4 ; `ArchitectureRulesTest`, commit `1414d20` sur `main`, `agf-studio-back:docs/architecture-guards.md`) : chaque règle est enveloppée dans `FreezingArchRule`, et les violations existantes sont gelées dans `agf-studio-back:src/test/resources/archunit/` (`stored.rules`), seule une nouvelle violation fait échouer le test ; les violations gelées restent à résorber (`architecture#q1`).
 
 | Couche | Emplacement |
 |---|---|
 | Domaine : modèle, exceptions, ports et règles de sous-domaine (`gitlab`, `login`, `progress`, `readclone`, `runtime`, `secret`, `space`) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/` |
-| Services d'application (13 fichiers, lectures du vault et progression) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/` |
+| Services d'application (16 fichiers, lectures du vault et progression) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/` |
 | Adapters entrants (web : lectures du vault, progression, activité) | `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/` |
 | Adapters sortants : vault (`agf-method`, git, fichiers), agent (Copilot SDK, Docker), méthode, clone de lecture, journal et espaces MongoDB, workflow d'évolution | `…/infrastructure/out/{vault,agent,method,readclone,runtime,space,evolution}/` |
-| Runtime des conversations durables (v2) : contrôleur, journal, reprise, pods Docker ; hors des quatre couches, cœur d'écriture de la plateforme | `…/infrastructure/runtime/` (30 fichiers) et `…/domain/runtime/` `[observé]` |
-| Auxiliaire git du pod : protocole signé, transport, handlers | `…/infrastructure/auxiliary/` (18 fichiers) |
+| Runtime des conversations durables (v2) : contrôleur, journal, reprise, pods Docker ; hors des quatre couches, cœur d'écriture de la plateforme | `…/infrastructure/runtime/` (31 fichiers) et `…/domain/runtime/` `[observé]` |
+| Auxiliaire git du pod : protocole signé, transport, handlers | `…/infrastructure/auxiliary/` (19 fichiers) |
 | Accès et identifiants : connexion GitHub, jetons GitLab, credentials des repositories, chiffrement | `…/infrastructure/{login,gitlab,repository,secret}/` |
 | Profil `local-ephemeral` : conversations en mémoire, workflow d'évolution, jeton de lancement, aide de la méthode | `…/infrastructure/local/` (15 fichiers) |
 | Configuration Spring, validation de contrat | `…/infrastructure/{config,contract}/` |
@@ -87,7 +87,7 @@ Contraintes d'entreprise lues le 2026-10-20 par `agf-company-knowledge`, épingl
 
 ## Interfaces
 
-Le contrat HTTP est `agf-studio-back:contracts/openapi.yaml` `[observé]` : 66 chemins, 75 opérations (compte par script sur `paths`), vérifié par `agf-studio-back:ci/contract`. Pour une route que le fichier ne décrit pas, la source est le dossier `contracts/` de la feature qui la crée, un fichier par contrat, avec un schéma `Problem` identique (`adr-004`, `architecture#d11`).
+Le contrat HTTP est `agf-studio-back:contracts/openapi.yaml` `[observé]` : 70 chemins, 82 opérations (compte par script sur `paths`), vérifié par `agf-studio-back:ci/contract`. Pour une route que le fichier ne décrit pas, la source est le dossier `contracts/` de la feature qui la crée, un fichier par contrat, avec un schéma `Problem` identique (`adr-004`, `architecture#d11`).
 
 | Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
 |---|---|---|---|---|---|---|---|
@@ -113,10 +113,10 @@ Le contrat HTTP est `agf-studio-back:contracts/openapi.yaml` `[observé]` : 66 c
 | `spaces` | fournie | API HTTP GET : `listSpaces` | back end | `agf-studio-back:contracts/openapi.yaml` ; `infrastructure/login/LoginController.java` | 0.1.0 | session et espace si la connexion est allumée | tests du back |
 | `space-gitlab-tokens` | fournie | API HTTP : `getSpaceGitlabTokens`, `putSpaceGitlabTokens` | back end | `agf-studio-back:contracts/openapi.yaml` ; `infrastructure/gitlab/GitlabCredentialsController.java` | 0.1.0 | session et espace si la connexion est allumée | tests du back |
 | `repository-credentials` | fournie | API HTTP GET/PUT : `getRepositoryCredentials`, `replaceRepositoryCredentials` | back end | `agf-studio-back:contracts/openapi.yaml` ; `infrastructure/repository/RepositoryCredentialsController.java` | 0.1.0 ; exception `adr-029` | session et membre pour lire ; Origin exact et rôle utilisateur pour remplacer | vérificateur GitHub HTTP local, Mongo isolé |
-| `space-setup` | fournie | API HTTP à écrire : ni contrôleur ni opération dans le fichier `[observé]` | back end | `[hypothèse]` à écrire par la feature qui la porte (`adr-004`) | — | — | — |
+| `space-setup` | fournie | API HTTP `[observé]` | back end | `agf-studio-back:contracts/openapi.yaml` ; `SpaceSetupController` | — | — | — |
 | `space-code-repositories` | fournie | API HTTP : quatre opérations, livrées par `sty-142` `[observé]` | back end | `agf-studio-back:contracts/openapi.yaml` ; `SpaceCodeRepositoriesController` | — | — | — |
 | `conversation-attachments` | fournie | API HTTP à écrire : ni contrôleur ni opération dans le fichier `[observé]` | back end | `[hypothèse]` à écrire par la feature qui la porte (`adr-004`) | — | — | — |
-| `vault-graph` | fournie | API HTTP à écrire : ni contrôleur ni opération dans le fichier `[observé]` | back end | `[hypothèse]` à écrire par la feature qui la porte (`adr-004`) | — | — | — |
+| `vault-graph` | fournie | API HTTP `[observé]` | back end | `agf-studio-back:contracts/openapi.yaml` ; `VaultGraphController` | — | — | — |
 | `refresh` | fournie | API HTTP à écrire : ni contrôleur ni opération dans le fichier `[observé]` | back end | `[hypothèse]` à écrire par la feature qui la porte (`adr-004`) | — | — | — |
 | `runs` | fournie | API HTTP à écrire : ni contrôleur ni opération dans le fichier `[observé]` | back end | `[hypothèse]` à écrire par la feature qui la porte (`adr-004`) | — | — | — |
 | `neurones-token` | fournie | API HTTP à écrire : ni contrôleur ni opération dans le fichier `[observé]` | back end | `[hypothèse]` à écrire par la feature qui la porte (`adr-004`) | — | — | — |
@@ -132,7 +132,7 @@ Le contrat HTTP est `agf-studio-back:contracts/openapi.yaml` `[observé]` : 66 c
 
 ## Pile technique
 
-Versions lues dans les fichiers de build au 2026-11-05 `[observé]` ; le code en reste propriétaire.
+Versions lues dans les fichiers de build au 2026-11-09 `[observé]` ; le code en reste propriétaire.
 
 | Nom | Version |
 |---|---|
@@ -149,10 +149,10 @@ Versions lues dans les fichiers de build au 2026-11-05 `[observé]` ; le code en
 | Kubernetes (EKS) | version à fixer avec l'équipe AWS (`architecture#q28`) ; profil Pod Security `restricted` (`adr-030`) |
 | Docker (poste) | Docker Desktop, version non épinglée `[hypothèse]` ; image `docker:27.5.1-cli` pour le contrôle (`agf-studio-back:container/runtime-acceptance/Dockerfile`) |
 | Angular | 20.3 (exception `adr-002`) `[observé]` (`agf-studio-front:package.json`, `^20.3.0`) |
-| TypeScript, Karma, marked, diff2html, highlight.js | 5.9, 6.4, 15.0, 3.4.56, 11.11.1 `[observé]` (`agf-studio-front:package.json`) |
+| TypeScript, Karma, marked, diff2html, highlight.js, mermaid | 5.9, 6.4, 15.0, 3.4.56, 11.11.1, 11.17.2 `[observé]` (`agf-studio-front:package.json`) |
 | Maven | wrapper du repository `[observé]` (`agf-studio-back:.mvn/wrapper/maven-wrapper.properties`) |
 
-Le SDK Java lance le CLI lui-même ou se connecte à un CLI lancé en serveur dans un autre conteneur (`setCliUrl`) ; le pod de session exige le second cas (`adr-030`). Absents du code : une bibliothèque de diff mot à mot (le diff vient de git), Caffeine, ArchUnit `[observé]`.
+Le SDK Java lance le CLI lui-même ou se connecte à un CLI lancé en serveur dans un autre conteneur (`setCliUrl`) ; le pod de session exige le second cas (`adr-030`). Absents du code : une bibliothèque de diff mot à mot (le diff vient de git), Caffeine `[observé]` ; ArchUnit est présent dans les tests du back (voir plus haut).
 
 ## Structure et déploiement
 
@@ -199,20 +199,20 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 
 ## Écarts
 
-Écarts du code de `main` au 2026-11-05 `[observé]`, un par adr dont la règle n'est pas suivie.
+Écarts du code de `main` au 2026-11-09 `[observé]`, un par adr dont la règle n'est pas suivie.
 
 | adr | Composant | Plan de mise en conformité |
 |---|---|---|
-| `adr-030` | Le runtime attend un bail de 5 minutes avant de reprendre un pod perdu (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeRecovery.java`, `LEASE`, `leaseWait`), n'écrit le travail non approuvé qu'à la rétention (`saveUnapproved`), n'a ni réconciliateur ni adaptateur Kubernetes ; un tour d'agent est plafonné à 120 s au total (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/RuntimeCopilotSession.java`). | Les stories du rapport ARCH-02, la première étant le point de reprise à chaque fin de tour puis la reprise sans attendre l'échéance du bail ; délai d'inactivité à la place du plafond de 120 s ; banc de panne sur un vrai cluster avant toute annonce du profil partagé. |
-| `adr-030`, `architecture#d117` | Le code nomme encore les refs de conversation de l'ancien schéma ; la branche `fix/conversation-refs` du back les renomme en `agf-studio/conv-{id}/approved` et `/draft` et la branche de travail en `agf-studio/wip/conv-{id}`, non fusionnée ; `remoteReason` n'est pas posé. | Fusion de `fix/conversation-refs` ; `remoteReason` avec les stories ARCH-02. |
-| `adr-012` | Aucun test d'architecture (ArchUnit) sur `main` (`architecture#q1`) ; 9 des 19 ports hors de `domain/port/outbound` ; `infrastructure/runtime` (30 fichiers, `RuntimeConversations.java` de 2 295 lignes) porte le cœur d'écriture hors des couches `application` ; `infrastructure/local` et `infrastructure/config` hors des quatre couches ; `AgentRuntimePort`, `IdentityPort`, `UsageEventPort`, `GitLabTokenPort`, `FactoryRunPort` absents. | ArchUnit en cours (branche `fix/arch-guards`, violations gelées) ; un ADR des couches du runtime avant toute nouvelle story du runtime ; chaque port à la première story qui l'utilise ; `infrastructure/local` disparaît avec le profil éphémère (`adr-009`). |
+| `adr-030` | Le runtime attend un bail de 5 minutes avant de reprendre un pod perdu (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeRecovery.java`, `LEASE`, `leaseWait`), n'écrit le travail non approuvé qu'à la rétention (`saveUnapproved`), n'a ni réconciliateur ni adaptateur Kubernetes ; un tour d'agent est borné par un délai d'inactivité (`turn-inactivity-timeout`, `PT180S`) et une durée maximale (`turn-max-duration`, `PT20M`) (`agf-studio-back:docs/runtime-lifecycle.md`). | Les stories du rapport ARCH-02, la première étant le point de reprise à chaque fin de tour puis la reprise sans attendre l'échéance du bail ; banc de panne sur un vrai cluster avant toute annonce du profil partagé. |
+| `adr-030`, `architecture#d117` | Le code nomme encore les refs de conversation de l'ancien schéma ; `ConversationRefs` produit désormais `agf-studio/conv-{id}/approved` et `/draft` (commits `e7395d5`, `e67bd71` sur `main`, la branche `fix/conversation-refs` n'existe plus) ; `remoteReason` n'est pas posé. | `remoteReason` avec les stories ARCH-02. |
+| `adr-012` | Test d'architecture ArchUnit présent sur `main`, violations gelées (`architecture#q1`) ; 16 des 28 ports hors de `domain/port/outbound` ; `infrastructure/runtime` (31 fichiers, `RuntimeConversations.java` de 2 370 lignes) porte le cœur d'écriture hors des couches `application` ; `infrastructure/local` et `infrastructure/config` hors des quatre couches ; `AgentRuntimePort`, `IdentityPort`, `UsageEventPort`, `FactoryRunPort` absents. | résorber les violations gelées d'ArchUnit ; un ADR des couches du runtime avant toute nouvelle story du runtime ; chaque port à la première story qui l'utilise ; `infrastructure/local` disparaît avec le profil éphémère (`adr-009`). |
 | `adr-015`, `adr-016` | `FileSystemArtifactReaderAdapter` et `FileSystemDecisionLogAdapter` lisent eux-mêmes le frontmatter et `product-delivery/history/*.md` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/`) ; `resolve --artefact` n'est utilisé que par l'aide de la méthode et le contrôle du workflow local. | Passer par `agf-method entries list --all` et `resolve --artefact` dans la prochaine story qui touche le journal ou les statuts ; lacune remontée. |
 | `adr-015`, `adr-022` | Le limiteur (`CEILING = 4` dans `AgfMethodProcessLimiter`) ne tient pas à dix espaces : mesuré le 2026-11-01, une lecture d'accueil coûte 25 à 45 secondes-processus pour 4 places, les refus écrivent une trace complète, les clients qui ignorent `Retry-After` gardent 100 % de refus. | Solution de fond (`architecture#d99`) : `agf-method entries list --all`, demande déposée dans l'inbox de l'umbrella ; valeurs provisoires à mesurer `[hypothèse]` : 12 agrégations, file de 48, pool de questions de 12. |
 | `adr-015`, `adr-008` | `AgfMethodProcessLimiter` libère la place d'un contrôle de workflow local qui finit en `process-cleanup-unconfirmed` sans récolte confirmée ; les preuves de concurrence et de nettoyage ne sont pas acquises. | `sty-076` : matrice de concurrence, plafond partagé, annulation et récolte ; exception d'`adr-008` à revoir le 2026-11-15. |
 | `adr-023` | Le clone de lecture et sa relecture existent (`ManagedReadClones`), mais aucune route `refresh` ; le back clone les repositories de code liés en lecture seule sous `code/{trigramme}/{name}/` de son dossier de données (`sty-142`) et les relit (`sty-143`). | La feature qui porte `refresh`. |
-| `adr-018` | L'agrégat espace existe (`MongoSpaceStore`, pseudonyme) ; ni membre ni saut du guide de premier usage ; `space-setup` n'existe pas. | `ftr-004`, `ftr-005`. |
+| `adr-018` | L'agrégat espace existe (`MongoSpaceStore`, pseudonyme) ; ni membre ni saut du guide de premier usage. | `ftr-004`, `ftr-005`. |
 | `adr-003`, `adr-022` | Aucune connexion GitHub OAuth du profil partagé ; pas d'espace sur EKS. | Tranche partagée, après SP-1. |
-| `adr-004` | `conversation-attachments` n'a ni contrôleur ni opération (`grep` des mappings) ; `runs`, `refresh`, `vault-graph` non plus. | La feature qui porte chaque route l'ajoute au fichier OpenAPI en la construisant. |
+| `adr-004` | `conversation-attachments` n'a ni contrôleur ni opération (`grep` des mappings) ; `runs` et `refresh` non plus. | La feature qui porte chaque route l'ajoute au fichier OpenAPI en la construisant. |
 | `adr-007` | Le dépôt des fichiers joints suppose un worktree que le pod n'a pas ; aucune route de dépôt. | L'ADR qui remplacera `adr-007` (`architecture#q44`). |
 | `adr-025` | Le profil local lit le vault par le chemin du catalogue `agf-studio.vaults` (`adr-009`) ; `LocalEvolutionGit` pousse avec `AGF_STUDIO_GIT_TOKEN` (`agf-studio.workflow.git-token`) ; aucun déploiement EKS. | Ces éléments disparaissent avec `infrastructure/local` (écart d'`adr-012`) ; EKS avec la tranche partagée. |
 | `adr-008`, `adr-009`, `adr-002`, `adr-027` | Exceptions ouvertes, à revoir le 2026-11-15 : lectures locales en UUID et délai synchrone (`adr-008`), conversations en mémoire sans MongoDB sur le profil éphémère (`adr-009`), Java 21 et Spring Boot 3.5 (`adr-002`), continuation locale du fournisseur dont la preuve réelle manque (`adr-027`). | Revue du 2026-11-15, une décision par exception. |
