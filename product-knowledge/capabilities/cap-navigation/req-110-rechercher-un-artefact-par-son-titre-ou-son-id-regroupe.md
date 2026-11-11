@@ -2,7 +2,7 @@
 id: req-110
 type: requirement
 title: Rechercher un artefact par son titre ou son ID, regroupé par dossier racine
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -105,3 +105,12 @@ Et un filtre de statut de l'aperçu ne limite pas cette recherche
 ## Hors périmètre
 
 - Recherche dans le corps et recherche distante ; rechargement et reconnexion ne conservent pas la saisie.
+
+## Décisions
+
+- **d1** · 2026-11-11 · Passage à active : ligne « If `replaces` is set, the replaced requirement becomes `retired` in the same change. » tient, req-110 remplace req-077, qui devient retiré dans le même changement. Ligne « If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed. » sans objet : aucune provenance n'est portée par req-110. Relecture indépendante R03 du 2026-11-11 : ac1 à ac8 de req-110 tiennent, chacun avec une spec nommée, et sty-148 est done. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03.
+  - Raison : Revue R03 : tous les critères de req-110 tiennent ; sty-148, qui les cite tous, est done.
+  - Décidé par : reviewer
+- **d2** · 2026-11-11 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

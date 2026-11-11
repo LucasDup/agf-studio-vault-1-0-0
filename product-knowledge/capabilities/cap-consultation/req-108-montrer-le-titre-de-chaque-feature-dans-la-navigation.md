@@ -2,7 +2,7 @@
 id: req-108
 type: requirement
 title: Montrer le titre de chaque feature dans la navigation de la livraison
-status: active
+status: retired
 template_version: 4
 kind: functional
 provenance: null
@@ -70,3 +70,10 @@ Et la ligne s'ouvre comme les autres
   - Remplace : req-108#d2
   - Décidé par : product owner d'agf-studio
 _1 décision remplacée, voir l'historique._
+
+- **d4** · 2026-11-11 · Passage à retired : ligne « Either replaced by an `active` requirement (that requirement names it in `replaces`), or every feature in `features` is `dropped`, or the behaviour was removed by a `done` feature. » tient par sa troisième branche : le comportement est retiré par la story done sty-148, comme req-108#d3 le prévoit, et la relecture indépendante R03 constate que l'arbre n'écrit plus le titre d'une feature avant son nom de dossier (sty-148#c2, spec du dossier de feature sans élément de titre). Ligne « The file is kept, never deleted. » tient : le fichier reste. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03 ; le retrait lui-même est la décision du product owner, req-108#d3.
+  - Raison : Le comportement est supprimé par sty-148, done ; le retrait est décidé par req-108#d3.
+  - Décidé par : reviewer
+- **d5** · 2026-11-11 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

@@ -2,7 +2,7 @@
 id: req-077
 type: requirement
 title: Rechercher un artefact par son titre ou son ID
-status: active
+status: retired
 template_version: 4
 kind: functional
 provenance: null
@@ -111,3 +111,9 @@ Et un filtre de statut de l'aperçu ne limite pas cette recherche
 - **d2** · 2026-11-01 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par coordinateur (sous mandat du product owner ; req-077 ne remplace rien et n'a pas de provenance)
   - Décidé par : coordinateur (sous mandat du product owner ; req-077 ne remplace rien et n'a pas de provenance)
+- **d3** · 2026-11-11 · Passage à retired : ligne « Either replaced by an `active` requirement (that requirement names it in `replaces`), or every feature in `features` is `dropped`, or the behaviour was removed by a `done` feature. » tient : req-110 est `active` et nomme req-077 dans `replaces`. Ligne « The file is kept, never deleted. » tient : le fichier reste. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03.
+  - Raison : req-110, qui remplace req-077, est active depuis la clôture de sty-148 (revue R03).
+  - Décidé par : reviewer
+- **d4** · 2026-11-11 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

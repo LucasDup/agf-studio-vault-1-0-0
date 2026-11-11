@@ -2,7 +2,7 @@
 id: req-109
 type: requirement
 title: Naviguer dans un arbre Méthode et dossiers du vault
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -111,3 +111,12 @@ Et aucun libellé tiré du nom de fichier n'est écrit à la place
 - Les noms d'affichage des dossiers racine, un groupe « Autres artefacts », le titre d'une feature sur son dossier et le libellé d'un document vivant par son nom de fichier : retirés jusqu'à ce que la méthode les fournisse.
 - Le contenu explicatif de Méthode est un comportement distinct.
 - La recherche : `req-110`.
+
+## Décisions
+
+- **d1** · 2026-11-11 · Passage à active : ligne « If `replaces` is set, the replaced requirement becomes `retired` in the same change. » tient, req-109 remplace req-076, qui devient retiré dans le même changement. Ligne « If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed. » sans objet : aucune provenance n'est portée par req-109. Relecture indépendante R03 du 2026-11-11 : ac1 à ac7 de req-109 tiennent, chacun avec une spec nommée, et sty-148 est done. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03.
+  - Raison : Revue R03 : tous les critères de req-109 tiennent ; sty-148, qui les cite tous, est done.
+  - Décidé par : reviewer
+- **d2** · 2026-11-11 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
