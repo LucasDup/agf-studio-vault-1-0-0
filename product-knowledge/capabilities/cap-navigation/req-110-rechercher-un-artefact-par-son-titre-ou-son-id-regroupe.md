@@ -79,6 +79,7 @@ Et une saisie vide ou faite seulement d'espaces affiche « Rechercher par titre 
 Étant donné plusieurs titres ou clés contenant le texte recherché
 Quand les résultats s'affichent
 Alors les groupes sont rangés par ordre alphabétique du nom de dossier racine tel qu'il est écrit, product-delivery avant product-knowledge
+Et le titre d'un groupe est le nom de dossier tel qu'il est écrit, jamais un nom d'affichage
 Et chaque groupe classe ID exact, préfixe d'ID, titre exact, préfixe de titre puis autres correspondances
 Et les égalités sont départagées par titre normalisé puis clé, dans un ordre stable indépendant de l'ordre reçu
 Et un document vivant est recherchable par sa clé même sans champ ID

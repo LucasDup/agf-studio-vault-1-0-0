@@ -14,7 +14,7 @@ repositories: [agf-studio-front]
 
 ## Description
 
-L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les renvoie : l'arbre imbrique les artefacts par les dossiers du chemin, avec le titre sur chaque ligne et l'ordre alphabétique à chaque niveau, et la recherche regroupe ses résultats sous le dossier racine tel qu'il est écrit, sans les trois règles d'affichage propres à agf-studio (req-109, req-110).
+L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les renvoie : l'arbre imbrique les artefacts par les dossiers du chemin, avec le titre sur chaque ligne et l'ordre alphabétique à chaque niveau, et la recherche regroupe ses résultats sous le dossier racine tel qu'il est écrit, sans les règles d'affichage propres à agf-studio, et l'onglet d'un artefact porte le même libellé que sa ligne de l'arbre (req-109, req-110).
 
 ## Critères d'acceptation
 
@@ -64,12 +64,28 @@ L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les r
 5. **Une ligne sans titre écrit sa clé** (`sty-148#c5`)
    **Étant donné** un artefact que la liste renvoie avec un titre vide
    **Quand** l'arbre s'affiche
-   **Alors** sa ligne écrit sa clé
+   **Alors** sa ligne écrit sa clé une seule fois, sans la répéter à côté d'elle-même
    **Et** aucun titre n'est deviné depuis le nom du fichier
+6. **Aucun dossier n'est renommé** (`sty-148#c6`)
+   **Étant donné** la liste d'un espace qui contient des artefacts sous `product-knowledge/journeys/`, `product-knowledge/architecture/decisions/` et `product-delivery/history/`
+   **Quand** l'arbre s'affiche et quand la recherche en trouve
+   **Alors** ces dossiers sont écrits `journeys`, `decisions` et `history`, dans l'arbre comme dans les titres de groupe de la recherche
+   **Et** aucun nom d'affichage du front n'est écrit à leur place, ni « Parcours », ni « Décisions », ni « Historique », ni « Connaissance », ni « Livraison »
+7. **Premier affichage et chemin à un segment** (`sty-148#c7`)
+   **Étant donné** la liste d'un espace, au premier affichage de l'arbre
+   **Alors** les dossiers racine sont dépliés, comme aujourd'hui
+   **Et** un artefact dont le chemin n'a qu'un segment est une ligne au premier niveau
+8. **L'onglet porte le libellé de la ligne** (`sty-148#c8`)
+   **Étant donné** un document vivant dont la ligne de l'arbre écrit le titre
+   **Quand** l'utilisateur l'ouvre
+   **Alors** son onglet écrit ce titre, non le nom de son fichier
+   **Et** l'onglet d'un artefact sans titre écrit sa clé, comme sa ligne
 
 ## Limites
 
-- À ne pas modifier : l'ouverture d'une ligne de l'arbre, identique pour toutes ; la section Méthode et ses trois entrées ; la page d'un artefact, ses onglets et ses liens ; le contrat de la liste et le champ `family`.
+- À ne pas modifier : l'ouverture d'une ligne de l'arbre, identique pour toutes ; la section Méthode et ses trois entrées ; la page d'un artefact, ses onglets hors de leur libellé (`sty-148#c8`) et ses liens ; le contrat de la liste et le champ `family`.
+- Non spécifié ici : l'ouverture de la ligne d'un artefact illisible ; la page d'un artefact garde sa lecture actuelle.
+- Non modifié dans cette vague : le fichier `artifact-list.yaml`, dont les descriptions de `key` et de `type` ne couvrent pas une ligne illisible.
 - À ne pas modifier : le classement des résultats à l'intérieur d'un groupe de la recherche, ni les autres comportements de la recherche.
 
 ## Références
@@ -77,7 +93,10 @@ L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les r
 - sc-017 — la coque et l'arbre ; `sc-017#st20` (titre d'une feature illisible) ne s'applique plus avec `req-108#d3`
 - sc-003 — la liste des artefacts
 - prd#d54 — agf-studio n'ajoute aucune logique propre à la méthode
-- `agf-studio-front:src/app/workspace/navigation.ts` — les trois règles d'affichage (racines, document vivant, titre d'une feature) et le rangement par dossiers
+- `agf-studio-front:src/app/workspace/navigation.ts` — les règles d'affichage propres à agf-studio (racines, document vivant, titre d'une feature) et le rangement par dossiers
+- `agf-studio-front:src/app/workspace/workspace.component.ts` (lignes 72 à 90, `branchLabels`) — les noms d'affichage des sous-dossiers et des deux racines à retirer
+- `agf-studio-front:src/app/workspace/workspace.component.html` (lignes 39 et 69) — l'arbre et les titres de la recherche, qui lisent ces noms
+- `agf-studio-front:src/app/workspace/workspace.component.ts` (lignes 1100 à 1106, `tabLabel`) — le libellé d'un onglet, qui écrit le nom de fichier d'un document vivant
 - `agf-studio-front:src/app/artifacts/artifact-list.model.ts` — les champs de la liste, dont `sourcePath`
 - sty-147 — le back end sert la liste à partir de `agf-method links artefacts` ; aucune dépendance : le contrat ne change pas
 
@@ -91,6 +110,15 @@ L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les r
   - Décidé par : product owner d'agf-studio
 - **d3** · 2026-11-11 · [déclaré] L'arbre range ses dossiers par ordre alphabétique de leur nom tel qu'il est écrit, à chaque niveau (product owner d'agf-studio, 2026-11-11, option « Alphabetical, every level ») : avec la collation française actuelle, dossiers racine compris, donc `product-delivery` précède `product-knowledge`, après Méthode. Les lignes d'artefact d'un dossier gardent l'ordre actuel (nom de fichier du chemin, puis clé) et restent placées avant les sous-dossiers.
   - Raison : Réponse du product owner à sty-148#q3.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-11-11 · [déclaré] Les noms d'affichage des sous-dossiers du front sont retirés aussi (product owner d'agf-studio, 2026-11-11, option « Drop them too ») : chaque dossier est écrit par son nom tel que la liste le renvoie, comme les dossiers racine, dans l'arbre et dans les titres de groupe de la recherche. Sont retirés les 16 noms de sous-dossier (par exemple `journeys` écrit « Parcours », `adrs` « Décisions », `history` « Historique », `kpis` « KPI ») et les deux noms de racine.
+  - Raison : Règle d'affichage propre à agf-studio non recensée au premier passage : `branchLabels` dans `agf-studio-front:src/app/workspace/workspace.component.ts`, lignes 72 à 90 à ac423ba, lu par l'arbre (`workspace.component.html`, ligne 39) et par les titres de la recherche (ligne 69). Même principe que prd#d54.
+  - Décidé par : product owner d'agf-studio
+- **d5** · 2026-11-11 · [déclaré] Le product owner confirme la lecture de sty-148#d3 (product owner d'agf-studio, 2026-11-11, option « Folders A-Z, rows as today ») : les dossiers par ordre alphabétique de leur nom à chaque niveau, racines comprises ; les lignes d'artefact d'un dossier gardent leur ordre actuel (par nom de fichier, qui est l'ordre des ID) et restent au-dessus des sous-dossiers.
+  - Raison : Précision de l'option « Alphabetical, every level » demandée au product owner, qui choisit cette lecture.
+  - Décidé par : product owner d'agf-studio
+- **d6** · 2026-11-11 · [déclaré] L'onglet d'un artefact ouvert porte le même libellé que sa ligne de l'arbre (product owner d'agf-studio, 2026-11-11, option « Same as the tree row ») : son titre, pour tous les artefacts ; l'onglet d'un document vivant n'écrit plus le nom de son fichier.
+  - Raison : `tabLabel` (`agf-studio-front:src/app/workspace/workspace.component.ts`, lignes 1100 à 1106) écrit aujourd'hui le nom de fichier d'un document vivant ; la ligne de l'arbre écrit son titre (sty-148#d1). Aucun requirement actif ne dit le libellé d'un onglet de document vivant : la décision reste portée par la story.
   - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

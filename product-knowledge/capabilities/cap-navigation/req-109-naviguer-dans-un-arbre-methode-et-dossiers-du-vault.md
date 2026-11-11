@@ -47,6 +47,7 @@ Et les sections Méthode et product-delivery restent accessibles
 Étant donné la liste des artefacts avec leur type et leur chemin
 Quand l'arbre est affiché
 Alors chaque artefact est rangé dans les dossiers de son chemin, chaque nom de dossier écrit comme dans le chemin
+Et aucun dossier n'est renommé : un sous-dossier comme `journeys` ou `adrs` est écrit `journeys` ou `adrs`, jamais d'un nom d'affichage
 Et aucun groupe de type ni groupe de remplacement n'est ajouté par l'arbre, y compris pour un chemin hors de product-knowledge et de product-delivery
 Et un document vivant est rangé dans le dossier de son chemin comme tout autre artefact
 Et le dossier d'une feature est écrit par son nom de dossier seul, sans le titre de la feature
@@ -101,6 +102,7 @@ Et aucun libellé tiré du nom de fichier n'est écrit à la place
 ## Sources
 
 - Décision du product owner d'agf-studio, 2026-11-11 [déclaré] : « the file tree on the left > I don't want intelligence from studio as it should read a clean file tree from method. » ; réponses à `sty-148#q1` et `sty-148#q3` (le titre de chaque ligne, dossiers par ordre alphabétique à chaque niveau).
+- Décision du product owner d'agf-studio, 2026-11-11 [déclaré], réponse à `sty-148#d4` (option « Drop them too ») : les noms d'affichage des sous-dossiers du front sont retirés aussi.
 - Remplace `req-076`, dont les critères ac2, ac4 et ac5 sont repris à l'identique ; ac1 et ac3 changent, ac6 et ac7 s'ajoutent.
 - Demande déposée à agf-method pour fournir les noms d'affichage de l'arbre : umbrella `delivery/inbox/feedback.md`, puce du 2026-11-11 « links artefacts renvoie une liste plate avec un path », commit `db28527` [document].
 

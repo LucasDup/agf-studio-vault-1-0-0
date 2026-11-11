@@ -23,6 +23,10 @@ Le back end sert la liste des artefacts d'un vault à partir de la commande `agf
 - `req-015#ac3` « Un vault sans artefact »
 - `req-015#ac4` « Deux artefacts du même type »
 - `req-019#ac1` « Dans la liste »
+- `req-028#ac3` « Le dossier déclaré est introuvable »
+  Comportement conservé tel quel pour la liste.
+- `req-028#ac4` « Le dossier déclaré n'est pas un vault »
+  Comportement conservé tel quel pour la liste.
 - `req-028#ac5` « La lecture de la liste échoue ou dépasse le délai »
   La commande qui échoue ou qui dépasse le délai compte comme une lecture de la liste qui échoue.
 
@@ -36,22 +40,30 @@ Le back end sert la liste des artefacts d'un vault à partir de la commande `agf
    **Quand** la liste est servie
    **Alors** l'élément porte `key`, `type`, `title`, `status`, `family` et `sourcePath`, les mêmes champs et les mêmes noms que le contrat `artifact-list`
    **Et** `sourcePath` est le `path` renvoyé par la commande, sans le réécrire
-3. **Le back end ne parcourt plus le vault pour la liste** (`sty-147#c3`)
+3. **La liste ne dépend d'aucun fichier d'artefact du vault** (`sty-147#c3`)
    **Étant donné** une commande simulée qui renvoie un artefact dont aucun fichier n'existe dans le dossier du vault
    **Quand** la liste est demandée
-   **Alors** cet artefact est dans la liste
-   **Et** le back end n'ouvre aucun fichier du vault ni ne lit aucun frontmatter pour la construire
-
+   **Alors** cet artefact est dans la liste, avec les valeurs que la commande renvoie
+   **Et** aucun fichier d'artefact n'est lu pour construire la liste
+   **Et** le dossier déclaré reste contrôlé comme `req-028#ac3` et `req-028#ac4` le disent
 4. **Un artefact illisible est listé tel que la méthode le renvoie** (`sty-147#c4`)
    **Étant donné** un artefact que la commande renvoie avec un `error` non vide
    **Quand** la liste est demandée
    **Alors** la liste contient un élément pour cet artefact, avec la `key` que la méthode renvoie (son chemin, quand elle ne lit aucun ID), `sourcePath` égal à son chemin, `type`, `title` et `status` en chaînes vides et `family` nul
    **Et** le back end ne devine aucune de ces valeurs, ni depuis le nom du fichier ni depuis son contenu
 
+5. **Un titre vide reste vide** (`sty-147#c5`)
+   **Étant donné** un artefact lisible que la commande renvoie avec un titre vide
+   **Quand** la liste est demandée
+   **Alors** l'élément porte ce titre vide, sans qu'une clé ou un nom de fichier le remplace
+   **Et** le back end ne devine rien, comme pour un artefact illisible
+
 ## Limites
 
 - À ne pas modifier : le contrat de la liste et le champ `family` ; le tri par type puis par titre et le filtre par type et par statut (req-015) ; la lecture d'un artefact, ses liens sortants et son graphe, qui gardent leur lecture actuelle ; la validation de la clé du vault avant toute lecture ; le délai et le limiteur eux-mêmes.
 - À ne pas modifier : le choix des dossiers que la commande lit, qui est celui de la méthode installée.
+- Non spécifié ici : l'ouverture de la ligne d'un artefact illisible ; la page d'un artefact garde sa lecture actuelle.
+- Non modifié dans cette vague : le fichier `artifact-list.yaml`, dont les descriptions de `key` et de `type` ne couvrent pas une ligne illisible.
 
 ## Références
 
