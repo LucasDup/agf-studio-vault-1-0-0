@@ -4,7 +4,7 @@ type: story
 title: "Une clé d'artefact est valide quand elle correspond au motif d'un type de la méthode installée"
 status: draft
 template_version: 4
-requirements: [req-016, req-020, req-022, req-024, req-025, req-082]
+requirements: [req-016, req-082]
 depends_on: [sty-149]
 role: builder
 repositories: [agf-studio-back]
@@ -14,18 +14,16 @@ repositories: [agf-studio-back]
 
 ## Description
 
-Le back end valide une clé d'artefact contre les motifs des types de la méthode installée, en tout point où il la contrôle, après un contrôle lexical qui passe avant tout processus, sans plus porter d'expression écrite avec chaque préfixe (req-016, req-020, req-022, req-024, req-025, req-082, adr-031).
+Le back end valide une clé d'artefact contre les motifs des types de la méthode installée, en tout point où il la contrôle, après un contrôle lexical qui passe avant tout processus, sans plus porter d'expression écrite avec chaque préfixe (req-016, req-082, adr-031).
 
 ## Critères d'acceptation
 
 - `req-016#ac1` « La page de l'artefact s'affiche »
+  La page, les liens, le graphe, l'historique et le diff d'un artefact valide continuent de s'ouvrir.
 - `req-016#ac3` « Un document vivant sans ID »
-- `req-020#ac1` « Les artefacts visés sont listés »
-- `req-022#ac1` « L'artefact et ses voisins »
-- `req-024#ac1` « Les modifications de l'artefact »
-- `req-025#ac1` « Les passages ajoutés et retirés se voient »
+  Les clés de document vivant restent valides.
 - `req-082#ac1` « Reprendre une question ouverte »
-  Comportement conservé tel quel pour les types dont la clé est celle de la méthode.
+  Les clés de la reprise passent par le même contrôle.
 
 1. **La même clé reçoit le même verdict partout** (`sty-150#c1`)
    **Étant donné** une méthode dont le registre a un type `outcome` de motif `^out-\d{3,}$`, et la clé `out-001`, que l'ancienne expression ne connaissait pas, puis la clé `zzz-001`, dont aucun motif du registre ne correspond
@@ -40,34 +38,34 @@ Le back end valide une clé d'artefact contre les motifs des types de la méthod
 3. **Un registre indisponible n'est ni accepté ni refusé** (`sty-150#c3`)
    **Étant donné** une clé lexicalement correcte et un registre indisponible (méthode plus ancienne que la 0.13.0 ou forme refusée)
    **Quand** elle est contrôlée
-   **Alors** la réponse est « indisponible », avec la cause du registre
+   **Alors** la réponse est « indisponible », avec l'indisponibilité qui existe déjà
    **Et** la clé n'est jamais jugée valide par un repli permissif, ni jugée invalide à cause de l'indisponibilité
 
 ## Limites
 
-- À ne pas modifier : les formes de clé qu'adr-015 donne en exemple (`cap-administration`, `sc-002`, `req-082`, `architecture`), qui restent valides avec la méthode 0.14.0 ; une forme valide ne prouve pas l'existence.
-- À ne pas modifier : le fichier de contrat de l'API et ses schémas de clé, ainsi que les listes de types du contrat (`knowledgeType`, lignes de progression) : ils relèvent de la vague du contrat. L'assertion de `OpenApiContractTest` qui égale les motifs de clé du contrat à la constante supprimée disparaît ici ; la story du contrat rétablit une assertion sur le motif lexical quand elle change le fichier.
-- À ne pas modifier : la validation de la clé d'une question de la reprise, déjà portée par sty-149.
-- À ne pas modifier : la version acceptée de la méthode et le registre eux-mêmes (sty-149), les échéances et le limiteur.
+- À ne pas modifier : les formes de clé que adr-015 donne en exemple (`cap-administration`, `sc-002`, `req-082`, `architecture`), qui restent valides avec la méthode 0.14.0 ; une forme valide ne prouve pas l'existence.
+- À ne pas modifier : le contrat de l'API, ses schémas de clé et les listes de types qu'il porte (type de connaissance d'une conversation, lignes de progression) : ils relèvent de la vague du contrat. L'égalité entre les motifs de clé du contrat et l'ancienne expression, affirmée par un test aujourd'hui, disparaît ici ; la story du contrat rétablit une assertion sur le motif lexical quand elle change le fichier.
+- À ne pas modifier : la validation de la clé d'une question de la reprise, la version acceptée de la méthode et le registre (sty-149), les échéances et le limiteur.
 
 ## Références
 
 - adr-031 — la règle des clés et le contrôle lexical ; la story ne démarre qu'avec adr-031 `accepted`
 - adr-015 — validation des arguments avant tout processus, un seul validateur
+- adr-016 — une clé valide d'un type sans questions donne `question-not-found`, sans appel à la méthode
 - adr-012 — le domaine ne dépend d'aucun framework
 - sty-149 — le registre de la méthode par vault, dont cette story lit les motifs
 - prd#d54 — agf-studio n'ajoute aucune logique propre à la méthode
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/model/ArtifactKey.java` — l'expression avec chaque préfixe et ses dix appelants
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/MethodQuestionReader.java` — l'un des dix appelants de la clé
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/runtime/journal/Journal.java` — le contrôle lexical `[a-z][a-z0-9-]{0,127}` déjà employé
-- `agf-studio-back:src/test/java/fr/bpifrance/agfstudio/OpenApiContractTest.java` — le test qui compare les motifs de clé du contrat à `ArtifactKey`
+- `agf-studio-back:src/test/java/fr/bpifrance/agfstudio/contract/OpenApiContractTest.java` — les deux assertions de motif de clé du contrat (lignes 782 et 835)
 
 ## Décisions
 
-- **d1** · 2026-11-11 · [déclaré] Les listes propres au contrat, dont le motif de clé, deviennent des chaînes ouvertes validées contre la méthode (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Des chaînes ouvertes, validées contre la méthode »). Ici : une clé est valide quand elle correspond au motif d'un type de la méthode installée ; le contrat lui-même est changé par la story du contrat, pas par celle-ci.
+- **d1** · 2026-11-11 · [déclaré] Les listes propres au contrat, dont le motif de clé, deviennent des chaînes ouvertes validées contre la méthode (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Des chaînes ouvertes, validées contre la méthode »).
   - Raison : Décision D10 du product owner, prise en session le 2026-11-11 (« go » sur la recommandation) ; le texte est dans adr-031.
   - Décidé par : product owner d'agf-studio
-- **d2** · 2026-11-11 · [déclaré] La spécification vit dans des stories du backlog, les fichiers de changement de contrat s'ajoutant sous les features qui les possèdent (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Des stories du backlog, des fichiers de changement ajoutés sous les features propriétaires »). Cette story est donc au backlog ; elle ne change aucun contrat.
+- **d2** · 2026-11-11 · [déclaré] La spécification vit dans des stories du backlog, les fichiers de changement de contrat s'ajoutant sous les features qui les possèdent (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Des stories du backlog, des fichiers de changement ajoutés sous les features propriétaires »).
   - Raison : Décision Q14 du product owner, prise en session le 2026-11-11 (« go » sur la recommandation).
   - Décidé par : product owner d'agf-studio
 - **d3** · 2026-11-11 · L'assertion d'égalité de `OpenApiContractTest` avec la constante supprimée disparaît dans sty-150 ; le fichier de contrat n'est pas changé par cette story. La story du contrat rétablit une assertion sur le motif lexical quand elle change le fichier.
@@ -76,8 +74,11 @@ Le back end valide une clé d'artefact contre les motifs des types de la méthod
 - **d4** · 2026-11-11 · Le contrôle de la clé passe par un port du domaine, comme adr-012 l'exige ; le développeur le nomme. Aucun critère.
   - Raison : Réponse de la coordination à sty-150#q2.
   - Décidé par : coordination
-- **d5** · 2026-11-11 · La borne lexicale reste de 128 caractères, contrôlée avant tout processus : une clé plus longue est refusée à cet endroit.
+- **d5** · 2026-11-11 · [hypothèse] La borne lexicale reste de 128 caractères, contrôlée avant tout processus : une clé plus longue est refusée à cet endroit. C'est la borne propre à studio, non une valeur de la méthode.
   - Raison : Réponse de la coordination à sty-150#q3.
+  - Décidé par : coordination
+- **d6** · 2026-11-11 · Appliqué ici : une clé est valide quand elle correspond au motif d'un type de la méthode installée ; cette story ne change pas le contrat, la story du contrat le fait.
+  - Raison : Application de la décision sur les chaînes ouvertes (sty-150#d1) à cette story, par la coordination.
   - Décidé par : coordination
 
 ## Questions ouvertes
