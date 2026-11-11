@@ -313,6 +313,18 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-02
+- **q48** · 2026-11-11 · open · La revue adversaire d'adr-031 (deux unités qui obéissent à la lettre à la règle d'acceptation et au registre par vault, et divergent) n'a pas tourné : cette exécution headless n'a ni sous-agent ni contexte neuf. Un relecteur indépendant la lance avant l'acceptation d'adr-031 ; deux pistes à attaquer d'office : la fraîcheur du registre quand les fichiers de la méthode changent entre deux requêtes, et une sortie dont la forme passe les trois conditions et dont le sens a changé.
+  - Posée par : exécution headless
+  - Responsable : reviewer
+  - Bloquante : non
+- **q49** · 2026-11-11 · open · La revue de vérification d'adr-031 n'est faite qu'en partie : les littéraux du back end (allowlist, ensembles de types, motifs, expression de clé) sont relus dans agf-studio-back à e4d7ca4, mais ce qui touche la méthode (rupture de la 0.13.0, absence de changement de contrat à la 0.14.0, règle de stabilité `"version": 1`) vient des mesures de la coordination sur les étiquettes v0.13.0 et v0.14.0, non relues par cette exécution, et le web n'a pas servi. Le relecteur indépendant relit ces trois faits dans le dépôt de la méthode avant l'acceptation.
+  - Posée par : exécution headless
+  - Responsable : reviewer
+  - Bloquante : non
+- **q50** · 2026-11-11 · open · Comment adr-031 change-t-il deux phrases d'adr-015 et trois d'adr-016 ? Le template d'un adr ne connaît que `supersedes`, un seul adr remplacé, et remplacer en entier adr-015 et adr-016 obligerait adr-031 à reprendre le limiteur, les échéances et la mutualisation. adr-031 les garde donc `accepted` et cite chaque phrase remplacée dans sa Règle (précédent : architecture#d65, qui a regroupé ces adrs). À confirmer par l'architecte : ce renvoi dans le texte suffit, ou adr-015 et adr-016 sont regroupés dans un adr qui les remplace.
+  - Posée par : exécution headless
+  - Responsable : architect
+  - Bloquante : non
 
 ## Décisions
 
