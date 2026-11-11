@@ -23,7 +23,7 @@ without_journey: null
 
 **Inclut :**
 
-- Le repérage dans l'arbre Méthode, Product Knowledge et Product Delivery et la recherche par titre ou ID.
+- Le repérage dans l'arbre Méthode et dossiers du vault, écrits tels que la méthode les renvoie, et la recherche par titre ou ID.
 - Le masquage et la restauration des panneaux avec conservation de leur état de travail.
 - Les liens sortants d'un artefact, lus dans ses champs de lien.
 - Les liens entrants, calculés à la lecture.
@@ -64,3 +64,6 @@ without_journey: null
 - **d4** · 2026-10-29 · Revue adversarial de l'extension de frontière : verdict global excellent ; frontière et cohérence avec experience#d19, experience#d20 et experience#d21 solides, aucun constat.
   - Raison : Revue indépendante des modifications du squelette seulement ; ne vaut ni activation des nouveaux requirements ni preuve de réalisation.
   - Décidé par : business analyst
+- **d5** · 2026-11-11 · La ligne de frontière sur l'arbre est corrigée en place : « l'arbre Méthode et dossiers du vault, écrits tels que la méthode les renvoie » remplace « l'arbre Méthode, Product Knowledge et Product Delivery ». Le périmètre ne change pas ; le libellé suit la décision du product owner du 2026-11-11 (req-109 remplace req-076).
+  - Raison : Les noms Product Knowledge et Product Delivery sont des noms d'affichage retirés jusqu'à ce que la méthode les fournisse (req-076#d4) ; la frontière nommait encore l'ancien arbre.
+  - Décidé par : exécution headless
