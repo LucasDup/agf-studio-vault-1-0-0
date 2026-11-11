@@ -2,7 +2,7 @@
 id: req-076
 type: requirement
 title: Naviguer dans un arbre Méthode, Product Knowledge et Product Delivery
-status: active
+status: retired
 template_version: 4
 kind: functional
 provenance: null
@@ -105,3 +105,10 @@ Et les artefacts restent accessibles par arbre et recherche
   - Remplace : req-076#d3
   - Décidé par : product owner d'agf-studio
 _1 décision remplacée, voir l'historique._
+
+- **d5** · 2026-11-11 · Passage à retired : ligne « Either replaced by an `active` requirement (that requirement names it in `replaces`), or every feature in `features` is `dropped`, or the behaviour was removed by a `done` feature. » tient : req-109 est `active` et nomme req-076 dans `replaces`. Ligne « The file is kept, never deleted. » tient : le fichier reste. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03.
+  - Raison : req-109, qui remplace req-076, est active depuis la clôture de sty-148 (revue R03).
+  - Décidé par : reviewer
+- **d6** · 2026-11-11 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

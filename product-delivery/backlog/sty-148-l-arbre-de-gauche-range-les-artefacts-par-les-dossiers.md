@@ -2,7 +2,7 @@
 id: sty-148
 type: story
 title: "L'arbre de gauche range les artefacts par les dossiers du chemin renvoyé par la liste"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-109, req-110]
 depends_on: []
@@ -124,6 +124,15 @@ L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les r
   - Raison : Revue R01 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés ou reportés (findings.md, verdict « bon » : au plus une dimension mince et aucun constat critique, ou toutes les dimensions solide ou correcte avec plus de 3 constats moyenne).
   - Décidé par : reviewer
 - **d8** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d9** · 2026-11-11 · Preuve de sty-148 : fusion front `108e390` (« Merge build/sty-148-tree-by-path: tree and search follow the path »), commits `5d11ed8` et `4c51376`. Portes sur `main` après la fusion : `ci/unit` sortie 0, « TOTAL: 1621 SUCCESS » puis « TOTAL: 13 SUCCESS » ; `ci/lint` sortie 0, « lint: no new violations ». Critères et specs (front, `src/app/workspace/workspace.component.spec.ts` et `navigation.spec.ts`) : sty-148#c1 à c8, req-109#ac1 à ac7 et req-110#ac1 à ac8 ont chacun une spec nommée ; les critères repris et déjà livrés (req-109#ac5, req-110#ac3 à ac6 et ac8) sont tenus par les specs existantes, inchangées. req-109#ac4 (le vault vide) : la spec « req-109#ac4 tells the empty vault in the tree… » échoue sans la ligne de gabarit et passe avec, corrigée par `4c51376` après la revue R03. Garde de lint sur le vocabulaire des dossiers racine : une sonde `'product-knowledge'` dans `navigation.ts` fait sortir `ci/lint` en 1, et sans elle en 0. [observé] Exceptions acceptées : un chemin d'un seul segment forme un groupe de recherche sans titre, que la story ne précise pas et qu'aucune spec ne vérifie dans le DOM ; les scripts `.cjs` de bureau sous `src/app/workspace/` décrivent encore l'ancien arbre et ne sont lancés ni par `ci/unit` ni par `ci/lint`. Aucune vérification contre un vrai back end. Détail par critère : rapport de construction 03-front-tree, « Criteria and their specs ».
+  - Raison : Les critères sont vérifiés par les specs nommées, les portes de la fusion et la revue R03 ; les écarts ci-dessus sont des exceptions acceptées par la revue.
+  - Décidé par : exécution headless
+- **d10** · 2026-11-11 · Verdict global : bon — relecture indépendante R03 du 2026-11-11 de la branche `build/sty-148-tree-by-path` à `5d11ed8`, à contexte neuf et en lecture seule : verdict « fix first » sur req-109#ac4 (aucune indication pour une liste vide), corrigé par `4c51376`, puis verdict « merge » sur le delta ; aucun constat critique ni élevé ne reste. Constat mineur laissé tel quel : un chemin d'un seul segment forme un groupe de recherche sans titre, non spécifié par la story et sans spec dans le DOM. Les deux autres constats mineurs (règle CSS laissée pour l'identifiant retiré, garde de lint qui manquait les gabarits littéraux) sont corrigés par `4c51376`. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03 ; le niveau « bon » est celui que findings.md donne à ces constats, la revue ne le nommant pas elle-même.
+  - Raison : Revue R03 : plus aucun constat de gravité critique ni élevée après `4c51376` ; le constat mineur restant est accepté (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d11** · 2026-11-11 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
