@@ -126,3 +126,6 @@ Alors la ligne opportunity dit « 1/3 »
 - **d4** · 2026-11-06 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par analyst
   - Décidé par : analyst
+- **d5** · 2026-11-12 · [hypothèse] req-047 est remplacé par req-111, `proposed` : son critère ac1 nomme « les dix types » dans l'ordre « PRD, KPI, … », alors que sty-154 et sty-155 font tenir la ligne par le type `outcome`, avec les libellés de la méthode et sans nombre de lignes fixé. Les critères ac2 à ac9 passent tels quels dans req-111. req-047 reste `active` jusqu'à ce que req-111 le devienne, à la clôture de sty-154 et de sty-155. À confirmer par le product owner.
+  - Raison : Un critère d'un requirement `active` qui change se fait par un nouveau requirement qui le remplace (agf-capability, étape 4) ; même forme que req-076 remplacé par req-109 à la vague précédente.
+  - Décidé par : coordination
