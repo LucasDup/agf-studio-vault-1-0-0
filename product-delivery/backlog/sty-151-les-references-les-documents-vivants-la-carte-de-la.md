@@ -2,7 +2,7 @@
 id: sty-151
 type: story
 title: "Les références, les documents vivants, la carte de la méthode et le type par défaut du front viennent des données de la méthode"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-081, req-016, req-083]
 depends_on: [sty-152]
@@ -85,7 +85,7 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
 - **d4** · 2026-11-11 · Tant que les types de la méthode ne sont pas connus, les états d'attente et d'erreur existants des explications de la méthode s'appliquent, et aucun artefact n'est traité comme un document vivant.
   - Raison : Réponse de la coordination à sty-151#q3.
   - Décidé par : coordination
-- **d5** · 2026-11-11 · La forme lexicale exigée d'une clé par le front est celle du back end : `[a-z][a-z0-9-]{0,127}`.
+- **d5** · 2026-11-11 · [hypothèse] La forme lexicale exigée d'une clé par le front est celle du back end : `[a-z][a-z0-9-]{0,127}`, une borne propre à studio.
   - Raison : Réponse de la coordination à sty-151#q4.
   - Décidé par : coordination
 - **d6** · 2026-11-11 · [hypothèse] Le type choisi par défaut sur la page Méthode est le premier type que la réponse envoie, au lieu de `requirement` : un changement visible, que la coordination déduit des décisions du product owner du 2026-11-11 et qu'il peut corriger.
@@ -99,5 +99,12 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
   - Remplace : sty-151#d7
   - Décidé par : product owner d'agf-studio
 _1 décision remplacée, voir l'historique._
+
+- **d10** · 2026-11-11 · Verdict global : bon — relecture indépendante R03a du 2026-11-11 de sty-151, à contexte neuf et en lecture seule, second tour à c0b1c7e après « fix first » à 250c72f : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Note mineure : sty-151#d5 non étiquetée, corrigée en [hypothèse] après la revue. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a ; le niveau « bon » est celui que findings.md donne à ces constats, la revue ne nommant pas le niveau de la story.
+  - Raison : Revue R03a : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d11** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes

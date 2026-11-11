@@ -2,7 +2,7 @@
 id: sty-152
 type: story
 title: "Les types vivants de l'aide et le contrôle de la conversation suivent la règle d'acceptation de la méthode"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-083]
 depends_on: [sty-149]
@@ -57,3 +57,9 @@ L'aide de la méthode marque comme vivants les types dont la règle d'identifian
 - **d1** · 2026-11-11 · Cette story est au backlog, ne change aucun contrat et sort de sty-149 (finding de la revue sur la taille) : elle porte le marquage vivant de l'aide, qui vient de la règle d'identifiant `living` de la méthode (ids patterns), et le contrôle de la conversation, testé contre la règle d'acceptation de sty-149 (paquet et vault en 0.13.0 ou plus).
   - Raison : Découpage décidé par la coordination après la revue indépendante ; applique la décision de la spécification en stories du backlog.
   - Décidé par : coordination
+- **d2** · 2026-11-11 · Verdict global : bon — relecture indépendante R03a du 2026-11-11 de sty-152, à contexte neuf et en lecture seule, second tour à c0b1c7e après « fix first » à 250c72f : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Note mineure laissée telle quelle : sty-152#c3 est vrai avant la story, c'est une garde contre une régression. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a ; le niveau « bon » est celui que findings.md donne à ces constats, la revue ne nommant pas le niveau de la story.
+  - Raison : Revue R03a : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d3** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

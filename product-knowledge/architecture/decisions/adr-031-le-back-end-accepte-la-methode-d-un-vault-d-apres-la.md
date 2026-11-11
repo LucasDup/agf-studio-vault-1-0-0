@@ -2,7 +2,7 @@
 id: adr-031
 type: adr
 title: "Le back end accepte la méthode d'un vault d'après la forme de ses sorties à partir de la 0.13.0, valide les clés contre ses motifs et garde ce registre par vault"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: null

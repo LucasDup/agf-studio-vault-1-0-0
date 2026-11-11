@@ -2,7 +2,7 @@
 id: sty-150
 type: story
 title: "Une clé d'artefact est valide quand elle correspond au motif d'un type de la méthode installée"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-016, req-082]
 depends_on: [sty-149]
@@ -80,5 +80,11 @@ Le back end valide une clé d'artefact contre les motifs des types de la méthod
 - **d6** · 2026-11-11 · Appliqué ici : une clé est valide quand elle correspond au motif d'un type de la méthode installée ; cette story ne change pas le contrat, la story du contrat le fait.
   - Raison : Application de la décision sur les chaînes ouvertes (sty-150#d1) à cette story, par la coordination.
   - Décidé par : coordination
+- **d7** · 2026-11-11 · Verdict global : bon — relecture indépendante R03a du 2026-11-11 de sty-150, à contexte neuf et en lecture seule, second tour à c0b1c7e après « fix first » à 250c72f : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a ; le niveau « bon » est celui que findings.md donne à ces constats, la revue ne nommant pas le niveau de la story.
+  - Raison : Revue R03a : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d8** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes

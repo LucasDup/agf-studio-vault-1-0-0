@@ -411,3 +411,19 @@ Origine : architecture · answered · 2026-11-11 · coordination · r1
   - Bloquante : non
   - Réponse : architecture#d121
   - Texte de la réponse : [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.
+
+Origine : architecture · answered · 2026-11-11 · reviewer · r1
+- **q48** · 2026-11-11 · answered · La revue adversaire d'adr-031 (deux unités qui obéissent à la lettre à la règle d'acceptation et au registre par vault, et divergent) n'a pas tourné : cette exécution headless n'a ni sous-agent ni contexte neuf. Un relecteur indépendant la lance avant l'acceptation d'adr-031 ; deux pistes à attaquer d'office : la fraîcheur du registre quand les fichiers de la méthode changent entre deux requêtes, et une sortie dont la forme passe les trois conditions et dont le sens a changé.
+  - Posée par : exécution headless
+  - Responsable : reviewer
+  - Bloquante : non
+  - Réponse : architecture#d123
+  - Texte de la réponse : Verdict global : excellent — adr-031 est accepté : relecture indépendante R03a du 2026-11-11, à contexte neuf et en lecture seule, de adr-031 à c0b1c7e (second tour, après « fix first » à 250c72f). Angle de vérification : solide (les trois conditions de la règle d'acceptation relues contre la sortie d'agf-method 0.14.0, les affirmations sur le code et les phrases citées d'adr-015 et d'adr-016 exactes). Angle adversaire : correcte (réserves faibles restantes : un paquet remplacé sur place, une réécriture de même taille avec la date de modification rétablie, et les changements de la 0.13.0 autres que kpi qu'un contrôle de forme ne voit pas). Aucune dimension mince ou cassée, aucun constat élevé ou critique, il ne reste que des constats faibles. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a.
+
+Origine : architecture · answered · 2026-11-11 · reviewer · r1
+- **q49** · 2026-11-11 · answered · La revue de vérification d'adr-031 n'est faite qu'en partie : les littéraux du back end (allowlist, ensembles de types, motifs, expression de clé) sont relus dans agf-studio-back à e4d7ca4, mais ce qui touche la méthode (rupture de la 0.13.0, absence de changement de contrat à la 0.14.0, règle de stabilité `"version": 1`) vient des mesures de la coordination sur les étiquettes v0.13.0 et v0.14.0, non relues par cette exécution, et le web n'a pas servi. Le relecteur indépendant relit ces trois faits dans le dépôt de la méthode avant l'acceptation.
+  - Posée par : exécution headless
+  - Responsable : reviewer
+  - Bloquante : non
+  - Réponse : architecture#d123
+  - Texte de la réponse : Verdict global : excellent — adr-031 est accepté : relecture indépendante R03a du 2026-11-11, à contexte neuf et en lecture seule, de adr-031 à c0b1c7e (second tour, après « fix first » à 250c72f). Angle de vérification : solide (les trois conditions de la règle d'acceptation relues contre la sortie d'agf-method 0.14.0, les affirmations sur le code et les phrases citées d'adr-015 et d'adr-016 exactes). Angle adversaire : correcte (réserves faibles restantes : un paquet remplacé sur place, une réécriture de même taille avec la date de modification rétablie, et les changements de la 0.13.0 autres que kpi qu'un contrôle de forme ne voit pas). Aucune dimension mince ou cassée, aucun constat élevé ou critique, il ne reste que des constats faibles. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a.
