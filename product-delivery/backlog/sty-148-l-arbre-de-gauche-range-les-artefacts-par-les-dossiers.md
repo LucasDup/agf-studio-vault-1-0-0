@@ -2,7 +2,7 @@
 id: sty-148
 type: story
 title: "L'arbre de gauche range les artefacts par les dossiers du chemin renvoyé par la liste"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-109, req-110]
 depends_on: []
@@ -120,5 +120,11 @@ L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les r
 - **d6** · 2026-11-11 · [déclaré] L'onglet d'un artefact ouvert porte le même libellé que sa ligne de l'arbre (product owner d'agf-studio, 2026-11-11, option « Same as the tree row ») : son titre, pour tous les artefacts ; l'onglet d'un document vivant n'écrit plus le nom de son fichier.
   - Raison : `tabLabel` (`agf-studio-front:src/app/workspace/workspace.component.ts`, lignes 1100 à 1106) écrit aujourd'hui le nom de fichier d'un document vivant ; la ligne de l'arbre écrit son titre (sty-148#d1). Aucun requirement actif ne dit le libellé d'un onglet de document vivant : la décision reste portée par la story.
   - Décidé par : product owner d'agf-studio
+- **d7** · 2026-11-11 · Verdict global : bon — relecture indépendante R01 du 2026-11-11 de sty-148, à contexte neuf et en lecture seule, après correction de F1, F2 et F3 (commit 429ba45) : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. La ligne « La checklist est validée » tient avec un écart accepté : 23 critères pour « 3 à 8 » de la checklist, conséquence de la règle de remplacement (F4). Constats mineurs acceptés ou reportés : F4 (écart ci-dessus), F8 et F9 (consignés dans les Limites des stories, objectif suivant), F11 et F12 (laissés tels quels). Verdict du reviewer, consigné par l'exécution headless depuis la revue R01.
+  - Raison : Revue R01 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés ou reportés (findings.md, verdict « bon » : au plus une dimension mince et aucun constat critique, ou toutes les dimensions solide ou correcte avec plus de 3 constats moyenne).
+  - Décidé par : reviewer
+- **d8** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes

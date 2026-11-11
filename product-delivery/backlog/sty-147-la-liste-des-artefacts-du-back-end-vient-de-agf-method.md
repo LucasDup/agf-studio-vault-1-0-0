@@ -2,7 +2,7 @@
 id: sty-147
 type: story
 title: "La liste des artefacts du back end vient de agf-method links artefacts"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-015, req-019, req-028]
 depends_on: []
@@ -81,5 +81,11 @@ Le back end sert la liste des artefacts d'un vault à partir de la commande `agf
 - **d1** · 2026-11-11 · [déclaré] Un artefact que la méthode renvoie illisible (champ `error` non vide) est listé tel que la méthode le renvoie (product owner d'agf-studio, 2026-11-11, option « As the method returns it ») : sous son chemin, sans type, sans titre ni statut, rien n'étant deviné par studio.
   - Raison : Réponse du product owner à sty-147#q1 : agf-studio n'ajoute aucune logique propre (prd#d54).
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-11-11 · Verdict global : bon — relecture indépendante R01 du 2026-11-11 de sty-147, à contexte neuf et en lecture seule, après correction de F1, F2 et F3 (commit 429ba45) : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Constats mineurs acceptés ou reportés : F4 (écart ci-dessus), F8 et F9 (consignés dans les Limites des stories, objectif suivant), F11 et F12 (laissés tels quels). Verdict du reviewer, consigné par l'exécution headless depuis la revue R01.
+  - Raison : Revue R01 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés ou reportés (findings.md, verdict « bon » : au plus une dimension mince et aucun constat critique, ou toutes les dimensions solide ou correcte avec plus de 3 constats moyenne).
+  - Décidé par : reviewer
+- **d3** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
 
 ## Questions ouvertes
