@@ -4,7 +4,7 @@ type: story
 title: "L'arbre de gauche range les artefacts par les dossiers du chemin renvoyé par la liste"
 status: draft
 template_version: 4
-requirements: [req-076]
+requirements: [req-109, req-110]
 depends_on: []
 role: builder
 repositories: [agf-studio-front]
@@ -14,17 +14,32 @@ repositories: [agf-studio-front]
 
 ## Description
 
-L'arbre de gauche imbrique les artefacts par les dossiers du chemin que la liste renvoie, avec les noms de dossier tels qu'ils sont écrits, sans les trois règles d'affichage propres à agf-studio (req-076).
+L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les renvoie : l'arbre imbrique les artefacts par les dossiers du chemin, avec le titre sur chaque ligne et l'ordre alphabétique à chaque niveau, et la recherche regroupe ses résultats sous le dossier racine tel qu'il est écrit, sans les trois règles d'affichage propres à agf-studio (req-109, req-110).
 
 ## Critères d'acceptation
 
-- `req-076#ac1` « Les trois sections »
-  Cette tranche livre la section Méthode et ses trois entrées, et l'accès aux artefacts du vault sous leur dossier racine ; les noms « Product Knowledge » et « Product Delivery » ne s'appliquent plus (`req-076#d3`).
-- `req-076#ac2` « Replier puis déplier une section »
-- `req-076#ac3` « Ranger les artefacts par dossier source »
-  Cette tranche livre le rangement des artefacts dans les dossiers de leur chemin, sans groupe de type ajouté, avec des dossiers non ouvrables comme artefacts, la clé et le chemin inchangés et aucun fichier technique devenu artefact ; l'ordre des racines et le libellé d'un document vivant ne s'appliquent plus (`req-076#d3`).
-- `req-076#ac4` « Distinguer attente, erreur et absence »
-- `req-076#ac5` « Placer les accès dans leur contexte »
+- `req-109#ac1` « Les sections »
+- `req-109#ac2` « Replier puis déplier une section »
+- `req-109#ac3` « Ranger les artefacts par dossier du chemin »
+- `req-109#ac4` « Distinguer attente, erreur et absence »
+  Comportement repris de req-076#ac4, déjà livré ; cité pour que req-109 puisse devenir `active`.
+- `req-109#ac5` « Placer les accès dans leur contexte »
+  Comportement repris de req-076#ac5, déjà livré ; cité pour la même raison.
+- `req-109#ac6` « Ranger les dossiers par ordre alphabétique à chaque niveau »
+- `req-109#ac7` « Écrire le titre sur la ligne de chaque artefact »
+- `req-110#ac1` « Trouver par fragment de titre »
+- `req-110#ac2` « Trouver par fragment d'ID »
+- `req-110#ac3` « Ne pas rechercher dans le corps »
+  Comportement repris de req-077#ac3, déjà livré ; cité pour que req-110 puisse devenir `active`.
+- `req-110#ac4` « Aucun résultat »
+  Comportement repris de req-077#ac4, déjà livré ; cité pour la même raison.
+- `req-110#ac5` « Recherche avec le panneau central masqué »
+  Comportement repris de req-077#ac5, déjà livré ; cité pour la même raison.
+- `req-110#ac6` « Normaliser et guider la saisie »
+  Comportement repris de req-077#ac6, déjà livré ; cité pour la même raison.
+- `req-110#ac7` « Classer les résultats »
+- `req-110#ac8` « Attendre et réessayer »
+  Comportement repris de req-077#ac8, déjà livré ; cité pour la même raison.
 
 1. **L'arbre suit les dossiers du chemin** (`sty-148#c1`)
    **Étant donné** un artefact dont la liste renvoie le chemin `product-knowledge/capabilities/cap-consultation/req-015-lister-les-artefacts-d-un-vault-par-type-titre-et-statut.md`
@@ -46,33 +61,36 @@ L'arbre de gauche imbrique les artefacts par les dossiers du chemin que la liste
    **Quand** l'arbre s'affiche
    **Alors** les dossiers et les artefacts viennent du seul `sourcePath` de chaque élément de la liste
    **Et** aucun appel supplémentaire n'est fait pour un titre ou un nom
+5. **Une ligne sans titre écrit sa clé** (`sty-148#c5`)
+   **Étant donné** un artefact que la liste renvoie avec un titre vide
+   **Quand** l'arbre s'affiche
+   **Alors** sa ligne écrit sa clé
+   **Et** aucun titre n'est deviné depuis le nom du fichier
 
 ## Limites
 
 - À ne pas modifier : l'ouverture d'une ligne de l'arbre, identique pour toutes ; la section Méthode et ses trois entrées ; la page d'un artefact, ses onglets et ses liens ; le contrat de la liste et le champ `family`.
-- À ne pas modifier : la recherche, hors de ce que la question `q2` demande.
-- Sans réponse à `q1` et `q3`, le libellé d'une ligne d'artefact et l'ordre des dossiers restent ceux de l'arbre actuel.
+- À ne pas modifier : le classement des résultats à l'intérieur d'un groupe de la recherche, ni les autres comportements de la recherche.
 
 ## Références
 
-- sc-017 — la coque et l'arbre ; `sc-017#st20` (titre d'une feature illisible) ne s'applique plus avec `req-108#d2`
+- sc-017 — la coque et l'arbre ; `sc-017#st20` (titre d'une feature illisible) ne s'applique plus avec `req-108#d3`
 - sc-003 — la liste des artefacts
 - prd#d54 — agf-studio n'ajoute aucune logique propre à la méthode
 - `agf-studio-front:src/app/workspace/navigation.ts` — les trois règles d'affichage (racines, document vivant, titre d'une feature) et le rangement par dossiers
 - `agf-studio-front:src/app/artifacts/artifact-list.model.ts` — les champs de la liste, dont `sourcePath`
 - sty-147 — le back end sert la liste à partir de `agf-method links artefacts` ; aucune dépendance : le contrat ne change pas
 
-## Questions ouvertes
+## Décisions
 
-- **q1** · 2026-11-11 · open · Que porte la ligne d'un artefact dans l'arbre, maintenant que le libellé d'un document vivant par son nom de fichier ne s'applique plus : son titre pour tous, ou le nom de son fichier pour tous ? Le masquage de la clé quand elle est identique au libellé suit la réponse.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : oui
-- **q2** · 2026-11-11 · open · Comment la recherche regroupe-t-elle et ordonne-t-elle ses résultats une fois les noms « Product Knowledge » et « Product Delivery » retirés (req-077#ac1, ac2 et ac7 les nomment) : par dossier racine tel qu'écrit, et dans quel ordre des groupes ?
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : oui
-- **q3** · 2026-11-11 · open · Dans quel ordre l'arbre range-t-il les dossiers racine, les dossiers et les artefacts d'un dossier, maintenant que l'ordre « Product Knowledge puis Product Delivery » ne s'applique plus : l'ordre de la liste de la méthode, l'ordre alphabétique des noms écrits, ou l'ordre actuel de l'arbre ?
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : oui
+- **d1** · 2026-11-11 · [déclaré] La ligne d'un artefact dans l'arbre porte son titre, pour tous les artefacts (product owner d'agf-studio, 2026-11-11, option « Its title, for every artefact ») : le titre que la liste de la méthode renvoie, sans libellé par nom de fichier pour les documents vivants.
+  - Raison : Réponse du product owner à sty-148#q1.
+  - Décidé par : product owner d'agf-studio
+- **d2** · 2026-11-11 · [déclaré] La recherche regroupe ses résultats sous le dossier racine tel qu'il est écrit (product owner d'agf-studio, 2026-11-11, option « Root folder as written ») : mêmes groupes qu'aujourd'hui sous les noms de dossier écrits, groupes en ordre alphabétique, classement à l'intérieur d'un groupe inchangé.
+  - Raison : Réponse du product owner à sty-148#q2.
+  - Décidé par : product owner d'agf-studio
+- **d3** · 2026-11-11 · [déclaré] L'arbre range ses dossiers par ordre alphabétique de leur nom tel qu'il est écrit, à chaque niveau (product owner d'agf-studio, 2026-11-11, option « Alphabetical, every level ») : avec la collation française actuelle, dossiers racine compris, donc `product-delivery` précède `product-knowledge`, après Méthode. Les lignes d'artefact d'un dossier gardent l'ordre actuel (nom de fichier du chemin, puis clé) et restent placées avant les sous-dossiers.
+  - Raison : Réponse du product owner à sty-148#q3.
+  - Décidé par : product owner d'agf-studio
+
+## Questions ouvertes

@@ -29,7 +29,7 @@ Tout écran de l'espace : le bandeau `design#cp12` s'ouvre en tête de chacun, e
 | st4 | Panneau artefact masqué | Le panneau de conversation récupère l'espace ; l'arbre, un lien du panneau de conversation ou un résultat de recherche rouvre le panneau sur l'artefact choisi, sans doublonner son onglet (`experience#d19`) |
 | st5 | Panneau de conversation masqué | Le contenu central récupère l'espace ; une bande à droite permet de restaurer la conversation et le brouillon sans nouvelle conversation (`experience#d21`) |
 | st6 | Deux panneaux masqués | Arbre, recherche et restauration restent accessibles ; une bande à droite rouvre la conversation. Sans conversation active, elle mène au démarrage sans envoyer de message ; aucune surface vide n’est présentée comme une conversation déjà ouverte. |
-| st7 | Résultats de recherche | Recherche sur le titre ou l'ID, même partiel ; titre, type et statut, regroupés entre Product Knowledge et Product Delivery ; un résultat ouvre ou sélectionne l'onglet central (`experience#d19`) |
+| st7 | Résultats de recherche | Recherche sur le titre ou l'ID, même partiel ; titre, type et statut, regroupés sous leur dossier racine tel qu'il est écrit, groupes par ordre alphabétique (`req-110#ac7`) ; un résultat ouvre ou sélectionne l'onglet central (`experience#d19`) |
 | st8 | Recherche sans résultat | Un message dit qu'aucun artefact ne correspond ; la saisie reste disponible pour être corrigée. Proposition de texte `[hypothèse]` : « Aucun artefact ne correspond à cette recherche. » |
 | st9 | Panneau artefact restauré | Les onglets conservés retrouvent leur position de lecture ; si la restauration vient d'un lien, de l'arbre ou de la recherche, l'artefact demandé est sélectionné (`experience#d21`) |
 | st10 | Recherche vide | « Rechercher par titre ou ID », sans résultats avant saisie utile (req-077#ac6). |
@@ -42,7 +42,7 @@ Tout écran de l'espace : le bandeau `design#cp12` s'ouvre en tête de chacun, e
 | st17 | Conversation seule | Aucun lecteur actif : le fil occupe la zone disponible ; ouvrir un artefact ou une relecture rétablit le partage. |
 | st18 | Explication d'un type, d'un statut ou d'une transition ouverte | Le panneau d'explication s'ouvre à côté du mot, au clic, à Entrée ou à Espace sur son contrôle ; il écrit l'explication lue dans la méthode installée et nomme sa source ; Échap le ferme et rend le focus au contrôle ; rien n'est écrit dans le vault et le choix de statut de l'aperçu ne change pas (`req-105#ac1`, `req-105#ac2`, `req-105#ac3`, `req-105#ac5`) |
 | st19 | Explication indisponible | Le panneau dit « Cette explication est indisponible. » `[hypothèse]` pour la phrase, sans texte de remplacement ni explication générique ; le mot lui-même reste écrit comme la méthode l'écrit (`req-105#ac4`) |
-| st20 | Livraison : titre d'une feature illisible | La ligne de l'arbre écrit le nom de dossier seul et s'ouvre comme les autres (`req-108#ac3`) |
+| st20 | Livraison : titre d'une feature illisible | Retiré avec `req-108#d3` : l'arbre n'écrit plus le titre d'une feature sur son dossier, il écrit le nom de dossier tel que la liste le renvoie ; une ligne d'artefact sans titre écrit sa clé (`sty-148#c5`) |
 | st21 | Bienvenue retrouvée | Le lien « Bienvenue » de la navigation rouvre le bloc de bienvenue de sc-002 après qu'il a été masqué, sans effacer la reprise du travail (`req-103#ac6`) |
 
 ## Éléments et identifiants de test
@@ -95,8 +95,8 @@ Chaque identifiant de ce tableau est porté par le composant lui-même, une seul
 | Texte de l'explication, tel que la méthode l'écrit (proposé) | `method-explanation-text` |
 | Source de l'explication : définition, aide ou glossaire de la méthode installée (proposé) | `method-explanation-source` |
 | Explication indisponible (proposé) | `method-explanation-unavailable` |
-| Titre d'une feature dans l'arbre de la livraison (proposé) | `shell-tree-artifact-title` |
-| Nom de dossier d'une feature dans l'arbre de la livraison (proposé) | `shell-tree-artifact-name` |
+| Titre d'une feature dans l'arbre de la livraison (proposé, retiré avec `req-108#d3`) | `shell-tree-artifact-title` |
+| Nom de dossier d'une feature dans l'arbre de la livraison (proposé, retiré avec `req-108#d3`) | `shell-tree-artifact-name` |
 | Lien « Bienvenue » de la navigation (proposé) | `shell-welcome-link` |
 
 ## Interactions
@@ -134,16 +134,13 @@ Les sections et dossiers sont des boutons repliables avec état annoncé ; les f
 - **d3** · 2026-10-29 · Repositories liés se trouve sous Méthode. Aucun accès global « Tous les artefacts » ni Journal des décisions n'est affiché. Le journal est ouvert depuis la lecture de l'artefact qui porte des entrées, courantes ou historiques ; le client filtre le journal existant par Entry.origin égal à sa clé canonique, en conservant les sources et raisons historiques. Une erreur du journal reste une erreur, jamais la preuve qu'il n'existe aucune entrée. Comptes et filtre de statut de l'aperçu ouvrent toujours la liste filtrée au centre ; arbre, recherche et trois panneaux restent inchangés.
   - Raison : Direction explicite mission 24, implémentation frontend 25 ; aucune nouvelle API.
   - Décidé par : UX designer
-- **d4** · 2026-10-29 · [déclaré] Les artefacts dont le type installé porte id_rule=living (architecture, design, experience, prd, product-glossary) sont des feuilles directement sous leur racine Product Knowledge ou Product Delivery déterminée par sourcePath, sans groupe de type ni dossier intermédiaire propre à ces feuilles. Leur libellé conserve la casse du nom de fichier source : ARCHITECTURE, DESIGN, EXPERIENCE, PRD, PRODUCT-GLOSSARY dans ce vault. Il ne se déduit pas en mettant la clé canonique en minuscules. Un type non living garde son regroupement par type et dossiers, même s’il ne contient qu’un artefact. Aucun fichier n’est déplacé ou renommé et aucune clé canonique ne change.
-  - Raison : Direction explicite du product owner, complément de mission 24 ; frontend28 réalise cet ajustement après frontend25. Supplante seulement le regroupement générique des types living et la restriction 72 caractères du lecteur courant, sans nouvelle fonctionnalité ni modification des décisions de collaboration.
-  - Décidé par : UX designer et produit, instruction du product owner
 - **d6** · 2026-10-29 · Direction utilisateur mission 44 réconciliée : dossiers sourcePath réels uniquement pour les non living ; cinq living racine/casse source inchangés. Clé secondaire omise si libellé identique sans casse. Fermeture, liste et masquage restent attachés à la barre compacte, sans perte d’état ni changement des identifiants de test. Liens/graphe à gauche, footer, padding 24/16 et proposition sc-006#q1 préservés.
   - Raison : Aucune mise en œuvre revendiquée ; frontend42/42a owns l’implémentation.
   - Décidé par : UX designer, auteur mission 44
 - **d7** · 2026-10-29 · Le contexte gauche présente désormais d’abord le petit graphe interactif, avec liens textuels dépliables en complément selon sc-005. Arbre sourcePath, cinq living/casse, onglets compacts, padding/footer et contexte de conversation inchangés ; aucune quatrième colonne ni nouvelle API de profondeur.
   - Raison : Dernière direction utilisateur ; réconciliation de l’ancienne règle listes-first, historique conservé.
   - Décidé par : UX designer, auteur mission47
-_2 décisions remplacées, voir l'historique._
+_3 décisions remplacées, voir l'historique._
 
 - **d9** · 2026-11-03 · [déclaré] Les liens de l’artefact sont dans sa vue Liens, pas dans le rail. [observé] La coque livrée garde un rail chaud, actions et conversations, compte en pied, recherche en dialogue et arbre sourcePath pour tous les artefacts. Le lecteur et la conversation se partagent une largeur réglable ; sans lecteur, la conversation prend la place disponible. Agents et Méthode montrent les rôles et schémas installés ; aucune boucle vers soi-même n’est dessinée dans la carte des types. Le support reste desktop, avec clavier, focus et contexte conservés.
   - Raison : Réconciliation des demandes de parité avec la maquette et des raffinements suivants au front 4140e0b. Remplace le placement gauche des relations, conserve prd#d52 et l’absence de quatrième colonne. La documentation distingue désormais observations et anciens repères proposés.
@@ -152,5 +149,9 @@ _2 décisions remplacées, voir l'historique._
 - **d10** · 2026-11-05 · [déclaré] Un type, un statut ou une transition s'affiche partout comme la méthode installée l'écrit, avec un contrôle d'explication à la demande distinct de la pastille : sc-017#st18 à st19 et huit identifiants de test (method-explanation-*, shell-tree-artifact-title, shell-tree-artifact-name, shell-welcome-link). L'explication est lue à l'ouverture dans la définition du type, l'aide des cycles de vie et le glossaire de la méthode installée, et sa source est nommée ; une explication absente est dite indisponible, jamais remplacée. Les titres des features entrent dans l'arbre de la livraison (st20) et le lien « Bienvenue » rouvre l'accueil guidé (st21). L'aspect du panneau reste sous design#q15.
   - Raison : prd#d54 (agf-studio est un viewer d'agf-method : aucun dictionnaire ni traduction propres), qui précise design#cp1 : les mots de la méthode et leur explication à la demande ; req-105, req-107, req-108 et req-103 de ftr-028. La revue du premier usage (src-014) a relevé des statuts et des types sans explication.
   - Décidé par : UX Designer, sur prd#d54
+- **d11** · 2026-11-11 · [déclaré] Les artefacts living ne sont plus un cas particulier de l'arbre (product owner d'agf-studio, 2026-11-11) : ils sont rangés dans le dossier de leur chemin comme tout autre artefact, et leur ligne porte leur titre, non le nom de leur fichier source en casse d'origine. Les dossiers racine sont écrits tels que la liste de la méthode les renvoie, par ordre alphabétique, sans nom d'affichage ; req-109#ac3, ac6 et ac7 le portent. Le product owner : « the file tree on the left > I don't want intelligence from studio as it should read a clean file tree from method. » Les règles reviennent quand la méthode fournit les noms d'affichage de l'arbre (demande déposée dans l'inbox de l'umbrella agf-factory, delivery/inbox/feedback.md, puce du 2026-11-11, commit db28527). Mis à jour avec cette décision : sc-017#st7, st20 et les deux identifiants `shell-tree-artifact-title` et `shell-tree-artifact-name`.
+  - Raison : Décision du product owner en session le 2026-11-11 ; remplace sc-017#d4, qui fixait la feuille living sous sa racine et son libellé par le nom de fichier, remplacé côté requirement par req-109 (req-076 replaced).
+  - Remplace : sc-017#d4
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

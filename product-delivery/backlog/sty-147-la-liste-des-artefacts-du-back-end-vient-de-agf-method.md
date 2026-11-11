@@ -42,6 +42,12 @@ Le back end sert la liste des artefacts d'un vault à partir de la commande `agf
    **Alors** cet artefact est dans la liste
    **Et** le back end n'ouvre aucun fichier du vault ni ne lit aucun frontmatter pour la construire
 
+4. **Un artefact illisible est listé tel que la méthode le renvoie** (`sty-147#c4`)
+   **Étant donné** un artefact que la commande renvoie avec un `error` non vide
+   **Quand** la liste est demandée
+   **Alors** la liste contient un élément pour cet artefact, avec la `key` que la méthode renvoie (son chemin, quand elle ne lit aucun ID), `sourcePath` égal à son chemin, `type`, `title` et `status` en chaînes vides et `family` nul
+   **Et** le back end ne devine aucune de ces valeurs, ni depuis le nom du fichier ni depuis son contenu
+
 ## Limites
 
 - À ne pas modifier : le contrat de la liste et le champ `family` ; le tri par type puis par titre et le filtre par type et par statut (req-015) ; la lecture d'un artefact, ses liens sortants et son graphe, qui gardent leur lecture actuelle ; la validation de la clé du vault avant toute lecture ; le délai et le limiteur eux-mêmes.
@@ -58,9 +64,10 @@ Le back end sert la liste des artefacts d'un vault à partir de la commande `agf
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/AgfMethodVaultGraphAdapter.java` — un lancement existant de `links artefacts` par le limiteur
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/ListArtifactsService.java` — le tri, le filtre et le délai de la liste
 
-## Questions ouvertes
+## Décisions
 
-- **q1** · 2026-11-11 · open · Un artefact que `agf-method links artefacts` renvoie avec un `error` non vide apparaît-il dans la liste (avec quels champs, sans titre ni statut ?) ou en est-il absent, et la liste le dit-elle ? Aucun requirement ne le dit ; req-028#ac5 ne couvre que la commande entière qui échoue.
-  - Posée par : exécution headless
-  - Responsable : product owner
-  - Bloquante : oui
+- **d1** · 2026-11-11 · [déclaré] Un artefact que la méthode renvoie illisible (champ `error` non vide) est listé tel que la méthode le renvoie (product owner d'agf-studio, 2026-11-11, option « As the method returns it ») : sous son chemin, sans type, sans titre ni statut, rien n'étant deviné par studio.
+  - Raison : Réponse du product owner à sty-147#q1 : agf-studio n'ajoute aucune logique propre (prd#d54).
+  - Décidé par : product owner d'agf-studio
+
+## Questions ouvertes
