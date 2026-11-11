@@ -66,6 +66,9 @@ Cette première moitié de la livraison des images de session est une story de m
 - `agf-studio-back:container/attest.py` — l'attestation de démarrage, qui n'accepte qu'un problème connu du catalogue
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/ConfiguredRuntimeVaults.java` — la comparaison de la version configurée à une valeur écrite
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeSliceConfiguration.java` — les valeurs par défaut de l'image et de la version
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryMain.java` — la version de la méthode écrite dans l'auxiliaire (ligne 23)
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeProductionConfiguration.java` — la version de la méthode par défaut du runtime (ligne 70)
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/SessionProperties.java` — l'image de session par défaut (ligne 12)
 
 ## Décisions
 

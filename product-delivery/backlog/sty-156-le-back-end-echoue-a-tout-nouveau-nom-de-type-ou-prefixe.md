@@ -68,3 +68,9 @@ Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun 
 - **d2** · 2026-11-12 · [hypothèse] « Ne fait que diminuer » veut dire : un compte qui grandit fait échouer le test, un compte qui baisse passe, et la régénération du fichier de départ n'écrit jamais un compte plus haut que celui qui est commité (même discipline que les règles d'architecture gelées). Le product owner est à confirmer.
   - Raison : Lecture la plus prudente de la demande « un fichier de départ qui ne fait que diminuer » ; elle empêche d'accepter une régression en régénérant le fichier.
   - Décidé par : coordination
+- **d3** · 2026-11-12 · [déclaré] Une garde fait échouer tout nouveau littéral de type ou d'identifiant de la méthode dans le code principal, au back et au front (product owner d'agf-studio, 2026-11-11, critère de fin de l'objectif accepté : « a guard fails on a new method type or ID literal in main code, back and front »).
+  - Raison : Critère de fin de l'objectif, accepté par le product owner en session le 2026-11-11 ; il fonde cette story et sty-157. La forme de la garde (vocabulaire enregistré, point de départ qui ne fait que diminuer) est celle de la coordination, étiquetée [hypothèse] dans sty-156#d1 et sty-156#d2.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-11-12 · [hypothèse] La forme de la garde du back end est celle de la coordination : le vocabulaire (noms de type et préfixes) vient d'une sortie enregistrée de la méthode cible et jamais d'une liste écrite à la main ; le test cherche des chaînes entières, des alternatives d'expression et les noms des deux ensembles de types dans le code principal et dans le contrat ; les occurrences d'aujourd'hui forment un point de départ commité, généré par le test. À confirmer par le product owner.
+  - Raison : Application du critère de fin accepté (sty-156#d3) ; même discipline que les règles d'architecture gelées du back end.
+  - Décidé par : coordination

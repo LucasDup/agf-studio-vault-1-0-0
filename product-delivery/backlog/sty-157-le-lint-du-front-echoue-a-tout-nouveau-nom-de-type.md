@@ -68,3 +68,9 @@ Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun 
 - **d2** · 2026-11-12 · [hypothèse] La sortie enregistrée de `ids patterns` est un fichier propre au front, enregistré de la même manière que celle du back end (commande, version de la méthode, commit du vault) : le front n'en a pas aujourd'hui, et il ne lit pas le fichier du back end, qui est dans un autre repository. Le product owner est à confirmer.
   - Raison : Les deux repositories se construisent séparément ; la lecture la plus prudente ne crée aucun lien entre eux.
   - Décidé par : coordination
+- **d3** · 2026-11-12 · [déclaré] Une garde fait échouer tout nouveau littéral de type ou d'identifiant de la méthode dans le code principal, au back et au front (product owner d'agf-studio, 2026-11-11, critère de fin de l'objectif accepté : « a guard fails on a new method type or ID literal in main code, back and front »).
+  - Raison : Critère de fin de l'objectif, accepté par le product owner en session le 2026-11-11 ; il fonde cette story et sty-156. La forme de la garde (sélecteurs construits sur une sortie enregistrée, point de départ du lint) est celle de la coordination, étiquetée [hypothèse] dans sty-157#d1 et sty-157#d2.
+  - Décidé par : product owner d'agf-studio
+- **d4** · 2026-11-12 · [hypothèse] La forme de la garde du front est celle de la coordination : la configuration du lint construit ses sélecteurs (chaînes et gabarits de chaîne) sur une sortie enregistrée de la méthode cible, jamais sur une liste écrite à la main ; le fichier de départ du lint prend une fois les occurrences d'aujourd'hui, puis un compte qui grandit échoue. À confirmer par le product owner.
+  - Raison : Application du critère de fin accepté (sty-157#d3) ; même mécanisme que la règle qui garde déjà les noms de dossiers du vault.
+  - Décidé par : coordination

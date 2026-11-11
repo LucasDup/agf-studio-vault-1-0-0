@@ -14,7 +14,7 @@ repositories: [agf-studio-back]
 
 ## Description
 
-Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance : la clé et le type de connaissance sont des chaînes ouvertes, que le back end valide à sa frontière contre la méthode installée, et les conversations déjà enregistrées se relisent telles quelles (req-016, req-082, adr-031).
+Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance : la clé et le type de connaissance sont des chaînes ouvertes, que le back end valide à sa frontière contre la méthode installée et contre les dix contextes de conversation que studio propose, et les conversations déjà enregistrées se relisent telles quelles (req-016, req-082, adr-031).
 
 ## Critères d'acceptation
 
@@ -33,11 +33,11 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
    **Quand** on lit leur définition dans le contrat de l'API et dans le fichier de contrat des conversations v2
    **Alors** chacun est une chaîne sans énumération
    **Et** les deux fichiers restent identiques pour ces trois schémas
-3. **Un nouveau type de connaissance est validé contre la méthode installée** (`sty-153#c3`)
-   **Étant donné** une méthode installée dont le registre a le type `outcome`
-   **Quand** une conversation est ouverte, par la conversation locale ou par l'API v2, avec le type de connaissance `outcome`, puis avec `zzz`
+3. **Un nouveau contexte de conversation doit être un type de la méthode et l'un des dix contextes de studio** (`sty-153#c3`)
+   **Étant donné** une méthode installée dont le registre a les types `outcome` et `journey`, et les dix contextes de studio sous les noms de la méthode : `prd`, `product-glossary`, `architecture`, `design`, `experience`, `opportunity`, `capability`, `requirement`, `feature`, `outcome`
+   **Quand** une conversation est ouverte, par la conversation locale ou par l'API v2, avec le type de connaissance `outcome`, puis `journey`, puis `zzz`
    **Alors** `outcome` est accepté
-   **Et** `zzz` est refusé avec la réponse d'entrée invalide qui existe déjà, et le refus ne dépend plus d'aucune liste de types écrite dans le back end
+   **Et** `journey`, qui est un type de la méthode mais pas l'un des dix contextes, et `zzz`, qui n'est pas un type de la méthode, sont refusés avec la réponse d'entrée invalide qui existe déjà
    **Et** quand le registre est indisponible, la réponse est l'indisponibilité qui existe déjà : le type n'est ni accepté ni refusé, sans repli permissif
 4. **Une conversation déjà enregistrée se relit telle qu'enregistrée** (`sty-153#c4`)
    **Étant donné** une conversation enregistrée avec le type de connaissance `kpis`, un ancien nom pluriel qui n'est pas un type de la méthode
@@ -45,29 +45,29 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
    **Alors** son type de connaissance est rendu tel qu'enregistré, `kpis`
    **Et** rien ne la migre, et une conversation neuve avec `kpis` est refusée comme `zzz`
 5. **Le contrat ne change que ce qui est prévu** (`sty-153#c5`)
-   **Étant donné** le contrat d'aujourd'hui et le nouveau
-   **Quand** on les compare avec `oasdiff`
-   **Alors** la comparaison liste exactement les changements prévus (la clé des cinq routes et de la reprise, le type de connaissance et ses trois propriétés de l'API v2) et aucun autre
-   **Et** la génération du contrat, `ci/contract`, passe avec les fichiers de changement décrits dans les Limites
-6. **Les tests de contrat gardent le motif lexical** (`sty-153#c6`)
-   **Étant donné** les tests de contrat de `ci/unit`
-   **Quand** le motif d'une des six clés du contrat redevient une liste de préfixes, ou qu'un type de connaissance redevient une énumération
-   **Alors** un test de contrat échoue
-   **Et** un test affirme à nouveau le motif lexical des six clés
+   **Étant donné** le contrat du back end sur `main` avant la story et le contrat après elle
+   **Quand** on lance `oasdiff` entre les deux
+   **Alors** la comparaison liste exactement ces changements : la clé des cinq routes d'artefact (détail, liens, graphe, historique, diff), `ResumeArtifactKey`, `KnowledgeType` et les trois propriétés `knowledgeType` de l'API v2
+   **Et** elle n'en liste aucun autre
+6. **Les tests de contrat du repository gardent le motif lexical** (`sty-153#c6`)
+   **Étant donné** les tests de contrat qui tournent dans `ci/unit`
+   **Quand** ils s'exécutent sur le contrat après la story
+   **Alors** ils passent, et un test affirme le motif lexical des six clés et l'absence d'énumération des types de connaissance
+   **Et** ils échouent quand le motif d'une des six clés redevient une liste de préfixes ou qu'un type de connaissance redevient une énumération
 
 ## Limites
 
 - À ne pas modifier : les clés valides d'aujourd'hui (`cap-administration`, `sc-002`, `req-082`, `architecture`, `out-001`) restent valides ; une forme valide ne prouve pas l'existence ; un artefact absent reste introuvable.
 - À ne pas modifier : les lignes de progression et leur type dans le contrat (sty-154), la validation d'une clé par le registre (sty-150), la version acceptée de la méthode et le registre (sty-149).
 - À ne pas modifier : les conversations enregistrées, leur état et leur contenu ; seule la lecture du type de connaissance qu'elles portent reste ce qu'elle était.
-- Le front d'aujourd'hui envoie encore les anciens noms pluriels : cette story et celle du front (sty-155) se livrent ensemble, sans période où un front d'avant parle à un back end d'après.
-- Non spécifié ici : les lignes de « Évolutions d'interface » des features qui possèdent les contrats, que cette story ne modifie pas.
+- Le front d'aujourd'hui envoie encore les anciens noms pluriels : les stories du back end (cette story et sty-154) et celle du front (sty-155) se livrent ensemble, sans période où un front d'avant parle à un back end d'après.
+- Le développeur de cette story ne change que le repository du back end : le contrat, le code et les tests. Les fichiers de changement du contrat sous les features qui le possèdent, et les lignes de « Évolutions d'interface » de ces features, sont écrits dans le vault par la coordination, avec `agf-architecture`, à la clôture de la vague ; la story ne les écrit pas.
 
 ## Références
 
 - adr-031 — la clé est une chaîne ouverte validée contre le registre, après un contrôle lexical ; `knowledgeType` est une chaîne ouverte
 - adr-004 — un changement de contrat s'écrit dans le dossier `contracts/` de la feature, avec les seules sections changées
-- adr-004 — les fichiers de changement s'ajoutent dans le dossier `contracts/` de la feature qui possède chaque contrat, avec les seules sections changées : le développeur les ajoute (la clé des quatre routes de lecture d'un artefact dans ftr-003, celle du graphe dans ftr-006, celle de la reprise dans ftr-013, les contextes de l'API v2 dans ftr-015, le type de connaissance de la conversation locale dans ftr-027)
+- adr-004 — un changement de contrat s'écrit dans le dossier `contracts/` de la feature qui le possède, avec les seules sections changées ; la coordination l'écrit à la clôture
 - adr-015 — validation des arguments avant tout processus
 - sty-149 — le registre de la méthode par vault, lu ici pour valider le type de connaissance
 - sty-150 — la clé est valide quand elle correspond au motif d'un type du registre ; le test d'égalité avec l'ancienne constante y disparaît
@@ -76,9 +76,8 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
 - prd#d54 — agf-studio n'ajoute aucune logique propre à la méthode
 - `agf-studio-back:contracts/openapi.yaml` — la clé des cinq routes et de la reprise, le type de connaissance et ses trois emplois dans l'API v2
 - `agf-studio-back:contracts/conversations-v2.json` — le fichier source des contextes v2, identique au fragment de l'API
-- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/runtime/journal/Journal.java` — la forme lexicale déjà employée pour le type de connaissance enregistré
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/domain/runtime/journal/Journal.java` — la forme lexicale est celle de la clé d'artefact (ligne 51) ; le type de connaissance est une liste fermée de dix noms (ligne 52), validée à l'écriture et à la lecture. À l'écriture, la liste devient la règle du critère c3 ; à la lecture, une valeur enregistrée est acceptée telle qu'enregistrée
 - `agf-studio-back:src/test/java/fr/bpifrance/agfstudio/contract/OpenApiContractTest.java` — les assertions de motif de clé du contrat
-- `agf-studio-back:ci/contract` — la comparaison du contrat généré au contrat agréé
 
 ## Décisions
 
@@ -97,12 +96,16 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
 - **d5** · 2026-11-12 · [hypothèse] Un type de connaissance déjà enregistré dans une conversation sous un ancien nom pluriel (`kpis`, `opportunities`…) est relu et montré tel qu'enregistré ; rien ne migre les conversations enregistrées. Le product owner est à confirmer.
   - Raison : Lecture la plus prudente de la décision du product owner sur les noms de type de la méthode « avec les conversations déjà enregistrées lisibles » : ce qui change le moins pour l'utilisateur.
   - Décidé par : coordination
-- **d6** · 2026-11-12 · [hypothèse] Un nouveau type de connaissance qui n'est pas un type de la méthode installée est refusé à la frontière avec la réponse d'entrée invalide qui existe déjà ; quand le registre est indisponible, la réponse est l'indisponibilité qui existe déjà, sans accepter ni refuser. Le product owner est à confirmer.
-  - Raison : Lecture la plus prudente : aucune réponse nouvelle, donc aucun changement de contrat de réponse ; adr-015 refuse tout repli permissif.
-  - Décidé par : coordination
-- **d7** · 2026-11-12 · [hypothèse] La skill des tickets n'écrit pas les fichiers de contrat, qui sont ceux d'agf-architecture et des features, et cette passe ne modifie aucune feature : la story dit quels fichiers de changement son développeur ajoute et dans quelle feature (ftr-003, ftr-006, ftr-013, ftr-015, ftr-027), et laisse au product owner les lignes de « Évolutions d'interface ». La nature de ces lignes (compatible ou cassante) est à décider avec elles : la comparaison avec la version publiée ne montre aucune rupture, celle avec le contrat d'aujourd'hui en montre. Le product owner est à confirmer.
-  - Raison : adr-004 place les fichiers de changement dans le dossier des features, qui sont au product owner ; mesure d'oasdiff 1.37.0 faite par la coordination le 2026-11-11.
-  - Décidé par : coordination
 - **d8** · 2026-11-12 · [hypothèse] La clé du contrat porte le motif lexical `^[a-z][a-z0-9-]{0,127}$`, non l'absence de motif : c'est ce que le back end contrôle avant tout processus. Cette story et celle du front (sty-155) se livrent ensemble, parce que le front d'aujourd'hui envoie encore les anciens noms pluriels que le back end refuse ensuite. Le product owner est à confirmer.
   - Raison : Le motif lexical est le défaut de la conception de l'amélioration (le point sur la clé du contrat) ; la livraison commune est la lecture la plus prudente pour l'utilisateur.
+  - Décidé par : coordination
+- **d9** · 2026-11-12 · [hypothèse] Le back end accepte comme nouveau contexte de conversation un type qui est à la fois un type de la méthode installée et l'un des dix contextes de studio sous les noms de la méthode (`prd`, `product-glossary`, `architecture`, `design`, `experience`, `opportunity`, `capability`, `requirement`, `feature`, `outcome`) ; tout autre type de la méthode, `journey` compris, est refusé comme aujourd'hui, avec la réponse d'entrée invalide qui existe déjà. Quand le registre est indisponible, la réponse est l'indisponibilité qui existe déjà. Cet ensemble est un choix de studio sur ce dont on peut discuter, le même que celui que le front propose (sty-155), non du vocabulaire de la méthode. À confirmer par le product owner.
+  - Raison : Le journal n'accepte aujourd'hui que dix noms ; le refus de `journey` n'est tenu que par le front. Sans cet ensemble, l'ouverture du contrat élargirait ce qui peut être un contexte à tout type de la méthode ; lecture la plus prudente pour l'utilisateur.
+  - Remplace : sty-153#d6
+  - Décidé par : coordination
+_2 décisions remplacées, voir l'historique._
+
+- **d10** · 2026-11-12 · [hypothèse] Le développeur de la story ne change que le repository du back end (le contrat, le code, les tests). Les fichiers de changement du contrat sous les features qui le possèdent (ftr-003 pour les quatre routes de lecture d'un artefact, ftr-006 pour le graphe, ftr-013 pour la reprise, ftr-015 pour les contextes de l'API v2, ftr-027 pour le type de la conversation locale) et les lignes de « Évolutions d'interface » de ces features sont écrits dans le vault par la coordination, avec agf-architecture, à la clôture de la vague ; leur nature (compatible ou cassante) est décidée à ce moment. À confirmer par le product owner.
+  - Raison : Un développeur travaille dans un repository de code et ne peut pas écrire dans le vault ; la skill des tickets n'écrit aucun fichier de contrat, et agf-architecture possède les fichiers du dossier `contracts/` d'une feature.
+  - Remplace : sty-153#d7
   - Décidé par : coordination
