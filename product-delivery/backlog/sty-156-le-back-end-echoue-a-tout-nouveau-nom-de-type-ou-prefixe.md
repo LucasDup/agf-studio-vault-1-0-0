@@ -1,0 +1,70 @@
+---
+id: sty-156
+type: story
+title: "Le back end échoue à tout nouveau nom de type ou préfixe de la méthode écrit dans son code ou son contrat"
+status: draft
+template_version: 4
+requirements: []
+depends_on: [sty-153, sty-154]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-156 · Le back end échoue à tout nouveau nom de type ou préfixe de la méthode écrit dans son code ou son contrat
+
+## Description
+
+Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun requirement : un test du back end fait échouer tout nouveau nom de type ou préfixe d'identifiant de la méthode écrit dans le code ou le contrat, d'après une sortie enregistrée de la méthode cible (adr-031, prd#d54).
+
+## Critères d'acceptation
+
+1. **Le vocabulaire vient d'une sortie enregistrée de la méthode** (`sty-156#c1`)
+   **Étant donné** la sortie enregistrée de `ids patterns` de la méthode cible, qui porte sa commande, sa version et le commit du vault dont elle vient
+   **Quand** le test construit ce qu'il cherche
+   **Alors** les noms de type et les préfixes viennent de cette sortie seule
+   **Et** aucune liste de types ou de préfixes n'est écrite dans le test
+2. **Un nouveau nom de type, un nouveau préfixe ou un nouveau nom d'ensemble dans le code fait échouer le test** (`sty-156#c2`)
+   **Étant donné** le code principal du back end et un fichier où l'on ajoute une chaîne égale à un nom de type (par exemple `outcome`), une alternative de préfixe dans une expression (`out-`) ou le nom d'un des deux ensembles de types de la méthode
+   **Quand** le test s'exécute
+   **Alors** il échoue, en nommant le fichier et la chaîne
+   **Et** la même ligne retirée, il repasse
+3. **Un nouveau nom de type ou préfixe dans le contrat fait échouer le test** (`sty-156#c3`)
+   **Étant donné** les fichiers de contrat du back end et un motif, une énumération ou une valeur par défaut où l'on ajoute un nom de type ou un préfixe
+   **Quand** le test s'exécute
+   **Alors** il échoue, en nommant le fichier et la valeur
+4. **Les occurrences d'aujourd'hui sont un point de départ validé, qui ne fait que diminuer** (`sty-156#c4`)
+   **Étant donné** les occurrences d'aujourd'hui, comptées par fichier dans un fichier commité que le test génère
+   **Quand** un fichier en gagne une de plus, puis en perd une
+   **Alors** le test échoue dans le premier cas et passe dans le second
+   **Et** la régénération du fichier n'écrit jamais un compte supérieur à celui qui est commité
+5. **Le point de départ dit ses faux positifs et le test tourne dans `ci/unit`** (`sty-156#c5`)
+   **Étant donné** le fichier de départ généré après les stories du contrat et des lignes de progression
+   **Quand** on lit sa note et qu'on lance `ci/unit`
+   **Alors** la note dit que des noms de type sont des mots ordinaires (`design`, `story`, `source`, `bug`) dont les occurrences y figurent sans lien avec la méthode
+   **Et** `ci/unit` passe, sans Docker ni réseau
+
+## Limites
+
+- À ne pas modifier : les règles d'architecture gelées et leurs fichiers, que le test complète sans les changer.
+- À ne pas modifier : le comportement du back end ; cette story n'écrit aucune ligne de code principal, elle ne fait qu'ajouter un test, son fichier de départ et la note qui les décrit.
+- Non spécifié ici : le front (sty-157), les noms de dossiers et d'agents de la méthode, les identifiants du code, les modèles de texte et les gabarits : le test voit les chaînes entières et les alternatives d'expression, pas les noms de variables.
+
+## Références
+
+- adr-031 — aucun type, préfixe ni motif n'est écrit dans le back end
+- prd#d54 — agf-studio n'ajoute aucune logique propre à la méthode
+- sty-153 — le contrat ouvert : les occurrences du contrat disparaissent
+- sty-154 — les lignes de progression : `outcome` y remplace `kpi`
+- sty-149 — les sorties enregistrées de la méthode 0.14.0
+- `agf-studio-back:src/test/resources/method-0.14-patterns.json` — la sortie enregistrée de `ids patterns`, avec sa source dans `method-0.14-patterns.json.source.txt`
+- `agf-studio-back:src/test/java/fr/bpifrance/agfstudio/architecture/ArchitectureRulesTest.java` — les règles gelées, dont le test se rapproche par son principe
+- `agf-studio-back:docs/architecture-guards.md` — comment les violations existantes sont gelées
+
+## Décisions
+
+- **d1** · 2026-11-12 · [hypothèse] Le fichier de départ commence avec des occurrences sans rapport avec la méthode, parce que des noms de type sont des mots ordinaires (`design`, `story`, `experience`, `architecture`, `feature`, `source`, `bug`) ; la story le dit dans la note du fichier et ne cherche pas à les éliminer. Le product owner est à confirmer.
+  - Raison : Réponse donnée d'avance par la coordination ; la garde voit des chaînes entières, non le sens.
+  - Décidé par : coordination
+- **d2** · 2026-11-12 · [hypothèse] « Ne fait que diminuer » veut dire : un compte qui grandit fait échouer le test, un compte qui baisse passe, et la régénération du fichier de départ n'écrit jamais un compte plus haut que celui qui est commité (même discipline que les règles d'architecture gelées). Le product owner est à confirmer.
+  - Raison : Lecture la plus prudente de la demande « un fichier de départ qui ne fait que diminuer » ; elle empêche d'accepter une régression en régénérant le fichier.
+  - Décidé par : coordination

@@ -1,0 +1,80 @@
+---
+id: sty-158
+type: story
+title: "Les épingles, les valeurs par défaut et les scripts du back end nomment la méthode 0.14.0 et la version configurée suit la règle d'adr-031"
+status: draft
+template_version: 4
+requirements: []
+depends_on: [sty-149]
+role: builder
+repositories: [agf-studio-back]
+---
+
+# sty-158 · Les épingles, les valeurs par défaut et les scripts du back end nomment la méthode 0.14.0 et la version configurée suit la règle d'adr-031
+
+## Description
+
+Cette première moitié de la livraison des images de session est une story de mise en place, donc sans requirement : le commit épinglé, les versions par défaut, les balises, les scripts et les tests unitaires du back end passent à la méthode 0.14.0 sans Docker, et le runtime accepte la version configurée par la règle d'adr-031 (adr-020, adr-031).
+
+## Critères d'acceptation
+
+1. **Le commit épinglé est celui du tag v0.14.0** (`sty-158#c1`)
+   **Étant donné** les fichiers du back end qui épinglent le commit de la méthode (scripts de construction, versions des images, vérifications, documentation)
+   **Quand** on cherche l'ancien commit `bf50c2883eee6ca5c5a11f94f7136c26a390fb41`
+   **Alors** il n'apparaît plus, hors des preuves datées
+   **Et** le commit `a3bfa4da97378992b62995277cf43db7aa2d0b88`, celui du tag `v0.14.0`, est écrit partout où l'ancien l'était
+2. **Aucune version 0.11.0 de la méthode ne reste dans les fichiers de livraison** (`sty-158#c2`)
+   **Étant donné** les fichiers de conteneur, les balises et étiquettes d'image, les valeurs par défaut du code Java, les scripts de `ci/` et la documentation
+   **Quand** on cherche `0.11.0` là où il nomme la version de la méthode
+   **Alors** chaque occurrence est `0.14.0`, hors des preuves datées et des tests qui affirment le refus d'une version plus ancienne
+   **Et** le nom de la roue de la méthode dans les deux fichiers de construction porte `0.14.0`
+3. **Les balises des images sont les mêmes dans les scripts et dans le code** (`sty-158#c3`)
+   **Étant donné** les balises que les scripts de construction donnent à l'image de session et à l'image auxiliaire, et celles que le code Java et les scripts de `ci/` emploient par défaut
+   **Quand** on les compare
+   **Alors** elles sont identiques et nomment la méthode `0.14.0`
+   **Et** l'étiquette de version de l'image auxiliaire vaut `0.14.0`
+4. **Le runtime accepte la version configurée par la règle d'adr-031** (`sty-158#c4`)
+   **Étant donné** une version de méthode configurée pour le runtime
+   **Quand** le runtime la contrôle au démarrage
+   **Alors** il l'accepte quand elle se lit `X.Y.Z` et vaut `0.13.0` ou plus (`0.13.0`, `0.14.0`, une version plus récente)
+   **Et** il la refuse quand elle vaut `0.12.0` ou ne se lit pas `X.Y.Z`, sans comparer à aucune version écrite dans le code
+5. **L'attestation de démarrage accepte ce que le catalogue de la 0.14.0 rapporte** (`sty-158#c5`)
+   **Étant donné** la sortie enregistrée du catalogue des agents de la méthode 0.14.0, sans aucun problème et avec la compétence `agf-git` présente
+   **Quand** l'attestation de démarrage la lit
+   **Alors** elle l'accepte
+   **Et** elle refuse un problème autre que le seul qu'elle connaît à propos de `agf-git`
+6. **Les tests unitaires suivent la version cible** (`sty-158#c6`)
+   **Étant donné** les tests du back end qui portent la version de la méthode comme donnée
+   **Quand** `ci/unit` s'exécute
+   **Alors** il passe, sans Docker ni réseau
+   **Et** aucun test ne nomme `0.11.0` hors de ceux qui affirment le refus d'une version plus ancienne que `0.13.0`
+
+## Limites
+
+- À ne pas modifier : le démarrage refuse toujours un vault dont le manifeste annonce une autre version que celle de l'image, et refuse une version d'outil qui diffère de la version épinglée (adr-020).
+- À ne pas modifier : les preuves datées déjà enregistrées, qui restent ce qu'elles ont mesuré.
+- Non spécifié ici : la construction des deux images et les contrôles qui demandent Docker (sty-159), la migration du vault vers la 0.14.0, les versions de Copilot CLI, d'`uv` et de Python.
+
+## Références
+
+- adr-031 — la règle d'acceptation d'une version : `X.Y.Z` et `0.13.0` ou plus, sans liste
+- adr-020 — l'image épingle les versions et le démarrage les vérifie, dont le manifeste du vault
+- sty-149 — la règle d'acceptation que le runtime applique à la version configurée
+- sty-159 — la seconde moitié : construire les images et lancer les contrôles Docker
+- `agf-studio-back:container/build-image.sh` — le commit épinglé et la balise de l'image de session
+- `agf-studio-back:container/auxiliary/build-image.sh`, `agf-studio-back:container/auxiliary/versions.json` — le commit épinglé et les versions de l'image auxiliaire
+- `agf-studio-back:container/attest.py` — l'attestation de démarrage, qui n'accepte qu'un problème connu du catalogue
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/ConfiguredRuntimeVaults.java` — la comparaison de la version configurée à une valeur écrite
+- `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeSliceConfiguration.java` — les valeurs par défaut de l'image et de la version
+
+## Décisions
+
+- **d1** · 2026-11-12 · [déclaré] Les images de session entrent dans ce travail, comme dernier jalon avant la fusion du vault (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Include them as the last milestone before the vault merge »).
+  - Raison : Décision du product owner, prise en session le 2026-11-11 (« go » sur la recommandation) ; la story ne démarre qu'après les stories du contrat.
+  - Décidé par : product owner d'agf-studio
+- **d2** · 2026-11-12 · [hypothèse] Le rang « dernier jalon avant la fusion du vault » est tenu par l'ordre des vagues de la coordination, non par `depends_on`, qui ne nomme que sty-149 ; la raison de sty-158#d1 (« ne démarre qu'après les stories du contrat ») est à lire comme cet ordre. Le product owner est à confirmer.
+  - Raison : Un `depends_on` plus large lierait les images à des stories dont elles ne dépendent pas pour leur contenu.
+  - Décidé par : coordination
+- **d3** · 2026-11-12 · [hypothèse] La livraison des images est coupée en deux stories, sty-158 (épingles, valeurs par défaut, scripts, documentation, tests unitaires, sans Docker) et sty-159 (construction et contrôles Docker), parce que près de soixante-dix fichiers de livraison, la règle Java et deux constructions d'images dépassent une session. Cette moitié a le rôle `builder` parce que son code et ses tests unitaires portent la preuve ; l'autre a le rôle `devops`. Le product owner est à confirmer.
+  - Raison : Le brief demande de couper une story qui ne tient pas dans une session (« split, never shrink »).
+  - Décidé par : coordination
