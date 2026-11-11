@@ -53,6 +53,12 @@ Origine : architecture · replaced · 2026-11-03 · reviewer · r1
   - Décidé par : reviewer
   - Remplacée par : architecture#d106
 
+Origine : architecture · replaced · 2026-11-11 · product owner d'agf-studio · r1
+- **d121** · 2026-11-11 · [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.
+  - Raison : Réponse de la coordination à architecture#q50.
+  - Décidé par : coordination
+  - Remplacée par : architecture#d122
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
@@ -397,3 +403,27 @@ Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (
   - À revoir le : 2026-11-20
   - Réponse : architecture#d109
   - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q31 : oui, la connexion par GitHub OAuth (adr-003) respecte la doctrine ck:7-securite#7-6-oidc-oauth2@6630f5f ; aucune dérogation à la sécurité n'est à demander.
+
+Origine : architecture · answered · 2026-11-11 · coordination · r1
+- **q50** · 2026-11-11 · answered · Comment adr-031 change-t-il deux phrases d'adr-015 et trois d'adr-016 ? Le template d'un adr ne connaît que `supersedes`, un seul adr remplacé, et remplacer en entier adr-015 et adr-016 obligerait adr-031 à reprendre le limiteur, les échéances et la mutualisation. adr-031 les garde donc `accepted` et cite chaque phrase remplacée dans sa Règle (précédent : architecture#d65, qui a regroupé ces adrs). À confirmer par l'architecte : ce renvoi dans le texte suffit, ou adr-015 et adr-016 sont regroupés dans un adr qui les remplace.
+  - Posée par : exécution headless
+  - Responsable : architect
+  - Bloquante : non
+  - Réponse : architecture#d121
+  - Texte de la réponse : [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.
+
+Origine : architecture · answered · 2026-11-11 · reviewer · r1
+- **q48** · 2026-11-11 · answered · La revue adversaire d'adr-031 (deux unités qui obéissent à la lettre à la règle d'acceptation et au registre par vault, et divergent) n'a pas tourné : cette exécution headless n'a ni sous-agent ni contexte neuf. Un relecteur indépendant la lance avant l'acceptation d'adr-031 ; deux pistes à attaquer d'office : la fraîcheur du registre quand les fichiers de la méthode changent entre deux requêtes, et une sortie dont la forme passe les trois conditions et dont le sens a changé.
+  - Posée par : exécution headless
+  - Responsable : reviewer
+  - Bloquante : non
+  - Réponse : architecture#d123
+  - Texte de la réponse : Verdict global : excellent — adr-031 est accepté : relecture indépendante R03a du 2026-11-11, à contexte neuf et en lecture seule, de adr-031 à c0b1c7e (second tour, après « fix first » à 250c72f). Angle de vérification : solide (les trois conditions de la règle d'acceptation relues contre la sortie d'agf-method 0.14.0, les affirmations sur le code et les phrases citées d'adr-015 et d'adr-016 exactes). Angle adversaire : correcte (réserves faibles restantes : un paquet remplacé sur place, une réécriture de même taille avec la date de modification rétablie, et les changements de la 0.13.0 autres que kpi qu'un contrôle de forme ne voit pas). Aucune dimension mince ou cassée, aucun constat élevé ou critique, il ne reste que des constats faibles. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a.
+
+Origine : architecture · answered · 2026-11-11 · reviewer · r1
+- **q49** · 2026-11-11 · answered · La revue de vérification d'adr-031 n'est faite qu'en partie : les littéraux du back end (allowlist, ensembles de types, motifs, expression de clé) sont relus dans agf-studio-back à e4d7ca4, mais ce qui touche la méthode (rupture de la 0.13.0, absence de changement de contrat à la 0.14.0, règle de stabilité `"version": 1`) vient des mesures de la coordination sur les étiquettes v0.13.0 et v0.14.0, non relues par cette exécution, et le web n'a pas servi. Le relecteur indépendant relit ces trois faits dans le dépôt de la méthode avant l'acceptation.
+  - Posée par : exécution headless
+  - Responsable : reviewer
+  - Bloquante : non
+  - Réponse : architecture#d123
+  - Texte de la réponse : Verdict global : excellent — adr-031 est accepté : relecture indépendante R03a du 2026-11-11, à contexte neuf et en lecture seule, de adr-031 à c0b1c7e (second tour, après « fix first » à 250c72f). Angle de vérification : solide (les trois conditions de la règle d'acceptation relues contre la sortie d'agf-method 0.14.0, les affirmations sur le code et les phrases citées d'adr-015 et d'adr-016 exactes). Angle adversaire : correcte (réserves faibles restantes : un paquet remplacé sur place, une réécriture de même taille avec la date de modification rétablie, et les changements de la 0.13.0 autres que kpi qu'un contrôle de forme ne voit pas). Aucune dimension mince ou cassée, aucun constat élevé ou critique, il ne reste que des constats faibles. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a.
