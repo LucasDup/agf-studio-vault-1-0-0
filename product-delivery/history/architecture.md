@@ -397,3 +397,11 @@ Origine : architecture · answered · 2026-11-03 · product owner d'agf-studio (
   - À revoir le : 2026-11-20
   - Réponse : architecture#d109
   - Texte de la réponse : [déclaré] (product owner d'agf-studio, relais de l'entreprise, 2026-11-03) Réponse à architecture#q31 : oui, la connexion par GitHub OAuth (adr-003) respecte la doctrine ck:7-securite#7-6-oidc-oauth2@6630f5f ; aucune dérogation à la sécurité n'est à demander.
+
+Origine : architecture · answered · 2026-11-11 · coordination · r1
+- **q50** · 2026-11-11 · answered · Comment adr-031 change-t-il deux phrases d'adr-015 et trois d'adr-016 ? Le template d'un adr ne connaît que `supersedes`, un seul adr remplacé, et remplacer en entier adr-015 et adr-016 obligerait adr-031 à reprendre le limiteur, les échéances et la mutualisation. adr-031 les garde donc `accepted` et cite chaque phrase remplacée dans sa Règle (précédent : architecture#d65, qui a regroupé ces adrs). À confirmer par l'architecte : ce renvoi dans le texte suffit, ou adr-015 et adr-016 sont regroupés dans un adr qui les remplace.
+  - Posée par : exécution headless
+  - Responsable : architect
+  - Bloquante : non
+  - Réponse : architecture#d121
+  - Texte de la réponse : [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.

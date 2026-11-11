@@ -30,7 +30,7 @@ Une version de la méthode qui oblige à modifier le back end à chaque publicat
 
 **Règle d'acceptation (D9, D2).** La méthode d'un vault est acceptée quand les trois conditions tiennent :
 
-1. la version que la méthode annonce se lit `X.Y.Z` et vaut 0.13.0 ou plus ;
+1. la version que la méthode lancée annonce se lit `X.Y.Z` et vaut 0.13.0 ou plus, et celle de `agf-method/manifest.toml` du vault aussi ; chaque cause de refus (paquet trop ancien, vault non migré) est nommée à part. [hypothèse] La seconde moitié est la lecture que la coordination fait de D2 (« un vault plus ancien est migré avant que studio ne l'ouvre »), que le product owner peut corriger ;
 2. `agf-method ids patterns` répond `version` 1, `types` est un objet, chaque type a un `id_rule` parmi `numbered`, `named` et `living` et un `pattern` qui se compile ;
 3. les types qui portent des questions et ceux qui portent des décisions, que la méthode nomme, sont des listes de noms qui sont tous des clés de `types`.
 

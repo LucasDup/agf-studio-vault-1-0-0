@@ -321,10 +321,6 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Posée par : exécution headless
   - Responsable : reviewer
   - Bloquante : non
-- **q50** · 2026-11-11 · open · Comment adr-031 change-t-il deux phrases d'adr-015 et trois d'adr-016 ? Le template d'un adr ne connaît que `supersedes`, un seul adr remplacé, et remplacer en entier adr-015 et adr-016 obligerait adr-031 à reprendre le limiteur, les échéances et la mutualisation. adr-031 les garde donc `accepted` et cite chaque phrase remplacée dans sa Règle (précédent : architecture#d65, qui a regroupé ces adrs). À confirmer par l'architecte : ce renvoi dans le texte suffit, ou adr-015 et adr-016 sont regroupés dans un adr qui les remplace.
-  - Posée par : exécution headless
-  - Responsable : architect
-  - Bloquante : non
 
 ## Décisions
 
@@ -662,3 +658,6 @@ _3 décisions remplacées, voir l'historique._
 - **d120** · 2026-11-05 · L'enregistrement de la ref `draft` en fin de tour se fait sans arrêter le CLI ; la double lecture de l'arbre refuse un instantané incohérent, et le commit de travail n'est jamais fusionné sans relecture. À revoir si des reprises montrent des brouillons incohérents. Cela précise la phrase « après l'arrêt des écritures du tour » de l'étape 1 de « Le point de reprise » d'adr-030, sans la remplacer : l'adr reste tel qu'il est accepté.
   - Raison : Décidé par : product owner d'agf-studio, 2026-11-05. Le back end, fusionné en `f7f0bd3`, enregistre à la fin du tour avec le CLI encore actif et refuse un instantané incohérent par une double lecture de l'arbre : `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryChanges.java`, méthode `snapshot` [observé].
   - Décidé par : Architect
+- **d121** · 2026-11-11 · [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.
+  - Raison : Réponse de la coordination à architecture#q50.
+  - Décidé par : coordination

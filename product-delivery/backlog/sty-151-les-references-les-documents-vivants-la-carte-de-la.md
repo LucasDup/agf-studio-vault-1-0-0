@@ -5,7 +5,7 @@ title: "Les références, les documents vivants, la carte de la méthode et le t
 status: draft
 template_version: 4
 requirements: [req-081, req-016, req-083]
-depends_on: []
+depends_on: [sty-149]
 role: builder
 repositories: [agf-studio-front]
 ---
@@ -31,7 +31,7 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
    **Alors** la référence `out-001` est un lien qui ouvre l'artefact dans le panneau central
    **Et** la référence `zzz-001` n'est pas présentée comme un lien
 2. **Une clé qui n'a pas la forme lexicale d'une clé n'est jamais un lien** (`sty-151#c2`)
-   **Étant donné** une référence que le back end dit résolue, mais dont la clé comporte une majuscule ou une traversée de chemin
+   **Étant donné** une référence que le back end dit résolue, mais dont la clé ne correspond pas à `[a-z][a-z0-9-]{0,127}` (une majuscule, une traversée de chemin, plus de 128 caractères)
    **Quand** le message s'affiche
    **Alors** elle n'est pas présentée comme un lien
 3. **Un document vivant est reconnu par son type** (`sty-151#c3`)
@@ -39,6 +39,7 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
    **Quand** la page d'un artefact de type `design`, puis de type `xyz`, puis de type `requirement` s'affiche
    **Alors** les pages de `design` et de `xyz` n'écrivent pas d'ID
    **Et** la page de `requirement` écrit son ID
+   **Et** tant que les types de la méthode ne sont pas connus, la page n'écrit l'ID d'aucun artefact comme celui d'un document vivant, et les états d'attente et d'erreur des explications de la méthode s'appliquent
 4. **La carte de la méthode place `outcome` et ne perd aucun type** (`sty-151#c4`)
    **Étant donné** les types que la méthode envoie, dont `outcome` et un type `xyz` que la table de disposition du front ne nomme pas
    **Quand** la carte de la méthode s'affiche
@@ -55,13 +56,14 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
 
 - À ne pas modifier : la forme de l'identifiant d'entrée d'une référence (`q` ou `d` suivi d'un entier), la résolution d'une question et l'ouverture dans le panneau central (req-081).
 - À ne pas modifier : les agents de la rubrique Équipe (ordre, portraits, nom construit depuis le propriétaire d'un type), la couleur des familles et des genres de statut, les libellés des groupes de l'aperçu : la méthode n'envoie pas de quoi les remplacer.
-- À ne pas modifier : les lignes et les libellés de la progression, les types de contexte d'une conversation et le type refusé pour une conversation durable : ils relèvent d'une autre story du front.
-- Non spécifié ici : la disposition de la carte de la méthode (table de présentation propre au front, gardée telle quelle hors `kpi` devenu `outcome`).
+- À ne pas modifier : les lignes et les libellés de la progression, la liste des documents vivants de la page de progression, les types de contexte d'une conversation et le type refusé pour une conversation durable : ils relèvent de la story des lignes de progression, d'une vague suivante.
+- Non spécifié ici : la disposition de la carte de la méthode, une présentation propre au front, liée à aucun écart, gardée telle quelle hors `kpi` devenu `outcome` ; un type qu'elle ne connaît pas est placé en colonnes supplémentaires.
 
 ## Références
 
 - prd#d54 — agf-studio n'ajoute aucune logique propre à la méthode
 - adr-031 — le contrôle d'une clé est celui du back end, contre la méthode installée
+- sty-149 — le back end marque comme vivants les types dont la règle d'identifiant est `living` ; le front en dépend
 - sty-148 — modèle de nettoyage du vocabulaire de la méthode dans le front
 - `agf-studio-front:src/app/conversation/conversation.service.ts` — `validReference`, l'alternation de préfixes à retirer
 - `agf-studio-front:src/app/artifacts/artifact-page.component.html` — la liste des cinq documents vivants qui cache l'ID
@@ -74,30 +76,23 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
 - **d1** · 2026-11-11 · [déclaré] La spécification vit dans des stories du backlog, les fichiers de changement de contrat s'ajoutant sous les features qui les possèdent (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Des stories du backlog, des fichiers de changement ajoutés sous les features propriétaires »). Cette story est donc au backlog ; elle ne change aucun contrat et ne dépend d'aucune story du back end.
   - Raison : Décision Q14 du product owner, prise en session le 2026-11-11 (« go » sur la recommandation).
   - Décidé par : product owner d'agf-studio
+- **d2** · 2026-11-11 · La liste des documents vivants de la page de progression sort de sty-151 : elle va avec la story des lignes de progression de la vague suivante.
+  - Raison : Réponse de la coordination à sty-151#q1.
+  - Décidé par : coordination
+- **d3** · 2026-11-11 · Le champ `living` des types envoyés vient de `id_rule == living` de `ids patterns`, que la projection de l'aide lance déjà, non des mots « (document vivant) » d'un fichier d'aide ; c'est un changement du back end, porté par sty-149, dont sty-151 dépend.
+  - Raison : Réponse de la coordination à sty-151#q2.
+  - Décidé par : coordination
+- **d4** · 2026-11-11 · Tant que les types de la méthode ne sont pas connus, les états d'attente et d'erreur existants des explications de la méthode s'appliquent, et aucun artefact n'est traité comme un document vivant.
+  - Raison : Réponse de la coordination à sty-151#q3.
+  - Décidé par : coordination
+- **d5** · 2026-11-11 · La forme lexicale exigée d'une clé par le front est celle du back end : `[a-z][a-z0-9-]{0,127}`.
+  - Raison : Réponse de la coordination à sty-151#q4.
+  - Décidé par : coordination
+- **d6** · 2026-11-11 · [hypothèse] Le type choisi par défaut sur la page Méthode est le premier type que la réponse envoie, au lieu de `requirement` : un changement visible, que la coordination déduit des décisions du product owner du 2026-11-11 et qu'il peut corriger.
+  - Raison : Réponse de la coordination à sty-151#q5.
+  - Décidé par : coordination
+- **d7** · 2026-11-11 · La table des places de la carte de la méthode est une présentation (où un nœud est dessiné), gardée dans le front et liée à aucun écart ; un type qu'elle ne connaît pas est placé comme aujourd'hui, en colonnes supplémentaires. L'entrée `kpi` part, `outcome` prend sa place.
+  - Raison : Réponse de la coordination à sty-151#q6.
+  - Décidé par : coordination
 
 ## Questions ouvertes
-
-- **q1** · 2026-11-11 · open · La liste des documents vivants de la page de progression (`space-progress.component.ts`, cinq noms) est-elle dans sty-151 ou dans la story des lignes de progression (la suivante pour le front) ? Le plan de la coordination parle « des listes de documents vivants » pour sty-151, mais cette liste est dans le composant que l'autre story réécrit, et les deux stories se marcheraient dessus ; sty-151 ne traite que la page d'un artefact.
-  - Posée par : exécution headless
-  - Responsable : analyst
-  - Bloquante : oui
-- **q2** · 2026-11-11 · open · Le champ `living` des types que le back end envoie est-il juste pour les documents vivants de la 0.14.0 ? Le back end le déduit de la mention « (document vivant) » dans l'aide de la méthode (`MethodHelpProjection`), non d'une sortie structurée, et le plan note qu'il n'a pas été vérifié sur une réponse réelle. sty-151#c3 repose sur ce champ.
-  - Posée par : exécution headless
-  - Responsable : architect
-  - Bloquante : oui
-- **q3** · 2026-11-11 · open · Que fait la page d'un artefact quand les types de la méthode ne sont pas chargés (indisponibles ou en attente) : elle écrit l'ID de chaque artefact, ou elle le cache d'après une autre règle ? Aujourd'hui la liste écrite dans le front tranche sans attendre le réseau ; sty-151#c3 ne dit que le cas où les types sont chargés.
-  - Posée par : exécution headless
-  - Responsable : analyst
-  - Bloquante : non
-- **q4** · 2026-11-11 · open · Quelle forme lexicale le front exige-t-il d'une clé avant de la montrer comme lien (sty-151#c2) ? Le plan dit « un contrôle lexical » et garde l'identifiant d'entrée `q` ou `d` ; le back end emploie `[a-z][a-z0-9-]{0,127}` (adr-031). Le front doit-il reprendre exactement cette forme ?
-  - Posée par : exécution headless
-  - Responsable : architect
-  - Bloquante : non
-- **q5** · 2026-11-11 · open · Le type choisi par défaut change-t-il pour l'utilisateur ? Aujourd'hui `requirement` est sélectionné s'il est dans la liste, sinon le premier type ; avec sty-151#c5 le premier type l'est toujours, et `requirement` ne l'est plus quand la méthode l'envoie après un autre. Le plan dit « le premier type, déjà le repli », sans dire que l'ordre d'affichage compte. À confirmer, avec l'ordre des types dans la réponse de la 0.14.0.
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : non
-- **q6** · 2026-11-11 · open · La table des places de la carte de la méthode (`kpi` devient `outcome`, le reste inchangé) est une présentation propre au front, gardée telle quelle selon le plan : à quel écart déposé auprès d'agf-method est-elle liée, comme D3 l'exige pour une valeur provisoire ? Aucune des deux entrées de l'inbox de l'umbrella citées pour cette vague (les deux ensembles de types sur la ligne de commande, la définition de l'avancement) ni celles du libellé d'un type et du profil d'un agent ne la nomme.
-  - Posée par : exécution headless
-  - Responsable : product
-  - Bloquante : non
