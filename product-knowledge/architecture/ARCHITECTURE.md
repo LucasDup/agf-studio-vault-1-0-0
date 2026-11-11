@@ -566,7 +566,7 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Raison : Réponse du product owner [déclaré] (2026-11-01) : « ce sera avec clone », « on vient bien d'acter qu'il y aura un clone dans le backend ? ». Les pods de session restent éphémères (architecture#q45).
   - Remplace : architecture#d88
   - Décidé par : product owner d'agf-studio
-_3 décisions remplacées, voir l'historique._
+_4 décisions remplacées, voir l'historique._
 
 - **d90** · 2026-11-01 · Revue de adr-023 (règle regroupée dans adr-023, clones de code lus par le back end, architecture#d89) : verdict « acceptable avec changements » des deux angles (vérification et adversaire), relecteur indépendant, rapport 71-C12 ; sept changements appliqués au texte avant acceptation, citations vérifiées `accepted`. Points laissés au product owner : clone `code/<repository>/` non propre à l'espace, force-push sur le remote, branche déclarée supprimée après la liaison.
   - Raison : Porte du relecteur de l'architecte : angles vérification et adversaire passés par un relecteur indépendant.
@@ -658,6 +658,7 @@ _3 décisions remplacées, voir l'historique._
 - **d120** · 2026-11-05 · L'enregistrement de la ref `draft` en fin de tour se fait sans arrêter le CLI ; la double lecture de l'arbre refuse un instantané incohérent, et le commit de travail n'est jamais fusionné sans relecture. À revoir si des reprises montrent des brouillons incohérents. Cela précise la phrase « après l'arrêt des écritures du tour » de l'étape 1 de « Le point de reprise » d'adr-030, sans la remplacer : l'adr reste tel qu'il est accepté.
   - Raison : Décidé par : product owner d'agf-studio, 2026-11-05. Le back end, fusionné en `f7f0bd3`, enregistre à la fin du tour avec le CLI encore actif et refuse un instantané incohérent par une double lecture de l'arbre : `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/auxiliary/runtime/AuxiliaryChanges.java`, méthode `snapshot` [observé].
   - Décidé par : Architect
-- **d121** · 2026-11-11 · [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.
-  - Raison : Réponse de la coordination à architecture#q50.
-  - Décidé par : coordination
+- **d122** · 2026-11-11 · [déclaré] adr-031 change des phrases d'adr-015 et d'adr-016 en les citant (product owner d'agf-studio, 2026-11-11, option choisie : « Amend by quotation ») : adr-031 cite chaque phrase qu'il change, et adr-015 et adr-016 restent `accepted` pour tout le reste, selon la convention de architecture#d65. Le manque de la méthode (aucun moyen de modifier un adr) est déposé par la coordination dans l'inbox de l'umbrella (`delivery/inbox/feedback.md` d'agf-factory, entrée du 2026-11-11, commit 4564898).
+  - Raison : Réponse du product owner, en session le 2026-11-11, au point laissé pour lui (architecture#q50) ; remplace l'hypothèse de la coordination.
+  - Remplace : architecture#d121
+  - Décidé par : product owner d'agf-studio

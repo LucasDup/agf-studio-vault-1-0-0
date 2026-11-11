@@ -53,6 +53,12 @@ Origine : architecture · replaced · 2026-11-03 · reviewer · r1
   - Décidé par : reviewer
   - Remplacée par : architecture#d106
 
+Origine : architecture · replaced · 2026-11-11 · product owner d'agf-studio · r1
+- **d121** · 2026-11-11 · [hypothèse] La convention de texte tient pour adr-031 : il cite les phrases d'adr-015 et d'adr-016 qu'il change et les deux restent `accepted` (précédent architecture#d65). L'écart est déposé comme écart de la méthode par la coordination.
+  - Raison : Réponse de la coordination à architecture#q50.
+  - Décidé par : coordination
+  - Remplacée par : architecture#d122
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1

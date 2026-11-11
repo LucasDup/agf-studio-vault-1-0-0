@@ -91,11 +91,13 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
 - **d6** · 2026-11-11 · [hypothèse] Le type choisi par défaut sur la page Méthode est le premier type que la réponse envoie, au lieu de `requirement` : un changement visible, que la coordination déduit des décisions du product owner du 2026-11-11 et qu'il peut corriger.
   - Raison : Réponse de la coordination à sty-151#q5.
   - Décidé par : coordination
-- **d7** · 2026-11-11 · [hypothèse] La table des places de la carte de la méthode est une présentation (où un nœud est dessiné), gardée dans le front ; c'est une valeur détenue par studio, liée à aucun écart déposé. Un type qu'elle ne connaît pas est placé comme aujourd'hui, en colonnes supplémentaires. L'entrée `kpi` part, `outcome` prend sa place. Décision de la coordination, que le product owner est invité à confirmer.
-  - Raison : Réponse de la coordination à sty-151#q6.
-  - Décidé par : coordination
 - **d8** · 2026-11-11 · Cette story est au backlog et ne change aucun contrat. Elle a pour prérequis sty-152 pour le marquage vivant ; son critère sur les références (sty-151#c1) se vérifie dans le front, contre le verdict reçu du back end, sans story du back end.
   - Raison : Application de la décision sur le lieu de la spécification (sty-151#d1) à cette story, par la coordination.
   - Décidé par : coordination
+- **d9** · 2026-11-11 · [déclaré] La table des places de la carte de la méthode reste une présentation (product owner d'agf-studio, 2026-11-11, option choisie : « Keep it as presentation ») : elle reste dans le front, indexée par le nom du type, avec `outcome` à la place de `kpi` ; un type inconnu est toujours dessiné, dans une colonne supplémentaire ; c'est la seule liste détenue par studio qui ne soit liée à aucun écart de la méthode.
+  - Raison : Réponse du product owner, en session le 2026-11-11, au point laissé pour lui par la revue ; remplace l'hypothèse de la coordination.
+  - Remplace : sty-151#d7
+  - Décidé par : product owner d'agf-studio
+_1 décision remplacée, voir l'historique._
 
 ## Questions ouvertes
