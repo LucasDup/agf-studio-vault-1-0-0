@@ -1,0 +1,89 @@
+---
+id: sty-159
+type: story
+title: "Les deux images de session se construisent sur la méthode 0.14.0 et passent les contrôles Docker"
+status: in-progress
+template_version: 4
+requirements: []
+depends_on: [sty-158]
+role: devops
+repositories: [agf-studio-back]
+---
+
+# sty-159 · Les deux images de session se construisent sur la méthode 0.14.0 et passent les contrôles Docker
+
+## Description
+
+Cette seconde moitié de la livraison des images de session est une story de mise en place, donc sans requirement : l'image de session et l'image auxiliaire se construisent sur le commit du tag `v0.14.0` et passent sur une machine avec Docker les contrôles d'exécution qui les concernent (adr-020, adr-028).
+
+## Critères d'acceptation
+
+1. **Les deux images se construisent sur le commit du tag v0.14.0** (`sty-159#c1`)
+   **Étant donné** une machine avec Docker et une copie de la méthode qui contient le commit `a3bfa4da97378992b62995277cf43db7aa2d0b88`
+   **Quand** les deux scripts de construction s'exécutent
+   **Alors** les deux images se construisent, sous les balises que nomme sty-158
+   **Et** la méthode installée dans chacune annonce la version `0.14.0` et l'étiquette de l'image auxiliaire porte ce commit
+2. **La méthode et ses dépendances s'installent depuis des roues du contexte de construction** (`sty-159#c2`)
+   **Étant donné** la roue de la méthode construite à partir du commit épinglé et ses dépendances verrouillées, dont `pydantic`, produites par l'outillage de publication de la méthode et copiées dans le contexte de construction de chaque image
+   **Quand** les images se construisent
+   **Alors** l'étape qui installe la méthode l'installe, avec ses dépendances, depuis ces roues, sans index de paquets, et la méthode s'importe dans chaque image
+   **Et** le reste de chaque image se construit comme aujourd'hui, sans accès réseau de plus que celui qu'il demande déjà
+   **Et** si les dépendances verrouillées ne se produisent pas sans le réseau, le développeur s'arrête et le rapporte au lieu de construire autrement
+3. **Le démarrage n'accepte que le manifeste de la version de l'image** (`sty-159#c3`)
+   **Étant donné** l'image de session construite et un vault dont le manifeste annonce `0.14.0`, puis `0.13.0`, puis `0.12.0`
+   **Quand** le démarrage vérifie les versions avant d'ouvrir le CLI
+   **Alors** le démarrage réussit pour `0.14.0`
+   **Et** il est refusé avec une erreur explicite pour `0.13.0` et pour `0.12.0`
+4. **L'attestation accepte le catalogue réel de la 0.14.0** (`sty-159#c4`)
+   **Étant donné** l'image de session construite, la compétence `agf-git` désactivée comme au démarrage d'une conversation
+   **Quand** l'attestation lit le catalogue des agents que la méthode rapporte dans l'image
+   **Alors** elle l'accepte
+   **Et** elle refuse un problème de catalogue autre que le seul qu'elle connaît à propos de `agf-git`
+5. **Les contrôles d'exécution des images passent** (`sty-159#c5`)
+   **Étant donné** les deux images construites
+   **Quand** les contrôles des images, de la fin d'une conversation et de la reprise après arrêt s'exécutent (`ci/runtime-images`, `ci/runtime-completion`, `ci/runtime-recovery`)
+   **Alors** chacun se termine avec le code 0
+   **Et** un moteur Docker absent rend l'indisponibilité, jamais un succès
+6. **Les contrôles de bout en bout passent** (`sty-159#c6`)
+   **Étant donné** les deux images construites et un vault de recette dont le manifeste annonce `0.14.0`
+   **Quand** les contrôles de la conversation locale et du profil complet (`ci/local-chat-test`, `ci/local-full-test`) et les tests marqués `testcontainers` s'exécutent
+   **Alors** chacun se termine avec le code 0
+
+## Limites
+
+- À ne pas modifier : l'isolation des deux conteneurs, leurs identités, les secrets qu'ils reçoivent ou non et le réseau du pod (adr-028), et la façon dont le démarrage refuse un outil de version différente.
+- À ne pas modifier : les images de session déjà construites sur la méthode 0.11.0, qui restent sur la machine tant que personne ne les retire.
+- Cette story produit les roues du contexte de construction (la roue de la méthode et ses dépendances verrouillées) ; sty-158 ne change que les noms, les épingles et les balises des scripts de construction.
+- Non spécifié ici : le réseau que les deux Dockerfiles demandent déjà pour leurs outils de base (paquets du système, CLI, Python), que cette story ne change pas ; le changement des commits, des balises et du code Java (sty-158) ; la migration du vault vers la 0.14.0 ; les versions de Copilot CLI, d'`uv` et de Python.
+
+## Références
+
+- adr-020 — l'image épingle les versions, le démarrage les vérifie et refuse une divergence
+- adr-028 — le pod à deux conteneurs, dont l'image auxiliaire est étiquetée par la version de la méthode qu'elle épingle
+- sty-158 — les épingles, les balises et le code Java passés à la 0.14.0, préalable de cette construction
+- sty-149 — la règle d'acceptation de la méthode
+- `agf-studio-back:container/build-image.sh`, `agf-studio-back:container/auxiliary/build-image.sh` — la construction des deux images
+- `agf-studio-back:container/Dockerfile`, `agf-studio-back:container/auxiliary/Dockerfile` — l'installation de la roue de la méthode
+- `agf-studio-back:container/attest.py` — l'attestation du démarrage et le catalogue
+- `agf-studio-back:ci/runtime-images`, `agf-studio-back:ci/runtime-completion`, `agf-studio-back:ci/runtime-recovery`, `agf-studio-back:ci/local-chat-test`, `agf-studio-back:ci/local-full-test` — les contrôles qui demandent Docker
+
+## Décisions
+
+- **d1** · 2026-11-12 · [déclaré] Les images de session entrent dans ce travail, comme dernier jalon avant la fusion du vault (product owner d'agf-studio, 2026-11-11, recommandation acceptée : « Include them as the last milestone before the vault merge »).
+  - Raison : Décision du product owner, prise en session le 2026-11-11 (« go » sur la recommandation).
+  - Décidé par : product owner d'agf-studio
+- **d3** · 2026-11-12 · [hypothèse] Le vault dont les contrôles de bout en bout se servent est un vault de recette dont le manifeste annonce la 0.14.0 ; la migration du vault d'agf-studio vers la 0.14.0 n'est pas une story et n'est donc pas un `depends_on`. Le démarrage de l'image refuse tout manifeste d'une autre version que celle de l'image, `0.13.0` compris, comme adr-020 le dit (« annonce la version d'agf-method de l'image »). Le product owner est à confirmer.
+  - Raison : Lecture la plus prudente d'adr-020, qui exige l'égalité des versions, et de la règle d'adr-031, qui accepte une plage pour la lecture seulement.
+  - Décidé par : coordination
+- **d4** · 2026-11-12 · [hypothèse] La méthode et ses dépendances (dont `pydantic`) s'installent depuis des roues copiées dans le contexte de construction de chaque image, sans index de paquets pour cette étape : la roue de la méthode est construite du commit épinglé, ses dépendances verrouillées sont produites par l'outillage de publication de la méthode. Le reste de chaque image se construit comme aujourd'hui (les deux Dockerfiles demandent déjà le réseau pour leurs paquets système, le CLI et Python), donc la mise à niveau n'ajoute aucun accès réseau. La story sty-159 produit ces roues ; sty-158 ne change que les noms, les épingles et les balises. Si les dépendances verrouillées ne se produisent pas sans le réseau, le développeur s'arrête et le rapporte. À confirmer par le product owner.
+  - Raison : La construction sans réseau de toute l'image ne peut pas réussir : les Dockerfiles demandent déjà le réseau et aucune story ne le change (revue de 085cec7).
+  - Remplace : sty-159#d2
+  - Décidé par : coordination
+_1 décision remplacée, voir l'historique._
+
+- **d5** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-159, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d6** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
