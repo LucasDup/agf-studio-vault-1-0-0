@@ -2,7 +2,7 @@
 id: sty-159
 type: story
 title: "Les deux images de session se construisent sur la méthode 0.14.0 et passent les contrôles Docker"
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-158]
@@ -80,3 +80,10 @@ Cette seconde moitié de la livraison des images de session est une story de mis
   - Remplace : sty-159#d2
   - Décidé par : coordination
 _1 décision remplacée, voir l'historique._
+
+- **d5** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-159, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d6** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

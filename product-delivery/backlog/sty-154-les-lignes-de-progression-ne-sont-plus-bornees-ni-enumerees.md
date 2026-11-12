@@ -2,7 +2,7 @@
 id: sty-154
 type: story
 title: "Les lignes de progression ne sont plus bornées ni énumérées par le contrat, et outcome y remplace kpi"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-111]
 depends_on: [sty-153]
@@ -96,3 +96,10 @@ Le contrat ne borne plus à dix ni n'énumère les lignes de la progression, le 
   - Remplace : sty-154#d7
   - Décidé par : coordination
 _1 décision remplacée, voir l'historique._
+
+- **d10** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-154, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Constat mineur accepté : les identifiants des critères propres à la story ont des trous. req-111, qui remplace req-047, a été jugé sain : seul ac1 est reformulé et ses neuf critères sont cités entre sty-154 et sty-155. Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d11** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

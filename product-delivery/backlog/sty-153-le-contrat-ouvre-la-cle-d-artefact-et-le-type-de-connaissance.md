@@ -2,7 +2,7 @@
 id: sty-153
 type: story
 title: "Le contrat ouvre la clé d'artefact et le type de connaissance, que le back end valide contre la méthode installée"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-016, req-082]
 depends_on: [sty-150]
@@ -110,3 +110,9 @@ _3 décisions remplacées, voir l'historique._
   - Raison : Le journal v2 n'accepte aujourd'hui que dix noms pluriels (dont `features`, sans `journey`), la conversation locale valide contre les lignes de progression (dont `journey`, sans `feature`) : un seul ensemble changerait ce que l'une des deux accepte. Lecture la plus prudente pour l'utilisateur.
   - Remplace : sty-153#d9
   - Décidé par : coordination
+- **d12** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-153, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste, hors un constat nouveau sur le critère c3 (un seul ensemble de contextes pour les deux genres de conversation). Cette dernière correction de c3, faite à 8dbde0d, n'a pas été relue par le reviewer : elle a été lue par la coordination contre le code (LocalChat lignes 86 et 153, SpaceProgress.TYPES, Journal ligne 52), qui la trouve fidèle. Les six lignes de revue du passage à ready tiennent. Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée ; la correction de c3 est lue par la coordination, non par le reviewer (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d13** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

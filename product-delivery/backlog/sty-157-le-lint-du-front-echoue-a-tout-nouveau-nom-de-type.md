@@ -2,7 +2,7 @@
 id: sty-157
 type: story
 title: "Le lint du front échoue à tout nouveau nom de type ou préfixe de la méthode écrit dans son code"
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-155]
@@ -74,3 +74,9 @@ Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun 
 - **d4** · 2026-11-12 · [hypothèse] La forme de la garde du front est celle de la coordination : la configuration du lint construit ses sélecteurs (chaînes et gabarits de chaîne) sur une sortie enregistrée de la méthode cible, jamais sur une liste écrite à la main ; le fichier de départ du lint prend une fois les occurrences d'aujourd'hui, puis un compte qui grandit échoue. À confirmer par le product owner.
   - Raison : Application du critère de fin accepté (sty-157#d3) ; même mécanisme que la règle qui garde déjà les noms de dossiers du vault.
   - Décidé par : coordination
+- **d5** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-157, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d6** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

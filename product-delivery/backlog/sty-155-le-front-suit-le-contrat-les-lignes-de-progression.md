@@ -2,7 +2,7 @@
 id: sty-155
 type: story
 title: "Le front suit le contrat : les lignes de progression, leurs libellés et le contexte de conversation viennent des données reçues"
-status: draft
+status: in-progress
 template_version: 4
 requirements: [req-111]
 depends_on: [sty-153, sty-154, sty-151]
@@ -93,3 +93,9 @@ La page de progression affiche les lignes que le back end envoie, avec les libel
 - **d6** · 2026-11-12 · [hypothèse] La story dépend aussi de sty-151, au-delà de sty-153 et sty-154 : le dernier `kpi` du front hors spécifications est dans la table de la carte de la méthode, que sty-151 change, donc la recherche de sty-155#c7 ne peut réussir qu'après elle. Les scripts de vérification de la connexion, qui portent les dix lignes avec `kpi`, sont mis à jour par cette story. Le product owner est à confirmer.
   - Raison : Une dépendance de plus que celles de la demande ; sans elle, un critère de la story serait faux à la livraison.
   - Décidé par : coordination
+- **d7** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-155, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Constats mineurs acceptés : la story est grande pour une session ; les identifiants des critères propres à la story ont des trous ; la ligne de raison de sty-155#d5 n'a pu être corrigée. Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d8** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

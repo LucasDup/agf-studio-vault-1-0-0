@@ -2,7 +2,7 @@
 id: sty-158
 type: story
 title: "Les épingles, les valeurs par défaut et les scripts du back end nomment la méthode 0.14.0 et la version configurée suit la règle d'adr-031"
-status: draft
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-149]
@@ -81,3 +81,9 @@ Cette première moitié de la livraison des images de session est une story de m
 - **d3** · 2026-11-12 · [hypothèse] La livraison des images est coupée en deux stories, sty-158 (épingles, valeurs par défaut, scripts, documentation, tests unitaires, sans Docker) et sty-159 (construction et contrôles Docker), parce que près de soixante-dix fichiers de livraison, la règle Java et deux constructions d'images dépassent une session. Cette moitié a le rôle `builder` parce que son code et ses tests unitaires portent la preuve ; l'autre a le rôle `devops`. Le product owner est à confirmer.
   - Raison : Le brief demande de couper une story qui ne tient pas dans une session (« split, never shrink »).
   - Décidé par : coordination
+- **d4** · 2026-11-12 · Verdict global : bon — relecture indépendante R08 du 2026-11-12 de sty-158, à contexte neuf et en lecture seule, premier tour à 085cec7 (« fix first »), second tour à d0f3992 : aucun constat critique ni élevé ne reste ; les six lignes de revue du passage à ready tiennent. Constats mineurs acceptés : la story est grande pour une session ; la ligne de raison de sty-158#d1 n'a pu être corrigée (sty-158#d2 la précise). Verdict du reviewer, consigné par l'exécution headless depuis la revue R08 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés ».
+  - Raison : Revue R08 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d5** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
