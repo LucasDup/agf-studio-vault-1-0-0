@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SnapshotGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Stored artefact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "status": {
+          "description": "Stored artefact status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of artefacts.",
+          "title": "Count",
+          "type": "integer"
+        },
+        "words": {
+          "description": "Total body word count.",
+          "title": "Words",
+          "type": "integer"
+        },
+        "oldest": {
+          "description": "Oldest last-modified date.",
+          "title": "Oldest",
+          "type": "string"
+        },
+        "newest": {
+          "description": "Newest last-modified date.",
+          "title": "Newest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "status",
+        "count",
+        "words",
+        "oldest",
+        "newest"
+      ],
+      "title": "SnapshotGroup",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "description": "UTC snapshot date.",
+      "title": "Date",
+      "type": "string"
+    },
+    "author": {
+      "description": "Pseudonymised author.",
+      "title": "Author",
+      "type": "string"
+    },
+    "version": {
+      "description": "Installed method version.",
+      "title": "Version",
+      "type": "string"
+    },
+    "structure": {
+      "description": "Aggregate counts and dates, without artefact identifiers.",
+      "items": {
+        "$ref": "#/$defs/SnapshotGroup"
+      },
+      "title": "Structure",
+      "type": "array"
+    }
+  },
+  "required": [
+    "date",
+    "author",
+    "version",
+    "structure"
+  ],
+  "title": "SnapshotRecord",
+  "type": "object"
+}

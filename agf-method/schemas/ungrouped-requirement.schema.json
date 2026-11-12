@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact ID, null when unreadable.",
+      "title": "Id"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact type, null when unreadable.",
+      "title": "Type"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored title.",
+      "title": "Title"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored status.",
+      "title": "Status"
+    },
+    "file": {
+      "description": "Vault-relative artefact path.",
+      "title": "File",
+      "type": "string"
+    },
+    "capability": {
+      "description": "Owning capability folder.",
+      "title": "Capability",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "title",
+    "status",
+    "file",
+    "capability"
+  ],
+  "title": "UngroupedRequirement",
+  "type": "object"
+}

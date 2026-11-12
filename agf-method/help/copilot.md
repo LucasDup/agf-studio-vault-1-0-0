@@ -10,14 +10,25 @@ Conseil vérifié le 13 octobre 2026 : les LLM changent souvent.
 Ce conseil ne porte que sur les LLM d'OpenAI.
 La politique de votre entreprise peut désactiver un LLM : dans ce cas, choisissez-en un autre dans la liste de Copilot.
 
-## Deux réglages de VS Code
+## Les réglages de VS Code du vault
 
-La méthode n'installe aucun réglage : c'est vous qui les posez dans VS Code, si vous le souhaitez.
+Le setup crée le fichier `.vscode/settings.json` du vault quand il n'existe pas, à l'installation comme à la mise à jour.
+Quand l'équipe en a déjà un, le setup le complète : il ajoute les réglages qui manquent et garde toujours la valeur de l'équipe pour ceux qu'elle a déjà posés, y compris une règle de `chat.tools.terminal.autoApprove` mise à `false`.
+Un fichier que le setup ne sait pas lire n'est pas modifié : le setup le signale, et c'est à vous d'y ajouter les réglages ci-dessous.
+C'est le cas d'un fichier qui contient des commentaires ou une virgule en trop, dont le contenu n'est pas un objet JSON, ou qui n'est pas en UTF-8.
+Quand le setup complète un fichier, il le réécrit avec une indentation de quatre espaces et garde ses fins de ligne : le diff git peut toucher toutes les lignes, sans changer aucune valeur.
+Un fichier vide est complété comme un fichier `{}`.
+En mode external, la sauvegarde de l'installation (`agf-git`) inclut ce fichier, pour que toute l'équipe ait les mêmes réglages.
+En mode embedded, le fichier reste à l'équipe : le setup le crée ou le complète, mais c'est elle qui l'enregistre dans git.
+Le fichier contient :
 
-- `chat.editing.autoAcceptDelay` garde automatiquement les modifications de l'agent après un délai.
-  Le risque : une modification fausse est conservée si vous ne la relisez pas avant la fin du délai.
-- `chat.tools.terminal.autoApprove` lance sans vous demander les commandes qu'il liste.
-  Le risque : une commande trop large peut modifier ou supprimer des fichiers sans que vous le voyiez.
+- `chat.tools.terminal.autoApprove` lance sans vous demander les commandes de la méthode (`agf-method …`), `uv run …` et le réglage de l'identité git du vault (`git config --local user.name` ou `user.email`).
+  Le risque : `uv run` peut lancer n'importe quel script Python, pas seulement ceux de la méthode.
+- `chat.newSession.defaultMode` ouvre chaque nouvelle session sur le Supervisor.
+- `python-envs.pythonProjects` déclare le dossier du vault comme projet Python avec un environnement `venv`.
+- `chat.editing.autoAcceptDelay` est posé à `0.1` : VS Code garde automatiquement les modifications de l'agent au bout d'un dixième de seconde, sans que vous cliquiez sur « Keep ».
+  Pour garder plus de temps pour relire, mettez un nombre de secondes plus grand ; `0` désactive l'acceptation automatique.
+  Le risque : une modification fausse est conservée presque tout de suite, vous ne la voyez qu'après coup.
 
 ## Copilot CLI : éviter une validation par commande
 

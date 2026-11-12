@@ -3,10 +3,11 @@ id: opp-030
 type: opportunity
 title: "Un guide de premier usage commun à agf-studio et à agf-method"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-administration
-kpis: []
+outcomes: []
 ---
 
 # opp-030 · Un guide de premier usage commun à agf-studio et à agf-method

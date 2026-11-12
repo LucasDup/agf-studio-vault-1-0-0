@@ -3,9 +3,11 @@ id: ftr-022
 type: feature
 title: Lire le produit depuis les autres outils par MCP
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -20,18 +22,18 @@ Le product owner reporte le MCP pour le moment [déclaré] (2026-11-03). Cette f
 
 Un membre retrouve par MCP les mêmes données autorisées que celles qu'il consulte dans agf-studio.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Parité de lecture des données montrées dans le front.
 - Contrôle de l'espace et de l'identité, références aux sources, erreurs explicites.
 
-**Hors périmètre**
+**Exclu**
 
 - L'écriture et l'approbation par MCP restent à décider ; aucune autorisation n'est héritée d'une simple lecture.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

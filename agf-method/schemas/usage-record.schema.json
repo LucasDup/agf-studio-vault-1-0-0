@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "EventData": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Method event kind.",
+          "title": "Type",
+          "type": "string"
+        },
+        "skillName": {
+          "default": "",
+          "description": "Skill concerned, when supplied.",
+          "title": "Skillname",
+          "type": "string"
+        },
+        "agentName": {
+          "default": "",
+          "description": "Agent concerned, when supplied.",
+          "title": "Agentname",
+          "type": "string"
+        },
+        "artefact": {
+          "default": "",
+          "description": "Artefact concerned, when supplied.",
+          "title": "Artefact",
+          "type": "string"
+        },
+        "outcome": {
+          "default": "",
+          "description": "Outcome, when supplied.",
+          "title": "Outcome",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "description": "Event detail, when supplied.",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "EventData",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "timestamp": {
+      "description": "Timezone-aware event instant, original spelling retained.",
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "sessionId": {
+      "description": "Session identifier.",
+      "title": "Sessionid",
+      "type": "string"
+    },
+    "pluginVersion": {
+      "description": "Installed method version.",
+      "title": "Pluginversion",
+      "type": "string"
+    },
+    "codingClientVersion": {
+      "description": "Client version, empty for method events.",
+      "title": "Codingclientversion",
+      "type": "string"
+    },
+    "os": {
+      "description": "Operating system family.",
+      "title": "Os",
+      "type": "string"
+    },
+    "model": {
+      "description": "Model name, empty for method events.",
+      "title": "Model",
+      "type": "string"
+    },
+    "origin": {
+      "description": "Event origin, agf for method events.",
+      "title": "Origin",
+      "type": "string"
+    },
+    "author": {
+      "description": "Pseudonymised author.",
+      "title": "Author",
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/EventData",
+      "description": "Method event payload."
+    }
+  },
+  "required": [
+    "timestamp",
+    "sessionId",
+    "pluginVersion",
+    "codingClientVersion",
+    "os",
+    "model",
+    "origin",
+    "author",
+    "data"
+  ],
+  "title": "UsageRecord",
+  "type": "object"
+}

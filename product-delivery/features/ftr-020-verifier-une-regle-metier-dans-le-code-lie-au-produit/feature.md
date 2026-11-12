@@ -3,9 +3,11 @@ id: ftr-020
 type: feature
 title: Vérifier une règle métier dans le code lié au produit
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-004]
 ---
 
@@ -20,18 +22,18 @@ Cette préparation rend le périmètre vérifiable sans prétendre qu'il est acc
 
 Le Business Analyst obtient une vérification sourcée d'une règle métier contre une révision identifiée du code.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Vérification d'un requirement dans les repositories liés accessibles.
 - Distinction entre concordance observée, écart et absence de preuve.
 
-**Hors périmètre**
+**Exclu**
 
 - La modification du code et la certification de l'absence de tout défaut.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

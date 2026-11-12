@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Story ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "to_confirm": {
+      "description": "Lines still to confirm for this story.",
+      "items": {
+        "type": "string"
+      },
+      "title": "To Confirm",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "to_confirm"
+  ],
+  "title": "PendingStory",
+  "type": "object"
+}

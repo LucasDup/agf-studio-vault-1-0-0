@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "OverridableAttribute": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Attribute name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "merge": {
+          "description": "Merge policy from its TOML schema.",
+          "title": "Merge",
+          "type": "string"
+        },
+        "description": {
+          "description": "French attribute description.",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "merge",
+        "description"
+      ],
+      "title": "OverridableAttribute",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Agent, skill or artefact.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Surface name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "has_custom": {
+          "description": "Whether a product customization exists.",
+          "title": "Has Custom",
+          "type": "boolean"
+        },
+        "overridable": {
+          "description": "Attributes offered by this surface.",
+          "items": {
+            "$ref": "#/$defs/OverridableAttribute"
+          },
+          "title": "Overridable",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "has_custom",
+        "overridable"
+      ],
+      "title": "Surface",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "surfaces": {
+      "description": "Customizable surfaces.",
+      "items": {
+        "$ref": "#/$defs/Surface"
+      },
+      "title": "Surfaces",
+      "type": "array"
+    }
+  },
+  "required": [
+    "surfaces"
+  ],
+  "title": "SurfacesResult",
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "description": "UTC date of the run record.",
+      "title": "Date",
+      "type": "string"
+    },
+    "run": {
+      "description": "Workflow ID/run ID.",
+      "title": "Run",
+      "type": "string"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Declared repository names and commits.",
+      "title": "Versions",
+      "type": "object"
+    },
+    "stages": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Build and test stages in their prescribed order.",
+      "title": "Stages",
+      "type": "object"
+    }
+  },
+  "required": [
+    "date",
+    "run",
+    "versions",
+    "stages"
+  ],
+  "title": "TraceLine",
+  "type": "object"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file": {
+      "default": "",
+      "description": "Configuration source file, when known.",
+      "title": "File",
+      "type": "string"
+    },
+    "key": {
+      "default": "",
+      "description": "Configuration key, when known.",
+      "title": "Key",
+      "type": "string"
+    },
+    "reason": {
+      "description": "Validation problem.",
+      "title": "Reason",
+      "type": "string"
+    },
+    "fix": {
+      "default": "",
+      "description": "Suggested fix, when available.",
+      "title": "Fix",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reason"
+  ],
+  "title": "ConfigProblem",
+  "type": "object"
+}

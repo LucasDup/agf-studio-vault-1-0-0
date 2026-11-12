@@ -3,12 +3,13 @@ id: opp-004
 type: opportunity
 title: "Poser des garde-fous de configuration, de délais d'attente et de ressources"
 status: dropped
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-administration
   - cap-journal-preuve
   - cap-nfr
-kpis: []
+outcomes: []
 ---
 
 # opp-004 · Poser des garde-fous de configuration, de délais d'attente et de ressources

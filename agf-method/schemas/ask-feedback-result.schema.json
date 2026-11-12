@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ask": {
+      "description": "Whether feedback should be requested.",
+      "title": "Ask",
+      "type": "boolean"
+    },
+    "skill": {
+      "description": "Skill requesting feedback.",
+      "title": "Skill",
+      "type": "string"
+    },
+    "asked": {
+      "description": "Feedback requests in the last seven days.",
+      "title": "Asked",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "ask",
+    "skill",
+    "asked"
+  ],
+  "title": "AskFeedbackResult",
+  "type": "object"
+}

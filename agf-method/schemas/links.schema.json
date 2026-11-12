@@ -1,0 +1,2365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ArtefactRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "key": {
+          "description": "ID or path when no readable ID exists.",
+          "title": "Key",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored type.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "path": {
+          "description": "Vault-relative file path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Frontmatter read error, when present.",
+          "title": "Error"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "type",
+        "title",
+        "status",
+        "path",
+        "error"
+      ],
+      "title": "ArtefactRecord",
+      "type": "object"
+    },
+    "ArtefactSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file"
+      ],
+      "title": "ArtefactSummary",
+      "type": "object"
+    },
+    "ArtefactsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "artefacts": {
+          "description": "Artefact files sorted by key and path.",
+          "items": {
+            "$ref": "#/$defs/ArtefactRecord"
+          },
+          "title": "Artefacts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "artefacts"
+      ],
+      "title": "ArtefactsResult",
+      "type": "object"
+    },
+    "BlockingQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "artefact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact holding the question.",
+          "title": "Artefact"
+        },
+        "id": {
+          "description": "Qualified question reference.",
+          "title": "Id",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Question line.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Question text.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artefact",
+        "id",
+        "file",
+        "line",
+        "text"
+      ],
+      "title": "BlockingQuestion",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact ID; null for a contracts file.",
+          "title": "Id"
+        },
+        "file": {
+          "description": "Citing path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Citing line.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Line text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "recorded": {
+          "default": "",
+          "description": "Recorded criterion title, when supplied.",
+          "title": "Recorded",
+          "type": "string"
+        },
+        "changed": {
+          "default": false,
+          "description": "True when the recorded title differs.",
+          "title": "Changed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "line",
+        "text"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "CitationsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "criterion": {
+          "description": "Criterion reference.",
+          "title": "Criterion",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Current heading title.",
+          "title": "Title"
+        },
+        "citations": {
+          "description": "Citations sorted by file and line.",
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "criterion",
+        "title",
+        "citations"
+      ],
+      "title": "CitationsResult",
+      "type": "object"
+    },
+    "ContractChange": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "description": "Interface name; JSON name retained for compatibility.",
+          "title": "Contract",
+          "type": "string"
+        },
+        "file": {
+          "description": "Location of the interface change.",
+          "title": "File",
+          "type": "string"
+        },
+        "nature": {
+          "description": "Kind of change as stored.",
+          "title": "Nature",
+          "type": "string"
+        },
+        "story": {
+          "description": "Story assigned to the change.",
+          "title": "Story",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract",
+        "file",
+        "nature",
+        "story"
+      ],
+      "title": "ContractChange",
+      "type": "object"
+    },
+    "ContractsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Feature or story requested.",
+          "title": "Id",
+          "type": "string"
+        },
+        "contracts": {
+          "description": "Interface changes in table order.",
+          "items": {
+            "$ref": "#/$defs/ContractChange"
+          },
+          "title": "Contracts",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Rows assigning an unknown or unrelated story.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "contracts",
+        "problems"
+      ],
+      "title": "ContractsResult",
+      "type": "object"
+    },
+    "CriteriaResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "story": {
+          "description": "Story ID.",
+          "title": "Story",
+          "type": "string"
+        },
+        "story_tag": {
+          "description": "Story acceptance tag.",
+          "title": "Story Tag",
+          "type": "string"
+        },
+        "criteria": {
+          "description": "Criteria in story section order.",
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "fixtures": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "G-234: story data the stack and its stubs do not produce yet, free text as stored; null when absent."
+        }
+      },
+      "required": [
+        "version",
+        "story",
+        "story_tag",
+        "criteria"
+      ],
+      "title": "CriteriaResult",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Criterion or whole-requirement reference.",
+          "title": "Id",
+          "type": "string"
+        },
+        "heading": {
+          "description": "Criterion heading or requirement title.",
+          "title": "Heading",
+          "type": "string"
+        },
+        "text": {
+          "description": "Acceptance text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "tag": {
+          "description": "Acceptance scenario tag.",
+          "title": "Tag",
+          "type": "string"
+        },
+        "retired": {
+          "default": false,
+          "description": "Present and true for a struck-out criterion.",
+          "title": "Retired",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "heading",
+        "text",
+        "tag"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "DeclaredRepository": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "remote": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Remote as stored in config.toml, null when absent or undeclared."
+        },
+        "branch": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Branch as stored in config.toml, null when absent or undeclared."
+        },
+        "readonly": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Read-only declaration; null for an undeclared row.",
+          "title": "Readonly"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Architecture row role, null when missing.",
+          "title": "Kind"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Active for a row, null when missing.",
+          "title": "Status"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Architecture path, null when the row is missing.",
+          "title": "File"
+        },
+        "contenu": {
+          "description": "Repository content from the architecture row.",
+          "title": "Contenu",
+          "type": "string"
+        },
+        "stack": {
+          "description": "Kept empty for compatibility with the 0.9.2 response.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Stack",
+          "type": "array"
+        },
+        "contracts": {
+          "description": "Owned interface names.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Contracts",
+          "type": "array"
+        },
+        "ci": {
+          "description": "Continuous integration items from the row.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ci",
+          "type": "array"
+        },
+        "tests": {
+          "description": "Kept empty for compatibility with the 0.9.2 response.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tests",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "remote",
+        "branch",
+        "readonly",
+        "kind",
+        "status",
+        "file",
+        "contenu",
+        "stack",
+        "contracts",
+        "ci",
+        "tests"
+      ],
+      "title": "DeclaredRepository",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "FeatureAssignment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Changed requirement ID.",
+          "title": "Id"
+        },
+        "file": {
+          "description": "Changed requirement path.",
+          "title": "File",
+          "type": "string"
+        },
+        "features": {
+          "description": "Resulting feature list.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "features"
+      ],
+      "title": "FeatureAssignment",
+      "type": "object"
+    },
+    "FolderCount": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Folder artefact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "description": "French display label.",
+          "title": "Label",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total artefact files of that type.",
+          "title": "Total",
+          "type": "integer"
+        },
+        "statuses": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Counts by stored status.",
+          "title": "Statuses",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "total",
+        "statuses"
+      ],
+      "title": "FolderCount",
+      "type": "object"
+    },
+    "GoverningArtefact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "via": {
+          "description": "References through which the artefact governs the target.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Via",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file",
+        "via"
+      ],
+      "title": "GoverningArtefact",
+      "type": "object"
+    },
+    "GoverningResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Capability, requirement or interface name.",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Target kind; interface retains contract for compatibility.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "adrs": {
+          "description": "Accepted governing ADRs.",
+          "items": {
+            "$ref": "#/$defs/GoverningArtefact"
+          },
+          "title": "Adrs",
+          "type": "array"
+        },
+        "features": {
+          "description": "Governing features beyond draft.",
+          "items": {
+            "$ref": "#/$defs/GoverningArtefact"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "kind",
+        "adrs",
+        "features"
+      ],
+      "title": "GoverningResult",
+      "type": "object"
+    },
+    "GraphEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Source artefact ID.",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "description": "Target artefact ID.",
+          "title": "Target",
+          "type": "string"
+        },
+        "entry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target local entry, when any.",
+          "title": "Entry"
+        },
+        "kind": {
+          "description": "Frontmatter or body link.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link field, null for body.",
+          "title": "Field"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "First body line, null for frontmatter.",
+          "title": "Line"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "entry",
+        "kind",
+        "field",
+        "line"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "GraphResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "links": {
+          "description": "Deduplicated directed links.",
+          "items": {
+            "$ref": "#/$defs/GraphEdge"
+          },
+          "title": "Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "links"
+      ],
+      "title": "GraphResult",
+      "type": "object"
+    },
+    "IncomingArtefact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact ID.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact type.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact status.",
+          "title": "Status"
+        },
+        "field": {
+          "description": "Field that stores the link, or body for prose.",
+          "title": "Field",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "field"
+      ],
+      "title": "IncomingArtefact",
+      "type": "object"
+    },
+    "IncomingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Target ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "incoming": {
+          "description": "Artefacts linking to the target.",
+          "items": {
+            "$ref": "#/$defs/IncomingArtefact"
+          },
+          "title": "Incoming",
+          "type": "array"
+        },
+        "promoted": {
+          "default": false,
+          "description": "Computed promotion, only for opportunities.",
+          "title": "Promoted",
+          "type": "boolean"
+        },
+        "criteria": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "description": "Criterion citation counts, only for requirements.",
+          "title": "Criteria",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "incoming"
+      ],
+      "title": "IncomingResult",
+      "type": "object"
+    },
+    "IndexCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capability ID.",
+          "title": "Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capability title.",
+          "title": "Title"
+        },
+        "status": {
+          "description": "Stored status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "description": "Described, to-describe or retired.",
+          "title": "Coverage",
+          "type": "string"
+        },
+        "journeys": {
+          "description": "Number of live journeys citing the capability.",
+          "title": "Journeys",
+          "type": "integer"
+        },
+        "without_journey": {
+          "description": "Reason for having no journey, empty when absent.",
+          "title": "Without Journey",
+          "type": "string"
+        },
+        "requirements": {
+          "description": "Requirements of the capability.",
+          "items": {
+            "$ref": "#/$defs/IndexRequirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "coverage",
+        "journeys",
+        "without_journey",
+        "requirements"
+      ],
+      "title": "IndexCapability",
+      "type": "object"
+    },
+    "IndexRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Requirement ID.",
+          "title": "Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Requirement title.",
+          "title": "Title"
+        },
+        "kind": {
+          "description": "Stored kind rendered as a string.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "description": "Stored status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "features": {
+          "description": "Grouped feature IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "status",
+        "features"
+      ],
+      "title": "IndexRequirement",
+      "type": "object"
+    },
+    "IndexResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "described": {
+          "description": "Number of active capabilities.",
+          "title": "Described",
+          "type": "integer"
+        },
+        "live": {
+          "description": "Number of capabilities not retired.",
+          "title": "Live",
+          "type": "integer"
+        },
+        "capabilities": {
+          "description": "Capabilities, cap-nfr last.",
+          "items": {
+            "$ref": "#/$defs/IndexCapability"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "folders": {
+          "description": "Folder artefacts grouped by status.",
+          "items": {
+            "$ref": "#/$defs/FolderCount"
+          },
+          "title": "Folders",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "described",
+        "live",
+        "capabilities",
+        "folders"
+      ],
+      "title": "IndexResult",
+      "type": "object"
+    },
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "interface": {
+          "description": "Interface name.",
+          "title": "Interface",
+          "type": "string"
+        },
+        "channel": {
+          "description": "Exchange channel as stored.",
+          "title": "Channel",
+          "type": "string"
+        },
+        "application": {
+          "description": "The other application, or 'non précisé' when the row names none.",
+          "title": "Application",
+          "type": "string"
+        },
+        "direction": {
+          "description": "'in': a consumed row, drawn from the application to the product; 'out': a provided row, the reverse.",
+          "enum": [
+            "in",
+            "out"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "spec": {
+          "$ref": "#/$defs/InteractionSpec",
+          "description": "The row's Spec cell."
+        }
+      },
+      "required": [
+        "interface",
+        "channel",
+        "application",
+        "direction",
+        "spec"
+      ],
+      "title": "Interaction",
+      "type": "object"
+    },
+    "InteractionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "description": "Specification place as the row writes it: repository:path, interfaces/file, URL or sentence.",
+          "title": "Location",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version, null when unwritten.",
+          "title": "Version"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source URL of a copied specification, null when unwritten.",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "location",
+        "version",
+        "source"
+      ],
+      "title": "InteractionSpec",
+      "type": "object"
+    },
+    "InteractionsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "product": {
+          "description": "The PRD title, or 'Produit'.",
+          "title": "Product",
+          "type": "string"
+        },
+        "applications": {
+          "description": "Distinct other applications in first-appearance order.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Applications",
+          "type": "array"
+        },
+        "edges": {
+          "description": "One edge per row and application, in table order.",
+          "items": {
+            "$ref": "#/$defs/Interaction"
+          },
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "product",
+        "applications",
+        "edges"
+      ],
+      "title": "InteractionsResult",
+      "type": "object"
+    },
+    "Interface": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Interface name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "sens": {
+          "description": "Provided or consumed, as stored.",
+          "title": "Sens",
+          "type": "string"
+        },
+        "channel": {
+          "description": "Exchange channel: API, événement, fichier or base de données, as stored.",
+          "title": "Channel",
+          "type": "string"
+        },
+        "application": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The other application, null when unspecified.",
+          "title": "Application"
+        },
+        "locations": {
+          "description": "Specification locations.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version, null when unspecified.",
+          "title": "Version"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source URL of a copied specification, null when unspecified.",
+          "title": "Source"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Specification file read, when available.",
+          "title": "Spec"
+        },
+        "state": {
+          "description": "Result of specification lookup and scan.",
+          "title": "State",
+          "type": "string"
+        },
+        "operations": {
+          "description": "Operation IDs or METHOD /path fallbacks.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "sens",
+        "channel",
+        "application",
+        "locations",
+        "version",
+        "source",
+        "spec",
+        "state",
+        "operations"
+      ],
+      "title": "Interface",
+      "type": "object"
+    },
+    "InterfacesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "interfaces": {
+          "description": "Interface rows and scanned specifications.",
+          "items": {
+            "$ref": "#/$defs/Interface"
+          },
+          "title": "Interfaces",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Missing consumed specifications.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "interfaces",
+        "problems"
+      ],
+      "title": "InterfacesResult",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "OutgoingEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "description": "Target ID, even when unresolved.",
+          "title": "Target",
+          "type": "string"
+        },
+        "entry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Local target entry ID, when any.",
+          "title": "Entry"
+        },
+        "kind": {
+          "description": "Frontmatter or body link.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link field for frontmatter, null for body.",
+          "title": "Field"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "First body line, null for frontmatter.",
+          "title": "Line"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target type when known.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target title when known.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target status when known.",
+          "title": "Status"
+        }
+      },
+      "required": [
+        "target",
+        "entry",
+        "kind",
+        "field",
+        "line",
+        "type",
+        "title",
+        "status"
+      ],
+      "title": "OutgoingEdge",
+      "type": "object"
+    },
+    "OutgoingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Source artefact ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "outgoing": {
+          "description": "Stored links and their target metadata.",
+          "items": {
+            "$ref": "#/$defs/OutgoingEdge"
+          },
+          "title": "Outgoing",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "outgoing"
+      ],
+      "title": "OutgoingResult",
+      "type": "object"
+    },
+    "OverviewResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "counts": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "description": "Counts per type and stored status.",
+          "title": "Counts",
+          "type": "object"
+        },
+        "blocking_questions": {
+          "description": "Open blocking questions.",
+          "items": {
+            "$ref": "#/$defs/BlockingQuestion"
+          },
+          "title": "Blocking Questions",
+          "type": "array"
+        },
+        "validated_features": {
+          "description": "Features awaiting breakdown or acceptance.",
+          "items": {
+            "$ref": "#/$defs/ArtefactSummary"
+          },
+          "title": "Validated Features",
+          "type": "array"
+        },
+        "ready_features": {
+          "description": "Features ready for delivery.",
+          "items": {
+            "$ref": "#/$defs/ArtefactSummary"
+          },
+          "title": "Ready Features",
+          "type": "array"
+        },
+        "proposed_without_feature": {
+          "description": "Proposed requirements grouped by no feature.",
+          "items": {
+            "$ref": "#/$defs/UngroupedRequirement"
+          },
+          "title": "Proposed Without Feature",
+          "type": "array"
+        },
+        "promoted_opportunities": {
+          "description": "Computed promoted opportunity IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Promoted Opportunities",
+          "type": "array"
+        },
+        "committed_opportunities": {
+          "default": [],
+          "description": "Computed committed opportunity IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Committed Opportunities",
+          "type": "array"
+        },
+        "delivered_opportunities": {
+          "default": [],
+          "description": "Computed delivered opportunity IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Delivered Opportunities",
+          "type": "array"
+        },
+        "tickets_to_start": {
+          "description": "Tickets whose prerequisites permit starting.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tickets To Start",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "counts",
+        "blocking_questions",
+        "validated_features",
+        "ready_features",
+        "proposed_without_feature",
+        "promoted_opportunities",
+        "tickets_to_start"
+      ],
+      "title": "OverviewResult",
+      "type": "object"
+    },
+    "RepositoriesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "repositories": {
+          "description": "Declared repositories joined to architecture rows.",
+          "items": {
+            "$ref": "#/$defs/DeclaredRepository"
+          },
+          "title": "Repositories",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Missing or undeclared rows.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "repositories",
+        "problems"
+      ],
+      "title": "RepositoriesResult",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Requirement ID.",
+          "title": "Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "kind": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Stored kind, including malformed values for diagnostics."
+        },
+        "capability": {
+          "description": "Owning capability folder.",
+          "title": "Capability",
+          "type": "string"
+        },
+        "statement": {
+          "description": "Requirement statement, comments removed.",
+          "title": "Statement",
+          "type": "string"
+        },
+        "criteria": {
+          "description": "Live local criterion IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "features": {
+          "description": "Features grouped by this requirement.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "opportunities": {
+          "description": "Originating opportunities.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Opportunities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "kind",
+        "capability",
+        "statement",
+        "criteria",
+        "features",
+        "opportunities"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "RequirementsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "requirements": {
+          "description": "Requirements sorted by ID.",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "requirements"
+      ],
+      "title": "RequirementsResult",
+      "type": "object"
+    },
+    "ResolvedArtefact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "ref": {
+          "description": "Requested reference.",
+          "title": "Ref",
+          "type": "string"
+        },
+        "promoted": {
+          "default": false,
+          "description": "Computed opportunity promotion, only for an opportunity.",
+          "title": "Promoted",
+          "type": "boolean"
+        },
+        "committed": {
+          "default": false,
+          "description": "Computed: a ready or in-progress feature names the opportunity, only for an opportunity.",
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "delivered": {
+          "default": false,
+          "description": "Computed: every feature naming the opportunity that is not dropped is done, only for an opportunity.",
+          "title": "Delivered",
+          "type": "boolean"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Entry line when requested.",
+          "title": "Line"
+        },
+        "history": {
+          "default": false,
+          "description": "True when the entry is in history.",
+          "title": "History",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file",
+        "version",
+        "ref"
+      ],
+      "title": "ResolvedArtefact",
+      "type": "object"
+    },
+    "RoadmapOpportunity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Opportunity ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Opportunity title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "description": "Stored opportunity status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "computed": {
+          "description": "The computed states that hold, never stored.",
+          "items": {
+            "enum": [
+              "promoted",
+              "committed",
+              "delivered"
+            ],
+            "type": "string"
+          },
+          "title": "Computed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "computed"
+      ],
+      "title": "RoadmapOpportunity",
+      "type": "object"
+    },
+    "RoadmapOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Outcome ID as the PRD row writes it.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title as written in the PRD row, empty when the row has none.",
+          "title": "Title",
+          "type": "string"
+        },
+        "role": {
+          "description": "The row's Rôle: north star, entrée or garde-fou, as written.",
+          "title": "Role",
+          "type": "string"
+        },
+        "indicator": {
+          "description": "The row's Indicateur cell: the indicator version and the unit, as written.",
+          "title": "Indicator",
+          "type": "string"
+        },
+        "target": {
+          "description": "The row's Cible cell, as written.",
+          "title": "Target",
+          "type": "string"
+        },
+        "deadline": {
+          "description": "The row's Échéance cell, as written.",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "current_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The outcome's current indicator version, null when it has none.",
+          "title": "Current Version"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Baseline value and date of the current version, null unless the outcome's measurement is available.",
+          "title": "Baseline"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "role",
+        "indicator",
+        "target",
+        "deadline",
+        "current_version",
+        "baseline"
+      ],
+      "title": "RoadmapOutcome",
+      "type": "object"
+    },
+    "RoadmapResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "outcomes": {
+          "description": "One entry per row of the PRD's Outcomes table, in table order.",
+          "items": {
+            "$ref": "#/$defs/RoadmapOutcome"
+          },
+          "title": "Outcomes",
+          "type": "array"
+        },
+        "now": {
+          "description": "Opportunities with horizon now, not dropped.",
+          "items": {
+            "$ref": "#/$defs/RoadmapOpportunity"
+          },
+          "title": "Now",
+          "type": "array"
+        },
+        "next": {
+          "description": "Opportunities with horizon next, not dropped.",
+          "items": {
+            "$ref": "#/$defs/RoadmapOpportunity"
+          },
+          "title": "Next",
+          "type": "array"
+        },
+        "later": {
+          "description": "Opportunities with horizon later, not dropped.",
+          "items": {
+            "$ref": "#/$defs/RoadmapOpportunity"
+          },
+          "title": "Later",
+          "type": "array"
+        },
+        "unscheduled": {
+          "description": "Opportunities with no horizon, not dropped.",
+          "items": {
+            "$ref": "#/$defs/RoadmapOpportunity"
+          },
+          "title": "Unscheduled",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "outcomes",
+        "now",
+        "next",
+        "later",
+        "unscheduled"
+      ],
+      "title": "RoadmapResult",
+      "type": "object"
+    },
+    "SetFeaturesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "feature": {
+          "description": "Feature added or removed.",
+          "title": "Feature",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Changed requirements and their feature lists.",
+          "items": {
+            "$ref": "#/$defs/FeatureAssignment"
+          },
+          "title": "Changed",
+          "type": "array"
+        },
+        "unchanged": {
+          "description": "Requirements already in the requested state.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Unchanged",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "feature",
+        "changed",
+        "unchanged"
+      ],
+      "title": "SetFeaturesResult",
+      "type": "object"
+    },
+    "TestId": {
+      "additionalProperties": false,
+      "properties": {
+        "screen": {
+          "description": "Screen ID.",
+          "title": "Screen",
+          "type": "string"
+        },
+        "element": {
+          "description": "Element label.",
+          "title": "Element",
+          "type": "string"
+        },
+        "testid": {
+          "description": "Test ID as stored.",
+          "title": "Testid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "screen",
+        "element",
+        "testid"
+      ],
+      "title": "TestId",
+      "type": "object"
+    },
+    "TestIdsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "testids": {
+          "description": "Test IDs in screen and row order.",
+          "items": {
+            "$ref": "#/$defs/TestId"
+          },
+          "title": "Testids",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Invalid or duplicated IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "testids",
+        "problems"
+      ],
+      "title": "TestIdsResult",
+      "type": "object"
+    },
+    "UngroupedRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "capability": {
+          "description": "Owning capability folder.",
+          "title": "Capability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file",
+        "capability"
+      ],
+      "title": "UngroupedRequirement",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/ResolvedArtefact"
+    },
+    {
+      "$ref": "#/$defs/IncomingResult"
+    },
+    {
+      "$ref": "#/$defs/CitationsResult"
+    },
+    {
+      "$ref": "#/$defs/CriteriaResult"
+    },
+    {
+      "$ref": "#/$defs/OverviewResult"
+    },
+    {
+      "$ref": "#/$defs/RequirementsResult"
+    },
+    {
+      "$ref": "#/$defs/IndexResult"
+    },
+    {
+      "$ref": "#/$defs/SetFeaturesResult"
+    },
+    {
+      "$ref": "#/$defs/TestIdsResult"
+    },
+    {
+      "$ref": "#/$defs/RepositoriesResult"
+    },
+    {
+      "$ref": "#/$defs/InterfacesResult"
+    },
+    {
+      "$ref": "#/$defs/InteractionsResult"
+    },
+    {
+      "$ref": "#/$defs/RoadmapResult"
+    },
+    {
+      "$ref": "#/$defs/ContractsResult"
+    },
+    {
+      "$ref": "#/$defs/ArtefactsResult"
+    },
+    {
+      "$ref": "#/$defs/GraphResult"
+    },
+    {
+      "$ref": "#/$defs/OutgoingResult"
+    },
+    {
+      "$ref": "#/$defs/GoverningResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

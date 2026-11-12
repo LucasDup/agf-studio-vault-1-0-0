@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "InboxDigest": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Digest path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "digest_of": {
+          "description": "Declared source path.",
+          "title": "Digest Of",
+          "type": "string"
+        },
+        "source_sha256": {
+          "description": "Source hash recorded by the digest.",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "source_present": {
+          "description": "Whether the source is on this machine.",
+          "title": "Source Present",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "digest_of",
+        "source_sha256",
+        "source_present"
+      ],
+      "title": "InboxDigest",
+      "type": "object"
+    },
+    "InboxFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Inbox-relative source path including inbox prefix.",
+          "title": "Path",
+          "type": "string"
+        },
+        "size": {
+          "description": "Source byte size.",
+          "title": "Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "description": "Source content hash.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "digest": {
+          "description": "New, current or stale digest state.",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256",
+        "digest"
+      ],
+      "title": "InboxFile",
+      "type": "object"
+    },
+    "SkippedPath": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Skipped path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Reason for skipping.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "SkippedPath",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inbox": {
+      "description": "Fixed inbox folder.",
+      "title": "Inbox",
+      "type": "string"
+    },
+    "count": {
+      "description": "Number of source files.",
+      "title": "Count",
+      "type": "integer"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Sources by digest state.",
+      "title": "Counts",
+      "type": "object"
+    },
+    "files": {
+      "description": "Source files sorted by path.",
+      "items": {
+        "$ref": "#/$defs/InboxFile"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "digests": {
+      "description": "Digest files sorted by path.",
+      "items": {
+        "$ref": "#/$defs/InboxDigest"
+      },
+      "title": "Digests",
+      "type": "array"
+    },
+    "skipped": {
+      "description": "Unreadable files.",
+      "items": {
+        "$ref": "#/$defs/SkippedPath"
+      },
+      "title": "Skipped",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inbox",
+    "count",
+    "counts",
+    "files",
+    "digests",
+    "skipped"
+  ],
+  "title": "InboxResult",
+  "type": "object"
+}

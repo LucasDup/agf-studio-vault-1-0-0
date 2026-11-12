@@ -3,10 +3,11 @@ id: opp-015
 type: opportunity
 title: "Voir le graphe global de tous les artefacts du vault"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-navigation
-kpis: []
+outcomes: []
 ---
 
 # opp-015 · Voir le graphe global de tous les artefacts du vault

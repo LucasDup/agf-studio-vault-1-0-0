@@ -68,7 +68,7 @@ Journaux : réduits, `stage-a-cli.log` (les outils appelés par le CLI) et `stag
 ## 5. Écarts avec la méthode, à remonter
 
 - À l'étape C, l'agent a sauté `memlog.py init` après une erreur de JSON et a terminé par `agf-git` (`vault_git.py save`, commit `7d65157` dans le clone), alors que `agf-method/headless.md` dit qu'un run headless ne sauvegarde rien ; la phrase « Headless run » du prompt ne suffit pas toujours : le back end devra passer la règle headless en instruction de session, pas seulement dans le message.
-- Le CLI affiche « AI Credits » et des jetons par run : à relier à `kpi-001` et à la mesure d'usage (`cap-mesure-usage`) pour suivre le coût par conversation.
+- Le CLI affiche « AI Credits » et des jetons par run : à relier à `out-001` et à la mesure d'usage (`cap-mesure-usage`) pour suivre le coût par conversation.
 
 ## 6. Réponse suffisante
 

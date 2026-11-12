@@ -3,12 +3,13 @@ id: opp-002
 type: opportunity
 title: "Être alerté quand la chaîne de preuve se dégrade en silence"
 status: dropped
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-journal-preuve
   - cap-audit
   - cap-nfr
-kpis: []
+outcomes: []
 ---
 
 # opp-002 · Être alerté quand la chaîne de preuve se dégrade en silence

@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CitationRewrite": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Rewritten file.",
+          "title": "File",
+          "type": "string"
+        },
+        "citations": {
+          "description": "Number of citations replaced.",
+          "title": "Citations",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "citations"
+      ],
+      "title": "CitationRewrite",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "InboxDigest": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Digest path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "digest_of": {
+          "description": "Declared source path.",
+          "title": "Digest Of",
+          "type": "string"
+        },
+        "source_sha256": {
+          "description": "Source hash recorded by the digest.",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "source_present": {
+          "description": "Whether the source is on this machine.",
+          "title": "Source Present",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "digest_of",
+        "source_sha256",
+        "source_present"
+      ],
+      "title": "InboxDigest",
+      "type": "object"
+    },
+    "InboxFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Inbox-relative source path including inbox prefix.",
+          "title": "Path",
+          "type": "string"
+        },
+        "size": {
+          "description": "Source byte size.",
+          "title": "Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "description": "Source content hash.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "digest": {
+          "description": "New, current or stale digest state.",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256",
+        "digest"
+      ],
+      "title": "InboxFile",
+      "type": "object"
+    },
+    "InboxResult": {
+      "additionalProperties": false,
+      "properties": {
+        "inbox": {
+          "description": "Fixed inbox folder.",
+          "title": "Inbox",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of source files.",
+          "title": "Count",
+          "type": "integer"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Sources by digest state.",
+          "title": "Counts",
+          "type": "object"
+        },
+        "files": {
+          "description": "Source files sorted by path.",
+          "items": {
+            "$ref": "#/$defs/InboxFile"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "digests": {
+          "description": "Digest files sorted by path.",
+          "items": {
+            "$ref": "#/$defs/InboxDigest"
+          },
+          "title": "Digests",
+          "type": "array"
+        },
+        "skipped": {
+          "description": "Unreadable files.",
+          "items": {
+            "$ref": "#/$defs/SkippedPath"
+          },
+          "title": "Skipped",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inbox",
+        "count",
+        "counts",
+        "files",
+        "digests",
+        "skipped"
+      ],
+      "title": "InboxResult",
+      "type": "object"
+    },
+    "PromotionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "const": "promote",
+          "description": "Inbox operation.",
+          "title": "Command",
+          "type": "string"
+        },
+        "applied": {
+          "description": "Whether the promotion wrote files.",
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "promoted": {
+          "description": "Whether a new source was needed.",
+          "title": "Promoted",
+          "type": "boolean"
+        },
+        "reason": {
+          "default": "",
+          "description": "Reason when the source was already promoted.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Promoted source ID.",
+          "title": "Id"
+        },
+        "path": {
+          "description": "Source artefact path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "from": {
+          "description": "Original inbox file.",
+          "title": "From",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Source binary hash.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "text": {
+          "default": false,
+          "description": "Whether source text was included, absent on no-op.",
+          "title": "Text",
+          "type": "boolean"
+        },
+        "digest": {
+          "default": "",
+          "description": "Present or missing, absent on no-op.",
+          "title": "Digest",
+          "type": "string"
+        },
+        "replaces": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Earlier active source replaced by this one.",
+          "title": "Replaces"
+        },
+        "retired": {
+          "default": [],
+          "description": "Sources retired by this promotion.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Retired",
+          "type": "array"
+        },
+        "missing": {
+          "default": [],
+          "description": "Metadata still requiring user input.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "rewritten": {
+          "default": [],
+          "description": "Citation rewrites, absent on no-op.",
+          "items": {
+            "$ref": "#/$defs/CitationRewrite"
+          },
+          "title": "Rewritten",
+          "type": "array"
+        }
+      },
+      "required": [
+        "command",
+        "applied",
+        "promoted",
+        "id",
+        "path",
+        "from",
+        "sha256"
+      ],
+      "title": "PromotionResult",
+      "type": "object"
+    },
+    "SkippedPath": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Skipped path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Reason for skipping.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "SkippedPath",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/InboxResult"
+    },
+    {
+      "$ref": "#/$defs/PromotionResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

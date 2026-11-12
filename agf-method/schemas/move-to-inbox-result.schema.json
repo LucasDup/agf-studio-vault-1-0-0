@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "RenamePair": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Original path or ID.",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Replacement path or ID.",
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "RenamePair",
+      "type": "object"
+    },
+    "SkippedMove": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Item left at the vault root.",
+          "title": "From",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Reason it was not moved.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "reason"
+      ],
+      "title": "SkippedMove",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "moves": {
+      "description": "Items moved or planned to move.",
+      "items": {
+        "$ref": "#/$defs/RenamePair"
+      },
+      "title": "Moves",
+      "type": "array"
+    },
+    "skipped": {
+      "description": "Items not moved.",
+      "items": {
+        "$ref": "#/$defs/SkippedMove"
+      },
+      "title": "Skipped",
+      "type": "array"
+    },
+    "ignored_after": {
+      "description": "Files ignored by git after the move.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Ignored After",
+      "type": "array"
+    },
+    "applied": {
+      "description": "Whether moves were applied.",
+      "title": "Applied",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "moves",
+    "skipped",
+    "ignored_after",
+    "applied"
+  ],
+  "title": "MoveToInboxResult",
+  "type": "object"
+}

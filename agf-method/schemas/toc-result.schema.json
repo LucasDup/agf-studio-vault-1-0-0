@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SectionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Company knowledge section ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Section heading.",
+          "title": "Title",
+          "type": "string"
+        },
+        "level": {
+          "description": "Heading level.",
+          "title": "Level",
+          "type": "integer"
+        },
+        "size": {
+          "description": "UTF-8 byte size.",
+          "title": "Size",
+          "type": "integer"
+        },
+        "version": {
+          "description": "Content hash pin.",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "level",
+        "size",
+        "version"
+      ],
+      "title": "SectionSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "description": "Company knowledge provider.",
+      "title": "Provider",
+      "type": "string"
+    },
+    "sections": {
+      "description": "Sections in document order.",
+      "items": {
+        "$ref": "#/$defs/SectionSummary"
+      },
+      "title": "Sections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "provider",
+    "sections"
+  ],
+  "title": "TocResult",
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "screen": {
+      "description": "Screen ID.",
+      "title": "Screen",
+      "type": "string"
+    },
+    "element": {
+      "description": "Element label.",
+      "title": "Element",
+      "type": "string"
+    },
+    "testid": {
+      "description": "Test ID as stored.",
+      "title": "Testid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "screen",
+    "element",
+    "testid"
+  ],
+  "title": "TestId",
+  "type": "object"
+}

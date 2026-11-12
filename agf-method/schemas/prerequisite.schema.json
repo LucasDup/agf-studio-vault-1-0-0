@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Required tool or git identity.",
+      "title": "Name",
+      "type": "string"
+    },
+    "found": {
+      "description": "Whether it was found.",
+      "title": "Found",
+      "type": "boolean"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Detected version.",
+      "title": "Version"
+    },
+    "minimum": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Minimum version, when required.",
+      "title": "Minimum"
+    },
+    "level": {
+      "description": "Ok, info, warning or error.",
+      "title": "Level",
+      "type": "string"
+    },
+    "how_to_install": {
+      "description": "Installation or repair hint.",
+      "title": "How To Install",
+      "type": "string"
+    },
+    "missing": {
+      "default": [],
+      "description": "Missing identity keys, only for git identity.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "note": {
+      "default": "",
+      "description": "Optional client installation note.",
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "found",
+    "version",
+    "minimum",
+    "level",
+    "how_to_install"
+  ],
+  "title": "Prerequisite",
+  "type": "object"
+}

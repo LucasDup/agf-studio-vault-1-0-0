@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Citing artefact ID; null for a contracts file.",
+      "title": "Id"
+    },
+    "file": {
+      "description": "Citing path.",
+      "title": "File",
+      "type": "string"
+    },
+    "line": {
+      "description": "Citing line.",
+      "title": "Line",
+      "type": "integer"
+    },
+    "text": {
+      "description": "Line text.",
+      "title": "Text",
+      "type": "string"
+    },
+    "recorded": {
+      "default": "",
+      "description": "Recorded criterion title, when supplied.",
+      "title": "Recorded",
+      "type": "string"
+    },
+    "changed": {
+      "default": false,
+      "description": "True when the recorded title differs.",
+      "title": "Changed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "file",
+    "line",
+    "text"
+  ],
+  "title": "Citation",
+  "type": "object"
+}

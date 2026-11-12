@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "Consistency rule name.",
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Error, warning or information.",
+          "title": "Severity",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative source path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source line when known.",
+          "title": "Line"
+        },
+        "message": {
+          "description": "Diagnostic explanation.",
+          "title": "Message",
+          "type": "string"
+        },
+        "fix": {
+          "description": "Suggested correction.",
+          "title": "Fix",
+          "type": "string"
+        },
+        "context": {
+          "default": "",
+          "description": "Source excerpt when the rule provides it.",
+          "title": "Context",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "severity",
+        "file",
+        "line",
+        "message",
+        "fix"
+      ],
+      "title": "Finding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "description": "One-line counts by severity.",
+      "title": "Summary",
+      "type": "string"
+    },
+    "findings": {
+      "description": "Findings, optionally restricted to errors.",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Counts for every severity, even when filtered.",
+      "title": "Counts",
+      "type": "object"
+    },
+    "checked": {
+      "description": "Number of artefact files checked.",
+      "title": "Checked",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "summary",
+    "findings",
+    "counts",
+    "checked"
+  ],
+  "title": "CheckResult",
+  "type": "object"
+}

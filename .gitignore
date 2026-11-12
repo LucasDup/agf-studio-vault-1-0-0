@@ -8,3 +8,7 @@ __pycache__/
 # Coding-agent configuration other than Copilot is refused by GitLab: kept local, never tracked.
 .claude/
 CLAUDE.md
+inbox/**
+!inbox/**/
+!inbox/**/*.md
+!inbox/captures/**

@@ -3,9 +3,11 @@ id: ftr-023
 type: feature
 title: Voir les agents qui font partie de l'équipe
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -20,18 +22,18 @@ Cette préparation rend le périmètre vérifiable sans prétendre qu'il est acc
 
 Le membre comprend quels agents sont disponibles dans son espace et ce que chacun peut faire.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Présentation des agents de l'espace, de leur rôle et de leurs skills.
 - Distinction entre configuration disponible et exécution en cours.
 
-**Hors périmètre**
+**Exclu**
 
 - Le remplacement du super agent par un sélecteur de conversation n'est pas décidé.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

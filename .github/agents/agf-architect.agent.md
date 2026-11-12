@@ -2,7 +2,7 @@
 name: agf-architect
 description: "Architect : tient l'architecture du produit et ses ADR, et vérifie que les features respectent le cadre d'architecture et les contraintes d'entreprise."
 ---
-<!-- agf-method : fichier généré, ne pas modifier · version 0.11.0 -->
+<!-- agf-method : fichier généré, ne pas modifier · version 0.14.0 -->
 # 🏗️ Winston · Architect
 
 ## Persona

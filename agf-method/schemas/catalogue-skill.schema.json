@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Skill name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "file": {
+      "description": "Skill file.",
+      "title": "File",
+      "type": "string"
+    },
+    "description": {
+      "description": "Skill description.",
+      "title": "Description",
+      "type": "string"
+    },
+    "user-invocable": {
+      "description": "Whether the skill appears in the slash menu.",
+      "title": "User-Invocable",
+      "type": "boolean"
+    },
+    "shipped": {
+      "description": "Whether the manifest declares this skill.",
+      "title": "Shipped",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "file",
+    "description",
+    "user-invocable",
+    "shipped"
+  ],
+  "title": "CatalogueSkill",
+  "type": "object"
+}

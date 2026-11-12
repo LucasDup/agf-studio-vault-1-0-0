@@ -26,6 +26,6 @@ What the settings do not show is « non documenté » and stays an open question
 
 ## What sources and code feed
 
-- The PRD, the product glossary and the north star KPI: mostly the sources, cross-checked against the code.
+- The PRD, the product glossary and the north star outcome: mostly the sources, cross-checked against the code.
 - The capabilities: how the product divides, as the code and the sources show it, with their description only.
 - The architecture: what the code and the configuration allow to state, section by section; company standards that apply are read through `agf-company-knowledge`, never from memory.

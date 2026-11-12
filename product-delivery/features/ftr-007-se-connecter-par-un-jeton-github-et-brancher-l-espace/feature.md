@@ -3,9 +3,11 @@ id: ftr-007
 type: feature
 title: "Se connecter par un jeton GitHub et brancher l'espace démo sur le poste"
 status: ready
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-005, ftr-010, ftr-015]
 ---
 
@@ -21,9 +23,9 @@ La feature prend à `ftr-001` tout ce qui ne dépend pas du SSO ; l'usage du jet
 
 Sur son poste, un membre de l'équipe colle son jeton GitHub, entre dans l'espace démo s'il est sur la liste, y saisit les deux jetons GitLab et voit quand ils expirent, sans SSO ni serveur.
 
-Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `kpi-001` `[hypothèse]`.
+Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `out-001` `[hypothèse]`.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -31,7 +33,7 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - L'entrée dans l'espace du trigramme démo selon la liste de comptes de la configuration du poste, et le refus des autres comptes (`cap-acces`, `req-042`).
 - La saisie des deux jetons GitLab de l'espace démo, le refus d'un jeton du code qui donne un droit d'écriture, et le suivi de leur expiration (`cap-administration`, `req-043`, `req-045`), dans l'écran d'administration (`sc-013`).
 
-**Hors périmètre**
+**Exclu**
 
 - La connexion par le SSO de l'entreprise et GitHub OAuth : `ftr-001`, `adr-003`, `spk-002`.
 - L'habilitation par l'annuaire de l'entreprise (`prd#d28`) et les espaces d'autres trigrammes que démo : tranche partagée.
@@ -41,7 +43,7 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - Les conversations avec la connexion allumée : jeton Copilot, commits signés, push du vault au « OK » (`req-059`, `ftr-008`).
 - La conversation avec la connexion éteinte : `ftr-002`, inchangée (`adr-025`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - La connexion est un réglage du profil local, éteint par défaut ; allumée, elle suit `adr-025` et `adr-005` : jeton fine-grained du compte avec « Copilot Requests », classement des réponses de GitHub, revérification du jeton, espaces tirés de la configuration, trigramme démo seul.
 - Le jeton GitHub ne quitte la mémoire du back end que vers les conteneurs de session de son utilisateur, comme jeton Copilot, par l'entrée standard au lancement sur le poste ; il n'est ni stocké durablement, ni renvoyé, ni journalisé (`adr-005`, `adr-028`, `req-032`).

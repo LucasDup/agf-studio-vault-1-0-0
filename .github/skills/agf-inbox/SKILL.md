@@ -38,7 +38,7 @@ A file an artefact relies on as evidence is also promoted, on request: `agf-meth
 
 ## Flow
 
-1. **List.** Create `inbox/` when it is missing (an empty folder is not in git, so a clone does not have it) and tell the user in French that this is where to drop files.
+1. **List.** Create `inbox/` when it is missing (an empty folder is not in git, so a clone does not have it) and tell the user in French that this is where to drop files, and that screenshots, exports and PDFs under 5 MB go in `inbox/captures/`, the one folder whose files are committed with the vault.
    Run `agf-method inbox list` and read its JSON: `files` (each with its `digest` state `new`, `current` or `stale`), `digests` (digests whose source is absent from this machine are not a problem: the originals are not committed), `skipped` and `counts`.
 2. **Plan, then agreement.** Tell the user in French how many files are new or stale and from which folders; name the `skipped` files and the reason.
    Say that `current` digests are left alone.
@@ -46,7 +46,7 @@ A file an artefact relies on as evidence is also promoted, on request: `agf-meth
    Above 40 files to digest, say so and take the tree one folder at a time, asking again between folders.
    With nothing new or stale, say so and stop.
 3. **Digest one file at a time.** For a `.docx`, `.pptx`, `.xlsx` or `.pdf`, run `agf-method convert <file>` first and read the text file named by `text` in its JSON (`agf-method/cache/inbox/<sha256>.md`, not committed) instead of the binary; a file already converted is not converted again.
-   The first run on a machine fetches the converter once and needs the network (or the company's package index, `UV_INDEX_URL`); if `agf-method convert` fails, treat the file as unreadable.
+   The readers of Word, PowerPoint, Excel and PDF files are installed with the command; when `agf-method convert` answers that the document readers are not installed, tell the user in French that the agf-method installer must be run again with access to the package index, and treat the file as unreadable until then; any other failure of `agf-method convert` also makes the file unreadable.
    Read the file, or its converted text, in full before writing its digest, every time, then write `<file>.md` next to it with this layout:
 
    ```

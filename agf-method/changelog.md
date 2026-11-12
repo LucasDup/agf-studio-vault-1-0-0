@@ -3,6 +3,187 @@
 All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.14.0] - 2026-11-09
+
+The method lightened after the 0.13.0 review: a light capture path for an opportunity, a size guard measured in words of prose, a check that stops warning on recorded entries and on nested guillemets, and a setup that refuses a package whose code is ahead of its manifest; no artefact contract changes, no migration.
+
+### Added
+
+- **opportunity**: a light Capture rapide path (G-294)
+- **check**: glossary-avoid skips recorded decisions and questions (G-296)
+- **check**: count the size guard in words, entries apart (G-295)
+
+### Fixed
+
+- **vault**: a cited title holds one inner pair of guillemets (G-267)
+
+### Changed
+
+- **delivery**: open 0.14.0, the method lightened after the review (G-294..G-297, G-267)
+- **opportunity**: name the light capture path in the map and help
+- **release**: the manifest is never below the highest migration
+- **migrate**: close the op list, drop the unused mkdir kind
+- **knowledge**: the size cap in words in checklists and templates
+- **delivery**: the 0.14.0 backlog items are done, G-297 as built
+- **release**: 0.14.0 release log
+
+## [0.13.0] - 2026-11-09
+
+The product artefacts are reworked: the KPI becomes the outcome, the opportunity carries its discovery, the PRD holds its strategy and targets, a feature may deliver an opportunity, the architecture's interfaces become a map of the exchanges with other applications and the glossary holds the conceptual model; breaking, with a migration of existing vaults.
+
+### Added
+
+- **artefacts**: the outcome type replaces the kpi (G-288)
+- **scripts**: the scripts read outcomes instead of kpis (G-288)
+- **migrate**: 0.13.0 turns a vault's KPIs into outcomes (G-288)
+- **opportunity**: validated status, horizon field, discovery sections
+- **opportunity**: horizon check, committed and delivered computed
+- **migrate**: 0.13.0 turns parked into exploring, horizon later
+- **interfaces**: the scripts read the five columns and the Spec cell
+- **interfaces**: links interactions and the granularity warning
+- **migrate**: 0.13.0 renames the Interfaces columns and joins Spec
+- **glossary**: optional Modèle conceptuel section, template v5
+- **check**: warn glossary-entity for a model entity that is no term
+- **migrations**: 0.13.0 raises a version-4 glossary to 5
+- **vault**: read a block list of mappings and the out key of outcomes
+- **opportunity**: outcomes entries with a delta, template version 5
+- **migrate**: list-to-entries turns outcomes into entries in 0.13.0
+- **check**: a per-route interface citation resolves to its row
+- **feature**: add opportunity, budget_days and Solution at v8
+- **transition**: gate ready on a validated opportunity and a budget
+- **migrations**: give features opportunity, budget and Solution
+- **prd**: Stratégie, Outcomes and Obligations at template version 4
+- **check**: warn when the PRD's Outcomes table and the outcomes differ
+- **links**: roadmap prints the targets and the opportunities by horizon
+- **migrations**: raise a version-3 PRD to 4 and name the hand steps
+
+### Fixed
+
+- **migrate**: outcome-from-kpi stops when the PRD is missing (G-288)
+- **migrate**: type the frontmatter lines of add-frontmatter
+- **interfaces**: a Spec cell without a version keeps a stable form
+- **check**: read model entities that start with a lowercase o
+- **acceptance**: ids_in reads the out key of outcomes entries
+- **vault**: one link-shape test for check and transition
+- **migrations**: a provided Interfaces row gets — as other app
+- **migrations**: a migrated active kpi is a draft outcome to define
+- **transition**: append the Disposition line after the text there
+- review round on Disposition, interface specs and reshape notes
+- **check**: prd-outcome-indicator names a cell with no version
+- **release-check**: update from each tag with that tag's fixtures
+- **release-check**: the update matrix starts at 0.4.0
+
+### Changed
+
+- **loop**: pin agf-loop at the umbrella's 96d3937
+- **release-check**: the git helper disables tag signing too
+- fix stale statements, dead ADR links and a stray heading
+- **delivery**: open G-292 and G-293 in 0.13.0, the interfaces map and the conceptual model, with D113
+- **migrations**: open 0.13.0.toml with one region per gap of the release
+- **outcome**: artefacts, skills, help and fixtures speak of outcomes
+- **scripts**: the 0.13.0 op kinds and the outcome-measurement code
+- **opportunity**: skills, help, fixtures, spec follow validated
+- **d114**: add the evidence line to the opportunity decision
+- **architecture**: the Interfaces table has five columns at template 8
+- **spec**: REQ-07.29 and REQ-07.17 describe the map of exchanges
+- **glossary**: name the conceptual model in skill, help and spec
+- **delivery**: G-288, G-289, G-292 and G-293 are built in 0.13.0
+- run CLI tests in-process, one subprocess per module entry
+- build the installed and updated vaults once per module
+- run the acceptance scenarios in-process in test_acceptance
+- one parametrised test per cross-module CLI behaviour
+- align the markers with the working loop, add a fast release twin
+- run resolve and catalogue in-process, one subprocess each
+- keep the module-scoped legacy build quiet about the tools
+- **migrations**: open the G-290 and G-291 regions of 0.13.0.toml
+- stop naming parked, KPI and shifted gates; French migration notes
+- **feature**: record D115, an opportunity may lead to a feature
+- **feature**: fix opp-<nnn> shape, align never-a-feature lines
+- name the PRD strategy, the table's roles and links roadmap
+- the PRD template is at version 4
+- **delivery**: G-290 and G-291 are done in the 0.13.0 backlog
+- **diagrams**: draw the 0.13.0 artefact model
+- **release**: 0.13.0 release log
+
+## [0.12.0] - 2026-10-30
+
+A screenshot, export or PDF dropped in the inbox's captures folder reaches a factory run, a story can say which data the stack does not produce yet, and the repository moves to Python 3.14 with typed command answers and offline wheels.
+
+### Added
+
+- **contracts**: the command answers and the headless result as models
+- **schema**: generate every schema from the models, checked by quality
+- **inbox**: commit inbox/captures under a 5 MB rule, save .gitignore (G-233, G-236)
+- **story**: a fixtures field; own criteria read with text after the ID (G-234, G-235)
+
+### Changed
+
+- **ruff**: pin agf-loop b1da9ff, adopt the factory's ruff.toml
+- require Python 3.14
+- apply ruff's safe fixes and format (partial, 560 findings remain)
+- **ty**: pin ty 0.0.94 and commit the type baseline
+- **delivery**: G-228, the pure domain behind one adapter (D41)
+- **ruff**: re-pin agf-loop 77e8047, ruff.toml excludes Markdown
+- **quality**: type check, lock check and skeleton check in the command
+- run the quality stage on a python314 agent
+- **delivery**: G-229, ruff check not yet in the quality command
+- **delivery**: record the colleague team's SDD plugin as a reference clone
+- **deps**: pydantic as a runtime dependency (D43)
+- **contracts**: the commands answer through the models
+- **contracts**: scripts.md, G-230 and the roadmap line
+- **headless**: validate structured results through HeadlessResult
+- **distribution**: bundle locked wheels for offline installation
+- **distribution**: define the offline wheel directory contract
+- **gaps**: close G-230 with its commits
+- **install**: the installers try the document readers, then install offline
+- **delivery**: G-233 to G-236, inbox captures, story fixtures, parsers
+- **inbox**: name inbox/captures in the inbox skill and the vault readme
+- **delivery**: open the 0.12.0 release, G-233 to G-236 target it
+
+## [0.11.2] - 2026-10-28
+
+The installers install the document readers of `agf-method convert` with the command, and a machine without them is told so.
+
+### Fixed
+
+- **installer**: install the wheel with its convert extra, fall back to the offline core (G-229)
+- **convert**: say the document readers are not installed, install them in the headless image (G-229)
+
+### Changed
+
+- **delivery**: open the 0.11.2 release, G-229 targets it
+- **convert**: the readers come with the command, tell the user when they are missing (G-229)
+
+## [0.11.1] - 2026-10-28
+
+The setup pre-configures the vault's VS Code settings, completing a team's own file without changing its values, and the artefacts' statuses and links are explained in the help.
+
+### Added
+
+- **setup**: create .vscode/settings.json when the vault has none (G-195)
+- **setup**: ship chat.editing.autoAcceptDelay in the vault settings and document it (G-195)
+- **setup**: auto-accept the agent's edits after 0.1 s in the vault settings (G-195)
+- **setup**: complete an existing .vscode/settings.json and keep the team's values (G-195)
+- **setup**: the installation save commits .vscode/settings.json in external mode (G-195)
+
+### Fixed
+
+- **setup**: never overwrite or truncate a settings file that is not read cleanly (G-195)
+
+### Changed
+
+- **setup**: describe the .vscode/settings.json setup creates (G-195)
+- **setup**: list the settings file in the capabilities and refresh G-195
+- **help**: complete the artefact links diagram and explain the links
+- **help**: explain the statuses of the need and of the specification artefacts
+- **help**: explain the statuses of the design and of the delivery artefacts
+- **help**: index the status and link pages, promoted is computed
+- **help**: fix the status pages after review (tickets, features, links diagram)
+- **package**: rewrite the latest nouveautes sections for functional profiles
+- **setup**: tell the user about a skipped or completed settings file (G-195)
+- **delivery**: open the 0.11.1 release, G-195 and G-228 target it
+- **setup**: narrow two optional values the type checker flagged
+
 ## [0.11.0] - 2026-10-24
 
 The method's scripts are one command, `agf-method`, installed on the machine from a wheel the zip carries, and the loop's tools are the package `agf-loop`.

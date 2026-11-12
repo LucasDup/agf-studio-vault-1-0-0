@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Opportunity ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Opportunity title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "status": {
+      "description": "Stored opportunity status.",
+      "title": "Status",
+      "type": "string"
+    },
+    "computed": {
+      "description": "The computed states that hold, never stored.",
+      "items": {
+        "enum": [
+          "promoted",
+          "committed",
+          "delivered"
+        ],
+        "type": "string"
+      },
+      "title": "Computed",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "status",
+    "computed"
+  ],
+  "title": "RoadmapOpportunity",
+  "type": "object"
+}

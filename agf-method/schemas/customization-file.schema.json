@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file": {
+      "description": "Override file.",
+      "title": "File",
+      "type": "string"
+    },
+    "status": {
+      "description": "Ok or set-aside.",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "file",
+    "status"
+  ],
+  "title": "CustomizationFile",
+  "type": "object"
+}

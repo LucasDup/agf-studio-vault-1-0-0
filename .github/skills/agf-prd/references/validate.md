@@ -1,11 +1,11 @@
 # Valider
 
-The Validate playbook of `agf-prd`: critique an existing PRD, KPI or product glossary without changing it.
+The Validate playbook of `agf-prd`: critique an existing PRD, outcome or product glossary without changing it.
 Forked from `bmad-prd/references/validate.md`, without the synthesis pipeline, the HTML report and the markdown twin: the result is given inline in the format of `{project-root}/agf-method/findings.md`, which you have read, and no report file is written.
 
 ## 1. Orient
 
-Read the object and its checklist: `{skill-root}/artefacts/<type>/checklist.md`, where `<type>` is `prd`, `kpi` or `product-glossary`.
+Read the object and its checklist: `{skill-root}/artefacts/<type>/checklist.md`, where `<type>` is `prd`, `outcome` or `product-glossary`.
 Its dimensions are the verdict dimensions of the report.
 The PM's principles add to the checklist (read them from the persona section of `{project-root}/.github/agents/agf-pm.agent.md`).
 Extract against the session log, the original inputs and the artefact itself; delegate to subagents, the parent assembles from the extracts.
@@ -15,7 +15,7 @@ When the user only asks whether it can go on, run `agf-method transition set <id
 
 ## 2. Reviewer gate
 
-Assemble the menu: the checklist walker, plus ad-hoc reviewers the artefact warrants (an adversarial lens for a launch PRD; one lens for the KPIs' formulas).
+Assemble the menu: the checklist walker, plus ad-hoc reviewers the artefact warrants (an adversarial lens for a launch PRD; one lens for the outcomes' indicators).
 Stakes-calibrated: a hobby or internal tool may run the walker quietly; higher stakes get the explicit all, subset or skip choice.
 Dispatch them as parallel subagents with this prompt for the walker:
 
@@ -31,13 +31,13 @@ An adversarial lens keeps its voice: its findings are not softened.
 
 ## 3. Dimensions to hold in mind
 
-- **PRD**: decision-readiness, substance over theatre (persona, innovation and boilerplate theatre), strategic coherence, scope honesty, clarity of purpose and users, high level held (no requirement, KPI formula or technology), downstream usability, shape fit and length, standing decisions, evidence, existing product, north star recommendation.
-- **KPI**: outcome not activity, computable by anyone, explicit population and period, unit and direction, exact source, counter-metric named, honest baseline, judgeable target, scope fit, lean.
+- **PRD**: decision-readiness, substance over theatre (persona, innovation and boilerplate theatre), strategic coherence, scope honesty, clarity of purpose and users, high level held (no requirement, indicator formula or technology), downstream usability, shape fit and length, standing decisions, evidence, existing product, north star recommendation.
+- **Outcome**: a change not an activity, influence and contribution, not a feature signal or a health metric, computable by anyone, explicit population and period, unit and direction, exact source, honest versions, honest baseline, measurement state matching the text, perverse effects named, lean.
 - **Product glossary**: domain fit, definition quality, one word per concept, load-bearing selection, relationships, drift against the vault, prose, safety.
 - Mechanical notes: glossary drift, IDs cited that do not resolve, placeholders left, size above the cap.
 
 Dimensions that do not apply are `sans objet` with one line.
-The KPI north star is a recommendation, never blocking.
+The north star (the PRD's `## Outcomes` row whose Rôle is `north star`) is a recommendation, never blocking.
 
 ## 4. Present
 
@@ -46,7 +46,7 @@ Per finding the user chooses: **corriger** (invoke the update of this skill, the
 
 ## 5. Record
 
-Record the overall verdict, the findings fixed, deferred or ignored and the reason as one decision of the validated artefact: `agf-method entries decision <prd|kpi-nnn> --input '<json>'`.
+Record the overall verdict, the findings fixed, deferred or ignored and the reason as one decision of the validated artefact: `agf-method entries decision <prd|out-nnn> --input '<json>'`.
 The glossary has a `Décisions` section too: record its verdict with `agf-method entries decision product-glossary --input '<json>'`.
 Log the outcome (`agf-method logs event`, type `validation`) and offer to roll the findings into an Update.
 Validation ends here; it does not run Finalize.

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Spike ID that a held-back story needs.",
+      "title": "Id",
+      "type": "string"
+    },
+    "status": {
+      "description": "Stored status of the spike.",
+      "title": "Status",
+      "type": "string"
+    },
+    "owner": {
+      "$ref": "#/$defs/JsonValue",
+      "description": "Spike role, else blocking-question owner, else null; malformed role preserved."
+    },
+    "blocks": {
+      "description": "Held-back story IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "status",
+    "owner",
+    "blocks"
+  ],
+  "title": "WaitingSpike",
+  "type": "object"
+}

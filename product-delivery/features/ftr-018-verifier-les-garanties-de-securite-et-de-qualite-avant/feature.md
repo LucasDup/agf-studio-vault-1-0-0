@@ -3,9 +3,11 @@ id: ftr-018
 type: feature
 title: Vérifier les garanties de sécurité et de qualité avant mise à disposition
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -19,7 +21,7 @@ Les non-functional requirements actifs ont des seuils et des vérifications, mai
 
 L'équipe dispose des preuves reproductibles des seuils de qualité et des écarts encore ouverts avant chaque mise à disposition.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -27,11 +29,11 @@ L'équipe dispose des preuves reproductibles des seuils de qualité et des écar
 - Mesure des délais de page et de conversation ; vérification automatique et manuelle de l'accessibilité.
 - Sonde et rapport de disponibilité sur le profil partagé.
 
-**Hors périmètre**
+**Exclu**
 
 - L'isolation et la persistance du runtime sont réalisées par ftr-015, puis restent des contrôles de régression.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace et les décisions d'architecture en vigueur s'appliquent.
 - Les seuils des requirements cités ne sont pas remplacés par le seul succès des tests unitaires.

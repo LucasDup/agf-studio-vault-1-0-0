@@ -1,0 +1,1109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AgentState": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "description": "Agent name.",
+          "title": "Agent",
+          "type": "string"
+        },
+        "file": {
+          "description": "Generated file path.",
+          "title": "File",
+          "type": "string"
+        },
+        "status": {
+          "description": "Current, differs, missing, kept or written.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "file",
+        "status"
+      ],
+      "title": "AgentState",
+      "type": "object"
+    },
+    "BriefedResult": {
+      "additionalProperties": false,
+      "properties": {
+        "vault_root": {
+          "description": "Absolute vault root.",
+          "title": "Vault Root",
+          "type": "string"
+        },
+        "installed": {
+          "description": "Installed version being acknowledged.",
+          "title": "Installed",
+          "type": "string"
+        },
+        "previous": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Previous briefed version as stored, null when absent."
+        },
+        "changed": {
+          "description": "Whether the briefing marker needs changing.",
+          "title": "Changed",
+          "type": "boolean"
+        },
+        "applied": {
+          "description": "Whether the change was applied.",
+          "title": "Applied",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "vault_root",
+        "installed",
+        "previous",
+        "changed",
+        "applied"
+      ],
+      "title": "BriefedResult",
+      "type": "object"
+    },
+    "ConfigProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "default": "",
+          "description": "Configuration source file, when known.",
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Configuration key, when known.",
+          "title": "Key",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Validation problem.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "fix": {
+          "default": "",
+          "description": "Suggested fix, when available.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ConfigProblem",
+      "type": "object"
+    },
+    "ConfigState": {
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "description": "Whether the config file exists.",
+          "title": "Present",
+          "type": "boolean"
+        },
+        "missing": {
+          "description": "Unanswered required keys.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Invalid answers or parse failure.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "present",
+        "missing",
+        "problems"
+      ],
+      "title": "ConfigState",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "FolderContent": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Bare, codebase or other.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "items": {
+          "description": "Top-level non-method items.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "items"
+      ],
+      "title": "FolderContent",
+      "type": "object"
+    },
+    "InstallationFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Installation file.",
+          "title": "File",
+          "type": "string"
+        },
+        "what": {
+          "description": "Expected content.",
+          "title": "What",
+          "type": "string"
+        },
+        "state": {
+          "description": "State of the expected content.",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "what",
+        "state"
+      ],
+      "title": "InstallationFile",
+      "type": "object"
+    },
+    "InstallationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "what": {
+          "description": "Non-blocking installation observation.",
+          "title": "What",
+          "type": "string"
+        },
+        "fix": {
+          "description": "Suggested action.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "what",
+        "fix"
+      ],
+      "title": "InstallationInfo",
+      "type": "object"
+    },
+    "InvalidAnswers": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Invalid answers error.",
+          "title": "Error",
+          "type": "string"
+        },
+        "problems": {
+          "description": "Answer validation problems.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "error",
+        "problems"
+      ],
+      "title": "InvalidAnswers",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "MigrationHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "File containing an assumption.",
+          "title": "Path",
+          "type": "string"
+        },
+        "text": {
+          "description": "Tagged assumption text.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "text"
+      ],
+      "title": "MigrationHypothesis",
+      "type": "object"
+    },
+    "MigrationOperation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Migration kind.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "description": "Affected path.",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "title": "MigrationOperation",
+      "type": "object"
+    },
+    "MigrationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "description": "Migration version.",
+          "title": "Version",
+          "type": "string"
+        },
+        "summary": {
+          "description": "French summary lines from the migration declaration.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Summary",
+          "type": "array"
+        },
+        "operations": {
+          "description": "Operations that changed files.",
+          "items": {
+            "$ref": "#/$defs/MigrationOperation"
+          },
+          "title": "Operations",
+          "type": "array"
+        },
+        "files_created": {
+          "description": "Created files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Files Created",
+          "type": "array"
+        },
+        "files_edited": {
+          "description": "Edited files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Files Edited",
+          "type": "array"
+        },
+        "files_removed": {
+          "description": "Removed files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Files Removed",
+          "type": "array"
+        },
+        "hypotheses": {
+          "description": "Assumptions made while migrating.",
+          "items": {
+            "$ref": "#/$defs/MigrationHypothesis"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "notes": {
+          "description": "Migration notes.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "summary",
+        "operations",
+        "files_created",
+        "files_edited",
+        "files_removed",
+        "hypotheses",
+        "notes"
+      ],
+      "title": "MigrationReport",
+      "type": "object"
+    },
+    "MoveToInboxResult": {
+      "additionalProperties": false,
+      "properties": {
+        "moves": {
+          "description": "Items moved or planned to move.",
+          "items": {
+            "$ref": "#/$defs/RenamePair"
+          },
+          "title": "Moves",
+          "type": "array"
+        },
+        "skipped": {
+          "description": "Items not moved.",
+          "items": {
+            "$ref": "#/$defs/SkippedMove"
+          },
+          "title": "Skipped",
+          "type": "array"
+        },
+        "ignored_after": {
+          "description": "Files ignored by git after the move.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ignored After",
+          "type": "array"
+        },
+        "applied": {
+          "description": "Whether moves were applied.",
+          "title": "Applied",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "moves",
+        "skipped",
+        "ignored_after",
+        "applied"
+      ],
+      "title": "MoveToInboxResult",
+      "type": "object"
+    },
+    "OperationError": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Failed operation path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "error": {
+          "description": "Operation failure.",
+          "title": "Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "error"
+      ],
+      "title": "OperationError",
+      "type": "object"
+    },
+    "Prerequisite": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Required tool or git identity.",
+          "title": "Name",
+          "type": "string"
+        },
+        "found": {
+          "description": "Whether it was found.",
+          "title": "Found",
+          "type": "boolean"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Detected version.",
+          "title": "Version"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Minimum version, when required.",
+          "title": "Minimum"
+        },
+        "level": {
+          "description": "Ok, info, warning or error.",
+          "title": "Level",
+          "type": "string"
+        },
+        "how_to_install": {
+          "description": "Installation or repair hint.",
+          "title": "How To Install",
+          "type": "string"
+        },
+        "missing": {
+          "default": [],
+          "description": "Missing identity keys, only for git identity.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "description": "Optional client installation note.",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "found",
+        "version",
+        "minimum",
+        "level",
+        "how_to_install"
+      ],
+      "title": "Prerequisite",
+      "type": "object"
+    },
+    "RenamePair": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Original path or ID.",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Replacement path or ID.",
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "RenamePair",
+      "type": "object"
+    },
+    "RepositoryState": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "branch": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Branch as declared, malformed values retained."
+        },
+        "remote": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Remote as declared, malformed values retained."
+        },
+        "state": {
+          "description": "Embedded, missing, current, behind or unknown.",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "branch",
+        "remote",
+        "state"
+      ],
+      "title": "RepositoryState",
+      "type": "object"
+    },
+    "SetupOperation": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "description": "Installation operation name.",
+          "title": "Op",
+          "type": "string"
+        },
+        "path": {
+          "description": "Target path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "source": {
+          "default": "",
+          "description": "Source path for a copy.",
+          "title": "Source",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Why an operation is skipped or removed.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "from": {
+          "default": "",
+          "description": "Original path for a move or rename.",
+          "title": "From",
+          "type": "string"
+        },
+        "adds": {
+          "default": [],
+          "description": "Configuration keys added.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Adds",
+          "type": "array"
+        },
+        "version": {
+          "default": "",
+          "description": "Version recorded in a briefing operation.",
+          "title": "Version",
+          "type": "string"
+        },
+        "lines": {
+          "default": [],
+          "description": "Lines added to the ignore file.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "remote": {
+          "default": "",
+          "description": "Remote for a clone.",
+          "title": "Remote",
+          "type": "string"
+        },
+        "branch": {
+          "default": "",
+          "description": "Branch for a clone.",
+          "title": "Branch",
+          "type": "string"
+        },
+        "paths": {
+          "default": [],
+          "description": "Installation paths recorded in the manifest.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "agent": {
+          "default": "",
+          "description": "Agent to generate.",
+          "title": "Agent",
+          "type": "string"
+        },
+        "migration": {
+          "default": "",
+          "description": "Migration version.",
+          "title": "Migration",
+          "type": "string"
+        },
+        "index": {
+          "default": 0,
+          "description": "Migration operation index.",
+          "title": "Index",
+          "type": "integer"
+        },
+        "kind": {
+          "default": "",
+          "description": "Migration operation kind.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "changes": {
+          "default": false,
+          "description": "Whether the migration changes anything.",
+          "title": "Changes",
+          "type": "boolean"
+        },
+        "creates": {
+          "default": [],
+          "description": "Created files planned by a migration.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Creates",
+          "type": "array"
+        },
+        "edits": {
+          "default": [],
+          "description": "Edited files planned by a migration.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Edits",
+          "type": "array"
+        },
+        "removes": {
+          "default": [],
+          "description": "Removed files planned by a migration.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Removes",
+          "type": "array"
+        },
+        "hypotheses": {
+          "default": 0,
+          "description": "Number of migration assumptions.",
+          "title": "Hypotheses",
+          "type": "integer"
+        },
+        "notes": {
+          "default": [],
+          "description": "Migration notes.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "path"
+      ],
+      "title": "SetupOperation",
+      "type": "object"
+    },
+    "SetupResult": {
+      "additionalProperties": false,
+      "properties": {
+        "vault_root": {
+          "description": "Absolute vault root.",
+          "title": "Vault Root",
+          "type": "string"
+        },
+        "source": {
+          "description": "Vault or package as the source.",
+          "title": "Source",
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/$defs/VersionState",
+          "description": "Installed and available versions."
+        },
+        "prerequisites": {
+          "description": "Prerequisite warnings and errors.",
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "answers_needed": {
+          "description": "Unanswered configuration keys.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Answers Needed",
+          "type": "array"
+        },
+        "plan": {
+          "description": "Ordered installation operations.",
+          "items": {
+            "$ref": "#/$defs/SetupOperation"
+          },
+          "title": "Plan",
+          "type": "array"
+        },
+        "skipped": {
+          "description": "Skipped operations.",
+          "items": {
+            "$ref": "#/$defs/SetupOperation"
+          },
+          "title": "Skipped",
+          "type": "array"
+        },
+        "applied": {
+          "description": "Whether the plan was applied.",
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "error": {
+          "default": "",
+          "description": "Refusal when an older package is applied.",
+          "title": "Error",
+          "type": "string"
+        },
+        "errors": {
+          "default": [],
+          "description": "Operation errors on apply.",
+          "items": {
+            "$ref": "#/$defs/OperationError"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "migrated": {
+          "default": [],
+          "description": "Migration execution reports.",
+          "items": {
+            "$ref": "#/$defs/MigrationReport"
+          },
+          "title": "Migrated",
+          "type": "array"
+        },
+        "removed": {
+          "default": [],
+          "description": "Removed files on apply.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Removed",
+          "type": "array"
+        },
+        "moved": {
+          "default": [],
+          "description": "Moved folders on apply.",
+          "items": {
+            "$ref": "#/$defs/RenamePair"
+          },
+          "title": "Moved",
+          "type": "array"
+        },
+        "renamed": {
+          "default": [],
+          "description": "Renamed files on apply.",
+          "items": {
+            "$ref": "#/$defs/RenamePair"
+          },
+          "title": "Renamed",
+          "type": "array"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SetupStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Resulting setup status on apply."
+        }
+      },
+      "required": [
+        "vault_root",
+        "source",
+        "version",
+        "prerequisites",
+        "answers_needed",
+        "plan",
+        "skipped",
+        "applied"
+      ],
+      "title": "SetupResult",
+      "type": "object"
+    },
+    "SetupStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "vault_root": {
+          "description": "Absolute vault root.",
+          "title": "Vault Root",
+          "type": "string"
+        },
+        "installed": {
+          "description": "Whether the manifest exists.",
+          "title": "Installed",
+          "type": "boolean"
+        },
+        "version": {
+          "$ref": "#/$defs/VersionState",
+          "description": "Installed and available versions and briefing state."
+        },
+        "prerequisites": {
+          "description": "Tool and identity checks.",
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "config": {
+          "$ref": "#/$defs/ConfigState",
+          "description": "Configuration answers."
+        },
+        "agents": {
+          "description": "Generated agent states.",
+          "items": {
+            "$ref": "#/$defs/AgentState"
+          },
+          "title": "Agents",
+          "type": "array"
+        },
+        "overrides": {
+          "description": "Customization problems.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Overrides",
+          "type": "array"
+        },
+        "repositories": {
+          "description": "Repository clone states.",
+          "items": {
+            "$ref": "#/$defs/RepositoryState"
+          },
+          "title": "Repositories",
+          "type": "array"
+        },
+        "files": {
+          "description": "Missing or stale installation files.",
+          "items": {
+            "$ref": "#/$defs/InstallationFile"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "env_tracked": {
+          "description": "Whether the environment file is tracked.",
+          "title": "Env Tracked",
+          "type": "boolean"
+        },
+        "logs_tracked": {
+          "description": "Whether usage logs are tracked.",
+          "title": "Logs Tracked",
+          "type": "boolean"
+        },
+        "misplaced": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Correct root when invoked inside a product folder.",
+          "title": "Misplaced"
+        },
+        "content": {
+          "$ref": "#/$defs/FolderContent",
+          "description": "Non-method content at the root."
+        },
+        "installation": {
+          "description": "Paths owned by installation.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Installation",
+          "type": "array"
+        },
+        "info": {
+          "description": "Non-blocking installation information.",
+          "items": {
+            "$ref": "#/$defs/InstallationInfo"
+          },
+          "title": "Info",
+          "type": "array"
+        },
+        "complete": {
+          "description": "Whether setup is complete.",
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "next": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Next action, null when complete.",
+          "title": "Next"
+        }
+      },
+      "required": [
+        "vault_root",
+        "installed",
+        "version",
+        "prerequisites",
+        "config",
+        "agents",
+        "overrides",
+        "repositories",
+        "files",
+        "env_tracked",
+        "logs_tracked",
+        "misplaced",
+        "content",
+        "installation",
+        "info",
+        "complete",
+        "next"
+      ],
+      "title": "SetupStatus",
+      "type": "object"
+    },
+    "SkippedMove": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Item left at the vault root.",
+          "title": "From",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Reason it was not moved.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "reason"
+      ],
+      "title": "SkippedMove",
+      "type": "object"
+    },
+    "VersionState": {
+      "additionalProperties": false,
+      "properties": {
+        "installed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Installed method version.",
+          "title": "Installed"
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Available package version.",
+          "title": "Package"
+        },
+        "state": {
+          "default": "",
+          "description": "Version comparison, on status only.",
+          "title": "State",
+          "type": "string"
+        },
+        "briefed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last briefed version, on status only.",
+          "title": "Briefed"
+        },
+        "pending": {
+          "default": [],
+          "description": "Unbriefed versions, on status only.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pending",
+          "type": "array"
+        }
+      },
+      "required": [
+        "installed",
+        "package"
+      ],
+      "title": "VersionState",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/SetupStatus"
+    },
+    {
+      "$ref": "#/$defs/SetupResult"
+    },
+    {
+      "$ref": "#/$defs/InvalidAnswers"
+    },
+    {
+      "$ref": "#/$defs/BriefedResult"
+    },
+    {
+      "$ref": "#/$defs/MoveToInboxResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

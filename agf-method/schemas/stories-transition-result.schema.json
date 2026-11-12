@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GateFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "Gate rule name.",
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Diagnostic severity.",
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "description": "Why the gate failed.",
+          "title": "Message",
+          "type": "string"
+        },
+        "line": {
+          "default": 0,
+          "description": "Line when known.",
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule",
+        "severity",
+        "message"
+      ],
+      "title": "GateFinding",
+      "type": "object"
+    },
+    "PendingStory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Story ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "to_confirm": {
+          "description": "Lines still to confirm for this story.",
+          "items": {
+            "type": "string"
+          },
+          "title": "To Confirm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "to_confirm"
+      ],
+      "title": "PendingStory",
+      "type": "object"
+    },
+    "StoryGateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Story ID.",
+          "title": "Id"
+        },
+        "file": {
+          "description": "Vault-relative story path.",
+          "title": "File",
+          "type": "string"
+        },
+        "findings": {
+          "description": "Story gate findings.",
+          "items": {
+            "$ref": "#/$defs/GateFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "script_passed": {
+          "description": "Passed script gate lines.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Script Passed",
+          "type": "array"
+        },
+        "script_failed": {
+          "description": "Failed script gate lines.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Script Failed",
+          "type": "array"
+        },
+        "validator_review": {
+          "description": "Review-only validator lines.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Validator Review",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "findings",
+        "script_passed",
+        "script_failed",
+        "validator_review"
+      ],
+      "title": "StoryGateResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Feature ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "to": {
+      "description": "Requested story status.",
+      "title": "To",
+      "type": "string"
+    },
+    "written": {
+      "description": "Whether any story was written.",
+      "title": "Written",
+      "type": "boolean"
+    },
+    "stories": {
+      "description": "Results of the mechanical checks per story.",
+      "items": {
+        "$ref": "#/$defs/StoryGateResult"
+      },
+      "title": "Stories",
+      "type": "array"
+    },
+    "to_confirm": {
+      "description": "Remaining review lines, deduplicated.",
+      "items": {
+        "type": "string"
+      },
+      "title": "To Confirm",
+      "type": "array"
+    },
+    "ready": {
+      "description": "Stories actually moved to ready.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Ready",
+      "type": "array"
+    },
+    "pending": {
+      "description": "Stories still awaiting confirmation.",
+      "items": {
+        "$ref": "#/$defs/PendingStory"
+      },
+      "title": "Pending",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "to",
+    "written",
+    "stories",
+    "to_confirm",
+    "ready",
+    "pending"
+  ],
+  "title": "StoriesTransitionResult",
+  "type": "object"
+}

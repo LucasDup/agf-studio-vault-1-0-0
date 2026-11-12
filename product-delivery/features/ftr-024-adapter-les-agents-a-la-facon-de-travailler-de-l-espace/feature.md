@@ -3,9 +3,11 @@ id: ftr-024
 type: feature
 title: Adapter les agents à la façon de travailler de l'espace
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-002]
 ---
 
@@ -20,18 +22,18 @@ Cette préparation rend le périmètre vérifiable sans prétendre qu'il est acc
 
 L'équipe relit puis applique ses propres instructions et connaissances aux agents de son espace.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Personnalisation par la conversation et les skills existants.
 - Relecture du périmètre affecté et application après approbation.
 
-**Hors périmètre**
+**Exclu**
 
 - Un second éditeur de configuration qui contourne les skills.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

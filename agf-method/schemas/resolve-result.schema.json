@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ConfigProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "default": "",
+          "description": "Configuration source file, when known.",
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Configuration key, when known.",
+          "title": "Key",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Validation problem.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "fix": {
+          "default": "",
+          "description": "Suggested fix, when available.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ConfigProblem",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "values": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "description": "Resolved TOML values or requested dotted keys; their schemas remain TOML-owned.",
+      "title": "Values",
+      "type": "object"
+    },
+    "problems": {
+      "description": "Configuration or override defects.",
+      "items": {
+        "$ref": "#/$defs/ConfigProblem"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "values",
+    "problems"
+  ],
+  "title": "ResolveResult",
+  "type": "object"
+}

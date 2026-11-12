@@ -3,9 +3,11 @@ id: ftr-012
 type: feature
 title: Retrouver et lire les artefacts dans un espace à onglets
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: navigation
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -19,7 +21,7 @@ Les membres de l'espace doivent pouvoir retrouver et comparer les artefacts sans
 
 Un membre retrouve un artefact dans l'arbre ou par son titre ou son ID, le lit en rendu dans un onglet, en compare plusieurs et retrouve sa lecture après masquage, sans conversation nécessaire. Une démonstration sur le vault réel prouve le résultat ; aucun KPI chiffré n'est imposé.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -28,13 +30,13 @@ Un membre retrouve un artefact dans l'arbre ou par son titre ou son ID, le lit e
 - Masquage et restauration du panneau central, positions de lecture et isolation entre espaces.
 - Aperçu conservé avec comptes et filtre par statut ; liste filtrée accessible au centre ; repositories sous Méthode, journal dans le contexte de l’artefact, historique dans la lecture ; aucun accès global Tous les artefacts ni journal.
 
-**Hors périmètre**
+**Exclu**
 
 - Conversation, brouillons, références issues de conversation, invitations à reprendre une question, explications Méthode et relecture Git : restent dans ftr-011, sans suppression de leurs critères.
 - Les trois entrées Méthode sont visibles avec l'indication « Explications à venir » ; aucune lecture des fichiers techniques ni fausse page explicative n'est livrée ici.
 - Recherche dans le corps, édition, persistance après rechargement ou reconnexion, nouveau service serveur de recherche.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Réutiliser les interfaces déjà consommées de liste, détail, aperçu et historique, sans évolution de leur contrat ; ne pas déduire une implémentation d'une déclaration OpenAPI.
 - Conserver les comportements de req-015, req-016, req-017, req-018, req-030 et les contraintes de req-038. sc-004 reste une lecture rendue assainie.

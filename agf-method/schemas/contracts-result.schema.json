@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ContractChange": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "description": "Interface name; JSON name retained for compatibility.",
+          "title": "Contract",
+          "type": "string"
+        },
+        "file": {
+          "description": "Location of the interface change.",
+          "title": "File",
+          "type": "string"
+        },
+        "nature": {
+          "description": "Kind of change as stored.",
+          "title": "Nature",
+          "type": "string"
+        },
+        "story": {
+          "description": "Story assigned to the change.",
+          "title": "Story",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract",
+        "file",
+        "nature",
+        "story"
+      ],
+      "title": "ContractChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "description": "Feature or story requested.",
+      "title": "Id",
+      "type": "string"
+    },
+    "contracts": {
+      "description": "Interface changes in table order.",
+      "items": {
+        "$ref": "#/$defs/ContractChange"
+      },
+      "title": "Contracts",
+      "type": "array"
+    },
+    "problems": {
+      "description": "Rows assigning an unknown or unrelated story.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "contracts",
+    "problems"
+  ],
+  "title": "ContractsResult",
+  "type": "object"
+}

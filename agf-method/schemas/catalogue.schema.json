@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CatalogueAgent": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Agent name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "file": {
+          "description": "Agent file.",
+          "title": "File",
+          "type": "string"
+        },
+        "shipped": {
+          "description": "Whether this is a shipped agent.",
+          "title": "Shipped",
+          "type": "boolean"
+        },
+        "supervisor": {
+          "description": "Whether this is the supervisor.",
+          "title": "Supervisor",
+          "type": "boolean"
+        },
+        "icon": {
+          "description": "Agent icon.",
+          "title": "Icon",
+          "type": "string"
+        },
+        "title": {
+          "description": "Agent role title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "description": "Agent description.",
+          "title": "Description",
+          "type": "string"
+        },
+        "problems": {
+          "description": "Missing sections or invalid menu references.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "file",
+        "shipped",
+        "supervisor",
+        "icon",
+        "title",
+        "description",
+        "problems"
+      ],
+      "title": "CatalogueAgent",
+      "type": "object"
+    },
+    "CatalogueAgentsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "agents": {
+          "description": "Discovered agents.",
+          "items": {
+            "$ref": "#/$defs/CatalogueAgent"
+          },
+          "title": "Agents",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Cross-catalogue defects.",
+          "items": {
+            "$ref": "#/$defs/CatalogueProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agents",
+        "problems"
+      ],
+      "title": "CatalogueAgentsResult",
+      "type": "object"
+    },
+    "CatalogueProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Agent or skill.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Conflicting or reserved name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "file": {
+          "description": "Source path.",
+          "title": "File",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Catalogue defect.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "file",
+        "reason"
+      ],
+      "title": "CatalogueProblem",
+      "type": "object"
+    },
+    "CatalogueSkill": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Skill name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "file": {
+          "description": "Skill file.",
+          "title": "File",
+          "type": "string"
+        },
+        "description": {
+          "description": "Skill description.",
+          "title": "Description",
+          "type": "string"
+        },
+        "user-invocable": {
+          "description": "Whether the skill appears in the slash menu.",
+          "title": "User-Invocable",
+          "type": "boolean"
+        },
+        "shipped": {
+          "description": "Whether the manifest declares this skill.",
+          "title": "Shipped",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "file",
+        "description",
+        "user-invocable",
+        "shipped"
+      ],
+      "title": "CatalogueSkill",
+      "type": "object"
+    },
+    "CatalogueSkillsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "skills": {
+          "description": "Discovered skills.",
+          "items": {
+            "$ref": "#/$defs/CatalogueSkill"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Cross-catalogue defects.",
+          "items": {
+            "$ref": "#/$defs/CatalogueProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "skills",
+        "problems"
+      ],
+      "title": "CatalogueSkillsResult",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CatalogueAgentsResult"
+    },
+    {
+      "$ref": "#/$defs/CatalogueSkillsResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

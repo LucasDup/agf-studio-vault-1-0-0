@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "IncomingArtefact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact ID.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact type.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Citing artefact status.",
+          "title": "Status"
+        },
+        "field": {
+          "description": "Field that stores the link, or body for prose.",
+          "title": "Field",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "field"
+      ],
+      "title": "IncomingArtefact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "description": "Target ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "incoming": {
+      "description": "Artefacts linking to the target.",
+      "items": {
+        "$ref": "#/$defs/IncomingArtefact"
+      },
+      "title": "Incoming",
+      "type": "array"
+    },
+    "promoted": {
+      "default": false,
+      "description": "Computed promotion, only for opportunities.",
+      "title": "Promoted",
+      "type": "boolean"
+    },
+    "criteria": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "description": "Criterion citation counts, only for requirements.",
+      "title": "Criteria",
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "incoming"
+  ],
+  "title": "IncomingResult",
+  "type": "object"
+}

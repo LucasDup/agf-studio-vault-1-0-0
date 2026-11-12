@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "description": "Projection used for feedback throttling, including partial and externally written records.\n\nBefore D43, count_asks ignored all fields other than timestamp and data.type, accepted any\nJSON timestamp via str(), and skipped malformed JSON. Keep that behavior explicitly.\nNew method-written usage records use UsageRecord and its timezone-aware timestamp validator.",
+  "properties": {
+    "timestamp": {
+      "$ref": "#/$defs/JsonValue",
+      "description": "Legacy timestamp as read, without stricter date parsing."
+    },
+    "event_type": {
+      "$ref": "#/$defs/JsonValue",
+      "description": "Projected data.type, null when data is absent or not an object."
+    }
+  },
+  "required": [
+    "timestamp",
+    "event_type"
+  ],
+  "title": "UsageObservation",
+  "type": "object"
+}

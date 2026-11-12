@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FileLine": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Vault-relative file path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Source line.",
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "line"
+      ],
+      "title": "FileLine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "default": 1,
+      "description": "Present on read-only next only.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "artefact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact receiving or holding the entry.",
+      "title": "Artefact"
+    },
+    "entry": {
+      "description": "Local entry ID.",
+      "title": "Entry",
+      "type": "string"
+    },
+    "ref": {
+      "description": "Artefact-qualified reference.",
+      "title": "Ref",
+      "type": "string"
+    },
+    "file": {
+      "default": "",
+      "description": "Written artefact or history path; absent for next.",
+      "title": "File",
+      "type": "string"
+    },
+    "line": {
+      "default": 0,
+      "description": "Written line, for insertion and correction.",
+      "title": "Line",
+      "type": "integer"
+    },
+    "state": {
+      "default": "",
+      "description": "New question state, including partial.",
+      "title": "State",
+      "type": "string"
+    },
+    "partial": {
+      "default": [],
+      "description": "Partial answer references.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Partial",
+      "type": "array"
+    },
+    "quoted": {
+      "default": [],
+      "description": "Other lines quoting the corrected wording.",
+      "items": {
+        "$ref": "#/$defs/FileLine"
+      },
+      "title": "Quoted",
+      "type": "array"
+    }
+  },
+  "required": [
+    "artefact",
+    "entry",
+    "ref"
+  ],
+  "title": "EntryChange",
+  "type": "object"
+}

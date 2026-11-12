@@ -3,9 +3,11 @@ id: ftr-010
 type: feature
 title: Une interface au design de la factory, de l'accueil au diff
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on:
   - ftr-003
   - ftr-005
@@ -23,7 +25,7 @@ Les product owners et les business analysts de l'équipe lisent chaque jour cet 
 
 Un product owner ouvre son espace et reconnaît le design de la factory sur chaque écran existant, de l'aperçu à la comparaison de deux versions, sans rien lire d'autre que le texte des artefacts : une démonstration de ces écrans, à 1440 px, montre les trois polices, le bandeau de l'espace, la pastille unique et les états dessinés ; la preuve est cette démonstration, acceptée par le product owner.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -33,14 +35,14 @@ Un product owner ouvre son espace et reconnaît le design de la factory sur chaq
 - L'aperçu en chiffres avec le statut choisi par sa pastille, et la liste des artefacts en groupes repliables par type (`req-072`, `req-073`).
 - La page d'un artefact en colonne avec son panneau de liens, et les différences entre deux versions lues comme du texte rendu (`req-074`, `req-075`).
 
-**Hors périmètre**
+**Exclu**
 
 - L'écran de choix du vault : `req-028#ac2` l'a déjà retiré de la tranche locale et `ftr-005` le livre ; cette feature ne le refait pas.
 - Les écrans qui ne sont pas construits (graphe, journal des décisions, conversation, connexion) : ils adoptent le bandeau et les tokens quand `ftr-006` et les autres features les construisent.
 - Un écran étroit : la largeur minimale reste 1280 px (`experience#d6`) ; le mode sombre aussi (`design#q17`).
 - Le contenu et le comportement des écrans, déjà décrits : `req-015` à `req-021`, `req-024`, `req-025`, `req-030`, et les dates de la frise en JJ/MM/AAAA, `req-064`.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les composants s'écrivent avec les classes et les tokens du design system « Agentic Factory », sans bibliothèque de composants ; les polices sont servies par l'application (`design#d10`, `design#d11`, `adr-001`).
 - Les identifiants de test des écrans déjà livrés ne changent pas : un nouvel élément prend une nouvelle ligne (`sc-003`).

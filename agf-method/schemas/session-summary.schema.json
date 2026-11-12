@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Session name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "memlog": {
+      "description": "Session file path.",
+      "title": "Memlog",
+      "type": "string"
+    },
+    "topic": {
+      "description": "Session topic.",
+      "title": "Topic",
+      "type": "string"
+    },
+    "goal": {
+      "description": "Session goal.",
+      "title": "Goal",
+      "type": "string"
+    },
+    "entries": {
+      "description": "Number of entries.",
+      "title": "Entries",
+      "type": "integer"
+    },
+    "idle_days": {
+      "description": "Days since the last entry.",
+      "title": "Idle Days",
+      "type": "integer"
+    },
+    "stale": {
+      "description": "Whether the idle threshold was reached.",
+      "title": "Stale",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "memlog",
+    "topic",
+    "goal",
+    "entries",
+    "idle_days",
+    "stale"
+  ],
+  "title": "SessionSummary",
+  "type": "object"
+}

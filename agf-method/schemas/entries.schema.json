@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "EntriesBatch": {
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "description": "Ordered results of the atomic batch.",
+          "items": {
+            "$ref": "#/$defs/EntryChange"
+          },
+          "title": "Results",
+          "type": "array"
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "title": "EntriesBatch",
+      "type": "object"
+    },
+    "EntriesList": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "artefact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact whose entries are listed.",
+          "title": "Artefact"
+        },
+        "decisions": {
+          "description": "Decision entries in file order.",
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "title": "Decisions",
+          "type": "array"
+        },
+        "questions": {
+          "description": "Question entries in file order.",
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "artefact",
+        "decisions",
+        "questions"
+      ],
+      "title": "EntriesList",
+      "type": "object"
+    },
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Local decision or question ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Artefact-qualified entry reference.",
+          "title": "Ref",
+          "type": "string"
+        },
+        "date": {
+          "description": "Stored entry date, retained even when malformed.",
+          "title": "Date",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Question state, null for a decision.",
+          "title": "State"
+        },
+        "text": {
+          "description": "Entry text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "French entry fields, a user-authored vocabulary.",
+          "title": "Fields",
+          "type": "object"
+        },
+        "file": {
+          "description": "Vault-relative artefact or history file.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Line of the entry.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "location": {
+          "description": "Artefact or history.",
+          "title": "Location",
+          "type": "string"
+        },
+        "origin": {
+          "description": "History origin, empty in the artefact.",
+          "title": "Origin",
+          "type": "string"
+        },
+        "reason": {
+          "description": "History reason, empty in the artefact.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "malformed": {
+          "description": "Whether the original entry is malformed.",
+          "title": "Malformed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "ref",
+        "date",
+        "state",
+        "text",
+        "fields",
+        "file",
+        "line",
+        "location",
+        "origin",
+        "reason",
+        "malformed"
+      ],
+      "title": "Entry",
+      "type": "object"
+    },
+    "EntryChange": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "default": 1,
+          "description": "Present on read-only next only.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "artefact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact receiving or holding the entry.",
+          "title": "Artefact"
+        },
+        "entry": {
+          "description": "Local entry ID.",
+          "title": "Entry",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Artefact-qualified reference.",
+          "title": "Ref",
+          "type": "string"
+        },
+        "file": {
+          "default": "",
+          "description": "Written artefact or history path; absent for next.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "default": 0,
+          "description": "Written line, for insertion and correction.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "state": {
+          "default": "",
+          "description": "New question state, including partial.",
+          "title": "State",
+          "type": "string"
+        },
+        "partial": {
+          "default": [],
+          "description": "Partial answer references.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Partial",
+          "type": "array"
+        },
+        "quoted": {
+          "default": [],
+          "description": "Other lines quoting the corrected wording.",
+          "items": {
+            "$ref": "#/$defs/FileLine"
+          },
+          "title": "Quoted",
+          "type": "array"
+        }
+      },
+      "required": [
+        "artefact",
+        "entry",
+        "ref"
+      ],
+      "title": "EntryChange",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "FileLine": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Vault-relative file path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Source line.",
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "line"
+      ],
+      "title": "FileLine",
+      "type": "object"
+    },
+    "TraceLine": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "UTC date of the run record.",
+          "title": "Date",
+          "type": "string"
+        },
+        "run": {
+          "description": "Workflow ID/run ID.",
+          "title": "Run",
+          "type": "string"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Declared repository names and commits.",
+          "title": "Versions",
+          "type": "object"
+        },
+        "stages": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Build and test stages in their prescribed order.",
+          "title": "Stages",
+          "type": "object"
+        }
+      },
+      "required": [
+        "date",
+        "run",
+        "versions",
+        "stages"
+      ],
+      "title": "TraceLine",
+      "type": "object"
+    },
+    "TraceResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "default": 1,
+          "description": "JSON shape version, present only on reads.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "story": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Story ID.",
+          "title": "Story"
+        },
+        "lines": {
+          "default": [],
+          "description": "Recorded trace lines, oldest first, on reads.",
+          "items": {
+            "$ref": "#/$defs/TraceLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "line": {
+          "default": "",
+          "description": "Appended Markdown line, on writes.",
+          "title": "Line",
+          "type": "string"
+        },
+        "date": {
+          "default": "",
+          "description": "UTC date of the appended trace, on writes.",
+          "title": "Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "story"
+      ],
+      "title": "TraceResult",
+      "type": "object"
+    },
+    "VerdictResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "feature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Feature ID.",
+          "title": "Feature"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latest verdict, including an unrecognized stored value; null when absent.",
+          "title": "Verdict"
+        },
+        "acceptance_tests": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Recorded repository@commit, null when absent.",
+          "title": "Acceptance Tests"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Role recording the verdict.",
+          "title": "By"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored decision date.",
+          "title": "Date"
+        }
+      },
+      "required": [
+        "version",
+        "feature",
+        "verdict",
+        "acceptance_tests",
+        "by",
+        "date"
+      ],
+      "title": "VerdictResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/EntriesList"
+    },
+    {
+      "$ref": "#/$defs/EntryChange"
+    },
+    {
+      "$ref": "#/$defs/EntriesBatch"
+    },
+    {
+      "$ref": "#/$defs/VerdictResult"
+    },
+    {
+      "$ref": "#/$defs/TraceResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

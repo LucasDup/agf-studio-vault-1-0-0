@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AllocatedId": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Allocated artefact ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "slug": {
+          "description": "ASCII file slug.",
+          "title": "Slug",
+          "type": "string"
+        },
+        "file": {
+          "description": "File name.",
+          "title": "File",
+          "type": "string"
+        },
+        "path": {
+          "description": "Vault-relative target path.",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "file",
+        "path"
+      ],
+      "title": "AllocatedId",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "results": {
+      "description": "Batch allocations in input order.",
+      "items": {
+        "$ref": "#/$defs/AllocatedId"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "results"
+  ],
+  "title": "AllocatedIds",
+  "type": "object"
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AgentState": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "description": "Agent name.",
+          "title": "Agent",
+          "type": "string"
+        },
+        "file": {
+          "description": "Generated file path.",
+          "title": "File",
+          "type": "string"
+        },
+        "status": {
+          "description": "Current, differs, missing, kept or written.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "file",
+        "status"
+      ],
+      "title": "AgentState",
+      "type": "object"
+    },
+    "AgentsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "agents": {
+          "description": "Agent generation or comparison results.",
+          "items": {
+            "$ref": "#/$defs/AgentState"
+          },
+          "title": "Agents",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Invalid customizations.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        },
+        "applied": {
+          "default": false,
+          "description": "Whether generation wrote files, only on generate.",
+          "title": "Applied",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "agents",
+        "problems"
+      ],
+      "title": "AgentsResult",
+      "type": "object"
+    },
+    "ConfigProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "default": "",
+          "description": "Configuration source file, when known.",
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Configuration key, when known.",
+          "title": "Key",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Validation problem.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "fix": {
+          "default": "",
+          "description": "Suggested fix, when available.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ConfigProblem",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/AgentsResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

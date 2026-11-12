@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Agent name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "file": {
+      "description": "Agent file.",
+      "title": "File",
+      "type": "string"
+    },
+    "shipped": {
+      "description": "Whether this is a shipped agent.",
+      "title": "Shipped",
+      "type": "boolean"
+    },
+    "supervisor": {
+      "description": "Whether this is the supervisor.",
+      "title": "Supervisor",
+      "type": "boolean"
+    },
+    "icon": {
+      "description": "Agent icon.",
+      "title": "Icon",
+      "type": "string"
+    },
+    "title": {
+      "description": "Agent role title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "description": "Agent description.",
+      "title": "Description",
+      "type": "string"
+    },
+    "problems": {
+      "description": "Missing sections or invalid menu references.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "file",
+    "shipped",
+    "supervisor",
+    "icon",
+    "title",
+    "description",
+    "problems"
+  ],
+  "title": "CatalogueAgent",
+  "type": "object"
+}

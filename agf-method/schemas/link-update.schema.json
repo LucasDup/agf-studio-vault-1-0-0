@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file": {
+      "description": "File requiring rewritten links.",
+      "title": "File",
+      "type": "string"
+    },
+    "links": {
+      "description": "Number of replacements.",
+      "title": "Links",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "file",
+    "links"
+  ],
+  "title": "LinkUpdate",
+  "type": "object"
+}

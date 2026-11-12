@@ -8,9 +8,9 @@ Les templates sont verrouillés : un artefact garde la même structure d'un prod
 
 | Type | ID | Responsable | Statuts | Où |
 |---|---|---|---|---|
-| opportunity : une demande ou un irritant du métier | `opp-<nnn>` | PM | `new`, `exploring`, `promoted`, `parked`, `dropped` | `product-knowledge/opportunities/` |
+| opportunity : une demande ou un irritant du métier | `opp-<nnn>` | PM | `new`, `exploring`, `validated`, `dropped` (`promoted`, `committed` et `delivered` sont calculés) | `product-knowledge/opportunities/` |
 | PRD : finalité, vision, utilisateurs, périmètre (document vivant) | aucun | PM | `draft`, `active` | `product-knowledge/PRD.md` |
-| KPI : un résultat mesuré, sa formule, sa cible | `kpi-<nnn>` | PM | `draft`, `not-measurable`, `active`, `retired` | `product-knowledge/kpis/` |
+| outcome : un changement de comportement ou de perception que le produit peut influencer, et la façon de le lire, sans cible | `out-<nnn>` | PM | `draft`, `active`, `retired` | `product-knowledge/outcomes/` |
 | source : un document de l'inbox sur lequel s'appuie un artefact, figé avec son résumé | `src-<nnn>` | PM | `active`, `retired` | `product-knowledge/sources/` |
 | product glossary : les termes du domaine (document vivant) | aucun | PM | `active` | `product-knowledge/PRODUCT-GLOSSARY.md` |
 | capability : un ensemble cohérent de comportements du produit | `cap-<nom>` | Business Analyst | `draft`, `active`, `retired` | `product-knowledge/capabilities/cap-<nom>/capability.md` |
@@ -34,7 +34,7 @@ Elle cite les capabilities qu'elle traverse, et une étape peut citer une capabi
 ### Opportunity ou feature
 
 Une opportunity est une demande brute : « on nous demande quelque chose ».
-La feature est l'unité de changement : elle dit pourquoi et quel résultat on attend, et les opportunities dont elle vient sont `promoted` (calculé).
+La feature est l'unité de changement : elle dit pourquoi et quel résultat on attend, et peut nommer dans `opportunity` l'opportunity qu'elle livre (`validated` pour passer `ready`) ; elle fixe aussi son enveloppe de temps, `budget_days`, avant `ready`. Les opportunities dont viennent ses requirements sont `promoted` (calculé).
 
 ### Évolutions d'interface
 
@@ -48,6 +48,9 @@ Pas d'interface qui change : la feature écrit « Aucune. ».
 ### Citer une opération
 
 L'architecture liste ses interfaces dans le tableau « Interfaces » : celles que le produit fournit (`fournie`) et celles qu'il appelle (`consommée`, par exemple GitLab ou GitHub).
+Une ligne est un fichier de description, jamais une opération : son canal (API, événement, fichier ou base de données), l'autre application, le sens et la colonne `Spec` (`<emplacement> · <version>`).
+`agf-method links interactions` affiche la carte de ces échanges, calculée à chaque appel et jamais stockée dans le vault.
+`agf-method links roadmap` affiche de la même façon les cibles du PRD avec leur référence, puis les opportunities par horizon.
 Le fichier de description complet (OpenAPI, AsyncAPI) d'une interface consommée est copié, à une version fixée, dans `product-knowledge/architecture/interfaces/` et n'est jamais modifié ; celui d'une interface fournie reste dans son repository.
 Dans le tableau d'une feature, la colonne « Fichier » écrit `interfaces/<fichier>` pour cette copie : le contrôle du vault la cherche dans ce dossier de l'architecture, et non dans le `contracts/` de la feature.
 Une story, une feature ou une décision cite une opération entre accents graves : `` `gitlab-api#createMergeRequest` `` (l'`operationId`), ou `` `gitlab-api#POST /projects/{id}/merge_requests` `` quand le fichier n'en a pas.
@@ -60,7 +63,7 @@ Une capability est un ensemble de comportements du produit (par exemple le paiem
 Le PRD ne liste pas les capabilities et les capabilities ne listent pas leurs requirements : les dossiers sont la liste.
 Les non-functional requirements de tout le produit vivent dans `cap-nfr`, y compris un requirement que les sources numérotent comme fonctionnel (« FR-12 ») quand c'est une contrainte de qualité.
 Un requirement `proposed` peut citer, dans sa section facultative « Sources », où le comportement voulu est décrit, chaque source avec son étiquette d'origine.
-Le lien d'une opportunity vers une capability ou un KPI peut être suivi de `# [origine: <étiquette>]` (aucune commande ne la lit encore), et le périmètre du PRD d'un produit existant sépare « Livré » et « Visé ».
+Le lien d'une opportunity vers une capability ou un outcome peut être suivi de `# [origine: <étiquette>]` (aucune commande ne la lit encore), et le périmètre du PRD d'un produit existant sépare « Livré » et « Visé ».
 
 ## Les ID
 
@@ -86,7 +89,17 @@ Un lien vers du code s'écrit `<repository>:<chemin>` (voir `code.md`).
 - **`retired`**, **`dropped`** : états finaux ; pour revenir en arrière, on crée un nouvel artefact qui cite l'ancien.
 - **`blocked`** (ticket) : le ticket attend la levée d'un blocage.
 - Le PRD ne peut pas devenir `active` tant qu'une question bloquante est ouverte.
-- Un KPI est recommandé, jamais bloquant : le PRD devient `active` sans lui.
+- Un outcome est recommandé, jamais bloquant : le PRD devient `active` sans lui ; ses cibles sont les lignes du tableau `## Outcomes` du PRD, dont le responsable produit choisit le rôle (`north star`, `entrée` ou `garde-fou`) ; `agf-method check` avertit quand une `north star` manque ou est double, quand il n'y a pas de `garde-fou`, ou quand le titre ou la version d'indicateur d'une ligne n'est plus celui de l'outcome.
+
+## Une page par famille
+
+Pour comprendre un statut en mots simples (ce qu'il veut dire, qui le fait passer, ce qui le déclenche), ouvrez la page de la famille :
+
+- `statuts-besoin.md` : opportunity, outcome, source, PRD, product glossary ;
+- `statuts-specification.md` : capability, requirement, journey ;
+- `statuts-conception.md` : design, experience, screen, architecture, ADR ;
+- `statuts-livraison.md` : feature, story, spike, bug ;
+- `liens-artefacts.md` : comment les artefacts sont reliés.
 
 ## Les gates
 
@@ -111,6 +124,7 @@ Le design reste un seul fichier à la racine de `product-knowledge/`.
 Une merge request qui les touche est approuvée par une personne qui tient le rôle du responsable ; c'est une convention d'équipe, aucun fichier `CODEOWNERS` n'est écrit.
 Un changement voyage avec la merge request de la feature qui l'a causé, ou dans sa propre petite merge request quand il n'y a pas de feature (voir `git.md`).
 Un terme renommé dans le product glossary garde l'ancien mot dans « synonymes à éviter ».
+Le product glossary peut aussi porter un modèle conceptuel, un diagramme sans attribut dont chaque entité est un terme du glossaire ; `agf-method check` avertit d'une entité qui n'est le nom d'aucun terme.
 
 ## Décisions et questions ouvertes
 

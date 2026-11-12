@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "branch": {
+      "description": "Branch receiving the commit.",
+      "title": "Branch",
+      "type": "string"
+    },
+    "commit": {
+      "description": "Short commit hash.",
+      "title": "Commit",
+      "type": "string"
+    },
+    "files": {
+      "description": "Explicitly staged files.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "untracked": {
+      "default": [],
+      "description": "Bytecode untracked during installation save.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Untracked",
+      "type": "array"
+    },
+    "excluded": {
+      "default": [],
+      "description": "Installation files excluded from the save.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded",
+      "type": "array"
+    }
+  },
+  "required": [
+    "branch",
+    "commit",
+    "files"
+  ],
+  "title": "GitCommitResult",
+  "type": "object"
+}

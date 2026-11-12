@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ArtefactSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file"
+      ],
+      "title": "ArtefactSummary",
+      "type": "object"
+    },
+    "BlockingQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "artefact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact holding the question.",
+          "title": "Artefact"
+        },
+        "id": {
+          "description": "Qualified question reference.",
+          "title": "Id",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Question line.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Question text.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artefact",
+        "id",
+        "file",
+        "line",
+        "text"
+      ],
+      "title": "BlockingQuestion",
+      "type": "object"
+    },
+    "UngroupedRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "capability": {
+          "description": "Owning capability folder.",
+          "title": "Capability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file",
+        "capability"
+      ],
+      "title": "UngroupedRequirement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "counts": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "description": "Counts per type and stored status.",
+      "title": "Counts",
+      "type": "object"
+    },
+    "blocking_questions": {
+      "description": "Open blocking questions.",
+      "items": {
+        "$ref": "#/$defs/BlockingQuestion"
+      },
+      "title": "Blocking Questions",
+      "type": "array"
+    },
+    "validated_features": {
+      "description": "Features awaiting breakdown or acceptance.",
+      "items": {
+        "$ref": "#/$defs/ArtefactSummary"
+      },
+      "title": "Validated Features",
+      "type": "array"
+    },
+    "ready_features": {
+      "description": "Features ready for delivery.",
+      "items": {
+        "$ref": "#/$defs/ArtefactSummary"
+      },
+      "title": "Ready Features",
+      "type": "array"
+    },
+    "proposed_without_feature": {
+      "description": "Proposed requirements grouped by no feature.",
+      "items": {
+        "$ref": "#/$defs/UngroupedRequirement"
+      },
+      "title": "Proposed Without Feature",
+      "type": "array"
+    },
+    "promoted_opportunities": {
+      "description": "Computed promoted opportunity IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Promoted Opportunities",
+      "type": "array"
+    },
+    "committed_opportunities": {
+      "default": [],
+      "description": "Computed committed opportunity IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Committed Opportunities",
+      "type": "array"
+    },
+    "delivered_opportunities": {
+      "default": [],
+      "description": "Computed delivered opportunity IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Delivered Opportunities",
+      "type": "array"
+    },
+    "tickets_to_start": {
+      "description": "Tickets whose prerequisites permit starting.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tickets To Start",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "counts",
+    "blocking_questions",
+    "validated_features",
+    "ready_features",
+    "proposed_without_feature",
+    "promoted_opportunities",
+    "tickets_to_start"
+  ],
+  "title": "OverviewResult",
+  "type": "object"
+}

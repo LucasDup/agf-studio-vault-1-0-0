@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "MemlogAck": {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "description": "Successful operation.",
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "memlog": {
+          "description": "Session log path.",
+          "title": "Memlog",
+          "type": "string"
+        },
+        "entries": {
+          "description": "Number of entries after the operation.",
+          "title": "Entries",
+          "type": "integer"
+        },
+        "history": {
+          "default": "",
+          "description": "Shared history path, only after keep.",
+          "title": "History",
+          "type": "string"
+        },
+        "entry": {
+          "default": "",
+          "description": "Decision ID allocated by keep.",
+          "title": "Entry",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ok",
+        "memlog",
+        "entries"
+      ],
+      "title": "MemlogAck",
+      "type": "object"
+    },
+    "MemlogResult": {
+      "additionalProperties": false,
+      "properties": {
+        "memlog": {
+          "description": "Session log path.",
+          "title": "Memlog",
+          "type": "string"
+        },
+        "header": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "User-defined header strings; legacy updated timestamps have no timezone.",
+          "title": "Header",
+          "type": "object"
+        },
+        "entries": {
+          "description": "Raw entry lines, in file order.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "closed": {
+          "description": "Whether the last entry closes the session.",
+          "title": "Closed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "memlog",
+        "header",
+        "entries",
+        "closed"
+      ],
+      "title": "MemlogResult",
+      "type": "object"
+    },
+    "SessionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Session name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "memlog": {
+          "description": "Session file path.",
+          "title": "Memlog",
+          "type": "string"
+        },
+        "topic": {
+          "description": "Session topic.",
+          "title": "Topic",
+          "type": "string"
+        },
+        "goal": {
+          "description": "Session goal.",
+          "title": "Goal",
+          "type": "string"
+        },
+        "entries": {
+          "description": "Number of entries.",
+          "title": "Entries",
+          "type": "integer"
+        },
+        "idle_days": {
+          "description": "Days since the last entry.",
+          "title": "Idle Days",
+          "type": "integer"
+        },
+        "stale": {
+          "description": "Whether the idle threshold was reached.",
+          "title": "Stale",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "memlog",
+        "topic",
+        "goal",
+        "entries",
+        "idle_days",
+        "stale"
+      ],
+      "title": "SessionSummary",
+      "type": "object"
+    },
+    "SessionsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "sessions": {
+          "description": "Open session logs.",
+          "items": {
+            "$ref": "#/$defs/SessionSummary"
+          },
+          "title": "Sessions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sessions"
+      ],
+      "title": "SessionsResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/MemlogAck"
+    },
+    {
+      "$ref": "#/$defs/MemlogResult"
+    },
+    {
+      "$ref": "#/$defs/SessionsResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

@@ -3,9 +3,11 @@ id: ftr-019
 type: feature
 title: Capter les demandes et rédiger depuis la connaissance du produit
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-002]
 ---
 
@@ -20,7 +22,7 @@ Cette préparation rend le périmètre vérifiable sans prétendre qu'il est acc
 
 Le profil fonctionnel transforme ses notes en connaissance proposée et prépare ses écrits depuis des sources qu'il peut relire.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -28,11 +30,11 @@ Le profil fonctionnel transforme ses notes en connaissance proposée et prépare
 - Rédaction d'un texte réutilisable fondé sur les artefacts cités.
 - Lecture de l'avancement du produit à partir des features et tickets existants.
 
-**Hors périmètre**
+**Exclu**
 
 - L'envoi d'e-mails et un calendrier de promesses de livraison ne sont pas demandés.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

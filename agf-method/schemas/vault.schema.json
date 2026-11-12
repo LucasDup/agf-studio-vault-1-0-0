@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "description": "Error message or provider error code.",
+      "title": "Error",
+      "type": "string"
+    },
+    "message": {
+      "default": "",
+      "description": "Provider error detail, when present.",
+      "title": "Message",
+      "type": "string"
+    },
+    "id": {
+      "default": "",
+      "description": "Unresolved provider ID, when present.",
+      "title": "Id",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "description": "Machine-readable cause, when present.",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "ErrorResult",
+  "type": "object"
+}

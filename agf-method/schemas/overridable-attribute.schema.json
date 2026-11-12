@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Attribute name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "merge": {
+      "description": "Merge policy from its TOML schema.",
+      "title": "Merge",
+      "type": "string"
+    },
+    "description": {
+      "description": "French attribute description.",
+      "title": "Description",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "merge",
+    "description"
+  ],
+  "title": "OverridableAttribute",
+  "type": "object"
+}

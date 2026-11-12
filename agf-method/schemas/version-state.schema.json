@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "installed": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Installed method version.",
+      "title": "Installed"
+    },
+    "package": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Available package version.",
+      "title": "Package"
+    },
+    "state": {
+      "default": "",
+      "description": "Version comparison, on status only.",
+      "title": "State",
+      "type": "string"
+    },
+    "briefed": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Last briefed version, on status only.",
+      "title": "Briefed"
+    },
+    "pending": {
+      "default": [],
+      "description": "Unbriefed versions, on status only.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Pending",
+      "type": "array"
+    }
+  },
+  "required": [
+    "installed",
+    "package"
+  ],
+  "title": "VersionState",
+  "type": "object"
+}

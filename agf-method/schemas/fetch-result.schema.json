@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FetchErrorRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Failed page ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "error": {
+          "description": "Read failure.",
+          "title": "Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "error"
+      ],
+      "title": "FetchErrorRecord",
+      "type": "object"
+    },
+    "FetchedPage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Confluence page ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Page title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Parent page, null for the root.",
+          "title": "Parent Id"
+        },
+        "depth": {
+          "description": "Distance from the requested root.",
+          "title": "Depth",
+          "type": "integer"
+        },
+        "url": {
+          "description": "Page URL.",
+          "title": "Url",
+          "type": "string"
+        },
+        "path": {
+          "description": "Cached Markdown file.",
+          "title": "Path",
+          "type": "string"
+        },
+        "chars": {
+          "description": "Number of characters written.",
+          "title": "Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "parent_id",
+        "depth",
+        "url",
+        "path",
+        "chars"
+      ],
+      "title": "FetchedPage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "pages": {
+      "description": "Fetched pages in breadth-first order.",
+      "items": {
+        "$ref": "#/$defs/FetchedPage"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "truncated": {
+      "description": "Bounds that stopped the crawl.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Truncated",
+      "type": "array"
+    },
+    "errors": {
+      "description": "Failed child pages.",
+      "items": {
+        "$ref": "#/$defs/FetchErrorRecord"
+      },
+      "title": "Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "pages",
+    "truncated",
+    "errors"
+  ],
+  "title": "FetchResult",
+  "type": "object"
+}

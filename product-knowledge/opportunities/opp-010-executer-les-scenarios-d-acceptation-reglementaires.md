@@ -3,12 +3,13 @@ id: opp-010
 type: opportunity
 title: "Exécuter les scénarios d'acceptation réglementaires en CI sur un vrai runner"
 status: dropped
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-nfr
   - cap-audit
   - cap-validation
-kpis: []
+outcomes: []
 ---
 
 # opp-010 · Exécuter les scénarios d'acceptation réglementaires en CI sur un vrai runner

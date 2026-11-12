@@ -2,7 +2,7 @@
 type: product-glossary
 title: Product glossary — Factura
 status: active
-template_version: 4
+template_version: 5
 ---
 
 # Product glossary — Factura
@@ -84,3 +84,14 @@ Message envoyé à un client pour lui demander de payer une facture en retard.
 
 - **À éviter :** rappel (désigne ici un rappel interne à l'utilisateur), mise en demeure (acte juridique distinct)
 - **Voir aussi :** Facture en retard (motif de la relance), Client (destinataire)
+
+## Modèle conceptuel
+
+```mermaid
+erDiagram
+    Compte ||--o{ Client : "regroupe"
+    Client ||--o{ Devis : "reçoit"
+    Client ||--o{ Facture : "reçoit"
+    Devis |o--o| Facture : "donne lieu à"
+    Facture ||--o{ Relance : "motive si en retard"
+```

@@ -3,9 +3,11 @@ id: ftr-021
 type: feature
 title: Relier le code graph à la connaissance du produit
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-004, ftr-016]
 ---
 
@@ -20,18 +22,18 @@ Cette préparation rend le périmètre vérifiable sans prétendre qu'il est acc
 
 L'équipe technique navigue entre les éléments du code et leurs artefacts en connaissant la révision de chaque lien.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Vue des éléments de code reliés aux artefacts.
 - Provenance et révision des liens, absence de lien et information périmée explicites.
 
-**Hors périmètre**
+**Exclu**
 
 - Une attestation automatique que toute la documentation est à jour.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

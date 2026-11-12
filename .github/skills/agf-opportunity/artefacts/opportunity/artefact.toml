@@ -4,18 +4,22 @@ trigram = "opp"
 owner = "pm"
 skill = "agf-opportunity"
 path = "product-knowledge/opportunities/opp-<nnn>-<slug>.md"
-template_version = 3
-statuses = ["new", "exploring", "parked", "dropped"]   # `promoted` is computed, never stored: a requirement that is not `retired` lists the opportunity in `opportunities`
+template_version = 5
+statuses = ["new", "exploring", "validated", "dropped"]   # `promoted`, `committed` and `delivered` are computed, never stored: `promoted` when a requirement that is not `retired` lists the opportunity in `opportunities`, `committed` and `delivered` from the features whose `opportunity` names it
 initial_status = "new"
 
 [artefact.transitions]
-new = ["exploring", "parked", "dropped"]
-exploring = ["parked", "dropped"]
-parked = ["exploring", "dropped"]
+new = ["exploring", "dropped"]
+exploring = ["validated", "dropped"]
+validated = ["exploring", "dropped"]
 dropped = []                                  # terminal: a revival is a new opportunity citing the old one
 
 [artefact.frontmatter]
-required = ["id", "type", "title", "status", "template_version", "capabilities", "kpis"]
+required = ["id", "type", "title", "status", "horizon", "template_version", "capabilities", "outcomes"]
+
+[artefact.fields.horizon]
+values = ["now", "next", "later", "null"]
+description = "When the team aims at the opportunity: now, next or later; `null` (the YAML null) while the PM has not decided. It is the PM's choice, never a deadline (those stay in Demandes) and never a status."
 
 [[artefact.links]]
 field = "capabilities"
@@ -23,17 +27,24 @@ targets = ["capability"]
 cardinality = "0..n"
 
 [[artefact.links]]
-field = "kpis"
-targets = ["kpi"]
+field = "outcomes"
+key = "out"
+targets = ["outcome"]
 cardinality = "0..n"
 
 [artefact.gates]
-parked = ["[review] The Disposition section gives the reason and, when there is one, the revisit trigger."]
+validated = [
+  "[review] The Ampleur section is filled with its four rubric lines (portée, fréquence, gravité, preuve).",
+  "[review] The Pistes section lists at least one piste.",
+  "[review] The Hypothèses et expériences table holds at least one experiment with its threshold set before the test and its result.",
+]
 dropped = ["[review] The Disposition section gives the reason."]
 
 [artefact.gates_fr]
-parked = [
-  "La section Disposition donne la raison et, quand il y en a un, le déclencheur de réexamen.",
+validated = [
+  "La section Ampleur est remplie avec ses quatre lignes (portée, fréquence, gravité, preuve).",
+  "La section Pistes liste au moins une piste.",
+  "Le tableau `Hypothèses et expériences` contient au moins un essai, avec son seuil fixé avant qu'il soit lancé et son résultat.",
 ]
 dropped = [
   "La section Disposition donne la raison.",
@@ -48,10 +59,10 @@ label = "Nouveau"
 kind = "in-force"
 label = "En exploration"
 
-[artefact.status.parked]
+[artefact.status.validated]
 kind = "in-force"
-label = "En pause"
+label = "Validée"
 
 [artefact.status.dropped]
 kind = "withdrawn"
-label = "Abandonné"
+label = "Abandonnée"

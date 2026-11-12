@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "description": "Skipped path.",
+      "title": "Path",
+      "type": "string"
+    },
+    "reason": {
+      "description": "Reason for skipping.",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "reason"
+  ],
+  "title": "SkippedPath",
+  "type": "object"
+}

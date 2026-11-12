@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "description": "Source artefact ID.",
+      "title": "Source",
+      "type": "string"
+    },
+    "target": {
+      "description": "Target artefact ID.",
+      "title": "Target",
+      "type": "string"
+    },
+    "entry": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Target local entry, when any.",
+      "title": "Entry"
+    },
+    "kind": {
+      "description": "Frontmatter or body link.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "field": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Link field, null for body.",
+      "title": "Field"
+    },
+    "line": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "First body line, null for frontmatter.",
+      "title": "Line"
+    }
+  },
+  "required": [
+    "source",
+    "target",
+    "entry",
+    "kind",
+    "field",
+    "line"
+  ],
+  "title": "GraphEdge",
+  "type": "object"
+}

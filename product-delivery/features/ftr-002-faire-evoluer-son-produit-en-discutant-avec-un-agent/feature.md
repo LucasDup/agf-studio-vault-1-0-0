@@ -3,9 +3,11 @@ id: ftr-002
 type: feature
 title: Faire évoluer son produit en discutant avec un agent
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -14,15 +16,15 @@ depends_on: []
 ## Pourquoi
 
 C'est la promesse du produit : les product owners et les business analysts quittent VS Code, lourd et configuré différemment sur chaque poste, pour travailler la méthode avec ses agents dans agf-studio (`prd#d12`, `prd#d13`) `[déclaré]`.
-Elle porte le north star `kpi-001`, qui reste à zéro tant qu'aucune conversation n'est possible, et elle est la première feature de la tranche locale (`prd#d32`, `prd#d33`) : un seul espace, celui d'agf-studio, sur le poste, sans connexion.
+Elle porte le north star `out-001`, qui reste à zéro tant qu'aucune conversation n'est possible, et elle est la première feature de la tranche locale (`prd#d32`, `prd#d33`) : un seul espace, celui d'agf-studio, sur le poste, sans connexion.
 
 ## Résultat attendu
 
 Un product owner fait écrire un artefact par un agent, le relit, clique sur « OK » et le retrouve dans le vault de son espace, sans avoir ouvert VS Code ni un terminal.
 
-`kpi-001` est porté par ftr-014 (tranche plateforme) : il n'a de sens qu'avec des utilisateurs et des conversations conservées sur le serveur partagé (décision du product owner, 2026-11-01).
+`out-001` est porté par ftr-014 (tranche plateforme) : il n'a de sens qu'avec des utilisateurs et des conversations conservées sur le serveur partagé (décision du product owner, 2026-11-01).
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -31,7 +33,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - La relecture des changements indexés, l'approbation d'un commit, puis « Terminer et publier » : fusion dans le vault après le contrôle de cohérence et publication vers origin, avec l'identité configurée (`cap-super-agent#d4`, `adr-024`, `adr-025` ; la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts).
 - Le conflit ou le contrôle en échec signalés sans fusion, l'interruption d'un agent qui fait attendre, et la démonstration réelle du Copilot CLI en conteneur (`sty-086`). La liste « mes conversations » et la reprise d'une conversation abandonnée passent à ftr-014 (`jrn-013`).
 
-**Hors périmètre**
+**Exclu**
 
 - Construire un harnais d'agents : agf-studio réutilise Copilot CLI par le Copilot SDK (`prd#d13`).
 - Éditer un artefact à la main.
@@ -39,7 +41,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - Inviter un membre dans une conversation (`req-052`), la connexion et l'habilitation : tranche partagée (`ftr-001`, `prd#d32`).
 - Pousser la branche de la conversation après chaque commit approuvé, le rebase, la résolution de conflit par le super agent et le pod par conversation : tranche plateforme (ftr-014, `adr-024` à `adr-024`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Le spike qui prouve le Copilot SDK comme harnais est le premier ticket de la feature et conditionne tous les autres (`req-056`, `architecture#q30`) ; s'il échoue, la feature est bloquée et l'Architect choisit un autre harnais avant toute story.
 - Isolation des sessions (`req-031`), aucun secret exposé (`req-032`), conversations chiffrées (`req-033`), aucune fusion en erreur (`req-036`) ; le temps de réponse (`req-039`) se mesure dès cette feature et se juge sur le serveur (`cap-nfr#d5`).
@@ -72,7 +74,7 @@ Un product owner fait écrire un artefact par un agent, le relit, clique sur « 
 - **d4** · 2026-10-20 · Passage au statut validated confirmé : 3 à 6 contrôles « terminé quand » sont écrits, chacun observable sans ouvrir une story. ; Le périmètre a au moins une entrée sous « hors périmètre ». ; La checklist de la feature est validée. ; Chaque requirement qui nomme cette feature dans son champ `features` passe la checklist des requirements. ; La revue cas limites (`edge-case-hunter`) du skill review a été exécutée sur la feature et ses requirements et son verdict est enregistré dans les décisions ; l'architecte l'a aussi relue si elle touche l'architecture. ; Aucune question ouverte ne bloque le découpage en stories.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
-- **d5** · 2026-10-21 · Découpage en 15 tickets : le spike spk-001 (harnais, premier ticket, conditionne tous les autres), trois stories de contrat en chaîne (sty-017 conversations, sty-018 conversation-stream, sty-019 conversation-review, même fichier de contrat), puis la tranche traceur sty-020 (message, réponse en flux, conteneur de session) ; après elle, en parallèle : sty-021 (échec d'ouverture), sty-022 (écriture par un skill), sty-027 (panneau et page entière), sty-029 (kpi-001), puis sty-023 (diff), sty-024 (« OK »), sty-025 (blocages), sty-026 (interruption), sty-028 (liste et reprise), sty-030 (journaux). Dépôts [hypothèse] : agf-studio-back et agf-studio-front, aucun clone lu. Périmètre différé : req-049#ac2 prouvé avec un seul participant (ftr-002#q2) ; invitation (req-052) et événements d'usage autres que les conversations hors feature. Contrôle de couverture : tous les critères sont cités, ensemble vérifié sans problème de prérequis.
+- **d5** · 2026-10-21 · Découpage en 15 tickets : le spike spk-001 (harnais, premier ticket, conditionne tous les autres), trois stories de contrat en chaîne (sty-017 conversations, sty-018 conversation-stream, sty-019 conversation-review, même fichier de contrat), puis la tranche traceur sty-020 (message, réponse en flux, conteneur de session) ; après elle, en parallèle : sty-021 (échec d'ouverture), sty-022 (écriture par un skill), sty-027 (panneau et page entière), sty-029 (out-001), puis sty-023 (diff), sty-024 (« OK »), sty-025 (blocages), sty-026 (interruption), sty-028 (liste et reprise), sty-030 (journaux). Dépôts [hypothèse] : agf-studio-back et agf-studio-front, aucun clone lu. Périmètre différé : req-049#ac2 prouvé avec un seul participant (ftr-002#q2) ; invitation (req-052) et événements d'usage autres que les conversations hors feature. Contrôle de couverture : tous les critères sont cités, ensemble vérifié sans problème de prérequis.
   - Raison : Découpage headless de ftr-002 : la tranche traceur traverse le front, l'API, le flux et le conteneur ; le spike gate tout (ftr-002#d2) ; les stories de contrat précèdent celles qui les utilisent.
   - Décidé par : exécution headless
 - **d6** · 2026-10-21 · Revue de spécification (lentille critique, angles Développeur, UX Designer, Product Manager, Architecte) de la feature, de son contrat conversations.yaml, de spk-001 et des stories sty-017 à sty-030 : verdict passable. Deux constats élevés : sty-025#c1 fait résoudre le conflit par l'agent après « OK » alors que ftr-002#q1 (nouveau « OK » après résolution) reste ouverte, d'où une fusion possible d'un contenu non relu ; la fin d'une conversation (ftr-002#q3) n'est pas définie et le contrat n'a aucune transition vers « abandonnée », alors que sty-028#c2 et sty-030#c1 en dépendent, critères non vérifiables. Trois moyens : le contrat ne dit pas comment reprendre une conversation abandonnée ni ne type la cause d'échec d'ouverture de session (événement error sans cause, sty-021#c1) ; 15 tickets au-delà de 8 (ftr-002#q5) ; sty-020 rétrécit l'écran en « page entière provisoire » au lieu de découper. Cinq faibles : ftr-002#q6 est caduque (contracts/conversations.yaml existe) ; sty-017 à sty-019 n'ont que deux critères chacune ; sty-018#c1 omet l'événement voice ; sty-024#c3 suppose la page d'artefact de ftr-003 sans le dire ; la réponse 409 de « OK » n'a pas de cause « rien à fusionner » ni « déjà fusionnée ». Aucune correction appliquée : constats rendus à l'appelant. Lignes de gate confirmées pour ftr-002 : découpage fait, aucune évolution cassante ; non confirmées : confirmation du contrat par les quatre rôles, revue des décisions dans le verdict d'acceptation.
@@ -112,7 +114,7 @@ _5 décisions remplacées, voir l'historique._
   - Raison : Réponse à architecture#q37 (2026-10-22) : adr-025, accepted, porte la règle regroupée et étend ces deux règles à la connexion éteinte ; livrer ces règles dans ftr-007 seulement laisserait la tranche locale par défaut sans contrôle de secrets.
   - Alternatives écartées : Livrer les deux règles dans ftr-007 seulement : écarté par la réponse à architecture#q37.
   - Décidé par : product owner d'agf-studio
-- **d19** · 2026-10-22 · La feature est la première de la tranche locale (prd#d41) : aucune dépendance à ftr-001, un seul espace déclaré sur le poste, connexion éteinte, réglage par défaut du profil local d'adr-025 ; le super agent est le seul agent ; elle inclut la mesure de kpi-001 et la conservation des journaux d'agf-method ; l'invitation d'un membre (req-052) en sort. Les citations de prd#d32, prd#d33 et adr-025 dans la feature se lisent prd#d41, prd#d35 et adr-025.
+- **d19** · 2026-10-22 · La feature est la première de la tranche locale (prd#d41) : aucune dépendance à ftr-001, un seul espace déclaré sur le poste, connexion éteinte, réglage par défaut du profil local d'adr-025 ; le super agent est le seul agent ; elle inclut la mesure de out-001 et la conservation des journaux d'agf-method ; l'invitation d'un membre (req-052) en sort. Les citations de prd#d32, prd#d33 et adr-025 dans la feature se lisent prd#d41, prd#d35 et adr-025.
   - Raison : Reprend ftr-002#d1 avec les décisions en vigueur : prd#d41 remplace prd#d32 (par prd#d39 et prd#d40), prd#d35 remplace prd#d33, la règle est portée par adr-025 ; adr-025 garde la connexion éteinte comme réglage de ftr-002. Décisions du product owner d'agf-studio [déclaré] (2026-10-20 et 2026-10-22) : prd#d34, cap-mesure-usage#d2, adr-018 à adr-014.
   - Remplace : ftr-002#d1
   - Décidé par : PM (agf-feature, séance du product owner d'agf-studio)
@@ -162,10 +164,10 @@ _5 décisions remplacées, voir l'historique._
 - **d35** · 2026-10-23 · Les conditions d'utilisation ne bloquent pas le mode d'usage d'agf-studio : l'entreprise détient des licences GitHub Copilot Enterprise, et une session d'agf-studio n'est qu'un autre accès à la licence de l'utilisateur qui demande, avec son propre jeton (prd#d30, adr-024). Restent du ressort de l'administration de l'organisation GitHub, hors des conditions d'utilisation : l'autorisation du CLI, des modèles et des fonctions en préversion comme le SDK Java, à prouver depuis EKS (architecture#q28).
   - Raison : Réponse du product owner le 2026-10-23 : « But we have Copilot Entreprise licences, it's just another way to access them ».
   - Décidé par : product owner d'agf-studio
-- **d36** · 2026-11-01 · ftr-002 se livre en deux tranches (décision du product owner, 2026-11-01). La tranche locale reste dans ftr-002 : sty-020 restreinte à c1 à c4, sty-021 à sty-027 amendées selon le rapport 50, et la démonstration réelle sty-086 qui porte les anciens sty-020#c5 à c9. Elle suit la règle locale que les adr-024 à 087 laissent en vigueur sur le poste : relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, conflit qui abandonne la fusion et libère la conversation, contrôle avant publication. La tranche plateforme passe à ftr-014 : sty-028 (liste, rétention, reprise), sty-029 (kpi-001 et pseudonyme stable) et sty-030 (journaux conservés) y sont déplacées, ainsi que kpi-001 ; ses autres critères (pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase en avance rapide seule, conflit résolu par le super agent, contrôle de tout le vault) y seront découpés à l'acceptation. Le périmètre, le hors-périmètre, la table des KPI et les conditions « terminé quand » 2, 3 et 5 de ftr-002 suivent ; les anciennes conditions 5 et 6 (reprise, kpi-001 et journaux) vont à ftr-014. La décision ftr-002#d10 (nouveau « OK » après une résolution de conflit par l'agent) ne vaut plus en local et est remplacée sur la plateforme par l'approbation de l'utilisateur (req-050#d2). Le recouvrement avec ftr-011 est gardé : sty-022 c2, sty-023 et sty-024 gardent leurs critères.
+- **d36** · 2026-11-01 · ftr-002 se livre en deux tranches (décision du product owner, 2026-11-01). La tranche locale reste dans ftr-002 : sty-020 restreinte à c1 à c4, sty-021 à sty-027 amendées selon le rapport 50, et la démonstration réelle sty-086 qui porte les anciens sty-020#c5 à c9. Elle suit la règle locale que les adr-024 à 087 laissent en vigueur sur le poste : relecture indexée, approbation d'un commit, « Terminer et publier » avec push vers origin, identité configurée, conflit qui abandonne la fusion et libère la conversation, contrôle avant publication. La tranche plateforme passe à ftr-014 : sty-028 (liste, rétention, reprise), sty-029 (out-001 et pseudonyme stable) et sty-030 (journaux conservés) y sont déplacées, ainsi que out-001 ; ses autres critères (pod par conversation pour toute sa vie, branche poussée après chaque commit approuvé, rebase en avance rapide seule, conflit résolu par le super agent, contrôle de tout le vault) y seront découpés à l'acceptation. Le périmètre, le hors-périmètre, la table des KPI et les conditions « terminé quand » 2, 3 et 5 de ftr-002 suivent ; les anciennes conditions 5 et 6 (reprise, out-001 et journaux) vont à ftr-014. La décision ftr-002#d10 (nouveau « OK » après une résolution de conflit par l'agent) ne vaut plus en local et est remplacée sur la plateforme par l'approbation de l'utilisateur (req-050#d2). Le recouvrement avec ftr-011 est gardé : sty-022 c2, sty-023 et sty-024 gardent leurs critères.
   - Raison : L'audit des statuts (rapport 38) montre que le code livré est la tranche locale, relue et testée ; les stories 028 à 030 n'ont pas de sens sans utilisateurs ni persistance.
   - Décidé par : PM
-- **d37** · 2026-11-01 · Questions anciennes de la factory traitées le 2026-11-01. ftr-002#q12 (corriger sty-024 par agf-ticket pour contrôler le diff contre les secrets) est répondue : sty-024#c5 le porte et est livré (refus d'un secret nommant le fichier et le contrôle, sty-024#d14). ftr-002#q13 (sty-020#c5 à scinder ou à rendre observable) est répondue : les anciens c5 à c9 de sty-020 sont déplacés dans sty-086, la démonstration réelle, où la preuve est un compte rendu de démonstration (sty-020#d14). ftr-002#q14 et ftr-002#q15 (horloge du back end et second poste pour kpi-001, câblage devops) concernent sty-029, déplacée avec kpi-001 dans ftr-014 : elles y sont déplacées.
+- **d37** · 2026-11-01 · Questions anciennes de la factory traitées le 2026-11-01. ftr-002#q12 (corriger sty-024 par agf-ticket pour contrôler le diff contre les secrets) est répondue : sty-024#c5 le porte et est livré (refus d'un secret nommant le fichier et le contrôle, sty-024#d14). ftr-002#q13 (sty-020#c5 à scinder ou à rendre observable) est répondue : les anciens c5 à c9 de sty-020 sont déplacés dans sty-086, la démonstration réelle, où la preuve est un compte rendu de démonstration (sty-020#d14). ftr-002#q14 et ftr-002#q15 (horloge du back end et second poste pour out-001, câblage devops) concernent sty-029, déplacée avec out-001 dans ftr-014 : elles y sont déplacées.
   - Raison : Les questions décrivaient des étapes d'exécutions automatiques que le découpage de ftr-002 (ftr-002#d36) et la livraison ont dépassées.
   - Décidé par : PM
 - **d38** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.

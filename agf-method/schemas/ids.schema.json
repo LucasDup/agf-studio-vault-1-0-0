@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AllocatedId": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Allocated artefact ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "slug": {
+          "description": "ASCII file slug.",
+          "title": "Slug",
+          "type": "string"
+        },
+        "file": {
+          "description": "File name.",
+          "title": "File",
+          "type": "string"
+        },
+        "path": {
+          "description": "Vault-relative target path.",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "file",
+        "path"
+      ],
+      "title": "AllocatedId",
+      "type": "object"
+    },
+    "AllocatedIds": {
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "description": "Batch allocations in input order.",
+          "items": {
+            "$ref": "#/$defs/AllocatedId"
+          },
+          "title": "Results",
+          "type": "array"
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "title": "AllocatedIds",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "IdPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "id_rule": {
+          "description": "Numbered, named or living.",
+          "title": "Id Rule",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "Whole-ID regular expression.",
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id_rule",
+        "pattern"
+      ],
+      "title": "IdPattern",
+      "type": "object"
+    },
+    "IdPatternsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "types": {
+          "additionalProperties": {
+            "$ref": "#/$defs/IdPattern"
+          },
+          "description": "ID pattern per shipped artefact type.",
+          "title": "Types",
+          "type": "object"
+        },
+        "entries": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Local entry patterns by kind.",
+          "title": "Entries",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "types",
+        "entries"
+      ],
+      "title": "IdPatternsResult",
+      "type": "object"
+    },
+    "LinkUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "File requiring rewritten links.",
+          "title": "File",
+          "type": "string"
+        },
+        "links": {
+          "description": "Number of replacements.",
+          "title": "Links",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "links"
+      ],
+      "title": "LinkUpdate",
+      "type": "object"
+    },
+    "RenamePair": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Original path or ID.",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Replacement path or ID.",
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "RenamePair",
+      "type": "object"
+    },
+    "RenameResult": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "description": "Renumber, rename or rename-capability.",
+          "title": "Command",
+          "type": "string"
+        },
+        "applied": {
+          "description": "Whether changes were applied.",
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/$defs/RenamePair",
+          "description": "Original and replacement IDs."
+        },
+        "renames": {
+          "description": "File renames.",
+          "items": {
+            "$ref": "#/$defs/RenamePair"
+          },
+          "title": "Renames",
+          "type": "array"
+        },
+        "updates": {
+          "description": "Rewritten links per file.",
+          "items": {
+            "$ref": "#/$defs/LinkUpdate"
+          },
+          "title": "Updates",
+          "type": "array"
+        },
+        "review": {
+          "description": "Items requiring manual review.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Review",
+          "type": "array"
+        }
+      },
+      "required": [
+        "command",
+        "applied",
+        "id",
+        "renames",
+        "updates",
+        "review"
+      ],
+      "title": "RenameResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/AllocatedId"
+    },
+    {
+      "$ref": "#/$defs/AllocatedIds"
+    },
+    {
+      "$ref": "#/$defs/IdPatternsResult"
+    },
+    {
+      "$ref": "#/$defs/RenameResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

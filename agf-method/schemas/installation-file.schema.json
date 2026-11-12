@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file": {
+      "description": "Installation file.",
+      "title": "File",
+      "type": "string"
+    },
+    "what": {
+      "description": "Expected content.",
+      "title": "What",
+      "type": "string"
+    },
+    "state": {
+      "description": "State of the expected content.",
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "file",
+    "what",
+    "state"
+  ],
+  "title": "InstallationFile",
+  "type": "object"
+}

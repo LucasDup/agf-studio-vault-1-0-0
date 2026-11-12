@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "target": {
+      "description": "Target ID, even when unresolved.",
+      "title": "Target",
+      "type": "string"
+    },
+    "entry": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Local target entry ID, when any.",
+      "title": "Entry"
+    },
+    "kind": {
+      "description": "Frontmatter or body link.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "field": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Link field for frontmatter, null for body.",
+      "title": "Field"
+    },
+    "line": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "First body line, null for frontmatter.",
+      "title": "Line"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Target type when known.",
+      "title": "Type"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Target title when known.",
+      "title": "Title"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Target status when known.",
+      "title": "Status"
+    }
+  },
+  "required": [
+    "target",
+    "entry",
+    "kind",
+    "field",
+    "line",
+    "type",
+    "title",
+    "status"
+  ],
+  "title": "OutgoingEdge",
+  "type": "object"
+}

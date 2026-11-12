@@ -3,9 +3,11 @@ id: ftr-028
 type: feature
 title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: premier-usage
-kpis: []
+outcomes: []
 depends_on: [ftr-010, ftr-011, ftr-013]
 ---
 
@@ -22,10 +24,10 @@ Les product owners et les business analysts qui découvrent agf-studio sont conc
 
 Une personne qui ne connaît pas la méthode ouvre agf-studio pour la première fois, comprend ce que c'est, sait par quoi commencer, lit l'écran sans traduire son jargon, et sait dire pourquoi la conversation est éteinte quand elle l'est.
 
-Aucun KPI n'est proposé : kpi-001 mesure l'usage hebdomadaire avec un agent, trop loin de ce premier contact pour que cette feature le déplace seule `[hypothèse]`.
+Aucun KPI n'est proposé : out-001 mesure l'usage hebdomadaire avec un agent, trop loin de ce premier contact pour que cette feature le déplace seule `[hypothèse]`.
 Le résultat se démontre en rejouant la revue du premier usage avec une personne qui ne connaît pas la méthode.
 
-## Périmètre
+## Solution
 
 La frontière suivie est le premier contact : l'accueil du vault (sc-002), le panneau de conversation (sc-010) et les composants partagés qui disent un statut, un type ou un compteur (sc-017, sc-003, sc-004) ; la feature n'ajoute aucun écran `[hypothèse]`.
 
@@ -35,7 +37,7 @@ La frontière suivie est le premier contact : l'accueil du vault (sc-002), le pa
 - L'accueil d'une personne qui ouvre l'application pour la première fois dit en quelques lignes ce qu'est agf-studio, ce que contient son vault et trois premiers gestes, puis laisse place à la reprise du travail (opp-030).
 - L'interface emploie des mots du métier : chaque compteur dit ce qu'il compte, chaque ID cité est accompagné de son titre, la livraison montre les titres des features, types et statuts s'affichent avec les mots de la méthode installée et leurs explications, lus par les commandes de la méthode, sans dictionnaire propre à agf-studio (opp-032, `prd#d54`, `ftr-028#d2`).
 
-**Hors périmètre**
+**Exclu**
 
 - Le guide de mise en route en quatre étapes (connexions, repositories liés, inbox, démarrage), qui reste dans `ftr-004` ; cette feature écrit l'accueil qui précède ou remplace ce guide pour qui n'en a pas besoin, sans le refaire.
 - Le bouton « Répondre » sur une question (opp-034) et les onglets retrouvés après un rechargement (opp-033) : deux demandes distinctes, laissées à des features suivantes.
@@ -43,7 +45,7 @@ La frontière suivie est le premier contact : l'accueil du vault (sc-002), le pa
 - La réécriture des artefacts eux-mêmes, par exemple une première question à poursuivre écrite en jetons GitLab : c'est le contenu du vault, pas l'interface.
 - L'activation technique de la conversation : cette feature dit comment l'activer, elle ne la simplifie pas (`ftr-015`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les mots du vault (types, statuts, IDs, chemins) sont écrits tels quels par le design (`design#cp1`), avec leur explication à la demande lue dans la méthode installée (`prd#d54`) ; tout autre affichage suit une décision du product owner et corrige le design, il ne le contourne pas.
 - Le profil local par défaut est celui de la revue : la conversation y est éteinte, et le panneau doit y être juste sans rien supposer du réglage `[observé]`.

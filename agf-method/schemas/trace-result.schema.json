@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "TraceLine": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "UTC date of the run record.",
+          "title": "Date",
+          "type": "string"
+        },
+        "run": {
+          "description": "Workflow ID/run ID.",
+          "title": "Run",
+          "type": "string"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Declared repository names and commits.",
+          "title": "Versions",
+          "type": "object"
+        },
+        "stages": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Build and test stages in their prescribed order.",
+          "title": "Stages",
+          "type": "object"
+        }
+      },
+      "required": [
+        "date",
+        "run",
+        "versions",
+        "stages"
+      ],
+      "title": "TraceLine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "default": 1,
+      "description": "JSON shape version, present only on reads.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "story": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Story ID.",
+      "title": "Story"
+    },
+    "lines": {
+      "default": [],
+      "description": "Recorded trace lines, oldest first, on reads.",
+      "items": {
+        "$ref": "#/$defs/TraceLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "line": {
+      "default": "",
+      "description": "Appended Markdown line, on writes.",
+      "title": "Line",
+      "type": "string"
+    },
+    "date": {
+      "default": "",
+      "description": "UTC date of the appended trace, on writes.",
+      "title": "Date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "story"
+  ],
+  "title": "TraceResult",
+  "type": "object"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "description": "Source document path.",
+      "title": "Source",
+      "type": "string"
+    },
+    "sha256": {
+      "description": "Source binary hash.",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "text": {
+      "description": "Cached Markdown path.",
+      "title": "Text",
+      "type": "string"
+    },
+    "converted": {
+      "description": "Whether conversion was performed or the cache reused.",
+      "title": "Converted",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "source",
+    "sha256",
+    "text",
+    "converted"
+  ],
+  "title": "ConversionResult",
+  "type": "object"
+}

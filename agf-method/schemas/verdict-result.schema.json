@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "feature": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Feature ID.",
+      "title": "Feature"
+    },
+    "verdict": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Latest verdict, including an unrecognized stored value; null when absent.",
+      "title": "Verdict"
+    },
+    "acceptance_tests": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Recorded repository@commit, null when absent.",
+      "title": "Acceptance Tests"
+    },
+    "by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Role recording the verdict.",
+      "title": "By"
+    },
+    "date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored decision date.",
+      "title": "Date"
+    }
+  },
+  "required": [
+    "version",
+    "feature",
+    "verdict",
+    "acceptance_tests",
+    "by",
+    "date"
+  ],
+  "title": "VerdictResult",
+  "type": "object"
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "commit": {
+      "description": "Short commit hash.",
+      "title": "Commit",
+      "type": "string"
+    },
+    "date": {
+      "description": "Timezone-aware git author date, original offset retained.",
+      "format": "date-time",
+      "title": "Date",
+      "type": "string"
+    },
+    "author": {
+      "description": "Commit author as returned by git.",
+      "title": "Author",
+      "type": "string"
+    },
+    "subject": {
+      "description": "Commit subject.",
+      "title": "Subject",
+      "type": "string"
+    },
+    "path": {
+      "description": "Path at this revision.",
+      "title": "Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "commit",
+    "date",
+    "author",
+    "subject",
+    "path"
+  ],
+  "title": "GitCommit",
+  "type": "object"
+}

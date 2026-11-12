@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Criterion or whole-requirement reference.",
+          "title": "Id",
+          "type": "string"
+        },
+        "heading": {
+          "description": "Criterion heading or requirement title.",
+          "title": "Heading",
+          "type": "string"
+        },
+        "text": {
+          "description": "Acceptance text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "tag": {
+          "description": "Acceptance scenario tag.",
+          "title": "Tag",
+          "type": "string"
+        },
+        "retired": {
+          "default": false,
+          "description": "Present and true for a struck-out criterion.",
+          "title": "Retired",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "heading",
+        "text",
+        "tag"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "story": {
+      "description": "Story ID.",
+      "title": "Story",
+      "type": "string"
+    },
+    "story_tag": {
+      "description": "Story acceptance tag.",
+      "title": "Story Tag",
+      "type": "string"
+    },
+    "criteria": {
+      "description": "Criteria in story section order.",
+      "items": {
+        "$ref": "#/$defs/Criterion"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "fixtures": {
+      "$ref": "#/$defs/JsonValue",
+      "default": null,
+      "description": "G-234: story data the stack and its stubs do not produce yet, free text as stored; null when absent."
+    }
+  },
+  "required": [
+    "version",
+    "story",
+    "story_tag",
+    "criteria"
+  ],
+  "title": "CriteriaResult",
+  "type": "object"
+}

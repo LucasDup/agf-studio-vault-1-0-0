@@ -3,9 +3,11 @@ id: ftr-004
 type: feature
 title: Mettre en route et compléter sa documentation, guidé
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: mise-en-route
-kpis: [kpi-001]
+outcomes: [out-001]
 depends_on: [ftr-002, ftr-005, ftr-007, ftr-015, ftr-027]
 ---
 
@@ -22,9 +24,9 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 
 | KPI | Valeur de départ | Cible | Date cible | Garde-fou |
 |---|---|---|---|---|
-| kpi-001 | référence de kpi-001 | chaque membre de l'équipe d'agf-studio actif avec un agent pendant la mise en route `[hypothèse]` | quatre semaines consécutives après le passage de ftr-002 à `done` (`kpi-001#d1`) | rétention à 4 semaines, nommée dans kpi-001 |
+| out-001 | référence de out-001 | chaque membre de l'équipe d'agf-studio actif avec un agent pendant la mise en route `[hypothèse]` | quatre semaines consécutives après le passage de ftr-002 à `done` (`out-001#d1`) | rétention à 4 semaines, nommée dans out-001 |
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -33,7 +35,7 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - Le dépôt guidé de documents et leur résumé avant approbation restent dans la cible (`req-067`) ; leur destination et leur transfert dans le runtime doivent être réconciliés avec `prd#q24` et `architecture#q44` avant la construction. Les anciens contrats ne constituent pas une décision en vigueur sur ces deux points.
 - Le remplacement du guide terminé par la progression fournie par `ftr-027` ; le calcul et l'affichage de cette progression sont livrés par cette dernière.
 
-**Hors périmètre**
+**Exclu**
 
 - Les connexions elles-mêmes : la connexion par jeton et les jetons GitLab sont dans `ftr-007` ; le choix des repositories liés de la tranche partagée reste dans `ftr-001` (`req-044`), la feature ne fait cloner, par le back end, que dans les clones de l'espace (`req-066`, `ftr-004#d25`, `adr-022`, `adr-023`).
 - L'étape « configuration » du guide : retirée (`ftr-004#d25`).
@@ -44,7 +46,7 @@ L'équipe d'un trigramme passe d'un espace branché à une documentation complè
 - Un état de l'espace « en attente de nouvelles opportunités » ou une question automatique du super agent à la fin : retirés (`jrn-014#d2`).
 - La connexion par le SSO et l'habilitation par l'annuaire de la tranche partagée (`prd#d41`) : la feature tourne sur le profil local, connexion allumée ou éteinte (`adr-025`, `ftr-004#d21`, `ftr-004#d23`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Chaque étape qui écrit un artefact passe par une conversation et l'approbation prévue par les décisions en vigueur. L'ancien dépôt direct dans un worktree n'est pas transposé au pod : ni montage de volume de l'espace ni `docker cp` ne résout `architecture#q44` (`adr-025`).
 - L'activation du profil complet suit `ftr-015` et `adr-025`. Les clones de chaque espace restent étanches ; le jeton du vault ouvre son remote, jamais les credentials git du poste. Le choix du stockage des documents reste ouvert, sans diminuer les contrôles de format, taille, archive, secrets et approbation de `req-067`.

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artefact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact holding the question.",
+      "title": "Artefact"
+    },
+    "id": {
+      "description": "Qualified question reference.",
+      "title": "Id",
+      "type": "string"
+    },
+    "file": {
+      "description": "Vault-relative artefact path.",
+      "title": "File",
+      "type": "string"
+    },
+    "line": {
+      "description": "Question line.",
+      "title": "Line",
+      "type": "integer"
+    },
+    "text": {
+      "description": "Question text.",
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artefact",
+    "id",
+    "file",
+    "line",
+    "text"
+  ],
+  "title": "BlockingQuestion",
+  "type": "object"
+}

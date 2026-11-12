@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "description": "Digest path.",
+      "title": "Path",
+      "type": "string"
+    },
+    "digest_of": {
+      "description": "Declared source path.",
+      "title": "Digest Of",
+      "type": "string"
+    },
+    "source_sha256": {
+      "description": "Source hash recorded by the digest.",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "source_present": {
+      "description": "Whether the source is on this machine.",
+      "title": "Source Present",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "path",
+    "digest_of",
+    "source_sha256",
+    "source_present"
+  ],
+  "title": "InboxDigest",
+  "type": "object"
+}

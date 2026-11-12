@@ -3,9 +3,11 @@ id: ftr-015
 type: feature
 title: Exécuter les conversations dans un runtime isolé et durable
 status: in-progress
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-002]
 ---
 
@@ -20,7 +22,7 @@ Les utilisateurs doivent conserver leur travail approuvé au redémarrage et les
 
 Un utilisateur retrouve le travail approuvé de sa conversation après un redémarrage, avec un résultat de publication explicite et sans accès aux autres sessions.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -30,13 +32,13 @@ Un utilisateur retrouve le travail approuvé de sa conversation après un redém
 - L'activation du profil complet seulement quand ces garanties sont vérifiées ensemble.
 - Le clone de lecture propre à chaque espace, avancé après publication et relu à intervalle borné selon adr-023.
 
-**Hors périmètre**
+**Exclu**
 
 - L'authentification GitHub et la saisie des credentials : ftr-007.
 - Le déploiement partagé et la mesure d'usage : ftr-014.
 - Les fichiers joints, dont le transfert reste architecture#q44.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Réutiliser le harnais existant ; appliquer adr-028 et adr-025 sans remplacer l'auxiliaire par le git du poste.
 - Le profil local actuel garde ses garanties tant que le profil complet ne peut pas être activé.

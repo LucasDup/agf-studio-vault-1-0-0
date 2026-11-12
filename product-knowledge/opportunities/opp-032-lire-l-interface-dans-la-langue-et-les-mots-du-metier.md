@@ -3,10 +3,11 @@ id: opp-032
 type: opportunity
 title: "Lire l'interface dans la langue et les mots du métier"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-interface
-kpis: []
+outcomes: []
 ---
 
 # opp-032 · Lire l'interface dans la langue et les mots du métier

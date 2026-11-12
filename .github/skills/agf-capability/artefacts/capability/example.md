@@ -40,7 +40,7 @@ without_journey: null
 ## Décisions
 
 - **d1** · 2026-09-14 · Les relances sont une capability distincte de la facturation.
-  - Raison : le rythme d'évolution et les KPI diffèrent (`kpi-003` ne concerne que les relances), et la facturation reste lisible sans elles.
+  - Raison : le rythme d'évolution et les outcomes diffèrent (`out-003` ne concerne que les relances), et la facturation reste lisible sans elles.
   - Alternatives écartées : un sous-ensemble de `cap-facturation`, écarté car la frontière avec le recouvrement serait devenue floue.
   - Décidé par : analyste, avec le responsable produit
 

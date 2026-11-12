@@ -1,13 +1,14 @@
 # agf-method en bref
 
-Aide de la méthode, version 0.11.0.
+Aide de la méthode, version 0.14.0.
 Le Supervisor lit ce fichier en premier, puis ouvre le sujet dont la question a besoin.
-Il décrit uniquement ce que la version 0.11.0 livre.
+Il décrit uniquement ce que la version 0.14.0 livre.
 
 ## La méthode en quelques lignes
 
 agf-method aide une équipe produit à tenir, dans un vault versionné avec git, la description de son produit et de ses changements, en petits artefacts atomiques.
-Le vault a deux dossiers : `product-knowledge/` décrit le produit (PRD, KPI, product glossary, capabilities et requirements, journeys, design et experience, architecture, opportunities) et `product-delivery/` suit le travail en cours (features, stories, spikes, bugs) ; ces deux dossiers contiennent les artefacts, et `inbox/` est l'endroit où l'équipe dépose ce qu'elle a déjà.
+Le vault a deux dossiers : `product-knowledge/` décrit le produit (PRD, outcomes, product glossary, capabilities et requirements, journeys, design et experience, architecture, opportunities) et `product-delivery/` suit le travail en cours (features, stories, spikes, bugs) ; ces deux dossiers contiennent les artefacts, et `inbox/` est l'endroit où l'équipe dépose ce qu'elle a déjà.
+Seuls les fichiers `.md` de `inbox/` sont versionnés, sauf dans `inbox/captures/`, où git garde aussi les captures d'écran, les exports et les PDF de 5 Mo au plus ; un fichier plus lourd reste hors du vault et se cite par un lien.
 Chaque artefact a un seul agent responsable et n'est écrit que par son skill.
 Tout est en français.
 agf-method ne fait jamais de merge ni de push ; il sauvegarde votre travail dans git, sans rien vous demander, sur la branch principale (voir `git.md`).
@@ -17,7 +18,7 @@ agf-method ne fait jamais de merge ni de push ; il sauvegarde votre travail dans
 | Agent | Rôle | Artefacts dont il est responsable |
 |---|---|---|
 | 🦸 Supervisor | Point d'entrée : explique la méthode, répond aux questions sur le produit en citant les artefacts, oriente vers le bon agent, fait le setup et personnalise | aucun |
-| 📋 Product Manager (PM, PO) | Valeur et priorité : demandes du métier, choix de la next opportunity, PRD, KPI, product glossary, features, onboarding d'un produit existant, brainstorming | opportunities, PRD, KPI, product glossary, features |
+| 📋 Product Manager (PM, PO) | Valeur et priorité : demandes du métier, choix de la next opportunity, PRD, outcomes, product glossary, features, onboarding d'un produit existant, brainstorming | opportunities, PRD, outcomes, product glossary, features |
 | 📊 Business Analyst | Précision : capabilities, requirements et critères d'acceptation, découpage d'une feature en tickets | capabilities, requirements, tickets (story, spike, bug) |
 | 🎨 UX Designer | Utilisateurs et interface : journeys, design, experience | journeys, design, experience |
 | 🏗️ Architect | Architecture du produit, ADR, contraintes d'entreprise | architecture |
@@ -71,6 +72,16 @@ Les types d'artefacts, leurs ID, statuts et liens ; PRD, product glossary et arc
 
 Les statuts, les passages permis et les gates de chaque statut, type par type.
 « quelles sont les gates pour qu'une feature soit `ready` ? », « que faut-il pour qu'un ticket soit `done` ? », « quelle est la DoR ? », « quelle est la DoD ? ».
+
+### Les statuts expliqués, famille par famille : `statuts-besoin.md`, `statuts-specification.md`, `statuts-conception.md`, `statuts-livraison.md`
+
+Ce que veut dire chaque statut en mots simples, qui le fait passer et ce qui le déclenche, pour le besoin (opportunity, outcome, source, PRD, product glossary), ce que fait le produit (capability, requirement, journey), la conception (design, experience, screen, architecture, ADR) et la livraison (feature, story, spike, bug).
+« que veut dire `proposed` ? », « quand un requirement devient-il `active` ? », « qui fait passer une feature en `validated` ? », « pourquoi mon ticket ne peut-il pas être `ready` ? », « quelle différence entre `validated` et `dropped` ? », « pourquoi cet ADR est-il `superseded` ? ».
+
+### Comment les artefacts sont reliés : `liens-artefacts.md`
+
+Le schéma des liens, qui écrit chaque lien, et pourquoi on l'écrit d'un seul côté.
+« comment une opportunity arrive-t-elle jusqu'aux stories ? », « qu'est-ce qui est relié à ce requirement ? », « comment remplacer un requirement ou un ADR ? », « qu'est-ce qu'une source ? ».
 
 ### Documenter un produit existant petit à petit : `progressive-documentation.md`
 

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ConfigProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "default": "",
+          "description": "Configuration source file, when known.",
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Configuration key, when known.",
+          "title": "Key",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Validation problem.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "fix": {
+          "default": "",
+          "description": "Suggested fix, when available.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ConfigProblem",
+      "type": "object"
+    },
+    "CustomizationFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Override file.",
+          "title": "File",
+          "type": "string"
+        },
+        "status": {
+          "description": "Ok or set-aside.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "status"
+      ],
+      "title": "CustomizationFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "description": "Override files inspected.",
+      "items": {
+        "$ref": "#/$defs/CustomizationFile"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "problems": {
+      "description": "Invalid override fields.",
+      "items": {
+        "$ref": "#/$defs/ConfigProblem"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "files",
+    "problems"
+  ],
+  "title": "OverridesResult",
+  "type": "object"
+}

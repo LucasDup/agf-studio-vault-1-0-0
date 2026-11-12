@@ -32,7 +32,7 @@ Un changement d'agent qui redémarre la session et perd le contexte ; une métho
 
 ## Pourquoi
 
-prd#d34, product owner d'agf-studio [déclaré] (2026-10-20) : changer d'agent par un sélecteur perdrait le contexte. Le Supervisor oriente et n'écrit pas ; `agf-customize` étend un agent dans `custom/` [document] (agf-method/help/agents.md, customization.md). Risque : un agent cumule quatre rôles ; à mesurer sur le taux de bonnes réponses (garde-fou de kpi-001).
+prd#d34, product owner d'agf-studio [déclaré] (2026-10-20) : changer d'agent par un sélecteur perdrait le contexte. Le Supervisor oriente et n'écrit pas ; `agf-customize` étend un agent dans `custom/` [document] (agf-method/help/agents.md, customization.md). Risque : un agent cumule quatre rôles ; à mesurer sur le taux de bonnes réponses (garde-fou de out-001).
 
 Une liste exacte couvre les appels nécessaires sans autorisation globale ; l'analyse du shell évite de l'élargir par inadvertance. [observé] Démonstration réelle du 2026-11-01 avec le vrai CLI en conteneur (sty-086#d5) : écriture hors du dossier, commande composée et exécutable non épinglé refusés avec leur raison, sans approbation ; écriture permise dans le dossier de travail ; manifeste d'une autre version refusé au démarrage.
 

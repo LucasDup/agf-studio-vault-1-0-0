@@ -3,9 +3,11 @@ id: ftr-027
 type: feature
 title: Voir la progression de la connaissance produit sans bloquer le travail
 status: ready
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: progression-documentation
-kpis: []
+outcomes: []
 depends_on: [ftr-002, ftr-005, ftr-015]
 ---
 
@@ -19,7 +21,7 @@ Les membres de l'espace doivent voir ce qui reste à documenter sans attendre la
 
 Les membres lisent l'état réel de la documentation de leur espace, puis ouvrent une conversation ou une feature même quand cette documentation est incomplète.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -27,13 +29,13 @@ Les membres lisent l'état réel de la documentation de leur espace, puis ouvren
 - La distinction entre un document vivant complet et le compte des artefacts faits parmi ceux qui comptent ; les opportunities promues suivent la méthode.
 - La mise à jour après une fusion, l'état indisponible et l'absence de blocage des conversations et des features.
 
-**Hors périmètre**
+**Exclu**
 
 - Le guide de premier usage, les connexions, les clones de code et le dépôt de documents restent dans `ftr-004`.
 - L'activation du profil runtime et la synchronisation de son clone de lecture : fondations de `ftr-015` ; calcul et affichage peuvent être construits en parallèle, mais la feature complète ne se livre pas avant la preuve de fraîcheur distante.
 - Les artefacts de livraison dans le calcul de la progression.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Le calcul suit les statuts et les données d'agf-method, jamais une seconde interprétation de ses règles.
 - Un vault illisible n'est pas affiché comme une documentation vide (`req-047#ac6`).

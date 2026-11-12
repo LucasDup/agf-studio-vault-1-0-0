@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ConversionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Source document path.",
+          "title": "Source",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Source binary hash.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "text": {
+          "description": "Cached Markdown path.",
+          "title": "Text",
+          "type": "string"
+        },
+        "converted": {
+          "description": "Whether conversion was performed or the cache reused.",
+          "title": "Converted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "sha256",
+        "text",
+        "converted"
+      ],
+      "title": "ConversionResult",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/ConversionResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

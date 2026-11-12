@@ -1,0 +1,64 @@
+[artefact]
+type = "outcome"
+trigram = "out"
+owner = "pm"
+skill = "agf-prd"
+path = "product-knowledge/outcomes/out-<nnn>-<slug>.md"
+template_version = 1
+statuses = ["draft", "active", "retired"]
+initial_status = "draft"
+
+[artefact.transitions]
+draft = ["active", "retired"]
+active = ["retired"]
+retired = []
+
+[artefact.frontmatter]
+required = ["id", "type", "title", "status", "template_version", "measurement", "capabilities"]
+
+[artefact.fields.measurement]
+values = ["available", "to-instrument", "to-define"]
+description = "The measurement state of the current indicator version: `available` (the data exists and the indicator can be read today), `to-instrument` (the indicator is defined but the data is not collected yet), `to-define` (the indicator itself is not settled). Replaces the `not-measurable` status and the Mesurabilité section of the type it replaced (G-288); `agf-method check` reports another value (`outcome-measurement`)."
+
+[[artefact.links]]
+field = "capabilities"
+targets = ["capability"]
+cardinality = "0..n"
+when = "optional; the capabilities the outcome speaks of"
+
+[artefact.gates]
+active = [
+  "[review] `Changement visé` names the segment and the change in its behaviour or perception, and the product can influence it.",
+  "[review] The current row of `Indicateur` is filled and unambiguous (formula, population, period, unit, better direction, source), and no past row was edited.",
+  "[review] When `measurement` is `available`, `Référence` holds the baseline of the current indicator version with its date and origin; otherwise no baseline is invented.",
+  "[review] `Effets pervers` names what optimising the indicator could degrade, or says in one line why nothing does.",
+]
+retired = [
+  "[review] No feature that is `draft`, `validated`, `ready` or `in-progress` and no live opportunity still lists this outcome in `outcomes`, or that link is changed in the same move.",
+  "[review] The PRD's `## Outcomes` table no longer steers this outcome, or its row is changed in the same move.",
+]
+
+[artefact.gates_fr]
+active = [
+  "Le `Changement visé` nomme le segment et le changement de son comportement ou de sa perception, et le produit peut l'influencer.",
+  "La ligne en cours de l'`Indicateur` est renseignée et sans ambiguïté (formule, population, période, unité, sens d'amélioration, source), et aucune ligne passée n'a été modifiée.",
+  "Quand `measurement` vaut `available`, la `Référence` donne la valeur de départ de la version en cours de l'indicateur, avec sa date et son origine ; sinon aucune valeur de départ n'est inventée.",
+  "Les `Effets pervers` nomment ce que l'optimisation de l'indicateur pourrait dégrader, ou disent en une ligne pourquoi rien ne l'est.",
+]
+retired = [
+  "Aucune feature `draft`, `validated`, `ready` ou `in-progress` ni aucune opportunity vivante ne liste encore cet outcome dans `outcomes`, ou ce lien est changé dans le même mouvement.",
+  "Le tableau `## Outcomes` du PRD ne pilote plus cet outcome, ou sa ligne est changée dans le même mouvement.",
+]
+
+# Kind and French display label of each status (G-145): initial, in-force, closed or withdrawn.
+[artefact.status.draft]
+kind = "initial"
+label = "Brouillon"
+
+[artefact.status.active]
+kind = "in-force"
+label = "Actif"
+
+[artefact.status.retired]
+kind = "withdrawn"
+label = "Retiré"

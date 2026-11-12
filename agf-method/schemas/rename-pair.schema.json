@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "from": {
+      "description": "Original path or ID.",
+      "title": "From",
+      "type": "string"
+    },
+    "to": {
+      "description": "Replacement path or ID.",
+      "title": "To",
+      "type": "string"
+    }
+  },
+  "required": [
+    "from",
+    "to"
+  ],
+  "title": "RenamePair",
+  "type": "object"
+}

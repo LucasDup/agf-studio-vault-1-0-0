@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "description": "One-line counts by severity.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "findings": {
+          "description": "Findings, optionally restricted to errors.",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Counts for every severity, even when filtered.",
+          "title": "Counts",
+          "type": "object"
+        },
+        "checked": {
+          "description": "Number of artefact files checked.",
+          "title": "Checked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "summary",
+        "findings",
+        "counts",
+        "checked"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "Consistency rule name.",
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Error, warning or information.",
+          "title": "Severity",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative source path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source line when known.",
+          "title": "Line"
+        },
+        "message": {
+          "description": "Diagnostic explanation.",
+          "title": "Message",
+          "type": "string"
+        },
+        "fix": {
+          "description": "Suggested correction.",
+          "title": "Fix",
+          "type": "string"
+        },
+        "context": {
+          "default": "",
+          "description": "Source excerpt when the rule provides it.",
+          "title": "Context",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "severity",
+        "file",
+        "line",
+        "message",
+        "fix"
+      ],
+      "title": "Finding",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CheckResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}
