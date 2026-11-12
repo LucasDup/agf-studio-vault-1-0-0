@@ -2,7 +2,7 @@
 id: sty-155
 type: story
 title: "Le front suit le contrat : les lignes de progression, leurs libellés et le contexte de conversation viennent des données reçues"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-111]
 depends_on: [sty-153, sty-154, sty-151]
@@ -97,5 +97,14 @@ La page de progression affiche les lignes que le back end envoie, avec les libel
   - Raison : Revue R08 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
   - Décidé par : reviewer
 - **d8** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d9** · 2026-11-12 · Preuve de sty-155 : fusion front `c306126` (« Merge build/sty-155-follow-the-contract: rows and context by data »), fusionnée avec la fusion back `a41cdab`, la livraison conjointe que les stories demandent ; commit `066d919` (un seul, car les changements de la progression et du contexte se rejoignent dans un même composant). Critères et vérifications : req-111#ac2, ac3, ac4, ac6 et sty-155#c1, c3, c4, c7 ont chacun une spécification nommée, listées dans le rapport de construction 11-front-contract, section « Criteria and their specs » (par exemple c1 : `sty-155#c1 shows the eleven received rows in order` ; c3 : `sty-155#c3 gives the living form` ; c4 : `sty-155#c4 sends the type name as the context, never a plural name`). [observé] Vérification de l'arbre fusionné, qui est celui qu'a relu le reviewer, donc la course du reviewer fait foi : `ci/unit` exit 0, « TOTAL: 1650 SUCCESS » puis « TOTAL: 13 SUCCESS » ; `ci/lint` exit 0. Limites du rapport de construction (section « Limitations ») : une ligne contenant `kpis` reste dans le texte d'un script de `ci/` donné à un agent, où il nomme un champ du frontmatter d'une feature et non une ligne de progression ni un contexte ; trois scripts de vérification dans le navigateur ont été modifiés mais non exécutés. Le rapport laisse la lecture littérale de sty-155#c7 pour cette ligne à la coordination ; cette clôture ne la tranche pas.
+  - Raison : Les critères sont vérifiés par les spécifications nommées du rapport de construction et la revue R11 ; les vérifications `ci/unit` et `ci/lint` sont vertes.
+  - Décidé par : exécution headless
+- **d10** · 2026-11-12 · Verdict global : bon — relecture indépendante R11 du 2026-11-12 de la branche `build/sty-155-follow-the-contract`, à contexte neuf et en lecture seule : verdict de la revue « merge » au premier tour, aucun constat critique ni élevé, chaque critère tient. Six constats mineurs acceptés. Verdict du reviewer, consigné par l'exécution headless depuis la revue R11 ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés », la revue ne le nommant pas elle-même.
+  - Raison : Revue R11 : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d11** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
