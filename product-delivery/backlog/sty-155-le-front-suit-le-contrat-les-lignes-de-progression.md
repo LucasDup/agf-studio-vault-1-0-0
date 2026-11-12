@@ -41,7 +41,7 @@ La page de progression affiche les lignes que le back end envoie, avec les libel
    **Étant donné** la ligne `outcome` à faire, puis la ligne `opportunity` à faire, et la liste des contextes qu'une conversation propose
    **Quand** l'utilisateur ouvre une conversation sur chacune, puis affiche la liste
    **Alors** le contexte envoyé est `outcome`, puis `opportunity`, sans aucun nom pluriel (`kpis`, `opportunities`, `capabilities`, `requirements`, `features`)
-   **Et** la liste propose les mêmes dix contextes qu'avant, avec `outcome` à la place de `kpis`, chacun avec le libellé de la méthode, sinon le nom du type
+   **Et** pour la conversation durable, la liste propose les mêmes dix contextes qu'avant, avec `outcome` à la place de `kpis`, et pour la conversation locale les lignes de la progression reçue, chaque contexte avec le libellé de la méthode, sinon le nom du type
    **Et** une conversation enregistrée avec le contexte `kpis` s'affiche avec ce contexte tel qu'enregistré, sans erreur
 4. **Il ne reste aucun `kpi` dans le code du front hors spécifications** (`sty-155#c7`)
    **Étant donné** le code du front, scripts de vérification compris

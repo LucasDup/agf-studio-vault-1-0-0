@@ -19,7 +19,7 @@ Le contrat ne borne plus à dix ni n'énumère les lignes de la progression, le 
 ## Critères d'acceptation
 
 - `req-111#ac1` « Un compte par ligne »
-  Les lignes sont celles de la liste du back end, dans son ordre, avec `outcome` à la place de `kpi` ; les comptes des neuf autres lignes ne changent pas.
+  Cette tranche livre la liste du back end avec `outcome` à la place de `kpi`. Elle se vérifie sur un vault migré en 0.14.0 : la ligne `outcome` est là où était la ligne `kpi`, les neuf autres lignes ne changent pas et gardent le même ordre.
 - `req-111#ac5` « Ce qui ne compte pas »
   Le comptage garde ses exclusions, dont un document vivant créé vide, qui reste « à faire ».
 - `req-111#ac7` « La progression suit les fusions »
@@ -50,6 +50,7 @@ Le contrat ne borne plus à dix ni n'énumère les lignes de la progression, le 
 - À ne pas modifier : ce qui rend un artefact fait (les statuts de fin, la règle des opportunités promues, l'exclusion des artefacts retired et dropped), le délai de lecture, la progression indisponible qui ne marque aucun type à faire.
 - À ne pas modifier : le type de connaissance des conversations et la clé d'artefact du contrat (sty-153), et ce que le front affiche (sty-155).
 - Le front d'aujourd'hui valide les lignes contre sa propre liste fixe de dix types, et son modèle v2 refuse un contexte qu'il ne liste pas : les stories du back end (sty-153 et cette story) et celle du front (sty-155) se livrent ensemble. Entre leurs fusions, la page de progression et un contexte nommé par le nom de type de la méthode ne sont pas censés fonctionner.
+- Le script `ci/contract` du repository n'est pas censé passer sur la branche du développeur, parce qu'il a besoin des fichiers de changement que la coordination fournit à la clôture de la vague ; le critère du contrat est les deux vérifications (`sty-154#c1`).
 - Le développeur de cette story ne change que le repository du back end : le contrat, le code et les tests. Les fichiers de changement du contrat de la progression, sous les features qui le possèdent, et les lignes de « Évolutions d'interface » de ces features, sont écrits dans le vault par la coordination, avec `agf-architecture`, à la clôture de la vague ; la story ne les écrit pas.
 
 ## Références

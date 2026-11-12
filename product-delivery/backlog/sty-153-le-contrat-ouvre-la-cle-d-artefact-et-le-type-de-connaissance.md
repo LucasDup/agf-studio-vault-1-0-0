@@ -33,12 +33,12 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
    **Quand** on lit leur définition dans le contrat de l'API et dans le fichier de contrat des conversations v2
    **Alors** chacun est une chaîne sans énumération
    **Et** les deux fichiers restent identiques pour ces trois schémas
-3. **Un nouveau contexte de conversation doit être un type de la méthode et l'un des dix contextes de studio** (`sty-153#c3`)
-   **Étant donné** une méthode installée dont le registre a les types `outcome` et `journey`, et les dix contextes de studio sous les noms de la méthode : `prd`, `product-glossary`, `architecture`, `design`, `experience`, `opportunity`, `capability`, `requirement`, `feature`, `outcome`
-   **Quand** une conversation est ouverte, par la conversation locale ou par l'API v2, avec le type de connaissance `outcome`, puis `journey`, puis `zzz`
-   **Alors** `outcome` est accepté
-   **Et** `journey`, qui est un type de la méthode mais pas l'un des dix contextes, et `zzz`, qui n'est pas un type de la méthode, sont refusés avec la réponse d'entrée invalide qui existe déjà
-   **Et** quand le registre est indisponible, la réponse est l'indisponibilité qui existe déjà : le type n'est ni accepté ni refusé, sans repli permissif
+3. **Un nouveau contexte de conversation est validé selon son genre** (`sty-153#c3`)
+   **Étant donné** une méthode installée dont le registre a les types `outcome`, `journey` et `feature`, les dix contextes de l'API v2 sous les noms de la méthode (`prd`, `product-glossary`, `architecture`, `design`, `experience`, `opportunity`, `capability`, `requirement`, `feature`, `outcome`) et, pour la conversation locale, les types des lignes de progression
+   **Quand** une conversation durable (API v2) est ouverte avec le type de connaissance `outcome`, puis `journey`, puis `zzz`
+   **Alors** `outcome` est accepté, et `journey`, type de la méthode mais pas l'un des dix contextes, et `zzz`, qui n'est pas un type de la méthode, sont refusés avec la réponse d'entrée invalide qui existe déjà
+   **Et** la conversation locale accepte comme aujourd'hui le type d'une ligne de progression, `journey` compris, et refuse `feature`, qui n'est pas une ligne de progression
+   **Et** quand le registre est indisponible, la réponse est l'indisponibilité qui existe déjà, pour les deux genres, sans repli permissif
 4. **Une conversation déjà enregistrée se relit telle qu'enregistrée** (`sty-153#c4`)
    **Étant donné** une conversation enregistrée avec le type de connaissance `kpis`, un ancien nom pluriel qui n'est pas un type de la méthode
    **Quand** elle est relue, listée ou reprise
@@ -62,11 +62,12 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
 - À ne pas modifier : les conversations enregistrées, leur état et leur contenu ; seule la lecture du type de connaissance qu'elles portent reste ce qu'elle était.
 - Le front d'aujourd'hui envoie encore les anciens noms pluriels : les stories du back end (cette story et sty-154) et celle du front (sty-155) se livrent ensemble, sans période où un front d'avant parle à un back end d'après.
 - Le développeur de cette story ne change que le repository du back end : le contrat, le code et les tests. Les fichiers de changement du contrat sous les features qui le possèdent, et les lignes de « Évolutions d'interface » de ces features, sont écrits dans le vault par la coordination, avec `agf-architecture`, à la clôture de la vague ; la story ne les écrit pas.
+- Le script `ci/contract` du repository n'est pas censé passer sur la branche du développeur, parce qu'il a besoin des fichiers de changement que la coordination fournit à la clôture de la vague ; le critère du contrat est les deux vérifications (`sty-153#c5` et `sty-153#c6`).
+- La conversation locale valide son type de connaissance contre les lignes de progression, que sty-154 change (`outcome` à la place de `kpi`) : cette story et sty-154 se livrent ensemble, construites sur une seule branche, pour que ce chemin reste cohérent entre leurs fusions.
 
 ## Références
 
 - adr-031 — la clé est une chaîne ouverte validée contre le registre, après un contrôle lexical ; `knowledgeType` est une chaîne ouverte
-- adr-004 — un changement de contrat s'écrit dans le dossier `contracts/` de la feature, avec les seules sections changées
 - adr-004 — un changement de contrat s'écrit dans le dossier `contracts/` de la feature qui le possède, avec les seules sections changées ; la coordination l'écrit à la clôture
 - adr-015 — validation des arguments avant tout processus
 - sty-149 — le registre de la méthode par vault, lu ici pour valider le type de connaissance
@@ -99,13 +100,13 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
 - **d8** · 2026-11-12 · [hypothèse] La clé du contrat porte le motif lexical `^[a-z][a-z0-9-]{0,127}$`, non l'absence de motif : c'est ce que le back end contrôle avant tout processus. Cette story et celle du front (sty-155) se livrent ensemble, parce que le front d'aujourd'hui envoie encore les anciens noms pluriels que le back end refuse ensuite. Le product owner est à confirmer.
   - Raison : Le motif lexical est le défaut de la conception de l'amélioration (le point sur la clé du contrat) ; la livraison commune est la lecture la plus prudente pour l'utilisateur.
   - Décidé par : coordination
-- **d9** · 2026-11-12 · [hypothèse] Le back end accepte comme nouveau contexte de conversation un type qui est à la fois un type de la méthode installée et l'un des dix contextes de studio sous les noms de la méthode (`prd`, `product-glossary`, `architecture`, `design`, `experience`, `opportunity`, `capability`, `requirement`, `feature`, `outcome`) ; tout autre type de la méthode, `journey` compris, est refusé comme aujourd'hui, avec la réponse d'entrée invalide qui existe déjà. Quand le registre est indisponible, la réponse est l'indisponibilité qui existe déjà. Cet ensemble est un choix de studio sur ce dont on peut discuter, le même que celui que le front propose (sty-155), non du vocabulaire de la méthode. À confirmer par le product owner.
-  - Raison : Le journal n'accepte aujourd'hui que dix noms ; le refus de `journey` n'est tenu que par le front. Sans cet ensemble, l'ouverture du contrat élargirait ce qui peut être un contexte à tout type de la méthode ; lecture la plus prudente pour l'utilisateur.
-  - Remplace : sty-153#d6
-  - Décidé par : coordination
-_2 décisions remplacées, voir l'historique._
+_3 décisions remplacées, voir l'historique._
 
 - **d10** · 2026-11-12 · [hypothèse] Le développeur de la story ne change que le repository du back end (le contrat, le code, les tests). Les fichiers de changement du contrat sous les features qui le possèdent (ftr-003 pour les quatre routes de lecture d'un artefact, ftr-006 pour le graphe, ftr-013 pour la reprise, ftr-015 pour les contextes de l'API v2, ftr-027 pour le type de la conversation locale) et les lignes de « Évolutions d'interface » de ces features sont écrits dans le vault par la coordination, avec agf-architecture, à la clôture de la vague ; leur nature (compatible ou cassante) est décidée à ce moment. À confirmer par le product owner.
   - Raison : Un développeur travaille dans un repository de code et ne peut pas écrire dans le vault ; la skill des tickets n'écrit aucun fichier de contrat, et agf-architecture possède les fichiers du dossier `contracts/` d'une feature.
   - Remplace : sty-153#d7
+  - Décidé par : coordination
+- **d11** · 2026-11-12 · [hypothèse] Deux genres de conversation, deux ensembles. Conversation durable (API v2) : un nouveau contexte est accepté quand il est à la fois un type de la méthode installée et l'un des dix contextes v2 sous les noms de la méthode (`prd`, `product-glossary`, `architecture`, `design`, `experience`, `opportunity`, `capability`, `requirement`, `feature`, `outcome`) ; `journey` et tout autre type sont refusés avec la réponse d'entrée invalide qui existe déjà. Conversation locale : ce qu'elle accepte ne change pas, le type d'une ligne de progression comme aujourd'hui, avec `outcome` à la place de `kpi` une fois les lignes changées par sty-154 ; `journey` reste accepté et `feature` refusé ; cette story et sty-154 se livrent ensemble. Registre indisponible : l'indisponibilité qui existe déjà, pour les deux. Ces ensembles sont un choix de studio sur ce dont on peut discuter, non du vocabulaire de la méthode. À confirmer par le product owner.
+  - Raison : Le journal v2 n'accepte aujourd'hui que dix noms pluriels (dont `features`, sans `journey`), la conversation locale valide contre les lignes de progression (dont `journey`, sans `feature`) : un seul ensemble changerait ce que l'une des deux accepte. Lecture la plus prudente pour l'utilisateur.
+  - Remplace : sty-153#d9
   - Décidé par : coordination
