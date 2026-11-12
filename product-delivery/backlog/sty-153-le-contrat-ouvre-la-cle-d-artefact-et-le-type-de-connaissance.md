@@ -125,3 +125,6 @@ _3 décisions remplacées, voir l'historique._
 - **d16** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d17** · 2026-11-12 · Confirmation de sty-153#d11 par le product owner, le 2026-11-12 : la coordination lui a listé six choix pris en son nom pendant la montée de méthode, dont « the conversation contexts keep the method's type names » ; il a répondu « 6. ok for all ». sty-153#d11 est donc confirmée par lui ; l'étiquette [hypothèse] de d11 n'est pas modifiée.
+  - Raison : Réponse du product owner en session le 2026-11-12 : « 6. ok for all », rapportée par la coordination.
+  - Décidé par : product owner d'agf-studio

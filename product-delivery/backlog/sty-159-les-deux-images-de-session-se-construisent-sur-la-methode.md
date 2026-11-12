@@ -96,3 +96,6 @@ _1 décision remplacée, voir l'historique._
 - **d9** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d10** · 2026-11-12 · Confirmation de sty-159#d4 par le product owner, le 2026-11-12 : la coordination lui a listé six choix pris en son nom pendant la montée de méthode, dont « the images install the method from wheels in the build context » ; il a répondu « 6. ok for all ». sty-159#d4 (la méthode et ses dépendances s'installent depuis des roues du contexte de construction) est donc confirmée par lui ; l'étiquette [hypothèse] de d4 n'est pas modifiée.
+  - Raison : Réponse du product owner en session le 2026-11-12 : « 6. ok for all », rapportée par la coordination.
+  - Décidé par : product owner d'agf-studio
