@@ -125,3 +125,6 @@ Alors la ligne opportunity dit « 1/3 »
 - **d3** · 2026-11-12 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d4** · 2026-11-12 · [hypothèse] Ce requirement a été activé à la clôture de la vague, sur la livraison de sty-154 et de sty-155 ; la confirmation par le product owner de req-111#d1 (la reformulation de ac1) reste en attente.
+  - Raison : Rappel de la décision req-111#d1, qui demande cette confirmation, et de l'activation qui ne la mentionnait pas.
+  - Décidé par : exécution headless
