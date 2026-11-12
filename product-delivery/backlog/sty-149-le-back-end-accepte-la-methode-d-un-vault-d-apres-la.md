@@ -2,7 +2,7 @@
 id: sty-149
 type: story
 title: "Le back end accepte la méthode d'un vault d'après la forme de ses sorties et garde son registre par vault"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-082, req-026]
 depends_on: []
@@ -125,6 +125,15 @@ Le back end accepte la méthode d'un vault à partir de la 0.13.0 quand ses sort
   - Raison : Revue R03a : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
   - Décidé par : reviewer
 - **d15** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d16** · 2026-11-12 · Preuve de sty-149 : fusion back `b39eebd` (« Merge build/sty-149-method-registry: method accepted by shape ») sur `main` d'agf-studio-back, commits `6ff63d9`, `905bf0f` et `8ea0ba4`. Porte sur `main` après la fusion : `ci/unit` sortie 1, « Tests run: 2052, Failures: 2, Errors: 0, Skipped: 23 » ; ce n'est pas un vert : les deux échecs sont ceux que le product owner a acceptés le 2026-11-11 (« Keep it, file the test »), `LocalEvolutionGitTest.theTokenReachesGitOnlyThroughTheAskpassChannelAndNowhereElse` (macOS n'a pas de `/proc`) et `AuxiliaryResolutionTest.aHundredConflictingFilesAreReadInPagesWellInsideTheThreeSecondBudget` (dépend de la machine), et aucun autre. Critères et tests, par référence au rapport de construction 05-back-registry, « Criteria and their tests » : sty-149#c1, c2, c3, c5, c6 et c8 ont chacun un test nommé (MethodRegistryInitializationTest, MethodRegistryTest, RefusalLogTest, RecordedMethodOutputsTest, MethodQuestionReaderTest) ; req-082#ac6 est tenu par MethodRegistryInitializationTest#sty_149_c2_the_response_is_the_existing_unavailability_and_the_coordinator_names_the_cause_and_the_version et RefusalLogTest. Régression : avec la règle remise à la liste de versions, `Tests run: 7, Failures: 7` ; rétablie, `Failures: 0`. [observé] Exception notée par le constructeur : req-026#ac8 (journal indisponible) n'a rien à quoi se lier dans ce code, le lecteur du journal des décisions n'appelant pas le registre de la méthode ; aucun code n'y a été touché et ses tests existants restent verts. Contrat inchangé (`git diff main --stat -- contracts/` vide).
+  - Raison : Les critères sont vérifiés par les tests nommés, la porte de la fusion et la revue R05 ; l'écart noté sur req-026#ac8 est une limite déclarée du constructeur, que le rapport de construction expose.
+  - Décidé par : exécution headless
+- **d17** · 2026-11-12 · Verdict global : bon — relecture indépendante R05 du 2026-11-11 de la branche `build/sty-149-method-registry` à `905bf0f`, à contexte neuf et en lecture seule : verdict « fix first », un seul constat élevé (P1) : `docs/local-workflow-checks.md` décrivait encore la liste de versions supprimée ; aucun autre P0 ou P1 ; chaque critère tenu par un test nommé ; six constats P2 acceptés. Le P1 a été corrigé par `8ea0ba4`, un changement d'une ligne de documentation que la coordination a relu contre `LocalWorkflowChecks.java:231` (relecture de la coordination, pas du reviewer : pas de second tour de revue pour un delta de documentation seule). Verdict du reviewer, consigné par l'exécution headless depuis la revue R05 ; le niveau « bon » est celui que findings.md donne à ce résultat une fois le constat élevé corrigé, la revue ne le nommant pas elle-même.
+  - Raison : Revue R05 : plus aucun constat critique ni élevé après `8ea0ba4` ; les constats P2 sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d18** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 

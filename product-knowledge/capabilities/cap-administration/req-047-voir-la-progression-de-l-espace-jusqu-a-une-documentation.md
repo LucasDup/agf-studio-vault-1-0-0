@@ -2,7 +2,7 @@
 id: req-047
 type: requirement
 title: Voir la progression de l'espace jusqu'à une documentation complète
-status: active
+status: retired
 template_version: 4
 kind: functional
 provenance: null
@@ -129,3 +129,9 @@ Alors la ligne opportunity dit « 1/3 »
 - **d5** · 2026-11-12 · [hypothèse] req-047 est remplacé par req-111, `proposed` : son critère ac1 nomme « les dix types » dans l'ordre « PRD, KPI, … », alors que sty-154 et sty-155 font tenir la ligne par le type `outcome`, avec les libellés de la méthode et sans nombre de lignes fixé. Les critères ac2 à ac9 passent tels quels dans req-111. req-047 reste `active` jusqu'à ce que req-111 le devienne, à la clôture de sty-154 et de sty-155. À confirmer par le product owner.
   - Raison : Un critère d'un requirement `active` qui change se fait par un nouveau requirement qui le remplace (agf-capability, étape 4) ; même forme que req-076 remplacé par req-109 à la vague précédente.
   - Décidé par : coordination
+- **d6** · 2026-11-12 · Passage à retired, avec les deux lignes de revue de la porte citées : « Either replaced by an `active` requirement (that requirement names it in `replaces`), or every feature in `features` is `dropped`, or the behaviour was removed by a `done` feature. » (req-047 est remplacée par req-111, maintenant `active`, qui la nomme dans `replaces`) ; « The file is kept, never deleted. » (le fichier reste). Verdict du reviewer, consigné par l'exécution headless depuis les revues R09 et R11.
+  - Raison : req-111, qui remplace req-047, est active ; les revues R09 et R11 n'ont relevé aucun constat critique ni élevé.
+  - Décidé par : reviewer
+- **d7** · 2026-11-12 · Passage au statut retired confirmé : Soit elle est remplacée par un requirement `active` (qui la nomme dans `replaces`), soit chaque feature de `features` est `dropped`, soit le comportement a été supprimé par une feature `done`. ; Le fichier est conservé, jamais supprimé.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer

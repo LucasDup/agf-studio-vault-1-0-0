@@ -2,7 +2,7 @@
 id: sty-157
 type: story
 title: "Le lint du front échoue à tout nouveau nom de type ou préfixe de la méthode écrit dans son code"
-status: in-progress
+status: done
 template_version: 4
 requirements: []
 depends_on: [sty-155]
@@ -78,5 +78,14 @@ Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun 
   - Raison : Revue R08 : aucun constat de gravité critique ni élevée (findings.md, verdict « bon »).
   - Décidé par : reviewer
 - **d6** · 2026-11-12 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d7** · 2026-11-12 · Preuve de sty-157 : fusion front `0c0bbd7` (« Merge build/sty-157-vocabulary-guard: lint guard on the vocabulary »), commit `7b58a77`. Critères et vérifications : sty-157#c1 à c5 ont chacun une preuve nommée dans le rapport de construction 13b-front-guard, section « Criteria and their proofs » : c1, la liste enregistrée `ci/method-vocabulary/ids-patterns.json`, sortie brute de `agf-method ids patterns` en 0.14.0, d'où la règle de lint tire les noms de type et les préfixes sans liste écrite dans la configuration ; c2, trois littéraux d'essai (un nom de type, un gabarit contenant un préfixe, une clé complète) font échouer `ci/lint` avec exit 1, puis retirés, exit 0 ; c3, le fichier de départ du lint, dont la croissance échoue et la réduction passe ; c4, le commentaire de la règle et `docs/lint.md` nomment `prd#d54` et ce que la garde ne voit pas ; c5, un littéral de dossier racine ajouté dans un fichier à zéro occurrence garde son message et échoue. [observé] Vérification de l'arbre fusionné, qui est celui qu'a relu le reviewer : `ci/unit` exit 0, « TOTAL: 1650 SUCCESS » puis « TOTAL: 13 SUCCESS » ; `ci/lint` exit 0, « lint: no new violations ». Limite du rapport (section « Limitations ») : la règle partage son identifiant avec la règle du dossier racine, de sorte que, dans les six fichiers qui portent des entrées de départ, un nouveau littéral de dossier racine peut passer si un littéral compté est retiré dans le même fichier ; la revue l'a retenu comme premier constat mineur accepté.
+  - Raison : Les critères sont vérifiés par les preuves nommées du rapport de construction et la revue R13b ; les vérifications `ci/unit` et `ci/lint` sont vertes.
+  - Décidé par : exécution headless
+- **d8** · 2026-11-12 · Verdict global : bon — relecture indépendante R13b du 2026-11-12 de la branche `build/sty-157-vocabulary-guard`, à contexte neuf et en lecture seule : verdict de la revue « merge » au premier tour, aucun constat critique ni élevé. Quatre constats mineurs acceptés. Verdict du reviewer, consigné par l'exécution headless depuis la revue R13b ; le niveau « bon » est celui que findings.md donne à « aucun constat critique ou élevé, constats mineurs acceptés », la revue ne le nommant pas elle-même.
+  - Raison : Revue R13b : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d9** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer

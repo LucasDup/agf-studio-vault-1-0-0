@@ -2,7 +2,7 @@
 id: sty-151
 type: story
 title: "Les références, les documents vivants, la carte de la méthode et le type par défaut du front viennent des données de la méthode"
-status: in-progress
+status: done
 template_version: 4
 requirements: [req-081, req-016, req-083]
 depends_on: [sty-152]
@@ -104,6 +104,15 @@ _1 décision remplacée, voir l'historique._
   - Raison : Revue R03a : aucun constat de gravité critique ni élevée ; les constats mineurs sont acceptés (findings.md, verdict « bon »).
   - Décidé par : reviewer
 - **d11** · 2026-11-11 · Passage au statut ready confirmé : Le titre dit ce qui existe ou fonctionne une fois la story terminée, et la description tient en une phrase. ; Le champ `requirements` n'est pas vide, ou la description dit pourquoi la story ne concerne que la livraison (migration, drapeau, mise en place). ; Les critères d'acceptation sont cités sous la forme `req-<nnn>#acN` (ils se résolvent dans les requirements liés, aucun n'est copié) ou sont des vérifications propres à la story écrites en Gherkin français ; l'un des deux au moins existe. ; La story est une tranche qu'une seule session peut planifier et terminer, et chaque critère est vérifiable sans avoir écrit le code. ; Chaque hypothèse est tranchée avec l'utilisateur ou gardée comme une décision étiquetée `[hypothèse]`. ; La checklist est validée.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
+- **d12** · 2026-11-12 · Preuve de sty-151 : fusion front `c23ae6f` (« Merge build/sty-151-vocabulary-from-payloads: types from payloads ») sur `main` d'agf-studio-front, commit `b8ed703`. Portes sur `main` après la fusion : `ci/unit` sortie 0, « TOTAL: 1629 SUCCESS » puis « TOTAL: 13 SUCCESS » ; `ci/lint` sortie 0, « lint: no new violations ». Critères et specs, par référence au rapport de construction 06-front-vocabulary, « Criteria and their specs » : sty-151#c1 et sty-151#c2 (side-chat.component.spec.ts), sty-151#c3 (artifact-page.component.spec.ts), sty-151#c4 (method-help-relationships.spec.ts) et sty-151#c5 (method-help.component.spec.ts) ont chacun une spec nommée ; req-081#ac1, req-016#ac3 et req-083#ac2 sont tenus par ces mêmes specs. Mutation : avec l'ancienne expression de préfixe remise dans `validReference`, `TOTAL: 2 FAILED, 51 SUCCESS` (sortie 1) ; rétablie, `TOTAL: 53 SUCCESS`. [observé] Limite déclarée par le constructeur : la carte de la méthode ne dessine toujours que les types non vivants, comme avant ; sty-151#c4 (« aucun type omis ») est prouvé pour ces types.
+  - Raison : Les critères sont vérifiés par les specs nommées, les portes de la fusion et la revue R06 ; la limite déclarée est celle du rapport de construction.
+  - Décidé par : exécution headless
+- **d13** · 2026-11-12 · Verdict global : bon — relecture indépendante R06 du 2026-11-11 de la branche `build/sty-151-vocabulary-from-payloads`, à contexte neuf et en lecture seule : verdict « merge » dès le premier tour, ni P0 ni P1 ; deux constats P2 acceptés. Verdict du reviewer, consigné par l'exécution headless depuis la revue R06 ; le niveau « bon » est celui que findings.md donne à ces constats, la revue ne le nommant pas elle-même.
+  - Raison : Revue R06 : aucun constat critique ni élevé ; les constats P2 sont acceptés (findings.md, verdict « bon »).
+  - Décidé par : reviewer
+- **d14** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
