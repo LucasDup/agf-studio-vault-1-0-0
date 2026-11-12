@@ -2,7 +2,7 @@
 id: req-111
 type: requirement
 title: Voir la progression de l'espace jusqu'à une documentation complète, lignes et libellés de la méthode
-status: proposed
+status: active
 template_version: 4
 kind: functional
 provenance: null
@@ -119,3 +119,9 @@ Alors la ligne opportunity dit « 1/3 »
 - **d1** · 2026-11-12 · [hypothèse] req-111 remplace req-047 : seul ac1 est reformulé (les lignes sont celles de la liste fournie, dans son ordre, sans nombre fixé, avec `outcome` à la place du KPI et le libellé de la méthode pour chaque type, sinon le nom du type) ; la phrase du requirement suit ; ac2 à ac9 sont repris sans changement. La reformulation est celle de la coordination, à confirmer par le product owner.
   - Raison : Demande de revue de sty-154 et sty-155 : ac1 de req-047 nomme « dix types » et « KPI », que ces stories changent ; les neuf critères de req-111 sont cités par sty-154 et sty-155 pour qu'il devienne `active` à leur clôture.
   - Décidé par : coordination
+- **d2** · 2026-11-12 · Passage à active, avec les deux lignes de revue de la porte citées : « If `replaces` is set, the replaced requirement becomes `retired` in the same change. » (req-111 remplace req-047, retirée par la décision qui suit sur req-047) ; « If `provenance.verified` is false, the requirement stays flagged as unverified until confirmed. » (req-111 n'a pas de provenance : elle est née `proposed`, sans contenu à vérifier). Tous les critères de req-111 sont cités par des stories `done` (sty-154 et sty-155, preuves dans leurs décisions, revues R09 et R11 de verdict « merge », consignées au niveau « bon »). Verdict du reviewer, consigné par l'exécution headless depuis ces revues.
+  - Raison : Revues R09 et R11 : aucun constat critique ni élevé ; les deux stories qui livrent req-111 sont done.
+  - Décidé par : reviewer
+- **d3** · 2026-11-12 · Passage au statut active confirmé : Si `replaces` est renseigné, le requirement remplacé devient `retired` dans le même changement. ; Si `provenance.verified` est false, le requirement reste signalé comme non vérifiée jusqu'à confirmation.
+  - Raison : confirmé par reviewer
+  - Décidé par : reviewer
