@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Matching section ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Section title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "version": {
+      "description": "Content hash pin.",
+      "title": "Version",
+      "type": "string"
+    },
+    "snippet": {
+      "description": "Matching line excerpt.",
+      "title": "Snippet",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "version",
+    "snippet"
+  ],
+  "title": "SectionMatch",
+  "type": "object"
+}

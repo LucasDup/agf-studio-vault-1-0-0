@@ -15,7 +15,7 @@ role: architect
 
 Peut-on confier l'envoi des relances à un service d'e-mails tiers, derrière une file de messages (adr-003), en respectant le volume, la délivrabilité et les contraintes du RGPD ?
 L'architecture retient ce principe sans avoir choisi de service, et `sty-005` (envoyer une relance 7 jours après l'échéance, `req-014`) ne peut pas être affinée tant que le service, ses limites et son format de message ne sont pas connus.
-La réponse nourrit la décision qui remplacera `adr-003` et protège `kpi-003`, car des relances mal délivrées ou en double alimenteraient les plaintes.
+La réponse nourrit la décision qui remplacera `adr-003` et protège `out-003`, car des relances mal délivrées ou en double alimenteraient les plaintes.
 
 ## Approche
 

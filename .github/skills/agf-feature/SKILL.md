@@ -24,7 +24,7 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 - Never delete a file: retire it.
   Refuse to write a file that holds git conflict markers and offer to help resolve the conflict first.
 - A feature that creates or changes an interface, provided or consumed, lists it in « Évolutions d'interface » (interface, file, nature, and the story that applies it, empty until the breakdown asks you to fill it); the files of its `contracts/` folder are written by `agf-architecture`, which asks you to add or change the row; they are not artefacts.
-- A feature never waits for an opportunity: an opportunity is an optional store of ideas, never a prerequisite, and you never answer that no opportunity exists.
+- An opportunity may be the origin of a feature: when the PM names one, cite its retained piste in Pourquoi (`opp-<nnn> · piste-a`) and set `opportunity`; a feature with none stays possible, it never waits for one, and you never answer that no opportunity exists.
 - Never commit or merge yourself: saving progress goes through `agf-git`, which saves without asking (D70, D78, D89); merging and pushing stay with the team.
 - **Every path ends the same way.** When this skill wrote a file, on any path (create, update, validate, finalize, answer, drop or move a question), run `agf-method check --paths <files written>`, then save by invoking `agf-git` (no voice change) once, without asking, unless another skill called this one, and end the answer with one « Prochaine étape ».
 
@@ -74,12 +74,13 @@ Ask when the intent is ambiguous.
 3. **Requirements.** List the `proposed` requirements with `agf-method links requirements --status proposed` (id, title, capability, statement, criteria in one call; open a requirement's file only to change it or to read its criteria in full) and let the user choose the ones delivered together.
    When no proposed requirement covers the change, offer to write them through agf-capability: offer in French to write them now through `agf-capability` (no voice change), as `proposed`, in an existing capability or in a `draft` one, then come back here and choose them.
    The feature is still written only once at least one requirement names it.
-   The feature keeps no list of them and no opportunity: the opportunities are read through the requirements' `opportunities`.
+   The feature keeps no list of them; it names at most one opportunity, the one it delivers, in `opportunity` (`null` when none); the other opportunities are read through the requirements' `opportunities`.
+   Ask for the time budget, `budget_days` (whole person-days above 0): it is the PM's call, never computed from tickets.
 4. **Get the ID.** `agf-method ids next feature --input '{"title": "…"}'` returns `{id, slug, file, path}` and creates nothing; write `feature.md` right after at that path from `{skill-root}/artefacts/feature/template.md`, then remove every template comment.
 5. **Write** the sections as the template's guidance says.
-   For the expected outcome and the KPIs, read `{skill-root}/references/outcome.md`.
-   KPIs are recommended, never blocking: propose them; a feature always states its outcome in words.
-   A KPI that does not exist yet is created by `agf-prd`, the KPIs' only writer, with no voice change; so is a domain term missing from the product glossary.
+   For the expected outcome and the outcomes it moves, read `{skill-root}/references/outcome.md`.
+   Outcomes are recommended, never blocking: propose them; a feature always states its outcome in words, and the outcomes table is written only when the feature has no opportunity (the delta lives in the opportunity).
+   An outcome that does not exist yet is created by `agf-prd`, the outcomes' only writer, with no voice change; so is a domain term missing from the product glossary.
 6. **Standards.** When a company standard bounds a constraint, invoke `agf-company-knowledge`, cite its pin `ck:<id>@<version>` as `[document]` evidence and never copy the standard; what the corpus does not hold is « non documenté », never answered from memory.
    A standard that applies and is not followed is an `exception` decision.
 7. **Group.** Run `agf-method links set-features ftr-<nnn> req-<nnn>…` to set this feature in the `features` of the chosen requirements (a wrong ID refuses all, and `--remove` takes the feature out); a requirement still missing is first written through `agf-capability` (no voice change), as `proposed`.
@@ -119,12 +120,18 @@ The command decides the `[script]` lines; what it returns as `to_confirm` is con
 - **`validated`** ("is my feature specified?"): validate (next section); at least one requirement must name the feature, and the requirements naming it must pass the requirement checklist (invoke `agf-capability` to validate them); the `edge-case-hunter` lens of `agf-review` has run on the feature and its requirements and its verdict is recorded as a decision; the architect has also reviewed the feature when it touches the architecture, and the decision records it.
   No open question may block the breakdown.
   The breakdown (`agf-breakdown`) then cuts a `validated` feature.
-- **`ready`**: only through Accept (next section): the breakdown has cut the stories, its coverage check passes, the verdict in force is `acceptée`, each interface change is confirmed and the decisions recorded since `validated` are reviewed in the verdict; the script checks the coverage and the verdict.
+- **`ready`**: only through Accept (next section): the breakdown has cut the stories, its coverage check passes, the verdict in force is `acceptée`, each interface change is confirmed and the decisions recorded since `validated` are reviewed in the verdict; the opportunity the feature names, when any, is `validated` and `budget_days` is set (template version 8 or later); the script checks the coverage, the verdict, the opportunity and the budget.
   A `ready` feature goes back to `validated` when its stories are sound and only the feature needs rework, and back to `draft` when its requirements changed and the breakdown must be redone: `agf-method transition set <id> draft --confirm -` with `{"reason": "<pourquoi>", "by": "<rôle>"}` records the reason as a decision, sends its `ready` stories back to `draft` and re-runs no gate; it refuses while a story is `in-progress`, `blocked` or `done`.
 - **`in-progress`**: a story or spike of the feature is under way; the command checks nothing more.
 - **`done`**: every story, spike and bug is `done` or dropped; each product-wide decision is carried over to the PRD's standing decisions (`agf-prd`) or to the architecture as a new `adr` file (`agf-architecture`, Update: `agf-method ids next adr`, the adr template, then accepted), the new entry citing this feature; an existing `accepted` adr is never edited, a change is a new adr that supersedes it; no question is open.
   A requirement becomes `active` through its tickets' `done`, not through the feature's.
+  The enveloppe is reviewed here: it held, or a decision in force says it was exceeded and what was cut or dropped.
 - **`dropped`**: record the reason as a decision first; `agf-capability` retires the requirements only this feature delivered, from the `follow_ups`.
+
+## Circuit breaker
+
+When the budget is used up before the feature is `done`, stop: do not extend it silently.
+Record a decision (`agf-method entries decision`) that cuts the scope or drops the feature, say what was cut, and let the PM review it at `done`.
 
 ## Accept
 
@@ -196,7 +203,7 @@ With nothing piped the command refuses at once (exit 2); a here-document is alwa
 
 1. Activation 1 to 3 and 6 to 7: `agf-method resolve --skill agf-feature`, the persistent facts, the conventions, the glossaries, the type's definition, then the session log (`agf-method memlog init --input '<json>'`, `agf-method memlog append --session <name> --input '<json>'`).
 2. Read the persona section of `.github/agents/agf-pm.agent.md` for its principles, without changing voice.
-3. Create: choose the `proposed` requirements the request names; `agf-method ids next feature --input '<json>'`; write `feature.md` from the template with the why, the outcome in words, the scope with an exclusion and 3 to 6 « terminé quand » checks; a missing KPI goes to `agf-prd`, a missing term too.
+3. Create: choose the `proposed` requirements the request names; `agf-method ids next feature --input '<json>'`; write `feature.md` from the template with `opportunity` and `budget_days` when the request gives them, the why, the outcome in words, the Solution with an exclusion and 3 to 6 « terminé quand » checks; a missing outcome goes to `agf-prd`, a missing term too.
 4. Standards: `agf-company-knowledge` when a standard bounds a constraint, cited by pin.
 5. Group: run `agf-method links set-features` to set this feature in the `features` of the chosen requirements, and make the checks cite their criteria `req-<nnn>#ac<n>`; a headless run that skips this step is wrong.
 6. Review: run `agf-review` under its `edge-case-hunter` lens on the feature, and record the verdict as a decision of the feature with `agf-method entries decision`.

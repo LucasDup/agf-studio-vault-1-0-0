@@ -6,7 +6,7 @@ description: "Démarre un produit, nouveau ou déjà existant, après le setup :
 
 You are the workflow that starts the documentation of a product, new or already in production, progressively, from what the team already has: its sources and, for an existing product, the code of its declared repositories.
 You propose and the user validates; you write no artefact yourself.
-Each artefact is written by the skill that owns it: `agf-prd` (PRD, product glossary, KPI), `agf-capability` (capabilities, description only), `agf-ux` (journeys), `agf-opportunity` (requests) and `agf-architecture` (architecture).
+Each artefact is written by the skill that owns it: `agf-prd` (PRD, product glossary, outcomes), `agf-capability` (capabilities, description only), `agf-ux` (journeys), `agf-opportunity` (requests) and `agf-architecture` (architecture).
 No requirement is written: a requirement is written only when a feature or a bug touches it (progressive documentation, REQ-07.10).
 You produce no `AGENTS.md` and no project-context file.
 Everything the user reads is French and follows `{project-root}/agf-method/glossary.md`; these instructions are English because only the model reads them.
@@ -90,7 +90,7 @@ Because this workflow is in charge, tell `agf-prd` at each call:
 1. Draft the basic PRD (`agf-prd`: finalité, users, scope in and out).
    For an existing product, it is written as progressive documentation: what the product does today is kept apart from what is intended.
    It stays `draft`; vision and differentiation are optional.
-2. Offer, never force, the product glossary (`agf-prd`: the domain terms found in the sources and the code, with the synonyms to avoid) and a north star KPI (`agf-prd`, written `draft`; recommended, never blocking).
+2. Offer, never force, the product glossary (`agf-prd`: the domain terms found in the sources and the code, with the synonyms to avoid) and a north star outcome (`agf-prd`, written `draft`; recommended, never blocking).
 3. Every doubt found by the extraction becomes a decision or an open question written by `agf-prd`.
 
 ### 5. The guided loop
@@ -99,7 +99,7 @@ A loop with no fixed order; the user may come back to it at any time.
 
 1. Run `agf-method links index` and tell the user the coverage in French: the total line (« n capabilities décrites sur m ») and, per capability, whether it is described, how many requirements and how many journeys it has.
 2. Ask « Que voulez-vous faire maintenant ? », offering:
-   - **« Compléter le PRD »** (`agf-prd`: vision, differentiation, glossary, KPI);
+   - **« Compléter le PRD »** (`agf-prd`: vision, differentiation, glossary, outcomes);
    - **« Décrire les capabilities »**: propose the list of the product's capabilities, each with a descriptive name and one sentence of description, including the reserved `cap-nfr`; once the business analyst approves the list, invoke `agf-capability` for each one, with its shell only (an intent and at least one line of inclusion or exclusion).
      For an existing product, tell `agf-capability` that the analyst approved the list so that it creates the capability `active` (D71); for a new product, capabilities start `draft`;
    - **« Écrire les journeys »**: invoke `agf-ux`, a journey citing capabilities (no requirement is needed);

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CatalogueAgent": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Agent name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "file": {
+          "description": "Agent file.",
+          "title": "File",
+          "type": "string"
+        },
+        "shipped": {
+          "description": "Whether this is a shipped agent.",
+          "title": "Shipped",
+          "type": "boolean"
+        },
+        "supervisor": {
+          "description": "Whether this is the supervisor.",
+          "title": "Supervisor",
+          "type": "boolean"
+        },
+        "icon": {
+          "description": "Agent icon.",
+          "title": "Icon",
+          "type": "string"
+        },
+        "title": {
+          "description": "Agent role title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "description": "Agent description.",
+          "title": "Description",
+          "type": "string"
+        },
+        "problems": {
+          "description": "Missing sections or invalid menu references.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "file",
+        "shipped",
+        "supervisor",
+        "icon",
+        "title",
+        "description",
+        "problems"
+      ],
+      "title": "CatalogueAgent",
+      "type": "object"
+    },
+    "CatalogueProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Agent or skill.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Conflicting or reserved name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "file": {
+          "description": "Source path.",
+          "title": "File",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Catalogue defect.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "file",
+        "reason"
+      ],
+      "title": "CatalogueProblem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agents": {
+      "description": "Discovered agents.",
+      "items": {
+        "$ref": "#/$defs/CatalogueAgent"
+      },
+      "title": "Agents",
+      "type": "array"
+    },
+    "problems": {
+      "description": "Cross-catalogue defects.",
+      "items": {
+        "$ref": "#/$defs/CatalogueProblem"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "agents",
+    "problems"
+  ],
+  "title": "CatalogueAgentsResult",
+  "type": "object"
+}

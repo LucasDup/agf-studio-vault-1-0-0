@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Failed page ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "error": {
+      "description": "Read failure.",
+      "title": "Error",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "error"
+  ],
+  "title": "FetchErrorRecord",
+  "type": "object"
+}

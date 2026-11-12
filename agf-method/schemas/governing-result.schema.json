@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GoverningArtefact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact ID, null when unreadable.",
+          "title": "Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact type, null when unreadable.",
+          "title": "Type"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored title.",
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored status.",
+          "title": "Status"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "via": {
+          "description": "References through which the artefact governs the target.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Via",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "file",
+        "via"
+      ],
+      "title": "GoverningArtefact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "description": "Capability, requirement or interface name.",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "description": "Target kind; interface retains contract for compatibility.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "adrs": {
+      "description": "Accepted governing ADRs.",
+      "items": {
+        "$ref": "#/$defs/GoverningArtefact"
+      },
+      "title": "Adrs",
+      "type": "array"
+    },
+    "features": {
+      "description": "Governing features beyond draft.",
+      "items": {
+        "$ref": "#/$defs/GoverningArtefact"
+      },
+      "title": "Features",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "kind",
+    "adrs",
+    "features"
+  ],
+  "title": "GoverningResult",
+  "type": "object"
+}

@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AgentState": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "description": "Agent name.",
+          "title": "Agent",
+          "type": "string"
+        },
+        "file": {
+          "description": "Generated file path.",
+          "title": "File",
+          "type": "string"
+        },
+        "status": {
+          "description": "Current, differs, missing, kept or written.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "file",
+        "status"
+      ],
+      "title": "AgentState",
+      "type": "object"
+    },
+    "ConfigProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "default": "",
+          "description": "Configuration source file, when known.",
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Configuration key, when known.",
+          "title": "Key",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Validation problem.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "fix": {
+          "default": "",
+          "description": "Suggested fix, when available.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ConfigProblem",
+      "type": "object"
+    },
+    "ConfigState": {
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "description": "Whether the config file exists.",
+          "title": "Present",
+          "type": "boolean"
+        },
+        "missing": {
+          "description": "Unanswered required keys.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Invalid answers or parse failure.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "present",
+        "missing",
+        "problems"
+      ],
+      "title": "ConfigState",
+      "type": "object"
+    },
+    "FolderContent": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Bare, codebase or other.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "items": {
+          "description": "Top-level non-method items.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "items"
+      ],
+      "title": "FolderContent",
+      "type": "object"
+    },
+    "InstallationFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Installation file.",
+          "title": "File",
+          "type": "string"
+        },
+        "what": {
+          "description": "Expected content.",
+          "title": "What",
+          "type": "string"
+        },
+        "state": {
+          "description": "State of the expected content.",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "what",
+        "state"
+      ],
+      "title": "InstallationFile",
+      "type": "object"
+    },
+    "InstallationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "what": {
+          "description": "Non-blocking installation observation.",
+          "title": "What",
+          "type": "string"
+        },
+        "fix": {
+          "description": "Suggested action.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "what",
+        "fix"
+      ],
+      "title": "InstallationInfo",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Prerequisite": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Required tool or git identity.",
+          "title": "Name",
+          "type": "string"
+        },
+        "found": {
+          "description": "Whether it was found.",
+          "title": "Found",
+          "type": "boolean"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Detected version.",
+          "title": "Version"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Minimum version, when required.",
+          "title": "Minimum"
+        },
+        "level": {
+          "description": "Ok, info, warning or error.",
+          "title": "Level",
+          "type": "string"
+        },
+        "how_to_install": {
+          "description": "Installation or repair hint.",
+          "title": "How To Install",
+          "type": "string"
+        },
+        "missing": {
+          "default": [],
+          "description": "Missing identity keys, only for git identity.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "description": "Optional client installation note.",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "found",
+        "version",
+        "minimum",
+        "level",
+        "how_to_install"
+      ],
+      "title": "Prerequisite",
+      "type": "object"
+    },
+    "RepositoryState": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "branch": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Branch as declared, malformed values retained."
+        },
+        "remote": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Remote as declared, malformed values retained."
+        },
+        "state": {
+          "description": "Embedded, missing, current, behind or unknown.",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "branch",
+        "remote",
+        "state"
+      ],
+      "title": "RepositoryState",
+      "type": "object"
+    },
+    "VersionState": {
+      "additionalProperties": false,
+      "properties": {
+        "installed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Installed method version.",
+          "title": "Installed"
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Available package version.",
+          "title": "Package"
+        },
+        "state": {
+          "default": "",
+          "description": "Version comparison, on status only.",
+          "title": "State",
+          "type": "string"
+        },
+        "briefed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last briefed version, on status only.",
+          "title": "Briefed"
+        },
+        "pending": {
+          "default": [],
+          "description": "Unbriefed versions, on status only.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pending",
+          "type": "array"
+        }
+      },
+      "required": [
+        "installed",
+        "package"
+      ],
+      "title": "VersionState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "vault_root": {
+      "description": "Absolute vault root.",
+      "title": "Vault Root",
+      "type": "string"
+    },
+    "installed": {
+      "description": "Whether the manifest exists.",
+      "title": "Installed",
+      "type": "boolean"
+    },
+    "version": {
+      "$ref": "#/$defs/VersionState",
+      "description": "Installed and available versions and briefing state."
+    },
+    "prerequisites": {
+      "description": "Tool and identity checks.",
+      "items": {
+        "$ref": "#/$defs/Prerequisite"
+      },
+      "title": "Prerequisites",
+      "type": "array"
+    },
+    "config": {
+      "$ref": "#/$defs/ConfigState",
+      "description": "Configuration answers."
+    },
+    "agents": {
+      "description": "Generated agent states.",
+      "items": {
+        "$ref": "#/$defs/AgentState"
+      },
+      "title": "Agents",
+      "type": "array"
+    },
+    "overrides": {
+      "description": "Customization problems.",
+      "items": {
+        "$ref": "#/$defs/ConfigProblem"
+      },
+      "title": "Overrides",
+      "type": "array"
+    },
+    "repositories": {
+      "description": "Repository clone states.",
+      "items": {
+        "$ref": "#/$defs/RepositoryState"
+      },
+      "title": "Repositories",
+      "type": "array"
+    },
+    "files": {
+      "description": "Missing or stale installation files.",
+      "items": {
+        "$ref": "#/$defs/InstallationFile"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "env_tracked": {
+      "description": "Whether the environment file is tracked.",
+      "title": "Env Tracked",
+      "type": "boolean"
+    },
+    "logs_tracked": {
+      "description": "Whether usage logs are tracked.",
+      "title": "Logs Tracked",
+      "type": "boolean"
+    },
+    "misplaced": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Correct root when invoked inside a product folder.",
+      "title": "Misplaced"
+    },
+    "content": {
+      "$ref": "#/$defs/FolderContent",
+      "description": "Non-method content at the root."
+    },
+    "installation": {
+      "description": "Paths owned by installation.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Installation",
+      "type": "array"
+    },
+    "info": {
+      "description": "Non-blocking installation information.",
+      "items": {
+        "$ref": "#/$defs/InstallationInfo"
+      },
+      "title": "Info",
+      "type": "array"
+    },
+    "complete": {
+      "description": "Whether setup is complete.",
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "next": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Next action, null when complete.",
+      "title": "Next"
+    }
+  },
+  "required": [
+    "vault_root",
+    "installed",
+    "version",
+    "prerequisites",
+    "config",
+    "agents",
+    "overrides",
+    "repositories",
+    "files",
+    "env_tracked",
+    "logs_tracked",
+    "misplaced",
+    "content",
+    "installation",
+    "info",
+    "complete",
+    "next"
+  ],
+  "title": "SetupStatus",
+  "type": "object"
+}

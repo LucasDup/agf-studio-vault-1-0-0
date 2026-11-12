@@ -3,10 +3,11 @@ id: opp-020
 type: opportunity
 title: "Ouvrir un vault agf-method dans l'application"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-consultation
-kpis: []
+outcomes: []
 ---
 
 # opp-020 · Ouvrir un vault agf-method dans l'application

@@ -16,7 +16,7 @@ retired = []
 [artefact.frontmatter]
 required = ["id", "type", "title", "status", "template_version"]
 
-# A capability stores no link fields: its requirements are its folder, and features, KPIs, opportunities and journeys link to it.
+# A capability stores no link fields: its requirements are its folder, and features, outcomes, opportunities and journeys link to it.
 
 [artefact.gates]
 active = [
@@ -27,7 +27,7 @@ active = [
 retired = [
   "[script] No requirement in the folder is `proposed` or `active`.",
   "[script] No feature that is `draft`, `validated`, `ready` or `in-progress` has requirements in this capability.",
-  "[script] No `active` KPI or live opportunity still names this capability as its scope or as affected; otherwise they are re-pointed first.",
+  "[script] No `active` outcome or live opportunity still names this capability in its `capabilities`; otherwise they are re-pointed first.",
   "[script] `cap-nfr` can never be retired.",
 ]
 
@@ -40,7 +40,7 @@ active = [
 retired = [
   "Aucun requirement du dossier n'est `proposed` ou `active`.",
   "Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability.",
-  "Aucun KPI `active` ni aucune opportunity en cours ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés.",
+  "Aucun outcome `active` ni aucune opportunity en cours ne nomme encore cette capability dans ses `capabilities` ; sinon ils sont d'abord repointés.",
   "`cap-nfr` ne peut jamais être retirée.",
 ]
 

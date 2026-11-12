@@ -55,7 +55,7 @@ Le back end accepte la méthode d'un vault à partir de la 0.13.0 quand ses sort
    **Étant donné** un registre dont le type `outcome` a le motif `^out-\d{3,}$` et un type de questions `outcome`
    **Quand** la reprise lit les questions de la clé `out-001`
    **Alors** la clé est reconnue comme celle d'un `outcome`
-   **Et** une clé `kpi-001` n'est celle d'aucun type
+   **Et** une clé `out-001` n'est celle d'aucun type
 
 ## Limites
 

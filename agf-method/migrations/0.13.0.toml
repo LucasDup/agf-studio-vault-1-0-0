@@ -1,0 +1,235 @@
+# 0.13.0 (G-288 to G-293): the product artefacts reworked (knowledge/briefs/product-artefacts.md).
+# Every operation does nothing when its postcondition already holds; see scripts/migrate.py for the kinds.
+# One ordered step per gap, each in its own region below, in merge order: G-288, G-289, G-292, G-293, G-290, G-291.
+
+[migration]
+version = "0.13.0"
+summary = [
+  "Les artefacts produit sont retravaillés : chaque étape ci-dessous dit ce qui change et ce qui reste à faire à la main.",
+  "Les KPI deviennent des outcomes (product-knowledge/outcomes/out-<nnn>-…) : la formule devient la ligne v1 de « Indicateur », la valeur de départ « Référence », la cible et la date une ligne du tableau « Outcomes » du PRD, et chaque champ kpis devient outcomes.",
+  "Une opportunity `parked` devient `exploring` avec `horizon: later`, toutes gagnent `horizon`, « Pistes et prochaine preuve » devient « Pistes » ; Ampleur et les expériences s'écrivent au prochain changement.",
+  "Les `outcomes` d'une opportunity deviennent des entrées `out` et `delta` (`delta: null` à compléter : l'effet attendu sur l'outcome, écrit une fois ici), le template passe en version 5.",
+  "Le tableau « Interfaces » de l'architecture devient la carte des échanges du produit : cinq colonnes (Interface, Canal, Autre application, Sens, Spec), Authentification et Double de test disparaissent, `agf-method links interactions` l'affiche.",
+  "Le glossaire produit peut porter un modèle conceptuel : rien ne change dans un glossaire existant, sa version passe de 4 à 5.",
+  "Le PRD peut porter une stratégie, des obligations et le tableau « Outcomes » avec le rôle de chaque ligne (north star, entrée, garde-fou) : sa version passe de 3 à 4, `agf-method links roadmap` affiche les cibles et les opportunities par horizon.",
+  "Une feature nomme l'opportunity qu'elle livre (`opportunity`) et son enveloppe de temps (`budget_days`) : les deux champs sont ajoutés à `null`, « Périmètre » devient « Solution » (« Exclu », « Contraintes et pièges »), le template passe de la version 7 à 8.",
+]
+
+# --- G-288: the outcome replaces the KPI ---
+
+[[op]]
+kind = "rename-type"
+from-type = "kpi"
+to-type = "outcome"
+from-folder = "product-knowledge/kpis"
+to-folder = "product-knowledge/outcomes"
+from-trigram = "kpi"
+to-trigram = "out"
+
+[[op]]
+kind = "outcome-from-kpi"
+glob = "product-knowledge/outcomes/*.md"
+when-type = "outcome"
+prd = "product-knowledge/PRD.md"
+
+[[op]]
+kind = "rename-frontmatter-key"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+from = "kpis"
+to = "outcomes"
+
+[[op]]
+kind = "rename-frontmatter-key"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+from = "kpis"
+to = "outcomes"
+
+[[op]]
+kind = "list-files"
+glob = "product-knowledge/outcomes/*.md"
+when-type = "outcome"
+note = "relire chaque ligne de « Indicateur » et de « Référence » (les cellules [hypothèse] sont à compléter), fixer `measurement` (`available` seulement quand la mesure existe) puis repasser l'outcome en `active` par `agf-method transition`, écrire « Contribution » et « Effets pervers », et vérifier la ligne de l'outcome dans le tableau « Outcomes » du PRD"
+
+# --- G-289: the opportunity carries its discovery ---
+# `parked` is gone: it meant « not now », which `horizon: later` says. The first op must run before the status is rewritten.
+
+[[op]]
+kind = "add-frontmatter"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+when-value = { key = "status", equals = "parked" }
+key = "horizon"
+value = "later"
+after = "status"
+
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+key = "status"
+from = "parked"
+to = "exploring"
+
+[[op]]
+kind = "add-frontmatter"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+key = "horizon"
+value = "null"
+after = "status"
+
+[[op]]
+kind = "rename-heading"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+from = "Pistes et prochaine preuve"
+to = "Pistes"
+
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+key = "template_version"
+from = "3"
+to = "4"
+
+[[op]]
+kind = "list-files"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+note = "template version 4 : écrire Ampleur et le tableau Hypothèses et expériences au prochain changement ; une ancienne opportunity `parked` garde le texte de sa Disposition comme historique ; la ligne `**Horizon :**` de Demandes se renomme `**Échéance déclarée :**` (aucun script ne le fait)"
+
+[[op]]
+kind = "list-to-entries"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+key = "outcomes"
+item-key = "out"
+defaults = { delta = "" }
+
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/opportunities/*.md"
+when-type = "opportunity"
+key = "template_version"
+from = "4"
+to = "5"
+
+# --- G-292: the Interfaces table becomes a map of exchanges ---
+
+# `Type` becomes `Canal`, `Propriétaire` becomes `Autre application`, `Emplacement` and `Version` join in `Spec`
+# (`<emplacement> · <version>`, the source URL of a copy after the version); the two columns that leave are listed in the notes.
+[[op]]
+kind = "reshape-table"
+file = "product-knowledge/architecture/ARCHITECTURE.md"
+heading = "Interfaces"
+columns = [
+  { name = "Interface" },
+  { name = "Canal", from = "Type" },
+  { name = "Autre application", from = "Propriétaire", when = { column = "Sens", equals = "consommée" }, else = "—" },
+  { name = "Sens" },
+  { name = "Spec", join = ["Emplacement", "Version"], sep = " · " },
+]
+drop = ["Authentification", "Double de test"]
+
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/architecture/ARCHITECTURE.md"
+when-type = "architecture"
+key = "template_version"
+from = "7"
+to = "8"
+
+[[op]]
+kind = "list-files"
+glob = "product-knowledge/architecture/ARCHITECTURE.md"
+when-type = "architecture"
+note = "à la main, dans le tableau « Interfaces » : fusionner les lignes qui partagent une spec en une seule (une ligne par spec, jamais par route), supprimer les lignes des échanges entre deux dépôts du produit, donner à chaque `Canal` l'une des quatre valeurs API, événement, fichier ou base de données, et lister dans « Autre application » les consommateurs connus de chaque ligne `fournie`"
+
+# --- G-293: the glossary holds the conceptual model ---
+
+# Only a glossary at version 4 moves to 5: an older one still owes the changes of its own versions, which its skill makes
+# at its next change, and raising its number here would skip them. The conceptual model section is added by the PM.
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/PRODUCT-GLOSSARY.md"
+when-type = "product-glossary"
+key = "template_version"
+from = "4"
+to = "5"
+
+# --- G-290: the PRD holds the strategy, the targets and the roadmap ---
+
+# Only a PRD at version 3 moves to 4: an older one still owes the changes of its own versions, which its skill makes at
+# its next change, and raising its number here would skip them. The strategy and the obligations are written by the PM.
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-knowledge/PRD.md"
+when-type = "prd"
+key = "template_version"
+from = "3"
+to = "4"
+
+[[op]]
+kind = "list-files"
+glob = "product-knowledge/PRD.md"
+when-type = "prd"
+note = "à la main, au prochain changement : écrire la Stratégie et les Obligations si le produit en a, et vérifier le Rôle de chaque ligne du tableau « Outcomes » (north star, entrée ou garde-fou) : deux KPI migrés peuvent tous deux valoir `north star`"
+
+# --- G-291: a feature may deliver an opportunity ---
+
+# The fields come first, in the order of the template; the version moves last. A feature at a version below 7 still gets its
+# fields and headings, but keeps its version: it owes the changes of its own versions, which its skill makes at its next change.
+[[op]]
+kind = "add-frontmatter"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+key = "opportunity"
+value = "null"
+after = "status"
+
+[[op]]
+kind = "add-frontmatter"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+key = "budget_days"
+value = "null"
+after = "opportunity"
+
+[[op]]
+kind = "rename-heading"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+from = "Périmètre"
+to = "Solution"
+
+[[op]]
+kind = "replace-line"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+from = "**Hors périmètre**"
+to = "**Exclu**"
+
+[[op]]
+kind = "replace-line"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+from = "**Contraintes**"
+to = "**Contraintes et pièges**"
+
+# Only a feature at version 7 moves to 8, as for the glossary above.
+[[op]]
+kind = "set-frontmatter-value"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+key = "template_version"
+from = "7"
+to = "8"
+
+[[op]]
+kind = "list-files"
+glob = "product-delivery/features/*/*.md"
+when-type = "feature"
+note = "template version 8 : renseigner `opportunity` (l'opportunity livrée, ou la laisser à `null`) et `budget_days` avant `ready`, et réécrire Pourquoi pour citer la piste retenue (`opp-<nnn> · piste-a`)"

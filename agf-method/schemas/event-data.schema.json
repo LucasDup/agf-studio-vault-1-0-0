@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "description": "Method event kind.",
+      "title": "Type",
+      "type": "string"
+    },
+    "skillName": {
+      "default": "",
+      "description": "Skill concerned, when supplied.",
+      "title": "Skillname",
+      "type": "string"
+    },
+    "agentName": {
+      "default": "",
+      "description": "Agent concerned, when supplied.",
+      "title": "Agentname",
+      "type": "string"
+    },
+    "artefact": {
+      "default": "",
+      "description": "Artefact concerned, when supplied.",
+      "title": "Artefact",
+      "type": "string"
+    },
+    "outcome": {
+      "default": "",
+      "description": "Outcome, when supplied.",
+      "title": "Outcome",
+      "type": "string"
+    },
+    "detail": {
+      "default": "",
+      "description": "Event detail, when supplied.",
+      "title": "Detail",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "title": "EventData",
+  "type": "object"
+}

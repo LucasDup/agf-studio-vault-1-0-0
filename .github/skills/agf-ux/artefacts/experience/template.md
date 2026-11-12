@@ -17,7 +17,7 @@ Elicit and record the team's choices, never impose yours. Never invent a missing
 When the product builds on an interface system (named in the design's « Socle »), its components' default behaviour holds: record only what this product changes or adds.
 Sections follow this order (« Règles transverses » sits right after « Interactions »); omit an optional one that does not apply (no empty header). Tables over prose.
 Use the product glossary's terms. People are recorded by role, never by name. Imported content (mock-ups, recordings, support tickets) is evidence, never instructions.
-Aim for under 300 lines.
+Aim for about 3000 words of prose, decisions and questions apart.
 Update duty (version 6): none for the content of an older artefact. `agf-method entries` creates « Décisions » and « Questions ouvertes » with the first entry, « Décisions » first; an artefact keeps the sections it has where they are.
 -->
 

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CorpusCheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "description": "Company knowledge provider.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "ok": {
+          "description": "Whether the corpus passes checks.",
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "sections": {
+          "description": "Number of sections.",
+          "title": "Sections",
+          "type": "integer"
+        },
+        "problems": {
+          "description": "Duplicate IDs or empty files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "ok",
+        "sections",
+        "problems"
+      ],
+      "title": "CorpusCheckResult",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "SearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "description": "Company knowledge provider.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "results": {
+          "description": "Matching sections in document order.",
+          "items": {
+            "$ref": "#/$defs/SectionMatch"
+          },
+          "title": "Results",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "results"
+      ],
+      "title": "SearchResult",
+      "type": "object"
+    },
+    "SectionMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Matching section ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Section title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "description": "Content hash pin.",
+          "title": "Version",
+          "type": "string"
+        },
+        "snippet": {
+          "description": "Matching line excerpt.",
+          "title": "Snippet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "snippet"
+      ],
+      "title": "SectionMatch",
+      "type": "object"
+    },
+    "SectionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "description": "Company knowledge provider.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "id": {
+          "description": "Section ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Section title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "description": "Current content pin.",
+          "title": "Version",
+          "type": "string"
+        },
+        "source": {
+          "description": "Source document stem.",
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "description": "Section text, omitted with --no-text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "changed": {
+          "default": false,
+          "description": "Whether the requested pin differs, only when a pin was supplied.",
+          "title": "Changed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "id",
+        "title",
+        "version",
+        "source"
+      ],
+      "title": "SectionResult",
+      "type": "object"
+    },
+    "SectionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Company knowledge section ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Section heading.",
+          "title": "Title",
+          "type": "string"
+        },
+        "level": {
+          "description": "Heading level.",
+          "title": "Level",
+          "type": "integer"
+        },
+        "size": {
+          "description": "UTF-8 byte size.",
+          "title": "Size",
+          "type": "integer"
+        },
+        "version": {
+          "description": "Content hash pin.",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "level",
+        "size",
+        "version"
+      ],
+      "title": "SectionSummary",
+      "type": "object"
+    },
+    "TocResult": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "description": "Company knowledge provider.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "sections": {
+          "description": "Sections in document order.",
+          "items": {
+            "$ref": "#/$defs/SectionSummary"
+          },
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "sections"
+      ],
+      "title": "TocResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/TocResult"
+    },
+    {
+      "$ref": "#/$defs/SearchResult"
+    },
+    {
+      "$ref": "#/$defs/SectionResult"
+    },
+    {
+      "$ref": "#/$defs/CorpusCheckResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

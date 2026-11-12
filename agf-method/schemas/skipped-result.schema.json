@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "skipped": {
+      "description": "Reason no file was written.",
+      "title": "Skipped",
+      "type": "string"
+    }
+  },
+  "required": [
+    "skipped"
+  ],
+  "title": "SkippedResult",
+  "type": "object"
+}

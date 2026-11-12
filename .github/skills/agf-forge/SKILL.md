@@ -143,7 +143,7 @@ The session can end in three valid states:
 
 - **Durcie** (hardened): the idea is stronger and specific enough to use.
   If it touches the product, offer to turn it into an opportunity: invoke the `agf-opportunity` skill, with the locks, the rejected options and the reasons that matter downstream, in the user's meaning.
-  If the idea already was an opportunity, update it (status `exploring`) and note in it the next proof to seek; otherwise create one, with origin `[hypothèse]` and the requester given by role and organisation.
+  If the idea already was an opportunity, update it (status `exploring`) and note in its « Pistes » the next proof to seek; otherwise create one, with origin `[hypothèse]` and the requester given by role and organisation.
   Stay very short: only the decisions, rejected options and reasons that matter downstream; no prose summary, no conversation recap.
 - **Abandonnée** (killed): the idea does not hold up.
   Say so plainly, in French, and log why.

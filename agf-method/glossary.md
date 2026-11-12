@@ -39,7 +39,7 @@ Gender in the term; the trigram of each type is in `knowledge/vault-layout.md`.
 |---|---|---|---|
 | `opportunity` | une opportunity | opportunité, besoin métier, sujet, idée, évolution, EDB | An opportunity holds one or more **demandes** around one need. Users rarely say « opportunité »: they say « besoin métier », « demande », « évolution ». |
 | `prd` | un PRD | cahier des charges, brief, product brief | One living PRD per product. |
-| `kpi` | un KPI ; KPI de succès | indicateur, métrique, OKR, étoile polaire, north star | « KPI de succès » is the product-scope KPI that guides the others, recommended, never blocking. An OKR is broader: its key result maps to a KPI. |
+| `outcome` | un outcome | KPI, métrique, résultat clé, OKR, étoile polaire | A change in the behaviour or perception of a segment that the product can influence; its « Indicateur » is the section that says how it is read, in versions. The north star is the outcome whose row of the PRD's `## Outcomes` table has the Rôle `north star` (the other Rôle values are `entrée` and `garde-fou`); recommended, never blocking. An OKR is broader: its key result maps to an outcome's target. |
 | `product-glossary` | un product glossary | glossaire produit, dictionnaire, glossaire de données | Not this file, which is the « glossaire de la méthode ». |
 | `capability` | une capability ; un squelette de capability | capacité, domaine fonctionnel, module, coquille | A squelette holds only its intent and scope. `cap-nfr` is « les non-functional requirements du produit ». |
 | `requirement` | un requirement ; functional requirement, non-functional requirement | exigence, spécification, spec, règle de gestion, règle métier, besoin | A business rule (« règle de gestion ») is written as a requirement. |
@@ -67,10 +67,10 @@ Statuses are written as their English values, in files and in sentences (« la s
 | `new` | opportunity |
 | `exploring` | opportunity |
 | `promoted` | opportunity (computed, never written) |
-| `parked` | opportunity |
-| `draft` | prd, kpi, capability, journey, screen, architecture, design, experience, feature, tickets |
-| `not-measurable` | kpi |
-| `validated` | feature |
+| `committed` | opportunity (computed, never written: a feature that names it is `ready` or `in-progress`) |
+| `delivered` | opportunity (computed, never written: every feature that names it and is not `dropped` is `done`) |
+| `draft` | prd, outcome, capability, journey, screen, architecture, design, experience, feature, tickets |
+| `validated` | feature, opportunity |
 | `ready` | feature, tickets |
 | `in-progress` | feature, tickets |
 | `blocked` | tickets |
@@ -78,8 +78,8 @@ Statuses are written as their English values, in files and in sentences (« la s
 | `proposed` | requirement, adr |
 | `accepted` | adr |
 | `superseded` | adr (set by the script when the adr that supersedes it is accepted) |
-| `active` | prd, kpi, product glossary, capability, requirement, journey, screen, architecture, design, experience |
-| `retired` | kpi, capability, requirement, journey, screen |
+| `active` | prd, outcome, product glossary, capability, requirement, journey, screen, architecture, design, experience |
+| `retired` | outcome, capability, requirement, journey, screen |
 | `dropped` | opportunity, feature, tickets |
 
 Question states (REQ-16.7) are `open`, `answered`, `dropped` and `moved`; the reasons of a history entry add `replaced`, `corrected` and `kept` (G-086).
@@ -129,6 +129,7 @@ The act keeps its French word: « découpage » for a breakdown, « revue » for
 | vault | le vault | référentiel produit, coffre, base produit, dépôt | A repository is a git repository, never the vault. |
 | gate | la gate | condition de passage, ligne de porte, porte de passage, une porte, les portes | « DoR » and « DoD » are understood: they are the `ready` and `done` gates. « porte » alone is the verb « porter » (« porte sur »), so only the noun phrases are checked. |
 | template | un template | modèle, gabarit | |
+| conceptual model | le modèle conceptuel ; modèle conceptuel | | The product glossary's own diagram of terms (REQ-07.30), not a template: « modèle » alone avoided for a template does not apply to it. |
 | checklist | une checklist | liste de contrôle | |
 | embedded and external mode | le mode embedded ; le mode external | mode intégré, mode embarqué, mode externe, mode séparé | Embedded: the vault lives in the application repository. External: it is its own repository. |
 | package | le package | paquet, kit | |
@@ -168,11 +169,12 @@ The supervisor's answer from the vault is a « réponse du vault », with « non
 | expected outcome | résultat attendu | bénéfice | |
 | scope | périmètre ; dans le périmètre ; hors périmètre | scope, MVP | |
 | constraint | contrainte | | |
-| guardrail KPI | garde-fou | contre-indicateur | Plural: garde-fous. |
+| guardrail outcome | garde-fou | contre-indicateur | Plural: garde-fous. A Rôle value of the PRD's `## Outcomes` table. |
 | baseline, target, target date | référence ; cible ; date cible | baseline | |
 | request inside an opportunity | demande | requête | |
 | requester | demandeur | sponsor | Written as role and organisation. |
 | deadline of a request | échéance | deadline, date limite | Urgency is computed, never written. |
+| horizon of an opportunity | un horizon ; `now`, `next`, `later` | | The PM's decision on when to look at an opportunity, a field of its own and never a status; « pas maintenant » is `later`. The version a team aims at is the « échéance déclarée », not the horizon. |
 | next opportunity ranking | classement | priorisation, WSJF, score | |
 | breakdown | découpage | slicing, décomposition | |
 | coverage check | contrôle de couverture | traçabilité | |
@@ -206,5 +208,5 @@ A review lens is a « revue ».
 
 ## Termes gardés en anglais
 
-PRD, KPI, opportunity, capability, requirement, journey, experience, feature, story, spike, bug, ticket, agent, skill, workflow, vault, template, checklist, setup, update, repository, branch, commit, merge request (MR), token, Mermaid, GitLab, Copilot.
+PRD, outcome, opportunity, capability, requirement, journey, experience, feature, story, spike, bug, ticket, agent, skill, workflow, vault, template, checklist, setup, update, repository, branch, commit, merge request (MR), token, Mermaid, GitLab, Copilot.
 Everything else in this file is French.

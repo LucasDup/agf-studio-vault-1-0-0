@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DeclaredRepository": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "remote": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Remote as stored in config.toml, null when absent or undeclared."
+        },
+        "branch": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Branch as stored in config.toml, null when absent or undeclared."
+        },
+        "readonly": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Read-only declaration; null for an undeclared row.",
+          "title": "Readonly"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Architecture row role, null when missing.",
+          "title": "Kind"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Active for a row, null when missing.",
+          "title": "Status"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Architecture path, null when the row is missing.",
+          "title": "File"
+        },
+        "contenu": {
+          "description": "Repository content from the architecture row.",
+          "title": "Contenu",
+          "type": "string"
+        },
+        "stack": {
+          "description": "Kept empty for compatibility with the 0.9.2 response.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Stack",
+          "type": "array"
+        },
+        "contracts": {
+          "description": "Owned interface names.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Contracts",
+          "type": "array"
+        },
+        "ci": {
+          "description": "Continuous integration items from the row.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ci",
+          "type": "array"
+        },
+        "tests": {
+          "description": "Kept empty for compatibility with the 0.9.2 response.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tests",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "remote",
+        "branch",
+        "readonly",
+        "kind",
+        "status",
+        "file",
+        "contenu",
+        "stack",
+        "contracts",
+        "ci",
+        "tests"
+      ],
+      "title": "DeclaredRepository",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "repositories": {
+      "description": "Declared repositories joined to architecture rows.",
+      "items": {
+        "$ref": "#/$defs/DeclaredRepository"
+      },
+      "title": "Repositories",
+      "type": "array"
+    },
+    "problems": {
+      "description": "Missing or undeclared rows.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "repositories",
+    "problems"
+  ],
+  "title": "RepositoriesResult",
+  "type": "object"
+}

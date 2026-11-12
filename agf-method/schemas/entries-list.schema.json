@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Local decision or question ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Artefact-qualified entry reference.",
+          "title": "Ref",
+          "type": "string"
+        },
+        "date": {
+          "description": "Stored entry date, retained even when malformed.",
+          "title": "Date",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Question state, null for a decision.",
+          "title": "State"
+        },
+        "text": {
+          "description": "Entry text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "French entry fields, a user-authored vocabulary.",
+          "title": "Fields",
+          "type": "object"
+        },
+        "file": {
+          "description": "Vault-relative artefact or history file.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Line of the entry.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "location": {
+          "description": "Artefact or history.",
+          "title": "Location",
+          "type": "string"
+        },
+        "origin": {
+          "description": "History origin, empty in the artefact.",
+          "title": "Origin",
+          "type": "string"
+        },
+        "reason": {
+          "description": "History reason, empty in the artefact.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "malformed": {
+          "description": "Whether the original entry is malformed.",
+          "title": "Malformed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "ref",
+        "date",
+        "state",
+        "text",
+        "fields",
+        "file",
+        "line",
+        "location",
+        "origin",
+        "reason",
+        "malformed"
+      ],
+      "title": "Entry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "artefact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact whose entries are listed.",
+      "title": "Artefact"
+    },
+    "decisions": {
+      "description": "Decision entries in file order.",
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "questions": {
+      "description": "Question entries in file order.",
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "title": "Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "artefact",
+    "decisions",
+    "questions"
+  ],
+  "title": "EntriesList",
+  "type": "object"
+}

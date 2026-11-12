@@ -6,7 +6,7 @@ The owner's (analyst) principles add to this list at creation and validation.
 
 ## 1. Structure (deterministic)
 
-- [ ] Frontmatter has `id` (`sty-<nnn>`), `type: story`, `title`, `status`, `template_version`, in that order, then `requirements` and `depends_on` (both present, possibly empty), then optionally `role` (`builder` or `devops`) and `repositories` (names declared in `config.toml`, none `readonly`); every ID in `depends_on` is an existing `sty-`, `spk-` or `bug-` ticket.
+- [ ] Frontmatter has `id` (`sty-<nnn>`), `type: story`, `title`, `status`, `template_version`, in that order, then `requirements` and `depends_on` (both present, possibly empty), then optionally `role` (`builder` or `devops`), `repositories` (names declared in `config.toml`, none `readonly`) and `fixtures` (one line of free text, only when a criterion needs data the stack does not produce yet); every ID in `depends_on` is an existing `sty-`, `spk-` or `bug-` ticket.
 - [ ] `status` is one of `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped`, and a status change follows an allowed transition.
 - [ ] Every ID in `requirements` exists and is a requirement; every `req-<nnn>#ac<n>` cited in the body resolves in a linked requirement.
 - [ ] The file sits in its feature's folder, or in `backlog/` when it has no feature, and is named `sty-<nnn>-<slug>.md`.

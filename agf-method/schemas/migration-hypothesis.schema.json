@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "description": "File containing an assumption.",
+      "title": "Path",
+      "type": "string"
+    },
+    "text": {
+      "description": "Tagged assumption text.",
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "text"
+  ],
+  "title": "MigrationHypothesis",
+  "type": "object"
+}

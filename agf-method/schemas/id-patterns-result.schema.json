@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "IdPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "id_rule": {
+          "description": "Numbered, named or living.",
+          "title": "Id Rule",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "Whole-ID regular expression.",
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id_rule",
+        "pattern"
+      ],
+      "title": "IdPattern",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "types": {
+      "additionalProperties": {
+        "$ref": "#/$defs/IdPattern"
+      },
+      "description": "ID pattern per shipped artefact type.",
+      "title": "Types",
+      "type": "object"
+    },
+    "entries": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Local entry patterns by kind.",
+      "title": "Entries",
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "types",
+    "entries"
+  ],
+  "title": "IdPatternsResult",
+  "type": "object"
+}

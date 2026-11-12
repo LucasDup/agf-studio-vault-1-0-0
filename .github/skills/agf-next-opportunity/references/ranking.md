@@ -11,8 +11,8 @@ The ranking proposes and the PM decides: the criteria below guide the order, the
 3. **Nearest deadline still ahead.** A deadline in the future counts, the nearest first, with the days left computed from today's date.
    A past deadline is shown as « échéance dépassée » and does not count as urgency.
    An opportunity with no deadline is not penalised; it simply has no urgency to show.
-   A `Horizon` (the version or period the team aims at) is shown next to the deadline and is not urgency: an opportunity whose horizon is a later version is not ranked down for it, and the tension with its evidence is stated.
-4. **Expected impact.** High when it points to the north star KPI, medium for other listed KPIs or capabilities, unknown when none is listed.
+   The `Échéance déclarée` (the version or period the team aims at) and the `horizon` field (`now`, `next`, `later`, `null`, the PM's decision) are shown next to the deadline and are not urgency: the ranking does not order by them, and an opportunity whose horizon is `later` is not ranked down for it; the tension with its evidence is stated.
+4. **Expected impact.** High when it points to the outcome of the PRD's `## Outcomes` row whose Rôle is `north star`, medium for other listed outcomes (the `out` of each `outcomes` entry; its `delta` is read as context) or capabilities, unknown when none is listed.
    Impact read from the links alone is a `[hypothèse]`.
 
 ## Order
@@ -29,11 +29,11 @@ Show tied opportunities on the same rank (« ex æquo »), say on which criteria
 ## Wording of the reasons
 
 One or two sentences per opportunity, in French, citing the IDs, with the figures and the origin tags of the evidence.
-Say what is missing (« pas d'échéance connue », « aucun KPI rattaché ») rather than guessing it.
+Say what is missing (« pas d'échéance connue », « aucun outcome rattaché ») rather than guessing it.
 Name no person: roles and organisations only.
 
 Examples:
 
-- « opp-003 passe en premier : 3 organisations distinctes l'ont demandée, la dernière il y a 9 jours, et une échéance dans 21 jours (obligation réglementaire [document]). L'impact est probablement élevé (KPI de succès rattaché) [hypothèse]. »
+- « opp-003 passe en premier : 3 organisations distinctes l'ont demandée, la dernière il y a 9 jours, et une échéance dans 21 jours (obligation réglementaire [document]). L'impact est probablement élevé (outcome de la north star rattaché) [hypothèse]. »
 - « opp-005 et opp-007 sont ex æquo : 2 organisations chacune, sans échéance ; seul l'impact les sépare, inconnu pour opp-007. Laquelle prendre ? »
 - « opp-002 est en dernier : une seule organisation, la dernière demande date de 5 mois, et son échéance est dépassée. »

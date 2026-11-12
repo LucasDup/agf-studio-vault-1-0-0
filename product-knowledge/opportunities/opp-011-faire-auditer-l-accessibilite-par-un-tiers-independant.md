@@ -3,11 +3,12 @@ id: opp-011
 type: opportunity
 title: "Faire auditer l'accessibilité par un tiers indépendant"
 status: dropped
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-nfr
   - cap-consultation
-kpis: []
+outcomes: []
 ---
 
 # opp-011 · Faire auditer l'accessibilité par un tiers indépendant

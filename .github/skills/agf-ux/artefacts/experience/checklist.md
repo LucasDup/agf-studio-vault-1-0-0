@@ -16,7 +16,7 @@ The UX designer's principles add to this list.
 - [ ] Every token cited in backticks is defined in `DESIGN.md`.
 - [ ] Decisions and questions follow the entry format of `conventions.md` (`experience#d<n>`, `experience#q<n>`); no person is named.
 - [ ] No template comment, no unresolved placeholder (`<…>`).
-- [ ] The file is under about 300 lines (a warning, not an error).
+- [ ] The file is under about 3000 words of prose, decisions and questions apart (a warning, not an error).
 
 ## Content (judgment: strong, adequate, thin or broken, with findings only where they add information)
 

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "stories": {
+      "description": "Story IDs concerned by this gate; empty for a feature gate.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Stories",
+      "type": "array"
+    },
+    "line": {
+      "description": "The review gate line left for a person to confirm.",
+      "minLength": 1,
+      "title": "Line",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stories",
+    "line"
+  ],
+  "title": "ManualGate",
+  "type": "object"
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "LinkUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "File requiring rewritten links.",
+          "title": "File",
+          "type": "string"
+        },
+        "links": {
+          "description": "Number of replacements.",
+          "title": "Links",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "links"
+      ],
+      "title": "LinkUpdate",
+      "type": "object"
+    },
+    "RenamePair": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Original path or ID.",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Replacement path or ID.",
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "RenamePair",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "command": {
+      "description": "Renumber, rename or rename-capability.",
+      "title": "Command",
+      "type": "string"
+    },
+    "applied": {
+      "description": "Whether changes were applied.",
+      "title": "Applied",
+      "type": "boolean"
+    },
+    "id": {
+      "$ref": "#/$defs/RenamePair",
+      "description": "Original and replacement IDs."
+    },
+    "renames": {
+      "description": "File renames.",
+      "items": {
+        "$ref": "#/$defs/RenamePair"
+      },
+      "title": "Renames",
+      "type": "array"
+    },
+    "updates": {
+      "description": "Rewritten links per file.",
+      "items": {
+        "$ref": "#/$defs/LinkUpdate"
+      },
+      "title": "Updates",
+      "type": "array"
+    },
+    "review": {
+      "description": "Items requiring manual review.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Review",
+      "type": "array"
+    }
+  },
+  "required": [
+    "command",
+    "applied",
+    "id",
+    "renames",
+    "updates",
+    "review"
+  ],
+  "title": "RenameResult",
+  "type": "object"
+}

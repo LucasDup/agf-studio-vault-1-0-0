@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AskFeedbackResult": {
+      "additionalProperties": false,
+      "properties": {
+        "ask": {
+          "description": "Whether feedback should be requested.",
+          "title": "Ask",
+          "type": "boolean"
+        },
+        "skill": {
+          "description": "Skill requesting feedback.",
+          "title": "Skill",
+          "type": "string"
+        },
+        "asked": {
+          "description": "Feedback requests in the last seven days.",
+          "title": "Asked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ask",
+        "skill",
+        "asked"
+      ],
+      "title": "AskFeedbackResult",
+      "type": "object"
+    },
+    "AuthorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "description": "Pseudonymised git identity.",
+          "title": "Author",
+          "type": "string"
+        }
+      },
+      "required": [
+        "author"
+      ],
+      "title": "AuthorResult",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "FileResult": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Written file path.",
+          "title": "File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "FileResult",
+      "type": "object"
+    },
+    "SkippedResult": {
+      "additionalProperties": false,
+      "properties": {
+        "skipped": {
+          "description": "Reason no file was written.",
+          "title": "Skipped",
+          "type": "string"
+        }
+      },
+      "required": [
+        "skipped"
+      ],
+      "title": "SkippedResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/FileResult"
+    },
+    {
+      "$ref": "#/$defs/SkippedResult"
+    },
+    {
+      "$ref": "#/$defs/AuthorResult"
+    },
+    {
+      "$ref": "#/$defs/AskFeedbackResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

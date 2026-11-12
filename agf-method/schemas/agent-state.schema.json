@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "agent": {
+      "description": "Agent name.",
+      "title": "Agent",
+      "type": "string"
+    },
+    "file": {
+      "description": "Generated file path.",
+      "title": "File",
+      "type": "string"
+    },
+    "status": {
+      "description": "Current, differs, missing, kept or written.",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "agent",
+    "file",
+    "status"
+  ],
+  "title": "AgentState",
+  "type": "object"
+}

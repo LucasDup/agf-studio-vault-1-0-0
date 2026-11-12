@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Local question ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "blocking": {
+      "description": "Whether the question blocks the ticket.",
+      "title": "Blocking",
+      "type": "boolean"
+    },
+    "owner": {
+      "description": "Role responsible for answering.",
+      "title": "Owner",
+      "type": "string"
+    },
+    "by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Author role; null when absent.",
+      "title": "By"
+    }
+  },
+  "required": [
+    "id",
+    "blocking",
+    "owner",
+    "by"
+  ],
+  "title": "OpenQuestion",
+  "type": "object"
+}

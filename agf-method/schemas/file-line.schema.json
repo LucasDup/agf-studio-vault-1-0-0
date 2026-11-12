@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file": {
+      "description": "Vault-relative file path.",
+      "title": "File",
+      "type": "string"
+    },
+    "line": {
+      "description": "Source line.",
+      "title": "Line",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "file",
+    "line"
+  ],
+  "title": "FileLine",
+  "type": "object"
+}

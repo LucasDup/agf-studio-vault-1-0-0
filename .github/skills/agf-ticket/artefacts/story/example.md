@@ -53,7 +53,7 @@ Un e-mail de relance part au client dont la facture est restée impayée 7 jours
 ## Décisions
 
 - **d1** · 2026-09-14 · Les relances automatiques sont livrées désactivées par défaut et activées compte par compte.
-  - Raison : limiter le risque sur kpi-003 pendant la mise en service.
+  - Raison : limiter le risque sur out-003 pendant la mise en service.
   - Décidé par : responsable produit
 
 ## Questions ouvertes

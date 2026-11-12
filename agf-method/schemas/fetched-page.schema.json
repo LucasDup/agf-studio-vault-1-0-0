@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Confluence page ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Page title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Parent page, null for the root.",
+      "title": "Parent Id"
+    },
+    "depth": {
+      "description": "Distance from the requested root.",
+      "title": "Depth",
+      "type": "integer"
+    },
+    "url": {
+      "description": "Page URL.",
+      "title": "Url",
+      "type": "string"
+    },
+    "path": {
+      "description": "Cached Markdown file.",
+      "title": "Path",
+      "type": "string"
+    },
+    "chars": {
+      "description": "Number of characters written.",
+      "title": "Chars",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "parent_id",
+    "depth",
+    "url",
+    "path",
+    "chars"
+  ],
+  "title": "FetchedPage",
+  "type": "object"
+}

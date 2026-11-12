@@ -2,7 +2,7 @@
 type: prd
 title: "Factura"
 status: active
-template_version: 3
+template_version: 4
 ---
 
 # PRD : Factura
@@ -30,6 +30,24 @@ Le produit réussit quand la trésorerie d'une petite entreprise ne dépend plus
 
 Non-utilisateurs : les entreprises qui facturent plus de quelques centaines de factures par mois, et celles qui ont besoin d'une comptabilité complète.
 
+## Stratégie
+
+**Diagnostic**
+
+Les petites entreprises perdent de la trésorerie parce que la relance dépend de la mémoire du gestionnaire, qui la repousse par politesse ou par manque de temps.
+Les outils existants émettent bien la facture et s'arrêtent là.
+
+**Choix directeurs**
+
+- Faire de la relance automatique le cœur du produit, avant tout enrichissement de l'émission.
+- Rester un outil web, au plus près du bureau où se fait l'usage observé.
+- S'appuyer sur les experts-comptables comme canal de recommandation plutôt que sur une acquisition payante.
+
+**Ce que nous ne ferons pas**
+
+- Courir après le volume de factures émises : il mesure l'activité, pas la trésorerie.
+- Traiter l'encaissement : Factura constate le paiement, il ne le porte pas.
+
 ## Périmètre
 
 **Dans le périmètre**
@@ -52,10 +70,23 @@ Les outils de facturation existants font bien l'émission et laissent la relance
 Factura traite le paiement à l'échéance comme le résultat à obtenir, pas la facture émise : c'est la relance, et non l'émission, qui structure le produit.
 Notre avantage est la vitesse d'exécution et la proximité avec les experts-comptables, pas une technologie propre.
 
+## Outcomes
+
+| Outcome | Rôle | Indicateur | Cible | Échéance |
+|---|---|---|---|---|
+| out-001 « Les clients de Factura sont payés à l'échéance sans relancer à la main » | north star | v1 · pourcentage, une décimale | 70,0 % | 2027-06-30 |
+| out-002 « Part des devis acceptés transformés en facture » | entrée | v1 · pourcentage, une décimale | 60,0 % | 2027-03-31 |
+| out-003 « Part de clients mécontents des relances » | garde-fou | v1 · pourcentage, une décimale | ne pas dépasser 2,0 % | permanent |
+
+## Obligations
+
+- Les factures émises portent les mentions obligatoires du code de commerce et du CGI (source : réglementation sur la facturation) [document].
+- Les écritures exportées respectent le format des fichiers des écritures comptables fixé par l'administration fiscale [document].
+
 ## Décisions
 
 - **d1** · 2026-03-12 · Le produit vise l'encaissement à l'échéance, pas le volume de factures émises.
-  - Raison : le paiement à l'échéance est le résultat qui compte pour la trésorerie de nos utilisateurs ; il est suivi par kpi-001.
+  - Raison : le paiement à l'échéance est le résultat qui compte pour la trésorerie de nos utilisateurs ; il est suivi par out-001.
   - Alternatives écartées : viser le nombre de factures émises (mesure l'activité, pas la valeur) ; viser le chiffre d'affaires facturé.
   - Décidé par : responsable produit
 - **d2** · 2026-03-12 · Factura reste un outil web, sans application mobile native au lancement.

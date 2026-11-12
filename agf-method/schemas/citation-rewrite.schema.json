@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file": {
+      "description": "Rewritten file.",
+      "title": "File",
+      "type": "string"
+    },
+    "citations": {
+      "description": "Number of citations replaced.",
+      "title": "Citations",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "file",
+    "citations"
+  ],
+  "title": "CitationRewrite",
+  "type": "object"
+}

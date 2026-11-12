@@ -2,10 +2,11 @@
 id: opp-025
 type: opportunity
 title: "Retrouver tout ce qu'on voit dans agf-studio, partout où l'on travaille, par un serveur MCP"
-status: parked
-template_version: 3
+status: exploring
+horizon: later
+template_version: 5
 capabilities: []
-kpis: []
+outcomes: []
 ---
 
 # opp-025 · Retrouver tout ce qu'on voit dans agf-studio, partout où l'on travaille, par un serveur MCP

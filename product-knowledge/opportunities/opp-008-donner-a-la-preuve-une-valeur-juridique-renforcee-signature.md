@@ -3,12 +3,13 @@ id: opp-008
 type: opportunity
 title: "Donner à la preuve une valeur juridique renforcée : niveau qualifié eIDAS et archivage NF Z42-013"
 status: dropped
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-validation
   - cap-journal-preuve
   - cap-audit
-kpis: []
+outcomes: []
 ---
 
 # opp-008 · Donner à la preuve une valeur juridique renforcée : niveau qualifié eIDAS et archivage NF Z42-013

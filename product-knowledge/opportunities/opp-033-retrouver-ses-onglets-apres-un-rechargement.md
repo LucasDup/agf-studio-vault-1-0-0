@@ -3,10 +3,11 @@ id: opp-033
 type: opportunity
 title: "Retrouver ses onglets après un rechargement"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-navigation
-kpis: []
+outcomes: []
 ---
 
 # opp-033 · Retrouver ses onglets après un rechargement

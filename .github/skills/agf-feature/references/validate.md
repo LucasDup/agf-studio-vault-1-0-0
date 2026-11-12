@@ -17,9 +17,9 @@ The result is given in the conversation, in the format of `{project-root}/agf-me
 ## The gates
 
 - **`validated`**: 3 to 6 checks and an out-of-scope entry; the checklist passes; every requirement naming the feature passes the requirement checklist (`agf-capability` validates them); the `edge-case-hunter` lens of `agf-review` has run and its verdict is a decision; the architect reviewed it when it touches the architecture; no open question blocks the breakdown.
-- **`ready`**: the breakdown cut the stories, its coverage check passed and the verdict in force is `acceptée`.
+- **`ready`**: the breakdown cut the stories, its coverage check passed, the verdict in force is `acceptée`, the opportunity the feature names is `validated` and `budget_days` is set (template version 8 or later).
 - **`in-progress`**: a story or spike is under way.
-- **`done`**: every story, spike and bug is `done` or dropped; product-wide decisions are carried over to the PRD or the architecture citing the feature; no question is open.
+- **`done`**: every story, spike and bug is `done` or dropped; product-wide decisions are carried over to the PRD or the architecture citing the feature; the enveloppe held, or a decision says what was cut or dropped; no question is open.
 - **`dropped`**: a decision records why; the requirements only this feature delivered are retired through `agf-capability`.
 
 ## Output
@@ -45,7 +45,7 @@ Notes mécaniques
 
 Present the overall verdict first, then critical and high findings one by one, the rest as one line (« et N autres »).
 For each, the user chooses: fix (the skill applies it, then revalidates what changed), discuss, defer (an open question through `agf-method entries question`, with an owner) or ignore (recorded as a decision when it concerned a rule).
-A missing KPI is a recommendation, never a blocking finding.
+A missing outcome is a recommendation, never a blocking finding.
 
 ## Recording
 

@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "GitCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "description": "Short commit hash.",
+          "title": "Commit",
+          "type": "string"
+        },
+        "date": {
+          "description": "Timezone-aware git author date, original offset retained.",
+          "format": "date-time",
+          "title": "Date",
+          "type": "string"
+        },
+        "author": {
+          "description": "Commit author as returned by git.",
+          "title": "Author",
+          "type": "string"
+        },
+        "subject": {
+          "description": "Commit subject.",
+          "title": "Subject",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path at this revision.",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit",
+        "date",
+        "author",
+        "subject",
+        "path"
+      ],
+      "title": "GitCommit",
+      "type": "object"
+    },
+    "GitCommitResult": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "description": "Branch receiving the commit.",
+          "title": "Branch",
+          "type": "string"
+        },
+        "commit": {
+          "description": "Short commit hash.",
+          "title": "Commit",
+          "type": "string"
+        },
+        "files": {
+          "description": "Explicitly staged files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "untracked": {
+          "default": [],
+          "description": "Bytecode untracked during installation save.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Untracked",
+          "type": "array"
+        },
+        "excluded": {
+          "default": [],
+          "description": "Installation files excluded from the save.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded",
+          "type": "array"
+        }
+      },
+      "required": [
+        "branch",
+        "commit",
+        "files"
+      ],
+      "title": "GitCommitResult",
+      "type": "object"
+    },
+    "GitDiffResult": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Requested file path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "from": {
+          "description": "Starting revision.",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Ending revision.",
+          "title": "To",
+          "type": "string"
+        },
+        "diff": {
+          "description": "Unified diff, empty when unchanged.",
+          "title": "Diff",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "from",
+        "to",
+        "diff"
+      ],
+      "title": "GitDiffResult",
+      "type": "object"
+    },
+    "GitHistoryResult": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Requested file path.",
+          "title": "Path",
+          "type": "string"
+        },
+        "commits": {
+          "description": "Commits newest first, following renames.",
+          "items": {
+            "$ref": "#/$defs/GitCommit"
+          },
+          "title": "Commits",
+          "type": "array"
+        }
+      },
+      "required": [
+        "path",
+        "commits"
+      ],
+      "title": "GitHistoryResult",
+      "type": "object"
+    },
+    "GitInitResult": {
+      "additionalProperties": false,
+      "properties": {
+        "initialized": {
+          "description": "Whether a repository was created.",
+          "title": "Initialized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "initialized"
+      ],
+      "title": "GitInitResult",
+      "type": "object"
+    },
+    "GitState": {
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "default": [],
+          "description": "Changed paths selected explicitly, only with --paths.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Selected",
+          "type": "array"
+        },
+        "in_repo": {
+          "description": "Whether the vault belongs to a git repository.",
+          "title": "In Repo",
+          "type": "boolean"
+        },
+        "branch": {
+          "description": "Checked-out branch.",
+          "title": "Branch",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Changed artefact and inbox files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Changed",
+          "type": "array"
+        },
+        "installation_changed": {
+          "description": "Changed installation files.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Installation Changed",
+          "type": "array"
+        },
+        "conflict_markers": {
+          "description": "Files with conflict markers.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflict Markers",
+          "type": "array"
+        },
+        "operation_in_progress": {
+          "description": "Merge, rebase or cherry-pick in progress.",
+          "title": "Operation In Progress",
+          "type": "boolean"
+        },
+        "identity": {
+          "description": "Whether git identity is configured.",
+          "title": "Identity",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "in_repo",
+        "branch",
+        "changed",
+        "installation_changed",
+        "conflict_markers",
+        "operation_in_progress",
+        "identity"
+      ],
+      "title": "GitState",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/GitState"
+    },
+    {
+      "$ref": "#/$defs/GitCommitResult"
+    },
+    {
+      "$ref": "#/$defs/GitInitResult"
+    },
+    {
+      "$ref": "#/$defs/GitHistoryResult"
+    },
+    {
+      "$ref": "#/$defs/GitDiffResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

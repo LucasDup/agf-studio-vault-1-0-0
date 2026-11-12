@@ -3,10 +3,11 @@ id: opp-014
 type: opportunity
 title: "Voir les artefacts reliés à celui qu'on lit, avec un graphe local"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-navigation
-kpis: []
+outcomes: []
 ---
 
 # opp-014 · Voir les artefacts reliés à celui qu'on lit, avec un graphe local

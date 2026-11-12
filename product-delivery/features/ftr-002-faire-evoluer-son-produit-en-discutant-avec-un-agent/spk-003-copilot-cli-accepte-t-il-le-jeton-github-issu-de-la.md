@@ -16,7 +16,7 @@ role: builder
 Dans l'image de session (Copilot CLI 1.0.102, piloté par le Copilot SDK Java 1.0.25), `COPILOT_GITHUB_TOKEN` accepte-t-il le jeton d'accès remis à l'application GitHub de la plateforme après la connexion « Se connecter avec GitHub » de l'utilisateur (`adr-003`), avec quelles permissions, et l'usage est-il facturé à la licence Copilot de cet utilisateur et non à un compte technique ?
 Le jeton fine-grained collé par l'utilisateur sur le poste (`adr-005`) est hors du périmètre (`spk-003#d2`).
 C'est l'hypothèse non vérifiée derrière `adr-003` et `adr-024` (« non vérifié » dans l'architecture) ; elle bloque `sty-020` depuis le 2026-10-21, dont le critère `sty-020#c5` suppose que le CLI du conteneur s'authentifie auprès de Copilot avec ce jeton.
-La réponse nourrit la révision d'`adr-003` et d'`adr-024` (jeton OAuth retenu, ou autre mode d'authentification du CLI), le calcul du coût par conversation (`kpi-001`) et la réponse au point (2) de `req-056` ; le spike est conduit dans `agf-studio-back`, le product owner voulant exécuter l'essai avec le builder dans une session dédiée.
+La réponse nourrit la révision d'`adr-003` et d'`adr-024` (jeton OAuth retenu, ou autre mode d'authentification du CLI), le calcul du coût par conversation (`out-001`) et la réponse au point (2) de `req-056` ; le spike est conduit dans `agf-studio-back`, le product owner voulant exécuter l'essai avec le builder dans une session dédiée.
 
 ## Approche
 

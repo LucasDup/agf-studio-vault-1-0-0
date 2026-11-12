@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ok": {
+      "description": "Successful operation.",
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "memlog": {
+      "description": "Session log path.",
+      "title": "Memlog",
+      "type": "string"
+    },
+    "entries": {
+      "description": "Number of entries after the operation.",
+      "title": "Entries",
+      "type": "integer"
+    },
+    "history": {
+      "default": "",
+      "description": "Shared history path, only after keep.",
+      "title": "History",
+      "type": "string"
+    },
+    "entry": {
+      "default": "",
+      "description": "Decision ID allocated by keep.",
+      "title": "Entry",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ok",
+    "memlog",
+    "entries"
+  ],
+  "title": "MemlogAck",
+  "type": "object"
+}

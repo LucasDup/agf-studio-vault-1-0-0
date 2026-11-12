@@ -3,9 +3,11 @@ id: ftr-005
 type: feature
 title: Entrer dans son espace et voir ses repositories liés
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -17,27 +19,27 @@ Le cadrage du 2026-10-20 appelle l'affichage des repositories liés un point « 
 Sur le poste, connexion éteinte, l'espace est le seul déclaré dans la configuration du poste (`prd#d41`, `adr-025`) ; aujourd'hui l'utilisateur arrive sur un écran « Choix du vault » qui liste les vaults configurés, et aucun écran ne montre un repository `[observé]` (`agf-studio-front:src/app/artifacts/vault-picker.component.ts`, `agf-studio-front:src/app/app.routes.ts`).
 Les product owners et les business analysts de l'équipe d'agf-studio sont concernés : ils ne devraient ni choisir un vault ni ouvrir `agf-method/config.toml` pour savoir où est le code de leur produit (`jrn-010`).
 La feature vient après `ftr-003`, dont elle prolonge la lecture du vault, et avant que `ftr-002` ait besoin de l'espace ouvert dès l'arrivée `[hypothèse]` ; elle ne dépend d'aucune des deux.
-Elle sert `kpi-001` indirectement, en rendant l'espace lisible, sans le déplacer elle-même.
+Elle sert `out-001` indirectement, en rendant l'espace lisible, sans le déplacer elle-même.
 
 ## Résultat attendu
 
 Un product owner ouvre agf-studio et arrive dans son espace, avec ses repositories liés et le rôle de chacun, sans rien configurer.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - L'ouverture de l'application sur l'espace déclaré dans la configuration du poste, avec son aperçu ; quand cet espace ne s'ouvre pas, l'application dit lequel (`cap-administration`, `req-028`).
 - L'affichage des repositories liés de l'espace : pour chaque repository que le vault déclare, son nom, son remote sans credential, sa branche et son rôle (`cap-administration`, `req-027`).
 
-**Hors périmètre**
+**Exclu**
 
 - La connexion par un jeton GitHub collé et les jetons GitLab : `ftr-007`, connexion allumée du profil local (`prd#d41`, `adr-025`).
 - Plusieurs espaces sur le serveur et le choix des repositories liés par un membre (`req-044`) : `ftr-001`, tranche partagée (`prd#d41`).
 - Déclarer, modifier ou supprimer un repository lié, et écrire dans un repository : le vault déclare, agf-studio lit (`req-027`).
 - Le statut de synchronisation de la documentation avec l'outil de documentation rétro (`opp-021`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Le vault se lit par les scripts d'agf-method, `resolve.py --config` pour les repositories qu'il déclare (`prd#d5`, `adr-015`).
 - Le remote est montré sans le credential qu'il contient (`req-027#ac4`).

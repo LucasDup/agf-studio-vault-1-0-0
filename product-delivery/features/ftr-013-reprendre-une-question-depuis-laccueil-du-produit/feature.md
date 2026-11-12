@@ -3,9 +3,11 @@ id: ftr-013
 type: feature
 title: Reprendre une question depuis l’accueil du produit
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: reprise
-kpis: []
+outcomes: []
 depends_on: [ftr-012]
 ---
 
@@ -21,7 +23,7 @@ Depuis l’accueil, le product owner identifie une question à poursuivre et ouv
 
 La démonstration de ce parcours suffit ; aucune cible chiffrée de productivité n’est inventée.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -29,13 +31,13 @@ La démonstration de ce parcours suffit ; aucune cible chiffrée de productivit�
 - Lecture structurée des questions et résolution de la référence sélectionnée, y compris quand la question a quitté le document courant pour son historique.
 - États indépendants de chargement, absence réelle de questions, indisponibilité et question devenue close.
 
-**Hors périmètre**
+**Exclu**
 
 - Conversation, demande libre, raccourcis de rédaction, notifications personnelles et attribution d’une attente : cible ultérieure de ftr-011.
 - Pourcentage d’avancement produit, coûts, jetons, séries temporelles ou gamification sans données dédiées.
 - Réécriture du contenu accepté de ftr-012 ou activation automatique d’une capability.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les six critères de req-082 sont transférés ensemble de ftr-011, sans suppression. req-078 et req-080 gardent leurs preuves d’intégration ultérieure dans ftr-011.
 - La compatibilité cap-* et sc-* est implémentée dans le backend intégré 00ede80 et a passé la revue 16 dans son périmètre. sty-076 doit maintenant adopter la validation stricte d’adr-015 : remplacer la branche générale de trois lettres du validateur partagé et des schémas OpenAPI par les seuls motifs installés, sans régression des clés connues. Ce changement supplémentaire n’est pas déclaré réalisé par back12.

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Requirement ID.",
+      "title": "Id"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Requirement title.",
+      "title": "Title"
+    },
+    "kind": {
+      "description": "Stored kind rendered as a string.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "status": {
+      "description": "Stored status.",
+      "title": "Status",
+      "type": "string"
+    },
+    "features": {
+      "description": "Grouped feature IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Features",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "status",
+    "features"
+  ],
+  "title": "IndexRequirement",
+  "type": "object"
+}

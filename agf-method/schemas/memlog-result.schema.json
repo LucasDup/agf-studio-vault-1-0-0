@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "memlog": {
+      "description": "Session log path.",
+      "title": "Memlog",
+      "type": "string"
+    },
+    "header": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "User-defined header strings; legacy updated timestamps have no timezone.",
+      "title": "Header",
+      "type": "object"
+    },
+    "entries": {
+      "description": "Raw entry lines, in file order.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "closed": {
+      "description": "Whether the last entry closes the session.",
+      "title": "Closed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "memlog",
+    "header",
+    "entries",
+    "closed"
+  ],
+  "title": "MemlogResult",
+  "type": "object"
+}

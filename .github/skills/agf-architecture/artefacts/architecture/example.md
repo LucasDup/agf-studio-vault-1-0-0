@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture de Factura
 status: active
-template_version: 7
+template_version: 8
 ---
 
 # Architecture de Factura
@@ -50,12 +50,12 @@ flowchart LR
 
 ## Interfaces
 
-| Interface | Sens | Type | Propriétaire | Emplacement | Version | Authentification | Double de test |
-|---|---|---|---|---|---|---|---|
-| API publique de Factura | fournie | API | `factura-api` | `factura-api:openapi/factura.yaml` | 1.0 | session | — |
-| Message `email.a-envoyer` | fournie | événement | module `cap-relances` | `factura-api:src/adapters/queue/schemas/email-a-envoyer.json` | — | — | — |
-| Format d'export comptable | fournie | données | module `cap-export-comptable` | `factura-api:src/modules/export-comptable/format.md` | — | — | — |
-| gitlab-api | consommée | API | GitLab | `interfaces/gitlab-api.yaml`, `https://gitlab.example.com/openapi.yaml` | v4 | jeton | sandbox |
+| Interface | Canal | Autre application | Sens | Spec |
+|---|---|---|---|---|
+| API publique de Factura | API | factura-web | fournie | `factura-api:openapi/factura.yaml` · 1.0 |
+| Message `email.a-envoyer` | événement | service d'e-mail | fournie | `factura-api:src/adapters/queue/schemas/email-a-envoyer.json` · — |
+| Format d'export comptable | fichier | logiciel comptable | fournie | `factura-api:src/modules/export-comptable/format.md` · — |
+| gitlab-api | API | GitLab | consommée | `interfaces/gitlab-api.yaml` · v4, `https://gitlab.example.com/openapi.yaml` |
 
 ## Pile technique
 

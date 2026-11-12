@@ -3,9 +3,11 @@ id: ftr-026
 type: feature
 title: Travailler dans plusieurs espaces avec les rôles utilisateur et viewer
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-001, ftr-015]
 ---
 
@@ -20,7 +22,7 @@ Cette feature prépare ce périmètre sans considérer prd#q25 comme déjà tran
 
 Chaque membre travaille uniquement dans les espaces et avec les actions que son habilitation permet.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -28,11 +30,11 @@ Chaque membre travaille uniquement dans les espaces et avec les actions que son 
 - Isolation des données, état d'interface et opérations entre espaces.
 - Mode question du viewer et refus des écritures non autorisées.
 
-**Hors périmètre**
+**Exclu**
 
 - La création d'un annuaire propre à agf-studio ; les habilitations restent externes.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les contrôles d'accès s'appliquent côté serveur et à chaque changement d'habilitation.
 - Les droits encore indécis du viewer restent une proposition, jamais une permission accordée implicitement.

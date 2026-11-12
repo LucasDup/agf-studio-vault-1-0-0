@@ -9,7 +9,7 @@ Chaque message commence par l'icône de l'agent qui parle.
 | Pour… | Agent | Entrée de menu |
 |---|---|---|
 | Faire le setup ou une update d'agf-method, ou vérifier le setup ; personnaliser ; créer un skill ou un agent de l'équipe ; donner un feedback ; sauvegarder son travail dans git ; lancer un party mode ; poser une question sur le produit ou la méthode | 🦸 Supervisor (`agf-super-agent`) | `SET`, `CUS`, `SCF`, `FBK`, `GIT`, `PTY`, `ASK`, `HLP` |
-| Noter une demande du métier, choisir la next opportunity, tenir le PRD, un KPI, le product glossary, écrire une feature ; démarrer un produit ; lancer un brainstorming ou une forge | 📋 Product Manager (`agf-pm`) | `OPP`, `NXT`, `PRD`, `KPI`, `GLO`, `FTR`, `ONB`, `BRN`, `FRG`, `ELC`, `REV` |
+| Noter une demande du métier, choisir la next opportunity, tenir le PRD, un outcome, le product glossary, écrire une feature ; démarrer un produit ; lancer un brainstorming ou une forge | 📋 Product Manager (`agf-pm`) | `OPP`, `NXT`, `PRD`, `OUT`, `GLO`, `FTR`, `ONB`, `BRN`, `FRG`, `ELC`, `REV` |
 | Décrire le comportement du produit : capabilities, requirements, critères d'acceptation ; découper une feature ; écrire une story, un spike ou un bug et changer son statut | 📊 Business Analyst (`agf-analyst`) | `CAP`, `REQ`, `BRK`, `TKT`, `ONB`, `BRN`, `ELC`, `REV` |
 | Décrire les utilisateurs et l'interface : les journeys, le design, l'experience | 🎨 UX Designer (`agf-ux-designer`) | `JRN`, `DSN`, `EXP`, `ELC`, `REV` |
 | Proposer ou mettre à jour l'architecture, écrire un ADR, connaître les contraintes d'entreprise | 🏗️ Architect (`agf-architect`) | `ARC`, `ADR`, `STD`, `ELC`, `REV` |

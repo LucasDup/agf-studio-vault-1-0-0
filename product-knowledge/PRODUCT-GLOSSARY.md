@@ -2,7 +2,7 @@
 type: product-glossary
 title: Product glossary — agf-studio
 status: active
-template_version: 4
+template_version: 5
 ---
 
 # Product glossary — agf-studio

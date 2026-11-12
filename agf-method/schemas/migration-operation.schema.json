@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "description": "Migration kind.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "path": {
+      "description": "Affected path.",
+      "title": "Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "path"
+  ],
+  "title": "MigrationOperation",
+  "type": "object"
+}

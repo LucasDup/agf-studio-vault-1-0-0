@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Allocated artefact ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "slug": {
+      "description": "ASCII file slug.",
+      "title": "Slug",
+      "type": "string"
+    },
+    "file": {
+      "description": "File name.",
+      "title": "File",
+      "type": "string"
+    },
+    "path": {
+      "description": "Vault-relative target path.",
+      "title": "Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "file",
+    "path"
+  ],
+  "title": "AllocatedId",
+  "type": "object"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "description": "Requested file path.",
+      "title": "Path",
+      "type": "string"
+    },
+    "from": {
+      "description": "Starting revision.",
+      "title": "From",
+      "type": "string"
+    },
+    "to": {
+      "description": "Ending revision.",
+      "title": "To",
+      "type": "string"
+    },
+    "diff": {
+      "description": "Unified diff, empty when unchanged.",
+      "title": "Diff",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "from",
+    "to",
+    "diff"
+  ],
+  "title": "GitDiffResult",
+  "type": "object"
+}

@@ -55,8 +55,8 @@ The artefact holds only what is in force: an answered, dropped, moved or replace
 
 | Section | Types |
 |---|---|
-| `## Décisions` | every type (feature, PRD, capability, requirement, KPI, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture and the `adr`, which hold none (an architecture decision is itself an artefact) |
-| `## Questions ouvertes` | opportunity, feature, PRD, architecture, design, experience, screen, capability, KPI, journey, story, spike, bug |
+| `## Décisions` | every type (feature, PRD, capability, requirement, outcome, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture and the `adr`, which hold none (an architecture decision is itself an artefact) |
+| `## Questions ouvertes` | opportunity, feature, PRD, architecture, design, experience, screen, capability, outcome, journey, story, spike, bug |
 
 **IDs and citations**
 
@@ -155,7 +155,7 @@ Un skill qui finalise un artefact (PRD, feature, capability) le fait en deux tem
    Rien d'important ne reste seulement dans le session log.
 5. Le statut (`active` ou `validated`) par `agf-method transition`, puis `agf-method check`.
 
-**Passes optionnelles**, proposées une à une après la passe essentielle, chacune un point d'arrêt que l'utilisateur peut sauter : le reste de la revue, la réconciliation des entrées, le product glossary et le KPI (PRD), le polissage.
+**Passes optionnelles**, proposées une à une après la passe essentielle, chacune un point d'arrêt que l'utilisateur peut sauter : le reste de la revue, la réconciliation des entrées, le product glossary et les outcomes (PRD), le polissage.
 
 Pour un premier PRD, une première feature ou une première capability (jamais `active` ou `validated` auparavant), la passe essentielle ne présente que les constats critiques, les autres attendent une passe ultérieure.
 Sinon, le tri par gravité de `findings.md` s'applique.

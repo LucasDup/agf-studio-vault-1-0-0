@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FollowUp": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Artefact requiring follow-up.",
+          "title": "Id",
+          "type": "string"
+        },
+        "set": {
+          "default": "",
+          "description": "Suggested status, when applicable.",
+          "title": "Set",
+          "type": "string"
+        },
+        "action": {
+          "default": "",
+          "description": "Suggested action, when applicable.",
+          "title": "Action",
+          "type": "string"
+        },
+        "why": {
+          "description": "Reason for the suggestion.",
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "why"
+      ],
+      "title": "FollowUp",
+      "type": "object"
+    },
+    "GainedCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Shared proposed requirement.",
+          "title": "Requirement"
+        },
+        "feature": {
+          "description": "Other feature sharing it.",
+          "title": "Feature",
+          "type": "string"
+        },
+        "since": {
+          "description": "Date of that feature's latest recorded check.",
+          "title": "Since",
+          "type": "string"
+        },
+        "criteria": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "New criteria; null when git cannot establish the earlier set.",
+          "title": "Criteria"
+        }
+      },
+      "required": [
+        "requirement",
+        "feature",
+        "since",
+        "criteria"
+      ],
+      "title": "GainedCriteria",
+      "type": "object"
+    },
+    "GateFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "Gate rule name.",
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Diagnostic severity.",
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "description": "Why the gate failed.",
+          "title": "Message",
+          "type": "string"
+        },
+        "line": {
+          "default": 0,
+          "description": "Line when known.",
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule",
+        "severity",
+        "message"
+      ],
+      "title": "GateFinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Artefact ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "type": {
+      "description": "Artefact type.",
+      "title": "Type",
+      "type": "string"
+    },
+    "file": {
+      "description": "Vault-relative file.",
+      "title": "File",
+      "type": "string"
+    },
+    "from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Previous stored status.",
+      "title": "From"
+    },
+    "to": {
+      "description": "Requested status.",
+      "title": "To",
+      "type": "string"
+    },
+    "written": {
+      "description": "Whether the status was written.",
+      "title": "Written",
+      "type": "boolean"
+    },
+    "findings": {
+      "description": "Gate findings.",
+      "items": {
+        "$ref": "#/$defs/GateFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "script_passed": {
+      "description": "Script gates passed.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Script Passed",
+      "type": "array"
+    },
+    "script_failed": {
+      "description": "Script gates failed.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Script Failed",
+      "type": "array"
+    },
+    "to_confirm": {
+      "description": "Review gates still to confirm.",
+      "items": {
+        "type": "string"
+      },
+      "title": "To Confirm",
+      "type": "array"
+    },
+    "validator_review": {
+      "description": "Review-only validators, for information.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Validator Review",
+      "type": "array"
+    },
+    "follow_ups": {
+      "description": "Suggested changes for the owning skills.",
+      "items": {
+        "$ref": "#/$defs/FollowUp"
+      },
+      "title": "Follow Ups",
+      "type": "array"
+    },
+    "gained_criteria": {
+      "default": [],
+      "description": "Shared criteria gained since another feature's check; only for feature ready.",
+      "items": {
+        "$ref": "#/$defs/GainedCriteria"
+      },
+      "title": "Gained Criteria",
+      "type": "array"
+    },
+    "disposition": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Disposition text for dropped opportunities.",
+      "title": "Disposition"
+    },
+    "tickets_reset": {
+      "default": [],
+      "description": "Ready tickets returned to draft with the feature.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tickets Reset",
+      "type": "array"
+    },
+    "superseded": {
+      "default": [],
+      "description": "ADRs superseded by an accepted replacement.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Superseded",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "file",
+    "from",
+    "to",
+    "written",
+    "findings",
+    "script_passed",
+    "script_failed",
+    "to_confirm",
+    "validator_review",
+    "follow_ups"
+  ],
+  "title": "TransitionResult",
+  "type": "object"
+}

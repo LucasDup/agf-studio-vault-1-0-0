@@ -3,9 +3,11 @@ id: ftr-016
 type: feature
 title: Parcourir le graphe global du vault
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-001, ftr-003]
 ---
 
@@ -19,7 +21,7 @@ Le product owner et le business analyst disposent déjà du graphe local d'un ar
 
 Un membre autorisé parcourt tous les artefacts du vault courant, y compris les isolés, puis ouvre celui qu'il veut lire ; une lecture indisponible ne se confond pas avec un vault vide.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -27,14 +29,14 @@ Un membre autorisé parcourt tous les artefacts du vault courant, y compris les 
 - Ouverture d'un artefact depuis son point et signalement des références absentes.
 - Accès depuis la navigation de l'espace ; états de chargement, vide, indisponibilité réessayable et refus d'accès, avec accès au clavier et restitution textuelle des relations.
 
-**Hors périmètre**
+**Exclu**
 
 - Le code graph, distinct du graphe des artefacts.
 - Les filtres par type ou statut, exclus de req-023 ; aucune réduction silencieuse à un sous-graphe.
 - Les relations entre plusieurs vaults, la création de droits partagés et l'édition manuelle des liens.
 - Le mobile et ses critères de livraison (prd#d52).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Seuls les liens du frontmatter sont représentés (cap-navigation#d1, adr-016) ; une citation dans le corps n'est pas un lien.
 - L'autorisation du vault précède la lecture, y compris lorsque des lectures simultanées sont mutualisées ; le changement d'espace retire les données précédentes.

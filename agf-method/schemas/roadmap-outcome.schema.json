@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Outcome ID as the PRD row writes it.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Title as written in the PRD row, empty when the row has none.",
+      "title": "Title",
+      "type": "string"
+    },
+    "role": {
+      "description": "The row's Rôle: north star, entrée or garde-fou, as written.",
+      "title": "Role",
+      "type": "string"
+    },
+    "indicator": {
+      "description": "The row's Indicateur cell: the indicator version and the unit, as written.",
+      "title": "Indicator",
+      "type": "string"
+    },
+    "target": {
+      "description": "The row's Cible cell, as written.",
+      "title": "Target",
+      "type": "string"
+    },
+    "deadline": {
+      "description": "The row's Échéance cell, as written.",
+      "title": "Deadline",
+      "type": "string"
+    },
+    "current_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The outcome's current indicator version, null when it has none.",
+      "title": "Current Version"
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Baseline value and date of the current version, null unless the outcome's measurement is available.",
+      "title": "Baseline"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "role",
+    "indicator",
+    "target",
+    "deadline",
+    "current_version",
+    "baseline"
+  ],
+  "title": "RoadmapOutcome",
+  "type": "object"
+}

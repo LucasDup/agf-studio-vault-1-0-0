@@ -19,7 +19,7 @@ dropped = []
 
 [artefact.frontmatter]
 required = ["id", "type", "title", "status", "template_version", "requirements", "depends_on"]
-optional = ["role", "repositories"]   # role: builder or devops; repositories: declared repository names; an absent field reads as unknown (null) in agf-method tickets, agf-method check warns about it on an open story, and agf-ticket gives an old story both fields when asked (D102)
+optional = ["role", "repositories", "fixtures"]   # role: builder or devops; repositories: declared repository names; an absent field reads as unknown (null) in agf-method tickets, agf-method check warns about it on an open story, and agf-ticket gives an old story both fields when asked (D102); fixtures (G-234): free text, the data the story needs that the stack and its stubs do not produce yet, written only then, returned by agf-method tickets and links criteria for the design tester and devops, never a gate
 
 [[artefact.links]]
 field = "requirements"

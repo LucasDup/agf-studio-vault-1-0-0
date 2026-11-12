@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FeatureAssignment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Changed requirement ID.",
+          "title": "Id"
+        },
+        "file": {
+          "description": "Changed requirement path.",
+          "title": "File",
+          "type": "string"
+        },
+        "features": {
+          "description": "Resulting feature list.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "features"
+      ],
+      "title": "FeatureAssignment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "feature": {
+      "description": "Feature added or removed.",
+      "title": "Feature",
+      "type": "string"
+    },
+    "changed": {
+      "description": "Changed requirements and their feature lists.",
+      "items": {
+        "$ref": "#/$defs/FeatureAssignment"
+      },
+      "title": "Changed",
+      "type": "array"
+    },
+    "unchanged": {
+      "description": "Requirements already in the requested state.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Unchanged",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "feature",
+    "changed",
+    "unchanged"
+  ],
+  "title": "SetFeaturesResult",
+  "type": "object"
+}

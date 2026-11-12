@@ -3,9 +3,11 @@ id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: collaboration
-kpis: []
+outcomes: []
 depends_on: [ftr-012, ftr-013]
 ---
 
@@ -21,7 +23,7 @@ Depuis le panneau latéral, l’utilisateur échange avec le véritable agent Co
 
 L'effet attendu se vérifie par cette démonstration ; aucun objectif chiffré ni délai de livraison n'est établi.
 
-## Périmètre
+## Solution
 
 ### Première version locale, amendement utilisateur prioritaire du 2026-10-29
 
@@ -44,14 +46,14 @@ Le raccordement conversation réel est prioritaire, puis sty-085 (req-088 : rele
 - MongoDB, chiffrement des conversations en base, rétention persistante, récupération de messages/événements après redémarrage, verrous durables et reprise d'une finalisation/fusion interrompue. sty-078#c2 et sty-081#c2 sont conservés comme critères de la phase persistante, non exécutés et non réussis ici ; leur dérogation de phase doit être relue avant toute clôture locale.
 - Récupération durable des opérations seulement ; la publication est désormais demandée par la fin explicite du workflow selon adr-024. Pas de provisionnement ftr-004, de connexion utilisateur ni de récupération de conversations depuis les fichiers.
 
-**Hors périmètre**
+**Exclu**
 
 - Recherche dans le corps des fichiers, éditeur manuel d'artefact ou de configuration, notifications non encore définies.
 - Remplacement du moteur de commit ou de fusion, validation partielle par fichier ou commit.
 - Généralisation du diff source à l'historique sc-006 : `req-025` reste inchangé.
 - Activation automatique d'une capability après réponse à ses questions.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les choix retenus sont `experience#d19`, `experience#d20`, `experience#d21`, `experience#d22` et `design#d14`, `design#d15` [document].
 - `req-015`, `req-016`, `req-018` et `req-030` restent applicables : la refonte ajoute des accès sans retirer la lecture, les comptes ou le filtre existants ; leur placement est fixé par sc-017 et la décision utilisateur de ftr-012 : repositories sous Méthode, journal par artefact, comptes et filtre conservés sans accès global Tous les artefacts.

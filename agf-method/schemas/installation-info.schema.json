@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "what": {
+      "description": "Non-blocking installation observation.",
+      "title": "What",
+      "type": "string"
+    },
+    "fix": {
+      "description": "Suggested action.",
+      "title": "Fix",
+      "type": "string"
+    }
+  },
+  "required": [
+    "what",
+    "fix"
+  ],
+  "title": "InstallationInfo",
+  "type": "object"
+}

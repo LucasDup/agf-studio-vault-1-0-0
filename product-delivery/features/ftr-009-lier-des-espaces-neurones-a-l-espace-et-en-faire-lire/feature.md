@@ -3,9 +3,11 @@ id: ftr-009
 type: feature
 title: "Lier des espaces Neurones à l'espace et en faire lire ou importer les pages"
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-007, ftr-008]
 ---
 
@@ -21,9 +23,9 @@ Le guide de premier usage attend cette feature pour son étape « lier un espace
 
 Dans l'espace démo, un membre lie la page racine de l'espace Neurones de son équipe, le super agent répond en citant ses pages, et le membre importe une page dans l'inbox, où elle reçoit son résumé comme un document déposé.
 
-Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-même `kpi-001` `[hypothèse]`.
+Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-même `out-001` `[hypothèse]`.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -32,14 +34,14 @@ Aucun KPI : la feature enrichit la connaissance du vault sans déplacer elle-mê
 - La lecture des pages liées par le super agent, à la demande, comme preuve (`cap-super-agent`, `req-062`).
 - L'import d'une page liée et de ses pages filles dans `inbox/neurones-cache/<identifiant>/`, puis le parcours habituel de l'inbox (`req-063`).
 
-**Hors périmètre**
+**Exclu**
 
 - Une synchronisation périodique des pages : tout se fait à la demande.
 - Les pièces jointes des pages.
 - L'étape « lier un espace Neurones » du guide de premier usage : `ftr-004`, une fois cette feature livrée.
 - Le profil partagé et la connexion éteinte : la feature suit le profil local connexion allumée (`adr-025`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Seul agf-method écrit le vault : lier, délier et importer sont des demandes au super agent, relues et validées par « OK » (`adr-006`, `adr-007`).
 - Deux changements d'agf-method sont nécessaires et remontés à l'umbrella : déclarer une page racine liée dans la configuration du vault, et copier une page lue dans `inbox/neurones-cache/` ; la feature ne commence pas sa construction avant qu'ils existent `[hypothèse]`.

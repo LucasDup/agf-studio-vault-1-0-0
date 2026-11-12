@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "from": {
+      "description": "Item left at the vault root.",
+      "title": "From",
+      "type": "string"
+    },
+    "reason": {
+      "description": "Reason it was not moved.",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "from",
+    "reason"
+  ],
+  "title": "SkippedMove",
+  "type": "object"
+}

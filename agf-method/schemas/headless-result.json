@@ -1,60 +1,236 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Result of a headless run (agf-method/headless.md)",
-  "type": "object",
-  "required": ["status", "intent", "artefacts", "decisions", "assumptions", "open_questions", "manual_gates", "blockers"],
-  "additionalProperties": false,
-  "properties": {
-    "status": {"enum": ["complete", "partial", "blocked"]},
-    "intent": {"enum": ["create", "update", "validate", "accept"]},
-    "reason": {"type": "string"},
-    "summary": {"type": "string"},
-    "verdict": {"enum": ["accepted", "refused", ""]},
-    "acceptance_tests": {"type": "string"},
-    "artefacts": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "action"],
-        "additionalProperties": false,
-        "properties": {
-          "id": {"type": "string", "minLength": 1},
-          "path": {"type": "string"},
-          "action": {"enum": ["created", "updated", "unchanged"]}
+  "$defs": {
+    "HeadlessArtefact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The artefact ID created, updated or inspected by the run.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "description": "Optional vault-relative path of the artefact.",
+          "title": "Path",
+          "type": "string"
+        },
+        "action": {
+          "description": "What the run did to this artefact.",
+          "enum": [
+            "created",
+            "updated",
+            "unchanged"
+          ],
+          "title": "Action",
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "id",
+        "action"
+      ],
+      "title": "HeadlessArtefact",
+      "type": "object"
     },
-    "decisions": {"type": "array", "items": {"type": "string"}},
-    "assumptions": {"type": "array", "items": {"type": "string"}},
-    "open_questions": {"type": "array", "items": {"type": "string"}},
-    "manual_gates": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["stories", "line"],
-        "additionalProperties": false,
-        "properties": {
-          "stories": {"type": "array", "items": {"type": "string", "minLength": 1}},
-          "line": {"type": "string", "minLength": 1}
+    "ManualGate": {
+      "additionalProperties": false,
+      "properties": {
+        "stories": {
+          "description": "Story IDs concerned by this gate; empty for a feature gate.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Stories",
+          "type": "array"
+        },
+        "line": {
+          "description": "The review gate line left for a person to confirm.",
+          "minLength": 1,
+          "title": "Line",
+          "type": "string"
         }
-      }
-    },
-    "blockers": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": [
+        "stories",
+        "line"
+      ],
+      "title": "ManualGate",
+      "type": "object"
+    }
   },
+  "additionalProperties": false,
   "allOf": [
     {
-      "if": {"properties": {"status": {"const": "blocked"}}, "required": ["status"]},
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
       "then": {
-        "required": ["reason"],
-        "properties": {"reason": {"minLength": 1}, "artefacts": {"maxItems": 0}}
+        "properties": {
+          "reason": {
+            "minLength": 1
+          },
+          "artefacts": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "reason"
+        ]
       }
     },
     {
       "if": {
-        "properties": {"intent": {"const": "accept"}, "status": {"enum": ["complete", "partial"]}},
-        "required": ["intent", "status"]
+        "properties": {
+          "intent": {
+            "const": "accept"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "intent",
+          "status"
+        ]
       },
-      "then": {"required": ["verdict"], "properties": {"verdict": {"enum": ["accepted", "refused"]}}}
+      "then": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "accepted",
+              "refused"
+            ]
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      }
     }
-  ]
+  ],
+  "properties": {
+    "status": {
+      "description": "Whether the requested work completed.",
+      "enum": [
+        "complete",
+        "partial",
+        "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "intent": {
+      "description": "The requested headless operation.",
+      "enum": [
+        "create",
+        "update",
+        "validate",
+        "accept"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "description": "Required and nonempty when blocked; otherwise optional.",
+      "title": "Reason",
+      "type": "string"
+    },
+    "summary": {
+      "default": "",
+      "description": "Optional human-readable summary of the result.",
+      "title": "Summary",
+      "type": "string"
+    },
+    "verdict": {
+      "default": "",
+      "description": "Required accepted/refused verdict for a complete or partial Accept.",
+      "enum": [
+        "accepted",
+        "refused",
+        ""
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "acceptance_tests": {
+      "default": "",
+      "description": "Optional acceptance tests reference, repository@commit.",
+      "title": "Acceptance Tests",
+      "type": "string"
+    },
+    "artefacts": {
+      "description": "Artefacts inspected or changed; empty when blocked.",
+      "items": {
+        "$ref": "#/$defs/HeadlessArtefact"
+      },
+      "title": "Artefacts",
+      "type": "array"
+    },
+    "decisions": {
+      "description": "Decision references recorded by the run.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "assumptions": {
+      "description": "Assumptions made and recorded by the run.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "open_questions": {
+      "description": "Questions left open by the run.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "manual_gates": {
+      "description": "Review gates still requiring confirmation.",
+      "items": {
+        "$ref": "#/$defs/ManualGate"
+      },
+      "title": "Manual Gates",
+      "type": "array"
+    },
+    "blockers": {
+      "description": "Reasons preventing completion, recorded explicitly.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status",
+    "intent",
+    "artefacts",
+    "decisions",
+    "assumptions",
+    "open_questions",
+    "manual_gates",
+    "blockers"
+  ],
+  "title": "Result of a headless run (agf-method/headless.md)",
+  "type": "object"
 }

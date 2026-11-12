@@ -3,10 +3,11 @@ id: opp-031
 type: opportunity
 title: "Comprendre pourquoi la conversation est indisponible et comment l'activer"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-super-agent
-kpis: []
+outcomes: []
 ---
 
 # opp-031 · Comprendre pourquoi la conversation est indisponible et comment l'activer

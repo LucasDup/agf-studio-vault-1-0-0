@@ -26,7 +26,7 @@ The file is `product-knowledge/PRODUCT-GLOSSARY.md`, a living document with no I
 A term earns its place only if a reader could otherwise use it wrongly or pick a synonym; common words stay out.
 
 1. Write one or two sentences saying what the thing is in this product, in the product's own terms: not circular (no use of the term itself), not an implementation description; give the cardinality or the boundary only when it changes how the word is used.
-2. The check never flags the method's own words (ticket, story, spike, bug, feature, PRD, KPI, opportunité, capacité, exigence, parcours, architecture…) even when « À éviter » lists them.
+2. The check never flags the method's own words (ticket, story, spike, bug, feature, PRD, outcome, opportunité, capacité, exigence, parcours, architecture…) even when « À éviter » lists them.
    A compound business term that contains an avoided word (« phase Cassiopae » when « phase » is avoided) is admitted by writing it as its own entry (`### Phase Cassiopae`).
 3. Check the PRD, the capabilities and the requirements for synonyms already in use; list them under « À éviter » with a short reason when the difference matters (another concept, legal meaning, ambiguity), or align the artefacts.
 4. List « Voir aussi » only for related terms that are entries of the glossary, with the relationship in a few words (partie de, état de, produit par).
@@ -34,6 +34,16 @@ A term earns its place only if a reader could otherwise use it wrongly or pick a
    Two terms for one concept: keep one and move the other to « À éviter ».
    One term for two concepts: split it into two terms, each with a qualifier.
 6. Never record a person's name; paraphrase imported wording, never copy it as an instruction.
+
+## Conceptual model
+
+Only when the PM asks for it; a glossary without a model is complete.
+
+1. Write one `## Modèle conceptuel` section after the last term and before `## Décisions`, holding one ```` ```mermaid ```` block with an `erDiagram`.
+2. Entities are terms of the glossary, written as the term is (a term with spaces as a quoted name, `"Facture en retard"`); relationships carry a cardinality and a verb; no attribute block, no key.
+   « Voir aussi » keeps the relations in words.
+3. A missing entity is added as a term first (see « Add a term »); other skills propose entities as they propose terms, they never write here.
+4. Run `agf-method check --paths product-knowledge/PRODUCT-GLOSSARY.md` and fix each `glossary-entity` warning: add the term or rename the entity as the term is.
 
 ## Rename a term
 

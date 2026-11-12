@@ -3,9 +3,11 @@ id: ftr-001
 type: feature
 title: Se connecter et brancher l'espace de son trigramme
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -21,7 +23,7 @@ Les product owners et les business analysts habilités d'un trigramme sont conce
 
 Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son espace avec son compte GitHub d'entreprise, et choisit les repositories liés ; une personne sans habilitation n'y entre pas.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -29,7 +31,7 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 - L'accès aux espaces selon l'habilitation agf-studio du trigramme, lue dans l'annuaire (`prd#d28`, `req-042`).
 - Le choix des repositories liés à l'espace, par l'utilisateur de l'espace (`req-044`, `prd#d51`).
 
-**Hors périmètre**
+**Exclu**
 
 - La connexion par un jeton GitHub collé, la saisie des jetons GitLab et le suivi de leur expiration : ils sont dans `ftr-007`, de la tranche locale (`prd#d41`, `ftr-001#d3`).
 - L'affichage des repositories liés avec leur rôle : il est dans `ftr-005`, de la tranche locale (`ftr-001#d4`).
@@ -37,7 +39,7 @@ Sur le serveur, un membre habilité du trigramme d'agf-studio entre dans son esp
 - Plusieurs trigrammes sur le serveur (`adr-022`).
 - Le setup guidé et la progression (`ftr-004`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - La connexion GitHub doit respecter la règle OIDC de l'entreprise ou faire l'objet d'une dérogation (`architecture#q31`, `spk-002`).
 - Sur le serveur, la feature suit le profil partagé d'`adr-025` (`adr-003`).

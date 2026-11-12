@@ -3,10 +3,11 @@ id: opp-024
 type: opportunity
 title: "Voir le graphe du code relié au graphe de la connaissance pour vérifier l'architecture et ce qui est à jour"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-navigation
-kpis: []
+outcomes: []
 ---
 
 # opp-024 · Voir le graphe du code relié au graphe de la connaissance pour vérifier l'architecture et ce qui est à jour

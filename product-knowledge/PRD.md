@@ -2,7 +2,7 @@
 type: prd
 title: "agf-studio"
 status: active
-template_version: 3
+template_version: 4
 ---
 
 # PRD : agf-studio
@@ -29,7 +29,7 @@ Il montre l'aperçu du vault par type et par statut `[observé]` (`agf-studio-ba
 La page d'un artefact montre son frontmatter en tags et en pastille de statut, son corps assaini, ses liens sortants et ses liens entrants `[observé]` (`agf-studio-front:src/app/artifacts/artifact-page.component.html`, `agf-studio-front:src/app/artifacts/markdown.ts`, `agf-studio-front:src/app/artifacts/artifact-links.component.html`).
 Elle donne aussi l'historique git de l'artefact, avec la date et l'auteur de chaque modification `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/JGitArtifactHistoryAdapter.java`, `agf-studio-front:src/app/artifacts/artifact-history.component.html`).
 Il montre le graphe local d'un artefact et le journal des décisions, et l'historique d'un artefact en diff `[observé]` (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/ArtifactDiffController.java`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/in/web/DecisionLogController.java`).
-Sur le poste, dans la première version locale, une conversation avec le super agent existe en prototype : le front a sa zone de conversation, le back end lance un Copilot CLI dans un conteneur de session et fait relire l'index puis enregistrer le commit approuvé `[observé]` (`agf-studio-front:src/app/conversation/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/`) ; rien n'est encore fusionné dans un vault par un utilisateur, donc kpi-001 est à zéro.
+Sur le poste, dans la première version locale, une conversation avec le super agent existe en prototype : le front a sa zone de conversation, le back end lance un Copilot CLI dans un conteneur de session et fait relire l'index puis enregistrer le commit approuvé `[observé]` (`agf-studio-front:src/app/conversation/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/`, `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/`) ; rien n'est encore fusionné dans un vault par un utilisateur, donc out-001 est à zéro.
 
 **D'où vient le code.**
 Le code est né de BMAD-IHM, une surcouche de gouvernance aux artefacts de BMad-Method pour une banque régulée, où un auditeur revoit le travail après coup `[document]` (Product Brief : BMAD-IHM, 2026-05-10, `bmad-ihm:_bmad-output/planning-artifacts/product-brief-ProjetBMADIHM.md` ; PRD BMAD, 2026-10-14, `bmad-ihm:_bmad-output/planning-artifacts/prd.md`).
@@ -101,7 +101,7 @@ Le produit est destiné au navigateur sur poste de travail uniquement `[déclar�
 - Discuter avec le super agent, y compris à côté d'un artefact ; il porte la voix des autres agents de la méthode et écrit les artefacts de l'espace, que l'utilisateur relit et valide d'un « OK » `[déclaré]` (même source ; `prd#d34`, `cap-super-agent#d4`) ; plus tard, un mode question pour le sponsor métier et le chef de produit, qui lisent et interrogent sans écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 - Le graphe global de tous les artefacts `[déclaré]` (Cadrage d'agf-studio).
 - Recevoir les documents de l'équipe à un endroit prévu, jamais « au hasard » ; la règle de ce dépôt (où, qui range, ce qu'il devient) reste à écrire `[déclaré]` (product owner d'agf-studio, 2026-10-31).
-- Mesurer l'usage : d'abord `kpi-001` seul, calculé sur les conversations ; puis l'adoption (espaces, connexions), l'usage des fonctions, les irritants et une analyse fine des conversations `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-mesure-usage#d2`).
+- Mesurer l'usage : d'abord `out-001` seul, calculé sur les conversations ; puis l'adoption (espaces, connexions), l'usage des fonctions, les irritants et une analyse fine des conversations `[déclaré]` (product owner d'agf-studio, 2026-10-20 ; `cap-mesure-usage#d2`).
 
 **Deux tranches** (`prd#d41`). La tranche locale, sur le poste, l'équipe pour utilisateurs : on y lit le vault, avec le graphe local d'un artefact et le journal des décisions, et on y fait écrire le super agent, avec relecture et « OK » ; on peut s'y connecter par un jeton GitHub personnel pour entrer dans l'espace du trigramme « démo », qui ouvre le vault d'agf-studio (`prd#d42`), et y saisir les jetons GitLab de l'espace, chiffrés et suivis jusqu'à leur expiration. La tranche partagée, sur serveur : la connexion GitHub par le SSO de l'entreprise et l'habilitation par l'annuaire, la mesure d'usage complète, le graphe global et les invitations.
 
@@ -116,6 +116,12 @@ Le produit est destiné au navigateur sur poste de travail uniquement `[déclar�
 - Intégrer Jira ou gérer des tickets d'un outil de suivi `[document]` (`src-004`, section Non-goals).
 - Une vue d'équipe (ce qui est en cours, ce qui attend une relecture, qui fait quoi) : le produit montre le produit et sa trace, pas l'équipe `[déclaré]` (product owner d'agf-studio, 2026-10-31).
 - Une piste d'audit à part : la traçabilité est celle de git, l'historique et le journal des décisions ; aucun journal signé ni export forensique `[déclaré]` (même source ; Cadrage d'agf-studio, décision 3).
+
+## Outcomes
+
+| Outcome | Rôle | Indicateur | Cible | Échéance |
+|---|---|---|---|---|
+| out-001 « Product owners et business analysts actifs avec un agent chaque semaine » | north star | v1 · nombre d'utilisateurs, entier. | tranche locale : chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine, pendant quatre semaines consécutives ; tranche partagée : un trigramme pilote actif chaque semaine `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `prd#q23`) | tranche locale : quatre semaines consécutives comptées à partir de la première semaine entière qui suit le passage de ftr-002 à `done` ; tranche partagée : la date est fixée au démarrage de la tranche partagée `[déclaré]` (même source) |
 
 ## Décisions
 
@@ -139,7 +145,7 @@ _21 décisions remplacées, voir l'historique._
   - Raison : Déclaration du product owner d'agf-studio [déclaré] (2026-10-20) : ne pas refaire un harnais.
   - Alternatives écartées : Construire un harnais propre à agf-studio : écarté par le product owner.
   - Décidé par : product owner d'agf-studio
-- **d15** · 2026-10-20 · Le KPI north star d'agf-studio est kpi-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
+- **d15** · 2026-10-20 · Le KPI north star d'agf-studio est out-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
   - Raison : Réponse du product owner d'agf-studio [déclaré] (2026-10-20) à prd#q8 : le succès est que les utilisateurs se retrouvent sans effort et gagnent du temps en travaillant avec la méthode dans agf-studio ; le KPI mesure directement que ce travail quitte VS Code.
   - Alternatives écartées : Le temps pour répondre à une question sur le produit, mesuré en sessions chronométrées : écarté pour l'instant, jugé insuffisant (prd#q14).
   - Décidé par : product owner d'agf-studio
@@ -160,7 +166,7 @@ _21 décisions remplacées, voir l'historique._
   - Remplace : prd#d17
   - Décidé par : product owner d'agf-studio
 - **d22** · 2026-10-20 · Revue critique du PRD réorienté (lentille adversarial) : verdict passable, aucun constat critique ; les trois constats élevés et les quatre moyens sont traités avant le passage en active, le constat faible (technologies nommées dans les décisions d'hébergement et de lecture du vault) est reporté.
-  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q16) ; données des conversations (prd#q17). Constats moyens : exclusion de l'équipe dans kpi-001 (retirée) ; tag d'hypothèse dans la décision d'hébergement (retiré, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q18). Cette entrée remplace prd#d20, dont la raison citait les mauvaises questions.
+  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q16) ; données des conversations (prd#q17). Constats moyens : exclusion de l'équipe dans out-001 (retirée) ; tag d'hypothèse dans la décision d'hébergement (retiré, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q18). Cette entrée remplace prd#d20, dont la raison citait les mauvaises questions.
   - Remplace : prd#d20
   - Décidé par : product owner d'agf-studio
 - **d23** · 2026-10-20 · Passage au statut active confirmé : Aucun texte à remplacer ni étiquette `[HYPOTHÈSE]` ne reste non résolu : chacun est confirmé, ou déplacé dans `## Questions ouvertes` avec un responsable. ; L'objectif, les utilisateurs et le périmètre inclus et exclu sont renseignés, et la checklist est validée.

@@ -3,10 +3,11 @@ id: opp-034
 type: opportunity
 title: "Répondre à une question depuis l'artefact"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-super-agent
-kpis: []
+outcomes: []
 ---
 
 # opp-034 · Répondre à une question depuis l'artefact

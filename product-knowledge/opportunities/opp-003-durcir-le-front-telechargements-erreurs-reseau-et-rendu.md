@@ -3,12 +3,13 @@ id: opp-003
 type: opportunity
 title: "Durcir le front : téléchargements, erreurs réseau, cohérence visuelle et pages publiques"
 status: dropped
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-consultation
   - cap-audit
   - cap-acces
-kpis: []
+outcomes: []
 ---
 
 # opp-003 · Durcir le front : téléchargements, erreurs réseau, cohérence visuelle et pages publiques

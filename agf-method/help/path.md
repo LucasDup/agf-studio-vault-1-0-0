@@ -14,6 +14,7 @@ Après le setup, le Supervisor demande : « un nouveau produit », « un produit
 
 1. **Une demande arrive** (une demande du métier, un irritant, un compte rendu d'atelier) : le PM la note comme opportunity, avec qui l'a demandée (rôle et organisation, jamais le nom), quand, un court extrait et une échéance éventuelle.
    Une demande sur le même besoin s'ajoute à l'opportunity existante.
+   Pour « noter une demande » (un titre et une demande), le PM prend le chemin léger : il lit le seul template, écrit, vérifie et sauvegarde, et l'enrichissement vient plus tard, sur demande.
 2. **Une idée à travailler** : le PM lance un brainstorming ou une forge, et l'idée retenue devient une opportunity.
 3. **Le comportement du produit** : le Business Analyst écrit les capabilities et leurs requirements.
    Un requirement décrit un comportement : une phrase « Quand …, le système doit … » et ses critères d'acceptation « Étant donné, Quand, Alors ».

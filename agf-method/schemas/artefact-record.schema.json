@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact ID, null when unreadable.",
+      "title": "Id"
+    },
+    "key": {
+      "description": "ID or path when no readable ID exists.",
+      "title": "Key",
+      "type": "string"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored type.",
+      "title": "Type"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored title.",
+      "title": "Title"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored status.",
+      "title": "Status"
+    },
+    "path": {
+      "description": "Vault-relative file path.",
+      "title": "Path",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Frontmatter read error, when present.",
+      "title": "Error"
+    }
+  },
+  "required": [
+    "id",
+    "key",
+    "type",
+    "title",
+    "status",
+    "path",
+    "error"
+  ],
+  "title": "ArtefactRecord",
+  "type": "object"
+}

@@ -16,7 +16,7 @@ The concerns decide which clusters below to pull in, and which sections to inven
 Present it unless the product genuinely does not need a section, and drop one only for a reason a reviewer would agree with.
 A section is added only when the PRD names a concern for it; never because it appears below, and never skip a concern because no cluster covered it.
 Keep each added section short, name it well in French, and place it where it serves the reader.
-The PRD stays high level: a section that would hold requirements, KPI formulas, journeys or technology choices belongs to its own artefact instead.
+The PRD stays high level: a section that would hold requirements, indicator formulas, journeys or technology choices belongs to its own artefact instead.
 
 ## Clusters
 
@@ -38,7 +38,7 @@ Section names are given in French; each is optional.
 
 - **Parties prenantes et validations**: who signs off, at which stage (by role, never by name).
 - **Risques et parades**: operational, security, business and reputational risks.
-- **Intérêt économique**: quantified benefit, cost, payback; a measured outcome is a KPI, not a sentence here.
+- **Intérêt économique**: quantified benefit, cost, payback; a measured change is an outcome, not a sentence here.
 - **Contraintes d'exploitation**: SLAs, RTO and RPO, support tier, on-call expectations.
 - **Intégrations et dépendances**: SSO, existing systems, data sources, downstream consumers.
 - **Déploiement et conduite du changement**: phased rollout, training, internal communication.
@@ -54,4 +54,4 @@ Section names are given in French; each is optional.
 ## Length
 
 Hobby and internal PRDs aim for one or two pages; launch products run as long as their concerns require.
-The PRD checklist warns above about 300 lines: detail that does not earn its place in the narrative goes to the artefact it belongs to.
+The PRD checklist warns above about 3000 words of prose, decisions and questions apart: detail that does not earn its place in the narrative goes to the artefact it belongs to.

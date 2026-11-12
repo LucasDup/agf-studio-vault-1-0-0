@@ -3,9 +3,11 @@ id: ftr-006
 type: feature
 title: "Voir le graphe local d'un artefact et le journal des décisions"
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-003]
 ---
 
@@ -21,16 +23,16 @@ La feature prolonge ce que `ftr-003` a construit (page d'un artefact, liens sort
 
 Un product owner qui lit un artefact voit d'un coup d'œil à quoi il est relié et y passe en un geste, et il retrouve dans un seul écran pourquoi le produit a pris chacune de ses décisions, y compris celles qui ont été remplacées.
 
-Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi-001`, qui compte les utilisateurs actifs avec un agent `[hypothèse]`.
+Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `out-001`, qui compte les utilisateurs actifs avec un agent `[hypothèse]`.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Le graphe local à côté de la page d'un artefact, dans le panneau latéral (`sc-005`) : l'artefact, ses voisins directs dans les deux sens, l'accès à un voisin (`cap-navigation`, `req-022`).
 - Le journal des décisions de l'espace (`sc-007`), ouvert depuis la navigation : les décisions et les questions encore dans les artefacts et celles de l'historique, de la plus récente à la plus ancienne, et l'accès à l'artefact d'origine d'une entrée (`cap-historique`, `req-026`).
 
-**Hors périmètre**
+**Exclu**
 
 - Le graphe global de tous les artefacts (`req-023`, `sc-008`) : il reste dans la tranche partagée (`prd#d41`).
 - Le graphe du code relié à celui de la connaissance (`opp-024`).
@@ -38,7 +40,7 @@ Aucun KPI : la feature rend l'espace plus lisible sans déplacer elle-même `kpi
 - Le filtre et la recherche dans le journal des décisions : le journal liste toutes les entrées `[hypothèse]`.
 - Écrire, corriger ou répondre à une décision ou à une question depuis le journal : il se lit seulement ; écrire reste aux agents (`ftr-002`).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Le vault se lit par les scripts d'agf-method (`prd#d5`, `adr-015`) : les liens par `links.py`, une entrée par `links.py resolve`. Aucun script ne liste encore toutes les entrées d'un vault : la lecture du journal qui s'en passe est provisoire au sens d'`adr-015`, nommée telle dans le code, et la lacune est remontée à agf-method (`req-026`, hors périmètre ; `adr-016`).
 - Une date s'affiche en JJ/MM/AAAA, comme partout dans l'interface (`experience#d7`).

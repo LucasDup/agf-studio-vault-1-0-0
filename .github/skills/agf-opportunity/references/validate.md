@@ -7,7 +7,7 @@ The result follows the format of `{project-root}/agf-method/findings.md`, writte
 
 1. Read the opportunity file, then `{skill-root}/artefacts/opportunity/checklist.md` and the PM's principles, which add to it.
 2. Run `agf-method check --paths <file>` and take its findings as mechanical notes.
-3. Walk the checklist's three dimensions: **Structure** (deterministic checks), **Contenu** (judgment), **Portes** (what the current status requires).
+3. Walk the checklist's three dimensions: **Structure** (deterministic checks), **Contenu** (judgment: the job story, Ampleur resting on the requests, the pistes as options, a threshold written before its result), **Portes** (what the current status requires, `validated` included).
 4. For each unchecked item write a finding: precise location (section, entry of « Demandes »), quoted expression, severity, proposed fix.
 5. Also look, by need and not only by title, for a neighbouring opportunity that should receive these requests.
 6. Write a finding only if it carries information.

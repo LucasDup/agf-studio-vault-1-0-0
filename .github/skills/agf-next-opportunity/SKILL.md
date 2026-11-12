@@ -34,21 +34,22 @@ Everything the user reads is French and follows `{project-root}/agf-method/gloss
 ## Rank
 
 1. **Read.** List `product-knowledge/opportunities/`.
-   Keep the opportunities whose status is `new` or `exploring` and that no requirement which is not `retired` lists in its `opportunities` (those are promoted, a state computed when read); `parked` and `dropped` are not open.
+   Keep the opportunities whose status is `new`, `exploring` or `validated` and that no requirement which is not `retired` lists in its `opportunities` (those are promoted, a state computed when read); `dropped` is not open.
+   Read each one's `horizon` (`now`, `next`, `later`, `null`), the PM's decision, and `agf-method links resolve <id>` for `committed` and `delivered` (`agf-method links roadmap --json` gives the horizons and these computed states of every opportunity in one call, beside the PRD's targets): an opportunity a feature already carries (`committed`) or has delivered (`delivered`) is shown as such and not ranked as open work.
    Also run `agf-method links overview` and keep its `proposed_without_feature`: `proposed` requirements that no feature groups yet, often the best work ready, though no opportunity lists them any more once promoted.
    If there is no open opportunity, say so in French (the ranking of opportunities is empty, which never answers a request for a feature), show those requirements if there are some, and suggest `agf-opportunity` to note a request.
-   For each one read the need, every request (date, organisation, excerpt), the deadlines, and the `capabilities` and `kpis` links.
+   For each one read the need, every request (date, organisation, excerpt), the deadlines, and the `capabilities` links and the `outcomes` entries (`out` and `delta`).
 2. **Evidence.** Count the distinct organisations that asked (an organisation asking twice counts once for breadth) and note the date of the latest request.
 3. **Deadline.** Take the nearest deadline that is still ahead of today, with its consequence and origin tag.
    A deadline already past is shown as past and is not counted as urgency.
    Compute the days left from today's date; store nothing.
-4. **Impact.** Read `{project-root}/product-knowledge/PRD.md` and the KPIs the opportunity lists (or the KPIs of the capabilities it lists, when they exist).
-   Ground the impact in the KPIs and capabilities the opportunity names: high when it points to the north star KPI, medium for other listed KPIs or capabilities, unknown when it lists none.
+4. **Impact.** Read `{project-root}/product-knowledge/PRD.md`, its `## Outcomes` table (the north star is the row whose Rôle is `north star`), and the outcomes the opportunity lists in `out` (or the outcomes whose `capabilities` name the capabilities it lists, when they exist); a `delta` states the effect expected on an outcome.
+   Ground the impact in the outcomes and capabilities the opportunity names: high when it points to the outcome of the north star row, medium for other listed outcomes or capabilities, unknown when it lists none.
    Tag the impact `[hypothèse]` whenever it rests on the links alone.
 5. **Merge proposals.** When two open opportunities seem to ask for the same need, propose merging them and say why; never merge them yourself.
    If the PM confirms, invoke `agf-opportunity` to add the requests to one and to drop the other with its reason, with no voice change, then rank again.
-6. **Present.** Show the ranking as a short table (rank, ID, title, organisations, latest request, deadline, impact), then, for the first three, the reasons in one or two sentences each in French, citing the artefact IDs.
-   Tell what was missing (no deadline, no link, no KPI) rather than guessing it.
+6. **Present.** Show the ranking as a short table (rank, ID, title, status, horizon, organisations, latest request, deadline, impact), then, for the first three, the reasons in one or two sentences each in French, citing the artefact IDs.
+   Tell what was missing (no deadline, no link, no outcome) rather than guessing it.
    Below the ranking, list `proposed_without_feature` apart (ID, title, capability), unranked: they are grouped by `agf-feature`, and the PM may prefer one to a request.
    End by asking which one the PM picks; the ranking proposes and the PM decides.
    The criteria, the ties and the wording of the reasons are in `{skill-root}/references/ranking.md`: read it before presenting.
@@ -81,8 +82,8 @@ With nothing piped the command refuses at once (exit 2); a here-document is alwa
 **Steps that must run**
 
 1. Activation 1 and 2: `agf-method resolve --skill agf-next-opportunity` and the persistent facts; read the persona section of `.github/agents/agf-pm.agent.md` for its principles, without changing voice.
-2. Rank, steps 1 to 5: read every open opportunity and `agf-method links overview` for `proposed_without_feature`, count the distinct organisations and the latest request, take the nearest deadline still ahead, read the PRD and the KPIs for the impact, and propose merges without applying them.
-3. Present: the ranking and the reasons of the first three, citing artefact IDs, in the result as `assumptions` (one entry each), the requirements `proposed` with no feature, and what was missing (no deadline, no link, no KPI).
+2. Rank, steps 1 to 5: read every open opportunity and `agf-method links overview` for `proposed_without_feature`, count the distinct organisations and the latest request, take the nearest deadline still ahead, read the PRD's `## Outcomes` table and the outcomes for the impact, and propose merges without applying them.
+3. Present: the ranking and the reasons of the first three, citing artefact IDs, in the result as `assumptions` (one entry each), the requirements `proposed` with no feature, and what was missing (no deadline, no link, no outcome).
 4. Finish: the outcome event `agf-method logs event --input '{"type": "outcome", "skill": "agf-next-opportunity", "agent": "agf-pm", "outcome": "finished"}'`.
 
 **Stop as `blocked`** when no opportunity is open; this is not a failure of the request, so end `complete` with an empty ranking, and `blocked` is only for a missing product (no `product-knowledge/opportunities/` folder), with that `reason`.

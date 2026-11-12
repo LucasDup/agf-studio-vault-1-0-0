@@ -19,14 +19,14 @@ Read by `SKILL.md` at the Create step, for a report, a thread or pasted text.
 
 ## Match an existing opportunity
 
-1. List `product-knowledge/opportunities/` and read the title and need of each open file (`new`, `exploring`, `parked`); also look at `dropped` and at the requirements that list an opportunity in `opportunities`, which can show a need already handled or refused.
+1. List `product-knowledge/opportunities/` and read the title and need of each open file (`new`, `exploring`, `validated`); also look at `dropped` and at the requirements that list an opportunity in `opportunities`, which can show a need already handled or refused.
 2. Compare by need, not by title: two wordings can ask for the same thing.
 3. Same need: propose adding the request to the existing opportunity and say why; the user confirms.
    A repeated request from the same organisation adds recency, not breadth.
 4. Partial overlap: add the request and note the difference in the entry.
 5. No close need: create an opportunity.
 6. When in doubt, ask; never merge without confirmation.
-7. A `dropped` or `parked` opportunity that receives a new request: say so, and offer to reopen it (`exploring`) rather than leave it closed.
+7. A `dropped` opportunity that receives a new request: say so, and offer a new opportunity citing it, since `dropped` is terminal; a `validated` one that receives a request keeps its status, and the request is added to « Demandes ».
 
 ## Evidence tags
 

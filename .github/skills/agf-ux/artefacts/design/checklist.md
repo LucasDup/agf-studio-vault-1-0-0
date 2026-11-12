@@ -16,7 +16,7 @@ The UX designer's principles add to this list.
 - [ ] Every token cited in the design or in `EXPERIENCE.md` is defined in a token table here.
 - [ ] Decisions and questions follow the entry format of `conventions.md` (`design#d<n>`, `design#q<n>`); no person is named.
 - [ ] No template comment, no unresolved placeholder (`<…>`).
-- [ ] The file is under about 300 lines (a warning, not an error).
+- [ ] The file is under about 3000 words of prose, decisions and questions apart (a warning, not an error).
 
 ## Content (judgment: strong, adequate, thin or broken, with findings only where they add information)
 

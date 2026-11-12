@@ -3,9 +3,10 @@ id: opp-026
 type: opportunity
 title: "Voir les agents de l'équipe comme des membres de l'équipe"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities: []
-kpis: []
+outcomes: []
 ---
 
 # opp-026 · Voir les agents de l'équipe comme des membres de l'équipe

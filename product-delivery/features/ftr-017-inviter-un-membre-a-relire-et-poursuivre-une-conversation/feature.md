@@ -3,9 +3,11 @@ id: ftr-017
 type: feature
 title: Inviter un membre à relire et poursuivre une conversation
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-001, ftr-014]
 ---
 
@@ -19,18 +21,18 @@ req-052 décrit les invitations de la tranche partagée sans feature responsable
 
 Un utilisateur invite un membre habilité dans sa conversation et distingue l'identité qui approuve.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Invitation d'un membre de l'espace, lecture des messages antérieurs et participation.
 - Approbation sous l'identité de la personne qui approuve.
 
-**Hors périmètre**
+**Exclu**
 
 - La définition des habilitations de l'espace, portée par ftr-001.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace et les décisions d'architecture en vigueur s'appliquent.
 - Les seuils des requirements cités ne sont pas remplacés par le seul succès des tests unitaires.

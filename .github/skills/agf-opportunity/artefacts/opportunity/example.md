@@ -3,21 +3,23 @@ id: opp-003
 type: opportunity
 title: "Relances automatiques par e-mail des factures impayées"
 status: exploring
-template_version: 3
+horizon: next
+template_version: 5
 capabilities:
   - cap-relances
   - cap-facturation
-kpis:
-  - kpi-001
+outcomes:
+  - out: out-001
+    delta: "Moins de factures payées en retard, de l'ordre de dix points en six mois"
 ---
 
 # opp-003 · Relances automatiques par e-mail des factures impayées
 
 ## Besoin
 
-Les gestionnaires de petites entreprises relancent à la main leurs clients dont la facture est échue.
-Ils le font par e-mail ou par téléphone, quand ils y pensent, et souvent trop tard.
-Ils demandent que Factura envoie ces relances à leur place.
+Quand une facture est échue et que le client n'a pas payé, je veux que Factura le relance par e-mail à ma place, afin de ne plus y passer une heure par semaine ni de relancer trop tard.
+
+Les gestionnaires de petites entreprises relancent aujourd'hui à la main, par e-mail ou par téléphone, quand ils y pensent.
 Relancer plus tôt et de façon régulière raccourcirait les retards de paiement [hypothèse].
 
 ## Demandes
@@ -28,13 +30,22 @@ Relancer plus tôt et de façon régulière raccourcirait les retards de paiemen
 - **2026-08-27** · Responsable administrative, bureau d'études (8 salariés) · formulaire de contact : « Un rappel automatique après l'échéance nous ferait gagner du temps. »
 - **2026-09-18** · Gérante, boutique de décoration (2 salariés) · entretien client : « Je n'ose pas relancer, un mail automatique et poli m'arrangerait. » Nuance : elle craint que la relance froisse ses clients fidèles.
 
-**Horizon :** v2 [déclaré]
+**Échéance déclarée :** v2 [déclaré]
 
-## Pistes et prochaine preuve
+## Ampleur
 
-Vérifier avec les clients concernés quel délai après l'échéance leur paraît acceptable pour une première relance.
-La nuance de la dernière demande (crainte de froisser) est à suivre : elle alimente le garde-fou sur les plaintes liées aux relances.
+- **Portée :** les gestionnaires de très petites entreprises et les cabinets comptables partenaires, cinq organisations en quatre mois.
+- **Fréquence :** chaque fin de mois, à chaque facture échue.
+- **Gravité :** les retards de paiement s'allongent et la relance, quand elle a lieu, arrive trop tard [hypothèse].
+- **Preuve :** cinq demandes indépendantes, dont celle d'un cabinet partenaire (voir Demandes).
 
-## Disposition
+## Pistes
 
-Cinq demandes indépendantes en quatre mois, dont une d'un cabinet comptable partenaire, et un effet attendu direct sur la part de factures payées à l'échéance : à convertir en requirements maintenant.
+- **piste-a** : une relance automatique par e-mail, à un délai fixe après l'échéance.
+- **piste-b** : un rappel au gestionnaire, qui envoie la relance d'un clic.
+
+## Hypothèses et expériences
+
+| Piste | Hypothèse | Expérience | Seuil fixé avant | Résultat |
+| --- | --- | --- | --- | --- |
+| piste-a | Un délai de sept jours après l'échéance est jugé acceptable par les clients concernés. | Interroger cinq clients demandeurs sur le délai d'une première relance. | Au moins quatre clients sur cinq acceptent sept jours ou moins. | |

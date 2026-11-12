@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Repository name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "branch": {
+      "$ref": "#/$defs/JsonValue",
+      "description": "Branch as declared, malformed values retained."
+    },
+    "remote": {
+      "$ref": "#/$defs/JsonValue",
+      "description": "Remote as declared, malformed values retained."
+    },
+    "state": {
+      "description": "Embedded, missing, current, behind or unknown.",
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "branch",
+    "remote",
+    "state"
+  ],
+  "title": "RepositoryState",
+  "type": "object"
+}

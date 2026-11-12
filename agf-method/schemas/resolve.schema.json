@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ConfigProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "default": "",
+          "description": "Configuration source file, when known.",
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Configuration key, when known.",
+          "title": "Key",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Validation problem.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "fix": {
+          "default": "",
+          "description": "Suggested fix, when available.",
+          "title": "Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ConfigProblem",
+      "type": "object"
+    },
+    "CustomizationFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Override file.",
+          "title": "File",
+          "type": "string"
+        },
+        "status": {
+          "description": "Ok or set-aside.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "status"
+      ],
+      "title": "CustomizationFile",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "OverridableAttribute": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Attribute name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "merge": {
+          "description": "Merge policy from its TOML schema.",
+          "title": "Merge",
+          "type": "string"
+        },
+        "description": {
+          "description": "French attribute description.",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "merge",
+        "description"
+      ],
+      "title": "OverridableAttribute",
+      "type": "object"
+    },
+    "OverridesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "description": "Override files inspected.",
+          "items": {
+            "$ref": "#/$defs/CustomizationFile"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "problems": {
+          "description": "Invalid override fields.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "files",
+        "problems"
+      ],
+      "title": "OverridesResult",
+      "type": "object"
+    },
+    "ResolveResult": {
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "description": "Resolved TOML values or requested dotted keys; their schemas remain TOML-owned.",
+          "title": "Values",
+          "type": "object"
+        },
+        "problems": {
+          "description": "Configuration or override defects.",
+          "items": {
+            "$ref": "#/$defs/ConfigProblem"
+          },
+          "title": "Problems",
+          "type": "array"
+        }
+      },
+      "required": [
+        "values",
+        "problems"
+      ],
+      "title": "ResolveResult",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Agent, skill or artefact.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Surface name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "has_custom": {
+          "description": "Whether a product customization exists.",
+          "title": "Has Custom",
+          "type": "boolean"
+        },
+        "overridable": {
+          "description": "Attributes offered by this surface.",
+          "items": {
+            "$ref": "#/$defs/OverridableAttribute"
+          },
+          "title": "Overridable",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "has_custom",
+        "overridable"
+      ],
+      "title": "Surface",
+      "type": "object"
+    },
+    "SurfacesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "surfaces": {
+          "description": "Customizable surfaces.",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "title": "Surfaces",
+          "type": "array"
+        }
+      },
+      "required": [
+        "surfaces"
+      ],
+      "title": "SurfacesResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/ResolveResult"
+    },
+    {
+      "$ref": "#/$defs/OverridesResult"
+    },
+    {
+      "$ref": "#/$defs/SurfacesResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

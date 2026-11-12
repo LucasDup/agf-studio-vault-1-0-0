@@ -3,46 +3,83 @@
 Ce que chaque version change pour celles et ceux qui travaillent dans le vault, la plus récente d'abord.
 Le super-agent s'en sert pour présenter, en peu de mots, ce qui a changé depuis la dernière fois.
 
+## 0.14.0
+
+Pour noter une demande, l'agent propose un chemin léger : quelques minutes suffisent, avec peu de lectures et de commandes.
+La taille d'un document se mesure maintenant en mots, sans compter les décisions ni les questions ouvertes ; un document aux lignes courtes n'est plus signalé à tort.
+Le contrôle de cohérence prévient moins souvent : il laisse de côté les décisions et les questions déjà enregistrées, et lit en entier un titre contenant des guillemets imbriqués.
+Une installation depuis un repository reste cohérente : un package dont le code est en avance sur sa version est détecté avant d'être livré.
+
+## 0.13.0
+
+Les anciens indicateurs de résultat deviennent des outcomes : une mise à jour convertit ceux de votre vault, et les cibles chiffrées passent dans le tableau « Outcomes » du PRD.
+Une opportunity a maintenant les statuts `new`, `exploring`, `validated` ou `dropped`, un horizon (`now`, `next`, `later`) et des sections pour consigner ses options et ses essais. Une opportunity `parked` devient `exploring`, à l'horizon `later`.
+Le PRD porte la stratégie du produit, ses obligations et ses cibles, et une commande affiche la roadmap : `now`, `next`, `later`.
+Une feature peut dire quelle opportunity elle livre et quel budget en jours elle se donne ; l'opportunity doit être `validated` pour que la feature passe `ready`.
+La section Interfaces de l'architecture devient une carte des échanges avec les autres applications, et le glossaire peut contenir un modèle conceptuel.
+Certaines étapes de la mise à jour restent à faire à la main : la mise à jour les liste à la fin.
+
+## 0.12.0
+
+Les captures d'écran, exports et PDF de moins de 5 Mo se déposent dans `inbox/captures/` : ce dossier est versionné avec le vault, donc chaque clone et chaque run de l'usine les reçoit. Un fichier plus gros est refusé par le contrôle de cohérence.
+Une mise à jour ajoute la ligne `!inbox/captures/**` au `.gitignore` du vault, et la sauvegarde des artefacts l'enregistre (hors mode embedded, où ce fichier est celui de l'application).
+Une story peut dire dans un champ `fixtures` quelles données la pile ne produit pas encore, et un critère d'acceptation dont la parenthèse de l'identifiant dit plus est lu en entier.
+
+## 0.11.2
+
+Les lecteurs de documents Word, PowerPoint, Excel et PDF s'installent maintenant avec la méthode, depuis l'index de packages de l'entreprise.
+Si cet index ne répond pas, l'installateur le dit et installe la méthode sans eux : relancez-le quand il répond.
+Sans les lecteurs, l'agent vous dit que ces fichiers de l'inbox ne peuvent pas être lus, au lieu d'une erreur technique.
+Une machine installée avec la version 0.11.0 ou 0.11.1 doit relancer l'installateur du nouveau zip pour les recevoir.
+
+## 0.11.1
+
+Le setup ajoute au vault une pré-configuration de VS Code qui limite ce que les agents lancent sans vous demander : les commandes de la méthode et l'identité git du vault.
+Si votre équipe a déjà un fichier de réglages, il est complété sans changer vos valeurs ; un fichier que le setup ne sait pas lire est laissé tel quel et signalé.
+La documentation des artefacts est revue : une page par famille explique ce que veut dire chaque statut, qui le fait passer et ce qui le déclenche.
+Une autre page montre comment les artefacts sont reliés, avec un schéma complété.
+
 ## 0.11.0
 
-La méthode est maintenant une commande, `agf-method`, que le programme d'installation met sur le poste ; le vault ne contient plus de dossier `agf-method/scripts/`.
-La mise à jour supprime ce dossier, même les fichiers que l'équipe y aurait ajoutés, et les skills appellent `agf-method <commande>`.
-Dans Copilot, il faut autoriser `shell(agf-method:*)` pour ne pas valider chaque commande.
+La méthode n'est plus un dossier de scripts dans le vault : c'est une commande unique, `agf-method`, installée sur le poste et mise à jour avec la méthode.
+Les échanges entre l'agent et le vault en sont simplifiés.
+À savoir : la mise à jour supprime l'ancien dossier `agf-method/scripts/` du vault, y compris les fichiers que l'équipe y aurait ajoutés.
 
 ## 0.10.1
 
-Le contrôle du vault accepte maintenant, dans le tableau « Évolutions d'interface » d'une feature, un fichier écrit `interfaces/<fichier>`.
-Il le cherche dans le dossier `interfaces/` de l'architecture, là où la copie de l'API consommée est gardée.
+La gestion des interfaces est simplifiée.
+Dans le tableau « Évolutions d'interface » d'une feature, on peut citer un fichier d'interface sous la forme `interfaces/<fichier>`.
+Le contrôle le retrouve dans le dossier `interfaces/` de l'architecture, où est gardée la copie de l'API consommée, et ne le refuse plus.
 
 ## 0.10.0
 
-Les repositories sont maintenant un tableau de l'architecture, plus un fichier par repository.
-Les « Contrats » deviennent des « Interfaces », fournies ou consommées par le produit.
-Un dossier garde le fichier d'API complet d'une interface consommée.
-Une opération se cite sous la forme `<interface>#<operationId>`.
-La mise à jour supprime les anciens fichiers de repository, après avoir montré le plan et obtenu votre accord.
+L'architecture est mieux structurée et plus simple à utiliser.
+Elle intègre maintenant les interfaces (API) de l'application, fournies ou consommées, que l'on peut ensuite référencer ; elles sont rangées dans `architecture/interfaces/`.
+Les « Contrats » deviennent des « Interfaces », et une opération d'une interface se cite sous la forme `<interface>#<opération>`.
+Les repositories ne sont plus qu'un tableau de l'architecture, au lieu d'un fichier par repository.
+La mise à jour supprime les anciens fichiers de repository, après vous avoir montré le plan et obtenu votre accord.
 
 ## 0.9.2
 
-Une décision enregistrée sur un ticket peut citer l'ADR sous lequel elle a été prise, même quand cet ADR a été remplacé depuis.
-Le contrôle du vault ne la signale plus que comme un avertissement, au lieu de bloquer la sauvegarde.
-Un ADR remplacé cité dans les critères ou les références d'un ticket prêt reste une erreur.
+Il est maintenant possible de référencer un ADR dans un ticket.
+Une décision enregistrée sur un ticket peut citer l'ADR sous lequel elle a été prise, même si cet ADR a été remplacé depuis ; le contrôle le signale alors par un simple avertissement, sans bloquer la sauvegarde.
+Un ADR remplacé cité dans les critères ou les références d'un ticket `ready` reste une erreur.
 
 ## 0.9.1
 
 Un vault installé avec une très ancienne version de la méthode (0.3.x) se met maintenant à jour d'un seul coup, sans erreur.
-La mise à jour ajoute ce qui manquait dans les requirements et les journeys, et remplace l'ancien statut calculé des opportunities.
-Ce qu'elle ne peut pas décider seule est listé : les personas, un type d'artefact qui n'existe plus, sont à reprendre à la main.
-Quand des versions sont en attente, le statut de l'installation le dit au lieu de répondre qu'il n'y a rien à faire.
+La mise à jour complète les requirements et les journeys, et remplace l'ancien statut calculé des opportunities.
+Elle liste ce qu'elle ne peut pas décider seule : les personas, et un type d'artefact qui n'existe plus, sont à reprendre à la main.
+Quand des mises à jour sont en attente, le statut de l'installation le dit au lieu de répondre qu'il n'y a rien à faire.
 
 ## 0.9.0
 
 Cette version change des choses dans un vault existant, et la mise à jour le dit avant d'écrire.
-Un fichier de preuve déposé dans l'inbox devient une source du produit, avec son auteur et sa date : tant qu'un artefact avancé en cite encore un directement, le contrôle le signale comme une erreur, et chaque fichier se promeut en une commande.
+Les templates de l'opportunity, du requirement, de la feature, de l'experience et du spike évoluent : le contrôle indique seulement les artefacts à remettre à jour, et les anciens restent lisibles.
+Un fichier de preuve déposé dans l'inbox devient une source du produit, avec son auteur et sa date, et chaque fichier se promeut en une commande.
+Un artefact avancé qui cite encore un fichier de l'inbox est signalé comme une erreur : il faut d'abord promouvoir ce fichier.
 Les documents Word, PowerPoint, Excel et PDF de l'inbox sont lus comme du texte.
-Un produit qui existe déjà a sa place dans les templates : ce qu'il a, ses sources, ses règles transverses.
-Une norme que le produit ne suit pas a un seul lieu, une décision d'exception, et la raison pour laquelle une opportunity est mise de côté ou abandonnée est écrite par le script.
-Les anciens templates restent lisibles : le contrôle indique seulement les artefacts à remettre à jour, et l'historique des décisions garde la date et le rôle de chaque déplacement.
+Un produit qui existe déjà trouve sa place dans les templates (ce qu'il a, ses sources, ses règles transverses) ; une norme non suivie a un seul lieu, une décision d'exception, et l'historique des décisions garde la date et le rôle de chaque déplacement.
 
 ## 0.8.6
 

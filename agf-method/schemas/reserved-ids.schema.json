@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "integer"
+      },
+      {
+        "type": "boolean"
+      }
+    ]
+  },
+  "description": "Highest reserved number per trigram; legacy bool values counted as int and remain unchanged.",
+  "title": "ReservedIds",
+  "type": "object"
+}

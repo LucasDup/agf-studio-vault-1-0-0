@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "rule": {
+      "description": "Gate rule name.",
+      "title": "Rule",
+      "type": "string"
+    },
+    "severity": {
+      "description": "Diagnostic severity.",
+      "title": "Severity",
+      "type": "string"
+    },
+    "message": {
+      "description": "Why the gate failed.",
+      "title": "Message",
+      "type": "string"
+    },
+    "line": {
+      "default": 0,
+      "description": "Line when known.",
+      "title": "Line",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "rule",
+    "severity",
+    "message"
+  ],
+  "title": "GateFinding",
+  "type": "object"
+}

@@ -70,14 +70,14 @@ When another skill calls the mode « Record a repository » (below), read `{proj
 - `## Écarts` (`adr | composant | plan de mise en conformité`) is the living place for what an `accepted` decision does not yet bind: the architect edits it, a row leaves when the code complies.
   A gap is never written in an adr.
 - One adr per structural choice, not per parameter: a value, a size or a version that two units could not choose incompatibly goes in the architecture's tables, and `agf-method check` reports `adr-count` when the `accepted` adrs exceed 8 per feature plus 10.
-- Decisions are `adr` artefacts, one file each in `product-knowledge/architecture/decisions/` (D111): the ID comes from `agf-method ids next adr --input '{"title"}'` on standard input, the file is written from the adr template (status `proposed`), and `agf-method transition set adr-<nnn> accepted` accepts it after the reviewer gate, which runs per adr.
+- Decisions are `adr` artefacts, one file each in `product-knowledge/architecture/decisions/` (D111): the ID comes from `agf-method ids next adr --input -` with `{"title":"<titre>"}` on standard input, the file is written from the adr template (status `proposed`), and `agf-method transition set adr-<nnn> accepted` accepts it after the reviewer gate, which runs per adr.
 - A decision is never edited once `accepted` or `superseded`: refuse any edit of such a file, whoever asks.
   To change a choice, write a new adr whose `supersedes` names the old one and accept the new one: that single call sets the old one `superseded`, and the replaced state is never written by hand.
 - A deliberate deviation from another decision or from a company standard is an adr of `kind` `exception`, with its three sections (the exception's scope, its risk and parades, and a review date `AAAA-MM-JJ`).
   Before writing it, run `agf-method links governing <cap-name|req-nnn|interface>` for what it touches: the `accepted` adrs and the features from `validated` to `done` that cite the same capability or interface are the ones the exception must be read against, and cite them in its scope.
 - A repository is a row of `## Repositories`, named as `agf-method/config.toml` declares it (see « Record a repository »).
   Its `kind` is optional free text, `acceptance` the only value the scripts read, and it is never required.
-- A free document (a data model, a long rationale) goes in `product-knowledge/architecture/documents/<slug>.md`: lowercase ASCII, no frontmatter, no ID, not an artefact; the architecture cites it by its path in backticks.
+- A free document (a long rationale; the conceptual model lives in the product glossary) goes in `product-knowledge/architecture/documents/<slug>.md`: lowercase ASCII, no frontmatter, no ID, not an artefact; the architecture cites it by its path in backticks.
 - Open questions go through `agf-method entries question architecture --input '<json>'`.
   The reviewer's verdict on an adr is a decision of the architecture, `agf-method entries decision architecture --input '<json>'`, whose text names the `adr-<nnn>` and says whether it is accepted or refused; a validation verdict on the document goes the same way.
 - Answering, dropping or moving a question of the architecture (`architecture#q<n>`): never edit the files by hand; `agf-method entries answer <artefact> q<n> --decision <id>#d<n>` (the answering decision is written first with `agf-method entries decision`), `agf-method entries drop <artefact> q<n> --input '<json>'` (with the reason) or `agf-method entries move <artefact> q<n> --to <id>` (the target must take questions), then run `agf-method check` on the files written.
@@ -131,7 +131,7 @@ The caller gives a repository's name (as in `agf-method/config.toml`), its role 
    The role lives here, never in `agf-method/config.toml`, which keeps the connection only (name, remote, branch, `readonly`).
 4. Run `agf-method check --paths product-knowledge/architecture/ARCHITECTURE.md`, fix the errors, then return to the caller; offer no save and no feedback question.
 
-To change a repository later (its content, its CI), edit its row in place and run `agf-method check` on the architecture; the stack stays in `## Pile technique`, and the interfaces it owns are the rows of `## Interfaces` whose `Emplacement` starts with its name.
+To change a repository later (its content, its CI), edit its row in place and run `agf-method check` on the architecture; the stack stays in `## Pile technique`, and the interfaces it owns are the rows of `## Interfaces` whose `Spec` starts with its name.
 
 ## Record a consumed interface
 
@@ -140,25 +140,26 @@ The user gives the interface's name, the spec (a file, a pasted text or a URL th
 
 1. Read `product-knowledge/architecture/ARCHITECTURE.md` and the row, if the interface is listed already.
 2. With a spec in hand: copy it as it is to `product-knowledge/architecture/interfaces/<name>.<ext>` (`yaml`, `yml` or `json`; lowercase ASCII; created with the folder if needed), at the version the user pins, and never edit it afterwards: a file of `interfaces/` is a raw copy, with no frontmatter, no ID and no comment.
-   The row is `<name> | consommée | <type> | <the vendor or team> | `interfaces/<name>.<ext>`, `<source URL>` | <pinned version> | <how the call is authenticated> | <stub, sandbox, enregistrement or —>`.
-   Without a spec, the `Emplacement` is the documentation URL and the `Version` the version read there.
+   The row is `<name> | <canal> | <the vendor or team> | consommée | `interfaces/<name>.<ext>` · <pinned version>, `<source URL>``; `Canal` is one of API, événement, fichier, base de données.
+   Without a spec, the `Spec` is the documentation URL followed by ` · ` and the version read there.
+   One row per spec: when the spec already has a row, extend that row, never add a second one.
 3. To move the pin, replace the file with the new version and change the `Version` cell in the same change; a feature that moves it lists the interface in « Évolutions d'interface » with `interfaces/<name>.<ext>` in « Fichier ».
 4. Run `agf-method links interfaces --name <name>`: its `operations` are the `operationId`s (or `METHOD /path` when the spec has none) a story can cite as `` `<name>#<operationId>` ``; read them there, never from memory.
    `state` says what the scan could do: `unscannable` or `not-a-spec` mean the citation cannot be verified (a JSON Schema, an AsyncAPI 3 document, a spec of `$ref` paths), and `agf-method check` then only informs.
-5. Run `agf-method check --paths product-knowledge/architecture/ARCHITECTURE.md` and fix the errors (`interface-spec` for a missing file, `interface-version`, `interface-direction`).
+5. Run `agf-method check --paths product-knowledge/architecture/ARCHITECTURE.md` and fix the errors (`interface-spec` for a missing file, `interface-version`, `interface-direction`); `interface-granularity` warns when two rows share a spec.
 
 ## Interface changes of a feature
 
 When a feature creates or changes an interface, provided or consumed (an API, an event, a schema), you write the change; the vault never holds a provided interface itself, its code repository stays the reference (D23, REQ-07.28, D112).
 Read the feature, the architecture's `## Interfaces` table and `{project-root}/agf-method/conventions.md`, then for each interface:
 
-1. **Name.** The interface is a row of `## Interfaces`, and « Interface » in the feature is its exact name, either direction (`fournie`: the feature creates or changes what the product serves; `consommée`: it starts to call a system, or moves the pinned version of a spec); an interface the architecture does not list yet is added there first (Update), with its direction, type, owner and location.
+1. **Name.** The interface is a row of `## Interfaces`, and « Interface » in the feature is its exact name, either direction (`fournie`: the feature creates or changes what the product serves; `consommée`: it starts to call a system, or moves the pinned version of a spec); an interface the architecture does not list yet is added there first (Update), with its channel, other application, direction and spec.
    When the interface keys a value by a vault ID, take the key pattern from `agf-method ids patterns` (one regex per type, living documents and capabilities included: `sc-005` and `cap-navigation` are IDs too), never from a guess.
-   A row is one interface with a short name, in one line: an API is one row (its operations are described in the feature's file), never one row per operation, so the table stays short.
+   A row is one spec with a short name, in one line: an API is one row (its operations are described in the feature's file), never one row per route, so the table stays short.
 2. **File.** Write one file `product-delivery/features/ftr-<nnn>-<slug>/contracts/<interface-slug>.<ext>`: lowercase ASCII, the extension of the interface's own format (`yaml`, `yml`, `json`, `avsc`, `proto`), no frontmatter and no ID (it is not an artefact).
    A new interface is written whole; an existing one holds only the changed sections, never a copy of the whole interface.
    A line that cites an acceptance criterion, in the file or in the architecture, writes `req-<nnn>#ac<n> « <titre du critère> »` (the title as it is when written), which `agf-method check` compares.
-   Read the existing interface in the owning repository (« Emplacement ») with Copilot's read tools to write the change against it; for a consumed one, read the pinned spec in `interfaces/`.
+   Read the existing interface in the owning repository (its `Spec`) with Copilot's read tools to write the change against it; for a consumed one, read the pinned spec in `interfaces/`.
    « Fichier » may also be several files separated by commas, `<repo>:<path>` (a file kept in a code repository, never copied here), `interfaces/<file>` (a file of the architecture's spec folder, for a consumed interface), `ftr-<nnn>:<file>` (the file of another feature, when this feature only reuses the interface, with no copy) or « à décrire ».
    An OpenAPI product keeps one interface for the API: its row points to the product's shared OpenAPI file as `<repo>:<path>` when the code repository holds it, otherwise to one file of the feature carrying the changed paths; it never has one file per route.
    When the interface cannot be described yet, for example the feature creates the first API of the product, and in a headless run: write « à décrire » in « Fichier » and an open question of the feature saying what is missing (`agf-method entries question <ftr-id> --input -`); never invent the interface.

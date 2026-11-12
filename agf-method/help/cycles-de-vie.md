@@ -8,18 +8,17 @@ Une gate est soit vérifiée par un script (script), soit confirmée par une per
 
 ## Opportunity
 
-Statuts : new, exploring, parked, dropped.
+Statuts : new, exploring, validated, dropped.
 Statut initial : new.
 
 Passages permis :
 
 - new → exploring
-- new → parked
 - new → dropped
-- exploring → parked
+- exploring → validated
 - exploring → dropped
-- parked → exploring
-- parked → dropped
+- validated → exploring
+- validated → dropped
 
 Gates par statut :
 
@@ -31,9 +30,11 @@ Aucune gate.
 
 Aucune gate.
 
-### Opportunity : parked
+### Opportunity : validated
 
-- La section Disposition donne la raison et, quand il y en a un, le déclencheur de réexamen. (confirmée)
+- La section Ampleur est remplie avec ses quatre lignes (portée, fréquence, gravité, preuve). (confirmée)
+- La section Pistes liste au moins une piste. (confirmée)
+- Le tableau `Hypothèses et expériences` contient au moins un essai, avec son seuil fixé avant qu'il soit lancé et son résultat. (confirmée)
 
 ### Opportunity : dropped
 
@@ -58,44 +59,36 @@ Aucune gate.
 
 - Aucun texte à remplacer ni étiquette `[HYPOTHÈSE]` ne reste non résolu : chacun est confirmé, ou déplacé dans `## Questions ouvertes` avec un responsable. (confirmée)
 - L'objectif, les utilisateurs et le périmètre inclus et exclu sont renseignés, et la checklist est validée. (confirmée)
+- Le tableau `## Outcomes` nomme une north star et au moins un garde-fou, le Rôle de chaque ligne étant choisi par le responsable produit. (confirmée)
 
-## KPI
+## Outcome
 
-Statuts : draft, not-measurable, active, retired.
+Statuts : draft, active, retired.
 Statut initial : draft.
 
 Passages permis :
 
-- draft → not-measurable
 - draft → active
 - draft → retired
-- not-measurable → draft
-- not-measurable → active
-- not-measurable → retired
-- active → not-measurable
 - active → retired
 
 Gates par statut :
 
-### KPI : draft
+### Outcome : draft
 
 Aucune gate.
 
-### KPI : not-measurable
+### Outcome : active
 
-- La section `Mesurabilité` énonce un blocage concret (données, instrumentation ou accès manquants), qui le lève et la date de la prochaine revue. (confirmée)
-- Aucune valeur de départ ni mesure n'est inventée. (confirmée)
+- Le `Changement visé` nomme le segment et le changement de son comportement ou de sa perception, et le produit peut l'influencer. (confirmée)
+- La ligne en cours de l'`Indicateur` est renseignée et sans ambiguïté (formule, population, période, unité, sens d'amélioration, source), et aucune ligne passée n'a été modifiée. (confirmée)
+- Quand `measurement` vaut `available`, la `Référence` donne la valeur de départ de la version en cours de l'indicateur, avec sa date et son origine ; sinon aucune valeur de départ n'est inventée. (confirmée)
+- Les `Effets pervers` nomment ce que l'optimisation de l'indicateur pourrait dégrader, ou disent en une ligne pourquoi rien ne l'est. (confirmée)
 
-### KPI : active
+### Outcome : retired
 
-- Le résultat, le périmètre et chaque ligne de formule (calcul, population, période, unité, sens d'amélioration, source des données, responsable des données) sont renseignés et sans ambiguïté. (confirmée)
-- La valeur de départ, la cible et la date cible sont fixées, et la valeur de départ indique son origine. (confirmée)
-- La source des données est accessible et le responsable des données est nommé par son rôle. (confirmée)
-
-### KPI : retired
-
-- Aucune feature `draft`, `validated`, `ready` ou `in-progress` ne liste encore ce KPI comme résultat attendu. (confirmée)
-- Aucun KPI actif ne l'a encore dans `contributes_to`, ou ce lien est changé dans le même mouvement. (confirmée)
+- Aucune feature `draft`, `validated`, `ready` ou `in-progress` ni aucune opportunity vivante ne liste encore cet outcome dans `outcomes`, ou ce lien est changé dans le même mouvement. (confirmée)
+- Le tableau `## Outcomes` du PRD ne pilote plus cet outcome, ou sa ligne est changée dans le même mouvement. (confirmée)
 
 ## Source
 
@@ -133,6 +126,7 @@ Gates par statut :
 - Aucun terme n'apparaît deux fois, ni comme entrée ni parmi les synonymes à éviter d'une autre entrée. (confirmée)
 - Chaque terme lié est lui-même une entrée du glossaire. (confirmée)
 - Les termes sont par ordre alphabétique. (confirmée)
+- Le modèle conceptuel, quand il existe, n'a ni attribut ni clé, et ses entités sont des termes du glossaire. (confirmée)
 
 ## Capability
 
@@ -161,7 +155,7 @@ Aucune gate.
 
 - Aucun requirement du dossier n'est `proposed` ou `active`. (script)
 - Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. (script)
-- Aucun KPI `active` ni aucune opportunity en cours ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. (script)
+- Aucun outcome `active` ni aucune opportunity en cours ne nomme encore cette capability dans ses `capabilities` ; sinon ils sont d'abord repointés. (script)
 - `cap-nfr` ne peut jamais être retirée. (script)
 
 ## Requirement
@@ -382,7 +376,7 @@ Aucune gate.
 ### Feature : validated
 
 - 3 à 6 contrôles « terminé quand » sont écrits. (script)
-- Le périmètre a au moins une entrée sous « hors périmètre ». (script)
+- La solution a au moins une entrée sous « Exclu ». (script)
 - La checklist de la feature est validée. (confirmée)
 - Au moins un requirement nomme cette feature dans son champ `features`. (script)
 - Chaque adr que cette feature cite est `accepted`, ou `proposed` avec le verdict du reviewer. (script)
@@ -396,6 +390,8 @@ Aucune gate.
 - Le skill breakdown a découpé les stories de la feature. (confirmée)
 - Couverture : chaque critère d'acceptation des functional requirements `proposed` qui nomment cette feature est cité par au moins une de ses stories, et chaque non-functional requirement `proposed` qui la nomme est cité par au moins une story ; un requirement dont le `slice` diffère de celui de la feature est ignoré. (script)
 - La décision en vigueur de la feature porte `Verdict : acceptée`. (script)
+- L'opportunity que la feature nomme, s'il y en a une, est `validated`. (script)
+- Le `budget_days` de la feature est un nombre entier supérieur à 0 (features en version de template 8 ou plus). (script)
 - Chaque évolution d'interface de « Évolutions d'interface » est confirmée par le Developer, le UX designer, le PM et l'Architect, et chaque confirmation est enregistrée dans les décisions. (confirmée)
 - Chaque changement cassant a une décision qui dit pourquoi un changement compatible n'était pas possible, avec l'analyse de l'Architect sur l'impact pour les consommateurs. (confirmée)
 - Chaque décision enregistrée depuis que la feature est `validated`, y compris les changements de périmètre du découpage, est relue dans le verdict d'acceptation. (confirmée)
@@ -408,6 +404,7 @@ Aucune gate.
 
 - Chaque story, spike et bug du dossier de la feature est `done` ou `dropped`. (script)
 - Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature. (confirmée)
+- L'enveloppe a tenu, ou une décision en vigueur dit qu'elle a été dépassée et ce qui a été coupé ou abandonné. (confirmée)
 - Aucune question n'est ouverte. (script)
 
 ### Feature : dropped

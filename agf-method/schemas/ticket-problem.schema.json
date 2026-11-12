@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "rule": {
+      "description": "Diagnostic rule name.",
+      "title": "Rule",
+      "type": "string"
+    },
+    "ticket": {
+      "description": "Ticket concerned by the diagnostic.",
+      "title": "Ticket",
+      "type": "string"
+    },
+    "message": {
+      "description": "Explanation and suggested fix.",
+      "title": "Message",
+      "type": "string"
+    },
+    "depends_on": {
+      "default": "",
+      "description": "Unknown or dropped prerequisite, when relevant.",
+      "title": "Depends On",
+      "type": "string"
+    },
+    "file": {
+      "default": "",
+      "description": "Unreadable file, when relevant.",
+      "title": "File",
+      "type": "string"
+    },
+    "feature": {
+      "default": "",
+      "description": "Container of an unreadable ticket.",
+      "title": "Feature",
+      "type": "string"
+    },
+    "path": {
+      "default": [],
+      "description": "Cycle path, when relevant.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Path",
+      "type": "array"
+    }
+  },
+  "required": [
+    "rule",
+    "ticket",
+    "message"
+  ],
+  "title": "TicketProblem",
+  "type": "object"
+}

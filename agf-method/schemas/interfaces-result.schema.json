@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Interface": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Interface name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "sens": {
+          "description": "Provided or consumed, as stored.",
+          "title": "Sens",
+          "type": "string"
+        },
+        "channel": {
+          "description": "Exchange channel: API, événement, fichier or base de données, as stored.",
+          "title": "Channel",
+          "type": "string"
+        },
+        "application": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The other application, null when unspecified.",
+          "title": "Application"
+        },
+        "locations": {
+          "description": "Specification locations.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version, null when unspecified.",
+          "title": "Version"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source URL of a copied specification, null when unspecified.",
+          "title": "Source"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Specification file read, when available.",
+          "title": "Spec"
+        },
+        "state": {
+          "description": "Result of specification lookup and scan.",
+          "title": "State",
+          "type": "string"
+        },
+        "operations": {
+          "description": "Operation IDs or METHOD /path fallbacks.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "sens",
+        "channel",
+        "application",
+        "locations",
+        "version",
+        "source",
+        "spec",
+        "state",
+        "operations"
+      ],
+      "title": "Interface",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "interfaces": {
+      "description": "Interface rows and scanned specifications.",
+      "items": {
+        "$ref": "#/$defs/Interface"
+      },
+      "title": "Interfaces",
+      "type": "array"
+    },
+    "problems": {
+      "description": "Missing consumed specifications.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "interfaces",
+    "problems"
+  ],
+  "title": "InterfacesResult",
+  "type": "object"
+}

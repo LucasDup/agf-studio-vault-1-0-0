@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "op": {
+      "description": "Installation operation name.",
+      "title": "Op",
+      "type": "string"
+    },
+    "path": {
+      "description": "Target path.",
+      "title": "Path",
+      "type": "string"
+    },
+    "source": {
+      "default": "",
+      "description": "Source path for a copy.",
+      "title": "Source",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "description": "Why an operation is skipped or removed.",
+      "title": "Reason",
+      "type": "string"
+    },
+    "from": {
+      "default": "",
+      "description": "Original path for a move or rename.",
+      "title": "From",
+      "type": "string"
+    },
+    "adds": {
+      "default": [],
+      "description": "Configuration keys added.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Adds",
+      "type": "array"
+    },
+    "version": {
+      "default": "",
+      "description": "Version recorded in a briefing operation.",
+      "title": "Version",
+      "type": "string"
+    },
+    "lines": {
+      "default": [],
+      "description": "Lines added to the ignore file.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "remote": {
+      "default": "",
+      "description": "Remote for a clone.",
+      "title": "Remote",
+      "type": "string"
+    },
+    "branch": {
+      "default": "",
+      "description": "Branch for a clone.",
+      "title": "Branch",
+      "type": "string"
+    },
+    "paths": {
+      "default": [],
+      "description": "Installation paths recorded in the manifest.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Paths",
+      "type": "array"
+    },
+    "agent": {
+      "default": "",
+      "description": "Agent to generate.",
+      "title": "Agent",
+      "type": "string"
+    },
+    "migration": {
+      "default": "",
+      "description": "Migration version.",
+      "title": "Migration",
+      "type": "string"
+    },
+    "index": {
+      "default": 0,
+      "description": "Migration operation index.",
+      "title": "Index",
+      "type": "integer"
+    },
+    "kind": {
+      "default": "",
+      "description": "Migration operation kind.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "changes": {
+      "default": false,
+      "description": "Whether the migration changes anything.",
+      "title": "Changes",
+      "type": "boolean"
+    },
+    "creates": {
+      "default": [],
+      "description": "Created files planned by a migration.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Creates",
+      "type": "array"
+    },
+    "edits": {
+      "default": [],
+      "description": "Edited files planned by a migration.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Edits",
+      "type": "array"
+    },
+    "removes": {
+      "default": [],
+      "description": "Removed files planned by a migration.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Removes",
+      "type": "array"
+    },
+    "hypotheses": {
+      "default": 0,
+      "description": "Number of migration assumptions.",
+      "title": "Hypotheses",
+      "type": "integer"
+    },
+    "notes": {
+      "default": [],
+      "description": "Migration notes.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "op",
+    "path"
+  ],
+  "title": "SetupOperation",
+  "type": "object"
+}

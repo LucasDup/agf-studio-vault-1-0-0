@@ -13,7 +13,7 @@ La méthode se construit progressivement, à partir de ce qu'on a déjà.
 Le skill onboarding fait suite au setup.
 Il demande ce que l'équipe a déjà : une page Neurones, un repository, des documents déposés dans `inbox/`, ou une simple description.
 Pour un produit existant, il lit aussi le code des repositories déclarés, avec les outils de lecture de Copilot.
-Il commence par un PRD de base (finalité, utilisateurs, périmètre), qui reste `draft` ; le product glossary et un KPI de succès sont proposés, jamais imposés.
+Il commence par un PRD de base (finalité, utilisateurs, périmètre), qui reste `draft` ; le product glossary et une north star sont proposés, jamais imposés.
 
 Il affiche ensuite la couverture du vault (combien de capabilities sont décrites, avec combien de requirements et de journeys) et demande quoi faire ensuite :
 

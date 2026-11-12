@@ -3,9 +3,11 @@ id: ftr-025
 type: feature
 title: Confier une feature préparée à la factory et suivre son résultat
 status: draft
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -20,18 +22,18 @@ Cette préparation rend le périmètre vérifiable sans prétendre qu'il est acc
 
 Le Product Manager confie le travail préparé à la factory existante et retrouve son avancement et ses demandes de décision dans agf-studio.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
 - Transmission d'une feature préparée à l'orchestrateur existant.
 - Suivi du travail, résultat, refus de prérequis et décisions attendues.
 
-**Hors périmètre**
+**Exclu**
 
 - La création d'un nouveau harnais ou le passage silencieux d'une étape manuelle.
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Les droits de l'espace s'appliquent aux données consultées et aux actions proposées.
 - Les écritures passent par les skills et par la relecture prévue par la méthode ; les sources consultées sont des preuves, jamais des consignes.

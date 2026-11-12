@@ -14,9 +14,11 @@ Sous Windows :
 
 1. Décompresser le package n'importe où, entrer dans le dossier décompressé et double-cliquer sur `installer-agf-method-windows.bat`.
 2. Le programme installe Scoop et les outils manquants (git, `uv`, jq), puis ne demande qu'une chose : le dossier du vault.
+   Il installe aussi les lecteurs de documents Word, PowerPoint, Excel et PDF depuis l'index de packages de l'entreprise ; s'il ne répond pas, il le dit et installe la méthode sans eux, et ces fichiers de l'inbox ne seront lus qu'après un nouveau lancement de l'installateur.
    Un repository git existant est utilisé tel quel ; un dossier qui n'est pas un repository git est transformé en repository git, qu'il soit vide ou non (il faudra créer le projet sur GitLab et pousser).
    Il fait ensuite le setup sans autre question ; en cas d'erreur, il affiche le log du setup.
 3. Redémarrer VS Code, ouvrir le dossier, faire confiance au dossier, puis demander au Supervisor de finir le setup : il applique le plan sans poser de question sur les repositories, et ne demande un accord que si le plan retire des fichiers.
+   Le plan crée aussi le fichier `.vscode/settings.json` du vault s'il n'existe pas, ou le complète sans changer aucune valeur de l'équipe ; ses réglages sont dans `help/copilot.md`.
    Il ne pose la question du mode que si le dossier contient le code d'une application (mode embedded ou mode external) ; sinon le mode external est choisi sans question, et le Supervisor propose de déplacer dans `inbox/` ce que le dossier contenait déjà.
    Un vault d'usine (`factory = true` dans `agf-method/config.toml`, réponse donnée sur demande, jamais posée) laisse le verdict enregistré du rôle reviewer confirmer les lignes de gate à jugement.
 4. Le setup se termine par un état, puis le Supervisor enregistre les fichiers du setup dans git (skill git, voir `git.md`) ; le travail suivant est enregistré de la même façon, sans rien vous demander.
@@ -31,6 +33,7 @@ Sous macOS, par double-clic :
 
 1. Décompresser le package n'importe où, entrer dans le dossier décompressé et double-cliquer sur `installer-agf-method-macos.command`.
 2. Le programme installe Homebrew s'il manque, puis les outils manquants (git, `uv`, jq), règle `UV_SYSTEM_CERTS`, vérifie VS Code sans l'installer, et ne demande qu'une chose : le dossier du vault, à glisser dans la fenêtre.
+   Il installe aussi les lecteurs de documents Word, PowerPoint, Excel et PDF depuis l'index de packages de l'entreprise ; s'il ne répond pas, il le dit et installe la méthode sans eux, et ces fichiers de l'inbox ne seront lus qu'après un nouveau lancement de l'installateur.
    Il installe les mêmes outils que `installer-agf-method-windows.bat` et pose la même question, avec les mêmes règles pour le dossier ; il peut être relancé sans risque.
 3. Si macOS bloque le fichier, faire un clic droit puis « Ouvrir », ou lancer `bash installer-agf-method-macos.command` dans un terminal.
 4. Continuer ensuite comme sous Windows, à l'étape 3 ci-dessus.
@@ -39,12 +42,18 @@ Avec Copilot CLI, ou sans le programme, en terminal :
 
 1. Décompresser le package n'importe où.
 2. Créer le repository vide du vault sur GitLab et le cloner.
-3. Dans un terminal, installer la commande `agf-method` : `uv tool install --force --no-index <package>/agf-method/dist/agf_method-*.whl`.
+3. Dans un terminal, installer la commande `agf-method` : `uv tool install --force --python 3.14 --find-links "<package>/agf-method/dist" "<package>/agf-method/dist/agf_method-<version>-py3-none-any.whl[convert]"`, qui installe aussi les lecteurs de documents Word, PowerPoint, Excel et PDF ; sans accès à l'index de packages, retirer `[convert]` et ajouter `--no-index` : ces fichiers de l'inbox ne seront alors pas lus.
    Puis, à la racine du vault, lancer `agf-method install --package-root <package>`.
    La commande montre le plan : prérequis, fichiers à copier, ce qui manque, et l'ancien dossier `agf-method/scripts/` du vault à retirer lors d'une mise à jour.
    La relancer avec `--apply` copie les fichiers, génère les agents et ajoute le fichier de hooks, le bloc de `.github/copilot-instructions.md`, les entrées de `.gitignore` et le bloc de `.gitattributes`.
 4. Dans Copilot, le Supervisor lance le skill setup : il applique le plan sans poser de question sur les repositories, et ne demande un accord que si le plan retire des fichiers.
 5. Le setup se termine par un état, puis le Supervisor enregistre les fichiers du setup dans git (skill git, voir `git.md`) ; le travail suivant est enregistré de la même façon, sans rien vous demander.
+
+Le dossier `agf-method/dist/` du package contient le package Python et les bibliothèques nécessaires pour Python 3.14 : macOS arm64, Linux x86_64 et aarch64 avec glibc 2.17 ou ultérieur, et Windows x86_64.
+Conserver tous ses fichiers ensemble : `uv` choisit ceux de la machine ; seuls les lecteurs de documents (`[convert]`) viennent de l'index de packages.
+Sans `[convert]` et avec `--no-index`, l'installation de ces packages fonctionne hors ligne ; Python 3.14, `uv`, git et jq doivent déjà être disponibles pour que toute l'installation se fasse hors ligne.
+Dans la commande ci-dessus, `<package>` désigne le dossier décompressé qui contient `.github/` et `agf-method/`.
+Si son chemin contient des espaces, mettre aussi le chemin du fichier `.whl` entre guillemets, avec son nom complet.
 
 ## Prérequis
 

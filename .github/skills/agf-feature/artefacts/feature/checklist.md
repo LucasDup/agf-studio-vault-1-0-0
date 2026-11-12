@@ -8,33 +8,33 @@ Gates say what each status requires.
 
 ## Structure
 
-- [ ] Frontmatter has `id`, `type: feature`, `title`, `status`, `template_version`, `kpis`, `depends_on`, in that order.
+- [ ] Frontmatter has `id`, `type: feature`, `title`, `status`, `opportunity`, `budget_days`, `template_version`, `outcomes`, `depends_on`, in that order (`opportunity` and `budget_days` from template version 8).
 - [ ] `id` is `ftr-<nnn>`, unique in the vault, and the file is `ftr-<nnn>-<slug>/feature.md` under `product-delivery/features/`.
 - [ ] `status` is one of `draft`, `validated`, `ready`, `in-progress`, `done`, `dropped`, and a change follows an allowed transition.
-- [ ] Every ID in `kpis` and `depends_on` resolves to an existing artefact of the right type.
+- [ ] Every ID in `opportunity`, `outcomes` and `depends_on` resolves to an existing artefact of the right type.
 - [ ] No list of requirements, stories or reverse links is stored in the file.
-- [ ] Sections are present in this order: Pourquoi, Résultat attendu, Périmètre, Évolutions d'interface, Terminé quand, then Hypothèses when not empty, then Décisions and Questions ouvertes (created by `agf-method entries`, in that order).
+- [ ] Sections are present in this order: Pourquoi, Résultat attendu, Solution, Évolutions d'interface, Terminé quand, then Hypothèses when not empty, then Décisions and Questions ouvertes (created by `agf-method entries`, in that order).
 - [ ] « Évolutions d'interface » is « Aucune. » or a table whose every row has an interface named in the architecture's `## Interfaces` (provided or consumed), a file in `contracts/` (or a `<repo>:<path>`, an `interfaces/<file>`) and a nature `compatible` or `cassant`, and every file of `contracts/` has a row.
 - [ ] No leftover placeholder or guidance comment.
 - [ ] No section for delivery plan, shipping, measurement or evaluation.
-- [ ] Every KPI in `kpis` has a row in the outcome table, and every row names a KPI in `kpis`.
+- [ ] When the feature has no opportunity, every outcome in `outcomes` has a row in the outcome table, and every row names an outcome in `outcomes`; with an opportunity there is no table (the delta lives in the opportunity).
 - [ ] Decision and question entries have local IDs (`d1`, `q1`), never reused.
 - [ ] No person is named: roles and organisations only.
 
 ## Content
 
-- [ ] Why says why these requirements are delivered now and who is affected, in one short paragraph, without restating the opportunities' need.
-- [ ] The expected outcome is a world-change moment, concrete enough to decide by measurement or demonstration, and it names the expected movement of each linked KPI.
-- [ ] At least one KPI is linked (recommended, never blocking): if none, the finding is a recommendation.
-- [ ] Each linked KPI row cites the KPI's baseline instead of copying it (or gives an estimate with its origin tag when the KPI has none), and states this feature's expected effect and its date, or the KPI is `not-measurable` with its blocker; the product target stays in the KPI; guardrails are named or their absence explained.
-- [ ] The KPIs are plausibly moved by this scope (the outcome does not claim a KPI the scope cannot touch).
-- [ ] Scope describes WHAT, not HOW: no implementation prescription.
-- [ ] Out of scope is explicit and has at least one entry that a reader might wrongly assume is included.
-- [ ] Every constraint bends a design decision; one that rules nothing out is cut.
+- [ ] Why says why the feature is delivered now and who is affected, in one short paragraph, without restating the need; with an opportunity, its first sentence cites the opportunity and the retained piste (`opp-<nnn> · piste-a`).
+- [ ] The expected outcome is a world-change moment, concrete enough to decide by measurement or demonstration, and with no opportunity it names the expected movement of each linked outcome.
+- [ ] At least one outcome is linked (recommended, never blocking): if none, the finding is a recommendation.
+- [ ] Each linked outcome row cites the outcome's baseline instead of copying it (or gives an estimate with its origin tag when the outcome has none), and states this feature's expected effect and its date, or says what is missing while the outcome's `measurement` is not `available`; the product target stays in the PRD's `## Outcomes` table; guardrails are named or their absence explained.
+- [ ] The outcomes are plausibly moved by this solution (the expected outcome does not claim an outcome the solution cannot touch).
+- [ ] Solution describes WHAT, not HOW: no implementation prescription.
+- [ ] Exclu is explicit and has at least one entry that a reader might wrongly assume is included.
+- [ ] Every item of « Contraintes et pièges » bends a design decision; one that rules nothing out is cut.
 - [ ] Every interface change is `compatible` unless a decision explains why not; a `cassant` row is a whole new interface.
 - [ ] "Terminé quand" has 3 to 6 checks, each observable without opening a story, each failing today, none of them "all stories closed".
 - [ ] Each check that describes product behaviour cites the requirement criterion it proves; a behaviour with no requirement is reported as a missing requirement.
-- [ ] The checks cover the outcome and the scope, not only the happy path.
+- [ ] The checks cover the outcome and the solution, not only the happy path.
 - [ ] Nothing the requirements already say is restated: the feature cites `req-<nnn>#ac<n>` or `jrn-<nnn>#s<n>` instead.
 - [ ] Assumptions are marked as such, with their origin, and are not facts in disguise.
 - [ ] Domain implications the input leaves silent are open questions, not invented answers.
@@ -47,7 +47,7 @@ Gates say what each status requires.
 
 ### Entering `validated`
 
-- [ ] 3 to 6 "done when" checks and at least one out-of-scope entry exist.
+- [ ] 3 to 6 "done when" checks and at least one entry under « Exclu » exist.
 - [ ] At least one requirement names this feature in its `features`.
 - [ ] This checklist passes.
 - [ ] Every requirement naming this feature in `features` passes the requirement checklist.
@@ -62,6 +62,8 @@ Gates say what each status requires.
 - [ ] The feature's decision in force carries `Verdict : acceptée`.
 - [ ] Each interface change is confirmed by the developer, the UX designer, the PM and the architect, each confirmation recorded in the decisions.
 - [ ] Each breaking change has a decision with the reason and the architect's analysis of the impact on the consumers.
+- [ ] The opportunity the feature names, when any, is `validated`.
+- [ ] `budget_days` is a whole number above 0 (features at template version 8 or later).
 
 ### Entering `in-progress`
 
@@ -72,6 +74,7 @@ Gates say what each status requires.
 - [ ] Every story, spike and bug in the folder is `done` or dropped.
 - [ ] Product-wide decisions are carried over to the PRD's standing decisions or to the architecture as a new `adr` file, citing this feature.
 - [ ] No question is open.
+- [ ] The enveloppe held, or a decision in force says it was exceeded and what was cut or dropped.
 
 ### Entering `dropped`
 

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "description": "Company knowledge provider.",
+      "title": "Provider",
+      "type": "string"
+    },
+    "id": {
+      "description": "Section ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Section title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "version": {
+      "description": "Current content pin.",
+      "title": "Version",
+      "type": "string"
+    },
+    "source": {
+      "description": "Source document stem.",
+      "title": "Source",
+      "type": "string"
+    },
+    "text": {
+      "default": "",
+      "description": "Section text, omitted with --no-text.",
+      "title": "Text",
+      "type": "string"
+    },
+    "changed": {
+      "default": false,
+      "description": "Whether the requested pin differs, only when a pin was supplied.",
+      "title": "Changed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "provider",
+    "id",
+    "title",
+    "version",
+    "source"
+  ],
+  "title": "SectionResult",
+  "type": "object"
+}

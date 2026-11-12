@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FolderCount": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Folder artefact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "description": "French display label.",
+          "title": "Label",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total artefact files of that type.",
+          "title": "Total",
+          "type": "integer"
+        },
+        "statuses": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Counts by stored status.",
+          "title": "Statuses",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "total",
+        "statuses"
+      ],
+      "title": "FolderCount",
+      "type": "object"
+    },
+    "IndexCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capability ID.",
+          "title": "Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capability title.",
+          "title": "Title"
+        },
+        "status": {
+          "description": "Stored status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "description": "Described, to-describe or retired.",
+          "title": "Coverage",
+          "type": "string"
+        },
+        "journeys": {
+          "description": "Number of live journeys citing the capability.",
+          "title": "Journeys",
+          "type": "integer"
+        },
+        "without_journey": {
+          "description": "Reason for having no journey, empty when absent.",
+          "title": "Without Journey",
+          "type": "string"
+        },
+        "requirements": {
+          "description": "Requirements of the capability.",
+          "items": {
+            "$ref": "#/$defs/IndexRequirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "coverage",
+        "journeys",
+        "without_journey",
+        "requirements"
+      ],
+      "title": "IndexCapability",
+      "type": "object"
+    },
+    "IndexRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Requirement ID.",
+          "title": "Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Requirement title.",
+          "title": "Title"
+        },
+        "kind": {
+          "description": "Stored kind rendered as a string.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "description": "Stored status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "features": {
+          "description": "Grouped feature IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "status",
+        "features"
+      ],
+      "title": "IndexRequirement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "described": {
+      "description": "Number of active capabilities.",
+      "title": "Described",
+      "type": "integer"
+    },
+    "live": {
+      "description": "Number of capabilities not retired.",
+      "title": "Live",
+      "type": "integer"
+    },
+    "capabilities": {
+      "description": "Capabilities, cap-nfr last.",
+      "items": {
+        "$ref": "#/$defs/IndexCapability"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "folders": {
+      "description": "Folder artefacts grouped by status.",
+      "items": {
+        "$ref": "#/$defs/FolderCount"
+      },
+      "title": "Folders",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "described",
+    "live",
+    "capabilities",
+    "folders"
+  ],
+  "title": "IndexResult",
+  "type": "object"
+}

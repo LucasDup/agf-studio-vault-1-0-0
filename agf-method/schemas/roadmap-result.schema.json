@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "RoadmapOpportunity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Opportunity ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Opportunity title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "description": "Stored opportunity status.",
+          "title": "Status",
+          "type": "string"
+        },
+        "computed": {
+          "description": "The computed states that hold, never stored.",
+          "items": {
+            "enum": [
+              "promoted",
+              "committed",
+              "delivered"
+            ],
+            "type": "string"
+          },
+          "title": "Computed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "computed"
+      ],
+      "title": "RoadmapOpportunity",
+      "type": "object"
+    },
+    "RoadmapOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Outcome ID as the PRD row writes it.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title as written in the PRD row, empty when the row has none.",
+          "title": "Title",
+          "type": "string"
+        },
+        "role": {
+          "description": "The row's Rôle: north star, entrée or garde-fou, as written.",
+          "title": "Role",
+          "type": "string"
+        },
+        "indicator": {
+          "description": "The row's Indicateur cell: the indicator version and the unit, as written.",
+          "title": "Indicator",
+          "type": "string"
+        },
+        "target": {
+          "description": "The row's Cible cell, as written.",
+          "title": "Target",
+          "type": "string"
+        },
+        "deadline": {
+          "description": "The row's Échéance cell, as written.",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "current_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The outcome's current indicator version, null when it has none.",
+          "title": "Current Version"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Baseline value and date of the current version, null unless the outcome's measurement is available.",
+          "title": "Baseline"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "role",
+        "indicator",
+        "target",
+        "deadline",
+        "current_version",
+        "baseline"
+      ],
+      "title": "RoadmapOutcome",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "outcomes": {
+      "description": "One entry per row of the PRD's Outcomes table, in table order.",
+      "items": {
+        "$ref": "#/$defs/RoadmapOutcome"
+      },
+      "title": "Outcomes",
+      "type": "array"
+    },
+    "now": {
+      "description": "Opportunities with horizon now, not dropped.",
+      "items": {
+        "$ref": "#/$defs/RoadmapOpportunity"
+      },
+      "title": "Now",
+      "type": "array"
+    },
+    "next": {
+      "description": "Opportunities with horizon next, not dropped.",
+      "items": {
+        "$ref": "#/$defs/RoadmapOpportunity"
+      },
+      "title": "Next",
+      "type": "array"
+    },
+    "later": {
+      "description": "Opportunities with horizon later, not dropped.",
+      "items": {
+        "$ref": "#/$defs/RoadmapOpportunity"
+      },
+      "title": "Later",
+      "type": "array"
+    },
+    "unscheduled": {
+      "description": "Opportunities with no horizon, not dropped.",
+      "items": {
+        "$ref": "#/$defs/RoadmapOpportunity"
+      },
+      "title": "Unscheduled",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "outcomes",
+    "now",
+    "next",
+    "later",
+    "unscheduled"
+  ],
+  "title": "RoadmapResult",
+  "type": "object"
+}

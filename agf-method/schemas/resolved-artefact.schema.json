@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact ID, null when unreadable.",
+      "title": "Id"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Artefact type, null when unreadable.",
+      "title": "Type"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored title.",
+      "title": "Title"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored status.",
+      "title": "Status"
+    },
+    "file": {
+      "description": "Vault-relative artefact path.",
+      "title": "File",
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "ref": {
+      "description": "Requested reference.",
+      "title": "Ref",
+      "type": "string"
+    },
+    "promoted": {
+      "default": false,
+      "description": "Computed opportunity promotion, only for an opportunity.",
+      "title": "Promoted",
+      "type": "boolean"
+    },
+    "committed": {
+      "default": false,
+      "description": "Computed: a ready or in-progress feature names the opportunity, only for an opportunity.",
+      "title": "Committed",
+      "type": "boolean"
+    },
+    "delivered": {
+      "default": false,
+      "description": "Computed: every feature naming the opportunity that is not dropped is done, only for an opportunity.",
+      "title": "Delivered",
+      "type": "boolean"
+    },
+    "line": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Entry line when requested.",
+      "title": "Line"
+    },
+    "history": {
+      "default": false,
+      "description": "True when the entry is in history.",
+      "title": "History",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "title",
+    "status",
+    "file",
+    "version",
+    "ref"
+  ],
+  "title": "ResolvedArtefact",
+  "type": "object"
+}

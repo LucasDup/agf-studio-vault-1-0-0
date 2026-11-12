@@ -1,0 +1,16 @@
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ],
+    "chat.tools.terminal.autoApprove": {
+        "/^agf-method\\b/": true,
+        "/^uv run\\b/": true,
+        "/^git config --local user\\.(name|email) /": true
+    },
+    "chat.newSession.defaultMode": "agf-super-agent",
+    "chat.editing.autoAcceptDelay": 0.1
+}

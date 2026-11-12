@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "InteractionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "description": "Specification place as the row writes it: repository:path, interfaces/file, URL or sentence.",
+          "title": "Location",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version, null when unwritten.",
+          "title": "Version"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source URL of a copied specification, null when unwritten.",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "location",
+        "version",
+        "source"
+      ],
+      "title": "InteractionSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "interface": {
+      "description": "Interface name.",
+      "title": "Interface",
+      "type": "string"
+    },
+    "channel": {
+      "description": "Exchange channel as stored.",
+      "title": "Channel",
+      "type": "string"
+    },
+    "application": {
+      "description": "The other application, or 'non précisé' when the row names none.",
+      "title": "Application",
+      "type": "string"
+    },
+    "direction": {
+      "description": "'in': a consumed row, drawn from the application to the product; 'out': a provided row, the reverse.",
+      "enum": [
+        "in",
+        "out"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "spec": {
+      "$ref": "#/$defs/InteractionSpec",
+      "description": "The row's Spec cell."
+    }
+  },
+  "required": [
+    "interface",
+    "channel",
+    "application",
+    "direction",
+    "spec"
+  ],
+  "title": "Interaction",
+  "type": "object"
+}

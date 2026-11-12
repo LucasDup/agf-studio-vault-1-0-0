@@ -56,7 +56,7 @@ Origine : prd · replaced · - · - · r1
 
 Origine : prd · corrected · - · - · r1
 - **d20** · 2026-10-20 · Revue critique du PRD réorienté (lentille adversarial) : verdict passable, aucun constat critique ; les trois constats élevés et les quatre moyens sont traités avant le passage en active, le constat faible (technologies nommées dans prd#d17 et prd#d5) est reporté.
-  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q17) ; données des conversations (prd#q18). Constats moyens : exclusion de l'équipe dans kpi-001 (retirée) ; tag [hypothèse] dans prd#d17 (corrigé, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q16). Le verdict remplace celui de l'orientation en lecture seule.
+  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q17) ; données des conversations (prd#q18). Constats moyens : exclusion de l'équipe dans out-001 (retirée) ; tag [hypothèse] dans prd#d17 (corrigé, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q16). Le verdict remplace celui de l'orientation en lecture seule.
   - Remplace : prd#d8
   - Décidé par : product owner d'agf-studio
 
@@ -68,7 +68,7 @@ Origine : prd · replaced · - · - · r2
 
 Origine : prd · replaced · - · - · r2
 - **d20** · 2026-10-20 · Revue critique du PRD réorienté (lentille adversarial) : verdict passable, aucun constat critique ; les trois constats élevés et les quatre moyens sont traités avant le passage en active, le constat faible (technologies nommées dans prd#d17 et prd#d5) est reporté.
-  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q17) ; données des conversations (prd#q18). Constats moyens : exclusion de l'équipe dans kpi-001 (retirée) ; tag [hypothèse] dans prd#d17 (corrigé, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q16). Le verdict remplace celui de l'orientation en lecture seule.
+  - Raison : Constats élevés : contradiction entre prd#d2 et prd#d12 (corrigée par prd#d19) ; écriture des agents non cadrée (prd#q17) ; données des conversations (prd#q18). Constats moyens : exclusion de l'équipe dans out-001 (retirée) ; tag [hypothèse] dans prd#d17 (corrigé, porté par prd#q15) ; q10 décalée (remplacée par prd#q19) ; administration des espaces (prd#q16). Le verdict remplace celui de l'orientation en lecture seule.
   - Remplace : prd#d8
   - Décidé par : product owner d'agf-studio
   - Remplacée par : prd#d22
@@ -112,7 +112,7 @@ Origine : prd · replaced · - · - · r1
 
 Origine : prd · replaced · - · - · r1
 - **d32** · 2026-10-20 · Le produit se livre en deux tranches : d'abord la tranche locale, un seul espace (celui d'agf-studio, prd#d16) sur le poste, sans connexion, l'équipe pour utilisateurs, où l'on lit le vault et où l'on fait écrire le super agent avec relecture et « OK » ; puis la tranche partagée sur serveur : connexion GitHub et habilitation, administration des jetons GitLab, chiffrement, mesure d'usage complète, journal des décisions, graphes, setup guidé, invitations. Les décisions prd#d21, prd#d25, prd#d28 à prd#d31 et les capabilities restent ; chacune dit à quelle tranche elle appartient.
-  - Raison : Revue du MVP par le coordinateur, acceptée par le product owner d'agf-studio [déclaré] (2026-10-20) : le premier utilisateur de kpi-001 est l'équipe sur son propre vault, et la délégation GitLab par utilisateur attend déjà que l'outil s'ouvre au-delà du premier cercle (prd#d30) ; la connexion, l'habilitation et l'hébergement ne sont donc pas sur le chemin du premier utilisateur.
+  - Raison : Revue du MVP par le coordinateur, acceptée par le product owner d'agf-studio [déclaré] (2026-10-20) : le premier utilisateur de out-001 est l'équipe sur son propre vault, et la délégation GitLab par utilisateur attend déjà que l'outil s'ouvre au-delà du premier cercle (prd#d30) ; la connexion, l'habilitation et l'hébergement ne sont donc pas sur le chemin du premier utilisateur.
   - Alternatives écartées : Livrer la plateforme d'un bloc, connexion et serveur compris : écarté, trop long avant un premier utilisateur et dépendant d'équipes externes (sécurité, ABD, AWS).
   - Décidé par : product owner d'agf-studio
   - Remplacée par : prd#d39
@@ -245,7 +245,7 @@ Origine : prd · answered · - · - · r1
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - Réponse : prd#d15
-  - Texte de la réponse : Le KPI north star d'agf-studio est kpi-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
+  - Texte de la réponse : Le KPI north star d'agf-studio est out-001, le nombre de product owners et de business analysts actifs avec un agent chaque semaine ; l'adoption (utilisateurs actifs par semaine, rétention à 4 semaines, espaces actifs) y contribue.
 
 Origine : prd · answered · - · - · r1
 - **q9** · 2026-10-20 · answered · Quels vaults agf-studio ouvre-t-il en premier ? Le vault d'agf-studio lui-même est le premier, mais c'est une déduction [hypothèse] : le cadrage ne nomme pas d'autre vault ni de produit pilote.
@@ -332,10 +332,10 @@ Origine : prd · answered · - · - · r1
   - Texte de la réponse : Pour l'analyse fine des conversations avec les agents, agf-studio garde tout leur contenu, mais les utilisateurs y sont pseudonymisés.
 
 Origine : prd · answered · - · - · r1
-- **q23** · 2026-10-20 · answered · Quelle cible chiffrée et quelle date pour kpi-001 ? La tranche locale vise l'équipe d'agf-studio au complet chaque semaine, la tranche partagée un premier trigramme pilote [hypothèse] ; sans cible ni date, rien ne dit quand le MVP a réussi.
+- **q23** · 2026-10-20 · answered · Quelle cible chiffrée et quelle date pour out-001 ? La tranche locale vise l'équipe d'agf-studio au complet chaque semaine, la tranche partagée un premier trigramme pilote [hypothèse] ; sans cible ni date, rien ne dit quand le MVP a réussi.
   - Posée par : coordinateur
   - Responsable : product owner d'agf-studio
   - Bloquante : non
   - À revoir le : 2026-11-20
-  - Réponse : kpi-001#d1
-  - Texte de la réponse : La cible de kpi-001 est fixée : tranche locale, chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine pendant quatre semaines consécutives, comptées à partir de la première semaine entière qui suit le passage de ftr-002 à done ; tranche partagée, un trigramme pilote actif chaque semaine, sa date fixée au démarrage de la tranche partagée. La période est confirmée : semaine calendaire, du lundi au dimanche, fuseau Europe/Paris. Le responsable des données est confirmé : le product owner d'agf-studio. [déclaré] (product owner d'agf-studio, 2026-10-21)
+  - Réponse : out-001#d1
+  - Texte de la réponse : La cible de out-001 est fixée : tranche locale, chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine pendant quatre semaines consécutives, comptées à partir de la première semaine entière qui suit le passage de ftr-002 à done ; tranche partagée, un trigramme pilote actif chaque semaine, sa date fixée au démarrage de la tranche partagée. La période est confirmée : semaine calendaire, du lundi au dimanche, fuseau Europe/Paris. Le responsable des données est confirmé : le product owner d'agf-studio. [déclaré] (product owner d'agf-studio, 2026-10-21)

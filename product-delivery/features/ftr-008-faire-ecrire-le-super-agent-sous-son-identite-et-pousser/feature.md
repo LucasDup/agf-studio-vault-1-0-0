@@ -3,9 +3,11 @@ id: ftr-008
 type: feature
 title: "Faire écrire le super agent sous son identité et pousser le vault au « OK », connexion allumée"
 status: ready
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: [ftr-002, ftr-007, ftr-015]
 ---
 
@@ -21,9 +23,9 @@ La feature vient après `ftr-002`, qui livre les conversations, et `ftr-007`, qu
 
 Dans l'espace démo, un membre connecté fait écrire le super agent, qui signe de son identité, et son « OK » pousse le vault dans GitLab, ou dit pourquoi il ne l'a pas fait, sans jamais laisser le clone diverger.
 
-Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `kpi-001` `[hypothèse]`.
+Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `out-001` `[hypothèse]`.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -33,13 +35,13 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - La fermeture d'une session pendant un tour, et la reprise avec le jeton de la nouvelle session (`req-059`).
 - Connexion éteinte, le push au « OK » avec le jeton du vault donné par la configuration du poste, la lecture des trois variables de jetons et leur contrôle au démarrage (`req-059#ac12`, `adr-025`).
 
-**Hors périmètre**
+**Exclu**
 
 - La connexion, l'espace démo et la saisie des jetons GitLab : `ftr-007`.
 - La conversation avec la connexion éteinte sans jeton du vault : `ftr-002`, qui fusionne sans push.
 - Le push de la branche de conversation à chaque tour, que `adr-028` fait sur le serveur : sur le poste, seule la branche principale est poussée, au « OK ».
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Le jeton GitHub passe au conteneur de session par son entrée standard, jamais par sa configuration ; un conteneur ne porte que le jeton de la session qui l'a lancé (`adr-005`, `adr-028`, `req-032`).
 - Le push suit `adr-025` : relecture de la branche distante, fusion selon `adr-028`, fusion dite faite seulement après le push.

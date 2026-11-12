@@ -3,10 +3,11 @@ id: opp-027
 type: opportunity
 title: "Adapter les agents à l'équipe : nouvelle connaissance, instructions propres, façon de travailler"
 status: new
-template_version: 3
+horizon: null
+template_version: 5
 capabilities:
   - cap-administration
-kpis: []
+outcomes: []
 ---
 
 # opp-027 · Adapter les agents à l'équipe : nouvelle connaissance, instructions propres, façon de travailler

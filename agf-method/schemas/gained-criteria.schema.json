@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "requirement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Shared proposed requirement.",
+      "title": "Requirement"
+    },
+    "feature": {
+      "description": "Other feature sharing it.",
+      "title": "Feature",
+      "type": "string"
+    },
+    "since": {
+      "description": "Date of that feature's latest recorded check.",
+      "title": "Since",
+      "type": "string"
+    },
+    "criteria": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "New criteria; null when git cannot establish the earlier set.",
+      "title": "Criteria"
+    }
+  },
+  "required": [
+    "requirement",
+    "feature",
+    "since",
+    "criteria"
+  ],
+  "title": "GainedCriteria",
+  "type": "object"
+}

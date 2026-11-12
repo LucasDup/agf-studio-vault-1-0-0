@@ -3,9 +3,11 @@ id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
 status: done
-template_version: 7
+opportunity: null
+budget_days: null
+template_version: 8
 slice: null
-kpis: []
+outcomes: []
 depends_on: []
 ---
 
@@ -20,7 +22,7 @@ Les requirements de la lecture sont déjà écrits (`cap-consultation`, `cap-nav
 
 Un product owner retrouve un artefact de son espace et le lit avec son frontmatter en tags et en pastilles, son corps rendu, son fichier source et ses liens, sans markdown ni terminal.
 
-## Périmètre
+## Solution
 
 **Dans le périmètre**
 
@@ -28,13 +30,13 @@ Un product owner retrouve un artefact de son espace et le lit avec son frontmatt
 - Les liens sortants et entrants d'un artefact (`cap-navigation`).
 - L'historique d'un artefact avec la date et l'auteur de chaque modification, et le diff en ligne entre deux versions (`cap-historique`, `req-024`, `req-025`).
 
-**Hors périmètre**
+**Exclu**
 
 - Les graphes local et global et le journal des décisions : tranche partagée (`req-022`, `req-023`, `req-026`, `prd#d32`).
 - La connexion : aucune dans la tranche locale (`prd#d32`).
 - L'édition d'un artefact : elle passe par une conversation (feature de la discussion avec un agent).
 
-**Contraintes**
+**Contraintes et pièges**
 
 - Le vault se lit par les scripts d'agf-method (`adr-015`) ; le corps est assaini avant affichage (`ck:7-securite#7-5-securite-frontend-typescript` · `43cd2ce`).
 - Performance et accessibilité : `req-037`, `req-038`.

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "vault_root": {
+      "description": "Absolute vault root.",
+      "title": "Vault Root",
+      "type": "string"
+    },
+    "installed": {
+      "description": "Installed version being acknowledged.",
+      "title": "Installed",
+      "type": "string"
+    },
+    "previous": {
+      "$ref": "#/$defs/JsonValue",
+      "description": "Previous briefed version as stored, null when absent."
+    },
+    "changed": {
+      "description": "Whether the briefing marker needs changing.",
+      "title": "Changed",
+      "type": "boolean"
+    },
+    "applied": {
+      "description": "Whether the change was applied.",
+      "title": "Applied",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "vault_root",
+    "installed",
+    "previous",
+    "changed",
+    "applied"
+  ],
+  "title": "BriefedResult",
+  "type": "object"
+}

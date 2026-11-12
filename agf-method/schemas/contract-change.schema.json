@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "description": "Interface name; JSON name retained for compatibility.",
+      "title": "Contract",
+      "type": "string"
+    },
+    "file": {
+      "description": "Location of the interface change.",
+      "title": "File",
+      "type": "string"
+    },
+    "nature": {
+      "description": "Kind of change as stored.",
+      "title": "Nature",
+      "type": "string"
+    },
+    "story": {
+      "description": "Story assigned to the change.",
+      "title": "Story",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract",
+    "file",
+    "nature",
+    "story"
+  ],
+  "title": "ContractChange",
+  "type": "object"
+}

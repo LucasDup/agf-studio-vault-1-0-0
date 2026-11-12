@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "description": "Inbox-relative source path including inbox prefix.",
+      "title": "Path",
+      "type": "string"
+    },
+    "size": {
+      "description": "Source byte size.",
+      "title": "Size",
+      "type": "integer"
+    },
+    "sha256": {
+      "description": "Source content hash.",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "digest": {
+      "description": "New, current or stale digest state.",
+      "title": "Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "size",
+    "sha256",
+    "digest"
+  ],
+  "title": "InboxFile",
+  "type": "object"
+}
