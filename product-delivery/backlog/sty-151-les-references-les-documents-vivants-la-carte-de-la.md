@@ -115,5 +115,8 @@ _1 décision remplacée, voir l'historique._
 - **d14** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d15** · 2026-11-12 · Confirmation de sty-151#q5 (réponse sty-151#d6) par le product owner, le 2026-11-12 : la coordination lui a listé six choix pris en son nom pendant la montée de méthode, dont « the Méthode page's default type is the first one sent » ; il a répondu « 6. ok for all ». La réponse sty-151#d6 à sty-151#q5 est donc confirmée par lui ; l'étiquette [hypothèse] de d6 n'est pas modifiée.
+  - Raison : Réponse du product owner en session le 2026-11-12 : « 6. ok for all », rapportée par la coordination.
+  - Décidé par : product owner d'agf-studio
 
 ## Questions ouvertes

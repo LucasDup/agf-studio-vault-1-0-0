@@ -125,3 +125,9 @@ _3 décisions remplacées, voir l'historique._
 - **d16** · 2026-11-12 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d17** · 2026-11-12 · Confirmation de sty-153#d11 par le product owner, le 2026-11-12 : la coordination lui a listé six choix pris en son nom pendant la montée de méthode, dont « the conversation contexts keep the method's type names » ; il a répondu « 6. ok for all ». sty-153#d11 est donc confirmée par lui ; l'étiquette [hypothèse] de d11 n'est pas modifiée.
+  - Raison : Réponse du product owner en session le 2026-11-12 : « 6. ok for all », rapportée par la coordination.
+  - Décidé par : product owner d'agf-studio
+- **d18** · 2026-11-12 · Portée de la confirmation sty-153#d17 : le « 6. ok for all » du product owner, le 2026-11-12, couvre l'énoncé qu'on lui a présenté, « the conversation contexts keep the method's type names », c'est-à-dire les dix contextes de la conversation durable sous les noms de type de la méthode. Les autres points de sty-153#d11 (deux genres de conversation et deux ensembles ; `journey` et tout autre type refusés en v2 ; la conversation locale inchangée, `journey` accepté et `feature` refusé ; le registre indisponible) ne lui ont pas été présentés : ils restent la lecture de la coordination, à confirmer par le product owner. Cette décision ne remplace pas sty-153#d17, qui consigne ce qu'il a dit.
+  - Raison : sty-153#d17 écrit que sty-153#d11 est confirmée par lui, ce qui dépasse l'énoncé qu'il a reçu.
+  - Décidé par : coordination
