@@ -99,3 +99,6 @@ _1 décision remplacée, voir l'historique._
 - **d10** · 2026-11-12 · Confirmation de sty-159#d4 par le product owner, le 2026-11-12 : la coordination lui a listé six choix pris en son nom pendant la montée de méthode, dont « the images install the method from wheels in the build context » ; il a répondu « 6. ok for all ». sty-159#d4 (la méthode et ses dépendances s'installent depuis des roues du contexte de construction) est donc confirmée par lui ; l'étiquette [hypothèse] de d4 n'est pas modifiée.
   - Raison : Réponse du product owner en session le 2026-11-12 : « 6. ok for all », rapportée par la coordination.
   - Décidé par : product owner d'agf-studio
+- **d11** · 2026-11-12 · Précision sur sty-159#d7 pour sty-159#c6 : `ci/local-chat-test` et `ci/local-full-test` sont des régressions hors ligne du lanceur (la sortie de la première le dit : « local-chat launcher offline regression passed. »). Aucun vrai tour d'agent, aucune vraie étape GitLab et aucune exécution de continuité payante n'a été faite, sur un vault de recette en 0.14.0 ou ailleurs, parce qu'ils demandent des identifiants ; les contrôles du critère se sont chacun terminés avec le code 0, comme la coordination les rapporte.
+  - Raison : La preuve sty-159#d7 ne disait pas ce que ces deux contrôles ne montrent pas.
+  - Décidé par : coordination
