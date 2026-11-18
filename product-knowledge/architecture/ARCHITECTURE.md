@@ -159,7 +159,7 @@ Compositions `[observé]` :
 
 - `local-full` (`agf-studio-back:ci/local-full`) : le profil complet et persistant, `agf-studio.runtime=local-full`, connexion et MongoDB (réplica `rs0`, mot de passe et clés de chiffrement en fichiers privés) ; le back end publié sur `127.0.0.1` seulement, un réseau Docker de données, les images du back, de l'auxiliaire et du CLI, un conteneur Mongo.
 - `local-ephemeral` (`agf-studio-back:ci/local-chat`) : le profil local éphémère, conversations en mémoire et workflow d'évolution dans `infrastructure/local`, sous l'exception `adr-009`.
-- Clones de lecture : sous le dossier des données (`agf-studio.read-clones.data-directory`), `<espace>/vault` par espace, relus à intervalle (15 s par défaut, au plus 30 s demandées par `adr-023`) (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/readclone/ReadCloneConfiguration.java`).
+- Clones de lecture : sous le dossier des données (`agf-studio.read-clones.data-directory`), `<espace>/vault` par espace, relus à intervalle (15 s par défaut, au plus 30 s demandées par `adr-023`) (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/readclone/ReadCloneConfiguration.java`). Sur EKS, ce dossier est un `emptyDir` sur disque, jetable et refait à chaque création du pod (`architecture#d125`) ; sa taille (`sizeLimit` et demande de stockage éphémère du conteneur) est de 2 Gi `[hypothèse]` (proposée par l'Architect pour dix espaces), à mesurer à l'essai sur EKS.
 - Pod de session sur Docker : deux conteneurs (CLI dans l'espace réseau de l'auxiliaire), un réseau par conversation, des volumes `vault/`, `code/`, `git/`, `check/`, un conteneur de contrôle éphémère ; seul le back end atteint le moteur Docker (`infrastructure/runtime/DockerConversationPods.java`, au plus 8 pods et 8 réseaux).
 
 ```mermaid
@@ -173,7 +173,7 @@ flowchart TB
   be -->|"socket du moteur Docker"| ctl["Conteneur de contrôle éphémère : agf-method check, sans réseau ni secret"]
   be -->|"commande agf-method, processus bornés"| cmd["agf-method (lecture)"]
   be --> mongo[("MongoDB : espaces, conversations chiffrées, journal, verrous")]
-  be --- ro[("Clone de lecture de main par espace : dossier des données")]
+  be --- ro[("Clone de lecture de main par espace : dossier des données ; emptyDir jetable sur EKS")]
   aux -->|"clone, push de la branche, avance rapide de main"| gl["GitLab"]
   be -->|"relecture de main"| gl
 ```
@@ -225,7 +225,7 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - La délégation GitLab par utilisateur : à décider quand l'outil s'ouvre au-delà du premier cercle (`prd#d30`).
 - La réutilisation du runtime d'agf-orchestrator : à la revue d'`adr-014`, quand l'orchestrateur aura séparé son runtime de ses workflows.
 - HashiCorp Vault pour les clés : à décider si la sécurité le demande (`adr-019`).
-- Plusieurs exemplaires du back end : un seul au MVP, le volume EBS ne s'attachant qu'à un nœud et une zone ; un volume partagé (EFS) le permettrait (`adr-025`, `adr-022`).
+- Plusieurs exemplaires du back end : un seul au MVP ; deux après la preuve du banc de panne (`adr-030`), chacun avec ses propres clones jetables (`architecture#d125`).
 - Un proxy de sortie pour les sessions sur le poste : écarté pour l'instant, la sortie reste ouverte et l'API locale est fermée par le jeton de lancement (`adr-025`) ; à reprendre si l'agent ne doit plus joindre les services du poste ni le réseau local.
 - La recherche à grande échelle : la liste se filtre dans le back end (`?type=`, `?status=`) ; à décider au-delà de quelques milliers d'artefacts `[hypothèse]`.
 - La supervision, les traces et les logs : à décider avec le déploiement partagé.
@@ -300,11 +300,6 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - **q44** · 2026-10-31 · open · Comment un fichier joint contrôlé par le back end arrive-t-il dans inbox/ de la copie de travail d'une conversation qui tourne dans un pod de session ? adr-007 le fait déposer par le back end dans le worktree, mais adr-024 ne donne au back end aucun système de fichiers de conversation et adr-025 exclut docker cp et tout montage ; piste notée par le product owner, non prioritaire : un dépôt dans la conversation puis un stockage avec empreinte, remis par un ordre de l'auxiliaire git. Mis de côté par le product owner le 2026-10-31 ; à trancher par l'ADR qui remplacera adr-007.
   - Posée par : Architect
   - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q45** · 2026-11-01 · open · Comment l'architecture gère-t-elle le caractère éphémère des pods Kubernetes ? Deux points à régler : (1) le pod de session perd son clone frais du vault, le clone de chaque repository de code et sa branche non poussée à chaque redémarrage ou éviction (adr-024 : branche poussée et branche `wip`, reprise `resume`) ; le coût du clonage à chaque création de pod (temps, bande passante GitLab, jeton de lecture) et la perte d'un tour en cours restent à mesurer ; (2) le pod du back end lui-même est éphémère : son clone de lecture du vault par espace (volume EBS d'un seul nœud, adr-023) doit se reconstruire seul au redémarrage, et les verrous et opérations durables (adr-024) ne doivent dépendre d'aucun état du pod. À décider : ce qui est persisté ailleurs que dans le pod, ce qui se reconstruit, et le délai de reprise acceptable pour l'utilisateur.
-  - Posée par : Architect
-  - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-20
 - **q47** · 2026-11-01 · open · La revue indépendante du protocole git-auxiliary et des contrats de runtime de ftr-015 confirme-t-elle les octets signés, la barrière fence, les frontières de persistance et la matrice de reprise ? La préparation a vérifié les décisions et le code existants, mais la revue adversaire indépendante est confiée au prochain agent avant ready des enablers ; les payloads métier restent à spécifier avant les stories de runtime.
@@ -659,3 +654,7 @@ _4 décisions remplacées, voir l'historique._
 - **d124** · 2026-11-11 · Passage de adr-031 au statut accepted confirmé : La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+- **d125** · 2026-11-18 · Sur le profil partagé (EKS), les clones de lecture du vault et les clones des repositories de code liés de tous les espaces (adr-023, adr-022) sont jetables : ils vivent dans un volume `emptyDir` sur le disque du nœud, monté dans le seul conteneur du back end, et sont refaits depuis GitLab à chaque création du pod du back end, comme adr-023 le fait au démarrage pour un clone manquant ; aucun volume persistant ni stockage hors du pod ne les garde. Le pod du back end est prêt sans attendre les clones : chaque espace répond `503` `vault-cloning` avec `Retry-After` tant que son clone n'est pas complet (adr-025), sans retarder les autres, et un repository de code n'est montré lié qu'avec un clone complet (adr-023). Rien d'autre n'est gardé sur ce volume : verrous et opérations durables restent dans MongoDB (adr-018, adr-028). Cette décision applique adr-030 (« le clone de lecture n'exige plus de volume durable ») et tient lieu, sur ce seul point, du volume EBS d'adr-025 et du volume des clones de code laissé à décider par adr-023, sans modifier ces adr. Aucun délai de reprise n'est fixé : le temps de reclonage est mesuré à l'essai sur EKS.
+  - Raison : [déclaré] Choix de l'option A par le product owner d'agf-studio (2026-11-18). [observé] Le namespace `agf` en dev porte `persistentvolumeclaims: 0` et `requests.storage: 0`, que l'API TKU ne règle pas (rapport SP-1 du 2026-11-17, section 7). [document] Un `emptyDir` est créé à l'affectation du pod à un nœud et supprimé quand le pod en est retiré ; les données d'un volume survivent au redémarrage d'un conteneur ; un pod qui dépasse sa limite de stockage éphémère est évincé (kubernetes.io, « Volumes » et « Local ephemeral storage », lus le 2026-11-18). [observé] Vault de l'espace AGF : pack de 14 Mio, 845 commits ; repositories de code liés : 1 à 24 Mio ; JGit lit l'historique (adr-017), d'où un clone complet.
+  - Alternatives écartées : B : `emptyDir` en mémoire, compté dans la mémoire du back end sans rien gagner. C : aucun clone, lecture par l'API GitLab, contraire à adr-015 et adr-017. D : un volume persistant obtenu de l'équipe plateforme (architecture#q28), hors de la main du produit et bloquant l'essai sur EKS. E : des instantanés des clones sur S3, une dépendance de plus et un accès AWS inconnu, utile seulement si le reclonage est trop lent.
+  - Décidé par : product owner d'agf-studio
