@@ -59,6 +59,11 @@ Origine : architecture · replaced · 2026-11-11 · product owner d'agf-studio �
   - Décidé par : coordination
   - Remplacée par : architecture#d122
 
+Origine : architecture · corrected · 2026-11-19 · Architect · r1
+- **d129** · 2026-11-19 · Porte du relecteur sur adr-032 (pods de session et de contrôle en Jobs sur EKS, arbres du contrôle servis par l'auxiliaire, proxy de sortie du namespace sous des NetworkPolicy posées par Flux, garde Kyverno des Jobs et des secrets du back end, jeton du port du CLI et TLS vers le pod) : acceptée après corrections. Cinq tours de revues indépendantes en contexte neuf le 2026-11-19 (liste de contrôle, vérification, contradiction et sécurité) : passable aux quatre premiers, chaque constat corrigé en place ; le cinquième a clos les sept points du quatrième et demandé de borner les secrets créés par le back end (type `kubernetes.io/service-account-token`), corrigé ensuite (commit 22a75c3). Les 18 phrases citées d'adr-028, adr-025 et adr-030 sont vérifiées mot pour mot par script ; lint_adr et agf-method check sans constat. Le déploiement reste suspendu à architecture#q51 et architecture#q52.
+  - Raison : Verdicts des relecteurs du 2026-11-19 ; choix du product owner d'agf-studio du même jour (Job de contrôle, proxy, jeton et TLS, arbres servis par l'auxiliaire, un seul adr, Job du pod de session, risque du namespace partagé pour le POC).
+  - Décidé par : Architect
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
@@ -427,3 +432,22 @@ Origine : architecture · answered · 2026-11-11 · reviewer · r1
   - Bloquante : non
   - Réponse : architecture#d123
   - Texte de la réponse : Verdict global : excellent — adr-031 est accepté : relecture indépendante R03a du 2026-11-11, à contexte neuf et en lecture seule, de adr-031 à c0b1c7e (second tour, après « fix first » à 250c72f). Angle de vérification : solide (les trois conditions de la règle d'acceptation relues contre la sortie d'agf-method 0.14.0, les affirmations sur le code et les phrases citées d'adr-015 et d'adr-016 exactes). Angle adversaire : correcte (réserves faibles restantes : un paquet remplacé sur place, une réécriture de même taille avec la date de modification rétablie, et les changements de la 0.13.0 autres que kpi qu'un contrôle de forme ne voit pas). Aucune dimension mince ou cassée, aucun constat élevé ou critique, il ne reste que des constats faibles. Verdict du reviewer, consigné par l'exécution headless depuis la revue R03a.
+
+Origine : architecture · answered · 2026-11-18 · product owner d'agf-studio · r1
+- **q45** · 2026-11-01 · answered · Comment l'architecture gère-t-elle le caractère éphémère des pods Kubernetes ? Deux points à régler : (1) le pod de session perd son clone frais du vault, le clone de chaque repository de code et sa branche non poussée à chaque redémarrage ou éviction (adr-024 : branche poussée et branche `wip`, reprise `resume`) ; le coût du clonage à chaque création de pod (temps, bande passante GitLab, jeton de lecture) et la perte d'un tour en cours restent à mesurer ; (2) le pod du back end lui-même est éphémère : son clone de lecture du vault par espace (volume EBS d'un seul nœud, adr-023) doit se reconstruire seul au redémarrage, et les verrous et opérations durables (adr-024) ne doivent dépendre d'aucun état du pod. À décider : ce qui est persisté ailleurs que dans le pod, ce qui se reconstruit, et le délai de reprise acceptable pour l'utilisateur.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse partielle : adr-030
+  - Réponse : architecture#d125
+  - Texte de la réponse : Sur le profil partagé (EKS), les clones de lecture du vault et les clones des repositories de code liés de tous les espaces (adr-023, adr-022) sont jetables : ils vivent dans un volume `emptyDir` sur le disque du nœud, monté dans le seul conteneur du back end, et sont refaits depuis GitLab à chaque création du pod du back end, comme adr-023 le fait au démarrage pour un clone manquant ; aucun volume persistant ni stockage hors du pod ne les garde. Le pod du back end est prêt sans attendre les clones : chaque espace répond `503` `vault-cloning` avec `Retry-After` tant que son clone n'est pas complet (adr-025), sans retarder les autres, et un repository de code n'est montré lié qu'avec un clone complet (adr-023). Rien d'autre n'est gardé sur ce volume : verrous et opérations durables restent dans MongoDB (adr-018, adr-028). Cette décision applique adr-030 (« le clone de lecture n'exige plus de volume durable ») et tient lieu, sur ce seul point, du volume EBS d'adr-025 et du volume des clones de code laissé à décider par adr-023, sans modifier ces adr. Aucun délai de reprise n'est fixé : le temps de reclonage est mesuré à l'essai sur EKS.
+
+Origine : architecture · answered · 2026-11-19 · Architect · r1
+- **q43** · 2026-10-31 · answered · Comment le contrôle d'adr-024 tourne-t-il sous un autre utilisateur système que l'auxiliaire git sur EKS, comme adr-024 l'exige ? Sous le profil Pod Security restricted (toutes capacités retirées, pas d'escalade de privilège), un processus ne peut pas changer d'utilisateur : une unité lancerait le contrôle sous l'utilisateur de l'auxiliaire, qui lit le montage des secrets. adr-025 le règle sur le poste par un conteneur de contrôle éphémère sur un volume check/ ; sur EKS, pistes [hypothèse] : un conteneur de contrôle dans le pod, ou un Job éphémère, sans secret ni réseau, sur les arbres extraits par l'auxiliaire. Relevé par la troisième revue d'adr-025 (architecture#d57).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : adr-032
+  - Texte de la réponse : Sur EKS, les pods de session et de contrôle sont des Jobs, le contrôle reçoit ses arbres de l'auxiliaire, la sortie passe par un proxy du namespace sous des NetworkPolicy posées par Flux, et les liens du back end vers le pod sont authentifiés et chiffrés
