@@ -145,7 +145,7 @@ Versions lues dans les fichiers de build au 2026-11-09 `[observé]` ; le code en
 | Image de l'auxiliaire git | `agf-studio-back:container/auxiliary/Dockerfile` : `uv:0.13.6`, `eclipse-temurin:21-jre-jammy`, `node:22-bookworm`, chacune avec un digest ; versions de git 2.39.5, uv 0.13.6, Python 3.14.0, Java 21.0.13+9, agf-method 0.11.0 dans `container/auxiliary/versions.json` |
 | Images d'exécution | back : `eclipse-temurin:21-jre@sha256:0b99b337…` (`agf-studio-back:.agf/app.Dockerfile`, avec Python 3, `git`, `uv` non épinglé, sans agf-method) ; front : `nginx:1.30-alpine@sha256:0e52bd05…` (`agf-studio-front:.agf/app.Dockerfile`) |
 | Versions d'agf-method acceptées | 0.11.0 et 0.12.0 (`SupportedMethodVersions`), mais le chemin runtime n'accepte que 0.11.0 (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/ConfiguredRuntimeVaults.java:41`) ; images épinglées à 0.11.0 (`container/auxiliary/versions.json`, `container/attest.py`) |
-| Kubernetes (EKS) | version à fixer avec l'équipe AWS (`architecture#q28`) ; profil Pod Security `restricted` (`adr-030`) |
+| Kubernetes (EKS) | version à fixer avec l'équipe AWS (`architecture#q28`) ; profil Pod Security `restricted` (`adr-030`) ; sur `agf`, l'étiquette ne peut pas être posée `[déclaré]` et l'admission est celle de Kyverno (`adr-032`, proposé) |
 | Docker (poste) | Docker Desktop, version non épinglée `[hypothèse]` ; image `docker:27.5.1-cli` pour le contrôle (`agf-studio-back:container/runtime-acceptance/Dockerfile`) |
 | Angular | 20.3 (exception `adr-002`) `[observé]` (`agf-studio-front:package.json`, `^20.3.0`) |
 | TypeScript, Karma, marked, diff2html, highlight.js, mermaid | 5.9, 6.4, 15.0, 3.4.56, 11.11.1, 11.17.2 `[observé]` (`agf-studio-front:package.json`) |
@@ -163,7 +163,8 @@ Compositions `[observé]` :
 - Clones de lecture : sous le dossier des données (`agf-studio.read-clones.data-directory`), `<espace>/vault` par espace, relus à intervalle (15 s par défaut, au plus 30 s demandées par `adr-023`) (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/readclone/ReadCloneConfiguration.java`). Sur EKS, ce dossier est un `emptyDir` sur disque, jetable et refait à chaque création du pod (`architecture#d125`) ; sa taille (`sizeLimit` et demande de stockage éphémère du conteneur) est de 2 Gi `[hypothèse]` (proposée par l'Architect pour dix espaces), à mesurer à l'essai sur EKS.
 - Pod de session sur Docker : deux conteneurs (CLI dans l'espace réseau de l'auxiliaire), un réseau par conversation, des volumes `vault/`, `code/`, `git/`, `check/`, un conteneur de contrôle éphémère ; seul le back end atteint le moteur Docker (`infrastructure/runtime/DockerConversationPods.java`, au plus 8 pods et 8 réseaux).
 - `/tmp` du conteneur du CLI : tmpfs privé en mémoire, sans le cache natif du CLI, extrait dans l'image (`architecture#d126`) ; 512 Mio sur le poste `[observé]` (`DockerConversationPods.java`), 128 Mi sur EKS `[hypothèse]` (proposée par l'Architect), à mesurer au premier tour réel de l'essai sur EKS.
-- Contrôle avant fusion : `agf-method check` lancé depuis la racine de chaque arbre extrait (`architecture#d127`) ; 90 s par arbre et 1 CPU pour le contrôle `[hypothèse]` (proposés par l'Architect d'après 42 s mesurés à 1 CPU), ramenés quand agf-method résoudra les épingles en un seul processus ; sur EKS, 512 Mi de mémoire pour le Job `[hypothèse]` (celle du kit du spike) et une échéance du Job de deux fois le délai par arbre plus la réception des arbres (`adr-032`, proposé).
+- Contrôle avant fusion : `agf-method check` lancé depuis la racine de chaque arbre extrait (`architecture#d127`) ; 90 s par arbre et 1 CPU pour le contrôle `[hypothèse]` (proposés par l'Architect d'après 42 s mesurés à 1 CPU), ramenés quand agf-method résoudra les épingles en un seul processus ; sur EKS (`adr-032`, proposé), 512 Mi de mémoire pour le Job `[hypothèse]` (celle du kit du spike), 30 s pour recevoir les arbres `[hypothèse]`, une échéance du Job et des tickets de deux fois le délai par arbre plus ces 30 s, `ttlSecondsAfterFinished` de 300 s `[hypothèse]`, et un volume `check/` de 128 Mi dans le pod de session `[hypothèse]` (celui du kit) ; bornes d'un arbre : 20 000 entrées et 64 Mio `[observé]` (`agf-studio-back:container/auxiliary/runtime_image.py`, `check-tree-limit`).
+- Admission dans `agf` `[observé]` (2026-11-19) : Kyverno exige un contrôleur pour tout pod, l'étiquette `application_code` et une image signée sans clé (`check-image-keyless`) du registre `artifactory.laforge.cloud.bpifrance.fr/agf-docker-snapshot` ; le pod de session est celui d'un Job (`adr-032`, proposé).
 
 ```mermaid
 flowchart TB
@@ -315,6 +316,10 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-02
+- **q51** · 2026-11-19 · open · Le compte de service `admin` sous lequel tournent les Kustomizations d'agf-iac-flux-apps peut-il poser une NetworkPolicy dans `agf`, et le CNI du cluster les applique-t-il (VPC CNI avec `enableNetworkPolicy`, Calico ou Cilium) ? adr-032 n'autorise aucun pod de session sur EKS avant ces deux preuves : une NetworkPolicy de refus sur une étiquette d'essai, posée par Flux, puis une sonde qui la voit bloquer.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : oui
 
 ## Décisions
 
