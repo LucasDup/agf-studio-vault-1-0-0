@@ -59,6 +59,11 @@ Origine : architecture · replaced · 2026-11-11 · product owner d'agf-studio �
   - Décidé par : coordination
   - Remplacée par : architecture#d122
 
+Origine : architecture · corrected · 2026-11-19 · Architect · r1
+- **d129** · 2026-11-19 · Porte du relecteur sur adr-032 (pods de session et de contrôle en Jobs sur EKS, arbres du contrôle servis par l'auxiliaire, proxy de sortie du namespace sous des NetworkPolicy posées par Flux, garde Kyverno des Jobs et des secrets du back end, jeton du port du CLI et TLS vers le pod) : acceptée après corrections. Cinq tours de revues indépendantes en contexte neuf le 2026-11-19 (liste de contrôle, vérification, contradiction et sécurité) : passable aux quatre premiers, chaque constat corrigé en place ; le cinquième a clos les sept points du quatrième et demandé de borner les secrets créés par le back end (type `kubernetes.io/service-account-token`), corrigé ensuite (commit 22a75c3). Les 18 phrases citées d'adr-028, adr-025 et adr-030 sont vérifiées mot pour mot par script ; lint_adr et agf-method check sans constat. Le déploiement reste suspendu à architecture#q51 et architecture#q52.
+  - Raison : Verdicts des relecteurs du 2026-11-19 ; choix du product owner d'agf-studio du même jour (Job de contrôle, proxy, jeton et TLS, arbres servis par l'auxiliaire, un seul adr, Job du pod de session, risque du namespace partagé pour le POC).
+  - Décidé par : Architect
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
