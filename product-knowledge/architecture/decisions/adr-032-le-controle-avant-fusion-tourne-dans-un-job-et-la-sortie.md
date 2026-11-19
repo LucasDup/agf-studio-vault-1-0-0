@@ -2,7 +2,7 @@
 id: adr-032
 type: adr
 title: "Sur EKS, les pods de session et de contrôle sont des Jobs, le contrôle reçoit ses arbres de l'auxiliaire, la sortie passe par un proxy du namespace sous des NetworkPolicy posées par Flux, et les liens du back end vers le pod sont authentifiés et chiffrés"
-status: proposed
+status: accepted
 template_version: 1
 kind: decision
 supersedes: null

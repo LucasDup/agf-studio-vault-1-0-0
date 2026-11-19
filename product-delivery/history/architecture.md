@@ -437,3 +437,12 @@ Origine : architecture · answered · 2026-11-18 · product owner d'agf-studio �
   - Réponse partielle : adr-030
   - Réponse : architecture#d125
   - Texte de la réponse : Sur le profil partagé (EKS), les clones de lecture du vault et les clones des repositories de code liés de tous les espaces (adr-023, adr-022) sont jetables : ils vivent dans un volume `emptyDir` sur le disque du nœud, monté dans le seul conteneur du back end, et sont refaits depuis GitLab à chaque création du pod du back end, comme adr-023 le fait au démarrage pour un clone manquant ; aucun volume persistant ni stockage hors du pod ne les garde. Le pod du back end est prêt sans attendre les clones : chaque espace répond `503` `vault-cloning` avec `Retry-After` tant que son clone n'est pas complet (adr-025), sans retarder les autres, et un repository de code n'est montré lié qu'avec un clone complet (adr-023). Rien d'autre n'est gardé sur ce volume : verrous et opérations durables restent dans MongoDB (adr-018, adr-028). Cette décision applique adr-030 (« le clone de lecture n'exige plus de volume durable ») et tient lieu, sur ce seul point, du volume EBS d'adr-025 et du volume des clones de code laissé à décider par adr-023, sans modifier ces adr. Aucun délai de reprise n'est fixé : le temps de reclonage est mesuré à l'essai sur EKS.
+
+Origine : architecture · answered · 2026-11-19 · Architect · r1
+- **q43** · 2026-10-31 · answered · Comment le contrôle d'adr-024 tourne-t-il sous un autre utilisateur système que l'auxiliaire git sur EKS, comme adr-024 l'exige ? Sous le profil Pod Security restricted (toutes capacités retirées, pas d'escalade de privilège), un processus ne peut pas changer d'utilisateur : une unité lancerait le contrôle sous l'utilisateur de l'auxiliaire, qui lit le montage des secrets. adr-025 le règle sur le poste par un conteneur de contrôle éphémère sur un volume check/ ; sur EKS, pistes [hypothèse] : un conteneur de contrôle dans le pod, ou un Job éphémère, sans secret ni réseau, sur les arbres extraits par l'auxiliaire. Relevé par la troisième revue d'adr-025 (architecture#d57).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+  - Réponse : adr-032
+  - Texte de la réponse : Sur EKS, les pods de session et de contrôle sont des Jobs, le contrôle reçoit ses arbres de l'auxiliaire, la sortie passe par un proxy du namespace sous des NetworkPolicy posées par Flux, et les liens du back end vers le pod sont authentifiés et chiffrés
