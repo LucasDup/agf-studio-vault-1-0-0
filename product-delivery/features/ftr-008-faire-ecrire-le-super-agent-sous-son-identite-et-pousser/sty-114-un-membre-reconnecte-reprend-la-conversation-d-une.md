@@ -2,7 +2,7 @@
 id: sty-114
 type: story
 title: "Un membre reconnecté reprend la conversation d'une session fermée avec le jeton de sa nouvelle session"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-109, sty-103, sty-104, sty-105, sty-110]
