@@ -2,7 +2,7 @@
 id: sty-113
 type: story
 title: "Un secret dans les changements d'un tour empêche tout commit et le dit sans le montrer"
-status: ready
+status: in-progress
 template_version: 4
 requirements: [req-059]
 depends_on: [sty-109, sty-100, sty-110, sty-117]
