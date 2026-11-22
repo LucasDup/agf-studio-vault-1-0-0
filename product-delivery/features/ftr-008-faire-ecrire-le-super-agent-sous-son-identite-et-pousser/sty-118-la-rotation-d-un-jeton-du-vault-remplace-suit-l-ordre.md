@@ -2,7 +2,7 @@
 id: sty-118
 type: story
 title: "La rotation d'un jeton du vault remplacé suit l'ordre d'adr-025 et sonde le nouveau jeton avant toute suppression"
-status: ready
+status: in-progress
 template_version: 4
 requirements: []
 depends_on: [sty-109, sty-103, sty-104, sty-117]
