@@ -2,7 +2,7 @@
 id: adr-033
 type: adr
 title: "Exception pour le POC sur EKS : sans NetworkPolicy ni Policy Kyverno d'agf-studio, l'agent et l'auxiliaire sont confinés dans le pod par Landlock et seccomp derrière un proxy du pod, et le back end garde lui-même les Jobs qu'il crée"
-status: proposed
+status: accepted
 template_version: 1
 kind: exception
 supersedes: null

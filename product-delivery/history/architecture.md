@@ -69,6 +69,66 @@ Origine : architecture · corrected · 2026-11-24 · Architect · r1
   - Raison : [observé] 2026-11-24, eks-nprd-dev : `kubectl auth can-i create <ressource> -n agf --as=system:serviceaccount:agf:admin` répond no pour chacune de ces ressources et yes pour `ingresses` et `jobs` ; Role `admin` lu (labels `generate.kyverno.io/policy-name: auto-ns-role-admin`, `protected: "true"`). [déclaré] product owner d'agf-studio, 2026-11-24 : pas de droits de plus, et la plateforme ne posera pas les politiques d'agf-studio.
   - Décidé par : Architect
 
+Origine : architecture · corrected · 2026-11-24 · Architect · r1
+- **d132** · 2026-11-24 · Porte du relecteur sur adr-033 (exception du POC sur EKS : ni NetworkPolicy ni Policy Kyverno d'agf-studio ; l'agent et l'auxiliaire confinés dans le pod par Landlock et un filtre seccomp en liste d'autorisation, derrière un proxy du pod à deux listes de noms ; le contrôle sans réseau ; la garde des Jobs et des secrets dans le code du back end ; les preuves de chaque port ; trois preuves avant le premier pod de session créé par le back end) : acceptée après corrections. Quatre tours de revues indépendantes en contexte neuf le 2026-11-24 (liste de contrôle, vérification, contradiction et sécurité) : passable au premier tour (préalable sans les preuves des ports, voisins non mesurés, droits de Flux non mesurés, req-031) ; passable et faible au deuxième (MPTCP et SCTP hors de Landlock, port du proxy ouvert vers tout hôte, ABI des portées, secrets lisibles par l'agent) ; passable et faible au troisième (TCP Fast Open, conteneurs de sortie et d'initialisation sous Landlock seul) ; bon au quatrième, sans constat critique ni élevé, ses deux constats moyens (plage réservée dans les ports éphémères, io_uring du contrôle) corrigés comme il le prescrivait (commit suivant 8a5043d), sans nouveau tour. Les 19 phrases citées d'adr-032 et d'adr-028 sont vérifiées mot pour mot par script ; lint_adr et agf-method check sans constat. Le contournement de Landlock par MPTCP et sa fermeture par le filtre seccomp sont mesurés sur EKS.
+  - Raison : Verdicts des relecteurs du 2026-11-24 ; mesures du même jour dans le namespace agf (droits, admission à blanc, sondes réseau et de confinement) ; choix du product owner d'agf-studio du même jour (pas de droits de plus, confinement dans le pod, auxiliaire vers le seul GitLab, aucune destination GitHub hors de Copilot, plage réservée, listes de sortie dans agf-iac-flux-apps, garde dans le code, essai SP-1 avec un compte d'essai).
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d134** · 2026-11-24 · [observé] 2026-11-24, eks-nprd-dev, namespace agf : toutes les Kustomizations Flux tournent sous le compte de service agf:admin, lié au Role admin généré et protégé par Kyverno (auto-ns-rolebinding-admin). kubectl auth can-i --as=system:serviceaccount:agf:admin répond no pour networkpolicies (networking.k8s.io, crd.projectcalico.org, networking.k8s.aws applicationnetworkpolicies) et pour toute Policy Kyverno (policies.kyverno.io, namespacedvalidatingpolicies, policyexceptions). q51 et q52 : non. La plateforme pose elle-même les NetworkPolicy du namespace (auto-ns-networkpolicy-self, -monitoring, -default-deny-ingress, -allow-ingress-public/internal, README d'agf-iac-flux-cluster).
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d135** · 2026-11-24 · [observé] 2026-11-24, admission par dry-run serveur dans agf : refusés hostPath (disallow-host-path), hostNetwork (disallow-host-namespaces), privilège et escalade (disallow-privilege-escalation), runAsUser 0 (require-run-as-non-root-user), sans drop ALL ni seccomp (disallow-capabilities-strict, restrict-seccomp-strict), sans requests/limits (require-requests-limits) ; admis : un Job sous serviceAccountName admin avec jeton monté, un Job sous temporal-workers, un secret kubernetes.io/service-account-token annoté pour admin ; un Job sans sondes est admis.
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d136** · 2026-11-24 · [observé] 2026-11-24, sonde réseau (Job de agf, sans jeton, image indexer signée) : IMDS 169.254.169.254 TCP ouvert, PUT du jeton IMDSv2 sans réponse (4 s), GET v1 401 ; API Kubernetes joignable, 401 en anonyme ; services de agf joignables (broker de jetons, fyl-backend, MCP, temporal-frontend 7233, temporal-web) ; sortie : github.com, api.github.com, raw.githubusercontent.com, gist.github.com, gitlab.laforge, gitlab.com (403), pypi.org, registry.npmjs.org, s3.eu-west-3, sts, google.com répondent ; example.org et pastebin.com : poignée TLS sans réponse ; neurones : autorité interne.
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d137** · 2026-11-24 · [déclaré] 2026-11-24 : pas plus de droits que ceux d'aujourd'hui dans agf ; la plateforme ne posera pas nos politiques. Choix : un adr qui amende adr-032 par citation (d122) ; plus de proxy de sortie, le filtre amont de l'entreprise ; l'entrée du pod tenue par jeton, TLS épinglé, signature et tickets ; le Job de contrôle garde le réseau ; la garde des Jobs passe dans le code du back end, risque accepté pour le POC (un back end compromis vaut une personne d'AGF dans agf), lanceur séparé reporté avec le namespace propre ; q51 et q52 répondues par cet adr ; préalable remplacé par la sonde.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d138** · 2026-11-24 · [observé] 2026-11-24 : kubectl auth can-i --as=system:serviceaccount:agf:admin répond yes pour create roles, rolebindings, serviceaccounts, secrets, et create/get/list/watch/delete jobs, get/list/watch pods, get pods/log ; no pour bind et escalate. Essai à blanc serveur, sous admin : ServiceAccount et Role agf-studio-backend (jobs create/get/list/watch/delete, secrets create, pods get/list/watch, pods/log get) admis ; RoleBinding admis vers un Role existant. Serveur Kubernetes v1.37.1-eks-91f89a9. Webhook de validation de Kyverno nommé validate.kyverno.svc-ignore ; sa failurePolicy et la version de Kyverno ne sont pas lisibles (forbidden).
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d139** · 2026-11-24 · [observé] 2026-11-24, appels sans identité par port-forward : temporal-frontend:7233 répond sans authentification (temporal operator namespace list : temporal-system, default, indexer, cyber ; temporal workflow list --namespace cyber liste les RemediationCveWorkflow) ; temporal-web /api/v1/namespaces 401 ; broker de jetons /api/tokens 401, /actuator/health 200 ; fyl-backend /api/v1/projects 401, /actuator/env 401, /actuator/health 200 ; retrodoc-knowledge-graph-mcp : chemins non trouvés (404), non déterminé. Aucun signal ni démarrage de workflow tenté.
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d140** · 2026-11-24 · [déclaré] 2026-11-24 : pour l'essai SP-1 sur EKS, le pod de session du kit tourne avec le port du CLI sans jeton ni TLS, le temps d'un essai court, avec un compte GitHub d'essai, le Job supprimé aussitôt après.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d141** · 2026-11-24 · [observé] 2026-11-24, sonde de confinement (Job de agf, uid 10001, CapEff 0, NoNewPrivs 1, seccomp RuntimeDefault, image indexer signée) sur le nœud ip-172-19-72-83 : Bottlerocket, noyau 6.18.56, x86_64, Landlock ABI 7. Sans confinement, temporal-frontend:7233, IMDS 80, API 443, github 443, fyl-backend 80 s'ouvrent. Sous une règle Landlock (connect TCP permis vers le seul port 18888), le port 18888 local s'ouvre, tous les autres répondent EACCES, y compris depuis un processus petit-enfant ; la résolution DNS par UDP passe encore. Sous un filtre seccomp posé par le processus (socket AF_INET/AF_INET6 → EPERM), plus aucune connexion IP ni résolution DNS, socket AF_UNIX permis, petit-enfant compris. Aucun droit ni capacité n'a été demandé.
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d142** · 2026-11-24 · [déclaré] 2026-11-24 : confinement de l'agent dans le pod (Landlock et seccomp posés par le superviseur, proxy dans un conteneur de sortie, contrôle sans socket IP, refus de démarrer sans Landlock ABI 4) ; deux listes de sortie (noms, tunnels fixes port local → hôte:port) dans une ConfigMap d'agf-iac-flux-apps, au départ les noms d'adr-032 sans tunnel ; joindre une base ou une IP de plus : plus tard.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d143** · 2026-11-24 · [déclaré] 2026-11-24, après le deuxième tour de revue : A, on ne travaille que sur le GitLab de l'entreprise, donc aucune destination GitHub hors des points de service de Copilot (liste du CLI au plus juste, api.github.com seulement si l'essai SP-1 montre que le CLI l'exige, et alors la question revient au product owner) ; B, l'auxiliaire est confiné comme le CLI, par son propre port du proxy vers le seul GitLab de l'entreprise ; C, le port du proxy et ceux des tunnels, ouverts vers tout hôte par Landlock, sont pris dans une plage qu'aucun service de agf n'expose, et l'essai SP-1 montre qu'une IP externe et un service du namespace sur ces ports sont injoignables.
+  - Raison : retenu du session log
+  - Décidé par : product owner d'agf-studio
+
+Origine : architecture · kept · 2026-11-24 · - · r1
+- **d144** · 2026-11-24 · [observé] 2026-11-24, sonde de confinement combinée (Job de agf, nœud ip-172-19-101-1, Bottlerocket 6.18.56, Landlock ABI 7, net.ipv4.tcp_fastopen=1, net.mptcp.enabled=1 ; script /tmp/confine-probe/probe2.py) : sans confinement, TCP, TCP Fast Open (sendto MSG_FASTOPEN) et MPTCP joignent temporal-frontend:7233 et le service de métadonnées ; sous Landlock seul (connect vers le seul port 18888), TCP et Fast Open répondent EACCES mais MPTCP joint Temporal et le service de métadonnées (contournement), SCTP n'aboutit pas (délai), UDP et DNS passent ; sous Landlock et le filtre seccomp en liste d'autorisation (AF_UNIX ; AF_INET/AF_INET6 en SOCK_STREAM, protocole 0 ou 6 ; MSG_FASTOPEN, TCP_FASTOPEN_CONNECT, TCP_ULP et io_uring_setup refusés ; x86_64 seul, x32 tué), le port permis s'ouvre et tout le reste est refusé (EACCES ou EPERM), DNS compris. Sur un noyau local 7.0 (linuxkit), Fast Open sous Landlock seul aboutissait.
+  - Raison : retenu du session log
+  - Décidé par : Architect
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
