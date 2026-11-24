@@ -451,3 +451,19 @@ Origine : architecture · answered · 2026-11-19 · Architect · r1
   - À revoir le : 2026-11-20
   - Réponse : adr-032
   - Texte de la réponse : Sur EKS, les pods de session et de contrôle sont des Jobs, le contrôle reçoit ses arbres de l'auxiliaire, la sortie passe par un proxy du namespace sous des NetworkPolicy posées par Flux, et les liens du back end vers le pod sont authentifiés et chiffrés
+
+Origine : architecture · answered · 2026-11-24 · - · r1
+- **q51** · 2026-11-19 · answered · Le compte de service `admin` sous lequel tournent les Kustomizations d'agf-iac-flux-apps peut-il poser une NetworkPolicy dans `agf`, et le CNI du cluster les applique-t-il (VPC CNI avec `enableNetworkPolicy`, Calico ou Cilium) ? adr-032 n'autorise aucun pod de session sur EKS avant ces deux preuves : une NetworkPolicy de refus sur une étiquette d'essai, posée par Flux, puis une sonde qui la voit bloquer.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : oui
+  - Réponse : architecture#d131
+  - Texte de la réponse : q51 et q52 : non. Le compte de service `admin` de `agf`, sous lequel tournent toutes les Kustomizations de Flux, ne peut poser ni NetworkPolicy (`networking.k8s.io`, Calico, `ApplicationNetworkPolicy` d'AWS) ni Policy Kyverno d'aucune sorte (`Policy`, `NamespacedValidatingPolicy`, `PolicyException`) ; son Role `admin` est généré et protégé par la plateforme (`auto-ns-rolebinding-admin`), qui pose elle-même les NetworkPolicy du namespace (`auto-ns-networkpolicy-*`). L'application par le CNI n'est donc pas à prouver pour agf-studio. Les préalables d'adr-032 tombent ; adr-033 (exception du POC) les remplace.
+
+Origine : architecture · answered · 2026-11-24 · - · r1
+- **q52** · 2026-11-19 · answered · Le compte de service `admin` de Flux peut-il poser une Policy Kyverno dans `agf`, et Kyverno l'applique-t-il aux Jobs que crée le compte de service du back end ? adr-032 n'autorise aucun pod de session sur EKS sans cette garde : compte de session ou de contrôle seulement, sans jeton monté, secrets `conv-*` ou `check-*`, images d'agf-studio, commande non remplacée. Preuve : la Policy posée par Flux, puis un Job d'essai qui nomme un autre compte de service refusé à l'admission.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : oui
+  - Réponse : architecture#d131
+  - Texte de la réponse : q51 et q52 : non. Le compte de service `admin` de `agf`, sous lequel tournent toutes les Kustomizations de Flux, ne peut poser ni NetworkPolicy (`networking.k8s.io`, Calico, `ApplicationNetworkPolicy` d'AWS) ni Policy Kyverno d'aucune sorte (`Policy`, `NamespacedValidatingPolicy`, `PolicyException`) ; son Role `admin` est généré et protégé par la plateforme (`auto-ns-rolebinding-admin`), qui pose elle-même les NetworkPolicy du namespace (`auto-ns-networkpolicy-*`). L'application par le CNI n'est donc pas à prouver pour agf-studio. Les préalables d'adr-032 tombent ; adr-033 (exception du POC) les remplace.
