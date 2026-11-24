@@ -64,6 +64,11 @@ Origine : architecture · corrected · 2026-11-19 · Architect · r1
   - Raison : Verdicts des relecteurs du 2026-11-19 ; choix du product owner d'agf-studio du même jour (Job de contrôle, proxy, jeton et TLS, arbres servis par l'auxiliaire, un seul adr, Job du pod de session, risque du namespace partagé pour le POC).
   - Décidé par : Architect
 
+Origine : architecture · corrected · 2026-11-24 · Architect · r1
+- **d131** · 2026-11-24 · q51 et q52 : non. Le compte de service `admin` de `agf`, sous lequel tournent toutes les Kustomizations de Flux, ne peut poser ni NetworkPolicy (`networking.k8s.io`, Calico, `ApplicationNetworkPolicy` d'AWS) ni Policy Kyverno d'aucune sorte (`Policy`, `NamespacedValidatingPolicy`, `PolicyException`) ; son Role `admin` est généré et protégé par la plateforme (`auto-ns-rolebinding-admin`), qui pose elle-même les NetworkPolicy du namespace (`auto-ns-networkpolicy-*`). L'application par le CNI n'est donc pas à prouver pour agf-studio. Les préalables d'adr-032 tombent ; adr-033 (exception du POC) les remplace.
+  - Raison : [observé] 2026-11-24, eks-nprd-dev : `kubectl auth can-i create <ressource> -n agf --as=system:serviceaccount:agf:admin` répond no pour chacune de ces ressources et yes pour `ingresses` et `jobs` ; Role `admin` lu (labels `generate.kyverno.io/policy-name: auto-ns-role-admin`, `protected: "true"`). [déclaré] product owner d'agf-studio, 2026-11-24 : pas de droits de plus, et la plateforme ne posera pas les politiques d'agf-studio.
+  - Décidé par : Architect
+
 ## Questions ouvertes
 
 Origine : architecture · dropped · - · - · r1
