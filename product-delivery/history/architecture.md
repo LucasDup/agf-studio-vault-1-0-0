@@ -532,3 +532,9 @@ Origine : architecture · answered · 2026-11-24 · - · r1
   - Bloquante : oui
   - Réponse : architecture#d131
   - Texte de la réponse : q51 et q52 : non. Le compte de service `admin` de `agf`, sous lequel tournent toutes les Kustomizations de Flux, ne peut poser ni NetworkPolicy (`networking.k8s.io`, Calico, `ApplicationNetworkPolicy` d'AWS) ni Policy Kyverno d'aucune sorte (`Policy`, `NamespacedValidatingPolicy`, `PolicyException`) ; son Role `admin` est généré et protégé par la plateforme (`auto-ns-rolebinding-admin`), qui pose elle-même les NetworkPolicy du namespace (`auto-ns-networkpolicy-*`). L'application par le CNI n'est donc pas à prouver pour agf-studio. Les préalables d'adr-032 tombent ; adr-033 (exception du POC) les remplace.
+
+Origine : architecture · corrected · 2026-11-25 · - · r1
+- **q53** · 2026-11-25 · open · Dans le profil local sur kind (adr-035), comment le back end atteint-il l'API du cluster depuis son conteneur, et comment le Job de session reçoit-il les secrets, le contrôle avant fusion et les volumes sans la socket du moteur ? [hypothèse] : mêmes gabarits que sur EKS (secrets Kubernetes, Job de contrôle), kubeconfig du compte de service limité au namespace de sessions.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
