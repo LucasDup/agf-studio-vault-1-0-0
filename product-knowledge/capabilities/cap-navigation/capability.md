@@ -65,5 +65,3 @@ without_journey: null
 - **d5** · 2026-11-11 · La ligne de frontière sur l'arbre est corrigée en place : « l'arbre Méthode et dossiers du vault, écrits tels que la méthode les renvoie » remplace « l'arbre Méthode, Product Knowledge et Product Delivery ». Le périmètre ne change pas ; le libellé suit la décision du product owner du 2026-11-11 (req-109 remplace req-076).
   - Raison : Les noms Product Knowledge et Product Delivery sont des noms d'affichage retirés jusqu'à ce que la méthode les fournisse (req-076#d4) ; la frontière nommait encore l'ancien arbre.
   - Décidé par : exécution headless
-
-## Questions ouvertes

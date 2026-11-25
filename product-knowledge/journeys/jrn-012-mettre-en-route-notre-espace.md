@@ -53,5 +53,3 @@ Au départ, l'espace est branché mais vide de connaissance produit.
   - Remplace : jrn-012#d1
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
 _1 décision remplacée, voir l'historique._
-
-## Questions ouvertes

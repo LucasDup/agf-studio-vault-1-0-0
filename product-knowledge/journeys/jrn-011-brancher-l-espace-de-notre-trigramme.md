@@ -52,5 +52,3 @@ Au départ, l'espace du trigramme n'est pas branché.
   - Raison : Recommandation de l'UX confirmée par le product owner d'agf-studio [déclaré] (2026-10-20) : agf-studio ne tient pas de liste d'utilisateurs (prd#d28), une notification demanderait une intégration de plus pour le MVP.
   - Alternatives écartées : Une notification envoyée par agf-studio aux membres du groupe de l'annuaire : écartée pour le MVP.
   - Décidé par : product owner d'agf-studio
-
-## Questions ouvertes

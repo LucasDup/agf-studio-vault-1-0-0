@@ -62,5 +62,3 @@ without_journey: null
   - Raison : Le product owner veut que ces requirements soient proposed jusqu'à ce qu'une story prouve chacun (features vides, aucun ticket done) ; la méthode ne permet pas de revenir de active à proposed et un requirement de cap-nfr est active dès sa fusion (agf-capability, Requirement). Cette décision garde la lecture honnête sans éditer un statut à la main. Un requirement non prouvé reste lisible comme cible grâce à cette entrée.
   - Alternatives écartées : Retirer (retired) puis recréer chaque requirement en proposed : écarté, cela perd les identifiants cités par ftr-002 et ftr-003. Éditer le statut à la main : interdit.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-
-## Questions ouvertes

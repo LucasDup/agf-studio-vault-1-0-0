@@ -173,5 +173,3 @@ _5 décisions remplacées, voir l'historique._
 - **d38** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
   - Raison : confirmé par product owner d'agf-studio (découpage de ftr-002 approuvé le 2026-11-01 pour la clore sur la tranche locale ; d14 portée par prd#d49, d35 par prd#d50, d2 et d17 par adr-024, d18 par adr-025 et adr-005, d19 et d21 par prd#d44, d20 par adr-020, push par adr-024 et adr-025 ; audit 69)
   - Décidé par : product owner d'agf-studio (découpage de ftr-002 approuvé le 2026-11-01 pour la clore sur la tranche locale ; d14 portée par prd#d49, d35 par prd#d50, d2 et d17 par adr-024, d18 par adr-025 et adr-005, d19 et d21 par prd#d44, d20 par adr-020, push par adr-024 et adr-025 ; audit 69)
-
-## Questions ouvertes

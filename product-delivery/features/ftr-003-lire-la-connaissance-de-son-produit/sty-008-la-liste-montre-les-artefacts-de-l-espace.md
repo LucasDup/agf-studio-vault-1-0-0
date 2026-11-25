@@ -80,8 +80,6 @@ Un product owner ou un business analyst voit, de l'écran du vault au back end, 
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-21 · sandbox-product-20261021t120743z-ftr-003-build-sty-008/build-9 · agf-studio-acceptance@94b3a9911837642e24a0bd43a50334a60b1ff4bd, agf-studio-front@7d1851acbfb5a9f3f382284329acf6362fb2a70e · build passed, unit passed, contract passed, accessibility passed, acceptance failed

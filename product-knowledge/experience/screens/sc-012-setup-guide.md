@@ -98,5 +98,3 @@ L'ouverture de l'espace, tant qu'une étape est à faire et que le membre n'a pa
 - **d4** · 2026-11-01 · sc-012 aligné : l étape des repositories liés fait cloner par le back end dans les clones de l espace ; st33 liste les branches principales d un repository lié (data-testid setup-repository-main-branches, [hypothèse] tant que l évolution d agf-method n est pas livrée) ; st34 dit le back end occupé (503 avec Retry-After, adr-015) ; st31 dit que le jeton du vault peut être saisi par le tech lead sur la plateforme partagée.
   - Raison : ftr-004#d29, ftr-004#d30, architecture#d89, architecture#d92 (brief 81).
   - Décidé par : business analyst (brief 81, coordinateur)
-
-## Questions ouvertes

@@ -260,5 +260,3 @@ _1 décision remplacée, voir l'historique._
 - **d57** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
   - Raison : confirmé par product owner d'agf-studio (d8 portée par prd#d48 ; d9, d10, d38, d39, d43, d48, d51, d54 par adr-021, adr-020, adr-017, adr-009, adr-024 ; contrat par ftr-011#d56 ; clôture confirmée le 2026-11-01)
   - Décidé par : product owner d'agf-studio (d8 portée par prd#d48 ; d9, d10, d38, d39, d43, d48, d51, d54 par adr-021, adr-020, adr-017, adr-009, adr-024 ; contrat par ftr-011#d56 ; clôture confirmée le 2026-11-01)
-
-## Questions ouvertes

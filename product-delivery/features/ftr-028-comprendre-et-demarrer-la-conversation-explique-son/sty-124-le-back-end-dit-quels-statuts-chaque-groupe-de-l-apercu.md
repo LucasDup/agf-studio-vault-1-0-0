@@ -65,5 +65,3 @@ Cette story applique l'évolution compatible de l'interface vault-overview : cha
 - **d4** · 2026-11-05 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (délégation du product owner, 2026-11-05)
   - Décidé par : analyst (délégation du product owner, 2026-11-05)
-
-## Questions ouvertes

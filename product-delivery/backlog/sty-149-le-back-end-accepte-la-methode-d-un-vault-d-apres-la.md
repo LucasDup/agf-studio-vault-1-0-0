@@ -139,5 +139,3 @@ Le back end accepte la méthode d'un vault à partir de la 0.13.0 quand ses sort
 - **d19** · 2026-11-12 · Confirmation de sty-149#q1 (réponse sty-149#d7) par le product owner, le 2026-11-12 : la coordination lui a listé six choix pris en son nom pendant la montée de méthode, dont « the version rule checks both the package and the manifest » ; il a répondu « 6. ok for all ». La réponse sty-149#d7 à sty-149#q1 est donc confirmée par lui ; l'étiquette [hypothèse] de d7 n'est pas modifiée.
   - Raison : Réponse du product owner en session le 2026-11-12 : « 6. ok for all », rapportée par la coordination.
   - Décidé par : product owner d'agf-studio
-
-## Questions ouvertes

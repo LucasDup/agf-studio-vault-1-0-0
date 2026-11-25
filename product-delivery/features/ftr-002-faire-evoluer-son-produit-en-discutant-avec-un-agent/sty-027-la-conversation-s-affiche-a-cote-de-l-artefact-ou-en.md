@@ -70,5 +70,3 @@ Depuis la page d'un artefact, l'utilisateur ouvre la conversation en panneau à 
 - **d11** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (mandat du product owner, après audit 54 et décision sty-027)
   - Décidé par : analyst (mandat du product owner, après audit 54 et décision sty-027)
-
-## Questions ouvertes

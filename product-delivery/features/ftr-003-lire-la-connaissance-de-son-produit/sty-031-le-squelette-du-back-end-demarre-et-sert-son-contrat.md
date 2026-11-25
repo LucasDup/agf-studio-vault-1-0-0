@@ -106,8 +106,6 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-21 · sandbox-product-20261021t080222z-ftr-003-build-sty-031/build-10 · agf-studio-back@6d278c00ee68184265601444685601dc608a08a1 · build passed, unit passed, contract passed, accessibility skipped, acceptance error

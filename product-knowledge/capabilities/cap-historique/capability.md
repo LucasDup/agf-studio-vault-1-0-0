@@ -53,5 +53,3 @@ without_journey: null
 - **d3** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) L'auteur d'une modification est montré tel que git l'enregistre, puisque les commits d'un espace portent l'identité de l'utilisateur qui a demandé le changement (prd#d30) ; le nommage par rôle de la méthode vaut pour le texte des artefacts, pas pour l'écran d'historique.
   - Raison : Le cadrage demande « qui a modifié » [déclaré] et adr-017 montre l'auteur tel que git l'enregistre ; la règle de la méthode qui désigne les personnes par leur rôle porte sur le texte des artefacts (agf-method/conventions.md). Répond à cap-historique#q2.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-
-## Questions ouvertes

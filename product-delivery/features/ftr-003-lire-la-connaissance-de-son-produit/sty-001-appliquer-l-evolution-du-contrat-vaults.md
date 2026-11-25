@@ -72,8 +72,6 @@ Story de livraison sans requirement propre : elle crée le fichier OpenAPI du ba
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-21 · sandbox-product-20261021t072714z-ftr-003-build-sty-001/build-7 · agf-studio-back@ce2748946a29f7785ea10a29446754f5e07d5254 · build passed, unit passed, contract passed, accessibility skipped, acceptance error

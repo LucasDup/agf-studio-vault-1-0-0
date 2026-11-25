@@ -95,5 +95,3 @@ Après commit approuvé, l’utilisateur peut poursuivre la conversation sur la 
 - **d3** · 2026-11-03 · [observé] La relecture durable montre les cartes de fichiers et leurs lignes sources +/− avec une liste fidèle au manifeste et un accès au diff source complet, y compris ses parties non structurées. La conversation reste visible. La confirmation porte sur toute la revue et l’instantané exact ; publication et nettoyage conservent des résultats distincts.
   - Raison : Alignement demandé sur la maquette puis tests de reconstruction exacte du diff au front 4140e0b. Changement de présentation seulement : aucune approbation, preuve distante ou correction automatique inventée.
   - Décidé par : UX designer, réconciliation des demandes du product owner
-
-## Questions ouvertes

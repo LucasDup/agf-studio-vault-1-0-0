@@ -124,5 +124,3 @@ _1 décision remplacée, voir l'historique._
 - **d6** · 2026-11-05 · [déclaré] L'accueil du premier usage ajoute un bloc de bienvenue en tête (sc-002#st6 à st10) : en quatre phrases au plus, ce qu'est agf-studio et ce que contient le vault d'après son état, puis trois gestes dont le premier est le prochain pas calculé sur l'état du vault ; un viewer n'a pas le geste de conversation ; le bloc se masque et se retrouve par un lien « Bienvenue ». Les tuiles disent ce qu'elles comptent (st11) et chaque ID cité porte le titre de son artefact (st12). Sept identifiants de test s'ajoutent. Le masquage est une commodité du navigateur de la personne [hypothèse] : agf-studio n'écrit rien dans le vault pour cela. Les trois gestes concilient « trois premiers gestes » de ftr-028 et « un prochain pas » : le premier est le prochain pas.
   - Raison : ftr-028#d3 (accueil du premier usage selon src-013 § 8.4.1, avant le guide de ftr-004), ftr-028#d4 (product owner seul, mots simples), prd#d54 (explications lues dans la méthode installée) ; req-103, req-104, req-106 ; revue du premier usage (src-014).
   - Décidé par : UX Designer, sur prd#d54
-
-## Questions ouvertes

@@ -172,5 +172,3 @@ Aucun KPI : la feature prépare la tranche partagée sans déplacer elle-même `
 - **d31** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change.
   - Raison : Mise à jour de la citation dans les contraintes de la feature.
   - Décidé par : PM
-
-## Questions ouvertes

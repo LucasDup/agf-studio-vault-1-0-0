@@ -112,8 +112,6 @@ La story est restreinte à c1 à c4 : les anciens c5 à c9 (preuves avec le vrai
   - Raison : confirmé par analyst (mandat du product owner, c1 à c4 et exceptions sty-020#d15)
   - Décidé par : analyst (mandat du product owner, c1 à c4 et exceptions sty-020#d15)
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-23 · sandbox-product-20261023t140533z-ftr-002-build-sty-020/build-13 · agf-studio-acceptance@4600795b42b9fc1affe3f73f34b7650f01ecd7a6, agf-studio-back@9e6c0517b3bd1178784bb05a3e72490fa497b89c, agf-studio-front@1a8ec490639117141b4ae1b9b691d41d2f70460e · build passed, unit passed, contract passed, accessibility passed, acceptance failed

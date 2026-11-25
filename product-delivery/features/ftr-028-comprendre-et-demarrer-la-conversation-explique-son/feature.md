@@ -175,5 +175,3 @@ Rejouées avec une personne qui ne connaît pas la méthode, sur le profil local
 - **d30** · 2026-11-06 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
   - Raison : confirmé par PM (délégation du product owner, 2026-11-06)
   - Décidé par : PM (délégation du product owner, 2026-11-06)
-
-## Questions ouvertes

@@ -62,5 +62,3 @@ Un utilisateur ouvre son propre guide sur la première étape non faite et peut 
 - **d7** · 2026-11-01 · Préparation demandée par le coordinateur : quatre étapes, ordre libre, utilisateur de l'espace, agrégat fourni par ftr-007/sty-089 ; cette nouvelle préparation reste draft et ne reprend pas les anciens verdicts comme acceptation. [déclaré]
   - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
   - Décidé par : exécution headless
-
-## Questions ouvertes

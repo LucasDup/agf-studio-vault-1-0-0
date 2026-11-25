@@ -118,5 +118,3 @@ Les deux nouvelles opérations sont décrites par le contrat partiel. La validat
 - **d16** · 2026-11-01 · Passage au statut done confirmé : Chaque décision qui vaut pour tout le produit a été reportée dans les décisions permanentes du PRD ou dans l'architecture comme ADR, en citant cette feature.
   - Raison : confirmé par product owner d'agf-studio (d2, d3 portées par adr-008 ; limiteur et agrégation par adr-015 qui cite ftr-013 ; validation stricte des clés par adr-015, sans nouvelle adr ; clôture confirmée le 2026-11-01)
   - Décidé par : product owner d'agf-studio (d2, d3 portées par adr-008 ; limiteur et agrégation par adr-015 qui cite ftr-013 ; validation stricte des clés par adr-015, sans nouvelle adr ; clôture confirmée le 2026-11-01)
-
-## Questions ouvertes

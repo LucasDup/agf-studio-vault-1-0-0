@@ -51,5 +51,3 @@ Story de livraison sans requirement propre : elle installe dans les styles globa
 - **d2** · 2026-11-01 · [déclaré] Cette story est abandonnée comme doublon de ftr-010 et sty-065 déjà livrés : le main du front importe src/tokens.css et déclare Hanken Grotesk, Bricolage Grotesque et JetBrains Mono depuis public/fonts, où les trois fichiers woff2 et leurs licences sont présents. Ses dépendants réutilisent ce socle via ftr-010.
   - Raison : Revue du code réel agf-studio-front:src/styles.css, agf-studio-front:src/tokens.css et agf-studio-front:public/fonts sur main 43da53a ; décision de l'orchestrateur de retirer la fondation redondante, sans retirer les exigences des écrans.
   - Décidé par : analyst
-
-## Questions ouvertes

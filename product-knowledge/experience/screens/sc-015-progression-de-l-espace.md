@@ -57,5 +57,3 @@ L'accueil de l'espace (sc-002) et la navigation, sur tous les écrans ; à la pl
 - **d3** · 2026-10-22 · Une opportunity est faite quand un requirement non retired la cite : sc-015#st10 reste à sa place, marqué « remplacé par st11 » ; st12 dit la fusion d'un autre poste comptée dans les 60 s.
   - Raison : ftr-004#d25 ; req-047#ac7 et req-047#ac9 ; adr-023.
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
-
-## Questions ouvertes

@@ -53,5 +53,3 @@ without_journey: null
   - Remplace : cap-acces#d4
   - Décidé par : business analyst (agf-capability, séance du product owner d'agf-studio)
 _1 décision remplacée, voir l'historique._
-
-## Questions ouvertes

@@ -70,8 +70,6 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-21 · sandbox-product-20261021t092446z-ftr-003-build-sty-003/build-3 · agf-studio-back@421baed173df66d46825e05e5f613215ae2c29a9 · build passed, unit passed, contract failed, accessibility skipped, acceptance skipped

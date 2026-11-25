@@ -84,5 +84,3 @@ _1 décision remplacée, voir l'historique._
 - **d10** · 2026-11-03 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
-
-## Questions ouvertes

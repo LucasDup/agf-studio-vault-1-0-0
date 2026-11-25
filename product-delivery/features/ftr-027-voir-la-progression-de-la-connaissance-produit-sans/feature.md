@@ -115,5 +115,3 @@ _1 décision remplacée, voir l'historique._
 - **d19** · 2026-11-02 · [déclaré] Correction approuvée par l'orchestrateur après revue : cadence serveur au plus 15 s, budget rafraîchissement et admission au plus 10 s, somme au plus 25 s ; polling navigateur toutes les 20 s avec un seul budget de cycle de 10 s. L'échéance serveur part de l'arrivée HTTP et traverse authentification, catalogue, bail et dispatch sans reset ; un espace ne tient pas de moniteur partagé en attendant son clone. Les bornes incompatibles sont refusées et la mesure distante réelle reste requise pour sty-093.
   - Raison : La contre-mesure précédente de 61 034 ms dépasse la promesse de 60 s ; la correction garde 5 s de marge pour dispatch et rendu et préserve les refus explicites sur panne.
   - Décidé par : exécution headless
-
-## Questions ouvertes

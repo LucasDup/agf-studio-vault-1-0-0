@@ -74,5 +74,3 @@ Un membre dont le super agent a écrit un secret dans les changements d'un tour 
 - **d3** · 2026-11-22 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-11-22)
   - Décidé par : coordinateur (délégation du product owner, 2026-11-22)
-
-## Questions ouvertes

@@ -91,5 +91,3 @@ _1 décision remplacée, voir l'historique._
 - **d8** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change.
   - Raison : Mise à jour de la citation dans la description de la feature.
   - Décidé par : PM
-
-## Questions ouvertes

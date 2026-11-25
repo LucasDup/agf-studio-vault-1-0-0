@@ -116,5 +116,3 @@ _5 décisions remplacées, voir l'historique._
   - Raison : Remplace ftr-006#d16 : un motif générique d'identifiant y était lu comme un lien non résolu par le contrôle.
   - Remplace : ftr-006#d16
   - Décidé par : architect
-
-## Questions ouvertes

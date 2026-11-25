@@ -65,8 +65,6 @@ La route du journal renvoie les décisions et les questions encore dans les arte
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-22 · sandbox-product-20261022t230028z-ftr-006-build-sty-062/build-3 · agf-studio-back@b32eacc4a9953478ccd4d8ab84aef84ea0684354 · build passed, unit passed, contract passed, accessibility skipped, acceptance passed

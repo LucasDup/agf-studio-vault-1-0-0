@@ -96,8 +96,6 @@ _1 décision remplacée, voir l'historique._
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
 
-## Questions ouvertes
-
 ## Trace
 
 - 2026-10-23 · sandbox-product-20261022t235725z-ftr-006-build-sty-061/build-3 · agf-studio-front@fd51913ea28fd2fe20484e9e8f3133c966cfd5e7 · build passed, unit passed, contract skipped, accessibility passed, acceptance failed

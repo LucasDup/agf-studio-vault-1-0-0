@@ -50,5 +50,3 @@ s2 : le Validateur comprend, par l'explication affichée, que ce refus est un co
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
-
-## Questions ouvertes

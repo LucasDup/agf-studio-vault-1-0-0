@@ -155,5 +155,3 @@ _6 décisions remplacées, voir l'historique._
   - Raison : prd#d54 (agf-studio est un viewer d'agf-method : aucun dictionnaire ni traduction propres), qui précise design#cp1 ; remplace sc-017#d10, dont l'entrée des titres de features dans l'arbre et les deux identifiants `shell-tree-artifact-title` et `shell-tree-artifact-name` sont retirés avec req-108 ; le reste de d10 est repris ici sans changement.
   - Remplace : sc-017#d10
   - Décidé par : product owner d'agf-studio
-
-## Questions ouvertes

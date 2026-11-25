@@ -95,5 +95,3 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
 - **d13** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
-
-## Questions ouvertes

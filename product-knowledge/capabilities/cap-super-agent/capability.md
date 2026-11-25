@@ -59,5 +59,3 @@ _1 décision remplacée, voir l'historique._
   - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : prd#d34 (un seul agent, la voix des autres) et prd#d32 (deux tranches). Écart avec la méthode, où le Supervisor n'écrit aucun artefact (agf-method/help/agents.md) : porté par la configuration d'agf-method de l'espace (adr-020) et remonté en feedback à agf-method.
   - Alternatives écartées : Un sélecteur d'agent : écarté par le product owner.
   - Décidé par : product owner d'agf-studio
-
-## Questions ouvertes

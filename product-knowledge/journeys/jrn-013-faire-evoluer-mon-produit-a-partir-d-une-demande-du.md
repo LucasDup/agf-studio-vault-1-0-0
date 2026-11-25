@@ -49,5 +49,3 @@ Au départ, la demande n'existe que dans les notes du product owner.
 - **d2** · 2026-10-21 · Une conversation abandonnée sans « OK » garde sa branche 7 jours, une valeur de configuration de la plateforme ; passé ce délai, la branche est supprimée et la conversation ne peut plus être reprise `[déclaré]` (product owner d'agf-studio, 2026-10-21)
   - Raison : Réponse à jrn-013#q1 : la durée de conservation de la branche d'une conversation abandonnée et son sort ensuite n'étaient pas fixés
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
-
-## Questions ouvertes
