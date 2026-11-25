@@ -3,10 +3,10 @@ id: ftr-013
 type: feature
 title: Reprendre une question depuis l’accueil du produit
 status: done
-opportunity: null
-budget_days: null
 template_version: 8
 slice: reprise
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-012]
 ---

@@ -3,10 +3,10 @@ id: ftr-021
 type: feature
 title: Relier le code graph à la connaissance du produit
 status: draft
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-004, ftr-016]
 ---

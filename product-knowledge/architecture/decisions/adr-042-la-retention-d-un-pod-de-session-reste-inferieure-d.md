@@ -6,8 +6,8 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
-decided_by: Product owner d'agf-studio
 accepted_on: 2026-11-25
+decided_by: Product owner d'agf-studio
 ---
 
 # adr-042 · La rétention d'un pod de session reste inférieure d'un jour à la durée de l'autorité de son conteneur de sortie, d'une seule source

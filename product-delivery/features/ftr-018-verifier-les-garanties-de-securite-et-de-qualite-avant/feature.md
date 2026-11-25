@@ -3,10 +3,10 @@ id: ftr-018
 type: feature
 title: Vérifier les garanties de sécurité et de qualité avant mise à disposition
 status: draft
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: []
 ---

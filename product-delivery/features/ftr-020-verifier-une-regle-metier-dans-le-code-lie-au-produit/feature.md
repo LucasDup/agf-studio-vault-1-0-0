@@ -3,10 +3,10 @@ id: ftr-020
 type: feature
 title: Vérifier une règle métier dans le code lié au produit
 status: draft
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-004]
 ---

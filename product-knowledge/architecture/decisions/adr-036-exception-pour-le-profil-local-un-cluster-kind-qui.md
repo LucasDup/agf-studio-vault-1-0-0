@@ -6,9 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: adr-035
+accepted_on: 2026-11-25
 decided_by: Product owner d'agf-studio
 review_before: 2027-02-24
-accepted_on: 2026-11-25
 ---
 
 # adr-036 · Exception pour le profil local : un cluster kind qui reproduit EKS, où le back end tourne comme un Deployment du cluster, remplace Docker piloté par la socket

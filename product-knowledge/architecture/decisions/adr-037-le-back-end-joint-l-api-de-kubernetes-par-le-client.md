@@ -6,8 +6,8 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
-decided_by: Product owner d'agf-studio
 accepted_on: 2026-11-25
+decided_by: Product owner d'agf-studio
 ---
 
 # adr-037 · Le back end joint l'API de Kubernetes par le client HTTP du JDK, sans bibliothèque cliente, par son seul adaptateur Kubernetes

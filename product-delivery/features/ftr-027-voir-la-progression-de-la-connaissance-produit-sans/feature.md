@@ -3,10 +3,10 @@ id: ftr-027
 type: feature
 title: Voir la progression de la connaissance produit sans bloquer le travail
 status: ready
-opportunity: null
-budget_days: null
 template_version: 8
 slice: progression-documentation
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-002, ftr-005, ftr-015]
 ---

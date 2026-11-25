@@ -3,10 +3,10 @@ id: ftr-003
 type: feature
 title: Lire la connaissance de son produit
 status: done
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: []
 ---

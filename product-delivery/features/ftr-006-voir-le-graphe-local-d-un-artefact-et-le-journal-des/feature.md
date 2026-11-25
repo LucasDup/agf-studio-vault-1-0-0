@@ -3,10 +3,10 @@ id: ftr-006
 type: feature
 title: "Voir le graphe local d'un artefact et le journal des décisions"
 status: done
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-003]
 ---

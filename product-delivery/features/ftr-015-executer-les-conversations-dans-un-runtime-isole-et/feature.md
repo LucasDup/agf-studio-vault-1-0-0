@@ -3,10 +3,10 @@ id: ftr-015
 type: feature
 title: Exécuter les conversations dans un runtime isolé et durable
 status: in-progress
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-002]
 ---

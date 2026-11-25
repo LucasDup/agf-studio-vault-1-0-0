@@ -3,10 +3,10 @@ id: ftr-014
 type: feature
 title: Faire évoluer son produit sur la plateforme partagée
 status: draft
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: [out-001]
 depends_on: [ftr-001, ftr-015]
 ---

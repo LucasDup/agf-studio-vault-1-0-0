@@ -6,8 +6,8 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
-decided_by: Product owner d'agf-studio
 accepted_on: 2026-11-25
+decided_by: Product owner d'agf-studio
 ---
 
 # adr-040 · Le filtre seccomp commun ne vise que les arguments réseau, refuse par un errno propre, et Landlock n'emploie que l'ABI 6, sur kind comme sur EKS

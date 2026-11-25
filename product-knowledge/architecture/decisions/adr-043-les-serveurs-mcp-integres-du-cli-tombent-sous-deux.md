@@ -6,8 +6,8 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
-decided_by: Product owner d'agf-studio
 accepted_on: 2026-11-25
+decided_by: Product owner d'agf-studio
 ---
 
 # adr-043 · Les serveurs MCP intégrés du CLI tombent sous deux barrières : l'option du superviseur du pod et la vérification de SessionConfigFactory

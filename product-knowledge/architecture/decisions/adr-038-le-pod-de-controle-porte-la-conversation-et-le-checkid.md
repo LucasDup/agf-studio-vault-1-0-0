@@ -6,8 +6,8 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
-decided_by: Product owner d'agf-studio
 accepted_on: 2026-11-25
+decided_by: Product owner d'agf-studio
 ---
 
 # adr-038 · Le Job de contrôle, son pod et son secret portent la conversation et le checkId, jamais le requestId de la fusion

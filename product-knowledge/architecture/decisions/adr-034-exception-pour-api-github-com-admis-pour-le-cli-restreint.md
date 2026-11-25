@@ -6,9 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-11-25
 decided_by: Product owner d'agf-studio
 review_before: 2027-02-24
-accepted_on: 2026-11-25
 ---
 
 # adr-034 · Exception pour api.github.com : admis pour le CLI, restreint à quatre GET sans corps par un proxy du pod qui le déchiffre

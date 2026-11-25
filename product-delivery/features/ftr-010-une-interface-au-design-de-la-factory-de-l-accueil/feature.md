@@ -3,10 +3,10 @@ id: ftr-010
 type: feature
 title: Une interface au design de la factory, de l'accueil au diff
 status: done
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on:
   - ftr-003

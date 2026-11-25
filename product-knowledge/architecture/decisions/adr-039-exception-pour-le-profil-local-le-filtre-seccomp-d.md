@@ -6,9 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-11-25
 decided_by: Product owner d'agf-studio
 review_before: 2027-02-24
-accepted_on: 2026-11-25
 ---
 
 # adr-039 · Exception pour le profil local : sur kind, le filtre seccomp commun d'adr-033 admet l'architecture native du poste, aarch64 sur un poste ARM, EKS restant en x86_64

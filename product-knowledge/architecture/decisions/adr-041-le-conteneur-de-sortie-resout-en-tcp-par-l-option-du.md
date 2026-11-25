@@ -6,8 +6,8 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
-decided_by: Product owner d'agf-studio
 accepted_on: 2026-11-25
+decided_by: Product owner d'agf-studio
 ---
 
 # adr-041 · Le conteneur de sortie résout en TCP par l'option use-vc du pod et refuse, après résolution, les adresses de lien local et de métadonnées

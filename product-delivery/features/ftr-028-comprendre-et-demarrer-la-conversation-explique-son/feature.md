@@ -3,10 +3,10 @@ id: ftr-028
 type: feature
 title: "Comprendre et démarrer : la conversation explique son état, l'accueil guide en quelques lignes, l'interface parle le langage du métier"
 status: done
-opportunity: null
-budget_days: null
 template_version: 8
 slice: premier-usage
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: [ftr-010, ftr-011, ftr-013]
 ---

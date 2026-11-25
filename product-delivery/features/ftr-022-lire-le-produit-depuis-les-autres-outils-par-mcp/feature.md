@@ -3,10 +3,10 @@ id: ftr-022
 type: feature
 title: Lire le produit depuis les autres outils par MCP
 status: draft
-opportunity: null
-budget_days: null
 template_version: 8
 slice: null
+budget_days: null
+opportunity: null
 outcomes: []
 depends_on: []
 ---
