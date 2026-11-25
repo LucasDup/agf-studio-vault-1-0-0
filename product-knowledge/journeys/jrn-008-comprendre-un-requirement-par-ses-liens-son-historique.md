@@ -22,7 +22,7 @@ La journey réussit quand le business analyst peut dire pourquoi le requirement 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Choisit le requirement dans la liste des artefacts du vault ouvert | La page du requirement s'affiche avec son titre et son type | req-016#ac1 | [document] req-016 |
 | s2 | Lit le corps du requirement | L'énoncé et les critères d'acceptation sont rendus, avec le chemin du fichier source | req-018, req-019 | [document] req-018, req-019 |

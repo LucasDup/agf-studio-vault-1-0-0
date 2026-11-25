@@ -21,7 +21,7 @@ La journey réussit quand le product owner a une idée de l'état du produit et 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Ouvre l'application | L'espace s'ouvre sur le récapitulatif du produit ; l'arbre permet d'accéder aux artefacts | cap-acces, req-028#ac2, cap-navigation | [déclaré] Séance du 2026-10-29, experience#d19 et experience#d20 |
 | **s2** | **Lit l'aperçu du vault** | **Comprend où en est le produit et repère un travail à reprendre ; le détail des comptes et des invitations reste à préciser** | **req-030, cap-consultation** | [déclaré] Séance du 2026-10-29, experience#d20 |

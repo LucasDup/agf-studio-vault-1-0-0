@@ -22,7 +22,7 @@ La journey se termine quand l'Auditeur a téléchargé l'archive forensique du p
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Se connecte par l'annuaire de la banque. | Le « Cockpit forensique » compte les « Dépôts injoignables » et leur synchronisation en échec. | cap-acces | `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.html`) |
 | s2 | Repère la tuile du projet et clique dessus. | La tuile du projet porte l'avertissement « Dépôt Git inaccessible » et la liste des artefacts du projet s'ouvre. | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/project-tile/project-tile.component.html`) |

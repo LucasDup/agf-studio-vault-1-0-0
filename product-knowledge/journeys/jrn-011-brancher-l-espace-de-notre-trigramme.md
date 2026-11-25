@@ -23,7 +23,7 @@ Au départ, l'espace du trigramme n'est pas branché.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Se connecte avec son compte GitHub d'entreprise | Sur le poste, l'écran où il colle son jeton GitHub, puis l'espace du trigramme démo ; sur le serveur, le SSO de l'entreprise, puis la liste des espaces auxquels il a accès | req-058#ac1, req-042, cap-acces | [document] req-058, req-042 |
 | s2 | Ouvre l'espace de son trigramme | Son guide de premier usage s'ouvre sur la première étape non faite, celle des connexions | req-046#ac1 | [document] req-046 |

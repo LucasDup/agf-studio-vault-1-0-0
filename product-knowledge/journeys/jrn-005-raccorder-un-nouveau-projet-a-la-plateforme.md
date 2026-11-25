@@ -22,7 +22,7 @@ La journey se termine quand le projet est onboardé, ses artefacts sont indexés
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Ouvre l'écran « Provisioning » de l'administration. | Les projets déjà onboardés s'affichent avec leur état de synchronisation, et deux actions : « Onboarder un nouveau projet » et « Journal système ». | cap-acces, cap-administration | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/provisioning/provisioning.component.html`) |
 | s2 | Clique sur « Onboarder un nouveau projet ». | Un formulaire en quatre étapes s'ouvre : « Identité projet », « Source Git & credentials Vault », « Mapping rôles ↔ groupes Ping Identity », « Récapitulatif & validation ». | cap-administration | `[observé]` (`bmad-ihm:frontend/src/app/features/admin/onboarding-wizard/onboarding-wizard.component.html`) |

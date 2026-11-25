@@ -21,7 +21,7 @@ La journey réussit quand le product owner lit, pour chaque repository lié, son
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Ouvre l'application | L'aperçu de l'espace déclaré dans la configuration s'affiche (le choix entre plusieurs espaces est celui de la tranche partagée) | cap-acces, req-028#ac2 | [document] req-028 |
 | s2 | Parcourt son vault | Le vault s'ouvre sur son aperçu, avec la liste de ses artefacts dessous | req-028#ac2, req-030#ac1 | [document] req-028, req-030 |

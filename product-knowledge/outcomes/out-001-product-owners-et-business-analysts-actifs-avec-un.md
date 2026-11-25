@@ -21,13 +21,13 @@ Le PM écrit cette section au prochain changement de l'outcome.
 
 ## Indicateur
 
-| Version | Formule | Population | Période | Unité | Sens d'amélioration | Source | Depuis |
+| Version | Formule | Population | Période | Unité | Direction souhaitée | Source | Depuis |
 |---|---|---|---|---|---|---|---|
 | v1 | nombre de pseudonymes distincts, sans distinction de rôle (`out-001#d3`), qui ont eu au moins une conversation avec un agent de la méthode dans agf-studio pendant la semaine ; une semaine sans donnée de mesure n'est pas comptée à zéro mais signalée comme manquante. | les utilisateurs qui ont accès à au moins un espace ; les comptes de test sont exclus ; l'équipe d'agf-studio est comptée, son espace étant le premier ouvert (prd#d16) ; un utilisateur présent dans plusieurs espaces compte une fois. | semaine calendaire, du lundi au dimanche, fuseau Europe/Paris `[déclaré]` (product owner d'agf-studio, 2026-10-21). | nombre d'utilisateurs, entier. | hausse | les événements d'usage écrits par le UsageEventPort d'adr-018, chacun avec le pseudonyme stable de son utilisateur et sans rôle (`req-054`, `cap-mesure-usage#d3`) ; out-001 se construit à partir de ces journaux, sans route de lecture ni contrat ; la mesure n'existe pas encore. ; product owner d'agf-studio `[déclaré]` (product owner d'agf-studio, 2026-10-21) | à préciser [hypothèse] |
 
 ## Référence
 
-| Indicateur | Valeur de départ | Date | Origine |
+| Indicateur | Valeur | Date | Origine |
 |---|---|---|---|
 | v1 | 0 utilisateur par semaine, agf-studio n'ayant pas encore de discussion avec les agents `[observé]` (PRD, « Ce que le produit fait aujourd'hui »). | à préciser [hypothèse] | [observé] |
 

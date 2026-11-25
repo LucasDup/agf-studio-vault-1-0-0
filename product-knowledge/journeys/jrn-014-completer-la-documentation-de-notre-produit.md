@@ -21,7 +21,7 @@ Au départ, la connaissance produit n'a qu'une partie de ses types d'artefacts.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Entre dans l'espace | La progression : pour chaque type de la connaissance produit, dans l'ordre de la méthode, un compte « faits / total » lu sur les statuts (« PRD complet », « 0/6 », « 30/50 ») | cap-acces, req-047#ac1, req-047#ac5 | [document] req-047 |
 | s2 | Choisit le prochain type manquant dans la progression | La conversation avec le super agent s'ouvre, qui prend la voix de l'agent qui écrit ce type | cap-super-agent, req-047#ac4 | [document] req-047 |

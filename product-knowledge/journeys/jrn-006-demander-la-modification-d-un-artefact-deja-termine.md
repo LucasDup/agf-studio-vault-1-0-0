@@ -22,7 +22,7 @@ La journey se termine quand la demande est validée et que l'artefact d'origine 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Ouvre l'artefact au statut `done` depuis la liste des artefacts du projet. | La page de l'artefact affiche son contenu, ses métadonnées et un bouton « Demander modification ». | cap-consultation, cap-demandes-modification | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-detail/artifact-detail.component.html`) |
 | s2 | Clique sur « Demander modification ». | La fenêtre « Demander une modification » s'ouvre avec les champs Titre, Description, Impact et, non modifiable, l'artefact parent. | cap-demandes-modification | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/change-request-form/change-request-form.component.html`) |

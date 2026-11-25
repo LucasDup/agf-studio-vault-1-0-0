@@ -119,7 +119,7 @@ Le produit est destiné au navigateur sur poste de travail uniquement `[déclar�
 
 ## Outcomes
 
-| Outcome | Rôle | Indicateur | Cible | Échéance |
+| Outcome | Rôle | Indicateur (version · unité) | Cible | Date cible |
 |---|---|---|---|---|
 | out-001 « Product owners et business analysts actifs avec un agent chaque semaine » | north star | v1 · nombre d'utilisateurs, entier. | tranche locale : chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine, pendant quatre semaines consécutives ; tranche partagée : un trigramme pilote actif chaque semaine `[déclaré]` (product owner d'agf-studio, 2026-10-21 ; `prd#q23`) | tranche locale : quatre semaines consécutives comptées à partir de la première semaine entière qui suit le passage de ftr-002 à `done` ; tranche partagée : la date est fixée au démarrage de la tranche partagée `[déclaré]` (même source) |
 

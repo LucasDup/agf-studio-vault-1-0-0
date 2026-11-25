@@ -22,7 +22,7 @@ Au départ, l'espace est branché mais vide de connaissance produit.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Se connecte et entre dans l'espace, depuis le message de l'utilisateur de l'espace | Le super agent l'accueille et son guide s'ouvre sur la première étape non faite, avec celles que l'équipe a déjà faites montrées faites | cap-acces, cap-super-agent, req-046#ac1, req-046#ac2 | [document] req-046 |
 | s2 | Suit l'étape « voici les repositories liés » | Les repositories liés à l'espace, avec le rôle de chacun ; l'étape est faite dès qu'un repository est lié | req-027, req-046#ac2 | [document] req-027, req-046 |

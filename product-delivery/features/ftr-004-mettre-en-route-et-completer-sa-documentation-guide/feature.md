@@ -22,7 +22,7 @@ Les product owners et les business analysts d'un trigramme font ce travail ensem
 
 L'équipe d'un trigramme passe d'un espace branché à une documentation complète en suivant le setup guidé et la progression, sans aide extérieure.
 
-| KPI | Valeur de départ | Cible | Date cible | Garde-fou |
+| Outcome | Référence | Cible | Date cible | Garde-fou |
 |---|---|---|---|---|
 | out-001 | référence de out-001 | chaque membre de l'équipe d'agf-studio actif avec un agent pendant la mise en route `[hypothèse]` | quatre semaines consécutives après le passage de ftr-002 à `done` (`out-001#d1`) | rétention à 4 semaines, nommée dans out-001 |
 

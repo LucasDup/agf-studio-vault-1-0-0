@@ -22,7 +22,7 @@ La journey part de la connexion de l'Auditeur et se termine quand l'archive est 
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Se connecte par l'annuaire de la banque. | Il arrive sur le « Cockpit forensique » : nombre de projets sous supervision, dépôts injoignables, intégrité de la chaîne. | cap-acces | `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.html`) |
 | s2 | Clique sur la tuile du projet contrôlé. | La liste des artefacts du projet s'ouvre, avec filtres de statut, de phase et de type. | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html`) |

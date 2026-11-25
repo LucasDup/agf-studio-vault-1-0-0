@@ -21,7 +21,7 @@ Au départ, la demande n'existe que dans les notes du product owner.
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Entre dans l'espace de son trigramme | L'aperçu du produit et la progression de l'espace | cap-acces, cap-consultation | [hypothèse] Situation illustrative décrite dans le contexte |
 | s2 | Ouvre la capability concernée | Sa page, ses requirements, ses liens et son graphe local | cap-consultation, cap-navigation | [hypothèse] Situation illustrative décrite dans le contexte |

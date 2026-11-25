@@ -22,7 +22,7 @@ La conservation des journaux de la méthode est exclue depuis le retrait de req-
 
 Les membres d'une équipe retrouvent leurs conversations sur le serveur partagé, reprennent celles dont l'exécution est suspendue et distinguent un abandon définitif ou une perte de travail ; l'équipe mesure `out-001` à partir de ces conversations.
 
-| KPI | Valeur de départ | Cible | Date cible | Garde-fou |
+| Outcome | Référence | Cible | Date cible | Garde-fou |
 |---|---|---|---|---|
 | out-001 | référence de out-001 (0 par semaine) | chaque membre de l'équipe d'agf-studio actif avec le super agent chaque semaine, pendant quatre semaines consécutives `[déclaré]` (`out-001#d1`) | les quatre semaines consécutives comptées à partir de la première semaine entière qui suit le passage de ftr-014 à `done` | repris de ftr-002 (`out-001#d1`) |
 

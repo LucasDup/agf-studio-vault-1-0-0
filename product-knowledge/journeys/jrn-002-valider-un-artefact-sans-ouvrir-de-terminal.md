@@ -23,7 +23,7 @@ La journey se termine quand l'approbation figure dans l'historique de l'artefact
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Se connecte par l'annuaire de la banque. | Il arrive sur « Mes artefacts à valider », avec ses projets et le tableau « À valider ». | cap-acces | `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/validator-dashboard/validator-dashboard.component.html`) |
 | s2 | Repère l'artefact dans le tableau « À valider » et clique sur « Ouvrir ». | La page de l'artefact s'ouvre. | cap-consultation | `[observé]` (même fichier) |

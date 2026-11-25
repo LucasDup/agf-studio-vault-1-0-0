@@ -22,7 +22,7 @@ La journey se termine quand le Validateur sait qui doit approuver à sa place et
 
 ## Étapes
 
-| Étape | Action de l'utilisateur | Résultat visible | Requirements | Origine |
+| Étape | Action du protagoniste | Résultat visible | Requirements | Origine |
 |---|---|---|---|---|
 | s1 | Rouvre l'artefact en revue dont il est l'auteur du commit. | La page de l'artefact affiche « Commenter », « Rejeter » et « Approuver ». | cap-consultation | `[observé]` (`bmad-ihm:frontend/src/app/shared/components/approval-cta-cluster/approval-cta-cluster.component.html`) |
 | **s2** | Essaie d'utiliser « Approuver ». | « Approuver » est grisé, et son infobulle explique que l'auteur ne peut pas approuver son propre artefact. | cap-validation | `[observé]` (même fichier) |
