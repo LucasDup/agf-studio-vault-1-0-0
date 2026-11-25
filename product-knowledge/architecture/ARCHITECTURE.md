@@ -321,6 +321,10 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-02
+- **q53** · 2026-11-25 · open · Dans le profil local sur kind (adr-035), comment le back end atteint-il l'API du cluster depuis son conteneur, et comment le Job de session reçoit-il les secrets, le contrôle avant fusion et les volumes sans la socket du moteur ? [hypothèse] : mêmes gabarits que sur EKS (secrets Kubernetes, Job de contrôle), kubeconfig du compte de service limité au namespace de sessions.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
 
 ## Décisions
 
