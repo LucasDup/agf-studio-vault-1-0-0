@@ -58,8 +58,6 @@ La story est restreinte à c1 à c4 : les anciens c5 à c9 (preuves avec le vrai
 - adr-020 — politique effective et runtime méthode 0.11 acceptés
 - agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/agent/SessionConfigFactory.java — prototype e76f2c4 à réconcilier, pas preuve de configuration effective
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -113,6 +111,8 @@ La story est restreinte à c1 à c4 : les anciens c5 à c9 (preuves avec le vrai
 - **d17** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par analyst (mandat du product owner, c1 à c4 et exceptions sty-020#d15)
   - Décidé par : analyst (mandat du product owner, c1 à c4 et exceptions sty-020#d15)
+
+## Questions ouvertes
 
 ## Trace
 

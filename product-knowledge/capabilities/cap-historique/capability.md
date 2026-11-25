@@ -42,8 +42,6 @@ without_journey: null
 - Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, transcription : « voir l'historique d'un artefact au fil du temps en utilisant l'historique git […] une sorte de diff en ligne » ; décision 3) `[déclaré]`
 - `agf-method/conventions.md`, section « The shared history » : l'historique partagé est `product-delivery/history/<nom>.md`, écrit par les scripts `[document]`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut active confirmé : la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71). ; L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier. ; Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.
@@ -55,3 +53,5 @@ without_journey: null
 - **d3** · 2026-10-21 · [déclaré] (product owner d'agf-studio, 2026-10-21) L'auteur d'une modification est montré tel que git l'enregistre, puisque les commits d'un espace portent l'identité de l'utilisateur qui a demandé le changement (prd#d30) ; le nommage par rôle de la méthode vaut pour le texte des artefacts, pas pour l'écran d'historique.
   - Raison : Le cadrage demande « qui a modifié » [déclaré] et adr-017 montre l'auteur tel que git l'enregistre ; la règle de la méthode qui désigne les personnes par leur rôle porte sur le texte des artefacts (agf-method/conventions.md). Répond à cap-historique#q2.
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+
+## Questions ouvertes

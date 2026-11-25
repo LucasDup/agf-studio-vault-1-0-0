@@ -44,10 +44,10 @@ without_journey: null
 - Code : `bmad-ihm:db/migration/V000000000007__add_sync_tracking_to_projects.sql` `[observé]`
 - Planification : BMAD PRD, FR27, FR28, FR29, FR30, FR31, FR32, FR33, FR34, FR35, FR36 (2026-10-14) `[document]`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun requirement du dossier n'est `proposed` ou `active`. ; Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. ; Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. ; `cap-nfr` ne peut jamais être retirée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+
+## Questions ouvertes

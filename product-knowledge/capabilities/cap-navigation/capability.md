@@ -48,8 +48,6 @@ without_journey: null
 - Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, transcription : « voir tous les artefacts reliés, avec un petit graphe sur le côté » et « le graphe global de tous les artefacts », ce dernier « plus pour le plaisir qu'autre chose ») `[déclaré]`
 - `agf-method/help/artefacts.md`, section Les liens `[document]`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Une mention d'ID dans le corps d'un artefact n'est pas un lien : seuls les champs de lien du frontmatter forment les liens et les graphes.
@@ -67,3 +65,5 @@ without_journey: null
 - **d5** · 2026-11-11 · La ligne de frontière sur l'arbre est corrigée en place : « l'arbre Méthode et dossiers du vault, écrits tels que la méthode les renvoie » remplace « l'arbre Méthode, Product Knowledge et Product Delivery ». Le périmètre ne change pas ; le libellé suit la décision du product owner du 2026-11-11 (req-109 remplace req-076).
   - Raison : Les noms Product Knowledge et Product Delivery sont des noms d'affichage retirés jusqu'à ce que la méthode les fournisse (req-076#d4) ; la frontière nommait encore l'ancien arbre.
   - Décidé par : exécution headless
+
+## Questions ouvertes

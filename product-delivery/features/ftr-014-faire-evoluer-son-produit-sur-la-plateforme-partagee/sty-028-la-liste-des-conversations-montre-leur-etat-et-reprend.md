@@ -44,8 +44,6 @@ L'utilisateur retrouve ses conversations autorisées, reprend une exécution sus
 - `sc-016`
 - req-053#d3 — réconciliation de la cible avec les décisions plus récentes
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -84,3 +82,5 @@ L'utilisateur retrouve ses conversations autorisées, reprend une exécution sus
 - **d12** · 2026-11-05 · adr-028 remplace adr-024 (acceptée le 2026-11-05) ; les règles citées sont inchangées, seul l'ordre de la clôture change. Décidé par : Analyst.
   - Raison : adr-024 est devenu superseded à l'acceptation d'adr-028 (VLT-07) ; la citation du ticket suit l'ADR en vigueur.
   - Décidé par : analyst
+
+## Questions ouvertes

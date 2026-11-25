@@ -40,8 +40,6 @@ without_journey: null
 
 - Cadrage d'agf-studio, product owner d'agf-studio, 2026-10-20 (`src-001`, transcription : « Idéalement, pouvoir discuter avec le super agent sur le côté, pour interagir directement avec ces artefacts » ; décision 7) `[déclaré]`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut active confirmé : la capability passe de `draft` à `active` une fois que l'analyste a approuvé le squelette de capability ; `agf-onboarding` crée la capability directement `active`, après l'approbation de toute la liste par l'analyste (D71). ; L'identifiant est `cap-<nom-descriptif>` (ASCII en minuscules, mot français), unique et identique au nom du dossier ; `cap-nfr` est réservé aux non-functional requirements du produit entier. ; Le squelette de capability énonce une intention et au moins une ligne d'inclusion ou d'exclusion ; le signal de succès et les utilisateurs servis sont facultatifs.
@@ -61,3 +59,5 @@ _1 décision remplacée, voir l'historique._
   - Raison : Décisions du product owner d'agf-studio [déclaré] (2026-10-20) : prd#d34 (un seul agent, la voix des autres) et prd#d32 (deux tranches). Écart avec la méthode, où le Supervisor n'écrit aucun artefact (agf-method/help/agents.md) : porté par la configuration d'agf-method de l'espace (adr-020) et remonté en feedback à agf-method.
   - Alternatives écartées : Un sélecteur d'agent : écarté par le product owner.
   - Décidé par : product owner d'agf-studio
+
+## Questions ouvertes

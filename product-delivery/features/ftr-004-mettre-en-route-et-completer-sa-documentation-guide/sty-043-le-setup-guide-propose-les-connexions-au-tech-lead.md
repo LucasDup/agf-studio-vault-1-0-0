@@ -39,8 +39,6 @@ Un utilisateur ouvre son propre guide sur la première étape non faite et peut 
 - `contracts/space-setup.yaml` (ftr-004) — les routes `getSpaceSetup` et `updateSpaceSetup`, à mettre en œuvre par le back end (ftr-004#q7)
 - `ftr-007`, `sty-089` — fondation persistante de l'espace, qui remplace l'ancienne hypothèse de sty-043#d4 sur ftr-001
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · `requirements` is not empty, or the description says why the story is delivery-only (migration, flag, set-up).
@@ -64,3 +62,5 @@ Un utilisateur ouvre son propre guide sur la première étape non faite et peut 
 - **d7** · 2026-11-01 · Préparation demandée par le coordinateur : quatre étapes, ordre libre, utilisateur de l'espace, agrégat fourni par ftr-007/sty-089 ; cette nouvelle préparation reste draft et ne reprend pas les anciens verdicts comme acceptation. [déclaré]
   - Raison : Remise en cohérence explicitement demandée par le coordinateur ; les décisions historiques restent traçables et une nouvelle revue est requise.
   - Décidé par : exécution headless
+
+## Questions ouvertes

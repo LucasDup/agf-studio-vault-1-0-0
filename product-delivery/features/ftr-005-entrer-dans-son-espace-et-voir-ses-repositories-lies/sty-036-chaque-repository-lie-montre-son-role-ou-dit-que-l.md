@@ -41,8 +41,6 @@ Un product owner ou un business analyst lit le rôle de chaque repository lié, 
 - contrat repositories (`repositories.yaml`) — champ `role`, `null` quand l'architecture ne décrit pas le repository
 - `sc-009`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -75,6 +73,8 @@ _2 décisions remplacées, voir l'historique._
 - **d11** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Questions ouvertes
 
 ## Trace
 

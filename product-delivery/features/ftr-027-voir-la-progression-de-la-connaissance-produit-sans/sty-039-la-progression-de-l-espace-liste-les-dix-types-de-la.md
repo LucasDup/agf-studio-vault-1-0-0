@@ -54,8 +54,6 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
 - `agf-studio-back:src/main/java/fr/bpifrance/agfstudio/application/GetVaultOverviewService.java` — lecture existante à étendre sans changer vault-overview
 - `sc-015`, `sc-015#st2`, `sc-015#st3`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -97,3 +95,5 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
 - **d13** · 2026-11-01 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Questions ouvertes

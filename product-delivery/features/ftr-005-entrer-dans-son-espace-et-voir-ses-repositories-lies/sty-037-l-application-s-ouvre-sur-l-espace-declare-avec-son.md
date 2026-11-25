@@ -52,8 +52,6 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
 - `sc-001`, `sc-001#st1`, `sc-002`, `sc-009`
 - `ftr-005#d19`, `sc-001#st2` — ce qui s'ouvre quand le poste déclare zéro ou plusieurs espaces
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -86,6 +84,8 @@ _1 décision remplacée, voir l'historique._
 - **d10** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Questions ouvertes
 
 ## Trace
 

@@ -64,8 +64,6 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 - adr-004 — le fichier OpenAPI du dépôt du back end et sa création par la première story
 - architecture#q34 — les paquets du back end ne sont pas encore fixés ; cette story n'en choisit aucun au-delà de ce que ses critères demandent
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -107,6 +105,8 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
 - **d13** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+
+## Questions ouvertes
 
 ## Trace
 

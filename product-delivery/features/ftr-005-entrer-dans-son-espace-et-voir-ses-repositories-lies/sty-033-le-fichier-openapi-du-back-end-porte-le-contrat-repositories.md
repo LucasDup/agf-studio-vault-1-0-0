@@ -38,8 +38,6 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
 - adr-004 — le contrat d'une feature s'écrit d'abord dans son dossier
 - contrat repositories (`repositories.yaml`) — liste des repositories liés d'un vault
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -75,6 +73,8 @@ _2 décisions remplacées, voir l'historique._
 - **d12** · 2026-10-22 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Questions ouvertes
 
 ## Trace
 

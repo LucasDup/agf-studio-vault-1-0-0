@@ -36,8 +36,6 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 - `sc-009`, `sc-009#st1`
 - `ftr-005#d21` — la sortie de la configuration du vault ne se journalise pas
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -73,6 +71,8 @@ _1 décision remplacée, voir l'historique._
 - **d11** · 2026-10-23 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par reviewer
   - Décidé par : reviewer
+
+## Questions ouvertes
 
 ## Trace
 

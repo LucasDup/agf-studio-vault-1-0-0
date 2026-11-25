@@ -23,10 +23,6 @@ Quand l'utilisateur abandonne explicitement une conversation après confirmation
 Si le travail nécessaire à une reprise est définitivement perdu, alors le système doit signaler la perte sans créer une conversation vide de remplacement.
 Si l'inactivité ou la rétention d'exécution est atteinte, alors le système doit suspendre l'exécution et conserver la possibilité de reprise du travail sauvegardé, sans présenter cette suspension comme un abandon volontaire.
 
-## Sources
-
-- adr-024 et adr-025 acceptées le 2026-11-01 [document] distinguent la durée du pod de celle de la conversation et suppriment les branches après clôture explicite ; elles remplacent pour la cible les décisions de rétention du 2026-10-21 citées dans les anciennes revues. La v1 éphémère livrée reste inchangée ; la cible est portée par ftr-014 sur le runtime ftr-015.
-
 ## Critères d'acceptation
 
 ### ac1 · La liste montre l'état de chaque conversation
@@ -76,6 +72,10 @@ Quand l'exécution est arrêtée pour inactivité ou rétention
 Alors la liste montre une exécution suspendue et propose sa reprise
 Et aucun de ses changements n'est fusionné dans la branche principale du vault
 ```
+
+## Sources
+
+- adr-024 et adr-025 acceptées le 2026-11-01 [document] distinguent la durée du pod de celle de la conversation et suppriment les branches après clôture explicite ; elles remplacent pour la cible les décisions de rétention du 2026-10-21 citées dans les anciennes revues. La v1 éphémère livrée reste inchangée ; la cible est portée par ftr-014 sur le runtime ftr-015.
 
 ## Décisions
 

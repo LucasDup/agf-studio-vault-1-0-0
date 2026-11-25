@@ -34,8 +34,6 @@ Un product owner ouvre l'historique d'un artefact et lit ses modifications, de l
 - contrat artifact-history (`artifact-history.yaml`) — historique d'un artefact
 - `sc-006`, `sc-006#st1`, `sc-006#st4`, `design#cp7`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-21 · The title says what exists or works when the story is done, and the description is one sentence.
@@ -65,3 +63,5 @@ Un product owner ouvre l'historique d'un artefact et lit ses modifications, de l
 - **d9** · 2026-10-21 · Passage au statut done confirmé : Chaque critère cité et chaque vérification propre à la story a été vérifié, ou une exception acceptée est enregistrée dans une décision. ; La story n'est jamais remise au goût d'un template plus récent une fois `done`.
   - Raison : confirmé par coordinateur (délégation du product owner, 2026-10-21)
   - Décidé par : coordinateur (délégation du product owner, 2026-10-21)
+
+## Questions ouvertes

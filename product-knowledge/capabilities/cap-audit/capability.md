@@ -43,10 +43,10 @@ without_journey: null
 - Code : `bmad-ihm:backend/src/main/java/tech/bank/bmadihm/application/audit/ForensicExportService.java` `[observé]`
 - Planification : BMAD PRD, FR37, FR38, FR39, FR40, FR41 (2026-10-14) `[document]`
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun requirement du dossier n'est `proposed` ou `active`. ; Aucune feature `draft`, `validated`, `ready` ou `in-progress` n'a de requirements dans cette capability. ; Aucun KPI ou aucune opportunity `active` ne nomme encore cette capability comme périmètre ou comme capability touchée ; sinon ils sont d'abord repointés. ; `cap-nfr` ne peut jamais être retirée.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+
+## Questions ouvertes
