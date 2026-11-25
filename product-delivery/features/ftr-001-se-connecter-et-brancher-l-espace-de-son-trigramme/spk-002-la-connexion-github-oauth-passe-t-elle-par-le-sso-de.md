@@ -6,7 +6,6 @@ status: draft
 template_version: 3
 requirements: [req-041]
 depends_on: []
-role: null
 ---
 
 # spk-002 · La connexion GitHub OAuth passe-t-elle par le SSO de l'entreprise depuis le poste, ou faut-il demander une ouverture ?

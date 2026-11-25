@@ -5,7 +5,6 @@ title: "Liens d’un artefact"
 status: draft
 template_version: 2
 journeys: [jrn-007, jrn-008]
-prototype: null
 ---
 
 # sc-005 · Liens d’un artefact

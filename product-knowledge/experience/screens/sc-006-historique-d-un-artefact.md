@@ -5,7 +5,6 @@ title: "Historique d'un artefact"
 status: draft
 template_version: 2
 journeys: [jrn-008]
-prototype: null
 ---
 
 # sc-006 · Historique d'un artefact

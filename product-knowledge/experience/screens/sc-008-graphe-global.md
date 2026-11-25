@@ -5,7 +5,6 @@ title: "Graphe global"
 status: draft
 template_version: 2
 journeys: [jrn-009]
-prototype: null
 ---
 
 # sc-008 · Graphe global

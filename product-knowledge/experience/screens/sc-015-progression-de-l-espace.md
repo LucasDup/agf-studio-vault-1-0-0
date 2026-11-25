@@ -5,7 +5,6 @@ title: "Progression de l'espace"
 status: draft
 template_version: 2
 journeys: [jrn-012, jrn-014]
-prototype: null
 ---
 
 # sc-015 · Progression de l'espace

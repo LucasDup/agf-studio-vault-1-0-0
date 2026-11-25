@@ -5,7 +5,6 @@ title: "Repositories liés"
 status: draft
 template_version: 2
 journeys: [jrn-010, jrn-012]
-prototype: null
 ---
 
 # sc-009 · Repositories liés

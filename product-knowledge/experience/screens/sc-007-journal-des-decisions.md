@@ -5,7 +5,6 @@ title: "Journal des décisions"
 status: draft
 template_version: 2
 journeys: [jrn-008]
-prototype: null
 ---
 
 # sc-007 · Journal des décisions

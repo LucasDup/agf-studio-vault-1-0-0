@@ -5,7 +5,6 @@ title: "Mes conversations"
 status: draft
 template_version: 2
 journeys: [jrn-013]
-prototype: null
 ---
 
 # sc-016 · Mes conversations

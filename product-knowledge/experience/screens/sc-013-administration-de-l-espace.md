@@ -5,7 +5,6 @@ title: "Administration de l'espace"
 status: draft
 template_version: 2
 journeys: [jrn-011, jrn-012]
-prototype: null
 ---
 
 # sc-013 · Administration de l'espace

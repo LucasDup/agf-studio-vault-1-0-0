@@ -5,7 +5,6 @@ title: "Page d'un artefact"
 status: draft
 template_version: 2
 journeys: [jrn-007, jrn-008, jrn-009]
-prototype: null
 ---
 
 # sc-004 · Page d'un artefact

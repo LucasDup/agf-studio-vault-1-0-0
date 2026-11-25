@@ -5,7 +5,6 @@ title: "Conversation avec le super agent"
 status: draft
 template_version: 2
 journeys: [jrn-012, jrn-013, jrn-014]
-prototype: null
 ---
 
 # sc-010 · Conversation avec le super agent

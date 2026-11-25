@@ -5,7 +5,6 @@ title: "Coque commune et composants partagés de l'espace"
 status: draft
 template_version: 2
 journeys: [jrn-009, jrn-013, jrn-014]
-prototype: null
 ---
 
 # sc-017 · Coque commune et composants partagés de l'espace

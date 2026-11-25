@@ -6,7 +6,6 @@ status: done
 template_version: 3
 requirements: [req-056]
 depends_on: []
-role: null
 ---
 
 # spk-001 · Le Copilot SDK pilote un Copilot CLI en conteneur de session avec les agents et les skills d'agf-method

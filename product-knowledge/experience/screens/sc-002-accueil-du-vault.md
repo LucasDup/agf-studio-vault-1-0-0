@@ -5,7 +5,6 @@ title: "Accueil du vault"
 status: draft
 template_version: 2
 journeys: [jrn-007, jrn-009, jrn-010]
-prototype: null
 ---
 
 # sc-002 · Accueil du vault

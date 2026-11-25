@@ -5,7 +5,6 @@ title: "Liste des artefacts"
 status: draft
 template_version: 2
 journeys: [jrn-007, jrn-008, jrn-009]
-prototype: null
 ---
 
 # sc-003 · Liste des artefacts

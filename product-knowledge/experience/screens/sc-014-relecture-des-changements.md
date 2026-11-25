@@ -5,7 +5,6 @@ title: "Relecture des changements"
 status: draft
 template_version: 2
 journeys: [jrn-013, jrn-014]
-prototype: null
 ---
 
 # sc-014 · Relecture des changements
