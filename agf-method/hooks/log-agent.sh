@@ -122,6 +122,12 @@ fi
 if [[ "$runtime" == "vscode" && -n "$cs_entries" ]]; then
   write_request_records "$cs_entries" "$ts" || true
 fi
+
+# Per-call and per-checkpoint records (CLI only): from the session's events.jsonl, never any content.
+if [[ "$origin" == "cli" ]]; then
+  write_cli_request_records "$session_id" "$ts" || true
+  write_cli_session_records "$session_id" "$ts" || true
+fi
 }
 
 input_json=$(cat) || input_json=""

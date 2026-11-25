@@ -14,7 +14,7 @@ Trois sortes de logs sont enregistrées dans `agf-method/logs/`, sur votre poste
   Jamais un titre, un nom, un chemin ni un contenu.
 
 Le contenu de vos documents n'est pas enregistré.
-Pour chaque demande envoyée dans VS Code, le LLM, le nombre de tokens et les crédits sont enregistrés, jamais le contenu.
+Pour chaque demande envoyée dans VS Code ou Copilot CLI, le LLM, le nombre de tokens et les crédits sont enregistrés, jamais le contenu ; `agf-method logs usage` les lit et affiche la consommation par session, par skill (attribution approximative par tour) et par agent.
 
 ## La pseudonymisation, dite simplement
 

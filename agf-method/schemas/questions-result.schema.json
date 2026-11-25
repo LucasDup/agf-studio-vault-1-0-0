@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "VaultQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "artefact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact holding the question.",
+          "title": "Artefact"
+        },
+        "id": {
+          "description": "Qualified question reference.",
+          "title": "Id",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Question line.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Question text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "blocking": {
+          "description": "Whether the question blocks its artefact.",
+          "title": "Blocking",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "artefact",
+        "id",
+        "file",
+        "line",
+        "text",
+        "blocking"
+      ],
+      "title": "VaultQuestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "questions": {
+      "description": "Open questions of the vault, sorted by ID.",
+      "items": {
+        "$ref": "#/$defs/VaultQuestion"
+      },
+      "title": "Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "questions"
+  ],
+  "title": "QuestionsResult",
+  "type": "object"
+}

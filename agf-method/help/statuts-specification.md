@@ -32,7 +32,7 @@ Il est fonctionnel (`functional`) ou non fonctionnel (`non-functional`, avec cat
 | Statut | Ce que ça veut dire | Qui le fait passer et quand |
 |---|---|---|
 | `proposed` | Le comportement est voulu mais pas encore livré. | Création, par le Business Analyst, depuis une opportunity ou pour répondre à un besoin d'une feature. |
-| `active` | Le comportement existe : il est livré, ou il décrit le comportement actuel d'un produit existant (écrit alors `active` avec sa provenance). | **Calculé automatiquement, sans confirmation de personne** : quand chaque critère d'acceptation est cité par un ticket `done`. |
+| `active` | Le comportement existe : il est livré, ou il décrit le comportement actuel d'un produit existant (écrit alors `active` avec sa provenance). | **Calculé automatiquement, sans confirmation de personne** : quand chaque critère d'acceptation est cité par un ticket `done` ; ou, pour un comportement existant dont la provenance est vérifiée (`verified` à true, `direct-observation` ou `document`), quand une personne le confirme (`--confirm`), ce qui est enregistré comme une décision. |
 | `retired` | Le comportement n'est plus voulu : il est remplacé, ou supprimé. Statut final, le fichier est conservé. | Le Business Analyst : le requirement qui le remplace le fait passer `retired` dans le même changement. |
 
 ```text
@@ -52,12 +52,13 @@ proposed ◄──► active
 ## Journey
 
 Une journey raconte les étapes d'un utilisateur, un rôle dans une situation concrète, jamais une personne réelle.
+Elle décrit le produit visé, en vigueur une fois mergée : elle s'appuie aussi sur des requirements `proposed`.
 
 | Statut | Ce que ça veut dire | Qui le fait passer et quand |
 |---|---|---|
 | `draft` | La journey s'écrit. | Création, par l'UX Designer. |
-| `active` | Chaque étape a son identifiant, son action et son résultat visible, et s'appuie sur une capability ou un requirement qui existe. La journey a un temps fort et un chemin d'échec ou une alternative. | L'UX Designer, après validation. |
-| `retired` | La journey ne décrit plus le produit. Statut final. | L'UX Designer ; si d'autres artefacts s'appuient encore sur elle, la raison est écrite dans la journey. |
+| `active` | Chaque étape a son identifiant, son action et son résultat visible, et s'appuie sur une capability ou un requirement qui existe et n'est pas `retired` ; aucune question bloquante n'est ouverte. La journey a un Moment clé et un chemin d'échec ou une alternative. | L'UX Designer, après validation. |
+| `retired` | La journey ne décrit plus le produit. Statut final. | L'UX Designer, quand aucun écran qui n'est pas `retired` ne la nomme et qu'une décision dit pourquoi. |
 
 ```text
 draft ──► active ──► retired

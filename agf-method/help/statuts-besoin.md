@@ -1,4 +1,4 @@
-# Les statuts du besoin : opportunity, outcome, source, PRD, product glossary
+# Les statuts du besoin : opportunity, outcome, PRD, product glossary
 
 Ces artefacts décrivent ce que le métier demande et ce que le produit vise.
 Ils vivent dans `product-knowledge/` et le PM en est responsable.
@@ -45,17 +45,6 @@ draft ──► active ──► retired
 draft ──► retired
 ```
 
-## Source
-
-Une source est un fichier déposé dans l'inbox (compte rendu, export, courriel, document Word ou PDF) promu en artefact, avec son résumé, son auteur et sa date.
-Un artefact avancé (`validated`, `ready`, `in-progress`, `done`, `active` ou `accepted`) ne cite jamais un fichier de l'inbox : il cite la source, et le contrôle du vault le signale comme une erreur sinon.
-Avant ces statuts, ce n'est qu'un avertissement.
-
-| Statut | Ce que ça veut dire | Qui le fait passer et quand |
-|---|---|---|
-| `active` | La source est promue et peut servir de preuve. | Elle naît `active`, par la promotion d'un fichier de l'inbox, que lance le PM. |
-| `retired` | Une version plus récente de la source la remplace. Statut final. | Le PM, en promouvant de nouveau le fichier de l'inbox qui a changé. |
-
 ## PRD et product glossary
 
 Le PRD et le product glossary sont des documents vivants : un seul de chaque par produit, sans ID, mis à jour dans le temps.
@@ -63,8 +52,8 @@ Ce qui est mergé est en vigueur, donc il n'y a pas de statut `proposed` pour eu
 
 | Artefact | Statuts | Ce que doit être vrai pour qu'il soit `active` |
 |---|---|---|
-| PRD | `draft`, `active` | Plus aucun texte à remplacer ni `[hypothèse]` non résolue ; objectif, utilisateurs et périmètre (inclus et exclu) renseignés ; checklist validée ; aucune question bloquante ouverte. |
-| product glossary | `active` | Au moins un terme, chacun défini en une ou deux phrases sans reprendre le terme lui-même, sans doublon, par ordre alphabétique. |
+| PRD | `draft`, `active` | Plus aucun texte à remplacer ni commentaire de template ; aucune `[hypothèse]` hors des décisions et des questions ; finalité et utilisateurs renseignés, et une entrée dans le périmètre et une hors périmètre ; aucune question bloquante ouverte, vérifiées par le script ; checklist validée par une personne. |
+| product glossary | `active` | Aucune gate : `agf-method check` avertit d'un glossaire sans terme, d'une définition de plus de deux phrases ou qui reprend son terme, d'un terme en double, d'un « Voir aussi » qui n'est pas un terme et de termes qui ne sont pas par ordre alphabétique. |
 
 Un PRD reste `draft` pendant la documentation progressive d'un produit existant (`progressive-documentation.md`).
-Un terme renommé dans le product glossary garde l'ancien mot dans « synonymes à éviter ».
+Un terme renommé dans le product glossary garde l'ancien mot dans « À éviter ».

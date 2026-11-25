@@ -78,6 +78,18 @@
       },
       "title": "Opportunities",
       "type": "array"
+    },
+    "coverage": {
+      "default": "",
+      "description": "Ticket coverage of a proposed requirement: none, partial or expected (G-324).",
+      "title": "Coverage",
+      "type": "string"
+    },
+    "coverage_label": {
+      "default": "",
+      "description": "The coverage in the words users read, in French.",
+      "title": "Coverage Label",
+      "type": "string"
     }
   },
   "required": [

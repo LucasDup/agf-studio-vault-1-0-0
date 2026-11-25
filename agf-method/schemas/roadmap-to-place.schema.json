@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Opportunity ID, not dropped, that no roadmap line cites.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Opportunity title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "horizon": {
+      "anyOf": [
+        {
+          "enum": [
+            "now",
+            "next",
+            "later"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Its horizon, null when it has none.",
+      "title": "Horizon"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "horizon"
+  ],
+  "title": "RoadmapToPlace",
+  "type": "object"
+}

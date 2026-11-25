@@ -1,6 +1,81 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "RoadmapItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "ID of an artefact the roadmap line cites.",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its status, `delivered` for a computed delivered opportunity, null when the ID resolves to nothing.",
+          "title": "Status"
+        },
+        "finished": {
+          "description": "True when it is delivered or dropped: an opportunity delivered or dropped, a feature or ticket done or dropped, a requirement active or retired, a capability retired.",
+          "title": "Finished",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "finished"
+      ],
+      "title": "RoadmapItem",
+      "type": "object"
+    },
+    "RoadmapLine": {
+      "additionalProperties": false,
+      "properties": {
+        "horizon": {
+          "description": "Maintenant, Ensuite or Plus tard.",
+          "enum": [
+            "now",
+            "next",
+            "later"
+          ],
+          "title": "Horizon",
+          "type": "string"
+        },
+        "line": {
+          "description": "1-based line of the PRD.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "The line's item, in words.",
+          "title": "Text",
+          "type": "string"
+        },
+        "items": {
+          "description": "The items the line cites, outcomes left out, in the line's order.",
+          "items": {
+            "$ref": "#/$defs/RoadmapItem"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "horizon",
+        "line",
+        "text",
+        "items"
+      ],
+      "title": "RoadmapLine",
+      "type": "object"
+    },
     "RoadmapOpportunity": {
       "additionalProperties": false,
       "properties": {
@@ -112,6 +187,45 @@
       ],
       "title": "RoadmapOutcome",
       "type": "object"
+    },
+    "RoadmapToPlace": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Opportunity ID, not dropped, that no roadmap line cites.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Opportunity title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "horizon": {
+          "anyOf": [
+            {
+              "enum": [
+                "now",
+                "next",
+                "later"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its horizon, null when it has none.",
+          "title": "Horizon"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "horizon"
+      ],
+      "title": "RoadmapToPlace",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -161,6 +275,22 @@
       },
       "title": "Unscheduled",
       "type": "array"
+    },
+    "lines": {
+      "description": "The lines of the PRD's roadmap, in the PRD's order.",
+      "items": {
+        "$ref": "#/$defs/RoadmapLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "to_place": {
+      "description": "Opportunities, not dropped, that no roadmap line cites.",
+      "items": {
+        "$ref": "#/$defs/RoadmapToPlace"
+      },
+      "title": "To Place",
+      "type": "array"
     }
   },
   "required": [
@@ -169,7 +299,9 @@
     "now",
     "next",
     "later",
-    "unscheduled"
+    "unscheduled",
+    "lines",
+    "to_place"
   ],
   "title": "RoadmapResult",
   "type": "object"

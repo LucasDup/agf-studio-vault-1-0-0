@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ProgressCount": {
+      "additionalProperties": false,
+      "properties": {
+        "done": {
+          "description": "Steps (or capabilities) done.",
+          "title": "Done",
+          "type": "integer"
+        },
+        "total": {
+          "description": "Steps (or capabilities) counted.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "done",
+        "total"
+      ],
+      "title": "ProgressCount",
+      "type": "object"
+    },
+    "ProgressStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Recipe step: F1 to F5 (foundation) or K1 to K7 (knowledge).",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "The step in words.",
+          "title": "Label",
+          "type": "string"
+        },
+        "state": {
+          "description": "Computed from the vault; na (counted as done): F4 with no repository.",
+          "enum": [
+            "done",
+            "todo",
+            "na"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "K3 only: the capabilities described, `4/7`.",
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "state"
+      ],
+      "title": "ProgressStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "steps": {
+      "description": "F1 to F5 then K1 to K7.",
+      "items": {
+        "$ref": "#/$defs/ProgressStep"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "foundation": {
+      "$ref": "#/$defs/ProgressCount",
+      "description": "Foundation steps done, na counted."
+    },
+    "knowledge": {
+      "$ref": "#/$defs/ProgressCount",
+      "description": "Knowledge steps done, na counted."
+    },
+    "described": {
+      "$ref": "#/$defs/ProgressCount",
+      "description": "Capabilities described out of those not retired."
+    },
+    "delivered_opportunities": {
+      "description": "Opportunities delivered: the delivery track.",
+      "title": "Delivered Opportunities",
+      "type": "integer"
+    },
+    "complete": {
+      "description": "F1 to F5 and K1 to K7 all done.",
+      "title": "Complete",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "steps",
+    "foundation",
+    "knowledge",
+    "described",
+    "delivered_opportunities",
+    "complete"
+  ],
+  "title": "ProgressResult",
+  "type": "object"
+}

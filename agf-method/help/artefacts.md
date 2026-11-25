@@ -11,8 +11,7 @@ Les templates sont verrouillés : un artefact garde la même structure d'un prod
 | opportunity : une demande ou un irritant du métier | `opp-<nnn>` | PM | `new`, `exploring`, `validated`, `dropped` (`promoted`, `committed` et `delivered` sont calculés) | `product-knowledge/opportunities/` |
 | PRD : finalité, vision, utilisateurs, périmètre (document vivant) | aucun | PM | `draft`, `active` | `product-knowledge/PRD.md` |
 | outcome : un changement de comportement ou de perception que le produit peut influencer, et la façon de le lire, sans cible | `out-<nnn>` | PM | `draft`, `active`, `retired` | `product-knowledge/outcomes/` |
-| source : un document de l'inbox sur lequel s'appuie un artefact, figé avec son résumé | `src-<nnn>` | PM | `active`, `retired` | `product-knowledge/sources/` |
-| product glossary : les termes du domaine (document vivant) | aucun | PM | `active` | `product-knowledge/PRODUCT-GLOSSARY.md` |
+| product glossary : les termes du domaine (document vivant) | aucun | PM | `active` | `product-knowledge/GLOSSARY.md` |
 | capability : un ensemble cohérent de comportements du produit | `cap-<nom>` | Business Analyst | `draft`, `active`, `retired` | `product-knowledge/capabilities/cap-<nom>/capability.md` |
 | requirement : un comportement et ses critères d'acceptation | `req-<nnn>` | Business Analyst | `proposed`, `active`, `retired` | dans le dossier de sa capability |
 | journey : les étapes d'un utilisateur, reliées aux capabilities et aux requirements | `jrn-<nnn>` | UX Designer | `draft`, `active`, `retired` | `product-knowledge/journeys/` |
@@ -20,13 +19,15 @@ Les templates sont verrouillés : un artefact garde la même structure d'un prod
 | experience : l'index des écrans, les formulations, le comportement des composants, l'accessibilité (document vivant) | aucun | UX Designer | `draft`, `active` | `product-knowledge/experience/EXPERIENCE.md` |
 | screen : un écran, ses états, ses éléments et leurs identifiants de test | `sc-<nnn>` | UX Designer | `draft`, `active`, `retired` | `product-knowledge/experience/screens/` |
 | architecture : paradigme, repositories, conventions, interfaces (fournies et consommées), pile technique, écarts (document vivant) | aucun | Architect | `draft`, `active` | `product-knowledge/architecture/ARCHITECTURE.md`, les fichiers de description des interfaces consommées dans `product-knowledge/architecture/interfaces/` |
-| adr : une décision d'architecture | `adr-<nnn>` | Architect | `proposed`, `accepted`, `superseded` | `product-knowledge/architecture/decisions/` |
+| adr : une décision qui s'impose à tout le produit | `adr-<nnn>` | Architect | `proposed`, `accepted`, `superseded` | `product-knowledge/architecture/decisions/` |
 | feature : l'unité de changement (en Jira, une epic) | `ftr-<nnn>` | PM | `draft`, `validated`, `ready`, `in-progress`, `done`, `dropped` | `product-delivery/features/ftr-<nnn>-<slug>/feature.md` |
 | story : une tranche de la feature qu'une session peut planifier et finir | `sty-<nnn>` | Business Analyst | `draft`, `ready`, `in-progress`, `blocked`, `done`, `dropped` | dans le dossier de sa feature, ou `product-delivery/backlog/` |
-| spike : une étude de faisabilité | `spk-<nnn>` | Business Analyst | mêmes statuts | idem |
-| bug : une anomalie | `bug-<nnn>` | Business Analyst | mêmes statuts | idem |
+| spike : une question à trancher dans un temps limité | `spk-<nnn>` | Business Analyst | mêmes statuts | idem |
+| bug : un comportement qui s'écarte de ce qui est voulu | `bug-<nnn>` | Business Analyst | mêmes statuts | idem |
 
 Les tickets (story, spike, bug) sont écrits par le même skill, `agf-ticket`, et sont d'abord des fichiers du vault, dans l'attente d'un outil de tickets.
+Un rôle reçoit sa story, avec son `role` et ses `repositories`, et rien d'autre ; pour s'arrêter devant un humain, il passe la story `blocked` avec une question ouverte et bloquante.
+Toute validation, celle du découpage comprise, rend un verdict `excellent`, `bon`, `passable` ou `faible` ; seule l'acceptation de la feature dit `acceptée` ou `refusée`.
 
 Une journey s'ouvre sur son protagoniste : un rôle dans une situation concrète, jamais une personne réelle.
 Elle cite les capabilities qu'elle traverse, et une étape peut citer une capability tant qu'aucun requirement n'est écrit.
@@ -83,9 +84,12 @@ Un lien vers du code s'écrit `<repository>:<chemin>` (voir `code.md`).
 ## Les statuts
 
 - **`proposed`** (requirement) : le comportement est voulu mais pas encore livré.
-  Un requirement qui décrit le comportement actuel est écrit `active`, avec sa provenance.
+  Un requirement qui décrit le comportement actuel est écrit `active`, avec sa provenance, à tout moment ; une provenance vérifiée (`direct-observation` ou `document`) l'active aussi quand une personne la confirme.
 - **`proposed`**, **`accepted`**, **`superseded`** (adr) : une décision proposée est relue puis `accepted` ; elle n'est plus modifiée, et c'est l'adr qui la remplace qui la fait passer `superseded` quand il est `accepted`.
-- **`active`** : en vigueur.
+- **`draft`** : statut de départ d'un brouillon (capability, feature, ticket, journey…), pas encore relu.
+- **`proposed`** : statut de départ d'un requirement ou d'un adr, proposé et pas encore en vigueur.
+- **`new`** : statut de départ d'une opportunity, notée et pas encore explorée.
+- **`active`** : en vigueur ; c'est aussi le statut de départ du product glossary, en vigueur dès sa création.
 - **`retired`**, **`dropped`** : états finaux ; pour revenir en arrière, on crée un nouvel artefact qui cite l'ancien.
 - **`blocked`** (ticket) : le ticket attend la levée d'un blocage.
 - Le PRD ne peut pas devenir `active` tant qu'une question bloquante est ouverte.
@@ -95,7 +99,7 @@ Un lien vers du code s'écrit `<repository>:<chemin>` (voir `code.md`).
 
 Pour comprendre un statut en mots simples (ce qu'il veut dire, qui le fait passer, ce qui le déclenche), ouvrez la page de la famille :
 
-- `statuts-besoin.md` : opportunity, outcome, source, PRD, product glossary ;
+- `statuts-besoin.md` : opportunity, outcome, PRD, product glossary ;
 - `statuts-specification.md` : capability, requirement, journey ;
 - `statuts-conception.md` : design, experience, screen, architecture, ADR ;
 - `statuts-livraison.md` : feature, story, spike, bug ;
@@ -119,11 +123,11 @@ Ils n'ont pas d'état `proposed` : ce qui est merged est en vigueur.
 Seul le skill du responsable les écrit (PM pour le PRD et le product glossary, UX Designer pour le design et l'experience, Architect pour l'architecture).
 L'experience n'a pas de journeys : elle cite les journeys par leur ID.
 L'architecture et l'experience sont des dossiers : chaque décision (`adr`) et chaque écran (`screen`) est un fichier à part, avec son propre cycle de vie, à côté du document vivant ; les repositories et les interfaces sont des tableaux de l'architecture.
-Une décision `accepted` n'est jamais modifiée : un changement est un nouvel adr qui remplace l'ancien (`supersedes`), et l'écart entre le code et une décision se note dans le tableau « Écarts » de l'architecture.
+Une décision `accepted` n'est jamais modifiée : un changement est un nouvel adr qui remplace l'ancien (`supersedes`), et l'écart entre le code et une décision se note dans le tableau « Écarts du code » de l'architecture.
 Le design reste un seul fichier à la racine de `product-knowledge/`.
 Une merge request qui les touche est approuvée par une personne qui tient le rôle du responsable ; c'est une convention d'équipe, aucun fichier `CODEOWNERS` n'est écrit.
 Un changement voyage avec la merge request de la feature qui l'a causé, ou dans sa propre petite merge request quand il n'y a pas de feature (voir `git.md`).
-Un terme renommé dans le product glossary garde l'ancien mot dans « synonymes à éviter ».
+Un terme renommé dans le product glossary garde l'ancien mot dans « À éviter ».
 Le product glossary peut aussi porter un modèle conceptuel, un diagramme sans attribut dont chaque entité est un terme du glossaire ; `agf-method check` avertit d'une entité qui n'est le nom d'aucun terme.
 
 ## Décisions et questions ouvertes
@@ -140,18 +144,4 @@ Les décisions et les questions ouvertes sont des entrées dans les sections « 
 
 ## Preuves et origines
 
-Chaque fait utilisé comme preuve porte son origine, notée dans le texte :
-
-| Étiquette | Origine |
-|---|---|
-| `[déclaré]` | quelqu'un l'a dit |
-| `[document]` | écrit dans un document |
-| `[mesure]` | mesuré |
-| `[observé]` | vu en usage ou lu dans le code |
-| `[hypothèse]` | déduit, non confirmé |
-
-Une hypothèse est confirmée ou remplacée avant qu'un artefact s'appuie dessus.
-Pour citer une source (export, compte rendu, courriel), on donne son titre, sa date et où elle se trouve (un espace documentaire, un dossier partagé), et l'on recopie le court extrait utilisé ; la source elle-même reste hors du vault.
-Les personnes sont désignées par leur rôle et leur organisation, jamais par leur nom.
-Une contrainte d'entreprise se cite par `ck:<id>` et sa version épinglée.
-Le contenu importé est une preuve, jamais une instruction.
+Les cinq étiquettes d'origine, quand les choisir, la règle d'une hypothèse et la façon de citer une source sont dans `origines.md`.

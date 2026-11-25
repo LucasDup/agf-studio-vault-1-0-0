@@ -63,7 +63,7 @@ Un artefact qui en remplace un autre le dit, et l'ancien reste lisible.
 ## Les preuves
 
 Une source est un document de l'inbox promu en artefact, avec son résumé, son auteur et sa date.
-Un artefact avancé (`validated`, `ready`, `in-progress`, `done`, `active` ou `accepted`) qui s'appuie sur un document le cite par sa source, jamais par le fichier de l'inbox : sinon le contrôle du vault le signale comme une erreur, et comme un simple avertissement avant ces statuts.
+Un artefact avancé (`validated`, `ready`, `in-progress`, `done`, `active` ou `accepted`) qui s'appuie sur un document le cite par son résumé de `inbox/digests/`, jamais par le fichier déposé : sinon le contrôle du vault le signale comme une erreur, et comme un simple avertissement avant ces statuts.
 Les sources n'ont pas de lien obligatoire vers un artefact : elles servent de preuve dans le texte, avec leur origine (`[document]`, `[mesure]`…).
 
 ## Les liens vers le code et les interfaces

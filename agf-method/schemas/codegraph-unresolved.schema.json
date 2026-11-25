@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "description": "Contract kind, or manifest for a release attached to no repository.",
+      "enum": [
+        "dependency",
+        "data-contract",
+        "topic",
+        "api",
+        "manifest"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Key as recorded, null for a store whose entity is defined elsewhere.",
+      "title": "Key"
+    },
+    "repo": {
+      "description": "Repository holding the record or the release.",
+      "title": "Repo",
+      "type": "string"
+    },
+    "path": {
+      "description": "Repository-relative path of the record or the release.",
+      "title": "Path",
+      "type": "string"
+    },
+    "reason": {
+      "description": "Why it does not resolve.",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "key",
+    "repo",
+    "path",
+    "reason"
+  ],
+  "title": "CodegraphUnresolved",
+  "type": "object"
+}

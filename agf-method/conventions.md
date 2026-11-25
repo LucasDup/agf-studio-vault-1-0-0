@@ -15,12 +15,14 @@ Model-facing: written in English; everything a user reads in an artefact is Fren
 
 ## Frontmatter
 
-- Keys in this order: `id` (absent for living documents), `type` (the artefact type, e.g. `requirement`), `title`, `status`, `template_version`, then the type's own fields, then its link fields.
+- Keys in this order: `id` (absent for living documents), `type` (the artefact type, e.g. `requirement`), `title`, `status`, `template_version`, then the type's own fields, then its link fields; an `adr` ends with `accepted_on`, `decided_by` and `review_before` after its `supersedes`.
 - Keys are English, lowercase, snake_case; status and other machine values are English.
 - Every link field of the type is present, empty when unused (`[]` or `null`), so scripts and the model always find it.
 - No dates and no authors: git has them; a view shows the role from the log, never a git author field.
+  The one exception is the `adr`: `accepted_on` (written by `transition`), `decided_by` (a role) and `review_before` (a date, for an exception), because the decision's day and role are read by `check` and the gate.
 - Before an artefact skill changes an artefact whose `template_version` is lower than its type's, it brings the artefact up to the current template first: every field and section of the template present, a status or field that no longer exists mapped to its successor or removed with a decision recording it, `template_version` raised.
   Then it makes its change; `agf-method check` reports the artefacts still outdated.
+- A `done` artefact is the record: it is never reshaped to a newer template.
 
 ## Origin of evidence
 
@@ -34,12 +36,23 @@ Every fact used as evidence carries its origin.
 | Direct observation (seen in use or read in the code) | `direct-observation` | `[observé]` |
 | Inference (not confirmed) | `inference` | `[hypothèse]` |
 
-An assumption is evidence with the origin `inference`; it is confirmed or replaced before the artefact relies on it.
+Choose the tag by where the fact comes from, not by how sure it is:
+
+- `[déclaré]`: a person said it, for example a product owner saying that approvals take three days; cite the role and the organisation, never the name.
+- `[document]`: a written source says it, for example a digest cited by its path (`inbox/digests/report.pdf.md`) or a company standard `ck:<id>`, never an original in the drop area.
+- `[mesure]`: a figure measured by a tool or a report, for example 4 % of payments failing last month in the monitoring.
+- `[observé]`: seen in use or read in the code by the author, for example a button that is missing on the screen, or a rule found in `payment.py`.
+- `[hypothèse]`: deduced with no source and not confirmed, for example « users probably prefer e-mail ».
+
+A value the agent proposed and a person accepted is recorded as proposed by the agent, with its reason, and accepted by the person's role, tagged `[déclaré]`, never `[hypothèse]` (the person's acceptance is what makes it hold) and never as the person's own choice: the decision's text reads « proposé par l'agent, accepté par <rôle> » and `Décidé par` is the role of the person who accepted it; while nobody has accepted it, the value stays `[hypothèse]` and no `Décidé par` names a person.
+
+A hypothesis the author keeps is a decision tagged `[hypothèse]`, never an open question (D110, `knowledge/implementation-plan.md`): a ticket cannot become `ready` with an open question.
+An artefact does not rely on a hypothesis as if it were established; a source or an observation that confirms it replaces the tag.
 
 **Supplied sources** (exports, workshop reports, e-mails, spreadsheets) often hold names and personal data, which the vault records only by role and organisation.
-A source an artefact relies on is first promoted: `agf-method inbox promote` copies the inbox file into a `source` artefact (`src-<nnn>`, `product-knowledge/sources/`) that holds the anonymised digest and, for a text file, its frozen text, and prose cites the source by that ID (`src-001`), never by an `inbox/` path.
+A source an artefact relies on is first digested by `agf-inbox`, which writes the anonymised digest in `inbox/digests/<nom>.md`, committed and never deleted; prose cites the digest by its path and the anchor of the source section, one of the digest's `###` subsections (`inbox/digests/report.pdf.md#chiffres`), never the original in the drop area.
+`agf-method check` reports a cited `inbox/` path that is not an existing file under `inbox/digests/` (`digest-missing`); it warns `digest-citation-section` on a digest cited with no anchor, with an anchor that is none of its `###` subsections, or that does not exist.
 A source that lives elsewhere (a wiki space, a shared folder, a mailbox, named by role) is cited by its title, its date and where it lives, with the short excerpt the artefact relies on, so it stands alone if the source moves.
-A `source` records its author as a role and an organisation and the document's own date (`dated`), the one exception to « No dates and no authors » above, since git cannot know them.
 
 **Company standards** read through the company knowledge are `[document]` evidence, cited as a pin: `ck:<id>` and its version (`ck:7-securite#7-2-cryptographie@6e987c9`), never copied.
 They are not links between artefacts and are not stored in frontmatter; the architecture lists them in "Standards hérités", other artefacts cite them in their provenance or constraints (`knowledge/company-knowledge.md`).
@@ -56,10 +69,11 @@ The artefact holds only what is in force: an answered, dropped, moved or replace
 | Section | Types |
 |---|---|
 | `## Décisions` | every type (feature, PRD, capability, requirement, outcome, opportunity, journey, design, experience, screen, product glossary, story, spike, bug) except the architecture and the `adr`, which hold none (an architecture decision is itself an artefact) |
-| `## Questions ouvertes` | opportunity, feature, PRD, architecture, design, experience, screen, capability, outcome, journey, story, spike, bug |
+| `## Questions ouvertes` | opportunity, feature, PRD, architecture, design, experience, screen, capability, requirement, outcome, journey, story, spike, bug |
 
 **IDs and citations**
 
+- The ID of a retired capability is never reused: a revived area is a new capability.
 - Local IDs `d1`, `d2`… and `q1`, `q2`…: the highest in the artefact and its history plus one, never reused or renumbered.
 - Cited as `<artefact id>#d3`, `<artefact id>#q1` (`ftr-002#d3`, `sc-006#d1`); in living documents, `prd#d3`, `architecture#q1`, `design#d1`, `experience#q2`.
 - An architecture decision is an artefact with its own ID, `adr-<nnn>`; a screen is `sc-<nnn>`; a repository is its declared name (a row of the architecture's `## Repositories`), which is not a link pattern: it is found in a story's `repositories` field and in `<repo>:<path>` references.
@@ -116,7 +130,7 @@ A decision that answers only part of a question is recorded with `agf-method ent
 A moved question is first written in its target as a new open question `q<m>`, with the same date, text and fields and a field `Venue de : <artefact>#q<n>`; the target must take questions.
 The script gives an answered, dropped or moved question its new state and extra line and moves it to the history, so `## Questions ouvertes` holds open questions only.
 The answer becomes a decision of the artefact only if it is load-bearing.
-`À revoir le` is optional.
+`À revoir le` is optional, and `agf-method check` reports as information a decision or an open question whose date has passed.
 A blocking open question stops a feature becoming `validated` or `ready` and the PRD becoming `active`; any open question stops a feature, a story, a spike or a bug becoming `done`.
 A question blocks only the artefact it sits in: a question that must hold back another artefact is asked in that artefact, or moved there (`moved`).
 
@@ -132,14 +146,27 @@ A question blocks only the artefact it sits in: a question that must hold back a
   An entry is in exactly one of the artefact and its history.
 - While an artefact is `draft`, its author may correct her own entry's text (`agf-method entries correct <id>#<entry>`); the earlier text goes to the history as `corrected`.
   From `validated`, `ready` or `active` on, an entry changes only by replacement.
+- The promotion audit sorts the session log itself and asks the user at most one question, about the entries it cannot place, with a one-line summary of the rest.
 - The promotion audit (REQ-16.8) adds a third outcome for a memlog entry: kept in the history (`agf-method memlog keep`, reason `kept`).
 - Gates and the open-question rules read the artefact only.
+
+## One focus per session
+
+A session states its one focus at its start: a recipe step (`help/path.md`) or an artefact.
+A topic outside the focus is never followed: it is recorded as an open question on the artefact in focus and listed at the end of the session (`agf-method links questions`).
+When the focus reaches its « done », the agent says so, stops and names the next step of the recipe.
+
+## The one exception to the owner's skill writing a living document
+
+Only the owner's skill writes a living document, with one exception: the generated capability map of the PRD, written by `agf-method links index --into-prd` (D121), which `agf-prd` and `agf-capability` run after any change to a capability or a requirement.
 
 ## Questions to the user
 
 When a skill has several questions for the user, it asks one per turn, never a list.
 Each question shows the user's place and what remains, in French: « Question 3 sur 6 », and, when the count is not known, what is still to cover (« il reste les utilisateurs et le périmètre »).
 The challenge stays: a vague answer is probed once, and an inference is confirmed (« je suppose que…, c'est bien ça ? »), not asked again from zero.
+A skill states what the vault and the conversation already answer and asks only what is missing: a point they fully answer is closed with no question.
+« Prochaine étape » is a statement, never a question: it is left out while a series of questions goes on and given once when the work stops.
 The fast path of a skill is the exception: it batches the gaps by the user's choice.
 
 ## Finaliser un artefact : passe essentielle et passes optionnelles
@@ -150,6 +177,7 @@ Un skill qui finalise un artefact (PRD, feature, capability) le fait en deux tem
 
 1. La checklist du type.
 2. Une revue : le skill review en revue critique (`adversarial`), au format de `findings.md`, dont le verdict est consigné comme une décision de l'artefact ; pas toute la série des revues.
+   Pour une feature, la revue est la chasse aux cas limites (`edge-case-hunter`), avant `validated` ; l'utilisateur lit ce nom, le modèle l'identifiant.
 3. Le tri des questions ouvertes (les bloquantes se résolvent une par une, les autres sont reportées avec un responsable et `À revoir le`), des tags `[hypothèse]` et des notes pour le responsable.
 4. L'audit de promotion : chaque entrée du session log est capturée dans un artefact, gardée dans l'historique ou écartée, puis l'événement `captured` est consigné (REQ-16.8).
    Rien d'important ne reste seulement dans le session log.

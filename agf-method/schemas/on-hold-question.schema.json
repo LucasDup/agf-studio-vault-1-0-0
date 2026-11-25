@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Local question ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "description": "The question.",
+      "title": "Text",
+      "type": "string"
+    },
+    "owner": {
+      "description": "Role who can unblock the ticket.",
+      "title": "Owner",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "text",
+    "owner"
+  ],
+  "title": "OnHoldQuestion",
+  "type": "object"
+}

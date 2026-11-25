@@ -1,6 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "IndexLine": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Local ID of the scope line (`i1`…).",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "The line « Dans le périmètre ».",
+          "title": "Text",
+          "type": "string"
+        },
+        "covered": {
+          "description": "Whether an active requirement names the line in `covers`.",
+          "title": "Covered",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "covered"
+      ],
+      "title": "IndexLine",
+      "type": "object"
+    },
     "IndexRequirement": {
       "additionalProperties": false,
       "properties": {
@@ -45,6 +72,18 @@
           },
           "title": "Features",
           "type": "array"
+        },
+        "coverage": {
+          "default": "",
+          "description": "Ticket coverage of a proposed requirement: none, partial or expected (G-324).",
+          "title": "Coverage",
+          "type": "string"
+        },
+        "coverage_label": {
+          "default": "",
+          "description": "The coverage in the words users read, in French.",
+          "title": "Coverage Label",
+          "type": "string"
         }
       },
       "required": [
@@ -90,9 +129,25 @@
       "type": "string"
     },
     "coverage": {
-      "description": "Described, to-describe or retired.",
+      "description": "Described (every scope line covered by an active requirement), to-describe or retired.",
       "title": "Coverage",
       "type": "string"
+    },
+    "lines": {
+      "description": "The lines « Dans le périmètre » with their coverage.",
+      "items": {
+        "$ref": "#/$defs/IndexLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "uncovered": {
+      "description": "IDs of the scope lines no active requirement covers.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncovered",
+      "type": "array"
     },
     "journeys": {
       "description": "Number of live journeys citing the capability.",
@@ -118,6 +173,8 @@
     "title",
     "status",
     "coverage",
+    "lines",
+    "uncovered",
     "journeys",
     "without_journey",
     "requirements"

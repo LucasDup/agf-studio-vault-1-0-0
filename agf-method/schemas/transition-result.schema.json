@@ -214,19 +214,6 @@
       "title": "Gained Criteria",
       "type": "array"
     },
-    "disposition": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "description": "Disposition text for dropped opportunities.",
-      "title": "Disposition"
-    },
     "tickets_reset": {
       "default": [],
       "description": "Ready tickets returned to draft with the feature.",

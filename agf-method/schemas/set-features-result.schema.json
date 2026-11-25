@@ -37,6 +37,27 @@
       ],
       "title": "FeatureAssignment",
       "type": "object"
+    },
+    "UncoveredCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Criterion ID `req-nnn#acN`, or the requirement ID when it is cited whole.",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "The criterion's title, or the requirement's title.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "UncoveredCriterion",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -67,13 +88,22 @@
       },
       "title": "Unchanged",
       "type": "array"
+    },
+    "uncovered": {
+      "description": "For a requirement joining a `ready` or `in-progress` feature, the criteria no story of the feature cites.",
+      "items": {
+        "$ref": "#/$defs/UncoveredCriterion"
+      },
+      "title": "Uncovered",
+      "type": "array"
     }
   },
   "required": [
     "version",
     "feature",
     "changed",
-    "unchanged"
+    "unchanged",
+    "uncovered"
   ],
   "title": "SetFeaturesResult",
   "type": "object"

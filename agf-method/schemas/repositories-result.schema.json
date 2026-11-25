@@ -70,36 +70,12 @@
           "title": "Contenu",
           "type": "string"
         },
-        "stack": {
-          "description": "Kept empty for compatibility with the 0.9.2 response.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Stack",
-          "type": "array"
-        },
         "contracts": {
           "description": "Owned interface names.",
           "items": {
             "type": "string"
           },
           "title": "Contracts",
-          "type": "array"
-        },
-        "ci": {
-          "description": "Continuous integration items from the row.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Ci",
-          "type": "array"
-        },
-        "tests": {
-          "description": "Kept empty for compatibility with the 0.9.2 response.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Tests",
           "type": "array"
         }
       },
@@ -112,10 +88,7 @@
         "status",
         "file",
         "contenu",
-        "stack",
-        "contracts",
-        "ci",
-        "tests"
+        "contracts"
       ],
       "title": "DeclaredRepository",
       "type": "object"

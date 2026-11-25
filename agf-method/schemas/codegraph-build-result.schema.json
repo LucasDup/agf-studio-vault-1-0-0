@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CodegraphProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the repository was not built or its build failed.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "reason"
+      ],
+      "title": "CodegraphProblem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "built": {
+      "description": "Repositories rebuilt and published.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Built",
+      "type": "array"
+    },
+    "fresh": {
+      "description": "Repositories whose build key was unchanged, left as they were.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Fresh",
+      "type": "array"
+    },
+    "failed": {
+      "description": "Repositories whose build failed; their previous cache stays.",
+      "items": {
+        "$ref": "#/$defs/CodegraphProblem"
+      },
+      "title": "Failed",
+      "type": "array"
+    },
+    "not_built": {
+      "description": "Repositories that cannot be built: clone, remote or branch missing.",
+      "items": {
+        "$ref": "#/$defs/CodegraphProblem"
+      },
+      "title": "Not Built",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "built",
+    "fresh",
+    "failed",
+    "not_built"
+  ],
+  "title": "CodegraphBuildResult",
+  "type": "object"
+}

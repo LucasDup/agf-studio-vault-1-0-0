@@ -1,7 +1,240 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "DraftTicket": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Ticket ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "description": "Ticket artefact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Title read from frontmatter.",
+          "title": "Title"
+        },
+        "status": {
+          "description": "Stored status, including invalid values for diagnostics.",
+          "title": "Status",
+          "type": "string"
+        },
+        "feature": {
+          "description": "Containing feature ID or backlog.",
+          "title": "Feature",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative ticket path.",
+          "title": "File",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Prerequisite ticket IDs in stored order.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "open_questions": {
+          "description": "All open questions, blocking or otherwise.",
+          "items": {
+            "$ref": "#/$defs/OpenQuestion"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        },
+        "role": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "Since 0.6.0 (G-094): story role as stored, including malformed values."
+        },
+        "repositories": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "Since 0.6.0 (G-094): story repositories as stored, including malformed values."
+        },
+        "fixtures": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "G-234: story data the stack and its stubs do not produce yet, free text as stored; null when absent."
+        },
+        "blocks": {
+          "default": [],
+          "description": "Tickets this ticket blocks, present in status only.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "not_ready_because": {
+          "description": "Errors `transition set <id> ready` finds now, in its words.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Ready Because",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "feature",
+        "file",
+        "depends_on",
+        "open_questions",
+        "not_ready_because"
+      ],
+      "title": "DraftTicket",
+      "type": "object"
+    },
     "JsonValue": {},
+    "OnHoldQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Local question ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "The question.",
+          "title": "Text",
+          "type": "string"
+        },
+        "owner": {
+          "description": "Role who can unblock the ticket.",
+          "title": "Owner",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "owner"
+      ],
+      "title": "OnHoldQuestion",
+      "type": "object"
+    },
+    "OnHoldTicket": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Ticket ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "description": "Ticket artefact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Title read from frontmatter.",
+          "title": "Title"
+        },
+        "status": {
+          "description": "Stored status, including invalid values for diagnostics.",
+          "title": "Status",
+          "type": "string"
+        },
+        "feature": {
+          "description": "Containing feature ID or backlog.",
+          "title": "Feature",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative ticket path.",
+          "title": "File",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Prerequisite ticket IDs in stored order.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "open_questions": {
+          "description": "All open questions, blocking or otherwise.",
+          "items": {
+            "$ref": "#/$defs/OpenQuestion"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        },
+        "role": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "Since 0.6.0 (G-094): story role as stored, including malformed values."
+        },
+        "repositories": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "Since 0.6.0 (G-094): story repositories as stored, including malformed values."
+        },
+        "fixtures": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "G-234: story data the stack and its stubs do not produce yet, free text as stored; null when absent."
+        },
+        "blocks": {
+          "default": [],
+          "description": "Tickets this ticket blocks, present in status only.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "blocking_questions": {
+          "description": "Open blocking questions of the ticket.",
+          "items": {
+            "$ref": "#/$defs/OnHoldQuestion"
+          },
+          "title": "Blocking Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "feature",
+        "file",
+        "depends_on",
+        "open_questions",
+        "blocking_questions"
+      ],
+      "title": "OnHoldTicket",
+      "type": "object"
+    },
     "OpenQuestion": {
       "additionalProperties": false,
       "properties": {
@@ -205,7 +438,7 @@
         },
         "owner": {
           "$ref": "#/$defs/JsonValue",
-          "description": "Spike role, else blocking-question owner, else null; malformed role preserved."
+          "description": "Owner of the spike's open blocking question, else null."
         },
         "blocks": {
           "description": "Held-back story IDs.",
@@ -257,6 +490,22 @@
       "title": "Blocked",
       "type": "array"
     },
+    "draft": {
+      "description": "Draft tickets, each with why it is not ready.",
+      "items": {
+        "$ref": "#/$defs/DraftTicket"
+      },
+      "title": "Draft",
+      "type": "array"
+    },
+    "on_hold": {
+      "description": "Tickets whose status is blocked, with their blocking question.",
+      "items": {
+        "$ref": "#/$defs/OnHoldTicket"
+      },
+      "title": "On Hold",
+      "type": "array"
+    },
     "waiting_on_spikes": {
       "description": "Unstarted spikes holding stories back.",
       "items": {
@@ -279,6 +528,8 @@
     "ready_to_start",
     "in_progress",
     "blocked",
+    "draft",
+    "on_hold",
     "waiting_on_spikes",
     "problems"
   ],

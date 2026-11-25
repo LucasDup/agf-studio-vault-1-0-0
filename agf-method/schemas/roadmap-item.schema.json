@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "ID of an artefact the roadmap line cites.",
+      "title": "Id",
+      "type": "string"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Its status, `delivered` for a computed delivered opportunity, null when the ID resolves to nothing.",
+      "title": "Status"
+    },
+    "finished": {
+      "description": "True when it is delivered or dropped: an opportunity delivered or dropped, a feature or ticket done or dropped, a requirement active or retired, a capability retired.",
+      "title": "Finished",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "status",
+    "finished"
+  ],
+  "title": "RoadmapItem",
+  "type": "object"
+}

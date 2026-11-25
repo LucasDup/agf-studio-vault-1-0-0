@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "UsageAgent": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "description": "Agent name.",
+          "title": "Agent",
+          "type": "string"
+        },
+        "sessions": {
+          "description": "Sessions where the agent appears.",
+          "title": "Sessions",
+          "type": "integer"
+        },
+        "ai_units": {
+          "description": "AI units summed over the last session record of each session.",
+          "title": "Ai Units",
+          "type": "number"
+        },
+        "api_duration_ms": {
+          "description": "API duration in milliseconds, summed the same way.",
+          "title": "Api Duration Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "agent",
+        "sessions",
+        "ai_units",
+        "api_duration_ms"
+      ],
+      "title": "UsageAgent",
+      "type": "object"
+    },
+    "UsageSession": {
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "description": "Session identifier.",
+          "title": "Session",
+          "type": "string"
+        },
+        "date": {
+          "description": "Date of the session's first record.",
+          "title": "Date",
+          "type": "string"
+        },
+        "origin": {
+          "description": "Client the session ran in, cli or chat.",
+          "title": "Origin",
+          "type": "string"
+        },
+        "model": {
+          "description": "Last model name recorded for the session, empty when none.",
+          "title": "Model",
+          "type": "string"
+        },
+        "requests": {
+          "description": "Model calls recorded for the session.",
+          "title": "Requests",
+          "type": "integer"
+        },
+        "prompt_tokens": {
+          "description": "Prompt tokens summed over the requests.",
+          "title": "Prompt Tokens",
+          "type": "integer"
+        },
+        "completion_tokens": {
+          "description": "Completion tokens summed over the requests.",
+          "title": "Completion Tokens",
+          "type": "integer"
+        },
+        "premium_requests": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Premium requests of the last session record, null when none.",
+          "title": "Premium Requests"
+        },
+        "ai_units": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "AI units of the last session record, null when none.",
+          "title": "Ai Units"
+        }
+      },
+      "required": [
+        "session",
+        "date",
+        "origin",
+        "model",
+        "requests",
+        "prompt_tokens",
+        "completion_tokens",
+        "premium_requests",
+        "ai_units"
+      ],
+      "title": "UsageSession",
+      "type": "object"
+    },
+    "UsageSkill": {
+      "additionalProperties": false,
+      "properties": {
+        "skill": {
+          "description": "Skill name, or the placeholder for requests before any skill.",
+          "title": "Skill",
+          "type": "string"
+        },
+        "sessions": {
+          "description": "Sessions where the skill was invoked, or that hold unattributed requests.",
+          "title": "Sessions",
+          "type": "integer"
+        },
+        "requests": {
+          "description": "Requests attributed by turn window, approximate by design.",
+          "title": "Requests",
+          "type": "integer"
+        },
+        "prompt_tokens": {
+          "description": "Prompt tokens of the attributed requests.",
+          "title": "Prompt Tokens",
+          "type": "integer"
+        },
+        "completion_tokens": {
+          "description": "Completion tokens of the attributed requests.",
+          "title": "Completion Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "skill",
+        "sessions",
+        "requests",
+        "prompt_tokens",
+        "completion_tokens"
+      ],
+      "title": "UsageSkill",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "description": "Report format version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "sessions": {
+      "description": "Consumption per session.",
+      "items": {
+        "$ref": "#/$defs/UsageSession"
+      },
+      "title": "Sessions",
+      "type": "array"
+    },
+    "skills": {
+      "description": "Consumption per skill, attributed by turn windows.",
+      "items": {
+        "$ref": "#/$defs/UsageSkill"
+      },
+      "title": "Skills",
+      "type": "array"
+    },
+    "agents": {
+      "description": "Consumption per agent.",
+      "items": {
+        "$ref": "#/$defs/UsageAgent"
+      },
+      "title": "Agents",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "sessions",
+    "skills",
+    "agents"
+  ],
+  "title": "UsageReport",
+  "type": "object"
+}

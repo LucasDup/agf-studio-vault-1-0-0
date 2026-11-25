@@ -63,6 +63,21 @@
           "description": "Decision ID allocated by keep.",
           "title": "Entry",
           "type": "string"
+        },
+        "open_sessions": {
+          "default": [],
+          "description": "Other sessions still open, only after init.",
+          "items": {
+            "$ref": "#/$defs/SessionSummary"
+          },
+          "title": "Open Sessions",
+          "type": "array"
+        },
+        "close_first": {
+          "default": "",
+          "description": "Instruction to close them first, only after init when any is open.",
+          "title": "Close First",
+          "type": "string"
         }
       },
       "required": [

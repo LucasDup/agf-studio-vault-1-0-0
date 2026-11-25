@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Criterion ID `req-nnn#acN`, or the requirement ID when it is cited whole.",
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "description": "The criterion's title, or the requirement's title.",
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "text"
+  ],
+  "title": "UncoveredCriterion",
+  "type": "object"
+}

@@ -1,14 +1,4 @@
-# LLM et réglages de Copilot
-
-## Quel LLM choisir
-
-Conseil vérifié le 13 octobre 2026 : les LLM changent souvent.
-
-- GPT-6 Luna pour les tâches simples (questions, statuts, petites corrections).
-- GPT-6.1 Sol pour les tâches complexes (PRD, capabilities, découpage, architecture).
-
-Ce conseil ne porte que sur les LLM d'OpenAI.
-La politique de votre entreprise peut désactiver un LLM : dans ce cas, choisissez-en un autre dans la liste de Copilot.
+# Réglages de Copilot
 
 ## Les réglages de VS Code du vault
 
@@ -18,8 +8,7 @@ Un fichier que le setup ne sait pas lire n'est pas modifié : le setup le signal
 C'est le cas d'un fichier qui contient des commentaires ou une virgule en trop, dont le contenu n'est pas un objet JSON, ou qui n'est pas en UTF-8.
 Quand le setup complète un fichier, il le réécrit avec une indentation de quatre espaces et garde ses fins de ligne : le diff git peut toucher toutes les lignes, sans changer aucune valeur.
 Un fichier vide est complété comme un fichier `{}`.
-En mode external, la sauvegarde de l'installation (`agf-git`) inclut ce fichier, pour que toute l'équipe ait les mêmes réglages.
-En mode embedded, le fichier reste à l'équipe : le setup le crée ou le complète, mais c'est elle qui l'enregistre dans git.
+La sauvegarde de l'installation (`agf-git`) inclut ce fichier, pour que toute l'équipe ait les mêmes réglages.
 Le fichier contient :
 
 - `chat.tools.terminal.autoApprove` lance sans vous demander les commandes de la méthode (`agf-method …`), `uv run …` et le réglage de l'identité git du vault (`git config --local user.name` ou `user.email`).
@@ -69,3 +58,9 @@ EOF
 
 Lancé sans rien d'envoyé, la commande s'arrête aussitôt avec le code 2 et le dit.
 Sous le SDK, chaque lecture est une autorisation à part : les agents lisent avec l'outil de lecture, et non avec `find … | head` ou `cat`.
+
+## Le plugin dans Copilot CLI
+
+Les skills `agf-` viennent du plugin `bpi-agf-method`, pas du vault.
+Copilot CLI le charge une fois installé (`copilot plugin install bpi-agf-method@bpi-marketplace`, ou `copilot plugin install <URL git>` depuis une copie de la branch `release`) ; `copilot --plugin-dir <dossier>` le charge pour une session.
+Les autorisations ci-dessus valent pour ses commandes comme pour les autres.

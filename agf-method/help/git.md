@@ -16,3 +16,11 @@ Le contrôle de cohérence signale les marqueurs de git conflict (`<<<<<<<`, `==
 Un skill refuse d'écrire dans un fichier qui en contient et propose d'aider à résoudre le git conflict.
 Résoudre un git conflict, c'est garder le texte voulu des deux côtés, supprimer les marqueurs, puis relancer le contrôle.
 On ne renomme jamais un ID à la main.
+
+## Intégrer le travail d'un collègue
+
+Quand l'équipe a fusionné la branch d'un collègue, lancez `agf-method check` : il signale les ID en collision.
+Les ID sont uniques dans tout le vault, pas par capability : deux artefacts de capabilities différentes ne peuvent pas porter le même ID.
+Pour un artefact entrant dont l'ID est déjà pris, lancez `agf-method ids renumber <fichier>` : la commande renumérote l'artefact entrant et ses liens, et n'écrit qu'avec `--apply`.
+C'est la seule façon de changer un ID, d'où « on ne renomme jamais un ID à la main ».
+Relancez ensuite `agf-method check` pour confirmer que le vault est cohérent.

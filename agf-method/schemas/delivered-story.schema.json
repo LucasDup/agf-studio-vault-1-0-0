@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Story ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "status": {
+      "description": "Story status; dropped stories are left out.",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "status"
+  ],
+  "title": "DeliveredStory",
+  "type": "object"
+}

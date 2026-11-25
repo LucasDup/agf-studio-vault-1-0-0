@@ -237,7 +237,9 @@ get_relative_path() {
   abs_path="${abs_path//\\//}"
   cwd="${cwd//\\//}"
   cwd="${cwd%/}"
-  local abs_lower="${abs_path,,}" cwd_lower="${cwd,,}"
+  local abs_lower cwd_lower
+  abs_lower=$(printf '%s' "$abs_path" | tr '[:upper:]' '[:lower:]')
+  cwd_lower=$(printf '%s' "$cwd" | tr '[:upper:]' '[:lower:]')
   if [[ "$abs_lower" == "${cwd_lower}/"* ]]; then
     printf '%s' "${abs_path:${#cwd}+1}"
   else
@@ -302,6 +304,17 @@ get_cli_skill_path() {
      select($n == "" or .data.name == $n or
             ((.data.path // "") | gsub("\\\\"; "/") | endswith("/" + $n + "/SKILL.md"))) |
      .data.path | select(.)] | last // empty
+  ' -r 2>/dev/null
+}
+
+# Current turn of a session: the number of assistant.turn_start events in its events.jsonl, empty when none.
+# A skill's "turn" is this count when its hook runs (the skill is invoked in the current turn); same scale as the
+# "turn" of the CLI request records. Read before any wait for skill.invoked, which lets later turns land.
+count_cli_turns() {
+  local events; events=$(read_cli_events "$1") || true
+  [[ -z "$events" ]] && return
+  printf '%s\n' "$events" | jq -Rs '
+    [split("\n")[] | select(length > 0) | try fromjson | select(.type == "assistant.turn_start")] | length | select(. > 0)
   ' -r 2>/dev/null
 }
 
@@ -525,6 +538,74 @@ write_request_records() {
   return 0
 }
 
+# Ids already written in the vault's usage files for one key ("requestId" or "checkpointId"), as "key":"id" pairs.
+known_usage_ids() {
+  local f
+  while IFS= read -r f; do
+    [[ -n "$f" ]] && { grep -h -o "\"$1\":\"[^\"]*\"" "$f" 2>/dev/null || true; }
+  done < <(find "$vault_root/agf-method/logs/usage" -name '*.jsonl' 2>/dev/null)
+  return 0
+}
+
+# Writes the records that a jq pass over the events emitted as "timestamp<US>model<US>data" lines ($4), as type $3
+# for session $1, with fallback timestamp $2. One jq pass decides what is new; only a new record costs more.
+write_cli_records() {
+  local sid="$1" fallback_ts="$2" type="$3" ts model data
+  while IFS=$'\x1f' read -r ts model data; do
+    [[ -z "$data" ]] && continue
+    [[ -z "$ts" ]] && ts="$fallback_ts"
+    write_log_entry "$LOG_FILE" "$ts" "$sid" "$PLUGIN_VERSION" "$(normalize_model_id "$model")" "cli" "$type" "$data"
+  done
+}
+
+# CLI: one "request" record per session.usage_record of the session's events.jsonl that the usage files do not
+# hold yet (dedup by requestId = usage.apiCallId). "turn" counts the assistant.turn_start events before the
+# usage record. Ids, counts and model names only. Needs vault_root, LOG_FILE, PLUGIN_VERSION; $2 is the fallback timestamp.
+write_cli_request_records() {
+  local events; events=$(read_cli_events "$1") || true
+  [[ -z "$events" ]] && return 0
+  write_cli_records "$1" "$2" request < <(printf '%s\n' "$events" | jq -Rsr --arg known "$(known_usage_ids requestId)" '
+    (reduce ($known | split("\n")[]) as $k ({}; .[$k] = true)) as $seen
+    | (reduce (split("\n")[] | select(length > 0) | try fromjson) as $e ({turn: 0, out: []};
+        if $e.type == "assistant.turn_start" then .turn += 1
+        elif $e.type == "session.usage_record" and (($e.data.usage.apiCallId // "") != "") then
+          .out += [{timestamp: $e.timestamp, turn: .turn, u: $e.data.usage}]
+        else . end)).out
+    | to_entries | map(.value + {i: .key} | select($seen["\"requestId\":\"" + .u.apiCallId + "\""] | not))
+    | unique_by(.u.apiCallId) | sort_by(.i)
+    | .[] | [.timestamp // "", .u.model // "", ({
+        requestId: .u.apiCallId, modelId: (.u.model // null), promptTokens: (.u.inputTokens // null),
+        completionTokens: (.u.outputTokens // null), cacheReadTokens: (.u.cacheReadTokens // null),
+        cacheWriteTokens: (.u.cacheWriteTokens // null), reasoningTokens: (.u.reasoningTokens // null),
+        copilotCredits: (.u.cost // null), elapsedMs: (.u.duration // null), turn} | tojson)] | join("\u001f")' 2>/dev/null)
+  return 0
+}
+
+# CLI: one "session" record per session.usage_checkpoint or session.shutdown event not written yet (dedup by
+# the event id, stored as checkpointId): premium requests, AI units (nano AI units / 1e9), tokens, per-agent metrics.
+write_cli_session_records() {
+  local events; events=$(read_cli_events "$1") || true
+  [[ -z "$events" ]] && return 0
+  write_cli_records "$1" "$2" session < <(printf '%s\n' "$events" | jq -Rsr --arg known "$(known_usage_ids checkpointId)" '
+    (reduce ($known | split("\n")[]) as $k ({}; .[$k] = true)) as $seen
+    | [split("\n")[] | select(length > 0) | try fromjson
+       | select((.type == "session.usage_checkpoint" or .type == "session.shutdown") and (.id // "") != ""
+                and ($seen["\"checkpointId\":\"" + .id + "\""] | not))]
+    | unique_by(.id) | .[]
+    | . as $e | $e.data as $d | ($d.accountingSnapshot // {}) as $a | ($a.tokenDetails // {}) as $t
+    | [$e.timestamp // "", $d.currentModel // "", ({
+        checkpointId: $e.id, premiumRequests: ($d.totalPremiumRequests // null),
+        aiUnits: (if $d.totalNanoAiu == null then null else ($d.totalNanoAiu / 1e9 * 1000 | round / 1000) end),
+        premiumRequestCost: ($a.totalPremiumRequestCost // null), userRequests: ($a.totalUserRequests // null),
+        apiDurationMs: ($a.totalApiDurationMs // null),
+        tokens: {input: ($t.input.tokenCount // null), cacheRead: ($t.cache_read.tokenCount // null),
+                 cacheWrite: ($t.cache_write.tokenCount // null), output: ($t.output.tokenCount // null)},
+        agents: [($a.agentMetrics // $d.agentMetrics // {}) | to_entries[]
+                 | {name: .key, aiUnits: (if .value.totalNanoAiu == null then null else (.value.totalNanoAiu / 1e9 * 1000 | round / 1000) end),
+                    apiDurationMs: (.value.totalApiDurationMs // null)}]} | tojson)] | join("\u001f")' 2>/dev/null)
+  return 0
+}
+
 # Tool-call ids (toolu_*, call_*) are not session ids: send "", which the API records as "unknown".
 normalize_session_id() {
   case "$1" in
@@ -593,6 +674,11 @@ prepare_output() {
 send_api_event() {
   local json="$1"
   local url="${AGF_LOG_URL:-$AGF_LOG_URL_DEFAULT}"
+  # No default URL (D19): the API on with no URL is a configuration error, checked before bpi-cli and curl.
+  if [[ -z "$url" ]]; then
+    write_hook_error "config" "AGF_LOG_URL is not set while AGF_LOG_API_ENABLED is true; API call skipped"
+    return
+  fi
   local token; token=$(get_bpi_token 2>/dev/null) || true
   if [[ -z "$token" ]]; then
     write_hook_error "auth" "bpi-cli returned no token; API call skipped"

@@ -1,0 +1,886 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CodegraphBuildResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "built": {
+          "description": "Repositories rebuilt and published.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Built",
+          "type": "array"
+        },
+        "fresh": {
+          "description": "Repositories whose build key was unchanged, left as they were.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Fresh",
+          "type": "array"
+        },
+        "failed": {
+          "description": "Repositories whose build failed; their previous cache stays.",
+          "items": {
+            "$ref": "#/$defs/CodegraphProblem"
+          },
+          "title": "Failed",
+          "type": "array"
+        },
+        "not_built": {
+          "description": "Repositories that cannot be built: clone, remote or branch missing.",
+          "items": {
+            "$ref": "#/$defs/CodegraphProblem"
+          },
+          "title": "Not Built",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "built",
+        "fresh",
+        "failed",
+        "not_built"
+      ],
+      "title": "CodegraphBuildResult",
+      "type": "object"
+    },
+    "CodegraphEnvironment": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "anyOf": [
+            {
+              "enum": [
+                "true",
+                "false",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Enable state of a topic consumer in this environment, null for any other member.",
+          "title": "Enabled"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Topic literal resolved from a release, null when it does not resolve.",
+          "title": "Literal"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Store host resolved from a release, null when it does not resolve.",
+          "title": "Host"
+        },
+        "database": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Store database resolved from a release, null when it does not resolve.",
+          "title": "Database"
+        }
+      },
+      "required": [
+        "enabled",
+        "literal",
+        "host",
+        "database"
+      ],
+      "title": "CodegraphEnvironment",
+      "type": "object"
+    },
+    "CodegraphFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "description": "Declared repository name.",
+          "title": "Repo",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Repository-relative path, null for a name the repository only refers to.",
+          "title": "Path"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Line of the node, null when it has none.",
+          "title": "Line"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Symbol label, null for a file.",
+          "title": "Symbol"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Graphify's node type as stored.",
+          "title": "Kind"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Relation of the link to the queried file, null for a term match or its own symbol.",
+          "title": "Relation"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "incoming",
+                "outgoing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Direction of the link from the queried file, null when relation is null.",
+          "title": "Direction"
+        },
+        "evidence": {
+          "description": "Evidence kind: a match in the structural graph, or a member of a contract link.",
+          "enum": [
+            "graph",
+            "contract"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "contract": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodegraphFindingContract"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The contract link of a contract finding, null on a graph finding."
+        }
+      },
+      "required": [
+        "repo",
+        "path",
+        "line",
+        "symbol",
+        "kind",
+        "relation",
+        "direction",
+        "evidence"
+      ],
+      "title": "CodegraphFinding",
+      "type": "object"
+    },
+    "CodegraphFindingContract": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "Resolved key of the link the finding belongs to.",
+          "title": "Key",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "enum": [
+                "declared",
+                "declared-private",
+                "external",
+                "undeclared",
+                "unknown",
+                "shared",
+                "divergent",
+                "unresolved"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "State of that link: a topic's or a store's, else null.",
+          "title": "State"
+        },
+        "divergent": {
+          "description": "Whether that link joins copies whose content differs.",
+          "title": "Divergent",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "state",
+        "divergent"
+      ],
+      "title": "CodegraphFindingContract",
+      "type": "object"
+    },
+    "CodegraphLink": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Contract kind.",
+          "enum": [
+            "dependency",
+            "data-contract",
+            "topic",
+            "api"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "key": {
+          "description": "Resolved key: group:artifact, collection, schema $id, topic name or API hash.",
+          "title": "Key",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "enum": [
+                "declared",
+                "declared-private",
+                "external",
+                "undeclared",
+                "unknown",
+                "shared",
+                "divergent",
+                "unresolved"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A topic's state (declared, declared-private, external, undeclared, unknown) or a store's (shared, divergent, unresolved), null for the other links.",
+          "title": "State"
+        },
+        "collapsed": {
+          "description": "Whether a topic's key lost its env prefix; false keys a full literal.",
+          "title": "Collapsed",
+          "type": "boolean"
+        },
+        "divergent": {
+          "description": "Whether the link joins copies of one schema or API whose content differs.",
+          "title": "Divergent",
+          "type": "boolean"
+        },
+        "reported": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the link reports (divergence, names, repositories not built).",
+          "title": "Reported"
+        },
+        "members": {
+          "description": "Contract records joined, sorted by repository and role.",
+          "items": {
+            "$ref": "#/$defs/CodegraphMember"
+          },
+          "title": "Members",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "state",
+        "collapsed",
+        "divergent",
+        "reported",
+        "members"
+      ],
+      "title": "CodegraphLink",
+      "type": "object"
+    },
+    "CodegraphLinkedRepository": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "state": {
+          "description": "Built, stale (a failed build, or an index without contracts.json) or not built.",
+          "enum": [
+            "built",
+            "stale",
+            "not built"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "contracts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Records in contracts.json, null when the join has none.",
+          "title": "Contracts"
+        }
+      },
+      "required": [
+        "name",
+        "state",
+        "contracts"
+      ],
+      "title": "CodegraphLinkedRepository",
+      "type": "object"
+    },
+    "CodegraphLinksResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "repositories": {
+          "description": "State of each declared repository.",
+          "items": {
+            "$ref": "#/$defs/CodegraphLinkedRepository"
+          },
+          "title": "Repositories",
+          "type": "array"
+        },
+        "links": {
+          "description": "Links of the join, sorted by kind and key, after the filters.",
+          "items": {
+            "$ref": "#/$defs/CodegraphLink"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "unresolved": {
+          "description": "Contracts and releases that do not resolve.",
+          "items": {
+            "$ref": "#/$defs/CodegraphUnresolved"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "not_built": {
+          "description": "Declared repositories stale or not built.",
+          "items": {
+            "$ref": "#/$defs/CodegraphProblem"
+          },
+          "title": "Not Built",
+          "type": "array"
+        },
+        "rebuilt": {
+          "description": "Repositories rebuilt before the join.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Rebuilt",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "repositories",
+        "links",
+        "unresolved",
+        "not_built",
+        "rebuilt"
+      ],
+      "title": "CodegraphLinksResult",
+      "type": "object"
+    },
+    "CodegraphMember": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "description": "Declared repository name.",
+          "title": "Repo",
+          "type": "string"
+        },
+        "role": {
+          "description": "Role of the contract record in the link.",
+          "enum": [
+            "defines",
+            "depends-on",
+            "declares",
+            "reads-writes",
+            "consumes",
+            "references",
+            "exposes"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "path": {
+          "description": "Repository-relative path of the record.",
+          "title": "Path",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Line of the record, null when it has none.",
+          "title": "Line"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Class, method or interface of the record, null when it has none.",
+          "title": "Symbol"
+        },
+        "environments": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/CodegraphEnvironment"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the repository's attached releases resolve, by environment; null when nothing is resolved.",
+          "title": "Environments"
+        }
+      },
+      "required": [
+        "repo",
+        "role",
+        "path",
+        "line",
+        "symbol",
+        "environments"
+      ],
+      "title": "CodegraphMember",
+      "type": "object"
+    },
+    "CodegraphProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the repository was not built or its build failed.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "reason"
+      ],
+      "title": "CodegraphProblem",
+      "type": "object"
+    },
+    "CodegraphQueryResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "repo": {
+          "description": "Repository queried.",
+          "title": "Repo",
+          "type": "string"
+        },
+        "rebuilt": {
+          "description": "Whether the index was rebuilt before answering.",
+          "title": "Rebuilt",
+          "type": "boolean"
+        },
+        "findings": {
+          "description": "Findings, cut at the limit.",
+          "items": {
+            "$ref": "#/$defs/CodegraphFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "truncated": {
+          "description": "Whether findings were cut at the limit.",
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "not_built": {
+          "description": "Other declared repositories not built.",
+          "items": {
+            "$ref": "#/$defs/CodegraphProblem"
+          },
+          "title": "Not Built",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "repo",
+        "rebuilt",
+        "findings",
+        "truncated",
+        "not_built"
+      ],
+      "title": "CodegraphQueryResult",
+      "type": "object"
+    },
+    "CodegraphRepository": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "state": {
+          "description": "Built, stale (its last build failed) or not built (never built, or clone, remote or branch missing).",
+          "enum": [
+            "built",
+            "stale",
+            "not built"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "fresh": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether the stored build key equals the recomputed one, null when not built or without the runtime.",
+          "title": "Fresh"
+        },
+        "indexed_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Full commit SHA indexed, null when not built.",
+          "title": "Indexed Sha"
+        },
+        "nodes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Nodes in the graph, null when not built.",
+          "title": "Nodes"
+        },
+        "edges": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Edges in the graph, null when not built.",
+          "title": "Edges"
+        },
+        "contracts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Records in contracts.json, null when not built or built before the contracts layer.",
+          "title": "Contracts"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why the repository is stale or not built, null otherwise.",
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "name",
+        "state",
+        "fresh",
+        "indexed_sha",
+        "nodes",
+        "edges",
+        "reason"
+      ],
+      "title": "CodegraphRepository",
+      "type": "object"
+    },
+    "CodegraphRuntime": {
+      "additionalProperties": false,
+      "properties": {
+        "installed": {
+          "description": "Whether the Graphify runtime (agf-method[codegraph]) is installed.",
+          "title": "Installed",
+          "type": "boolean"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Installed Graphify version, null when it is not installed.",
+          "title": "Version"
+        }
+      },
+      "required": [
+        "installed",
+        "version"
+      ],
+      "title": "CodegraphRuntime",
+      "type": "object"
+    },
+    "CodegraphStatusResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "runtime": {
+          "$ref": "#/$defs/CodegraphRuntime",
+          "description": "The code graph runtime."
+        },
+        "repositories": {
+          "description": "State of each declared repository's index.",
+          "items": {
+            "$ref": "#/$defs/CodegraphRepository"
+          },
+          "title": "Repositories",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "runtime",
+        "repositories"
+      ],
+      "title": "CodegraphStatusResult",
+      "type": "object"
+    },
+    "CodegraphUnresolved": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "Contract kind, or manifest for a release attached to no repository.",
+          "enum": [
+            "dependency",
+            "data-contract",
+            "topic",
+            "api",
+            "manifest"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Key as recorded, null for a store whose entity is defined elsewhere.",
+          "title": "Key"
+        },
+        "repo": {
+          "description": "Repository holding the record or the release.",
+          "title": "Repo",
+          "type": "string"
+        },
+        "path": {
+          "description": "Repository-relative path of the record or the release.",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why it does not resolve.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "repo",
+        "path",
+        "reason"
+      ],
+      "title": "CodegraphUnresolved",
+      "type": "object"
+    },
+    "ErrorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "description": "Error message or provider error code.",
+          "title": "Error",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "description": "Provider error detail, when present.",
+          "title": "Message",
+          "type": "string"
+        },
+        "id": {
+          "default": "",
+          "description": "Unresolved provider ID, when present.",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Machine-readable cause, when present.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResult",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CodegraphBuildResult"
+    },
+    {
+      "$ref": "#/$defs/CodegraphStatusResult"
+    },
+    {
+      "$ref": "#/$defs/CodegraphQueryResult"
+    },
+    {
+      "$ref": "#/$defs/CodegraphLinksResult"
+    },
+    {
+      "$ref": "#/$defs/ErrorResult"
+    }
+  ]
+}

@@ -35,5 +35,5 @@ Les questions sur le code restent à Copilot seul.
 
 ## La revue et le Developer
 
-La revue est ouverte à tous les agents : elle relit un artefact par une ou plusieurs revues (revue critique, revue cas limites, revue structure, revue rédaction) et rend des constats, sans en inventer.
+La revue est ouverte à tous les agents : elle relit un artefact par une ou plusieurs revues (revue critique, chasse aux cas limites, revue structure, revue rédaction) et rend des constats, sans en inventer.
 Le Developer ne possède aucun artefact et ne construit pas de code dans cette version : il relit et donne le point de vue de l'implémentation.

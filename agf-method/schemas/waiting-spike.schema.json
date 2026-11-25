@@ -17,7 +17,7 @@
     },
     "owner": {
       "$ref": "#/$defs/JsonValue",
-      "description": "Spike role, else blocking-question owner, else null; malformed role preserved."
+      "description": "Owner of the spike's open blocking question, else null."
     },
     "blocks": {
       "description": "Held-back story IDs.",

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "skill": {
+      "description": "Skill name, or the placeholder for requests before any skill.",
+      "title": "Skill",
+      "type": "string"
+    },
+    "sessions": {
+      "description": "Sessions where the skill was invoked, or that hold unattributed requests.",
+      "title": "Sessions",
+      "type": "integer"
+    },
+    "requests": {
+      "description": "Requests attributed by turn window, approximate by design.",
+      "title": "Requests",
+      "type": "integer"
+    },
+    "prompt_tokens": {
+      "description": "Prompt tokens of the attributed requests.",
+      "title": "Prompt Tokens",
+      "type": "integer"
+    },
+    "completion_tokens": {
+      "description": "Completion tokens of the attributed requests.",
+      "title": "Completion Tokens",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "skill",
+    "sessions",
+    "requests",
+    "prompt_tokens",
+    "completion_tokens"
+  ],
+  "title": "UsageSkill",
+  "type": "object"
+}

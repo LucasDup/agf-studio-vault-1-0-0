@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CodegraphEnvironment": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "anyOf": [
+            {
+              "enum": [
+                "true",
+                "false",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Enable state of a topic consumer in this environment, null for any other member.",
+          "title": "Enabled"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Topic literal resolved from a release, null when it does not resolve.",
+          "title": "Literal"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Store host resolved from a release, null when it does not resolve.",
+          "title": "Host"
+        },
+        "database": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Store database resolved from a release, null when it does not resolve.",
+          "title": "Database"
+        }
+      },
+      "required": [
+        "enabled",
+        "literal",
+        "host",
+        "database"
+      ],
+      "title": "CodegraphEnvironment",
+      "type": "object"
+    },
+    "CodegraphMember": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "description": "Declared repository name.",
+          "title": "Repo",
+          "type": "string"
+        },
+        "role": {
+          "description": "Role of the contract record in the link.",
+          "enum": [
+            "defines",
+            "depends-on",
+            "declares",
+            "reads-writes",
+            "consumes",
+            "references",
+            "exposes"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "path": {
+          "description": "Repository-relative path of the record.",
+          "title": "Path",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Line of the record, null when it has none.",
+          "title": "Line"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Class, method or interface of the record, null when it has none.",
+          "title": "Symbol"
+        },
+        "environments": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/CodegraphEnvironment"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the repository's attached releases resolve, by environment; null when nothing is resolved.",
+          "title": "Environments"
+        }
+      },
+      "required": [
+        "repo",
+        "role",
+        "path",
+        "line",
+        "symbol",
+        "environments"
+      ],
+      "title": "CodegraphMember",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "description": "Contract kind.",
+      "enum": [
+        "dependency",
+        "data-contract",
+        "topic",
+        "api"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "key": {
+      "description": "Resolved key: group:artifact, collection, schema $id, topic name or API hash.",
+      "title": "Key",
+      "type": "string"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "enum": [
+            "declared",
+            "declared-private",
+            "external",
+            "undeclared",
+            "unknown",
+            "shared",
+            "divergent",
+            "unresolved"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A topic's state (declared, declared-private, external, undeclared, unknown) or a store's (shared, divergent, unresolved), null for the other links.",
+      "title": "State"
+    },
+    "collapsed": {
+      "description": "Whether a topic's key lost its env prefix; false keys a full literal.",
+      "title": "Collapsed",
+      "type": "boolean"
+    },
+    "divergent": {
+      "description": "Whether the link joins copies of one schema or API whose content differs.",
+      "title": "Divergent",
+      "type": "boolean"
+    },
+    "reported": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the link reports (divergence, names, repositories not built).",
+      "title": "Reported"
+    },
+    "members": {
+      "description": "Contract records joined, sorted by repository and role.",
+      "items": {
+        "$ref": "#/$defs/CodegraphMember"
+      },
+      "title": "Members",
+      "type": "array"
+    }
+  },
+  "required": [
+    "kind",
+    "key",
+    "state",
+    "collapsed",
+    "divergent",
+    "reported",
+    "members"
+  ],
+  "title": "CodegraphLink",
+  "type": "object"
+}

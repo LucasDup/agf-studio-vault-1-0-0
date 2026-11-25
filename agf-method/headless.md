@@ -38,6 +38,7 @@ A caller started this run and reads only your final structured result (`agf-meth
 - Where the skill tells you to ask the user, decide from the request and the vault:
   - when the vault or the request supports an answer, carry on and tag the inferred value `[hypothèse]` in the artefact;
   - otherwise record an open question in the artefact with `agf-method entries question`, and carry on when it does not block the artefact.
+  A design run on a feature that is `validated` never ends with a blocking question open (`agf-method check` reports `status-rule`): it answers it, makes it non-blocking with an owner, or moves the feature back to `draft` with `agf-method transition`.
 - Record a decision only when the request itself states the choice, and tag it `[déclaré]`.
   Never record your own inference as a decision, and never write that a role decided something when nobody from that role took part.
   The one exception is a review verdict: it is the one decision a headless run may write without a stated choice, in the artefact it reviews, and nowhere else.
@@ -83,7 +84,8 @@ A check that asks for a reader who did not write the work (the independent reade
 - A headless run never confirms a `to_confirm` line itself.
   Only in a factory vault (`factory = true` in `agf-method/config.toml`) may the reviewer role's recorded verdict confirm it: the artefact already holds a decision by `reviewer` that cites the line, and the run passes it back with `--confirm -` (JSON `{"confirmed": [...], "by": "reviewer"}`).
 - Who confirms a `[review]` line, once and for every artefact: (a) a person, named in `by` (any `by` other than `reviewer` counts as a person); or (b) in a factory vault, a `reviewer` run, with a recorded verdict.
-  For a story the verdict is a decision by `reviewer` saying `Verdict global : passable` or better (`bon`, `excellent`): it confirms every `[review]` line of that story at once, the spec reviewer cites no line one by one, and `faible` confirms none.
+  For a story the verdict is a decision by `reviewer` saying `Verdict global : passable` or better (`bon`, `excellent`): it confirms every `[review]` line of that story at once, except a contradicted line, the spec reviewer cites no line one by one, and `faible` confirms none.
+  A line the reviewer marks with a decision `Contredit : <the exact line>` is never confirmed, by a verdict or by a citation, and a verdict never overrides an open blocking question; the contradiction stops counting only when its decision leaves the artefact through `agf-method entries` (dropped or replaced).
   For any other artefact the reviewer's decision must cite the line.
   `agf-method transition stories <feature> ready` applies this story by story: the stories with a verdict are set `ready` (`ready`), the others stay `draft` and are named (`pending`, with their lines).
 - In a factory vault the orchestrator passes only `reviewer`, and only with that verdict.

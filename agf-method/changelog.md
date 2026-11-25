@@ -1,7 +1,425 @@
 # Changelog
 
-All notable changes to agf-method, generated from the Conventional Commits by `tools/loop/changelog.py`.
+All notable changes to agf-method, generated from the Conventional Commits by `agf-loop changelog`.
 The format follows Keep a Changelog, and versions follow semantic versioning.
+
+## [1.0.0] - 2026-11-20
+
+A fresh start: agf-method ships as the Copilot CLI plugin `bpi-agf-method`, with an offline zip of the same tree, its skills check the plugin's version at their start, a vault is external only, and no 0.x vault is updated (every artefact type restarts at `template_version` 1); the gates of every artefact type are decided by script wherever a rule exists, the templates were reviewed for their text and length, the PRD carries the roadmap and the capability map, sources become digests in the inbox, and the routing test and a golden-path replay ran for the release.
+
+### Added
+
+- **artefacts**: restart every type at template_version 1
+- **package**: ship no migration and no nouveautés section before 1.0.0
+- **setup**: refuse to update a 0.x vault to 1.0.0 or later
+- **inbox**: digests in inbox/digests/, digest-missing rule (G-303)
+- **prd**: decide the active gate by script, no north-star line (G-313)
+- **outcome**: decide the active and retired gates by script (G-314)
+- **glossary**: no gate, check warns on its six rules (G-315)
+- **templates**: group A templates and examples follow G-324 (G-324)
+- **opportunity**: decide gates by script, drop Disposition (G-316)
+- **opportunity**: template, example and skill follow G-324 (G-316)
+- **capability**: gates, template and skill follow G-317 and G-324
+- **links**: a capability is described once each line is covered (G-318)
+- **requirement**: gate proposed and retired by script, take questions
+- **requirement**: Gherkin Soit, read the statement from Énoncé
+- **links**: coverage words, and the help for testers
+- **requirement**: activate existing behaviour on a verified provenance
+- **journey**: decide the journey's gates by script (G-319, G-324 C)
+- **screen**: shared components as one screen, no prototype (G-287)
+- **experience**: design and experience follow G-319 and G-324 C
+- **help**: the UX examples follow their templates, the help follows
+- **check**: report replaced adrs and unknown ids in more places
+- **architecture**: gate versions and roles, drop ci from repositories
+- **adr**: move accepted_on, decided_by, review_before to frontmatter
+- **architecture**: apply G-324 group D text and G-280's cross-reference
+- **transition**: feature gates by script, requirements active at done
+- **links**: set-features refuses an active requirement, lists uncovered
+- **tickets**: script-decided gates for the spike and the bug (G-323)
+- **tickets**: tickets next lists draft and on-hold tickets (G-254)
+- **transition**: decide a story's ready gates by script (G-323)
+- **story**: template, example and checklist follow G-324, G-298, G-102
+- **cli**: one --vault option on every command's top parser (G-237)
+- **check**: frontmatter keys and order read from the template (G-240)
+- **check**: section order, empty sections and table columns (G-240)
+- **check**: the design's component rows carry cp<n> IDs (G-240)
+- **links**: roadmap lines by horizon and two check rules (G-325)
+- **links**: PRD capability map, D121 and its help page (G-326)
+- **links**: the experience side delivered, by step and screen (G-320)
+- **links**: the recipe's progress view (G-302)
+- **release-check**: check a 0.x update as refused from 1.0.0
+- **routing**: report and count the work done after a skill started
+- **check**: cut digests by source section, check citations
+- **skills**: one next step, visible approvals, close before next
+- **skills**: hard rules at the top of feature, review, capability
+- **package**: add the plugin manifest and the user README
+- **tools**: add release_tree, the plugin release branch builder
+- **package**: the wheel carries the shipped skills and reads them
+- **setup**: ship no skill into the vault, Copilot loads the plugin
+- **tools**: headless and acceptance load the plugin's skills
+- **memlog**: init reports the open sessions, skills close them first
+- **skills**: D124, one next step and what follows, declared tag
+- **check**: report an empty Outcomes table as an information
+- **transition**: decide the edge-case review gate by script
+- **vault-git**: refuse a Conventional Commits message
+- **resolve**: report the plugin, command and vault versions
+- **skills**: stop on a version mismatch at activation
+- **setup**: status reports the three versions
+- **skills**: no model advice, two named working modes, check results
+- **glossary**: D125 spoken type names in what an agent says
+- **skills**: no step codes or skill IDs shown, glossary approved
+- **resolve**: report the open sessions, so any skill closes them first
+- **tools**: the release tool writes the offline zip
+- **tools**: the release check checks the tree and the zip
+- **tools**: release check runs the installers' offline command
+- **setup**: agf-setup installs the command from its plugin folder
+- **resolve**: the version check takes the plugin's version
+- **release**: the skills pass the plugin's version, written at release
+- **release**: the release check finds a version placeholder left
+- **release**: push the plugin tag under its own name (D126)
+- **release**: agf-method is its own plugin marketplace (D127)
+
+### Fixed
+
+- **setup**: status compares the distribution with the vault (G-271)
+- **check**: read the interface table's three parser cases right
+- **transition**: read the readiness snapshot at its decision's commit
+- **layers**: the command-line contract checks sibling modules (G-334)
+- **headless**: prepare the vault with git maintenance off (G-333)
+- **transition**: a confirmation record or a verdict is no reason
+- **links**: criteria returns the story's frozen copy
+- **transition**: elided afin, routes that apply, placeholder line
+- **skills**: scan templates, examples and gates; use glossary words
+- **fixtures**: bring the golden-path vaults to the 1.0 shapes
+- **acceptance**: read the journey Requirements cell by its header
+- **vault**: only the transition's confirmation records are not a reason
+- **hooks**: the API on with no URL is a config error, not a curl call
+- **release-check**: install the 0.x vault the way 0.x takes it
+- **release-check**: a failed install of the earlier release fails
+- **skills**: every skill cites a digest's source-section anchor
+- **entries**: today() honours AGF_METHOD_TODAY, as check and links do
+- **tools**: the release wheel and check follow the plugin skills
+- **check**: run python -m subprocesses with -P, off the vault's path
+- **skills**: open sessions line avoids the promotion audit phrase
+- **package**: the plugin's description uses the spoken names
+- **setup**: reading the supervisor comes first in the block
+
+### Changed
+
+- **delivery**: G-327 planned (1.0.0 wave 1a)
+- **delivery**: G-303, G-307 and G-327's second plan are planned
+- **knowledge**: record D117, the 1.0.0 compatibility policy
+- **glossary**: rename type product-glossary to glossary (G-327)
+- **glossary**: ship the method glossary as method-terms.md (G-327)
+- **tests**: format the lines the glossary renames shortened
+- **decisions**: record D118, sources as inbox digests (G-303)
+- **inbox**: remove the source type and inbox promote (G-303)
+- **setup**: record D119, external mode only (G-307)
+- **setup**: remove embedded mode from code and skills (G-307)
+- **setup**: drop the 0.x-only setup steps (G-307)
+- **cli**: read the version in vault.py so setup stops importing cli
+- **french**: drop « le mode embedded » from the English-terms example
+- **flows**: external mode only in flows, capabilities and golden path
+- **delivery**: 1.0.0 wave 1 items done, G-333 and G-334 opened
+- **delivery**: G-313, G-314 and G-315 planned (1.0.0 wave 2, group A)
+- **help**: outcome help page and PRD skill rules (G-324)
+- **delivery**: G-313, G-314 and G-315 done (1.0.0 wave 2, group A)
+- **delivery**: G-316, G-317 and G-318 planned (1.0.0 wave 2, B1)
+- **delivery**: G-316 and G-318 done (1.0.0 wave 2, B1)
+- **delivery**: G-055 planned, G-317's second plan (1.0.0 wave 2, B2)
+- **requirement**: activation asks no review line since G-317
+- **delivery**: G-317, G-062 and G-055 done (1.0.0 wave 2, B2)
+- **delivery**: G-319 and G-287 planned (1.0.0 wave 2, group C)
+- **delivery**: G-319 and G-287 done (1.0.0 wave 2, group C)
+- **delivery**: G-321 and G-281 items planned (1.0.0 wave 2, D1)
+- **delivery**: the D2 plan joins G-321's and G-281's items
+- **delivery**: group D's items done (1.0.0 wave 2)
+- **delivery**: G-322's item planned (1.0.0 wave 2, group E)
+- **feature**: follow G-324 group E, G-113 and G-130 lines
+- **transition**: a done write needs an active requirement
+- **delivery**: G-322's item done (1.0.0 wave 2, group E)
+- **delivery**: G-323's item planned (1.0.0 wave 2, F2)
+- **tickets**: the spike loses its role field (G-323)
+- **tickets**: spike and bug text follow G-324's group F decisions
+- **delivery**: G-298 amended, a story keeps a frozen criteria copy
+- **delivery**: the F1 plan joins G-323's item
+- **links**: a story's criteria copy is never read as a criterion
+- **skills**: one verdict scale, and a role receives its story (G-045)
+- **delivery**: G-323's item done (1.0.0 wave 2, group F)
+- **delivery**: G-333 and G-334 planned (1.0.0 wave 2)
+- **delivery**: G-333 and G-334 done (1.0.0 wave 2)
+- **delivery**: G-237 planned, one --vault option (1.0.0 wave 2)
+- **cli**: every caller passes --vault (G-237)
+- **delivery**: G-237 done (1.0.0 wave 2)
+- **delivery**: G-240 planned, structural rules first (1.0.0 wave 2)
+- **delivery**: G-240's second plan
+- **artefacts**: checklists hold judgement only (G-240)
+- **delivery**: G-240 and G-324 done, wave 2 closed (1.0.0)
+- **delivery**: wave 3 items planned in two lanes (1.0.0)
+- **w2**: build the Étant donné absence check from two parts
+- **help**: one focus per session and the two tracks (G-310, G-312)
+- **help**: the recipe, each step's done, the next step offered (G-302)
+- **skills**: the agent asks only what is missing (G-301)
+- **skills**: taking over documents keeps their rationale (G-056)
+- **help**: the architecture section is Stack technique
+- **help**: K2 done is the PRD and its outcomes active (G-302)
+- **contracts**: samples for the roadmap, delivered and progress models
+- **delivery**: wave 3 items done, G-301 and G-056 await replays
+- **check**: adr-dates, and remove the one-file architecture
+- **skills**: D120 coherent, north star recommended, wave 3 views
+- **delivery**: REQ-03.9's offline part planned (1.0.0 wave 4)
+- **hooks**: no usage record carries the user's text
+- **delivery**: the release check follows D117, planned
+- **release-check**: say the update step follows D117 from 1.0.0
+- **delivery**: the real 0.x refusal fix, planned
+- **release-check**: the refusal holds for v0.4.0 and v0.16.0
+- **delivery**: REQ-03.9's telemetry API moved to 1.1.0
+- **delivery**: G-329's routing report, planned
+- **knowledge**: D122, the plugin and its release branch
+- **routing**: the stubs tell the agent to stop and write nothing
+- **delivery**: session 1's evidence and G-335 to G-337
+- **knowledge**: D122 settles the plugin's layout and tag
+- **delivery**: session 1's fixes, planned
+- **skills**: follow the one-step onboarding and digest anchors
+- **delivery**: REQ-01.14's plugin layout and release tool, planned
+- **package**: move the skills to package/skills
+- **delivery**: REQ-01.14's skills from the plugin, planned
+- **knowledge**: D123, an offline zip of the release tree
+- **delivery**: G-338, the artefact types on one page, in 1.0.1
+- **delivery**: the scripted replay's evidence on five gaps
+- **knowledge**: D124, agf-feature writes its proposed requirements
+- **delivery**: the replay's remaining fixes, planned
+- **delivery**: replay 2's evidence, G-056 closed, G-339 opened
+- **delivery**: G-339 and replay 2's fixes, planned
+- **skills**: one onboarding next step, who decided a proposal
+- **delivery**: file the pin lookup that depends on the cwd
+- **delivery**: file the check that imports code from the vault
+- **delivery**: date the second entry the day it was found
+- **delivery**: pin lookups run per occurrence, entry fields
+- **delivery**: agf-studio's two check entries become G-340, G-341
+- **delivery**: G-340, planned
+- **knowledge**: D125, French type names in what an agent says
+- **knowledge**: a blank line before the open questions
+- **delivery**: REQ-01.13's version check, planned
+- **delivery**: G-340 closed
+- **delivery**: the interactive session's fixes, planned
+- **cli**: versions is a library module, not a command
+- **tests**: format the recipe test
+- **delivery**: REQ-01.14's offline zip and docs, planned
+- **package**: install and update agf-method as a plugin
+- the release recipe and what 1.0.0 ships as a plugin
+- **delivery**: REQ-01.14's offline command and setup install, planned
+- **delivery**: REQ-01.13 done, G-339 closed
+- **delivery**: session 2's evidence; G-301, G-335, G-337 closed
+- **delivery**: the version check without an outside path, planned
+- **routing**: the 1.0.0 run, its fix measured, and its triage
+- **delivery**: the 1.0.0 gate's routing and replay triaged
+- **readme**: keep the 0.x history under the 1.0.0 notes
+- **release**: 1.0.0 release log
+- **delivery**: the Windows run moves to 1.0.1, the plugin test
+- **decisions**: record D126, the release branch in agf-method
+- **gaps**: record G-345, the install help's marketplace
+
+## [0.16.1] - 2026-11-17
+
+A reviewer verdict that drops lines of another story no longer makes the transition explain a refusal with no line, and `check` refuses a malformed `AGF_METHOD_TODAY`; the build leftovers are cleaned up (every `noqa` has its reason, the release-check test reuses the cached wheels); no artefact contract changes, no migration.
+
+### Fixed
+
+- **transition**: no refusal finding without a line of its own
+- **check**: refuse a malformed AGF_METHOD_TODAY
+
+### Changed
+
+- **delivery**: scope 0.16.1, the build leftovers cleaned up
+- **delivery**: 0.16.1 items planned
+- give every noqa its reason, define a constant before use
+- reuse cached runtime wheels in the release-check test
+- **delivery**: the 0.16.1 backlog items are done
+
+## [0.16.0] - 2026-11-17
+
+The consistency check signals a review date that has passed, an entry citing an ID that does not exist or an inbox file is refused before anything is written, a done spike no longer activates a requirement, a reviewer verdict that confirms nothing says why, the breakdown moves a question that one story settles, and a review reports a fact that an open question elsewhere still asks; `ruff check` and the layer contracts run in the quality command; no artefact contract changes, no migration.
+
+### Added
+
+- **links**: list the open questions of the whole vault
+- **review**: report a fact that an open question elsewhere still asks
+- **check**: report entries past their review date
+- **check**: report accepted adrs past their review date
+- **breakdown**: move a feature question that one story settles
+
+### Fixed
+
+- **skills**: pass --by when answering or moving a question
+- **transition**: explain a reviewer verdict that confirms nothing
+- **transition**: only stories and bugs activate a requirement
+- **entries**: return the history file a replacement writes
+- **entries**: check links and evidence before writing an entry
+
+### Changed
+
+- **delivery**: 0.16.0 items planned
+- **src**: close the ruff findings of the package
+- **skills**: close the ruff findings of the skills' scripts
+- **tools**: close the ruff findings of validate_skills
+- **tools**: close the ruff findings of the other tools
+- **tests**: close the ruff findings of the method's tests
+- **tests**: close the ruff findings of the other tests
+- **quality**: run ruff check in the quality command
+- **quality**: enforce the layer contracts with import-linter
+- **check**: pin the date where a vault must stay silent
+- **delivery**: the 0.16.0 backlog items are done
+
+## [0.15.0] - 2026-11-16
+
+The supervisor reads and no longer writes, opens a conversation without a network call, and no longer takes a vault with artefacts for an empty one; the origin tags and the bringing in of a colleague's work are documented, delivered coverage counts only explicit citations, a contradicted line is never confirmed by a passing verdict, `rename` fixes the first heading, and the usage hooks run on macOS's Bash 3.2; no artefact contract changes, no migration.
+
+### Added
+
+- **hooks**: record Copilot CLI model calls, checkpoints, skill turns
+- **logs**: usage prints consumption per session, skill and agent
+- **codegraph**: command skeleton, codegraph extra and contracts
+- **codegraph**: build, key and atomic publish of the code index
+- **codegraph**: status and query, freshness checked before use
+- **install**: codegraph extra in the installers; codegraph documented
+- **breakdown**: read the code index first, fall back to Copilot (REQ-08.1)
+- **architecture**: read the code index first at step 7 (REQ-07.5)
+- **codegraph**: stop Graphify after a timeout and fail the build
+- **agf-onboarding**: read the code index before an existing product's code
+- **codegraph**: extract the contracts of a repository export
+- **codegraph**: publish contracts.json, count it in report and status
+- **codegraph**: join the contracts across declared repositories
+- **codegraph**: add links and query --contract over the join
+- **skills**: read the codegraph links as candidates
+- **routing**: name each case's start vault and attached file
+- **routing**: run each case on its fixture's vault, reset after it
+- **routing**: trust the vault per session, attach files by mention
+- **routing**: leave a case that needs a conversation out of the run
+- **agents**: start the owner's skill at once, answer on content only
+- **skills**: add three triggers to the prd and feature descriptions
+- **check**: report a first heading that disagrees with the title
+- **setup**: a version-only status for the supervisor's opening check
+
+### Fixed
+
+- **hooks**: skill turn is the current turn; one jq pass per CLI record set
+- **logs**: usage ties go to the last skill; units, agents hardening
+- **setup**: declare the optional exclude list of a repository entry
+- **agf-breakdown**: a stale index is queried, not a fallback case
+- **codegraph**: type the lock refusal, answer JSON when git is missing
+- **agf-architecture**: the index findings decide which files are read
+- **codegraph**: list a parser's own failure as unparsed, not a crash
+- **codegraph**: kill Graphify's whole process group on timeout
+- **codegraph**: a reported topic name may differ across releases too
+- **codegraph**: stop calling an unresolved literal topic a placeholder
+- **codegraph**: skip tsconfig files and Helm templates in contracts
+- **routing**: reset a vault to its start ref, replace a spoiled one
+- **routing**: check a conversation row's attached cell, fix two notes
+- **transition**: count only explicit criterion citations as coverage
+- **transition**: a contradicted line blocks the reviewer's confirmation
+- **entries**: say what answer --decision and alternatives accept
+- **hooks**: run the usage hooks on macOS Bash 3.2
+- **ids**: rename rewrites the first heading
+- **release**: the report before the nouveautés, answers kept
+- **setup**: report a vault that already holds artefacts
+- **agents**: the supervisor runs only read-only commands
+
+### Changed
+
+- REQ-03.8 done, record types and logs usage described
+- REQ-03.8 keeps Shipped in, backlog check requires it
+- **delivery**: REQ-03.8 is done in the 1.0.0 backlog
+- D116, the code graph ships as agf-method codegraph with an optional extra
+- **breakdown**: name agf-breakdown as the code graph consumer (REQ-15.1)
+- the code graph index ships, layout and backlog say so (REQ-15.1-3)
+- **code-graph**: name agf-architecture as the second consumer
+- **delivery**: the breakdown consumer of the code graph is merged
+- **hooks**: sync the late-skill turn test on the hook's poll
+- **codegraph**: name agf-onboarding as the third consumer
+- **codegraph**: the cache holds four files, contracts.json included
+- close REQ-15.7, the contracts and the join shipped
+- **codegraph**: ask each clone once for the commits it holds
+- **delivery**: the last code graph plan of 1.0.0 is merged
+- **routing**: run the shipped agents, the fixture keeps the stub skills
+- **routing**: say which agents the first run measured
+- **routing**: record the first full routing run in Copilot CLI
+- **routing**: triage the first full routing run, update G-002, G-003
+- **routing**: R34 accepts the supervisor or the onboarding
+- **delivery**: G-002, G-003 after the fixture fix, close G-239
+- **routing**: record the second full routing run in Copilot CLI
+- **routing**: triage the second full run, update G-002, G-003
+- **delivery**: file two findings of the second full routing run
+- **scripts**: keep one owner for the three input forms
+- **release**: one table for the selection of earlier releases
+- **scripts**: delete four tests that a twin already proves
+- **routing**: drop the repeated and count-pinning tests
+- **scripts**: fold a setup twin and unhost a skip
+- **brainstorming**: drop four tests the parity file or nothing needs
+- **installer**: drop the Windows text pins and the zip repeats
+- **memlog**: overlap the appends so a lost one fails
+- **release-check**: keep the good half of the slow test, drop dead branch
+- **entries**: two coexisting verdicts, the last is in force
+- **tests**: remove the integration marker no test carries
+- **skills**: drop the wording pins on skill rules
+- **headless**: drop the wording pins and two duplicate tests
+- **templates**: one generic version check, drop prose pins
+- **templates**: restore the structure and rule tests deleted
+- **release**: check how the package archive is extracted
+- plans, coordination and reviews live under .agents/
+- **delivery**: triage the inbox of 2026-11-13
+- **delivery**: G-305 keeps the five origin tags and documents them
+- **delivery**: scope 0.15.0 and 1.0.0, every gap reviewed for 1.0.0
+- **delivery**: review gap batch 1, embedded mode to retire (G-307)
+- **delivery**: review gap batch 2
+- **delivery**: add G-308, a light opening check for the supervisor
+- **delivery**: review gap batch 3
+- **delivery**: review gap batch 4
+- **delivery**: review gap batch 5, the artefact review grouped by theme
+- **delivery**: artefact review theme 1, parts 1 to 4
+- **delivery**: artefact review theme 1, sources as inbox digests
+- **delivery**: the vault recipe step by step in G-302
+- **delivery**: artefact review theme 2, product direction
+- **delivery**: artefact review theme 2 done, K2 and K6 required
+- **delivery**: artefact review theme 3, opportunity
+- **delivery**: artefact review theme 4, capabilities
+- **delivery**: artefact review theme 5, experience
+- **delivery**: artefact review theme 6, architecture
+- **delivery**: artefact review theme 7, feature
+- **delivery**: G-057 kept for 1.0.0 after its measurement
+- **delivery**: artefact review theme 8, tickets
+- **delivery**: close G-304, every type's fields reviewed in its theme
+- **delivery**: G-323 names the bug severities the type lists, P0 to P3
+- **delivery**: G-273 for 1.0.0, the Next horizon empty
+- **delivery**: open G-324, the template review
+- **delivery**: G-324's shared template rules
+- **delivery**: open G-325, the roadmap in the PRD
+- **delivery**: open G-326, the capability map in the PRD
+- **delivery**: open G-327, a fresh 1.0.0
+- **delivery**: G-324, template group A decided
+- **delivery**: G-324, the opportunity template decided
+- **delivery**: G-324, the capability template decided
+- **delivery**: G-324, the requirement template decided
+- **delivery**: open G-328, a navigable knowledge graph, for later
+- **delivery**: G-324, template group C decided
+- **delivery**: G-324, template group D decided
+- **delivery**: G-324, the feature template decided
+- **delivery**: G-324, the story template decided; G-298 amended
+- **delivery**: G-324, template group F decided, review complete
+- **delivery**: drop G-273
+- **delivery**: scope 0.16.0, the safety net before 1.0.0
+- **delivery**: 0.15.0 items planned
+- **transition**: a criterion named only in prose counts as covered
+- **transition**: a passing verdict confirms a contradicted line
+- **review**: a verdict never confirms a contradicted line
+- **conventions**: an example and a rule for each origin tag
+- **help**: a page on the origin tags and the starting statuses
+- **help**: bring in a colleague's work after the merge
+- four stale lines corrected
+- **agents**: the hook tests run on macOS Bash 3.2
+- **routing**: fail a read-only case whose session wrote to the vault
+- **routing**: R14, R106 and R31 measured after the supervisor's fix
+- **delivery**: the 0.15.0 backlog items are done
 
 ## [0.14.0] - 2026-11-09
 

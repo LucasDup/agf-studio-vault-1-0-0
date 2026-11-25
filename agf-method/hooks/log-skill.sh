@@ -48,6 +48,9 @@ if [[ "$is_skill" == "true" ]]; then
   if [[ -z "$skill_name" ]]; then
     return 0
   fi
+  # turn: the session's turn_start count now (CLI only), read before the waits below let later turns land
+  skill_turn=""
+  [[ "$origin" == "cli" ]] && skill_turn=$(count_cli_turns "$session_id" || true)
   if [[ -z "$skill_path" ]]; then
     skill_path=$(get_cli_skill_path "$session_id" "$skill_name" || true)
   fi
@@ -82,6 +85,9 @@ if [[ "$is_skill" == "true" ]]; then
   sn_j=$(json_str "$skill_name")
   rp_j=$(json_str "$resource_path")
   type_data="{\"skillName\":${sn_j},\"resourcePath\":${rp_j}}"
+  if [[ "$skill_turn" =~ ^[0-9]+$ ]]; then
+    type_data="{\"skillName\":${sn_j},\"resourcePath\":${rp_j},\"turn\":${skill_turn}}"
+  fi
 
   write_log_entry "$LOG_FILE" "$ts" "$session_id" "$PLUGIN_VERSION" "$model" "$origin" "skill" "$type_data"
   return 0

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Declared repository name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "state": {
+      "description": "Built, stale (its last build failed) or not built (never built, or clone, remote or branch missing).",
+      "enum": [
+        "built",
+        "stale",
+        "not built"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "fresh": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether the stored build key equals the recomputed one, null when not built or without the runtime.",
+      "title": "Fresh"
+    },
+    "indexed_sha": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Full commit SHA indexed, null when not built.",
+      "title": "Indexed Sha"
+    },
+    "nodes": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Nodes in the graph, null when not built.",
+      "title": "Nodes"
+    },
+    "edges": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Edges in the graph, null when not built.",
+      "title": "Edges"
+    },
+    "contracts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Records in contracts.json, null when not built or built before the contracts layer.",
+      "title": "Contracts"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Why the repository is stale or not built, null otherwise.",
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "name",
+    "state",
+    "fresh",
+    "indexed_sha",
+    "nodes",
+    "edges",
+    "reason"
+  ],
+  "title": "CodegraphRepository",
+  "type": "object"
+}

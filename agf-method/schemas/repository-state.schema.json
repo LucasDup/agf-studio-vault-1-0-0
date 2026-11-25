@@ -19,7 +19,7 @@
       "description": "Remote as declared, malformed values retained."
     },
     "state": {
-      "description": "Embedded, missing, current, behind or unknown.",
+      "description": "Missing, current, behind or unknown.",
       "title": "State",
       "type": "string"
     }

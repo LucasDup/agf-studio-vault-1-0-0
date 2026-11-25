@@ -9,11 +9,12 @@ Pour la liste complète des gates de chaque statut, voir `cycles-de-vie.md` ; po
 
 Chacun existe en un seul exemplaire par produit, sans ID, et se met à jour dans le temps.
 Ce qui est mergé est en vigueur : il n'y a pas de statut `proposed`.
+Les types de l'UX (journey, screen, design, experience) décrivent le produit visé, en vigueur une fois mergés : ce qui est déjà livré n'y est pas écrit.
 
 | Artefact | Statuts | Ce qui fait passer à `active` |
 |---|---|---|
-| design | `draft`, `active` | Le système d'interface (la bibliothèque de composants sur laquelle s'appuie le produit) est nommé (un design system de l'entreprise, une bibliothèque, ou aucun) ; chaque token (une valeur de design nommée, comme une couleur) cité est défini ; chaque paire de couleurs qui porte du texte indique son objectif de contraste ; aucune question bloquante ouverte. |
-| experience | `draft`, `active` | Le format d'écran et le système d'interface sont énoncés ; chaque écran de l'index est atteint depuis quelque part ; chaque journey qui n'est pas `retired` est nommée par un écran ; le niveau d'accessibilité visé est écrit ; aucune question bloquante ouverte. |
+| design | `draft`, `active` | Le socle (le système d'interface, la bibliothèque de composants sur laquelle s'appuie le produit) est nommé (un design system de l'entreprise, une bibliothèque, ou aucun), un écart au design system obligatoire cite son adr `exception`, et le design n'énonce que ce qui diffère du socle ; chaque token (une valeur de design nommée, comme une couleur) cité est défini ; chaque paire de couleurs qui porte du texte indique son objectif de contraste ; aucune question bloquante ouverte. |
+| experience | `draft`, `active` | Le Support et le système d'interface sont énoncés ; chaque écran de l'index est atteint (son « Accès depuis » est rempli) ; chaque journey qui n'est pas `retired` est nommée par un écran ; chaque composant nommé a une règle de comportement et une description visuelle, ou est repris du système ; le niveau d'accessibilité visé est écrit ; aucune question bloquante ouverte. |
 | architecture | `draft`, `active` | Le paradigme (le style d'architecture, par exemple en couches) est nommé et relié au code ; au moins un ADR est `accepted` ; chaque dimension dont l'architecture est responsable est décidée, reportée ou posée en question ouverte ; chaque technologie nommée a une version vérifiée ; la revue a eu lieu. |
 
 ```text
@@ -33,7 +34,7 @@ Un screen est un écran de l'experience : son rôle, d'où l'on y arrive, ses é
 |---|---|---|
 | `draft` | L'écran s'écrit. | Création, par l'UX Designer. |
 | `active` | L'écran dit comment l'utilisateur y arrive, liste chaque état (vide, chargement, erreur, sans accès…) avec son traitement, et chaque état et élément testable a un identifiant unique. | L'UX Designer, après validation. |
-| `retired` | L'écran n'existe plus dans le produit. Statut final. | L'UX Designer, une fois qu'aucune story qui n'est ni `done` ni `dropped` ne le cite, lui ou l'un de ses états. |
+| `retired` | L'écran ne fait plus partie du produit visé. Statut final. | L'UX Designer, une fois qu'aucune story qui n'est ni `done` ni `dropped` ne le cite, lui ou l'un de ses états. |
 
 ```text
 draft ──► active ──► retired
@@ -59,6 +60,6 @@ proposed ──► accepted ──► superseded
 ```
 
 - Un ADR `accepted` n'est **jamais modifié** : pour changer, on écrit un nouvel ADR qui indique celui qu'il remplace (`supersedes`).
-- L'écart entre le code et une décision se note dans le tableau « Écarts » de l'architecture.
+- L'écart entre le code et une décision se note dans le tableau « Écarts du code » de l'architecture.
 - Une feature `validated` ne cite que des ADR `accepted`, ou `proposed` avec le verdict de la revue ; le contrôle du vault prévient quand elle en cite un qui a été remplacé.
 - Un ticket peut citer un ADR remplacé depuis dans une décision, avec un simple avertissement ; dans ses critères ou ses références, un ticket `ready`, `in-progress` ou `blocked` ne peut pas en citer un remplacé.

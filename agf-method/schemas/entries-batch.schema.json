@@ -45,6 +45,12 @@
           "title": "Line",
           "type": "integer"
         },
+        "history_file": {
+          "default": "",
+          "description": "History file a replaced decision went to, only after a replacement.",
+          "title": "History File",
+          "type": "string"
+        },
         "state": {
           "default": "",
           "description": "New question state, including partial.",

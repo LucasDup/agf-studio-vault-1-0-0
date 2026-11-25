@@ -109,11 +109,17 @@
           },
           "title": "Items",
           "type": "array"
+        },
+        "artefacts": {
+          "description": "Whether the product folders hold any Markdown artefact.",
+          "title": "Artefacts",
+          "type": "boolean"
         }
       },
       "required": [
         "kind",
-        "items"
+        "items",
+        "artefacts"
       ],
       "title": "FolderContent",
       "type": "object"
@@ -258,7 +264,7 @@
           "description": "Remote as declared, malformed values retained."
         },
         "state": {
-          "description": "Embedded, missing, current, behind or unknown.",
+          "description": "Missing, current, behind or unknown.",
           "title": "State",
           "type": "string"
         }
@@ -333,6 +339,62 @@
         "package"
       ],
       "title": "VersionState",
+      "type": "object"
+    },
+    "Versions": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "description": "Installed command version.",
+          "title": "Command",
+          "type": "string"
+        },
+        "plugin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Plugin version from its plugin.json, null when not given or not found.",
+          "title": "Plugin"
+        },
+        "vault": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vault version from its manifest, null when it has none.",
+          "title": "Vault"
+        },
+        "state": {
+          "description": "current, or the first part behind: plugin-behind, command-behind, vault-behind.",
+          "title": "State",
+          "type": "string"
+        },
+        "run": {
+          "description": "Actions to take in order: update-plugin, update-command, run-setup.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Run",
+          "type": "array"
+        }
+      },
+      "required": [
+        "command",
+        "plugin",
+        "vault",
+        "state",
+        "run"
+      ],
+      "title": "Versions",
       "type": "object"
     }
   },
@@ -437,6 +499,18 @@
       },
       "title": "Info",
       "type": "array"
+    },
+    "versions": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Versions"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The three versions, given --plugin-version."
     },
     "complete": {
       "description": "Whether setup is complete.",

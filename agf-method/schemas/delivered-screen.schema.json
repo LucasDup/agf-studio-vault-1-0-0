@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DeliveredStory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Story ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "Story status; dropped stories are left out.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "title": "DeliveredStory",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Screen ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Screen title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "status": {
+      "description": "Screen status; retired screens are left out.",
+      "title": "Status",
+      "type": "string"
+    },
+    "stories": {
+      "description": "The stories that cite the screen and are not dropped.",
+      "items": {
+        "$ref": "#/$defs/DeliveredStory"
+      },
+      "title": "Stories",
+      "type": "array"
+    },
+    "state": {
+      "description": "Delivered when stories cite it and all are done; no-story when none does.",
+      "enum": [
+        "delivered",
+        "not-delivered",
+        "no-story"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "status",
+    "stories",
+    "state"
+  ],
+  "title": "DeliveredScreen",
+  "type": "object"
+}

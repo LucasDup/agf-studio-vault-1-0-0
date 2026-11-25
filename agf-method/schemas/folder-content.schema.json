@@ -14,11 +14,17 @@
       },
       "title": "Items",
       "type": "array"
+    },
+    "artefacts": {
+      "description": "Whether the product folders hold any Markdown artefact.",
+      "title": "Artefacts",
+      "type": "boolean"
     }
   },
   "required": [
     "kind",
-    "items"
+    "items",
+    "artefacts"
   ],
   "title": "FolderContent",
   "type": "object"

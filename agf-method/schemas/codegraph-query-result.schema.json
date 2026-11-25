@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CodegraphFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "description": "Declared repository name.",
+          "title": "Repo",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Repository-relative path, null for a name the repository only refers to.",
+          "title": "Path"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Line of the node, null when it has none.",
+          "title": "Line"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Symbol label, null for a file.",
+          "title": "Symbol"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Graphify's node type as stored.",
+          "title": "Kind"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Relation of the link to the queried file, null for a term match or its own symbol.",
+          "title": "Relation"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "incoming",
+                "outgoing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Direction of the link from the queried file, null when relation is null.",
+          "title": "Direction"
+        },
+        "evidence": {
+          "description": "Evidence kind: a match in the structural graph, or a member of a contract link.",
+          "enum": [
+            "graph",
+            "contract"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "contract": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodegraphFindingContract"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The contract link of a contract finding, null on a graph finding."
+        }
+      },
+      "required": [
+        "repo",
+        "path",
+        "line",
+        "symbol",
+        "kind",
+        "relation",
+        "direction",
+        "evidence"
+      ],
+      "title": "CodegraphFinding",
+      "type": "object"
+    },
+    "CodegraphFindingContract": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "Resolved key of the link the finding belongs to.",
+          "title": "Key",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "enum": [
+                "declared",
+                "declared-private",
+                "external",
+                "undeclared",
+                "unknown",
+                "shared",
+                "divergent",
+                "unresolved"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "State of that link: a topic's or a store's, else null.",
+          "title": "State"
+        },
+        "divergent": {
+          "description": "Whether that link joins copies whose content differs.",
+          "title": "Divergent",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "state",
+        "divergent"
+      ],
+      "title": "CodegraphFindingContract",
+      "type": "object"
+    },
+    "CodegraphProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Declared repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the repository was not built or its build failed.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "reason"
+      ],
+      "title": "CodegraphProblem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "JSON shape version.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "repo": {
+      "description": "Repository queried.",
+      "title": "Repo",
+      "type": "string"
+    },
+    "rebuilt": {
+      "description": "Whether the index was rebuilt before answering.",
+      "title": "Rebuilt",
+      "type": "boolean"
+    },
+    "findings": {
+      "description": "Findings, cut at the limit.",
+      "items": {
+        "$ref": "#/$defs/CodegraphFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "truncated": {
+      "description": "Whether findings were cut at the limit.",
+      "title": "Truncated",
+      "type": "boolean"
+    },
+    "not_built": {
+      "description": "Other declared repositories not built.",
+      "items": {
+        "$ref": "#/$defs/CodegraphProblem"
+      },
+      "title": "Not Built",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "repo",
+    "rebuilt",
+    "findings",
+    "truncated",
+    "not_built"
+  ],
+  "title": "CodegraphQueryResult",
+  "type": "object"
+}

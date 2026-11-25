@@ -13,10 +13,10 @@ Elle ne copie pas les requirements : ce sont eux qui la nomment dans leur champ 
 | Statut | Ce que ça veut dire | Ce qui la fait passer |
 |---|---|---|
 | `draft` | La feature s'écrit. | Création, par le PM. |
-| `validated` | Elle est assez précise pour être découpée : 3 à 6 contrôles « terminé quand », au moins une ligne « hors périmètre », la checklist validée, au moins un requirement qui la nomme, une revue cas limites faite, aucune question bloquante. Les ADR qu'elle cite sont `accepted` (ou `proposed` avec le verdict de la revue). | Le PM, après validation. L'Architect relit aussi quand elle touche l'architecture. |
-| `ready` | Elle est découpée en stories et acceptée pour le build : son verdict est `accepted`. Chaque critère d'acceptation de ses requirements `proposed` est cité par au moins une story. | Le découpage du Business Analyst, puis le verdict du PM. Quand le PM accepte, toutes ses stories `draft` passent `ready` avec elle, en une seule confirmation. |
-| `in-progress` | Le travail a commencé : au moins une story ou un spike est `in-progress` ou `done`. | Le PM, ou le workflow, une fois qu'un ticket a démarré. Rien d'autre n'est contrôlé : la couverture l'a été pour `ready`. |
-| `done` | Tout est livré : chaque ticket du dossier est `done` ou `dropped`, les décisions qui valent pour tout le produit sont reportées (PRD ou ADR), aucune question n'est ouverte. | Le PM, sur demande. |
+| `validated` | Elle est assez précise pour être découpée : 3 à 6 contrôles « terminé quand », au moins une ligne « hors périmètre », la checklist validée, au moins un requirement `proposed` qui la nomme, aucun texte à remplacer, une chasse aux cas limites faite, aucune question bloquante. Les ADR qu'elle cite sont `accepted` (ou `proposed` avec le verdict de la revue). | Le PM, après validation. L'Architect relit aussi quand elle touche l'architecture. |
+| `ready` | Elle est découpée en stories (le script le vérifie) et acceptée pour le build : son verdict est `acceptée`. Chaque changement cassant d'interface a une décision qui nomme l'interface. Chaque critère d'acceptation de ses requirements `proposed` est cité par au moins une story. | Le découpage du Business Analyst, puis le verdict du PM. Quand le PM accepte, toutes ses stories `draft` passent `ready` avec elle, en une seule confirmation. |
+| `in-progress` | Le travail a commencé : au moins une story ou un spike est `in-progress` ou `done`. | Le PM, ou le workflow, une fois qu'un ticket a démarré. Les features de `depends_on` sont `done`. |
+| `done` | Tout est livré : chaque ticket du dossier est `done` ou `dropped`, chaque requirement qui la nomme (dans son slice) est `active` (un requirement `retired` ne compte pas), les features de `depends_on` sont `done`, les décisions qui valent pour tout le produit sont reportées (PRD ou ADR), aucune question n'est ouverte. | Le PM, sur demande. |
 | `dropped` | Abandonnée, avec la raison dans une décision. Statut final. | Le PM ; les requirements que seule cette feature mettait en œuvre sont retirés par le skill capability. |
 
 ```text
@@ -42,11 +42,13 @@ Une story est une tranche qu'une session peut planifier et finir, un spike une q
 | Statut | Ce que ça veut dire | Ce qui le fait passer |
 |---|---|---|
 | `draft` | Le ticket s'écrit. | Création, par le Business Analyst. |
-| `ready` | Le ticket peut démarrer : son titre dit ce qui existe une fois fini, ses critères d'acceptation sont vérifiables, aucune question n'est ouverte, chaque référence se résout. | Une story d'une feature passe `ready` avec la feature, quand le PM l'accepte (la feature doit être `ready` ou `in-progress`, verdict `accepted`). Une story ajoutée ensuite, un spike ou un bug hors feature passe `ready` seul, après revue avec l'utilisateur. |
+| `ready` | Le ticket peut démarrer : son titre dit ce qui existe une fois fini, ses critères d'acceptation sont vérifiables, aucune question n'est ouverte, chaque référence se résout. | Une story d'une feature passe `ready` avec la feature, quand le PM l'accepte (la feature doit être `ready` ou `in-progress`, verdict `acceptée`). Une story ajoutée ensuite, un spike ou un bug hors feature passe `ready` seul, après revue avec l'utilisateur. |
 | `in-progress` | Le travail a commencé. | Le Business Analyst, quand chaque ticket de `depends_on` est `done` ou `in-progress`. |
 | `blocked` | Le ticket déjà démarré ne peut pas continuer : une question ouverte et bloquante dit ce qui le bloque et qui peut la lever. | Le Business Analyst, depuis `in-progress` seulement, après avoir noté la question bloquante. Le ticket repart (`ready` ou `in-progress`) quand elle est réglée. |
 | `done` | Chaque critère a été vérifié, ou une exception acceptée est enregistrée ; chaque ticket de `depends_on` est `done` ; aucune question n'est ouverte. | Le Business Analyst. |
 | `dropped` | Retiré (de la feature, ne sera pas corrigé, doublon), avec la raison dans une décision. Statut final. | Le Business Analyst. |
+
+Pour savoir quoi faire, `agf-method tickets next` range les tickets en groupes : `ready_to_start` (à démarrer), `in_progress` (déjà en cours), `blocked` (`ready`, mais un prérequis n'a pas démarré), `draft` (pas encore `ready`, chacun avec ce qui l'en sépare) et `on_hold` (statut `blocked`, chacun avec sa question bloquante).
 
 ```text
 draft ──► ready ──► in-progress ──► done
@@ -70,7 +72,7 @@ Un ticket `ready` qui dépend d'un ticket encore `draft` est seulement signalé,
 
 Chaque type a ses gates propres pour passer `ready` et `done` :
 
-- **story** : au moins un requirement cité, ou une phrase qui dit pourquoi elle ne concerne que la livraison (migration, drapeau, mise en place) ;
+- **story** : au moins un requirement cité, ou une décision en vigueur qui dit pourquoi elle ne concerne que la livraison (migration, drapeau, mise en place) ; au moins un critère cité ou écrit, chaque critère cité se résout dans un requirement et est copié sous sa puce, copie figée à l'écriture de la story ;
 - **spike** : la question, qui attend la réponse, une durée limitée et ce à quoi ressemble une réponse suffisante ; il est `done` quand la réponse est enregistrée là où les tickets en attente la trouvent (un ADR ou une décision) et acceptée par les rôles concernés ;
 - **bug** : une reproduction que quelqu'un d'extérieur peut suivre, une hypothèse de cause sans correctif, une sévérité ; il est `done` quand le correctif est couvert par les tests et qu'aucun autre changement n'est nécessaire, ou quand la preuve de l'exception est enregistrée dans une décision.
 

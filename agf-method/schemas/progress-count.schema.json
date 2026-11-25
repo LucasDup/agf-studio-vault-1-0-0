@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "done": {
+      "description": "Steps (or capabilities) done.",
+      "title": "Done",
+      "type": "integer"
+    },
+    "total": {
+      "description": "Steps (or capabilities) counted.",
+      "title": "Total",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "done",
+    "total"
+  ],
+  "title": "ProgressCount",
+  "type": "object"
+}

@@ -31,7 +31,6 @@ paths = [
   ".github/agents/agf-*.agent.md",
   ".github/copilot-instructions.md",
   ".github/hooks/agf-usage.json",
-  ".github/skills/agf-*",
   ".vscode/settings.json",
   "agf-method",
 ]

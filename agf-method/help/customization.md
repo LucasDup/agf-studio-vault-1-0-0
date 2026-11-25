@@ -45,4 +45,4 @@ Leur nom ne peut pas commencer par `agf-`, préfixe réservé aux éléments liv
 Un agent de l'équipe est écrit à la main et n'est jamais généré ; il ne possède aucun artefact.
 Pour les créer, demander au Supervisor (`SCF`, « crée un skill », « ajoute notre propre agent ») : le skill scaffold demande ce que le skill ou l'agent fait, l'écrit à partir des templates de la méthode, puis le valide.
 Ce qui est créé appartient à l'équipe : une update ne le touche jamais, elle ne remplace que les éléments `agf-`.
-Les skills livrés lisent le glossaire de la méthode (`agf-method/glossary.md`) : un skill de l'équipe fait bien de le faire aussi.
+Les skills livrés lisent le glossaire de la méthode (`agf-method/method-terms.md`) : un skill de l'équipe fait bien de le faire aussi.

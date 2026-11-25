@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Declared repository name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "state": {
+      "description": "Built, stale (a failed build, or an index without contracts.json) or not built.",
+      "enum": [
+        "built",
+        "stale",
+        "not built"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "contracts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Records in contracts.json, null when the join has none.",
+      "title": "Contracts"
+    }
+  },
+  "required": [
+    "name",
+    "state",
+    "contracts"
+  ],
+  "title": "CodegraphLinkedRepository",
+  "type": "object"
+}

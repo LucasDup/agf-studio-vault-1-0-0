@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Local ID of the scope line (`i1`…).",
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "description": "The line « Dans le périmètre ».",
+      "title": "Text",
+      "type": "string"
+    },
+    "covered": {
+      "description": "Whether an active requirement names the line in `covers`.",
+      "title": "Covered",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "text",
+    "covered"
+  ],
+  "title": "IndexLine",
+  "type": "object"
+}

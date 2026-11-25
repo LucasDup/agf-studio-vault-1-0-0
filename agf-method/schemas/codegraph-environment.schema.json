@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "anyOf": [
+        {
+          "enum": [
+            "true",
+            "false",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Enable state of a topic consumer in this environment, null for any other member.",
+      "title": "Enabled"
+    },
+    "literal": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Topic literal resolved from a release, null when it does not resolve.",
+      "title": "Literal"
+    },
+    "host": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Store host resolved from a release, null when it does not resolve.",
+      "title": "Host"
+    },
+    "database": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Store database resolved from a release, null when it does not resolve.",
+      "title": "Database"
+    }
+  },
+  "required": [
+    "enabled",
+    "literal",
+    "host",
+    "database"
+  ],
+  "title": "CodegraphEnvironment",
+  "type": "object"
+}

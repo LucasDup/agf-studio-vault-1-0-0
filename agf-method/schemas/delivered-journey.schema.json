@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DeliveredStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Step ID as the journey's table writes it (s1).",
+          "title": "Id",
+          "type": "string"
+        },
+        "requirements": {
+          "description": "The requirements the step cites, in the cell's order.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "state": {
+          "description": "Delivered when every cited requirement is active; no-requirement when it cites none.",
+          "enum": [
+            "delivered",
+            "not-delivered",
+            "no-requirement"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "requirements",
+        "state"
+      ],
+      "title": "DeliveredStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Journey ID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Journey title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "status": {
+      "description": "Journey status; retired journeys are left out.",
+      "title": "Status",
+      "type": "string"
+    },
+    "steps": {
+      "description": "The steps, in table order.",
+      "items": {
+        "$ref": "#/$defs/DeliveredStep"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "delivered": {
+      "description": "Steps delivered.",
+      "title": "Delivered",
+      "type": "integer"
+    },
+    "total": {
+      "description": "Steps that cite a requirement.",
+      "title": "Total",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "status",
+    "steps",
+    "delivered",
+    "total"
+  ],
+  "title": "DeliveredJourney",
+  "type": "object"
+}

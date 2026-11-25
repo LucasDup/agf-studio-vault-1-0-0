@@ -544,36 +544,12 @@
           "title": "Contenu",
           "type": "string"
         },
-        "stack": {
-          "description": "Kept empty for compatibility with the 0.9.2 response.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Stack",
-          "type": "array"
-        },
         "contracts": {
           "description": "Owned interface names.",
           "items": {
             "type": "string"
           },
           "title": "Contracts",
-          "type": "array"
-        },
-        "ci": {
-          "description": "Continuous integration items from the row.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Ci",
-          "type": "array"
-        },
-        "tests": {
-          "description": "Kept empty for compatibility with the 0.9.2 response.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Tests",
           "type": "array"
         }
       },
@@ -586,12 +562,194 @@
         "status",
         "file",
         "contenu",
-        "stack",
-        "contracts",
-        "ci",
-        "tests"
+        "contracts"
       ],
       "title": "DeclaredRepository",
+      "type": "object"
+    },
+    "DeliveredJourney": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Journey ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Journey title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "description": "Journey status; retired journeys are left out.",
+          "title": "Status",
+          "type": "string"
+        },
+        "steps": {
+          "description": "The steps, in table order.",
+          "items": {
+            "$ref": "#/$defs/DeliveredStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "delivered": {
+          "description": "Steps delivered.",
+          "title": "Delivered",
+          "type": "integer"
+        },
+        "total": {
+          "description": "Steps that cite a requirement.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "steps",
+        "delivered",
+        "total"
+      ],
+      "title": "DeliveredJourney",
+      "type": "object"
+    },
+    "DeliveredResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "journeys": {
+          "description": "Journeys that are not retired, by ID.",
+          "items": {
+            "$ref": "#/$defs/DeliveredJourney"
+          },
+          "title": "Journeys",
+          "type": "array"
+        },
+        "screens": {
+          "description": "Screens that are not retired, by ID.",
+          "items": {
+            "$ref": "#/$defs/DeliveredScreen"
+          },
+          "title": "Screens",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "journeys",
+        "screens"
+      ],
+      "title": "DeliveredResult",
+      "type": "object"
+    },
+    "DeliveredScreen": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Screen ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Screen title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "description": "Screen status; retired screens are left out.",
+          "title": "Status",
+          "type": "string"
+        },
+        "stories": {
+          "description": "The stories that cite the screen and are not dropped.",
+          "items": {
+            "$ref": "#/$defs/DeliveredStory"
+          },
+          "title": "Stories",
+          "type": "array"
+        },
+        "state": {
+          "description": "Delivered when stories cite it and all are done; no-story when none does.",
+          "enum": [
+            "delivered",
+            "not-delivered",
+            "no-story"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "stories",
+        "state"
+      ],
+      "title": "DeliveredScreen",
+      "type": "object"
+    },
+    "DeliveredStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Step ID as the journey's table writes it (s1).",
+          "title": "Id",
+          "type": "string"
+        },
+        "requirements": {
+          "description": "The requirements the step cites, in the cell's order.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "state": {
+          "description": "Delivered when every cited requirement is active; no-requirement when it cites none.",
+          "enum": [
+            "delivered",
+            "not-delivered",
+            "no-requirement"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "requirements",
+        "state"
+      ],
+      "title": "DeliveredStep",
+      "type": "object"
+    },
+    "DeliveredStory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Story ID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "Story status; dropped stories are left out.",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "title": "DeliveredStory",
       "type": "object"
     },
     "ErrorResult": {
@@ -1059,9 +1217,25 @@
           "type": "string"
         },
         "coverage": {
-          "description": "Described, to-describe or retired.",
+          "description": "Described (every scope line covered by an active requirement), to-describe or retired.",
           "title": "Coverage",
           "type": "string"
+        },
+        "lines": {
+          "description": "The lines « Dans le périmètre » with their coverage.",
+          "items": {
+            "$ref": "#/$defs/IndexLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "uncovered": {
+          "description": "IDs of the scope lines no active requirement covers.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncovered",
+          "type": "array"
         },
         "journeys": {
           "description": "Number of live journeys citing the capability.",
@@ -1087,11 +1261,40 @@
         "title",
         "status",
         "coverage",
+        "lines",
+        "uncovered",
         "journeys",
         "without_journey",
         "requirements"
       ],
       "title": "IndexCapability",
+      "type": "object"
+    },
+    "IndexLine": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Local ID of the scope line (`i1`…).",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "The line « Dans le périmètre ».",
+          "title": "Text",
+          "type": "string"
+        },
+        "covered": {
+          "description": "Whether an active requirement names the line in `covers`.",
+          "title": "Covered",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "covered"
+      ],
+      "title": "IndexLine",
       "type": "object"
     },
     "IndexRequirement": {
@@ -1138,6 +1341,18 @@
           },
           "title": "Features",
           "type": "array"
+        },
+        "coverage": {
+          "default": "",
+          "description": "Ticket coverage of a proposed requirement: none, partial or expected (G-324).",
+          "title": "Coverage",
+          "type": "string"
+        },
+        "coverage_label": {
+          "default": "",
+          "description": "The coverage in the words users read, in French.",
+          "title": "Coverage Label",
+          "type": "string"
         }
       },
       "required": [
@@ -1687,6 +1902,149 @@
       "title": "OverviewResult",
       "type": "object"
     },
+    "ProgressCount": {
+      "additionalProperties": false,
+      "properties": {
+        "done": {
+          "description": "Steps (or capabilities) done.",
+          "title": "Done",
+          "type": "integer"
+        },
+        "total": {
+          "description": "Steps (or capabilities) counted.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "done",
+        "total"
+      ],
+      "title": "ProgressCount",
+      "type": "object"
+    },
+    "ProgressResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "steps": {
+          "description": "F1 to F5 then K1 to K7.",
+          "items": {
+            "$ref": "#/$defs/ProgressStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "foundation": {
+          "$ref": "#/$defs/ProgressCount",
+          "description": "Foundation steps done, na counted."
+        },
+        "knowledge": {
+          "$ref": "#/$defs/ProgressCount",
+          "description": "Knowledge steps done, na counted."
+        },
+        "described": {
+          "$ref": "#/$defs/ProgressCount",
+          "description": "Capabilities described out of those not retired."
+        },
+        "delivered_opportunities": {
+          "description": "Opportunities delivered: the delivery track.",
+          "title": "Delivered Opportunities",
+          "type": "integer"
+        },
+        "complete": {
+          "description": "F1 to F5 and K1 to K7 all done.",
+          "title": "Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "version",
+        "steps",
+        "foundation",
+        "knowledge",
+        "described",
+        "delivered_opportunities",
+        "complete"
+      ],
+      "title": "ProgressResult",
+      "type": "object"
+    },
+    "ProgressStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Recipe step: F1 to F5 (foundation) or K1 to K7 (knowledge).",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "The step in words.",
+          "title": "Label",
+          "type": "string"
+        },
+        "state": {
+          "description": "Computed from the vault; na (counted as done): F4 with no repository.",
+          "enum": [
+            "done",
+            "todo",
+            "na"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "K3 only: the capabilities described, `4/7`.",
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "state"
+      ],
+      "title": "ProgressStep",
+      "type": "object"
+    },
+    "QuestionsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "JSON shape version.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "questions": {
+          "description": "Open questions of the vault, sorted by ID.",
+          "items": {
+            "$ref": "#/$defs/VaultQuestion"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "questions"
+      ],
+      "title": "QuestionsResult",
+      "type": "object"
+    },
     "RepositoriesResult": {
       "additionalProperties": false,
       "properties": {
@@ -1797,6 +2155,18 @@
           },
           "title": "Opportunities",
           "type": "array"
+        },
+        "coverage": {
+          "default": "",
+          "description": "Ticket coverage of a proposed requirement: none, partial or expected (G-324).",
+          "title": "Coverage",
+          "type": "string"
+        },
+        "coverage_label": {
+          "default": "",
+          "description": "The coverage in the words users read, in French.",
+          "title": "Coverage Label",
+          "type": "string"
         }
       },
       "required": [
@@ -1953,6 +2323,81 @@
         "ref"
       ],
       "title": "ResolvedArtefact",
+      "type": "object"
+    },
+    "RoadmapItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "ID of an artefact the roadmap line cites.",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its status, `delivered` for a computed delivered opportunity, null when the ID resolves to nothing.",
+          "title": "Status"
+        },
+        "finished": {
+          "description": "True when it is delivered or dropped: an opportunity delivered or dropped, a feature or ticket done or dropped, a requirement active or retired, a capability retired.",
+          "title": "Finished",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "finished"
+      ],
+      "title": "RoadmapItem",
+      "type": "object"
+    },
+    "RoadmapLine": {
+      "additionalProperties": false,
+      "properties": {
+        "horizon": {
+          "description": "Maintenant, Ensuite or Plus tard.",
+          "enum": [
+            "now",
+            "next",
+            "later"
+          ],
+          "title": "Horizon",
+          "type": "string"
+        },
+        "line": {
+          "description": "1-based line of the PRD.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "The line's item, in words.",
+          "title": "Text",
+          "type": "string"
+        },
+        "items": {
+          "description": "The items the line cites, outcomes left out, in the line's order.",
+          "items": {
+            "$ref": "#/$defs/RoadmapItem"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "horizon",
+        "line",
+        "text",
+        "items"
+      ],
+      "title": "RoadmapLine",
       "type": "object"
     },
     "RoadmapOpportunity": {
@@ -2115,6 +2560,22 @@
           },
           "title": "Unscheduled",
           "type": "array"
+        },
+        "lines": {
+          "description": "The lines of the PRD's roadmap, in the PRD's order.",
+          "items": {
+            "$ref": "#/$defs/RoadmapLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "to_place": {
+          "description": "Opportunities, not dropped, that no roadmap line cites.",
+          "items": {
+            "$ref": "#/$defs/RoadmapToPlace"
+          },
+          "title": "To Place",
+          "type": "array"
         }
       },
       "required": [
@@ -2123,9 +2584,50 @@
         "now",
         "next",
         "later",
-        "unscheduled"
+        "unscheduled",
+        "lines",
+        "to_place"
       ],
       "title": "RoadmapResult",
+      "type": "object"
+    },
+    "RoadmapToPlace": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Opportunity ID, not dropped, that no roadmap line cites.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Opportunity title.",
+          "title": "Title",
+          "type": "string"
+        },
+        "horizon": {
+          "anyOf": [
+            {
+              "enum": [
+                "now",
+                "next",
+                "later"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its horizon, null when it has none.",
+          "title": "Horizon"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "horizon"
+      ],
+      "title": "RoadmapToPlace",
       "type": "object"
     },
     "SetFeaturesResult": {
@@ -2157,13 +2659,22 @@
           },
           "title": "Unchanged",
           "type": "array"
+        },
+        "uncovered": {
+          "description": "For a requirement joining a `ready` or `in-progress` feature, the criteria no story of the feature cites.",
+          "items": {
+            "$ref": "#/$defs/UncoveredCriterion"
+          },
+          "title": "Uncovered",
+          "type": "array"
         }
       },
       "required": [
         "version",
         "feature",
         "changed",
-        "unchanged"
+        "unchanged",
+        "uncovered"
       ],
       "title": "SetFeaturesResult",
       "type": "object"
@@ -2227,6 +2738,27 @@
         "problems"
       ],
       "title": "TestIdsResult",
+      "type": "object"
+    },
+    "UncoveredCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Criterion ID `req-nnn#acN`, or the requirement ID when it is cited whole.",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "The criterion's title, or the requirement's title.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "UncoveredCriterion",
       "type": "object"
     },
     "UngroupedRequirement": {
@@ -2301,6 +2833,58 @@
       ],
       "title": "UngroupedRequirement",
       "type": "object"
+    },
+    "VaultQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "artefact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Artefact holding the question.",
+          "title": "Artefact"
+        },
+        "id": {
+          "description": "Qualified question reference.",
+          "title": "Id",
+          "type": "string"
+        },
+        "file": {
+          "description": "Vault-relative artefact path.",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "description": "Question line.",
+          "title": "Line",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Question text.",
+          "title": "Text",
+          "type": "string"
+        },
+        "blocking": {
+          "description": "Whether the question blocks its artefact.",
+          "title": "Blocking",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "artefact",
+        "id",
+        "file",
+        "line",
+        "text",
+        "blocking"
+      ],
+      "title": "VaultQuestion",
+      "type": "object"
     }
   },
   "anyOf": [
@@ -2318,6 +2902,9 @@
     },
     {
       "$ref": "#/$defs/OverviewResult"
+    },
+    {
+      "$ref": "#/$defs/QuestionsResult"
     },
     {
       "$ref": "#/$defs/RequirementsResult"
@@ -2342,6 +2929,12 @@
     },
     {
       "$ref": "#/$defs/RoadmapResult"
+    },
+    {
+      "$ref": "#/$defs/DeliveredResult"
+    },
+    {
+      "$ref": "#/$defs/ProgressResult"
     },
     {
       "$ref": "#/$defs/ContractsResult"

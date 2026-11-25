@@ -15,16 +15,9 @@ Il demande ce que l'équipe a déjà : une page Neurones, un repository, des doc
 Pour un produit existant, il lit aussi le code des repositories déclarés, avec les outils de lecture de Copilot.
 Il commence par un PRD de base (finalité, utilisateurs, périmètre), qui reste `draft` ; le product glossary et une north star sont proposés, jamais imposés.
 
-Il affiche ensuite la couverture du vault (combien de capabilities sont décrites, avec combien de requirements et de journeys) et demande quoi faire ensuite :
-
-1. compléter le PRD ;
-2. décrire les capabilities, chacune avec sa seule description (un squelette de capability), une fois la liste validée par le Business Analyst ;
-3. écrire les journeys, qui peuvent ne citer que des capabilities ;
-4. ajouter une source, par exemple une liste d'idées ou un export de support, que l'opportunity sait découper en demandes ;
-5. l'architecture, une fois le PRD et au moins une capability écrits (ou un repository donné).
-
-Vous pouvez revenir à cette question quand vous voulez, et vous pouvez faire une pause quand vous voulez.
-Les sources restent hors du vault : les artefacts les citent par titre, date et lieu.
+Il affiche ensuite la couverture du vault (combien de capabilities sont décrites, avec combien de requirements et de journeys ; une capability est décrite quand chaque ligne de son périmètre est couverte par un requirement `active`, et l'aperçu nomme les lignes qui ne le sont pas) et propose la prochaine étape de la recette (`path.md`, section « La recette »), lue dans `agf-method links progress`.
+Vous pouvez sauter une étape, la reprendre, revenir à cette proposition quand vous voulez et faire une pause quand vous voulez.
+Les documents d'origine restent hors du vault : les artefacts citent leur digest dans `inbox/digests/`, avec une section quand c'est utile.
 
 ## Déposer vos documents
 
@@ -36,7 +29,7 @@ Les documents d'origine restent sur la machine de la personne qui les a déposé
 
 ## Ensuite, au fil de l'eau
 
-- Un requirement existant n'est écrit que lorsqu'un travail le touche ; il est alors écrit `active`, avec sa provenance (`[document]`, `[observé]`…).
+- Un requirement existant peut être écrit à tout moment, et au minimum quand un travail le touche ; il est écrit `active`, avec sa provenance (`[document]`, `[observé]`…), ou devient `active` quand une personne confirme une provenance vérifiée.
 - Les capabilities peuvent donc rester sans requirements longtemps : c'est normal.
 - Le PM peut approfondir une section du PRD avec une méthode de réflexion (`ELC`, skill elicitation).
 - L'architecture se complète section par section, selon ce que les sources et le code permettent d'affirmer ; elle n'a pas de template allégé.

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "description": "Resolved key of the link the finding belongs to.",
+      "title": "Key",
+      "type": "string"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "enum": [
+            "declared",
+            "declared-private",
+            "external",
+            "undeclared",
+            "unknown",
+            "shared",
+            "divergent",
+            "unresolved"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "State of that link: a topic's or a store's, else null.",
+      "title": "State"
+    },
+    "divergent": {
+      "description": "Whether that link joins copies whose content differs.",
+      "title": "Divergent",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "key",
+    "state",
+    "divergent"
+  ],
+  "title": "CodegraphFindingContract",
+  "type": "object"
+}

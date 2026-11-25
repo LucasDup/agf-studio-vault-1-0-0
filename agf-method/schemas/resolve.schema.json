@@ -161,6 +161,34 @@
           },
           "title": "Problems",
           "type": "array"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Versions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The three versions, on a skill's resolution only."
+        },
+        "open_sessions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SessionSummary"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Open session logs that are not the skill's own, on a skill's resolution only.",
+          "title": "Open Sessions"
         }
       },
       "required": [
@@ -168,6 +196,57 @@
         "problems"
       ],
       "title": "ResolveResult",
+      "type": "object"
+    },
+    "SessionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Session name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "memlog": {
+          "description": "Session file path.",
+          "title": "Memlog",
+          "type": "string"
+        },
+        "topic": {
+          "description": "Session topic.",
+          "title": "Topic",
+          "type": "string"
+        },
+        "goal": {
+          "description": "Session goal.",
+          "title": "Goal",
+          "type": "string"
+        },
+        "entries": {
+          "description": "Number of entries.",
+          "title": "Entries",
+          "type": "integer"
+        },
+        "idle_days": {
+          "description": "Days since the last entry.",
+          "title": "Idle Days",
+          "type": "integer"
+        },
+        "stale": {
+          "description": "Whether the idle threshold was reached.",
+          "title": "Stale",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "memlog",
+        "topic",
+        "goal",
+        "entries",
+        "idle_days",
+        "stale"
+      ],
+      "title": "SessionSummary",
       "type": "object"
     },
     "Surface": {
@@ -222,6 +301,62 @@
         "surfaces"
       ],
       "title": "SurfacesResult",
+      "type": "object"
+    },
+    "Versions": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "description": "Installed command version.",
+          "title": "Command",
+          "type": "string"
+        },
+        "plugin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Plugin version from its plugin.json, null when not given or not found.",
+          "title": "Plugin"
+        },
+        "vault": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vault version from its manifest, null when it has none.",
+          "title": "Vault"
+        },
+        "state": {
+          "description": "current, or the first part behind: plugin-behind, command-behind, vault-behind.",
+          "title": "State",
+          "type": "string"
+        },
+        "run": {
+          "description": "Actions to take in order: update-plugin, update-command, run-setup.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Run",
+          "type": "array"
+        }
+      },
+      "required": [
+        "command",
+        "plugin",
+        "vault",
+        "state",
+        "run"
+      ],
+      "title": "Versions",
       "type": "object"
     }
   },

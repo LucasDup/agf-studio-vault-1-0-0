@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Step ID as the journey's table writes it (s1).",
+      "title": "Id",
+      "type": "string"
+    },
+    "requirements": {
+      "description": "The requirements the step cites, in the cell's order.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "state": {
+      "description": "Delivered when every cited requirement is active; no-requirement when it cites none.",
+      "enum": [
+        "delivered",
+        "not-delivered",
+        "no-requirement"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "requirements",
+    "state"
+  ],
+  "title": "DeliveredStep",
+  "type": "object"
+}

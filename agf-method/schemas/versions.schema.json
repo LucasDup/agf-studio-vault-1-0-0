@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "command": {
+      "description": "Installed command version.",
+      "title": "Command",
+      "type": "string"
+    },
+    "plugin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Plugin version from its plugin.json, null when not given or not found.",
+      "title": "Plugin"
+    },
+    "vault": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Vault version from its manifest, null when it has none.",
+      "title": "Vault"
+    },
+    "state": {
+      "description": "current, or the first part behind: plugin-behind, command-behind, vault-behind.",
+      "title": "State",
+      "type": "string"
+    },
+    "run": {
+      "description": "Actions to take in order: update-plugin, update-command, run-setup.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Run",
+      "type": "array"
+    }
+  },
+  "required": [
+    "command",
+    "plugin",
+    "vault",
+    "state",
+    "run"
+  ],
+  "title": "Versions",
+  "type": "object"
+}
