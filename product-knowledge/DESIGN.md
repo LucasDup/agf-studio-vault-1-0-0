@@ -234,61 +234,6 @@ Le tableau ci-dessous est une `[hypothèse]` et il s'écarte d'une règle du des
 | Le contenu attendu annoncé en place par un squelette aux dimensions qu'il aura, avec la phrase « Chargement… » pour le lecteur d'écran (cp29, `design#d12`) | Une roue qui tourne au milieu de la page vide |
 | Lire un artefact dans sa page, ou en panneau à côté de l'artefact lu (cp4, cp18) | Une fenêtre modale pour lire un artefact ou un changement |
 
-## Questions ouvertes
-
-- **q10** · 2026-10-20 · open · Le design system interdit d'inventer des états et des couleurs (« Don't invent extra states or colors », « Use the same six states everywhere ») : accepte-t-on l'exception des six familles de pastilles (À venir, Prêt, Actif, Bloqué, Terminé, Retiré) pour les 14 statuts de la méthode, alors que le design system n'en a que cinq ? Les familles distinguent-elles assez les statuts, faut-il distinguer « Prêt » de « Actif » d'un coup d'œil, in-progress peut-il prendre photon (le design system le range sous « en bonne voie »), et quel rang pour promoted, statut calculé d'une opportunity que resolve.py ne liste pas ? Le rangement vient d'une analyse de la coordination, pas d'une source du design system [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q11** · 2026-10-20 · open · Quelle couleur ou quelle marque distingue les types d'artefacts (feature, requirement, capability, journey…) dans la liste et dans les graphes, et quelles icônes pour les types et pour les entrées de l'historique ? Les six genres du nœud d'architecture du design system ne correspondent pas aux types d'artefacts, l'ordre catégoriel de ChartStyle met orange, réservé à « à risque », en troisième, et le design system donne une famille d'icônes sans en choisir. En attendant, le type s'écrit en mots dans le nœud et dans la ligne [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q12** · 2026-10-20 · open · Que veulent dire un trait plein et un trait pointillé dans les graphes, comment s'affichent le nœud survolé, sélectionné ou focalisé, et comment tient un graphe global de plus de cent nœuds ? Le design system donne au trait plein un appel synchrone et au pointillé un événement asynchrone, ce qui ne s'applique pas à un lien entre artefacts ; cp5 trace tous les liens en trait plein avec une flèche [hypothèse]. Le calcul de la disposition n'est pas dit non plus.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q13** · 2026-10-20 · open · Le diff en ligne emploie-t-il les couleurs jugées du design system (photon pour l'ajout, red pour le retrait) ou des marques neutres ? Le design system juge un delta, bon ou mauvais, et red veut dire « bloqué » : un passage retiré n'est pas mauvais ; cp6 retient navy-tint pour l'ajouté et un texte barré pour le retiré, sans « + » ni « - » en début de ligne car req-025#ac2 l'interdit [hypothèse]. Le grain du diff (mot ou ligne) est à confirmer : req-025#ac1 le montre au mot.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q15** · 2026-10-20 · open · Comment se présentent les champs, les listes de choix, les infobulles, les onglets, la pagination, les fenêtres et les messages brefs, que le design system ne définit pas ? Aucun écran de la première version n'en exige tant que la liste n'a ni recherche ni filtre (req-015, Hors périmètre) ; leur ombre éventuelle, interdite par le design system, est à trancher avec eux.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-  - Réponse partielle : design#d12
-- **q17** · 2026-10-20 · open · Où paraissent le logo Bpifrance et le lockup « Agentic Factory » avec le photon dans l'en-tête d'une application web, le style display et les illustrations d'agents ont-ils une place dans agf-studio, et faut-il un mode sombre ? Le design system décrit des présentations et des pages de feuille de route, pas une application ; il n'a pas de mode sombre.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q20** · 2026-10-20 · open · Comment se présentent les messages d'une conversation, que le design system ne définit pas : largeur maximale d'un message (les pratiques courantes la bornent autour de 560 px pour garder les longues réponses lisibles [document], design system de Toyota), distinction entre un message de membre et un message d'agent sans couleur de statut, place de l'auteur ? cp19 pose un message de membre sur background et un message d'agent sans fond [hypothèse].
-  - Posée par : UX Designer
-  - Responsable : UX Designer
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q21** · 2026-10-20 · open · Comment se dessine une case à cocher, que le design system ne définit pas ? cp22 la compose de ses tokens (carré de 16 px, bordure line-strong, radius-sm, ✓ en ink) [hypothèse] ; la taille de 16 px ne vient d'aucune source.
-  - Posée par : UX Designer
-  - Responsable : UX Designer
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q23** · 2026-10-21 · open · Le produit emploie-t-il des transitions, de quelle durée, et respecte-t-il `prefers-reduced-motion` ? Le design system ne définit aucun mouvement et interdit d'animer le photon [document] ; « fluide » ne dit pas ce qui bouge. Proposition : des transitions courtes, de 150 ms pour un survol ou un focus et de 200 ms au plus pour l'arrivée d'un panneau ou d'un changement proposé, sans rebond ni effet de décor ; aucune animation du photon ; la préférence `prefers-reduced-motion` coupe toute transition, le contenu apparaît alors sans mouvement ; le texte d'une réponse de l'agent s'allonge sans autre animation [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q24** · 2026-10-21 · open · Quels éléments font la signature d'agf-studio, ce qui le rend reconnaissable et le distingue de l'apparence basique : le graphe, le photon sur l'agent, le diff en ligne lu comme de la prose, ou un autre ? Le product owner refuse l'apparence « vue partout » sans nommer ce qui fait la différence. Proposition : deux signatures, le diff en ligne dans le texte même de l'artefact, sans signe de code (cp6, req-025#ac2), et l'agent représenté par le photon et l'illustration d'agent du design system (cp20), jamais par une bulle de messagerie ; le graphe reste un outil de lecture calme, sans effet [hypothèse]. À rapprocher de design#q17 (illustrations, lockup) et de design#q11 (marque des types).
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q25** · 2026-10-21 · open · Jusqu'où agf-studio peut-il s'écarter des composants du design system « Agentic Factory », pensés pour des décks et un site de feuille de route (ligne de flux, tuile d'indicateur, nœud d'architecture), pour devenir une application ? Aujourd'hui le design compose ce qui manque (cp17 à cp28) à partir des tokens et le marque [hypothèse]. Proposition : garder tous les tokens et les quatre principes du design system, composer les composants d'application à partir d'eux et les consigner par design#q15, design#q20 et design#q21 ; tout écart à un token ou à un principe (une ombre, une couleur, un état) devient une exception enregistrée en décision avec une date « À revoir le », comme design#d1 et design#d3 [hypothèse].
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-- **q26** · 2026-10-29 · open · Quelle composition visuelle pour les trois zones, l’arbre cp31, les onglets cp32, la recherche cp33 et l’accès de réouverture du panneau de conversation cp34 ? Définir leurs largeurs, contrôles et états avec les tokens existants, sans réintroduire un fichier lu déconnecté du sujet du panneau de conversation. Préciser aussi la place du graphe local, de l’historique et de la relecture ; design#q15 et design#q16 restent pertinents.
-  - Posée par : UX Designer
-  - Responsable : UX Designer
-  - Bloquante : non
-  - Réponse partielle : design#d15, design#d20
-
 ## Décisions
 
 - **d1** · 2026-10-20 · agf-studio emploie le design system « Agentic Factory » à la place du design system de l'entreprise (Propulsion), à titre d'exception ; le design est réécrit sur lui le 2026-10-20 et ne reprend plus les tokens du code hérité. Décision du product owner, [déclaré].
@@ -395,3 +340,58 @@ _5 décisions remplacées, voir l'historique._
 - **d36** · 2026-11-06 · [hypothèse] L'étape « repositories liés » telle que construite (liste dans l'étape ouverte, boutons par ligne, phrases de design#d35) est la référence tant qu'aucun prototype de sc-012 n'existe. La phrase `detail` du 422 des fusions back mêle deux causes (`code-repository-not-declared` et `code-token-missing`) : le front les distingue par le `code` ; une seule formulation par cause est à décider quand les titres du back seront relus. La ligne « La liste des repositories est indisponible pour le moment. » est celle du builder.
   - Raison : Fixe la référence de l'étape des repositories après sty-142, sty-144 et sty-146.
   - Décidé par : ux designer
+
+## Questions ouvertes
+
+- **q10** · 2026-10-20 · open · Le design system interdit d'inventer des états et des couleurs (« Don't invent extra states or colors », « Use the same six states everywhere ») : accepte-t-on l'exception des six familles de pastilles (À venir, Prêt, Actif, Bloqué, Terminé, Retiré) pour les 14 statuts de la méthode, alors que le design system n'en a que cinq ? Les familles distinguent-elles assez les statuts, faut-il distinguer « Prêt » de « Actif » d'un coup d'œil, in-progress peut-il prendre photon (le design system le range sous « en bonne voie »), et quel rang pour promoted, statut calculé d'une opportunity que resolve.py ne liste pas ? Le rangement vient d'une analyse de la coordination, pas d'une source du design system [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+- **q11** · 2026-10-20 · open · Quelle couleur ou quelle marque distingue les types d'artefacts (feature, requirement, capability, journey…) dans la liste et dans les graphes, et quelles icônes pour les types et pour les entrées de l'historique ? Les six genres du nœud d'architecture du design system ne correspondent pas aux types d'artefacts, l'ordre catégoriel de ChartStyle met orange, réservé à « à risque », en troisième, et le design system donne une famille d'icônes sans en choisir. En attendant, le type s'écrit en mots dans le nœud et dans la ligne [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+- **q12** · 2026-10-20 · open · Que veulent dire un trait plein et un trait pointillé dans les graphes, comment s'affichent le nœud survolé, sélectionné ou focalisé, et comment tient un graphe global de plus de cent nœuds ? Le design system donne au trait plein un appel synchrone et au pointillé un événement asynchrone, ce qui ne s'applique pas à un lien entre artefacts ; cp5 trace tous les liens en trait plein avec une flèche [hypothèse]. Le calcul de la disposition n'est pas dit non plus.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+- **q13** · 2026-10-20 · open · Le diff en ligne emploie-t-il les couleurs jugées du design system (photon pour l'ajout, red pour le retrait) ou des marques neutres ? Le design system juge un delta, bon ou mauvais, et red veut dire « bloqué » : un passage retiré n'est pas mauvais ; cp6 retient navy-tint pour l'ajouté et un texte barré pour le retiré, sans « + » ni « - » en début de ligne car req-025#ac2 l'interdit [hypothèse]. Le grain du diff (mot ou ligne) est à confirmer : req-025#ac1 le montre au mot.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+- **q15** · 2026-10-20 · open · Comment se présentent les champs, les listes de choix, les infobulles, les onglets, la pagination, les fenêtres et les messages brefs, que le design system ne définit pas ? Aucun écran de la première version n'en exige tant que la liste n'a ni recherche ni filtre (req-015, Hors périmètre) ; leur ombre éventuelle, interdite par le design system, est à trancher avec eux.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse partielle : design#d12
+- **q17** · 2026-10-20 · open · Où paraissent le logo Bpifrance et le lockup « Agentic Factory » avec le photon dans l'en-tête d'une application web, le style display et les illustrations d'agents ont-ils une place dans agf-studio, et faut-il un mode sombre ? Le design system décrit des présentations et des pages de feuille de route, pas une application ; il n'a pas de mode sombre.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+- **q20** · 2026-10-20 · open · Comment se présentent les messages d'une conversation, que le design system ne définit pas : largeur maximale d'un message (les pratiques courantes la bornent autour de 560 px pour garder les longues réponses lisibles [document], design system de Toyota), distinction entre un message de membre et un message d'agent sans couleur de statut, place de l'auteur ? cp19 pose un message de membre sur background et un message d'agent sans fond [hypothèse].
+  - Posée par : UX Designer
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q21** · 2026-10-20 · open · Comment se dessine une case à cocher, que le design system ne définit pas ? cp22 la compose de ses tokens (carré de 16 px, bordure line-strong, radius-sm, ✓ en ink) [hypothèse] ; la taille de 16 px ne vient d'aucune source.
+  - Posée par : UX Designer
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q23** · 2026-10-21 · open · Le produit emploie-t-il des transitions, de quelle durée, et respecte-t-il `prefers-reduced-motion` ? Le design system ne définit aucun mouvement et interdit d'animer le photon [document] ; « fluide » ne dit pas ce qui bouge. Proposition : des transitions courtes, de 150 ms pour un survol ou un focus et de 200 ms au plus pour l'arrivée d'un panneau ou d'un changement proposé, sans rebond ni effet de décor ; aucune animation du photon ; la préférence `prefers-reduced-motion` coupe toute transition, le contenu apparaît alors sans mouvement ; le texte d'une réponse de l'agent s'allonge sans autre animation [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q24** · 2026-10-21 · open · Quels éléments font la signature d'agf-studio, ce qui le rend reconnaissable et le distingue de l'apparence basique : le graphe, le photon sur l'agent, le diff en ligne lu comme de la prose, ou un autre ? Le product owner refuse l'apparence « vue partout » sans nommer ce qui fait la différence. Proposition : deux signatures, le diff en ligne dans le texte même de l'artefact, sans signe de code (cp6, req-025#ac2), et l'agent représenté par le photon et l'illustration d'agent du design system (cp20), jamais par une bulle de messagerie ; le graphe reste un outil de lecture calme, sans effet [hypothèse]. À rapprocher de design#q17 (illustrations, lockup) et de design#q11 (marque des types).
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q25** · 2026-10-21 · open · Jusqu'où agf-studio peut-il s'écarter des composants du design system « Agentic Factory », pensés pour des décks et un site de feuille de route (ligne de flux, tuile d'indicateur, nœud d'architecture), pour devenir une application ? Aujourd'hui le design compose ce qui manque (cp17 à cp28) à partir des tokens et le marque [hypothèse]. Proposition : garder tous les tokens et les quatre principes du design system, composer les composants d'application à partir d'eux et les consigner par design#q15, design#q20 et design#q21 ; tout écart à un token ou à un principe (une ombre, une couleur, un état) devient une exception enregistrée en décision avec une date « À revoir le », comme design#d1 et design#d3 [hypothèse].
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+- **q26** · 2026-10-29 · open · Quelle composition visuelle pour les trois zones, l’arbre cp31, les onglets cp32, la recherche cp33 et l’accès de réouverture du panneau de conversation cp34 ? Définir leurs largeurs, contrôles et états avec les tokens existants, sans réintroduire un fichier lu déconnecté du sujet du panneau de conversation. Préciser aussi la place du graphe local, de l’historique et de la relecture ; design#q15 et design#q16 restent pertinents.
+  - Posée par : UX Designer
+  - Responsable : UX Designer
+  - Bloquante : non
+  - Réponse partielle : design#d15, design#d20

@@ -46,8 +46,6 @@ L'accueil de l'espace (sc-002) et la navigation, sur tous les écrans ; à la pl
 | Compte « faits / total » d'un type | `space-progress-type-count` |
 | Message de progression indisponible | `space-progress-unavailable-message` |
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-22 · Quand le vault ne se lit pas, la progression dit qu'elle est indisponible et ne marque aucun type à faire (sc-015#st7) ; elle compte l'artefact qu'un collègue vient de fusionner après chaque fusion dans l'espace et à la réouverture de la page (sc-015#st8) ; une conversation et une feature restent possibles quel que soit le compte (sc-015#st4).
@@ -59,3 +57,5 @@ L'accueil de l'espace (sc-002) et la navigation, sur tous les écrans ; à la pl
 - **d3** · 2026-10-22 · Une opportunity est faite quand un requirement non retired la cite : sc-015#st10 reste à sa place, marqué « remplacé par st11 » ; st12 dit la fusion d'un autre poste comptée dans les 60 s.
   - Raison : ftr-004#d25 ; req-047#ac7 et req-047#ac9 ; adr-023.
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
+
+## Questions ouvertes

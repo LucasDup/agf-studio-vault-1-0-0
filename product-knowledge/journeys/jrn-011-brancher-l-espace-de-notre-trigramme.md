@@ -46,11 +46,11 @@ Au départ, l'espace du trigramme n'est pas branché.
 - **s2 à s5 · Abandon en cours de route** : ce qui est fait est gardé, puisque l'état de chaque étape se calcule sur l'état de l'espace ; à la prochaine ouverture, son guide s'ouvre sur la première étape non faite. Requirements : req-046#ac2, req-046#ac6.
 - **s2 · Connexions déjà faites par un autre membre** : l'étape est montrée faite et le guide ouvre la première étape non faite. Requirements : req-046#ac2.
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Le passage de relais à l'équipe se fait par un message prêt à copier, avec le lien de l'espace, que le tech lead poste dans le canal de son équipe ; agf-studio n'envoie pas de notification.
   - Raison : Recommandation de l'UX confirmée par le product owner d'agf-studio [déclaré] (2026-10-20) : agf-studio ne tient pas de liste d'utilisateurs (prd#d28), une notification demanderait une intégration de plus pour le MVP.
   - Alternatives écartées : Une notification envoyée par agf-studio aux membres du groupe de l'annuaire : écartée pour le MVP.
   - Décidé par : product owner d'agf-studio
+
+## Questions ouvertes

@@ -50,10 +50,10 @@ s6 : le Validateur a fait son travail de validation dans le produit, et sa déci
 - Le PRD de planification présente le protagoniste à la fois comme PO et comme architecte ; le rôle réel dans le produit est Validateur `[document]` (`bmad-ihm:_bmad-output/planning-artifacts/prd.md`, Journey 2).
 - Le statut intermédiaire `partially-approved` annoncé par la planification existe dans le code (`bmad-ihm:frontend/src/app/core/artifact/artifact.model.ts`), mais aucune source ne dit ce que le Validateur voit à l'écran à cet instant `[observé]`.
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+
+## Questions ouvertes

@@ -45,10 +45,10 @@ s2 : le Validateur comprend, par l'explication affichée, que ce refus est un co
 
 - La planification décrit un clic sur « Approuver » suivi d'un refus avec bannière rouge ; le code grise le bouton avant tout clic quand l'auteur est connu, et n'affiche la fenêtre de refus que sur un refus du serveur `[observé]` (`bmad-ihm:frontend/src/app/shared/components/approval-cta-cluster/approval-cta-cluster.component.ts`). Dans le cas courant, l'auteur n'a donc aucun bouton « Envoyer à un autre Validateur ».
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+
+## Questions ouvertes

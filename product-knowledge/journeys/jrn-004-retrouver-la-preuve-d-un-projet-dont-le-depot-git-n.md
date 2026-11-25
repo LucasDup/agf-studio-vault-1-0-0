@@ -48,10 +48,10 @@ s6 : l'archive prouve les validations d'un projet alors que sa source n'existe p
 - La planification parle d'un projet marqué « repo deleted » ; le produit n'affiche que « Dépôt Git inaccessible » `[observé]` (`bmad-ihm:frontend/src/app/shared/components/repo-status-badge/repo-status-badge.component.html`).
 - Depuis le cockpit, l'export n'est proposé que si un seul projet est accessible ; avec plusieurs projets, l'Auditeur doit passer par la liste du projet `[observé]` (`bmad-ihm:frontend/src/app/features/dashboard/auditor-dashboard/auditor-dashboard.component.ts`).
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+
+## Questions ouvertes

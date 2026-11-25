@@ -45,8 +45,6 @@ Au départ, l'espace est branché mais vide de connaissance produit.
 - **s3 · Aucun document à déposer** : l'étape inbox reste à faire ; il passe à une autre étape, et l'agent démarre la connaissance du produit à partir d'une simple description (`ftr-004#d16`). Requirements : cap-super-agent, req-046#ac6.
 - **s3 · Lier un espace Neurones** : l'étape n'est pas dans le guide tant que `ftr-009` n'est pas livrée ; elle s'y ajoutera ensuite (`ftr-004#d15`). Requirements : cap-administration.
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d2** · 2026-10-22 · La documentation d'un espace est complète quand chacun des dix types de la connaissance produit (PRD, KPI, product glossary, capability, requirement, journey, design, experience, architecture, opportunity) a au moins un artefact et que tous ses artefacts comptés sont faits, d'après les statuts lus par les scripts d'agf-method ; un artefact retired ou dropped ne compte pas, un document vivant créé vide n'est pas fait, et les types de la livraison ne comptent pas.
@@ -55,3 +53,5 @@ Au départ, l'espace est branché mais vide de connaissance produit.
   - Remplace : jrn-012#d1
   - Décidé par : UX designer (agf-ux, séance du product owner d'agf-studio)
 _1 décision remplacée, voir l'historique._
+
+## Questions ouvertes

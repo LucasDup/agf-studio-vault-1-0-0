@@ -46,10 +46,10 @@ s6 : l'Auditeur obtient en quelques secondes une preuve signée qu'un tiers peut
 - **s6 · Annulation** : aucun contrôle ne permet d'annuler un export lancé ; le bouton reste désactivé jusqu'à la fin. `[observé]` (`bmad-ihm:frontend/src/app/features/artifacts/artifact-list/artifact-list.component.html`)
 - **s5 · Chaîne rompue ou anormale** : l'indicateur affiche « Rupture détectée » ou « Anomalie » ; ce que l'Auditeur fait ensuite n'est pas décrit par les sources (question q2). Requirements : cap-journal-preuve.
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · Passage au statut retired confirmé : Aucun autre artefact ne s'appuie encore sur la journey comme référence d'un requirement, ou la raison est enregistrée dans la journey.
   - Raison : confirmé par coordinateur
   - Décidé par : coordinateur
+
+## Questions ouvertes

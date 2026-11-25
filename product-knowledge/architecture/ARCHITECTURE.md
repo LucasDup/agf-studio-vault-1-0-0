@@ -252,78 +252,6 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 - La supervision, les traces et les logs : à décider avec le déploiement partagé.
 - Un pool de pods de session pré-démarrés : un pod se crée en quelques secondes `[hypothèse]` ; à décider quand le temps d'ouverture d'une conversation aura été mesuré (`adr-030`).
 
-## Questions ouvertes
-
-- **q1** · 2026-10-20 · open · Le test d'architecture d'agf-studio-back doit-il garder plus que la règle du domaine (le domaine ne dépend d'aucun framework), par exemple que l'application ne dépend que du domaine et qu'aucun adapter n'en importe un autre ? agf-studio-back nomme déjà sa couche externe infrastructure (infrastructure/in, infrastructure/out), comme ck:2-architecture#2-1-architecture-hexagonale-java@4853a77, mais n'a encore aucun test d'architecture (agf-studio-back:pom.xml, agf-studio-back:src/test/java/).
-  - Posée par : exécution headless
-  - Responsable : sponsor
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q19** · 2026-10-20 · open · Les artefacts s'adressent-ils par leur ID dans les URI de l'API, malgré la contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 qui veut des identifiants techniques (UUID) et jamais d'identifiant fonctionnel ? Le vault n'a pas d'UUID : l'identité d'un artefact est son ID (req-014, opp-013) et les cinq documents vivants n'ont que leur nom de type. Les conventions de l'API (enveloppe data, format d'erreur, pagination, documentation OpenAPI) sont une [hypothèse] tant que cette question et celle des conventions ne sont pas tranchées.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q20** · 2026-10-20 · open · Quelle est la licence de Bricolage Grotesque et de Hanken Grotesk, et comment le front obtient-il leurs fichiers (design#q18) ? La copie du design system ne contient ni les fichiers ni la licence ; JetBrains Mono est sous SIL OFL 1.1 [observé] (bmad-ihm:frontend/public/fonts/LICENSE-JetBrainsMono-OFL.txt). Non vérifié tant que les fichiers ne sont pas obtenus et leurs licences lues.
-  - Posée par : exécution headless
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q21** · 2026-10-20 · open · Quelle bibliothèque de graphe pour le front ? Le code n'en a aucune (bmad-ihm:frontend/package.json) et le graphe local et le graphe global doivent rendre le nœud en radius-sm, le trait de 1,5 px et la flèche du design (design#cp5) ; le choix dépend de ce que le design autorise (design#q11, design#q12) et se fait à la première feature de graphe.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-15
-- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-023 la garde comme relecture forcée du remote, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-  - À revoir le : 2026-11-15
-- **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-025, adr-024, prd#q15).
-  - Posée par : Architect
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q32** · 2026-10-20 · open · Spring Boot 3.5 n'est plus maintenu en open source depuis le 2026-06-30 (3.5.16, dernière version) [document] (spring.io, 2026-06-25) : la revue de l'exception adr-002 du 2026-11-15 passe-t-elle à Spring Boot 4, et donc à la version de Spring Data MongoDB qui va avec (adr-018), avant la première story ?
-  - Posée par : Architect
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-15
-- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-024, adr-014) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés [document] (README d'agf-orchestrator, sections « Environment » et « The harness contract »), alors qu'agf-studio a sa propre image de session, en prototype seulement (spk-001), et une image d'auxiliaire git à construire. Les partager réduirait la duplication d'adr-014 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session définitive.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q38** · 2026-10-22 · open · Pour la tranche partagée (prd#d41), comment agf-studio lit-il l'habilitation « agf-studio » d'un trigramme, qui place la personne dans le groupe de l'annuaire attaché au trigramme (prd#d28), alors que la connexion passe par le compte GitHub géré et le SSO de l'entreprise (prd#d30, adr-003) ? Piste [hypothèse] : les groupes du fournisseur d'identité reliés à des équipes GitHub, lues avec le jeton de l'utilisateur ; sinon un accès en lecture à l'annuaire. Sur le poste, la liste de logins de la configuration en tient lieu (adr-005). À vérifier avec l'équipe qui administre l'entreprise GitHub et l'annuaire.
-  - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q39** · 2026-10-22 · open · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état, par le port FactoryRunPort d'adr-014 ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (README d'agf-orchestrator, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (tranche locale, prd#d41), puis une API de l'orchestrateur ou le client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
-  - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q40** · 2026-10-22 · open · Comment l'écran des repositories liés (sc-009) montre-t-il un `kind` que le contrat repositories envoie tel qu'il est écrit, en particulier la valeur machine `acceptance` d'agf-studio-acceptance ? [hypothèse] : le back end ne traduit pas le kind, l'experience dit le libellé affiché (par exemple « tests d'acceptation »), sans changer le contrat.
-  - Posée par : exécution headless
-  - Responsable : UX Designer
-  - Bloquante : non
-- **q41** · 2026-10-31 · open · « OK » est-il un seul geste dans l'écran de relecture, ou deux (« Valider et enregistrer le commit » pour chaque commit approuvé, puis « Terminer et publier » pour la fusion), et comment l'experience présente-t-elle la confirmation de « ce qui va entrer dans main » quand main a avancé (adr-024, étape 2) ? Le product glossary définit « OK » comme un clic unique, design#d22 et cp26 nomment deux actions, et sc-014 veut un seul bouton principal : à réconcilier dans l'experience et le glossaire.
-  - Posée par : Architect
-  - Responsable : UX Designer
-  - Bloquante : non
-  - À revoir le : 2026-11-15
-- **q44** · 2026-10-31 · open · Comment un fichier joint contrôlé par le back end arrive-t-il dans inbox/ de la copie de travail d'une conversation qui tourne dans un pod de session ? adr-007 le fait déposer par le back end dans le worktree, mais adr-024 ne donne au back end aucun système de fichiers de conversation et adr-025 exclut docker cp et tout montage ; piste notée par le product owner, non prioritaire : un dépôt dans la conversation puis un stockage avec empreinte, remis par un ordre de l'auxiliaire git. Mis de côté par le product owner le 2026-10-31 ; à trancher par l'ADR qui remplacera adr-007.
-  - Posée par : Architect
-  - Responsable : product owner d'agf-studio
-  - Bloquante : non
-  - À revoir le : 2026-11-20
-- **q47** · 2026-11-01 · open · La revue indépendante du protocole git-auxiliary et des contrats de runtime de ftr-015 confirme-t-elle les octets signés, la barrière fence, les frontières de persistance et la matrice de reprise ? La préparation a vérifié les décisions et le code existants, mais la revue adversaire indépendante est confiée au prochain agent avant ready des enablers ; les payloads métier restent à spécifier avant les stories de runtime.
-  - Posée par : exécution headless
-  - Responsable : Architect
-  - Bloquante : non
-  - À revoir le : 2026-11-02
-
 ## Décisions
 
 - **d3** · 2026-10-21 · Les trois repositories d'agf-studio gardent le rôle (`kind`) que la migration a lu : agf-studio-back est « back end », agf-studio-front est « front end », agf-studio-acceptance est `acceptance`. Les trois commentaires [hypothèse] de la migration sont retirés.
@@ -757,3 +685,75 @@ _4 décisions remplacées, voir l'historique._
 - **d163** · 2026-11-25 · Passage de adr-043 au statut accepted confirmé : Porte sur, Empêche, Règle, Pourquoi, Depuis et Décidé par sont présents et non vides ; une exception porte aussi Portée de l'exception, Risque et parades et À revoir avant le ; les dates sont au format `AAAA-MM-JJ`. ; La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par Product owner d'agf-studio
   - Décidé par : Product owner d'agf-studio
+
+## Questions ouvertes
+
+- **q1** · 2026-10-20 · open · Le test d'architecture d'agf-studio-back doit-il garder plus que la règle du domaine (le domaine ne dépend d'aucun framework), par exemple que l'application ne dépend que du domaine et qu'aucun adapter n'en importe un autre ? agf-studio-back nomme déjà sa couche externe infrastructure (infrastructure/in, infrastructure/out), comme ck:2-architecture#2-1-architecture-hexagonale-java@4853a77, mais n'a encore aucun test d'architecture (agf-studio-back:pom.xml, agf-studio-back:src/test/java/).
+  - Posée par : exécution headless
+  - Responsable : sponsor
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q19** · 2026-10-20 · open · Les artefacts s'adressent-ils par leur ID dans les URI de l'API, malgré la contrainte ck:2-architecture#2-3-conception-d-api-rest@a02aa42 qui veut des identifiants techniques (UUID) et jamais d'identifiant fonctionnel ? Le vault n'a pas d'UUID : l'identité d'un artefact est son ID (req-014, opp-013) et les cinq documents vivants n'ont que leur nom de type. Les conventions de l'API (enveloppe data, format d'erreur, pagination, documentation OpenAPI) sont une [hypothèse] tant que cette question et celle des conventions ne sont pas tranchées.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q20** · 2026-10-20 · open · Quelle est la licence de Bricolage Grotesque et de Hanken Grotesk, et comment le front obtient-il leurs fichiers (design#q18) ? La copie du design system ne contient ni les fichiers ni la licence ; JetBrains Mono est sous SIL OFL 1.1 [observé] (bmad-ihm:frontend/public/fonts/LICENSE-JetBrainsMono-OFL.txt). Non vérifié tant que les fichiers ne sont pas obtenus et leurs licences lues.
+  - Posée par : exécution headless
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q21** · 2026-10-20 · open · Quelle bibliothèque de graphe pour le front ? Le code n'en a aucune (bmad-ihm:frontend/package.json) et le graphe local et le graphe global doivent rendre le nœud en radius-sm, le trait de 1,5 px et la flèche du design (design#cp5) ; le choix dépend de ce que le design autorise (design#q11, design#q12) et se fait à la première feature de graphe.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+- **q22** · 2026-10-20 · open · L'action « actualiser » existe-t-elle dans l'expérience, ou faut-il retirer la route refresh ? adr-023 la garde comme relecture forcée du remote, mais EXPERIENCE.md ne la décrit pas et aucun requirement ne la demande.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+- **q28** · 2026-10-20 · open · Quelles sont les pratiques de l'entreprise pour EKS, Kubernetes et CloudFront (compte AWS, réseau, ingress, volumes persistants, images autorisées, sortie vers GitHub et GitLab) ? Elles sont non documentées dans les contraintes d'entreprise : à demander à l'équipe qui gère AWS avant le déploiement partagé (adr-025, adr-024, prd#q15).
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q32** · 2026-10-20 · open · Spring Boot 3.5 n'est plus maintenu en open source depuis le 2026-06-30 (3.5.16, dernière version) [document] (spring.io, 2026-06-25) : la revue de l'exception adr-002 du 2026-11-15 passe-t-elle à Spring Boot 4, et donc à la version de Spring Data MongoDB qui va avec (adr-018), avant la première story ?
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+- **q36** · 2026-10-21 · open · Le runtime des conversations (adr-024, adr-014) et le lanceur de la factory partagent-ils une même image de conteneur et un même profil de harnais ? Les deux font tourner un Copilot CLI dans un conteneur avec les skills d'agf-method ; l'orchestrateur construit une image de base et un harnais par recette, avec des profils d'identifiants nommés [document] (README d'agf-orchestrator, sections « Environment » et « The harness contract »), alors qu'agf-studio a sa propre image de session, en prototype seulement (spk-001), et une image d'auxiliaire git à construire. Les partager réduirait la duplication d'adr-014 mais lie le calendrier d'agf-studio à celui de l'orchestrateur ; à trancher avant d'écrire l'image de session définitive.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q38** · 2026-10-22 · open · Pour la tranche partagée (prd#d41), comment agf-studio lit-il l'habilitation « agf-studio » d'un trigramme, qui place la personne dans le groupe de l'annuaire attaché au trigramme (prd#d28), alors que la connexion passe par le compte GitHub géré et le SSO de l'entreprise (prd#d30, adr-003) ? Piste [hypothèse] : les groupes du fournisseur d'identité reliés à des équipes GitHub, lues avec le jeton de l'utilisateur ; sinon un accès en lecture à l'annuaire. Sur le poste, la liste de logins de la configuration en tient lieu (adr-005). À vérifier avec l'équipe qui administre l'entreprise GitHub et l'annuaire.
+  - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q39** · 2026-10-22 · open · Comment le back end d'agf-studio atteint-il l'orchestrateur pour lancer un run et en lire l'état, par le port FactoryRunPort d'adr-014 ? Aujourd'hui un run se lance par la commande `agf-run` sur Temporal et ses événements sont écrits dans des fichiers du dossier de run [document] (README d'agf-orchestrator, sections « Run a product queue » et « A run ») ; aucune API n'existe. Pistes [hypothèse] : la commande et la lecture des dossiers de run sur le poste (tranche locale, prd#d41), puis une API de l'orchestrateur ou le client Temporal depuis le réseau du back end sur EKS (réseau, authentification et identité de l'utilisateur demandeur à fixer, architecture#q28).
+  - Posée par : Architect (agf-architecture, séance du product owner d'agf-studio)
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q40** · 2026-10-22 · open · Comment l'écran des repositories liés (sc-009) montre-t-il un `kind` que le contrat repositories envoie tel qu'il est écrit, en particulier la valeur machine `acceptance` d'agf-studio-acceptance ? [hypothèse] : le back end ne traduit pas le kind, l'experience dit le libellé affiché (par exemple « tests d'acceptation »), sans changer le contrat.
+  - Posée par : exécution headless
+  - Responsable : UX Designer
+  - Bloquante : non
+- **q41** · 2026-10-31 · open · « OK » est-il un seul geste dans l'écran de relecture, ou deux (« Valider et enregistrer le commit » pour chaque commit approuvé, puis « Terminer et publier » pour la fusion), et comment l'experience présente-t-elle la confirmation de « ce qui va entrer dans main » quand main a avancé (adr-024, étape 2) ? Le product glossary définit « OK » comme un clic unique, design#d22 et cp26 nomment deux actions, et sc-014 veut un seul bouton principal : à réconcilier dans l'experience et le glossaire.
+  - Posée par : Architect
+  - Responsable : UX Designer
+  - Bloquante : non
+  - À revoir le : 2026-11-15
+- **q44** · 2026-10-31 · open · Comment un fichier joint contrôlé par le back end arrive-t-il dans inbox/ de la copie de travail d'une conversation qui tourne dans un pod de session ? adr-007 le fait déposer par le back end dans le worktree, mais adr-024 ne donne au back end aucun système de fichiers de conversation et adr-025 exclut docker cp et tout montage ; piste notée par le product owner, non prioritaire : un dépôt dans la conversation puis un stockage avec empreinte, remis par un ordre de l'auxiliaire git. Mis de côté par le product owner le 2026-10-31 ; à trancher par l'ADR qui remplacera adr-007.
+  - Posée par : Architect
+  - Responsable : product owner d'agf-studio
+  - Bloquante : non
+  - À revoir le : 2026-11-20
+- **q47** · 2026-11-01 · open · La revue indépendante du protocole git-auxiliary et des contrats de runtime de ftr-015 confirme-t-elle les octets signés, la barrière fence, les frontières de persistance et la matrice de reprise ? La préparation a vérifié les décisions et le code existants, mais la revue adversaire indépendante est confiée au prochain agent avant ready des enablers ; les payloads métier restent à spécifier avant les stories de runtime.
+  - Posée par : exécution headless
+  - Responsable : Architect
+  - Bloquante : non
+  - À revoir le : 2026-11-02

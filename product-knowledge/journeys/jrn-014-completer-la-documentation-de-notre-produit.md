@@ -45,8 +45,6 @@ Au départ, la connaissance produit n'a qu'une partie de ses types d'artefacts.
 - **s4 · Conflit avec la conversation d'un collègue** : rien n'est fusionné, l'agent le dit dans la conversation (`prd#d30`). Requirements : cap-super-agent.
 - **s3 · Conversation abandonnée sans « OK »** : rien n'est fusionné ; la branche est gardée un temps pour y revenir (`jrn-013#q1`). Requirements : cap-super-agent.
 
-## Questions ouvertes
-
 ## Décisions
 
 - **d1** · 2026-10-20 · À l'étape s7, « toutes les capabilities sont activées » veut dire que leurs comportements sont livrés : aucun requirement n'est encore proposed, il ne reste rien à faire par rapport à l'état actuel du produit ; sinon, le super agent propose une feature pour livrer les requirements encore proposed.
@@ -56,3 +54,5 @@ Au départ, la connaissance produit n'a qu'une partie de ses types d'artefacts.
 - **d2** · 2026-10-20 · L'étape s7 devient une question de l'utilisateur au super agent, qui répond d'après les requirements encore proposed ; la progression ne change pas d'état et l'espace n'a plus d'état « en attente de nouvelles opportunités ».
   - Raison : cap-administration#d6 : la progression guide et ne bloque rien [déclaré] (product owner d'agf-studio, 2026-10-20). Complète jrn-014#d1 sans la remplacer : ce que « reste à livrer » veut dire ne change pas.
   - Décidé par : product owner d'agf-studio
+
+## Questions ouvertes
