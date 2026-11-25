@@ -538,3 +538,11 @@ Origine : architecture · corrected · 2026-11-25 · - · r1
   - Posée par : Architect
   - Responsable : Architect
   - Bloquante : non
+
+Origine : architecture · answered · 2026-11-25 · - · r2
+- **q53** · 2026-11-25 · answered · Dans le profil local sur kind (adr-035), par quel chemin unique le back end, dans son conteneur, joint-il l'API du cluster et les ports des pods de session (kubeconfig à jeton de compte de service limité, réseau Docker de kind, port-forward, NodePort), avec quels droits, et quelles versions de kind et d'image de nœud Kubernetes épingler ? [hypothèse] : secrets, contrôle avant fusion et volumes suivent les gabarits d'adr-033 sans variante du poste.
+  - Posée par : Architect
+  - Responsable : Architect
+  - Bloquante : non
+  - Réponse : architecture#d148
+  - Texte de la réponse : Réponse à architecture#q53 : sur le poste, le conteneur du back end est rattaché au réseau Docker de kind et joint l'API du cluster par un kubeconfig interne à jeton de compte de service limité, et les IP des pods de session directement ; ni port-forward, ni NodePort, ni port publié sur l'hôte. Écrit dans adr-035.

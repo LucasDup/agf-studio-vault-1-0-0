@@ -232,7 +232,7 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `adr-004` | `conversation-attachments` n'a ni contrôleur ni opération (`grep` des mappings) ; `runs` et `refresh` non plus. | La feature qui porte chaque route l'ajoute au fichier OpenAPI en la construisant. |
 | `adr-007` | Le dépôt des fichiers joints suppose un worktree que le pod n'a pas ; aucune route de dépôt. | L'ADR qui remplacera `adr-007` (`architecture#q44`). |
 | `adr-025` | Le profil local lit le vault par le chemin du catalogue `agf-studio.vaults` (`adr-009`) ; `LocalEvolutionGit` pousse avec `AGF_STUDIO_GIT_TOKEN` (`agf-studio.workflow.git-token`) ; aucun déploiement EKS. | Ces éléments disparaissent avec `infrastructure/local` (écart d'`adr-012`) ; EKS avec la tranche partagée. |
-| `adr-025`, `adr-035` | Le pod de session du poste est Docker (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/DockerConversationPods.java`) ; aucun adaptateur Kubernetes ni cluster kind lancé par la commande de démarrage. | L'adaptateur Kubernetes du back end (avec `adr-033`), puis le démarrage de kind ; chemin du back end vers l'API du cluster : `architecture#q53`. |
+| `adr-025`, `adr-035` | Le pod de session du poste est Docker (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/DockerConversationPods.java`) ; aucun adaptateur Kubernetes ni cluster kind lancé par la commande de démarrage. | L'adaptateur Kubernetes du back end (avec `adr-033`), puis le démarrage de kind rattaché au back end (`adr-035`). |
 | `adr-008`, `adr-009`, `adr-002`, `adr-027` | Exceptions ouvertes, à revoir le 2026-11-15 : lectures locales en UUID et délai synchrone (`adr-008`), conversations en mémoire sans MongoDB sur le profil éphémère (`adr-009`), Java 21 et Spring Boot 3.5 (`adr-002`), continuation locale du fournisseur dont la preuve réelle manque (`adr-027`). | Revue du 2026-11-15, une décision par exception. |
 | `adr-014` | Aucun `FactoryRunPort`. | La feature qui porte `runs` (`architecture#q39`). |
 | `adr-019` | Le chiffrement est en place (`AesGcmSecretCipher`) ; `SecretMask` du profil éphémère reste. | Disparaît avec `infrastructure/local`. |
@@ -322,10 +322,6 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
   - Responsable : Architect
   - Bloquante : non
   - À revoir le : 2026-11-02
-- **q53** · 2026-11-25 · open · Dans le profil local sur kind (adr-035), par quel chemin unique le back end, dans son conteneur, joint-il l'API du cluster et les ports des pods de session (kubeconfig à jeton de compte de service limité, réseau Docker de kind, port-forward, NodePort), avec quels droits, et quelles versions de kind et d'image de nœud Kubernetes épingler ? [hypothèse] : secrets, contrôle avant fusion et volumes suivent les gabarits d'adr-033 sans variante du poste.
-  - Posée par : Architect
-  - Responsable : Architect
-  - Bloquante : non
 
 ## Décisions
 
@@ -710,5 +706,11 @@ _4 décisions remplacées, voir l'historique._
   - Raison : Trois revues Sonnet en contexte neuf. Corrigés : étiquette [déclaré] des essais du product owner, version de kind à épingler (v1.37.0 n'est pas une version de kind [hypothèse]), liste exacte de ce qui est remplacé dans adr-025 et équivalents, secrets, contrôle et volumes alignés sur adr-033, kubeconfig limité à un compte de service, ligne d'Écarts. Reste ouvert (q53) : le chemin unique du back end vers l'API et les ports des pods ; l'adversaire le juge bloquant pour l'implémentation, non pour l'invariant. L'exception, non un remplacement d'adr-025, est tranchée à la revue du 2027-02-24.
   - Décidé par : Architect
 - **d147** · 2026-11-25 · Passage de adr-034 au statut accepted confirmé : Porte sur, Empêche, Règle, Pourquoi, Depuis et Décidé par sont présents et non vides ; une exception porte aussi Portée de l'exception, Risque et parades et À revoir avant le ; les dates sont au format `AAAA-MM-JJ`. ; La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
+  - Raison : confirmé par Product owner d'agf-studio
+  - Décidé par : Product owner d'agf-studio
+- **d148** · 2026-11-25 · Réponse à architecture#q53 : sur le poste, le conteneur du back end est rattaché au réseau Docker de kind et joint l'API du cluster par un kubeconfig interne à jeton de compte de service limité, et les IP des pods de session directement ; ni port-forward, ni NodePort, ni port publié sur l'hôte. Écrit dans adr-035.
+  - Raison : Choix du product owner d'agf-studio, option A [déclaré] (2026-11-25), parmi quatre options présentées (réseau de kind, port-forward, ports publiés, back end dans kind). Écartées : port-forward (droit pods/portforward absent d'adr-033), ports publiés (ouvre les ports de session au poste), back end dans kind (rompt « le même conteneur » d'adr-025). Risque accepté : kind n'applique aucune NetworkPolicy, la preuve est l'auto-test d'adr-033 étendu à l'API et aux nœuds.
+  - Décidé par : Product owner d'agf-studio
+- **d149** · 2026-11-25 · Passage de adr-035 au statut accepted confirmé : Porte sur, Empêche, Règle, Pourquoi, Depuis et Décidé par sont présents et non vides ; une exception porte aussi Portée de l'exception, Risque et parades et À revoir avant le ; les dates sont au format `AAAA-MM-JJ`. ; La règle est vérifiable par un relecteur ou un contrôle, pas un souhait, et les technologies qu'elle nomme ont une version vérifiée au moment de la rédaction. ; La revue du reviewer a eu lieu sur cette décision : l'angle de vérification et l'angle adversaire, avec le verdict donné en ligne.
   - Raison : confirmé par Product owner d'agf-studio
   - Décidé par : Product owner d'agf-studio

@@ -2,12 +2,13 @@
 id: adr-035
 type: adr
 title: "Exception pour le profil local : un cluster kind qui reproduit EKS remplace Docker piloté par la socket"
-status: proposed
+status: accepted
 template_version: 1
 kind: exception
 supersedes: null
 decided_by: Product owner d'agf-studio
 review_before: 2027-02-24
+accepted_on: 2026-11-25
 ---
 
 # adr-035 · Exception pour le profil local : un cluster kind qui reproduit EKS remplace Docker piloté par la socket
@@ -30,7 +31,7 @@ Deux adaptateurs de pod de session qui divergent, l'un Docker pour le poste, l'a
 
 **Entrée en vigueur.** À la livraison de l'adaptateur Kubernetes ; jusqu'alors, le poste suit adr-025 tel qu'écrit, et l'écart est une ligne de `## Écarts`.
 
-**Ce qui reste à décider** (`architecture#q53`) : le chemin unique par lequel le back end, dans son conteneur, joint l'API du cluster et les ports des pods de session (ni `port-forward` ni port publié sur l'hôte tant qu'il n'est pas tranché), son effet sur le droit des comptes de service d'adr-033 et sur l'exposition de kind au réseau du back end.
+**Chemin du back end vers le cluster** (`architecture#q53`). Le conteneur du back end est rattaché au réseau Docker de kind : il joint l'API du cluster par un kubeconfig `--internal` (adresse du nœud de contrôle sur ce réseau), et les IP des pods de session directement, comme sur EKS. Ni `port-forward`, ni NodePort, ni port de session publié sur l'hôte. Les droits du compte de service sont ceux d'adr-033, sans `pods/portforward`. Le rattachement est fait par la commande de démarrage du poste, qui n'en donne l'accès à aucun autre conteneur. Kind n'applique aucune NetworkPolicy (adr-033 n'en pose pas) : un pod de session ne joint ni l'API du cluster (6443) ni un nœud kind parce que le confinement du pod les coupe, ce que l'auto-test d'adr-033 vérifie sur kind, étendu à ces deux cibles ; sans cette preuve, aucun pod de session ne démarre sur le poste. La version de kind et celle de l'image de nœud Kubernetes sont épinglées dans la configuration de la commande de démarrage, vérifiées à la première story de l'adaptateur `[hypothèse]`.
 
 ## Pourquoi
 
