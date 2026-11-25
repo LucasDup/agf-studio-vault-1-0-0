@@ -2,7 +2,7 @@
 id: adr-035
 type: adr
 title: "Exception pour le profil local : un cluster kind qui reproduit EKS remplace Docker piloté par la socket"
-status: accepted
+status: superseded
 template_version: 1
 kind: exception
 supersedes: null
