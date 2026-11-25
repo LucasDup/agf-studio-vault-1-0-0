@@ -3,7 +3,7 @@ id: spk-003
 type: spike
 title: "Copilot CLI accepte-t-il le jeton GitHub issu de la connexion OAuth de la plateforme et consomme-t-il la licence Copilot de l'utilisateur ?"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-056]
 depends_on: []
 role: builder

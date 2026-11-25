@@ -3,7 +3,7 @@ id: req-100
 type: requirement
 title: Interroger la connaissance en mode viewer sans la modifier
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

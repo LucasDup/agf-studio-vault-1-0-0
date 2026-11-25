@@ -3,7 +3,7 @@ id: sty-075
 type: story
 title: Gérer et retrouver ses lectures sans mélanger les espaces
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-077, req-086, req-087]
 depends_on: [sty-073, sty-074]
 role: builder

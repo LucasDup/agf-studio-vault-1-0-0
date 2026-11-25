@@ -3,7 +3,7 @@ id: sty-029
 type: story
 title: "out-001 se calcule chaque semaine à partir des conversations, avec un pseudonyme stable"
 status: blocked
-template_version: 4
+template_version: 1
 requirements: [req-054]
 depends_on: [sty-020]
 role: builder

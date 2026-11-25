@@ -3,7 +3,7 @@ id: sty-129
 type: story
 title: "Chaque ID cité sur l'accueil est accompagné du titre de son artefact"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-106]
 depends_on: []
 role: builder

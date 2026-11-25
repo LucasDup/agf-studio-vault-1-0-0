@@ -3,7 +3,7 @@ id: req-087
 type: requirement
 title: Restaurer la lecture dans le seul espace courant
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: navigation

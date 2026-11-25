@@ -3,7 +3,7 @@ id: jrn-009
 type: journey
 title: "Voir ce qui existe, ce qui est en cours et ce qui est prévu"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-consultation, cap-navigation, cap-administration]
 ---
 

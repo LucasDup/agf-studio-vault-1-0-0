@@ -3,7 +3,7 @@ id: sty-047
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat session"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

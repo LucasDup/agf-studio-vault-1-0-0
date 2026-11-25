@@ -3,7 +3,7 @@ id: sty-140
 type: story
 title: "Finitions du front après la vague maquette"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-053, req-023]
 depends_on: []
 role: builder

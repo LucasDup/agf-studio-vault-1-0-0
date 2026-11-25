@@ -3,7 +3,7 @@ id: sty-046
 type: story
 title: "L'équipe passe de l'espace branché au premier PRD fusionné en suivant le setup"
 status: draft
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: [sty-044]
 role: builder

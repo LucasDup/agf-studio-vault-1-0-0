@@ -3,7 +3,7 @@ id: sty-053
 type: story
 title: "La session se ferme à la déconnexion, à l'arrêt du back end, après 8 heures ou à un jeton révoqué"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-058]
 depends_on: [sty-047, sty-051]
 role: builder

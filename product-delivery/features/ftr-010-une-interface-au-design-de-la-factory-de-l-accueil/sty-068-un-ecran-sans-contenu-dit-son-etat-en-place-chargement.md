@@ -3,7 +3,7 @@ id: sty-068
 type: story
 title: "Un écran sans contenu dit son état en place : chargement, artefact introuvable, adresse inconnue, lecture en échec"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-071]
 depends_on: [sty-065, sty-066]
 role: builder

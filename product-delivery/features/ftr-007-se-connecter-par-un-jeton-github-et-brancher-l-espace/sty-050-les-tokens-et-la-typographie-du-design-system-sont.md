@@ -3,7 +3,7 @@ id: sty-050
 type: story
 title: "Les tokens et la typographie du design system sont installés dans le front"
 status: dropped
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

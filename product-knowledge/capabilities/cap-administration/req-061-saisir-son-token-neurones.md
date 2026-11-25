@@ -3,7 +3,7 @@ id: req-061
 type: requirement
 title: Saisir son token Neurones
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

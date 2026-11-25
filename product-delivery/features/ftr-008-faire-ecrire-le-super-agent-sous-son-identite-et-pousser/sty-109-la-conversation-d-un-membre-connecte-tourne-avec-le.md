@@ -3,7 +3,7 @@ id: sty-109
 type: story
 title: "La conversation d'un membre connecté tourne avec le jeton de sa session et ses commits portent son identité GitHub"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-059]
 depends_on: [sty-108, sty-099, sty-100]
 role: builder

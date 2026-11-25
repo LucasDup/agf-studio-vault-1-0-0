@@ -3,7 +3,7 @@ id: jrn-008
 type: journey
 title: "Comprendre un requirement par ses liens, son historique et ses décisions"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-consultation, cap-navigation, cap-historique]
 ---
 

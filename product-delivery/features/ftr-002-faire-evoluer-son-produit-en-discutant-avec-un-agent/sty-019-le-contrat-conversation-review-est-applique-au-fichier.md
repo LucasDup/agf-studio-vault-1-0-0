@@ -3,7 +3,7 @@ id: sty-019
 type: story
 title: "Le contrat conversation-review est appliqué au fichier OpenAPI du back end"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: [sty-018]
 role: builder

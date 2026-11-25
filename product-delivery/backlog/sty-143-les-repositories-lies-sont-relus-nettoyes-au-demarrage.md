@@ -3,7 +3,7 @@ id: sty-143
 type: story
 title: "Les repositories liés sont relus, nettoyés au démarrage et verrouillés"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-066, req-046]
 depends_on: []
 role: builder

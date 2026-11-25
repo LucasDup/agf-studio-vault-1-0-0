@@ -3,7 +3,7 @@ id: req-081
 type: requirement
 title: Ouvrir les références aux artefacts depuis la conversation
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

@@ -3,7 +3,7 @@ id: jrn-013
 type: journey
 title: "Faire évoluer mon produit à partir d'une demande du métier"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-consultation, cap-navigation, cap-super-agent, cap-historique]
 ---
 

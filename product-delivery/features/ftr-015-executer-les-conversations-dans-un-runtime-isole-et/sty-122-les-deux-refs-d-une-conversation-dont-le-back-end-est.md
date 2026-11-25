@@ -3,7 +3,7 @@ id: sty-122
 type: story
 title: "Les deux refs d'une conversation dont le back end est mort avant CLOSE sont supprimées par un auxiliaire relancé"
 status: draft
-template_version: 4
+template_version: 1
 requirements: [req-089]
 depends_on: [sty-104]
 role: builder

@@ -3,7 +3,7 @@ id: req-043
 type: requirement
 title: Saisir les jetons GitLab de l'espace
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

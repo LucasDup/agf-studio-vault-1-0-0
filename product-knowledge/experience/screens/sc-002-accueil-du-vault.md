@@ -3,7 +3,7 @@ id: sc-002
 type: screen
 title: "Accueil du vault"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-007, jrn-009, jrn-010]
 ---
 

@@ -3,7 +3,7 @@ id: req-070
 type: requirement
 title: Afficher le statut d'un artefact par une seule pastille
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

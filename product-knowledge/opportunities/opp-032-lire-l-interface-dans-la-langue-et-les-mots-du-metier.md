@@ -4,7 +4,7 @@ type: opportunity
 title: "Lire l'interface dans la langue et les mots du métier"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-interface
 outcomes: []

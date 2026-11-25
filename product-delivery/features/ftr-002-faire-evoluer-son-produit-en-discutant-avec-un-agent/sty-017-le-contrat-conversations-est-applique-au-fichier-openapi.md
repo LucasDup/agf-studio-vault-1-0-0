@@ -3,7 +3,7 @@ id: sty-017
 type: story
 title: "Le contrat conversations est appliqué au fichier OpenAPI du back end"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: [spk-001]
 role: builder

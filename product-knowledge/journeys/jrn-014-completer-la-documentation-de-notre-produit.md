@@ -3,7 +3,7 @@ id: jrn-014
 type: journey
 title: "Compléter la documentation de notre produit"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-administration, cap-super-agent]
 ---
 

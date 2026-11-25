@@ -3,7 +3,7 @@ id: sty-081
 type: story
 title: "Finaliser les tours et fusionner le cumul relu sans doublon"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-085]
 depends_on: [sty-085]
 role: builder

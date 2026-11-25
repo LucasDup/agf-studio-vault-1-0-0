@@ -3,7 +3,7 @@ id: sty-137
 type: story
 title: "Le guide de premier usage se calcule sur les faits de l'espace"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: []
 role: builder

@@ -3,7 +3,7 @@ id: ftr-016
 type: feature
 title: Parcourir le graphe global du vault
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

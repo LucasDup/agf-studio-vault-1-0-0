@@ -3,7 +3,7 @@ id: ftr-011
 type: feature
 title: Se repérer et reprendre le travail dans un espace à trois panneaux
 status: done
-template_version: 8
+template_version: 1
 slice: collaboration
 budget_days: null
 opportunity: null

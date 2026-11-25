@@ -3,7 +3,7 @@ id: req-021
 type: requirement
 title: Montrer les liens entrants d'un artefact, calculés à la lecture
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

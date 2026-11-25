@@ -3,7 +3,7 @@ id: req-035
 type: requirement
 title: Toutes les connexions sont chiffrées en TLS avec vérification du certificat
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

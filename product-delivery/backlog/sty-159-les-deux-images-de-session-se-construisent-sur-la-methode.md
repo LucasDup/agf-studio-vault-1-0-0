@@ -3,7 +3,7 @@ id: sty-159
 type: story
 title: "Les deux images de session se construisent sur la méthode 0.14.0 et passent les contrôles Docker"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-158]
 role: devops

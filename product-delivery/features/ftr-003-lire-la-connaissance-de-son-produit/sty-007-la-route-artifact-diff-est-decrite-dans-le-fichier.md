@@ -3,7 +3,7 @@ id: sty-007
 type: story
 title: "La route artifact-diff est décrite dans le fichier OpenAPI"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: [sty-001]
 role: builder

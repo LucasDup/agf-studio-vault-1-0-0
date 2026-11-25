@@ -3,7 +3,7 @@ id: sty-090
 type: story
 title: Authentifier les ordres du pod et clore une ancienne génération
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

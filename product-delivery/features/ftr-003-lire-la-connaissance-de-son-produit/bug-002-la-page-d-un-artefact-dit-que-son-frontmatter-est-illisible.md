@@ -3,7 +3,7 @@ id: bug-002
 type: bug
 title: "La page d'un artefact dit que son frontmatter est illisible"
 status: done
-template_version: 2
+template_version: 1
 severity: P3
 requirements: [req-017]
 depends_on: []

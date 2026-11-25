@@ -3,7 +3,7 @@ id: bug-008
 type: bug
 title: "Des tailles et des ombres écrites en dur hors de tokens.css"
 status: done
-template_version: 3
+template_version: 1
 severity: P3
 requirements: [req-068]
 depends_on: []

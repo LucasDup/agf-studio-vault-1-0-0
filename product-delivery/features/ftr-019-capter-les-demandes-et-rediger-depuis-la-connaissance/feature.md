@@ -3,7 +3,7 @@ id: ftr-019
 type: feature
 title: Capter les demandes et rédiger depuis la connaissance du produit
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

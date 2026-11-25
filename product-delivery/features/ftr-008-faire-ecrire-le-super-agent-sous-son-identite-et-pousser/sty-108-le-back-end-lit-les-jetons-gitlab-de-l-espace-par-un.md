@@ -3,7 +3,7 @@ id: sty-108
 type: story
 title: "Le back end lit les jetons GitLab de l'espace par un seul port, depuis le document espace chiffré"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-055]
 role: builder

@@ -3,7 +3,7 @@ id: bug-005
 type: bug
 title: "Deux boutons ouvrent la conversation sur l'accueil quand elle est disponible"
 status: done
-template_version: 3
+template_version: 1
 severity: P3
 requirements: []
 depends_on: []

@@ -3,7 +3,7 @@ id: sty-148
 type: story
 title: "L'arbre de gauche range les artefacts par les dossiers du chemin renvoyé par la liste"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-109, req-110]
 depends_on: []
 role: builder

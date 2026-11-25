@@ -3,7 +3,7 @@ id: req-024
 type: requirement
 title: Lister les modifications d'un artefact avec leur date et leur auteur
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

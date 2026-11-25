@@ -3,7 +3,7 @@ id: sty-033
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat repositories"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

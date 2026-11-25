@@ -3,7 +3,7 @@ id: sty-027
 type: story
 title: "La conversation s'affiche à côté de l'artefact ou en page entière, avec l'artefact comme contexte de l'agent"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-029, req-048]
 depends_on: [sty-020]
 role: builder

@@ -3,7 +3,7 @@ id: req-079
 type: requirement
 title: Masquer et restaurer les panneaux sans perdre le travail
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

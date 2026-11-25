@@ -2,7 +2,7 @@
 type: experience
 title: Experience d'agf-studio
 status: draft
-template_version: 6
+template_version: 1
 ---
 
 # Experience d'agf-studio

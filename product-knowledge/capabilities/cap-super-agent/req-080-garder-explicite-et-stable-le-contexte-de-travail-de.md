@@ -3,7 +3,7 @@ id: req-080
 type: requirement
 title: Garder explicite et stable le contexte de travail de la conversation
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

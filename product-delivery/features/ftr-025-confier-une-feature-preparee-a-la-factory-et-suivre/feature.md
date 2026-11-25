@@ -3,7 +3,7 @@ id: ftr-025
 type: feature
 title: Confier une feature préparée à la factory et suivre son résultat
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

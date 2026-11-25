@@ -3,7 +3,7 @@ id: req-037
 type: requirement
 title: Une page s'ouvre dans les seuils « bons » des Core Web Vitals
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

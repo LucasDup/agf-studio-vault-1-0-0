@@ -3,7 +3,7 @@ id: sc-014
 type: screen
 title: "Relecture des changements"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-013, jrn-014]
 ---
 

@@ -3,7 +3,7 @@ id: sty-126
 type: story
 title: "Le panneau de conversation indisponible dit pourquoi et quoi faire"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-102]
 depends_on: [sty-123]
 role: builder

@@ -3,7 +3,7 @@ id: sc-016
 type: screen
 title: "Mes conversations"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-013]
 ---
 

@@ -3,7 +3,7 @@ id: req-077
 type: requirement
 title: Rechercher un artefact par son titre ou son ID
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: navigation

@@ -4,7 +4,7 @@ type: opportunity
 title: "Démontrer par des tests les chemins d'échec de la chaîne de preuve et combler les trous de couverture"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-journal-preuve
   - cap-audit

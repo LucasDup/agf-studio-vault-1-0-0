@@ -3,7 +3,7 @@ id: sty-145
 type: story
 title: "Finitions back de la vague 2"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-046, req-023]
 depends_on: []
 role: builder

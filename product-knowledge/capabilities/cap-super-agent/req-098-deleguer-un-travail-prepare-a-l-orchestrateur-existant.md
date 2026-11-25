@@ -3,7 +3,7 @@ id: req-098
 type: requirement
 title: Déléguer un travail préparé à l'orchestrateur existant
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

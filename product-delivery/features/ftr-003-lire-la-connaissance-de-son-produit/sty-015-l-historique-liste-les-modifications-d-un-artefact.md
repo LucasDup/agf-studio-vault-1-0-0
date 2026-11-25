@@ -3,7 +3,7 @@ id: sty-015
 type: story
 title: "L'historique liste les modifications d'un artefact"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-024]
 depends_on: [sty-006, sty-010, sty-032]
 role: builder

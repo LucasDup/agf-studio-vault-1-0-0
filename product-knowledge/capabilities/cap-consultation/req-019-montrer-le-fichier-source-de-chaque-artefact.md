@@ -3,7 +3,7 @@ id: req-019
 type: requirement
 title: Montrer le fichier source de chaque artefact
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

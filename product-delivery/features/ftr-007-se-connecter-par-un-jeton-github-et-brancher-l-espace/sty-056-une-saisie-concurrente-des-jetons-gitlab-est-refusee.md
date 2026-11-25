@@ -3,7 +3,7 @@ id: sty-056
 type: story
 title: "Une saisie concurrente des jetons GitLab est refusée et les jetons du premier restent enregistrés"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-043]
 depends_on: [sty-049, sty-055]
 role: builder

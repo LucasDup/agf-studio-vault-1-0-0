@@ -4,7 +4,7 @@ type: opportunity
 title: "Renforcer la gouvernance des demandes de modification : séparation des tâches organisationnelle et workflow avancé"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-validation
   - cap-demandes-modification

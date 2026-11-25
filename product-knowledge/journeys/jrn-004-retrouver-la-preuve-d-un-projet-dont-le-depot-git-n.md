@@ -3,7 +3,7 @@ id: jrn-004
 type: journey
 title: "Retrouver la preuve d'un projet dont le dépôt Git n'est plus accessible"
 status: retired
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-consultation, cap-journal-preuve, cap-audit]
 ---
 

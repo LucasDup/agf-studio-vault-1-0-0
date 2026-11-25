@@ -3,7 +3,7 @@ id: sc-003
 type: screen
 title: "Liste des artefacts"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-007, jrn-008, jrn-009]
 ---
 

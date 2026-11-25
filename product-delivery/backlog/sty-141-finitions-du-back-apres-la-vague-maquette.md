@@ -3,7 +3,7 @@ id: sty-141
 type: story
 title: "Finitions du back après la vague maquette"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-023]
 depends_on: []
 role: builder

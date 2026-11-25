@@ -4,7 +4,7 @@ type: opportunity
 title: "Poser des garde-fous de configuration, de délais d'attente et de ressources"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
   - cap-journal-preuve

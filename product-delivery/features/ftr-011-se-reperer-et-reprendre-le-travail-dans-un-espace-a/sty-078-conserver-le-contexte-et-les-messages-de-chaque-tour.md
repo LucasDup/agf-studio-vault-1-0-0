@@ -3,7 +3,7 @@ id: sty-078
 type: story
 title: "Conserver le contexte et les messages de chaque tour"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-080]
 depends_on: [sty-084]
 role: builder

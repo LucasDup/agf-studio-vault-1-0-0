@@ -3,7 +3,7 @@ id: sty-051
 type: story
 title: "Un jeton GitHub fine-grained valide connecte son compte, et sans connexion allumée l'espace s'ouvre comme avant"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-058]
 depends_on: [sty-047, sty-091]
 role: builder

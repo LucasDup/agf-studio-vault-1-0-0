@@ -4,7 +4,7 @@ type: opportunity
 title: "Lire le frontmatter d'un artefact en tags et en pastilles de statut"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-consultation
 outcomes: []

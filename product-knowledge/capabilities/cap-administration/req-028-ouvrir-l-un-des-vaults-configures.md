@@ -3,7 +3,7 @@ id: req-028
 type: requirement
 title: Ouvrir l'espace déclaré dans la configuration
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

@@ -3,7 +3,7 @@ id: jrn-011
 type: journey
 title: "Brancher l'espace de notre trigramme"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-administration]
 ---
 

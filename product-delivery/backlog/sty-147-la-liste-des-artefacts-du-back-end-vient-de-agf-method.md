@@ -3,7 +3,7 @@ id: sty-147
 type: story
 title: "La liste des artefacts du back end vient de agf-method links artefacts"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-015, req-019, req-028]
 depends_on: []
 role: builder

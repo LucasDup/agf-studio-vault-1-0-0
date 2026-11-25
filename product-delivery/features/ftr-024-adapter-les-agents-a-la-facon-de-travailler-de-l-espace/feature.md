@@ -3,7 +3,7 @@ id: ftr-024
 type: feature
 title: Adapter les agents à la façon de travailler de l'espace
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

@@ -3,7 +3,7 @@ id: sty-094
 type: story
 title: "Le clone de lecture avance depuis le remote sous son verrou propre"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

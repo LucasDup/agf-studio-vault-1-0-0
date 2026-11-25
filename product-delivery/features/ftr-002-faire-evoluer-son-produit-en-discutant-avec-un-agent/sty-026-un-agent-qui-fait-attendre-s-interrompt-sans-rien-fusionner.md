@@ -3,7 +3,7 @@ id: sty-026
 type: story
 title: "Un agent qui fait attendre s'interrompt sans rien fusionner"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-051]
 depends_on: [sty-020, sty-023]
 role: builder

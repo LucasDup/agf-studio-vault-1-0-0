@@ -3,7 +3,7 @@ id: req-106
 type: requirement
 title: Nommer chaque ID cité sur l'accueil par son titre
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

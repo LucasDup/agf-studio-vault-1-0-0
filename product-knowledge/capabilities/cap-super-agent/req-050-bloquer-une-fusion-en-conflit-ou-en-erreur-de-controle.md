@@ -3,7 +3,7 @@ id: req-050
 type: requirement
 title: Bloquer une fusion en conflit ou en erreur de contrôle
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

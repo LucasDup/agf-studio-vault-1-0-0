@@ -3,7 +3,7 @@ id: req-093
 type: requirement
 title: Comparer une règle métier avec une révision du code lié
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

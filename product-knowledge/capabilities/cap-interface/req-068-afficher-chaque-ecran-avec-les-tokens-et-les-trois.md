@@ -3,7 +3,7 @@ id: req-068
 type: requirement
 title: Afficher chaque écran avec les tokens et les trois polices du design
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

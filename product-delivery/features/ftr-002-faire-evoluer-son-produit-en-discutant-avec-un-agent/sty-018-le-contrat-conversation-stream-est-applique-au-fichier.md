@@ -3,7 +3,7 @@ id: sty-018
 type: story
 title: "Le contrat conversation-stream est appliqué au fichier OpenAPI du back end"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: [sty-017]
 role: builder

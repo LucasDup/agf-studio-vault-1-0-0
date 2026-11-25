@@ -3,7 +3,7 @@ id: req-101
 type: requirement
 title: Bloquer les erreurs de cohérence introduites par une fusion
 status: proposed
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

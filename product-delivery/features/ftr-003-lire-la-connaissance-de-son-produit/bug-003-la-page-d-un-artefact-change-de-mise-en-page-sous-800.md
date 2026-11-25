@@ -3,7 +3,7 @@ id: bug-003
 type: bug
 title: "La page d'un artefact change de mise en page sous 800 px"
 status: dropped
-template_version: 2
+template_version: 1
 severity: P3
 requirements: [req-016]
 depends_on: []

@@ -4,7 +4,7 @@ type: opportunity
 title: "Ouvrir un vault agf-method dans l'application"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-consultation
 outcomes: []

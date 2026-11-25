@@ -3,7 +3,7 @@ id: sc-015
 type: screen
 title: "Progression de l'espace"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-012, jrn-014]
 ---
 

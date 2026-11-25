@@ -3,7 +3,7 @@ id: sty-069
 type: story
 title: "L'aperçu ouvre sur trois tuiles pleine largeur et le statut se choisit par sa pastille"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-070, req-072]
 depends_on: [sty-065, sty-066, sty-067, sty-068]
 role: builder

@@ -4,7 +4,7 @@ type: opportunity
 title: "Lier un ou plusieurs espaces Neurones à un espace agf-studio"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
 outcomes: []

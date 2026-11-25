@@ -3,7 +3,7 @@ id: sty-156
 type: story
 title: "Le back end échoue à tout nouveau nom de type ou préfixe de la méthode écrit dans son code ou son contrat"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-153, sty-154]
 role: builder

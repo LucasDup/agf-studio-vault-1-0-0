@@ -3,7 +3,7 @@ id: bug-006
 type: bug
 title: "Un clic sur un résultat de recherche juste après la saisie n'ouvre rien"
 status: done
-template_version: 3
+template_version: 1
 severity: P3
 requirements: [req-077]
 depends_on: []

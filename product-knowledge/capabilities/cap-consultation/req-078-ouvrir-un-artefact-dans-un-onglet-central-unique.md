@@ -3,7 +3,7 @@ id: req-078
 type: requirement
 title: Ouvrir un artefact dans un onglet central unique
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

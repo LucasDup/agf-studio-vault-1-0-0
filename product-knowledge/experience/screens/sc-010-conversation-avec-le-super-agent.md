@@ -3,7 +3,7 @@ id: sc-010
 type: screen
 title: "Conversation avec le super agent"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-012, jrn-013, jrn-014]
 ---
 

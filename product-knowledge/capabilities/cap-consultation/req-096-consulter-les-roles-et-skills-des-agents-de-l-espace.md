@@ -3,7 +3,7 @@ id: req-096
 type: requirement
 title: Consulter les rôles et skills des agents de l'espace
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

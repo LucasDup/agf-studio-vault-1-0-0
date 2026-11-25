@@ -3,7 +3,7 @@ id: req-088
 type: requirement
 title: Relire les changements indexés et approuver exactement leur commit
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

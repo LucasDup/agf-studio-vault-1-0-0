@@ -3,7 +3,7 @@ id: req-090
 type: requirement
 title: Proposer une demande à partir de notes fournies
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

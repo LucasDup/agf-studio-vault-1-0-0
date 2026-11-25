@@ -3,7 +3,7 @@ id: sty-064
 type: story
 title: "L'écran du journal des décisions liste les entrées du vault"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-026]
 depends_on: [sty-059]
 role: builder

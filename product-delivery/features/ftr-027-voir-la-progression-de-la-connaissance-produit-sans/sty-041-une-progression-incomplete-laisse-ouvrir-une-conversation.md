@@ -3,7 +3,7 @@ id: sty-041
 type: story
 title: "Une progression incomplète laisse ouvrir une conversation et créer une feature"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-047]
 depends_on: [sty-039, sty-092]
 role: builder

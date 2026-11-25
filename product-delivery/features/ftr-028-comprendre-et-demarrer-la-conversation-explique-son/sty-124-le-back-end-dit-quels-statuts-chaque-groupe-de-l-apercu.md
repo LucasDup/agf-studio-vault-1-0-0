@@ -3,7 +3,7 @@ id: sty-124
 type: story
 title: "Le back end dit quels statuts chaque groupe de l'aperçu additionne"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-104]
 depends_on: []
 role: builder

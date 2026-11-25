@@ -3,7 +3,7 @@ id: sty-133
 type: story
 title: "Le raccourci de recherche et les raccourcis clavier sont indiqués à l'écran"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-069]
 depends_on: []
 role: builder

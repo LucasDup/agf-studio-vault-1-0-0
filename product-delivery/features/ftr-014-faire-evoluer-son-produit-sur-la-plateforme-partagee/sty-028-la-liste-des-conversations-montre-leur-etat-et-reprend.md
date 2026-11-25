@@ -3,7 +3,7 @@ id: sty-028
 type: story
 title: "La liste distingue une conversation suspendue reprenable d'un abandon définitif"
 status: draft
-template_version: 4
+template_version: 1
 requirements: [req-053]
 depends_on: []
 role: builder

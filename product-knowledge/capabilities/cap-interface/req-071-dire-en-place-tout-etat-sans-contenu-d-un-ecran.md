@@ -3,7 +3,7 @@ id: req-071
 type: requirement
 title: Dire en place tout état sans contenu d'un écran
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

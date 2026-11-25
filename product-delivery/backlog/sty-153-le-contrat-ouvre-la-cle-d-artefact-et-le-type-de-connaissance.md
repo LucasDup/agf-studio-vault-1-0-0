@@ -3,7 +3,7 @@ id: sty-153
 type: story
 title: "Le contrat ouvre la clé d'artefact et le type de connaissance, que le back end valide contre la méthode installée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-016, req-082]
 depends_on: [sty-150]
 role: builder

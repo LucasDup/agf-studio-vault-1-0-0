@@ -3,7 +3,7 @@ id: req-025
 type: requirement
 title: Montrer le diff en ligne entre deux versions d'un artefact
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

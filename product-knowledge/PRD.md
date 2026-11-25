@@ -2,7 +2,7 @@
 type: prd
 title: "agf-studio"
 status: active
-template_version: 4
+template_version: 1
 ---
 
 # PRD : agf-studio

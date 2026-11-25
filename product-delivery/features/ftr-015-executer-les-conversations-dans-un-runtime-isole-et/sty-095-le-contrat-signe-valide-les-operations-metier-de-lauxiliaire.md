@@ -3,7 +3,7 @@ id: sty-095
 type: story
 title: "Le contrat signé valide les opérations métier de l’auxiliaire et sa fermeture gardée"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-090]
 role: builder

@@ -3,7 +3,7 @@ id: req-008
 type: requirement
 title: Un échec de capture de snapshot est visible de l'Auditeur dans l'audit trail
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

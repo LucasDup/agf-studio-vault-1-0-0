@@ -3,7 +3,7 @@ id: sty-044
 type: story
 title: "Une étape faite par un membre est faite pour tous et le setup reprend à la première étape non faite"
 status: draft
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: [sty-043]
 role: builder

@@ -4,7 +4,7 @@ type: opportunity
 title: "Donner à la preuve une valeur juridique renforcée : niveau qualifié eIDAS et archivage NF Z42-013"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-validation
   - cap-journal-preuve

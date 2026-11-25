@@ -3,7 +3,7 @@ id: sty-072
 type: story
 title: "Les différences entre deux versions se lisent comme du texte rendu, sous une phrase qui date les changements"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-075]
 depends_on: [sty-065, sty-066, sty-067]
 role: builder

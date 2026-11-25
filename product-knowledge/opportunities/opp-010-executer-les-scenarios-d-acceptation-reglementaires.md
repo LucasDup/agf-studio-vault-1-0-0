@@ -4,7 +4,7 @@ type: opportunity
 title: "Exécuter les scénarios d'acceptation réglementaires en CI sur un vrai runner"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-nfr
   - cap-audit

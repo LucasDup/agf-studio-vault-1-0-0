@@ -3,7 +3,7 @@ id: sty-106
 type: story
 title: "Le profil complet ne démarre qu’avec ses preuves réelles de reprise et d’isolation"
 status: in-progress
-template_version: 4
+template_version: 1
 requirements: [req-031, req-032, req-033]
 depends_on: [sty-105, sty-104, sty-094, sty-119, sty-120]
 role: builder

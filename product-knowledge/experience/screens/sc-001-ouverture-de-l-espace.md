@@ -3,7 +3,7 @@ id: sc-001
 type: screen
 title: "Ouverture de l'espace"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-011, jrn-012]
 ---
 

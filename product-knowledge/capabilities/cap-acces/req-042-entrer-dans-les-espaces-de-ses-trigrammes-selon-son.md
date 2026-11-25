@@ -3,7 +3,7 @@ id: req-042
 type: requirement
 title: Entrer dans les espaces de ses trigrammes selon son habilitation
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

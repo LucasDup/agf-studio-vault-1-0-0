@@ -3,7 +3,7 @@ id: sty-014
 type: story
 title: "La page montre les liens entrants"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-021]
 depends_on: [sty-013, sty-032]
 role: builder

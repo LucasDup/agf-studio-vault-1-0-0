@@ -3,7 +3,7 @@ id: req-108
 type: requirement
 title: Montrer le titre de chaque feature dans la navigation de la livraison
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

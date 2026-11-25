@@ -3,7 +3,7 @@ id: bug-007
 type: bug
 title: "Le test du canal askpass de LocalEvolutionGitTest échoue sur ce Mac"
 status: draft
-template_version: 3
+template_version: 1
 severity: P3
 requirements: []
 depends_on: []

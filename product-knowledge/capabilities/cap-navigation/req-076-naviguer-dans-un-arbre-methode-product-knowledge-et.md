@@ -3,7 +3,7 @@ id: req-076
 type: requirement
 title: Naviguer dans un arbre Méthode, Product Knowledge et Product Delivery
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: navigation

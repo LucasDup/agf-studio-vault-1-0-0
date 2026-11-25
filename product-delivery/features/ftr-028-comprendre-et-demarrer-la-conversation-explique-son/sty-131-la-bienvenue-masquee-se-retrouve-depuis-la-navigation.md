@@ -3,7 +3,7 @@ id: sty-131
 type: story
 title: "La bienvenue masquée se retrouve depuis la navigation"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-103]
 depends_on: [sty-130]
 role: builder

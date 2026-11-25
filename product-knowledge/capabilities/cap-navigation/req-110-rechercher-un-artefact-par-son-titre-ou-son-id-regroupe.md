@@ -3,7 +3,7 @@ id: req-110
 type: requirement
 title: Rechercher un artefact par son titre ou son ID, regroupé par dossier racine
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: navigation

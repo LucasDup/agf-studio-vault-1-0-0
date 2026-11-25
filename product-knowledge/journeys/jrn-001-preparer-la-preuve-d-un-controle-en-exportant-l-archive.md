@@ -3,7 +3,7 @@ id: jrn-001
 type: journey
 title: "Préparer la preuve d'un contrôle en exportant l'archive forensique"
 status: retired
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-consultation, cap-journal-preuve, cap-audit]
 ---
 

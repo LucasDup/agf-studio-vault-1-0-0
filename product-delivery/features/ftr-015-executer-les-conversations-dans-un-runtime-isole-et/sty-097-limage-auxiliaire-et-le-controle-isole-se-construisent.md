@@ -3,7 +3,7 @@ id: sty-097
 type: story
 title: "L’image auxiliaire et le contrôle isolé se construisent avec une preuve Docker reproductible"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-095]
 role: devops

@@ -3,7 +3,7 @@ id: sty-151
 type: story
 title: "Les références, les documents vivants, la carte de la méthode et le type par défaut du front viennent des données de la méthode"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-081, req-016, req-083]
 depends_on: [sty-152]
 role: builder

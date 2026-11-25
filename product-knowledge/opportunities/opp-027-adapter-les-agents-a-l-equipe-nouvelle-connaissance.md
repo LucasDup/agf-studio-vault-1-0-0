@@ -4,7 +4,7 @@ type: opportunity
 title: "Adapter les agents à l'équipe : nouvelle connaissance, instructions propres, façon de travailler"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
 outcomes: []

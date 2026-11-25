@@ -3,7 +3,7 @@ id: req-099
 type: requirement
 title: Isoler le travail lors du changement d'espace habilité
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

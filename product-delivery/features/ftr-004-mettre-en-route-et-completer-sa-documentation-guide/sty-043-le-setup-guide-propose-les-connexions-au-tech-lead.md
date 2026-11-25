@@ -3,7 +3,7 @@ id: sty-043
 type: story
 title: "Le guide ouvre la première des quatre étapes non faites et laisse choisir leur ordre"
 status: draft
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: []
 role: builder

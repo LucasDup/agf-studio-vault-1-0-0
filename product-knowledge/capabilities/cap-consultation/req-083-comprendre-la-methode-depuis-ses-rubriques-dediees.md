@@ -3,7 +3,7 @@ id: req-083
 type: requirement
 title: Comprendre la méthode depuis ses rubriques dédiées
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

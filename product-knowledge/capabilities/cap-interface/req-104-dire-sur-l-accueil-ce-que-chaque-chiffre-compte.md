@@ -3,7 +3,7 @@ id: req-104
 type: requirement
 title: Dire sur l'accueil ce que chaque chiffre compte
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

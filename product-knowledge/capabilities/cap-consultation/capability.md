@@ -3,7 +3,7 @@ id: cap-consultation
 type: capability
 title: Consultation des artefacts
 status: active
-template_version: 4
+template_version: 1
 without_journey: null
 ---
 

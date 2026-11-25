@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir le graphe global de tous les artefacts du vault"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-navigation
 outcomes: []

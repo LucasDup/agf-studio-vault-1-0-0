@@ -3,7 +3,7 @@ id: req-086
 type: requirement
 title: Lire les artefacts dans des onglets liés à leur adresse
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: navigation

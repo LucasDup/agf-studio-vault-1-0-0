@@ -3,7 +3,7 @@ id: sc-009
 type: screen
 title: "Repositories liés"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-010, jrn-012]
 ---
 

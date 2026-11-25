@@ -3,7 +3,7 @@ id: spk-001
 type: spike
 title: "Le Copilot SDK pilote un Copilot CLI en conteneur de session avec les agents et les skills d'agf-method"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-056]
 depends_on: []
 ---

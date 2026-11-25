@@ -3,7 +3,7 @@ id: ftr-005
 type: feature
 title: Entrer dans son espace et voir ses repositories liés
 status: done
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

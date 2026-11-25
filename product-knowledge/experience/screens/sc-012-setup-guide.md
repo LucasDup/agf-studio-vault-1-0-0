@@ -3,7 +3,7 @@ id: sc-012
 type: screen
 title: "Setup guidé"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-011, jrn-012]
 ---
 

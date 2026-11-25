@@ -3,7 +3,7 @@ id: jrn-005
 type: journey
 title: "Raccorder un nouveau projet à la plateforme"
 status: retired
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-administration, cap-consultation]
 ---
 

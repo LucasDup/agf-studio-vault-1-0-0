@@ -4,7 +4,7 @@ type: opportunity
 title: "Faire auditer l'accessibilité par un tiers indépendant"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-nfr
   - cap-consultation

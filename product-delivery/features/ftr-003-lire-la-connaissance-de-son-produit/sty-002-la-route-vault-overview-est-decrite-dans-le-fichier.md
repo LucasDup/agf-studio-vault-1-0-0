@@ -3,7 +3,7 @@ id: sty-002
 type: story
 title: "La route vault-overview est décrite dans le fichier OpenAPI"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: [sty-001]
 role: builder

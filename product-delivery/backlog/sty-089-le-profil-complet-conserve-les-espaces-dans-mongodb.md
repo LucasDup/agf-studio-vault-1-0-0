@@ -3,7 +3,7 @@ id: sty-089
 type: story
 title: Le profil complet conserve les espaces dans MongoDB par un écrivain unique
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

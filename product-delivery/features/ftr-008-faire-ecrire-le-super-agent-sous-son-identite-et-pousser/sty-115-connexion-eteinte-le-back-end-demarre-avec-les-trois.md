@@ -3,7 +3,7 @@ id: sty-115
 type: story
 title: "Connexion éteinte, le back end lit les jetons GitLab du poste, les fait contrôler au démarrage ou refuse en nommant la variable refusée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-059]
 depends_on: [sty-108]
 role: builder

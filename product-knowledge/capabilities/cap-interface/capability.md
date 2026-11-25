@@ -3,7 +3,7 @@ id: cap-interface
 type: capability
 title: Interface au design de la factory
 status: draft
-template_version: 4
+template_version: 1
 without_journey: "transverse : l'interface s'applique aux écrans de tous les parcours"
 ---
 

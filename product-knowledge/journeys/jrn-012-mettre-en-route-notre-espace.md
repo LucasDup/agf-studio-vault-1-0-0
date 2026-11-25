@@ -3,7 +3,7 @@ id: jrn-012
 type: journey
 title: "Mettre en route notre espace"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-administration, cap-super-agent]
 ---
 

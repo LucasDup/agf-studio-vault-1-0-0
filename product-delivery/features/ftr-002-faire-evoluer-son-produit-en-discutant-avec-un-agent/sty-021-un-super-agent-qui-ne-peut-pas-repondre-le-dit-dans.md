@@ -3,7 +3,7 @@ id: sty-021
 type: story
 title: "Un super agent qui ne peut pas répondre le dit dans la conversation en nommant la cause"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-029, req-056]
 depends_on: [sty-020]
 role: builder

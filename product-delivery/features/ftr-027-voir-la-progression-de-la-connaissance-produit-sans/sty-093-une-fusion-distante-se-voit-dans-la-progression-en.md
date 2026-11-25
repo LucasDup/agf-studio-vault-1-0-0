@@ -3,7 +3,7 @@ id: sty-093
 type: story
 title: "Une fusion distante se voit dans la progression en moins de soixante secondes"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-047]
 depends_on: [sty-039, sty-042, sty-092, sty-094]
 role: builder

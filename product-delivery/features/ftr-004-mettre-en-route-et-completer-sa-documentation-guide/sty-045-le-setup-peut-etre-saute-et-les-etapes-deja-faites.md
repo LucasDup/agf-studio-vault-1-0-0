@@ -3,7 +3,7 @@ id: sty-045
 type: story
 title: "Le setup peut être sauté et les étapes déjà faites restent faites"
 status: draft
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: [sty-043]
 role: builder

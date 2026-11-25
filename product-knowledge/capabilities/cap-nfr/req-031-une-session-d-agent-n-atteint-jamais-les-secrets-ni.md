@@ -3,7 +3,7 @@ id: req-031
 type: requirement
 title: Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

@@ -3,7 +3,7 @@ id: sty-157
 type: story
 title: "Le lint du front échoue à tout nouveau nom de type ou préfixe de la méthode écrit dans son code"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-155]
 role: builder

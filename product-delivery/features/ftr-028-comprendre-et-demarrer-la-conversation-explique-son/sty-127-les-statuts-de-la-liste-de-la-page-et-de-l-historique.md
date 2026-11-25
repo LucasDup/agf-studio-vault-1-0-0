@@ -3,7 +3,7 @@ id: sty-127
 type: story
 title: "La liste, la page et l'historique écrivent les types et les statuts avec les mots de la méthode et les expliquent"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-105, req-107]
 depends_on: [sty-125]
 role: builder

@@ -3,7 +3,7 @@ id: spk-002
 type: spike
 title: "La connexion GitHub OAuth passe-t-elle par le SSO de l'entreprise depuis le poste, ou faut-il demander une ouverture ?"
 status: draft
-template_version: 3
+template_version: 1
 requirements: [req-041]
 depends_on: []
 ---

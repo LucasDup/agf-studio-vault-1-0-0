@@ -3,7 +3,7 @@ id: req-065
 type: requirement
 title: Les jetons GitLab, les tokens Neurones et les conversations sont chiffrés en base
 status: proposed
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

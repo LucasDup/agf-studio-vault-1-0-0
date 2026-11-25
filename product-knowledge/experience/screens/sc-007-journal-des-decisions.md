@@ -3,7 +3,7 @@ id: sc-007
 type: screen
 title: "Journal des décisions"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-008]
 ---
 

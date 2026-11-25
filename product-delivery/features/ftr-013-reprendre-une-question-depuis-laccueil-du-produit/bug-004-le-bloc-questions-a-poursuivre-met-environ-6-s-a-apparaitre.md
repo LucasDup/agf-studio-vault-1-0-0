@@ -3,7 +3,7 @@ id: bug-004
 type: bug
 title: "Le bloc « Questions à poursuivre » met environ 6 s à apparaître sur l'accueil"
 status: ready
-template_version: 3
+template_version: 1
 severity: P2
 requirements: [req-037]
 depends_on: []

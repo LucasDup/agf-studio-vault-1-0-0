@@ -3,7 +3,7 @@ id: sty-107
 type: story
 title: "La conversation conserve le contexte du fournisseur après une revue"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-088]
 depends_on: [sty-100]
 role: builder

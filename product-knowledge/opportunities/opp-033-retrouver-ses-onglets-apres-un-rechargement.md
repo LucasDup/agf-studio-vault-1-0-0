@@ -4,7 +4,7 @@ type: opportunity
 title: "Retrouver ses onglets après un rechargement"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-navigation
 outcomes: []

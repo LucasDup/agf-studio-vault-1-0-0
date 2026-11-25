@@ -3,7 +3,7 @@ id: req-085
 type: requirement
 title: Relire le cumul Git de la conversation avant « Terminer et publier »
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

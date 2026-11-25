@@ -3,7 +3,7 @@ id: sty-152
 type: story
 title: "Les types vivants de l'aide et le contrôle de la conversation suivent la règle d'acceptation de la méthode"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-083]
 depends_on: [sty-149]
 role: builder

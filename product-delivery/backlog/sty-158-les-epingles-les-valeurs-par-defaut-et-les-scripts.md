@@ -3,7 +3,7 @@ id: sty-158
 type: story
 title: "Les épingles, les valeurs par défaut et les scripts du back end nomment la méthode 0.14.0 et la version configurée suit la règle d'adr-031"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-149]
 role: builder

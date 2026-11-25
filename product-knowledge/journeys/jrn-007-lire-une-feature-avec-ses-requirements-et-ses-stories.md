@@ -3,7 +3,7 @@ id: jrn-007
 type: journey
 title: "Lire une feature avec ses requirements et ses stories"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-administration, cap-consultation, cap-navigation]
 ---
 

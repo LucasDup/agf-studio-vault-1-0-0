@@ -3,7 +3,7 @@ id: req-058
 type: requirement
 title: Se connecter sur le poste en collant un jeton GitHub personnel
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

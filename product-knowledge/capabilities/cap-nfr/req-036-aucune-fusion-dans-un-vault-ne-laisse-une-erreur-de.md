@@ -3,7 +3,7 @@ id: req-036
 type: requirement
 title: Aucune fusion dans un vault ne laisse une erreur de check.py
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

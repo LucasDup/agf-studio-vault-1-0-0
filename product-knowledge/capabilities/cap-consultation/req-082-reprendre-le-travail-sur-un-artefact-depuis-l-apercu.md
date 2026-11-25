@@ -3,7 +3,7 @@ id: req-082
 type: requirement
 title: Reprendre le travail sur un artefact depuis l'aperçu du produit
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: reprise

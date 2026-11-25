@@ -3,7 +3,7 @@ id: sty-061
 type: story
 title: "La page d'un artefact montre son graphe local"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-022]
 depends_on: [sty-058]
 role: builder

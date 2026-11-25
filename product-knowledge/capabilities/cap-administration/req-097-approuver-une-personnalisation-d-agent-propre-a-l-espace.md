@@ -3,7 +3,7 @@ id: req-097
 type: requirement
 title: Approuver une personnalisation d'agent propre à l'espace
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir le journal des décisions d'un produit"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-historique
 outcomes: []

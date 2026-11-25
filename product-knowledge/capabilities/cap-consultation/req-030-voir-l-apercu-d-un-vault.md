@@ -3,7 +3,7 @@ id: req-030
 type: requirement
 title: Voir l'aperçu d'un vault
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

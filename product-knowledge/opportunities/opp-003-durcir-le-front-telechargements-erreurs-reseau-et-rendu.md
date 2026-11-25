@@ -4,7 +4,7 @@ type: opportunity
 title: "Durcir le front : téléchargements, erreurs réseau, cohérence visuelle et pages publiques"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-consultation
   - cap-audit

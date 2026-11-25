@@ -3,7 +3,7 @@ id: sty-134
 type: story
 title: "Un diagramme mermaid du corps d'un artefact est dessiné"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-018]
 depends_on: []
 role: builder

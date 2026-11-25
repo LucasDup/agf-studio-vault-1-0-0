@@ -3,7 +3,7 @@ id: req-094
 type: requirement
 title: Parcourir les liens entre éléments de code et artefacts
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

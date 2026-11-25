@@ -3,7 +3,7 @@ id: sty-144
 type: story
 title: "L'étape des repositories liés propose Lier et Délier"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-066, req-046]
 depends_on: []
 role: builder

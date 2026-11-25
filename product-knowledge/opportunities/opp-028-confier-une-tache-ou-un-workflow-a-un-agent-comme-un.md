@@ -4,7 +4,7 @@ type: opportunity
 title: "Confier une tâche ou un workflow à un agent, comme un développeur prend un ticket"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities: []
 outcomes: []
 ---

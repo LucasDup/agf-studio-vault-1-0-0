@@ -3,7 +3,7 @@ id: req-027
 type: requirement
 title: Lister les repositories liés de l'espace
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

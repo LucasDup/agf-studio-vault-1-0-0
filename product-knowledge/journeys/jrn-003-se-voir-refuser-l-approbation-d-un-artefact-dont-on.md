@@ -3,7 +3,7 @@ id: jrn-003
 type: journey
 title: "Se voir refuser l'approbation d'un artefact dont on est l'auteur"
 status: retired
-template_version: 4
+template_version: 1
 capabilities: [cap-consultation, cap-validation, cap-journal-preuve]
 ---
 

@@ -3,7 +3,7 @@ id: ftr-023
 type: feature
 title: Voir les agents qui font partie de l'équipe
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

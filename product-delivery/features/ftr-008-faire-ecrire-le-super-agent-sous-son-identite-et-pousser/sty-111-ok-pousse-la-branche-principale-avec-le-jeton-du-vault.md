@@ -3,7 +3,7 @@ id: sty-111
 type: story
 title: "« OK » pousse la branche principale avec le jeton du vault et ne dit la fusion faite qu'après le push accepté"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-059]
 depends_on: [sty-109, sty-101, sty-108]
 role: builder

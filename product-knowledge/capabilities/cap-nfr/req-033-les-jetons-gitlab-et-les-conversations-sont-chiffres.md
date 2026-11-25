@@ -3,7 +3,7 @@ id: req-033
 type: requirement
 title: Les jetons GitLab et les conversations sont chiffrés en base
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

@@ -3,7 +3,7 @@ id: sty-150
 type: story
 title: "Une clé d'artefact est valide quand elle correspond au motif d'un type de la méthode installée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-016, req-082]
 depends_on: [sty-149]
 role: builder

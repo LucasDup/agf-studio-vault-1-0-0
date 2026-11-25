@@ -3,7 +3,7 @@ id: sc-006
 type: screen
 title: "Historique d'un artefact"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-008]
 ---
 

@@ -3,7 +3,7 @@ id: sty-142
 type: story
 title: "Lier un repository déclaré clone un repository de code en lecture seule"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-066, req-046]
 depends_on: []
 role: builder

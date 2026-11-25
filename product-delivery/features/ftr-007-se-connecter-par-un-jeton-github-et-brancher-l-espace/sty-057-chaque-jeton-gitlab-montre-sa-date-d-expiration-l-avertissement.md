@@ -3,7 +3,7 @@ id: sty-057
 type: story
 title: "Chaque jeton GitLab montre sa date d'expiration, l'avertissement à 14 jours, l'état expiré et l'état à saisir de nouveau"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-045, req-043]
 depends_on: [sty-049, sty-055]
 role: builder

@@ -2,7 +2,7 @@
 type: design
 title: Design d'agf-studio
 status: draft
-template_version: 3
+template_version: 1
 ---
 
 # Design d'agf-studio

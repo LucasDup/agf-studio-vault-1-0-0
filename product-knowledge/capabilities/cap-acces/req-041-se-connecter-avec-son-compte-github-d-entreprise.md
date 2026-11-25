@@ -3,7 +3,7 @@ id: req-041
 type: requirement
 title: Se connecter avec son compte GitHub d'entreprise
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

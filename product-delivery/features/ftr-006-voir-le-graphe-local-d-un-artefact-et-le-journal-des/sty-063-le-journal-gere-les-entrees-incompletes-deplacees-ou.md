@@ -3,7 +3,7 @@ id: sty-063
 type: story
 title: "Le journal gère les entrées incomplètes, déplacées ou en erreur"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-026]
 depends_on: [sty-062]
 role: builder

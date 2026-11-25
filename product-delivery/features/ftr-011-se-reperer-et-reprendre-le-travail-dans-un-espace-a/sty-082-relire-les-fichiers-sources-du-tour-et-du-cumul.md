@@ -3,7 +3,7 @@ id: sty-082
 type: story
 title: "Relire les fichiers sources du tour et du cumul"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-084, req-085]
 depends_on: [sty-081]
 role: builder

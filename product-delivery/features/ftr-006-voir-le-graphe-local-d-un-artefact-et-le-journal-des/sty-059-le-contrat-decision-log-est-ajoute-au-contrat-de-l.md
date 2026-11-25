@@ -3,7 +3,7 @@ id: sty-059
 type: story
 title: "Le contrat decision-log est ajouté au contrat de l'API"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

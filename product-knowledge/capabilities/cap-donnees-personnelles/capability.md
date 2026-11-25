@@ -3,7 +3,7 @@ id: cap-donnees-personnelles
 type: capability
 title: Données personnelles et conformité RGPD
 status: retired
-template_version: 4
+template_version: 1
 without_journey: null
 ---
 

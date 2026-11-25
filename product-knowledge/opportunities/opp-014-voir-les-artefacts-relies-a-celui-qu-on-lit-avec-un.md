@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir les artefacts reliés à celui qu'on lit, avec un graphe local"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-navigation
 outcomes: []

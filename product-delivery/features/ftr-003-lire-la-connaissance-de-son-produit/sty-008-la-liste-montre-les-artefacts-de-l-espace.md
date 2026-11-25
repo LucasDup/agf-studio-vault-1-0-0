@@ -3,7 +3,7 @@ id: sty-008
 type: story
 title: "La liste montre les artefacts de l'espace"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-015, req-019]
 depends_on: [sty-001, sty-003, sty-032]
 role: builder

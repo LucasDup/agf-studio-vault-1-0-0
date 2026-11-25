@@ -3,7 +3,7 @@ id: req-072
 type: requirement
 title: Montrer l'aperçu de l'espace en chiffres, avec le statut choisi par sa pastille
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

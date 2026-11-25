@@ -3,7 +3,7 @@ id: req-064
 type: requirement
 title: Lister les modifications d'un artefact avec leur date affichée en JJ/MM/AAAA et leur auteur
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

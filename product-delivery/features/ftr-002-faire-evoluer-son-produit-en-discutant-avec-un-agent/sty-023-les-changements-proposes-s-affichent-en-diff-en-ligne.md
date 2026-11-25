@@ -3,7 +3,7 @@ id: sty-023
 type: story
 title: "Les changements proposés s'affichent en diff en ligne, un par artefact touché"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-049]
 depends_on: [sty-022, sty-019]
 role: builder

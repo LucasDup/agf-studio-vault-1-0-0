@@ -3,7 +3,7 @@ id: sty-154
 type: story
 title: "Les lignes de progression ne sont plus bornées ni énumérées par le contrat, et outcome y remplace kpi"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-111]
 depends_on: [sty-153]
 role: builder

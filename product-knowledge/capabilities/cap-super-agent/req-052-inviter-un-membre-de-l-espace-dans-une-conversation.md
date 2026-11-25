@@ -3,7 +3,7 @@ id: req-052
 type: requirement
 title: Inviter un membre de l'espace dans une conversation
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

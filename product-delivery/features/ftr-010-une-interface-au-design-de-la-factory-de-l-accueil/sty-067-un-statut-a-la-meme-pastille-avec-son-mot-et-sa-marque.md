@@ -3,7 +3,7 @@ id: sty-067
 type: story
 title: "Un statut a la même pastille, avec son mot et sa marque, dans tous les écrans"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-070]
 depends_on: [sty-065]
 role: builder

@@ -3,7 +3,7 @@ id: req-069
 type: requirement
 title: Afficher les écrans d'un espace dans une coque commune
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

@@ -3,7 +3,7 @@ id: sty-022
 type: story
 title: "Le super agent écrit l'artefact demandé par le skill d'agf-method dans le worktree de la conversation"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-048, req-056]
 depends_on: [sty-020]
 role: builder

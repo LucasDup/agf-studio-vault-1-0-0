@@ -3,7 +3,7 @@ id: jrn-002
 type: journey
 title: "Valider un artefact sans ouvrir de terminal"
 status: retired
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-consultation, cap-validation, cap-journal-preuve]
 ---
 

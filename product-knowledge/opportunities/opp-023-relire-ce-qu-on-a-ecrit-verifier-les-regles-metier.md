@@ -4,7 +4,7 @@ type: opportunity
 title: "Relire ce qu'on a écrit, vérifier les règles métier dans le code et répondre à toute question depuis un seul poste"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities: []
 outcomes: []
 ---

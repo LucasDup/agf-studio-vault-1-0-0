@@ -3,7 +3,7 @@ id: req-012
 type: requirement
 title: Un export forensique qui échoue le dit à l'utilisateur
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

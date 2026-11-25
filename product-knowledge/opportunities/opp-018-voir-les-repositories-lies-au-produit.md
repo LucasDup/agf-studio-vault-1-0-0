@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir les repositories liés au produit"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
 outcomes: []

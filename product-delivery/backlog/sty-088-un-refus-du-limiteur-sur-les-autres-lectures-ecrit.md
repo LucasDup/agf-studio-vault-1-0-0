@@ -3,7 +3,7 @@ id: sty-088
 type: story
 title: "Un refus du limiteur sur les autres lectures écrit une ligne de journal sans pile"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

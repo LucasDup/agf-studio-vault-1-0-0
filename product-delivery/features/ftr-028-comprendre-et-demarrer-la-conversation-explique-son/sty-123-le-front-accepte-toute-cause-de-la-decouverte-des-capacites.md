@@ -3,7 +3,7 @@ id: sty-123
 type: story
 title: "Le front accepte toute cause de la découverte des capacités de conversation"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

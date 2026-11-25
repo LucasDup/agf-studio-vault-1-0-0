@@ -3,7 +3,7 @@ id: sty-132
 type: story
 title: "La navigation de la livraison montre le titre de chaque feature"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-108]
 depends_on: []
 role: builder

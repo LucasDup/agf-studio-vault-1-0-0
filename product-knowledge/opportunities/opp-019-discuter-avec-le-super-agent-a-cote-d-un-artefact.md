@@ -4,7 +4,7 @@ type: opportunity
 title: "Discuter avec le super agent à côté d'un artefact"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-super-agent
 outcomes: []

@@ -3,7 +3,7 @@ id: req-091
 type: requirement
 title: Rédiger un texte réutilisable à partir des sources du vault
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

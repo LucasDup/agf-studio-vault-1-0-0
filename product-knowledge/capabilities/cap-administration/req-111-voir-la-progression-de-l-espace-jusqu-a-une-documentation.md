@@ -3,7 +3,7 @@ id: req-111
 type: requirement
 title: Voir la progression de l'espace jusqu'à une documentation complète, lignes et libellés de la méthode
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: progression-documentation

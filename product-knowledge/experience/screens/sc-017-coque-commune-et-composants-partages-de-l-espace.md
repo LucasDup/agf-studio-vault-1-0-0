@@ -3,7 +3,7 @@ id: sc-017
 type: screen
 title: "Coque commune et composants partagés de l'espace"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-009, jrn-013, jrn-014]
 ---
 

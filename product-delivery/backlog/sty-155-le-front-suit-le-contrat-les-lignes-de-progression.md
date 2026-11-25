@@ -3,7 +3,7 @@ id: sty-155
 type: story
 title: "Le front suit le contrat : les lignes de progression, leurs libellés et le contexte de conversation viennent des données reçues"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-111]
 depends_on: [sty-153, sty-154, sty-151]
 role: builder

@@ -3,7 +3,7 @@ id: req-073
 type: requirement
 title: Lister les artefacts en groupes repliables par type
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

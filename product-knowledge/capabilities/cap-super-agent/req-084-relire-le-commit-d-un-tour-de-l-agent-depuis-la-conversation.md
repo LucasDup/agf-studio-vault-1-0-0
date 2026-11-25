@@ -3,7 +3,7 @@ id: req-084
 type: requirement
 title: Relire le commit d'un tour de l'agent depuis la conversation
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

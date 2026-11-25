@@ -3,7 +3,7 @@ id: req-107
 type: requirement
 title: Lire les types et les statuts de la liste et de la page avec les mots de la méthode
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

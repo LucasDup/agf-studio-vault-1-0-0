@@ -4,7 +4,7 @@ type: opportunity
 title: "Être alerté quand la chaîne de preuve se dégrade en silence"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-journal-preuve
   - cap-audit

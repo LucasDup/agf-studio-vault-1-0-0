@@ -3,7 +3,7 @@ id: sty-037
 type: story
 title: "L'application s'ouvre sur l'espace déclaré avec son aperçu"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-028]
 depends_on: [sty-034]
 role: builder

@@ -3,7 +3,7 @@ id: sty-086
 type: story
 title: "Démonstration réelle : le Copilot CLI en conteneur répond, sans jeton exposé, sous la politique headless"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-056]
 depends_on: [sty-020]
 role: builder

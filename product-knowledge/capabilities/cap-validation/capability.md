@@ -3,7 +3,7 @@ id: cap-validation
 type: capability
 title: Validation à quatre yeux des artefacts
 status: retired
-template_version: 4
+template_version: 1
 without_journey: null
 ---
 

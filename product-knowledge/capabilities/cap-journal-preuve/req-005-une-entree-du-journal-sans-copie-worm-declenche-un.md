@@ -3,7 +3,7 @@ id: req-005
 type: requirement
 title: Une entrée du journal sans copie WORM déclenche un signal d'alerte
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

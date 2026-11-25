@@ -3,7 +3,7 @@ id: req-054
 type: requirement
 title: Calculer chaque semaine les utilisateurs actifs avec un agent
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

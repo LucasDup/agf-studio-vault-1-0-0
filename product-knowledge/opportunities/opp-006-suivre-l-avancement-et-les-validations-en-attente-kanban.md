@@ -4,7 +4,7 @@ type: opportunity
 title: "Suivre l'avancement et les validations en attente : kanban, tableaux de bord de portefeuille, notifications"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-consultation
   - cap-validation

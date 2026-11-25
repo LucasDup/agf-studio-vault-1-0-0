@@ -3,7 +3,7 @@ id: sty-030
 type: story
 title: "Les journaux d'agf-method d'une session sont conservés tels quels à la fin de la conversation"
 status: dropped
-template_version: 4
+template_version: 1
 requirements: [req-055]
 depends_on: [sty-020, sty-024]
 role: builder

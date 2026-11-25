@@ -3,7 +3,7 @@ id: sty-012
 type: story
 title: "Le corps de l'artefact s'affiche en texte assaini"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-018]
 depends_on: [sty-010, sty-032]
 role: builder

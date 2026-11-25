@@ -3,7 +3,7 @@ id: req-006
 type: requirement
 title: Une partition future manquante du journal déclenche un signal d'alerte
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

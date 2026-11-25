@@ -4,7 +4,7 @@ type: opportunity
 title: "Constituer le dossier de conformité du sponsor : registre des tiers ICT, pré-revue de la Direction des Risques et de la Conformité, sign-off sécurité"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-nfr
   - cap-audit

@@ -3,7 +3,7 @@ id: sty-025
 type: story
 title: "Un conflit ou une erreur du contrôle de cohérence bloque la fusion et la conversation dit pourquoi"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-050]
 depends_on: [sty-024]
 role: builder

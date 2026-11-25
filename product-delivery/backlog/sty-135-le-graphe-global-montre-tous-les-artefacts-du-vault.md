@@ -3,7 +3,7 @@ id: sty-135
 type: story
 title: "Le graphe global montre tous les artefacts du vault et ouvre l'un d'eux"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-023]
 depends_on: []
 role: builder

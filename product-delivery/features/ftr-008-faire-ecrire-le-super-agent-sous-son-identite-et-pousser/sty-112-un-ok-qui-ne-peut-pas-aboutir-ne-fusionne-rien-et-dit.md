@@ -3,7 +3,7 @@ id: sty-112
 type: story
 title: "Un « OK » qui ne peut pas aboutir ne fusionne rien et dit pourquoi, jusqu'à la saisie du jeton du vault"
 status: in-progress
-template_version: 4
+template_version: 1
 requirements: [req-059]
 depends_on: [sty-111, sty-108, sty-103, sty-110, sty-113, sty-117, sty-118]
 role: builder

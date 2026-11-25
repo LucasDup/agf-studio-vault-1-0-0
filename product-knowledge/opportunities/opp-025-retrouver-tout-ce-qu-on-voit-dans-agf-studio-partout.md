@@ -4,7 +4,7 @@ type: opportunity
 title: "Retrouver tout ce qu'on voit dans agf-studio, partout où l'on travaille, par un serveur MCP"
 status: exploring
 horizon: later
-template_version: 5
+template_version: 1
 capabilities: []
 outcomes: []
 ---

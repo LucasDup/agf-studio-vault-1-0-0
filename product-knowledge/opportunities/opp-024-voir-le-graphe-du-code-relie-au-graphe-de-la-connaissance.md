@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir le graphe du code relié au graphe de la connaissance pour vérifier l'architecture et ce qui est à jour"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-navigation
 outcomes: []

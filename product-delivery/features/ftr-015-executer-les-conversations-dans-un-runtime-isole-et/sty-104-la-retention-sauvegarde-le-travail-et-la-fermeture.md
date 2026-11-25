@@ -3,7 +3,7 @@ id: sty-104
 type: story
 title: "La rétention sauvegarde le travail et la fermeture nettoie les branches autorisées et les restes du pod d'une conversation fusionnée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-089, req-032]
 depends_on: [sty-103, sty-102]
 role: builder

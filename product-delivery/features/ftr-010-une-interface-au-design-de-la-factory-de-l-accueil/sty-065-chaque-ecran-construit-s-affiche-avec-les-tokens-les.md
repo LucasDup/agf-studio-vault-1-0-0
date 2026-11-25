@@ -3,7 +3,7 @@ id: sty-065
 type: story
 title: "Chaque écran construit s'affiche avec les tokens, les trois polices, un titre d'onglet et un focus du design"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-068]
 depends_on: []
 role: builder

@@ -3,7 +3,7 @@ id: req-048
 type: requirement
 title: Faire écrire un artefact par un agent dans une conversation
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

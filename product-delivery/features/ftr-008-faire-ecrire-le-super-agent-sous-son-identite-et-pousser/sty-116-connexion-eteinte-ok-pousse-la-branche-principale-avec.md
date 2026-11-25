@@ -3,7 +3,7 @@ id: sty-116
 type: story
 title: "Connexion éteinte, « OK » pousse la branche principale avec le jeton du vault du poste sous l'identité git du poste"
 status: ready
-template_version: 4
+template_version: 1
 requirements: [req-059]
 depends_on: [sty-115, sty-111, sty-112]
 role: builder

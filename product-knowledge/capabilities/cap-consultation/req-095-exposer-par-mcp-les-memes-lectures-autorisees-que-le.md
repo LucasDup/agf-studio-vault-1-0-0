@@ -3,7 +3,7 @@ id: req-095
 type: requirement
 title: Exposer par MCP les mêmes lectures autorisées que le front
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

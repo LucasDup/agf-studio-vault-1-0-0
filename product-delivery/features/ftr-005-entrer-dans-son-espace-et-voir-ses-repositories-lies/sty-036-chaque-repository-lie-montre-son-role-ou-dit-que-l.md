@@ -3,7 +3,7 @@ id: sty-036
 type: story
 title: "Chaque repository lié montre son rôle ou dit que l'architecture ne le décrit pas"
 status: done
-template_version: 3
+template_version: 1
 requirements: [req-027]
 depends_on: [sty-034]
 role: builder

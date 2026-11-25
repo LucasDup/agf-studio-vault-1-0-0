@@ -3,7 +3,7 @@ id: sty-091
 type: story
 title: Chiffrer les secrets partagés avec leur contexte et leur version de clé
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

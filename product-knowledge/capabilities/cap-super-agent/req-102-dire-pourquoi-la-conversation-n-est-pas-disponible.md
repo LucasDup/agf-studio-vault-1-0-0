@@ -3,7 +3,7 @@ id: req-102
 type: requirement
 title: Dire pourquoi la conversation n'est pas disponible et quoi faire
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

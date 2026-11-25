@@ -3,7 +3,7 @@ id: req-040
 type: requirement
 title: La plateforme est disponible 99,5 % du temps chaque mois
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

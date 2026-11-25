@@ -3,7 +3,7 @@ id: sty-098
 type: story
 title: "Les intentions de conversation et leurs verrous survivent à la recréation du service"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-089, sty-091]
 role: builder

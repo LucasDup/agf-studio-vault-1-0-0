@@ -3,7 +3,7 @@ id: ftr-026
 type: feature
 title: Travailler dans plusieurs espaces avec les rôles utilisateur et viewer
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

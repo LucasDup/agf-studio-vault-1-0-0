@@ -3,7 +3,7 @@ id: sty-100
 type: story
 title: "Une approbation produit le commit exact relu et rend son push durable explicite"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-032, req-088, req-089]
 depends_on: [sty-099]
 role: builder

@@ -3,7 +3,7 @@ id: sty-087
 type: story
 title: "Un refus de lecture trop chargée écrit une ligne de journal sans pile et le front attend Retry-After avant de relire"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

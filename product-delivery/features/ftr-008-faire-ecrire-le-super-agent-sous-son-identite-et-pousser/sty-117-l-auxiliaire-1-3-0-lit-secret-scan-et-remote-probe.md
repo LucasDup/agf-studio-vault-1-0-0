@@ -3,7 +3,7 @@ id: sty-117
 type: story
 title: "L'auxiliaire 1.3.0 lit secret-scan et remote-probe et classe les échecs du remote"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-102]
 role: builder

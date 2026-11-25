@@ -3,7 +3,7 @@ id: bug-001
 type: bug
 title: "L'historique montre les dates en AAAA-MM-JJ au lieu de JJ/MM/AAAA"
 status: done
-template_version: 2
+template_version: 1
 severity: P3
 requirements: [req-024]
 depends_on: []

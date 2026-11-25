@@ -3,7 +3,7 @@ id: req-089
 type: requirement
 title: Conserver le travail approuvé lors de la reprise du runtime
 status: proposed
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

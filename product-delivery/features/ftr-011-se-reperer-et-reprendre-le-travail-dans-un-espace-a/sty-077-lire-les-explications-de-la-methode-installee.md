@@ -3,7 +3,7 @@ id: sty-077
 type: story
 title: "Lire les explications de la méthode installée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-083]
 depends_on: [sty-073, sty-084]
 role: builder

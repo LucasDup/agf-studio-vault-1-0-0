@@ -3,7 +3,7 @@ id: jrn-010
 type: journey
 title: "Voir quels repositories sont liés au vault"
 status: draft
-template_version: 4
+template_version: 1
 capabilities: [cap-acces, cap-administration]
 ---
 

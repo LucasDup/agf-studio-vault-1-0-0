@@ -3,7 +3,7 @@ id: sty-024
 type: story
 title: "« Terminer et publier » fusionne les changements approuvés dans la branche principale du vault, la publie vers origin et porte l'identité configurée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-049]
 depends_on: [sty-023]
 role: builder

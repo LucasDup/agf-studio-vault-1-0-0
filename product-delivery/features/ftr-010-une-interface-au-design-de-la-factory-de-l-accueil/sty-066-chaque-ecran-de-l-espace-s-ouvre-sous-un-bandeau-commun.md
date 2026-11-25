@@ -3,7 +3,7 @@ id: sty-066
 type: story
 title: "Chaque écran de l'espace s'ouvre sous un bandeau commun, dans un contenu centré et borné"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-069]
 depends_on: [sty-065]
 role: builder

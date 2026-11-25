@@ -3,7 +3,7 @@ id: sty-099
 type: story
 title: "Une conversation ouverte dans le navigateur travaille dans deux conteneurs réellement isolés"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-031, req-032, req-033]
 depends_on: [sty-095, sty-096, sty-097, sty-098]
 role: builder

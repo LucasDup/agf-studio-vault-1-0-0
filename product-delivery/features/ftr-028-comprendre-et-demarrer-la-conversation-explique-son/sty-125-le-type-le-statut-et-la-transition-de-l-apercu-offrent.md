@@ -3,7 +3,7 @@ id: sty-125
 type: story
 title: "Le type et le statut de l'aperçu offrent leur explication, lue dans la méthode installée"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-105]
 depends_on: []
 role: builder

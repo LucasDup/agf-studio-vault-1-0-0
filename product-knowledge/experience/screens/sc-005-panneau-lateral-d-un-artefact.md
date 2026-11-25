@@ -3,7 +3,7 @@ id: sc-005
 type: screen
 title: "Liens d’un artefact"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-007, jrn-008]
 ---
 

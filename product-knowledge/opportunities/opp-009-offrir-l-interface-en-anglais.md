@@ -4,7 +4,7 @@ type: opportunity
 title: "Offrir l'interface en anglais"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-consultation
 outcomes: []

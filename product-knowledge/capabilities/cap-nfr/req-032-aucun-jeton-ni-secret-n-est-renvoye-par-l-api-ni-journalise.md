@@ -3,7 +3,7 @@ id: req-032
 type: requirement
 title: Aucun jeton ni secret n'est renvoyé par l'API ni journalisé
 status: active
-template_version: 4
+template_version: 1
 kind: non-functional
 provenance: null
 slice: null

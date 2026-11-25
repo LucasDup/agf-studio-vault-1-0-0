@@ -3,7 +3,7 @@ id: req-066
 type: requirement
 title: Cloner sur le poste un repository de code déclaré par le vault
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir le statut de synchronisation de la documentation avec l'outil de documentation rétro"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
 outcomes: []

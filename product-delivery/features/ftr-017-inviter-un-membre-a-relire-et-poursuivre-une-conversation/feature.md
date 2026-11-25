@@ -3,7 +3,7 @@ id: ftr-017
 type: feature
 title: Inviter un membre à relire et poursuivre une conversation
 status: draft
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

@@ -3,7 +3,7 @@ id: sty-146
 type: story
 title: "Finitions front de la vague 2"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: []
 role: builder

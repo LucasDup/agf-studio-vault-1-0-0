@@ -3,7 +3,7 @@ id: req-109
 type: requirement
 title: Naviguer dans un arbre Méthode et dossiers du vault
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: navigation

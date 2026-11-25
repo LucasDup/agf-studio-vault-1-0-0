@@ -3,7 +3,7 @@ id: req-103
 type: requirement
 title: Accueillir une personne au premier usage en quelques lignes
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

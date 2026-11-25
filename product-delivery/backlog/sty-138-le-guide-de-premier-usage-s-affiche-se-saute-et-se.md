@@ -3,7 +3,7 @@ id: sty-138
 type: story
 title: "Le guide de premier usage s'affiche, se saute et se reprend"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-046]
 depends_on: []
 role: builder

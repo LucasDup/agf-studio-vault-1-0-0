@@ -4,7 +4,7 @@ type: opportunity
 title: "Gérer plusieurs projets avec des droits différenciés par projet"
 status: dropped
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
   - cap-acces

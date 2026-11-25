@@ -3,7 +3,7 @@ id: sty-055
 type: story
 title: "Deux jetons GitLab valides sont enregistrés chiffrés, les autres sont refusés sans rien enregistrer"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-043]
 depends_on: [sty-049, sty-054, sty-089, sty-091]
 role: builder

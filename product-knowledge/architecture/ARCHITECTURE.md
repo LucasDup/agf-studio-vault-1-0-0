@@ -2,7 +2,7 @@
 type: architecture
 title: Architecture d'agf-studio
 status: draft
-template_version: 8
+template_version: 1
 ---
 
 # Architecture d'agf-studio

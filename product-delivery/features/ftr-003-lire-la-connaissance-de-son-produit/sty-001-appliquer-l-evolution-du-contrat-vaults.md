@@ -3,7 +3,7 @@ id: sty-001
 type: story
 title: "Le fichier OpenAPI du back end existe et porte le contrat vaults"
 status: done
-template_version: 3
+template_version: 1
 requirements: []
 depends_on: [sty-031]
 role: builder

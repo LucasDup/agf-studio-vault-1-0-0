@@ -3,7 +3,7 @@ id: req-051
 type: requirement
 title: Interrompre un agent qui fait attendre
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

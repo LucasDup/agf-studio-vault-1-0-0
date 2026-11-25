@@ -3,7 +3,7 @@ id: jrn-006
 type: journey
 title: "Demander la modification d'un artefact déjà terminé"
 status: retired
-template_version: 4
+template_version: 1
 capabilities: [cap-consultation, cap-demandes-modification, cap-validation, cap-journal-preuve]
 ---
 

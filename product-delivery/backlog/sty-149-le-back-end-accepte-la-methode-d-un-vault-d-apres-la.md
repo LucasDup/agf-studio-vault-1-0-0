@@ -3,7 +3,7 @@ id: sty-149
 type: story
 title: "Le back end accepte la méthode d'un vault d'après la forme de ses sorties et garde son registre par vault"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-082, req-026]
 depends_on: []
 role: builder

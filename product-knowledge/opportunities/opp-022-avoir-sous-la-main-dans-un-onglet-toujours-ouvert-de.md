@@ -4,7 +4,7 @@ type: opportunity
 title: "Avoir sous la main, dans un onglet toujours ouvert, de quoi capter, demander et rédiger à partir de la connaissance du produit"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities: []
 outcomes: []
 ---

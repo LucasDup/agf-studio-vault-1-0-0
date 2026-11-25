@@ -3,7 +3,7 @@ id: ftr-004
 type: feature
 title: Mettre en route et compléter sa documentation, guidé
 status: draft
-template_version: 8
+template_version: 1
 slice: mise-en-route
 budget_days: null
 opportunity: null

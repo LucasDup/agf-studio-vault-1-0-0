@@ -3,7 +3,7 @@ id: sty-096
 type: story
 title: "Le contrat public v2 décrit tous les parcours des conversations durables"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: []
 role: builder

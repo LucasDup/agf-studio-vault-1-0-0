@@ -3,7 +3,7 @@ id: ftr-008
 type: feature
 title: "Faire écrire le super agent sous son identité et pousser le vault au « OK », connexion allumée"
 status: ready
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

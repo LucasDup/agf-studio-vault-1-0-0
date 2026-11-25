@@ -3,7 +3,7 @@ id: sty-110
 type: story
 title: "Un jeton que Copilot refuse est dit dans la conversation avec sa cause"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-059]
 depends_on: [sty-109]
 role: builder

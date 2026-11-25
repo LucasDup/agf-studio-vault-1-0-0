@@ -3,7 +3,7 @@ id: req-075
 type: requirement
 title: Lire les différences entre deux versions comme du texte rendu
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

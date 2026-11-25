@@ -3,7 +3,7 @@ id: req-055
 type: requirement
 title: Conserver les journaux d'agf-method écrits dans une session d'agent
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

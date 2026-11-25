@@ -4,7 +4,7 @@ type: opportunity
 title: "Voir l'historique d'un artefact et ses changements en diff en ligne"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-historique
 outcomes: []

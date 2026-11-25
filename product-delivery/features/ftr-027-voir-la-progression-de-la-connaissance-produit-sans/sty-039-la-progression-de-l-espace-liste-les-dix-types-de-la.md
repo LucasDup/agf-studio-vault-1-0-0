@@ -3,7 +3,7 @@ id: sty-039
 type: story
 title: "La progression de l'espace présente les dix types et leurs comptes"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-047]
 depends_on: [sty-092]
 role: builder

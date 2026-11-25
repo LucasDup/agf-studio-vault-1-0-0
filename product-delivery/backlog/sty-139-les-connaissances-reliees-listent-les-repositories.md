@@ -3,7 +3,7 @@ id: sty-139
 type: story
 title: "Les connaissances reliées listent les repositories et annoncent Neurones"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-027]
 depends_on: []
 role: builder

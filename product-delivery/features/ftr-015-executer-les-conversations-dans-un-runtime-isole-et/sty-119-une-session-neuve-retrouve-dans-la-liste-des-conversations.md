@@ -3,7 +3,7 @@ id: sty-119
 type: story
 title: "Une session neuve retrouve dans la liste des conversations durables celles de son utilisateur"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-053]
 depends_on: [sty-103]
 role: builder

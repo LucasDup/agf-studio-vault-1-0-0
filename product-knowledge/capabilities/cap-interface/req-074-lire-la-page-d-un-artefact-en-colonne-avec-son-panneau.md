@@ -3,7 +3,7 @@ id: req-074
 type: requirement
 title: Lire la page d'un artefact en colonne, avec son panneau de liens à côté
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

@@ -3,7 +3,7 @@ id: req-015
 type: requirement
 title: Lister les artefacts d'un vault par type, titre et statut
 status: active
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

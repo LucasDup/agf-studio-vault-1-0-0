@@ -3,7 +3,7 @@ id: sc-011
 type: screen
 title: "Connexion"
 status: draft
-template_version: 2
+template_version: 1
 journeys: [jrn-011, jrn-012]
 ---
 

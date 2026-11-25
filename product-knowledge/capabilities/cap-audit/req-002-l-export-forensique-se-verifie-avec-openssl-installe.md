@@ -3,7 +3,7 @@ id: req-002
 type: requirement
 title: L'export forensique se vérifie avec OpenSSL installé par le pipeline
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

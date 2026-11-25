@@ -3,7 +3,7 @@ id: ftr-007
 type: feature
 title: "Se connecter par un jeton GitHub et brancher l'espace démo sur le poste"
 status: ready
-template_version: 8
+template_version: 1
 slice: null
 budget_days: null
 opportunity: null

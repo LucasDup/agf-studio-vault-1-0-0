@@ -3,7 +3,7 @@ id: sty-049
 type: story
 title: "Le fichier OpenAPI du back end porte le contrat space-gitlab-tokens"
 status: done
-template_version: 4
+template_version: 1
 requirements: []
 depends_on: [sty-048]
 role: builder

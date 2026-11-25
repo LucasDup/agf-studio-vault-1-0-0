@@ -3,7 +3,7 @@ id: sty-136
 type: story
 title: "La page Mes conversations liste les conversations de l'espace et leur état"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-053]
 depends_on: []
 role: builder

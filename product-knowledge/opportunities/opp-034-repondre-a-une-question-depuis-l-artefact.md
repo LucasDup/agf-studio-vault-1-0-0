@@ -4,7 +4,7 @@ type: opportunity
 title: "Répondre à une question depuis l'artefact"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-super-agent
 outcomes: []

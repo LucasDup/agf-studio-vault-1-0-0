@@ -3,7 +3,7 @@ id: req-004
 type: requirement
 title: Le calcul rétroactif des hashes du journal aboutit après une interruption
 status: retired
-template_version: 4
+template_version: 1
 kind: functional
 provenance: null
 slice: null

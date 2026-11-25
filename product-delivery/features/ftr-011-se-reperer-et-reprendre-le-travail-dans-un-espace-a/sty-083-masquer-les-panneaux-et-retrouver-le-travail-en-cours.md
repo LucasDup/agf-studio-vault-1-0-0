@@ -3,7 +3,7 @@ id: sty-083
 type: story
 title: "Masquer les panneaux et retrouver le travail en cours"
 status: done
-template_version: 4
+template_version: 1
 requirements: [req-079]
 depends_on: [sty-075, sty-078]
 role: builder

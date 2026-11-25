@@ -4,7 +4,7 @@ type: opportunity
 title: "Un guide de premier usage commun à agf-studio et à agf-method"
 status: new
 horizon: null
-template_version: 5
+template_version: 1
 capabilities:
   - cap-administration
 outcomes: []
