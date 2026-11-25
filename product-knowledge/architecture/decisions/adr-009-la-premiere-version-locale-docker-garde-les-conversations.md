@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-10-29
+decided_by: "Product owner pour le choix de phase ; architecte pour sa formalisation, sous délégation"
+review_before: null
 ---
 
 # adr-009 · La première version locale Docker garde les conversations en mémoire et lie explicitement espace et vault
@@ -37,14 +40,6 @@ Un front qui transforme un nom de vault en trigramme, un back end qui exige Mong
 ## Pourquoi
 
 Le product owner choisit explicitement Docker local puis l'abandon de la persistance pour cette première version [déclaré]. Le catalogue réel accepte des noms arbitraires (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/out/vault/VaultsProperties.java`, révision 15c4d2e) ; `Space{trigram,vault}` distingue déjà ces identités. Une liaison configurée et une découverte additive suffisent sans activer ftr-004. Les contrats HTTP conservent les formes existantes ; leurs garanties de durée deviennent explicitement dépendantes du mode. Les contraintes REST lues sont `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` ; Problem reste celui du produit, sans nouvelle déclaration de conformité globale.
-
-## Depuis
-
-2026-10-29
-
-## Décidé par
-
-Product owner pour le choix de phase ; architecte pour sa formalisation, sous délégation
 
 ## Portée de l'exception
 

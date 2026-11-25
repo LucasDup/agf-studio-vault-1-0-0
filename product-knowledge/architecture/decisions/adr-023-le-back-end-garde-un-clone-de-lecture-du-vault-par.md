@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Product owner d'agf-studio (`architecture#d89`, `architecture#d92`) ; Architect"
+review_before: null
 ---
 
 # adr-023 · Le back end garde un clone de lecture du vault par espace et un clone en lecture seule de chaque repository de code lié à un espace, relus à intervalle fixe et avancés en avance rapide seule sous leur propre verrou, sans webhook
@@ -48,11 +51,3 @@ Le product owner veut qu'une fusion d'un collègue se voie sur chaque poste dans
 Il veut aussi que le back end clone les repositories de code liés, en lecture seule `[déclaré]` (2026-11-01, « ce sera avec clone », `architecture#d89`) : il y lit, par exemple, les branches principales d'un repository lié (`ftr-004#d30`, `[hypothèse]` : lues dans le clone une fois l'évolution d'agf-method livrée). Les clones du back end et ceux des pods se distinguent : l'auxiliaire git continue de cloner le code pour l'agent de chaque pod (adr-024). Écartés : un clone du code partagé avec les sessions (adr-024 interdit un volume partagé entre le back end et les sessions) et l'absence de clone dans le back end.
 
 Le chemin porte le trigramme parce que l'espace est étanche `[déclaré]` (`architecture#d92`, adr-022) : sans lui, un repository lié à deux espaces partagerait un clone, un jeton et un verrou, et un « délier » dans l'un toucherait l'autre.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Product owner d'agf-studio (`architecture#d89`, `architecture#d92`) ; Architect

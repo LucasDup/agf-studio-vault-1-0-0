@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-05
+decided_by: "product owner d'agf-studio, sur proposition de l'Architect (2026-11-05)"
+review_before: null
 ---
 
 # adr-030 · Le pod de session est jetable : sa perte coûte au plus le tour en cours et se répare sans attendre l'échéance d'un bail, et le back end se remplace sans toucher aux pods
@@ -104,11 +107,3 @@ Les commits sont adressés par leur contenu et APPROVE est rejouable à charge u
 La session persistée du SDK contient l'historique, les résultats d'outils et le plan, sans garantie documentée de masque [document] (docs.github.com, « Session persistence », lu le 2026-11-05) ; la copier demanderait une sortie réseau et des droits nouveaux depuis le conteneur que l'agent contrôle, et restaurerait un état qu'il a pu écrire. Le journal porte déjà les messages visibles (adr-021). Une bascule MongoDB dure de l'ordre de 10 à 20 s `[hypothèse]` (sources secondaires, à mesurer), pour un délai de 800 ms par appel de stockage [observé] (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/runtime/RuntimeSliceConfiguration.java`). Coût accepté : un push par tour vers GitLab et une proposition sur adr-005, adr-024, adr-025 et adr-027. Les contraintes d'entreprise ne documentent ni EKS ni la reprise (`agf-method company-knowledge search`, aucun résultat, 2026-11-05 ; `architecture#q28`).
 
 Écartés : attendre l'expiration d'un bail d'un propriétaire mort ; détecter par la seule veille Kubernetes ; un volume EBS ou EFS par conversation, attaché à une zone et lent à rattacher après une perte de nœud `[hypothèse]`, qui ferait vivre un état de conversation hors de GitLab et MongoDB ; copier le répertoire natif du fournisseur vers un stockage objet, sauf spike et nouvel adr ; un `PodDisruptionBudget` de `minAvailable: 1` sur un pod seul, qui bloque le drain ; un `preStop` qui pousse lui-même ; un commit par tour sur la ref `approved`, qui contredirait adr-024 ; un clone superficiel ou partiel du vault ; un `--reference` servi par le back end ; relancer un tour coupé sans l'utilisateur ; un résumé produit par un appel fournisseur du back end, qui n'a pas de crédit propre ; `agf-studio/wip/conv-{id}` et `agf-studio/conv/{id}` (des dossiers de type), parce que les deux refs d'une conversation partagent un seul préfixe (liste, protection et nettoyage par un seul joker), qu'aucun slug n'entre dans un nom de ref (un nom calculé une fois, jamais renommé, sans ambiguïté), que les mots disent ce que chaque ref porte et que « wip » a été jugé trop vague (product owner d'agf-studio, 2026-11-05) ; `agf-studio/conv-{id}` seul est impossible, car une ref ne peut pas être à la fois une branche et un dossier.
-
-## Depuis
-
-2026-11-05
-
-## Décidé par
-
-product owner d'agf-studio, sur proposition de l'Architect (2026-11-05)

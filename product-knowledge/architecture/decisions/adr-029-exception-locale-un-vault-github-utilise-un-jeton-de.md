@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-11-03
+decided_by: "Product owner d’agf-studio pour le fournisseur et la séparation des jetons ; proposition de formalisation par l’architect, soumise à revue."
+review_before: null
 ---
 
 # adr-029 · Exception locale : un vault GitHub utilise un jeton de repository distinct du jeton de connexion Copilot
@@ -33,14 +36,6 @@ L’activation du runtime exige la composition réelle, les images présentes, u
 ## Pourquoi
 
 [déclaré] Le product owner a choisi le vault GitHub existant pour le jalon de conversation réelle du 2026-11-03, puis la saisie du jeton distinct dans l’application. La réutilisation automatique du jeton Copilot est écartée : elle confond deux autorisations et deux propriétaires de ressources. Les frontières de chiffrement et d’isolation existantes restent applicables.
-
-## Depuis
-
-2026-11-03
-
-## Décidé par
-
-Product owner d’agf-studio pour le fournisseur et la séparation des jetons ; proposition de formalisation par l’architect, soumise à revue.
 
 ## Portée de l'exception
 

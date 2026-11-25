@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Architect, sur délégation du product owner d'agf-studio ; acceptation après revue indépendante."
+review_before: null
 ---
 
 # adr-016 · Ce que le back end montre du vault vient des sorties de la méthode : un lien est un champ de lien typé, les entrées se lisent par entries list, datées par leur propre date, complètes ou indisponibles
@@ -43,11 +46,3 @@ Une liste de statuts ou de types écrite en dur, deux couleurs pour le même sta
 ## Pourquoi
 
 Les liens sont des champs de lien, écrits du côté qui dépend (agf-method/help/artefacts.md) `[document]` ; la table des familles est du design (product-knowledge/DESIGN.md) `[document]`, elle-même une `[hypothèse]` contre une règle du design system (design#q10), et n'est pas répétée ici ; aucun script ne donne la famille (gap pour agf-method). La date de l'entrée, non celle du commit, est celle de req-026#ac1 et ac2. `agf-method entries list cap-historique` donne aujourd'hui, avec la méthode 0.12.0, les entrées restées dans l'artefact et celles de l'historique, chacune avec fichier, ligne, origine, raison et date `[observé]` : la lecture directe des fichiers pour le journal, tenue pour provisoire, doit donc passer par `entries list` (écart à consigner dans ARCHITECTURE.md). Les types de questions viennent de la méthode car `entries list` ne dit pas lesquels en portent `[observé]`. Écarté : un second lecteur du format en Java, un journal trié par la date du commit, une liste partielle présentée comme complète.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Architect, sur délégation du product owner d'agf-studio ; acceptation après revue indépendante.

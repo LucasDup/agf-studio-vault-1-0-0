@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Architect, avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-018 · L'état de la plateforme vit dans MongoDB en agrégats qui ont chacun un seul écrivain ; aucun artefact n'y est copié ; l'espace se désigne par son trigramme ; le pseudonyme est un HMAC stable de l'identifiant GitHub
@@ -42,11 +45,3 @@ Aucun artefact du vault n'est copié en base : il se lit dans le vault par la m�
 Le produit garde un état (`prd#d25`, `prd#d30`, `prd#d31`) ; choix du product owner d'agf-studio [déclaré] (2026-10-20) : MongoDB, accès facile et le plus simple ; Atlas est au catalogue de l'entreprise, sous réserve de l'accord de l'équipe ABD [document] (`ck:4-bases-de-donnees-offre-de-service@3988ff9`, `architecture#q29`). Écartés : PostgreSQL (aussi au catalogue, moins naturel pour des conversations), tout garder dans git ou des fichiers (fragile pour les conversations et l'usage), le token Neurones dans l'espace (à saisir de nouveau dans chaque espace).
 
 Un seul écrivain par donnée vient de la revue du 2026-10-20 (deux propriétaires des conversations, deux des repositories liés, clé `{vault}` contre MongoDB) et de `out-001`, qui compte des personnes distinctes par semaine. Le product owner a décidé le 2026-10-22 [déclaré] que tout membre choisit les repositories liés, et que le token Neurones est propre à chaque membre et vaut pour tous ses espaces (`req-061`, `ftr-001#d4`) ; la progression et le guide se calculent à la lecture (`ftr-004#d16`, `ftr-004#d18`). Le 2026-10-31, il a retiré la copie des journaux d'agf-method [déclaré] (`architecture#d56`) : la méthode les collecte elle-même.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Architect, avec le product owner d'agf-studio

@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Architect, sur délégation du product owner d'agf-studio ; acceptation après revue indépendante."
+review_before: null
 ---
 
 # adr-015 · Le back end lit le vault par la commande agf-method, en processus bornés par un limiteur unique pour tous les vaults, avec des arguments validés contre les motifs de la méthode installée
@@ -35,11 +38,3 @@ Deux lectures du format du vault, l'une dans la méthode et l'autre dans le back
 ## Pourquoi
 
 [déclaré] Décision 6 du cadrage, PRD d5 : le format du vault appartient à la méthode. Écarté : réimplémenter ses règles en Java, car deux lectures divergeraient. Le coût est un démarrage de processus par appel, de l'ordre de 0,1 à 0,2 s selon la version de la méthode [mesuré], d'où un plafond commun : des pools par route s'additionneraient, et un coordinateur qui garde une place pendant qu'il attend ses enfants bloque les feuilles qu'il attend (`architecture#d20`). [observé] `agf-method ids patterns` distingue notamment `^sc-\d{3,}$`, `^cap-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$` et les noms exacts des documents vivants ; une validation limitée aux trigrammes refusait des clés valides, et une expression générale `[a-z]{3}` accepterait n'importe quel segment. Complet ou indisponible évite les suggestions trompeuses sur un vault trop gros ou trop lent.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Architect, sur délégation du product owner d'agf-studio ; acceptation après revue indépendante.

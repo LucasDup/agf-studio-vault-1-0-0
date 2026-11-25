@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-10-22
+decided_by: "Architect, avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-005 · Exception : sur le poste, la connexion se fait par un jeton GitHub personnel collé, sans SSO
@@ -35,14 +38,6 @@ Le front ne parle jamais à GitHub : la politique de sécurité du contenu du fr
 ## Pourquoi
 
 Le product owner veut se connecter sur le poste avant la tranche partagée, avec un seul jeton pour la connexion et Copilot, et accepte de ne pas vérifier l'appartenance à l'organisation pour démarrer [déclaré] (`prd#d41`, product owner d'agf-studio, 2026-10-22). Un jeton fine-grained n'a qu'un propriétaire de ressource : « Copilot Requests » demande le compte, la lecture de l'appartenance demande l'organisation [document] (documentation GitHub : authentification de Copilot CLI, permissions des jetons fine-grained). Alternatives écartées : deux jetons collés, un de l'organisation pour l'appartenance et un du compte pour Copilot, plus lourd à saisir ; GitHub OAuth (adr-003) sur le poste, qui demande une application enregistrée et l'accord de l'entreprise.
-
-## Depuis
-
-2026-10-22
-
-## Décidé par
-
-Architect, avec le product owner d'agf-studio
 
 ## Portée de l'exception
 

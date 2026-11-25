@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-10-29
+decided_by: "Architecte, proposition sur délégation explicite du product owner ; acceptation réservée à la revue indépendante."
+review_before: null
 ---
 
 # adr-008 · Limiter l’exception HTTP aux deux lectures locales de reprise
@@ -27,14 +30,6 @@ La question se lit par `/api/v1/vaults/{vault}/questions/{questionId}?artifactKe
 ## Pourquoi
 
 [déclaré] Mission 19 : le product owner délègue ce choix et retient la recommandation de la revue indépendante 17. [document] `ck:2-architecture#2-3-conception-d-api-rest@a02aa42` exige des UUID techniques dans les URI et une réponse en moins d’une seconde, avec traitement asynchrone pour les opérations longues. Le vault a des identités fonctionnelles ; l’incrément local ne justifie pas deux nouveaux sous-systèmes pour les convertir. La route aplatie respecte la limite de deux collections au lieu d’y déroger.
-
-## Depuis
-
-2026-10-29
-
-## Décidé par
-
-Architecte, proposition sur délégation explicite du product owner ; acceptation réservée à la revue indépendante.
 
 ## Portée de l'exception
 

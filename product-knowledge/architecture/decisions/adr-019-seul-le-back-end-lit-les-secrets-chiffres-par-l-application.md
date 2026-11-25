@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Architect, avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-019 · Seul le back end lit les secrets : chiffrés par l'application, clé tournée, conversations masquées
@@ -30,11 +33,3 @@ Un secret lisible en base, dans un journal, dans l'API ou dans une session d'age
 ## Pourquoi
 
 Revue de sécurité du 2026-10-20 (clé fixe, jetons sans expiration surveillée, secret possible dans une conversation d'agent, interdit dans les journaux [document]) (`ck:7-securite#7-7-journalisation-securite/ce-qu-il-ne-faut-jamais-journaliser@32371ae`). Chiffrement côté application recommandé [document] (`ck:7-securite#7-3-chiffrement-des-donnees-en-base/approche-recommandee-chiffrement-cote-client-cse@3ef49c0`) ; secrets par variable d'environnement [document] (`ck:7-securite#7-4-securite-backend-java/gestion-des-secrets@9a26e31`) ; utilisateurs pseudonymisés (prd#d31).
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Architect, avec le product owner d'agf-studio

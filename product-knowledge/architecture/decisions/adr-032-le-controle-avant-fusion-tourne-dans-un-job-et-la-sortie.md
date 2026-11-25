@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-19
+decided_by: "Product owner d'agf-studio pour le Job de contrôle, le proxy de sortie, le jeton du port du CLI, TLS vers le pod, les arbres servis par l'auxiliaire, le Job du pod de session et le risque du namespace partagé (décisions du 2026-11-19) ; texte rédigé par l'Architect."
+review_before: null
 ---
 
 # adr-032 · Sur EKS, les pods de session et de contrôle sont des Jobs, le contrôle reçoit ses arbres de l'auxiliaire, la sortie passe par un proxy du namespace sous des NetworkPolicy posées par Flux, et les liens du back end vers le pod sont authentifiés et chiffrés
@@ -118,11 +121,3 @@ Alternatives écartées : le conteneur latéral ; un conteneur éphémère ajout
 Risques résiduels : la clé TLS du relais et le jeton de connexion du CLI sont lisibles par l'agent, qui tourne déjà derrière ce port ; le DNS du cluster reste un canal de sortie étroit pour un pod de session ; un pod de contrôle compromis peut ouvrir des connexions vers le service des arbres de n'importe quel pod de session, que l'auxiliaire coupe sans ticket ; un agent qui prendrait le port du service des arbres ne pourrait servir aucun arbre accepté (empreintes), seulement faire échouer le contrôle ; le saut en clair entre le SDK et le relais local du back end est à faire confirmer comme conforme au standard.
 
 Reste à vérifier sur EKS, sans changer cette règle : que Copilot CLI et git passent par le proxy du namespace ; l'image du proxy, construite et signée comme les autres. Le droit de poser les NetworkPolicy et leur application par le CNI (`architecture#q51`), et celui de poser la Policy Kyverno (`architecture#q52`), sont des préalables.
-
-## Depuis
-
-2026-11-19
-
-## Décidé par
-
-Product owner d'agf-studio pour le Job de contrôle, le proxy de sortie, le jeton du port du CLI, TLS vers le pod, les arbres servis par l'auxiliaire, le Job du pod de session et le risque du namespace partagé (décisions du 2026-11-19) ; texte rédigé par l'Architect.

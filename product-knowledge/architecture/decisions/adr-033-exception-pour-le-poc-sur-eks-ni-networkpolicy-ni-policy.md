@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-11-24
+decided_by: "Product owner d'agf-studio (choix du 2026-11-24) ; texte rédigé par l'Architect."
+review_before: null
 ---
 
 # adr-033 · Exception pour le POC sur EKS : sans NetworkPolicy ni Policy Kyverno d'agf-studio, l'agent et l'auxiliaire sont confinés dans le pod par Landlock et seccomp derrière un proxy du pod, et le back end garde lui-même les Jobs qu'il crée
@@ -111,14 +114,6 @@ Un adr accepté n'est jamais réécrit ; les phrases ci-dessous sont remplacées
 Landlock filtre par port, pas par adresse : d'où un seul port de connexion par domaine, celui du proxy du pod, qui filtre par nom, une plage de ports qu'aucun service du namespace n'expose, et des tunnels fixes pour ce qui n'est pas HTTPS. `iptables` demanderait `CAP_NET_ADMIN` et un espace réseau propre `CAP_SYS_ADMIN`, que l'admission refuse.
 
 Alternatives écartées : demander des droits de plus ou que la plateforme pose nos politiques (refusés, [déclaré]) ; un proxy du namespace sans confinement, que tout processus contourne ; ouvrir des ports à Landlock plutôt que des tunnels ; un filtre seccomp en liste de refus ; le proxy dans l'auxiliaire, qui tient les jetons GitLab ; un proxy qui déchiffre le TLS (adr-032), sauf, à décider, pour le seul `api.github.com` ; un lanceur séparé qui seul crée les Jobs, reporté avec un namespace propre aux sessions ; renoncer à EKS pour le POC.
-
-## Depuis
-
-2026-11-24
-
-## Décidé par
-
-Product owner d'agf-studio (choix du 2026-11-24) ; texte rédigé par l'Architect.
 
 ## Portée de l'exception
 

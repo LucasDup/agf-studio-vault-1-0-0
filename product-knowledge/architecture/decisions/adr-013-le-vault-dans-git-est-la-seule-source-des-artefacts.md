@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "product owner d'agf-studio (cadrage, décision 3) ; Architect"
+review_before: null
 ---
 
 # adr-013 · Le vault dans git est la seule source des artefacts, écrite par les seuls skills d'agf-method de l'agent ; agf-studio ne tient aucun état d'artefact
@@ -30,11 +33,3 @@ Un état ou un support propre au produit (statut, approbation, rejet, demande, j
 ## Pourquoi
 
 Le cadrage d'agf-studio a retiré la chaîne de preuve de BMAD-IHM (journal chaîné et archivé, validation à quatre yeux, demandes de modification) `[déclaré]` (Cadrage d'agf-studio, décision 3 ; Hors périmètre du PRD). Le produit montre le vault et fait écrire l'agent : un état ou une copie à côté de git divergerait de l'artefact, et git donne déjà la trace.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-product owner d'agf-studio (cadrage, décision 3) ; Architect

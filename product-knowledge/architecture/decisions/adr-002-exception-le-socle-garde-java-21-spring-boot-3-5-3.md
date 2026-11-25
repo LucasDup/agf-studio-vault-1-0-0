@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-10-20
+decided_by: "exécution headless"
+review_before: null
 ---
 
 # adr-002 · Exception : le socle garde Java 21, Spring Boot 3.5.3 et Angular 20.3 contre les standards d'entreprise
@@ -25,14 +28,6 @@ Le produit garde Java 21, Spring Boot 3.5.3 et Angular 20.3 (adr-012) ; aucune m
 ## Pourquoi
 
 Décision 5 du cadrage [déclaré] : Angular et Spring Boot sont conservés « pour l'instant » ; revue 08r, constat 5 ; décision de la demande de coordination, à confirmer par le product owner. Standards non suivis : ck:3-developpement-backend-java#3-1-stack-technique@636d758 (Java 25, « aucune alternative acceptée », Spring Boot 4.x) et ck:6-developpement-frontend-angular@7599d1c (Angular 19.x). Remplace la question architecture#q14.
-
-## Depuis
-
-2026-10-20
-
-## Décidé par
-
-exécution headless
 
 ## Portée de l'exception
 

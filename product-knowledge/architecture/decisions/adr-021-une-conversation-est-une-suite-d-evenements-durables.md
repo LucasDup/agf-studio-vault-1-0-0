@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Architect, avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-021 · Une conversation est une suite d'événements durables, poussée au front en SSE et rejouée après le dernier reçu ; son contexte est versionné et figé par tour
@@ -31,11 +34,3 @@ Une réponse affichée en fin de tour, un second transport (WebSocket), une repr
 ## Pourquoi
 
 req-039 demande la réponse au fil de l'eau ; SSE suffit au flux descendant et passe les proxys HTTP de l'entreprise sans règle nouvelle `[hypothèse]`, d'où WebSocket écarté. Des identifiants durables donnent reprise et déduplication sans horloge locale ; la version protège les autres fenêtres.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Architect, avec le product owner d'agf-studio

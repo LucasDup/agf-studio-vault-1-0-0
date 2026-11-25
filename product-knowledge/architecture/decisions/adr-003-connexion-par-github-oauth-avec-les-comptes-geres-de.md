@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-10-20
+decided_by: "Architect, avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-003 · Connexion par GitHub OAuth avec les comptes gérés de l'entreprise, accès aux espaces par habilitation
@@ -25,11 +28,3 @@ L'utilisateur se connecte par GitHub OAuth, qui passe par le SSO de l'entreprise
 ## Pourquoi
 
 Décisions du product owner d'agf-studio [déclaré] : prd#d28, prd#d29, prd#d30. La conformité au flux Authorization Code avec PKCE (ck:7-securite#7-6-oidc-oauth2@6630f5f) et la lecture de l'habilitation restent à prouver (architecture#q25, architecture#q26). Remplace l'absence d'authentification, qui ne tient pas sur un serveur partagé.
-
-## Depuis
-
-2026-10-20
-
-## Décidé par
-
-Architect, avec le product owner d'agf-studio

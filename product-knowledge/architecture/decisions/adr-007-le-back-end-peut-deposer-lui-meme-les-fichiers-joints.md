@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-10-22
+decided_by: "Architect (agf-architecture, séance du product owner d'agf-studio), avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-007 · Le back end peut déposer lui-même les fichiers joints dans inbox/ du worktree de la conversation, après ses contrôles ; les artefacts, entrées et statuts ne changent que par les skills d'agf-method
@@ -35,11 +38,3 @@ Après le dépôt, le back end demande à l'agent de la conversation de lancer `
 ## Pourquoi
 
 Le product owner veut joindre un fichier ou une archive à une conversation pour le déposer dans l'inbox [déclaré] (product owner d'agf-studio, 2026-10-22, `ftr-004#d25`). Un fichier joint n'est pas un artefact : le déposer ne touche pas au format du vault qu'agf-method possède (prd#d5), et le résumé reste écrit par le skill. Les contrôles d'un fichier venu de l'extérieur (zip-slip, archive piégée, secrets) doivent être déterministes et faits hors du conteneur de l'agent, qui ne doit pas manipuler une archive non contrôlée. Écartés : faire copier le fichier par l'agent (des octets binaires passés par les appels d'outils, des contrôles laissés au modèle) ; un script d'agf-method qui dépose le fichier (agf-method ne reçoit pas de fichier par HTTP) ; lancer `agf-inbox` après le « OK », sur la branche principale (le résumé entrerait sans relecture). Précise adr-013, qui n'admettait aucune écriture du back end dans le worktree.
-
-## Depuis
-
-2026-10-22
-
-## Décidé par
-
-Architect (agf-architecture, séance du product owner d'agf-studio), avec le product owner d'agf-studio

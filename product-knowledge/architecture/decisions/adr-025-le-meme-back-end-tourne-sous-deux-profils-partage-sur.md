@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Product owner d'agf-studio pour les choix ; Architect pour la règle"
+review_before: null
 ---
 
 # adr-025 · Le même back end tourne sous deux profils, partagé sur EKS et local sur Docker, où le pod de session devient deux conteneurs Docker
@@ -57,11 +60,3 @@ Le product owner fixe la cible (EKS, MongoDB, CloudFront, pods de session) et, p
 Dans la cible, c'est l'auxiliaire qui pousse et les credentials git du poste ne doivent jamais entrer dans un conteneur : le jeton du vault devient obligatoire. Un jeton passé par `docker run -e` reste lisible par `docker inspect` [observé] (src-012) ; l'entrée standard ne s'écrit que par l'`attach` de l'API du moteur, sans TTY pour éviter l'écho [document] (docs.docker.com, `docker run`, `docker attach`). Des conteneurs qui rejoignent un même espace réseau partagent leur `localhost`, comme dans un pod ; des réseaux bridge distincts ne communiquent que par les ports publiés [document] (docs.docker.com, « Networking »). Docker n'a pas de NetworkPolicy, et Docker Desktop ouvre aux conteneurs les services du poste par `host.docker.internal` [document] (docs.docker.com, Docker Desktop, « Networking how-tos ») : sans authentification, l'API locale servirait l'agent comme l'utilisateur, qui pourrait approuver à sa place ; le jeton de lancement, que l'agent ne lit ni sur la sortie du back end ni dans le navigateur, ferme ce chemin sans composant de plus ; le jeton GitHub, lisible par les outils de la session (`architecture#d40`), ne suffit pas. Le reste de la sortie ouverte est un risque accepté par le product owner pour sa machine et ses jetons. Un réseau par conversation isole les sessions ; un seul réseau sans communication entre conteneurs couperait aussi le back end ; leur nombre est borné par les plages d'adresses du moteur, d'où la borne des pods. La socket du moteur donne au back end la main sur l'hôte Docker : acceptable pour lui, qui tient déjà tous les jetons, jamais pour une session. Docker n'a pas d'objet Secret : le secret du pod est copié, chiffré, dans l'agrégat ; un redémarrage du poste arrête les conteneurs, d'où la reprise par l'auxiliaire seul plutôt qu'une perte silencieuse ; le moteur recrée l'entrée standard d'un conteneur lancé avec `OpenStdin` à son redémarrage [document] (code source de moby, `daemon/container/monitor.go`) ; un conteneur qui partage l'espace réseau d'un autre ne suit pas sa relance, d'où l'arrêt du CLI avant celle de l'auxiliaire `[hypothèse]`, à confirmer à la première story qui construit le pod. Sans capacité ni `no-new-privileges` levé, aucun processus ne change d'utilisateur, d'où le conteneur de contrôle à part. Arrêter tout le pod au redémarrage, comme adr-005 le dit des conteneurs de session, laisserait les `pending-push` sans issue : seul le conteneur qui tient le jeton GitHub est arrêté.
 
 Écartés : le push avec les credentials du poste ; un réseau de session interne avec proxy de sortie à liste blanche (un composant de plus, et un passage par proxy de Copilot CLI à prouver) ; une API locale sans authentification ; la session dans un seul conteneur sur un worktree du back end ; des dossiers du poste montés comme volumes de session ; des jetons par variables d'environnement du conteneur.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Product owner d'agf-studio pour les choix ; Architect pour la règle

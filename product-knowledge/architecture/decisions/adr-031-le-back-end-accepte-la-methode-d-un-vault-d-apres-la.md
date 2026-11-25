@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-11
+decided_by: "Product owner d'agf-studio pour la version cible, les versions prises en charge ensuite, les valeurs provisoires, ce qui remplace la liste de versions, les listes du contrat et le lieu du registre (décisions du 2026-11-11) ; texte rédigé par exécution headless, à accepter après revue indépendante."
+review_before: null
 ---
 
 # adr-031 · Le back end accepte la méthode d'un vault d'après la forme de ses sorties à partir de la 0.13.0, valide les clés contre ses motifs et garde ce registre par vault
@@ -65,11 +68,3 @@ Alternatives écartées : mettre `0.13.0` et `0.14.0` dans la liste (chaque publ
 Coût accepté : une sortie de la méthode dont la forme reste valide mais dont le sens change passe la règle d'acceptation. La promesse écrite de la méthode ne couvre que les réponses en lecture seule de `links` et de `entries` : elles commencent par `"version": 1` et une version ultérieure ajoute des clés sans en renommer ni retirer [document] (`knowledge/scripts.md` d'agf-method, ligne 27 à la v0.14.0) ; elle a été rompue une fois, dans `links interfaces` à la 0.13.0, que studio ne lit pas [observé]. `ids patterns` et les deux ensembles Python n'ont aucune promesse écrite : le contrôle de forme de la règle d'acceptation est leur seule protection. Les tests du back end gardent la forme des sorties enregistrées de la 0.14.0.
 
 Reste hors de cet adr : la forme exacte du contrat (motif lexical ou aucun motif dans les schémas de clé, valeurs de `knowledgeType` des conversations) et ce que « fait » veut dire pour une ligne de progression, qui sont des lots suivants ; les écarts du code relativement à cet adr sont portés par les stories de la vague d'amélioration, pas écrits ici.
-
-## Depuis
-
-2026-11-11
-
-## Décidé par
-
-Product owner d'agf-studio pour la version cible, les versions prises en charge ensuite, les valeurs provisoires, ce qui remplace la liste de versions, les listes du contrat et le lieu du registre (décisions du 2026-11-11) ; texte rédigé par exécution headless, à accepter après revue indépendante.

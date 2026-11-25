@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Architect, avec le product owner d'agf-studio"
+review_before: null
 ---
 
 # adr-014 · Exception : agf-studio demande les runs à l'orchestrateur et ne fait tourner aucun rôle de la factory, mais garde jusqu'au 2027-03-31 son runtime de conversation, en double du sien
@@ -31,14 +34,6 @@ La plateforme reconstruisait l'orchestrateur sans le dire. Le product owner acce
 La frontière des runs vient de `opp-028` et de `prd#d43` [déclaré] (2026-10-21) ; son choix est une [hypothèse] de l'Architect. [document] (ADR D02 et D04 de l'umbrella) : l'orchestrateur possède workflows, activités git et conteneurs, lanceur et enregistrements de run, et ne passe jamais une étape manuelle. [document] (README d'agf-orchestrator) : aucune API n'existe. L'identité de l'utilisateur dans un run est une [hypothèse] : l'orchestrateur ne connaît que le bot comme committer et l'agent comme auteur, écart à lever avec lui.
 
 Écartés : les rôles de la factory dans les sessions (un second orchestrateur) ; l'écran qui écrit les statuts (deux chemins d'écriture).
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Architect, avec le product owner d'agf-studio
 
 ## Portée de l'exception
 

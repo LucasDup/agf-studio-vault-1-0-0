@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: exception
 supersedes: null
+accepted_on: 2026-11-02
+decided_by: "Architecte, sur mandat d'implémentation bornée du product owner ; revue indépendante avant acceptation."
+review_before: null
 ---
 
 # adr-027 · Un superviseur volatil clôt les écrivains avant la reprise native du fournisseur
@@ -39,14 +42,6 @@ Une revue ouverte ne se quitte que par un retour explicite lié à son identité
 [observé] SDK Java Copilot 1.0.25 installé : `resumeSession` existe et `close` détache la session ; CLI épinglé 1.0.102. Arrêter le conteneur entier perd son tmpfs ; pause/unpause réveille les descendants détachés. Le superviseur conserve la durée de vie du tmpfs tout en supprimant les écrivains. [document] Documentation native : https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/session-persistence ; aucune sémantique de réhydratation inventée.
 
 [mesure] Prototype isolé backend 385a9d5 : sept tests de protocole hors ligne et preuve Docker 29.9.2 sans réseau ni fournisseur ; lectures `/proc/1` refusées, aucun contrôle hérité, descendants détachés détruits, aucun ancien écrivain réveillé et redirection vers le montage de travail refusée. Cette preuve mécanique ne vaut ni intégration ni continuité fournisseur réelle. [document] Moindre privilège : `ck:7-securite#7-1-architecture-reseau/principe-du-moindre-privilege@49c6674` ; HMAC spécifique non documenté dans les contraintes d'entreprise, mécanisme déjà adopté par adr-024.
-
-## Depuis
-
-2026-11-02
-
-## Décidé par
-
-Architecte, sur mandat d'implémentation bornée du product owner ; revue indépendante avant acceptation.
 
 ## Portée de l'exception
 

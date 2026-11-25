@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-11-01
+decided_by: "Coordinateur, par délégation du product owner d'agf-studio (historique) ; Architect, choix courants délégués par le product owner (relecture)"
+review_before: null
 ---
 
 # adr-017 · Git se lit en lecture seule et se montre de deux façons : l'historique d'un artefact en diff mot à mot, la relecture d'une conversation par le patch git original et son manifeste, rendus par le cœur de diff2html
@@ -36,11 +39,3 @@ Le back end lit git avec JGit, sans jamais écrire. Un vault hors git n'a aucun 
 
 [déclaré] (product owner d'agf-studio, 2026-10-21, architecture#q15) : l'auteur s'affiche tel que git l'enregistre, car les commits d'un espace portent l'identité de l'utilisateur qui a demandé (prd#d30). [observé] JGit et son adapter de lecture sont dans le code ; le suivi des renommages n'est pas vérifié. Deux représentations pour deux besoins : l'historique se lit sans syntaxe de diff (req-025), la relecture avant approbation doit être exacte.
 [document] Les essais du 2026-10-29 sur le paquet publié (hunk tronqué accepté, texte invalide rendu vide, binaire et renommage pur sans ligne, fin de ligne perdue) fondent le manifeste et le patch original comme autorité. Réutiliser le cœur évite un parseur propre au produit ; les contrôles natifs compensent la sanitisation sans l'affaiblir.
-
-## Depuis
-
-2026-11-01
-
-## Décidé par
-
-Coordinateur, par délégation du product owner d'agf-studio (historique) ; Architect, choix courants délégués par le product owner (relecture)

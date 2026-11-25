@@ -6,6 +6,9 @@ status: accepted
 template_version: 1
 kind: decision
 supersedes: null
+accepted_on: 2026-10-20
+decided_by: "exécution headless"
+review_before: null
 ---
 
 # adr-001 · Angular Material est retiré par étapes, le CDK reste pour le comportement, et les composants visibles s'écrivent avec les classes du design system
@@ -25,11 +28,3 @@ Les composants visibles sont écrits à partir des classes du design system « A
 ## Pourquoi
 
 Option B du rapport d'analyse 07a, proposée par la coordination ; à confirmer par le product owner. Écartés : thémer Material (l'option A, une longue traîne : ombres, rayons de 28 px, formulaires) et se passer aussi du CDK (l'option C, accessibilité à réécrire). Les licences de Bricolage Grotesque et de Hanken Grotesk sont non vérifiées tant que les fichiers ne sont pas obtenus (architecture#q20). Exception au design system de l'entreprise : voir le PRD d6.
-
-## Depuis
-
-2026-10-20
-
-## Décidé par
-
-exécution headless
