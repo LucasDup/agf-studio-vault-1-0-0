@@ -1,5 +1,5 @@
 ---
-type: product-glossary
+type: glossary
 title: Product glossary — agf-studio
 status: active
 template_version: 1
