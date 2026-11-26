@@ -17,7 +17,7 @@ adrs: []
 
 # req-016 · Ouvrir la page d'un artefact depuis la liste
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur choisit un artefact dans la liste, le système doit afficher la page de cet artefact, avec son titre et son type.
 Si l'artefact choisi n'existe plus dans le vault, alors le système doit indiquer qu'aucun artefact ne correspond.

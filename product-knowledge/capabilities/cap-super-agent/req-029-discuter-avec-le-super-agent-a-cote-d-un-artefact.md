@@ -18,7 +18,7 @@ adrs:
 
 # req-029 · Discuter avec le super agent à côté d'un artefact
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre la discussion depuis la page d'un artefact, le système doit afficher à côté de cet artefact une conversation avec le super agent.
 Si le super agent ne peut pas répondre, alors le système doit le dire dans la conversation et laisser l'artefact lisible.

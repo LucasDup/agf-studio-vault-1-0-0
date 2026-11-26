@@ -15,7 +15,7 @@ adrs: []
 
 # req-077 · Rechercher un artefact par son titre ou son ID
 
-## Requirement
+## Énoncé
 
 Tant qu'un espace est ouvert, le système doit permettre de rechercher ses artefacts par correspondance partielle sur le titre ou l'ID uniquement, avec des résultats affichant titre, type et statut, regroupés par Product Knowledge et Product Delivery.
 Si aucun artefact ne correspond, alors le système doit le dire en conservant la saisie.

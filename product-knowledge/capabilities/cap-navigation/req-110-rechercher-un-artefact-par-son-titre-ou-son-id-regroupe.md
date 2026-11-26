@@ -15,7 +15,7 @@ adrs: []
 
 # req-110 · Rechercher un artefact par son titre ou son ID, regroupé par dossier racine
 
-## Requirement
+## Énoncé
 
 Tant qu'un espace est ouvert, le système doit permettre de rechercher ses artefacts par correspondance partielle sur le titre ou l'ID uniquement, avec des résultats affichant titre, type et statut, regroupés sous leur dossier racine tel qu'il est écrit.
 Si aucun artefact ne correspond, alors le système doit le dire en conservant la saisie.

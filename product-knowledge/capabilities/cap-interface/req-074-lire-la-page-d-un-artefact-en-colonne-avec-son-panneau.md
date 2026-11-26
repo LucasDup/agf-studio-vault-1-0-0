@@ -15,7 +15,7 @@ adrs: []
 
 # req-074 · Lire la page d'un artefact en colonne, avec son panneau de liens à côté
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre la page d'un artefact, le système doit montrer son titre une seule fois, une ligne de repères, son corps dans une colonne de lecture et le panneau de ses liens à côté de cette colonne.
 

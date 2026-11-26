@@ -16,7 +16,7 @@ adrs:
 
 # req-068 · Afficher chaque écran avec les tokens et les trois polices du design
 
-## Requirement
+## Énoncé
 
 Quand le système affiche un écran, il doit l'écrire avec les tokens et les trois polices du design, sans valeur de couleur, de police, d'espacement ni de rayon écrite hors du fichier de tokens.
 

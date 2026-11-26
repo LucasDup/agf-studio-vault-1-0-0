@@ -18,7 +18,7 @@ adrs:
 
 # req-044 · Choisir les repositories de code liés à l'espace
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur de l'espace choisit les repositories de code de l'espace, le système doit lui proposer les repositories que le vault déclare, chacun avec son rôle lu dans l'architecture, et ne lier à l'espace que ceux qu'il a choisis.
 

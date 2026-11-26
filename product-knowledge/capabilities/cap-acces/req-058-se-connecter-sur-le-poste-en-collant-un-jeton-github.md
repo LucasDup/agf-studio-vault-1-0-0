@@ -18,7 +18,7 @@ adrs:
 
 # req-058 · Se connecter sur le poste en collant un jeton GitHub personnel
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur colle un jeton GitHub fine-grained de son compte sur l'écran de connexion du poste, le système doit l'identifier par ce jeton, garder le jeton le temps de la session sans jamais le réafficher, et l'oublier à la déconnexion.
 Si le jeton n'est pas un jeton fine-grained, si GitHub le refuse ou si GitHub ne répond pas, alors le système doit refuser la connexion en disant laquelle de ces causes s'applique, sans montrer aucun espace.

@@ -15,7 +15,7 @@ adrs: []
 
 # req-070 · Afficher le statut d'un artefact par une seule pastille
 
-## Requirement
+## Énoncé
 
 Quand le système affiche le statut d'un artefact, il doit l'afficher par la même pastille dans tous les écrans, avec le mot du statut et la marque de sa famille.
 

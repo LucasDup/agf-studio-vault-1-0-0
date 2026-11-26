@@ -15,7 +15,7 @@ adrs: [adr-015, adr-008]
 
 # req-082 · Reprendre le travail sur un artefact depuis l'aperçu du produit
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre l'aperçu du produit, le système doit lui proposer de reprendre le travail sur des artefacts comportant des questions ouvertes, chaque invitation identifiant l'artefact et le point à poursuivre et ouvrant d'abord l'artefact concerné sans assimiler la résolution des questions à son passage au statut active.
 Si la question d'une invitation a été résolue avant son ouverture, alors le système doit en montrer l'état résolu dans l'artefact plutôt que la présenter comme encore ouverte.

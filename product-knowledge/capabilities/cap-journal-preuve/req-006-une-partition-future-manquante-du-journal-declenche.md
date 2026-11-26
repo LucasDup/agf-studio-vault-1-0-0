@@ -16,7 +16,7 @@ adrs: []
 
 # req-006 · Une partition future manquante du journal déclenche un signal d'alerte
 
-## Requirement
+## Énoncé
 
 Tant que le journal d'approbations compte moins de 6 partitions mensuelles à venir, le système doit exposer à l'exploitation, dans les 15 minutes qui suivent le passage sous ce seuil, un signal d'alerte qui indique le nombre de partitions à venir.
 

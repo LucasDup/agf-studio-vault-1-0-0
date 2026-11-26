@@ -15,7 +15,7 @@ adrs: []
 
 # req-038 · L'interface est conforme à WCAG 2.2 niveau AA
 
-## Requirement
+## Énoncé
 
 Le système doit rendre son interface conforme aux critères de niveau A et AA de WCAG 2.2.
 

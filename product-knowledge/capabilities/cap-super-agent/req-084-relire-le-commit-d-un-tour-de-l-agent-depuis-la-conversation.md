@@ -15,7 +15,7 @@ adrs: [adr-024]
 
 # req-084 · Relire le commit d'un tour de l'agent depuis la conversation
 
-## Requirement
+## Énoncé
 
 Quand les changements de l’agent ont produit un commit après approbation explicite de leur relecture indexée, le système doit afficher dans la conversation un résumé donnant accès au diff Git des fichiers sources de ce commit dans le panneau central, en identifiant le commit consulté.
 

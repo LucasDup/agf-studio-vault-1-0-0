@@ -19,7 +19,7 @@ adrs:
 
 # req-111 · Voir la progression de l'espace jusqu'à une documentation complète, lignes et libellés de la méthode
 
-## Requirement
+## Énoncé
 
 Le système doit afficher la progression de l'espace comme la liste de lignes qu'il fournit pour les types de la connaissance produit, dans l'ordre de cette liste et sans nombre de lignes fixé, chaque ligne portant le libellé que la méthode donne à son type, sinon le nom du type, et lue sur les statuts à chaque lecture : la ligne d'un document vivant (un type que la méthode désigne comme document vivant, par exemple PRD, glossaire du produit, design, experience, architecture) dit « complet » ou « à faire », la ligne d'un type compté (les autres types de la liste, par exemple outcome, capability, requirement, journey, opportunity) dit « faits/total », le nombre de ses artefacts faits sur le total de ceux qui ne sont ni retired ni dropped, ou « à faire » quand ce total est nul ; quand chaque ligne est au vert, c'est-à-dire chaque document vivant complet et chaque type compté avec autant de faits que de total, le système doit afficher « Documentation complète » ; la progression ne doit empêcher ni une conversation ni la création d'une feature.
 Là où le remote du vault se lit avec le jeton du vault, le système doit compter dans la progression un artefact fusionné sur un autre poste dans les 60 s qui suivent sa fusion.

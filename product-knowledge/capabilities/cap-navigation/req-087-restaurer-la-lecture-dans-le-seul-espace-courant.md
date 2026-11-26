@@ -15,7 +15,7 @@ adrs: []
 
 # req-087 · Restaurer la lecture dans le seul espace courant
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur masque puis restaure la lecture dans un espace ouvert, le système doit conserver en mémoire les onglets, leur sélection et leurs positions de lecture, sans exposer cet état dans un autre espace ; une cible explicite prime sur la position mémorisée et seule la dernière lecture demandée pour cet onglet fait foi, sans qu'une réponse devenue obsolète puisse modifier la navigation courante.
 

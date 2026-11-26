@@ -15,7 +15,7 @@ adrs: []
 
 # req-079 · Masquer et restaurer les panneaux sans perdre le travail
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur masque puis restaure le panneau central ou le panneau de conversation, le système doit rétablir ses onglets, positions de lecture, conversation et brouillon de message, sans abandonner la conversation ni interrompre l'agent, le panneau restant occupant l'espace libéré et l'accès de réouverture de la conversation restant disponible en bas à droite ; une section explicitement ciblée prime sur l'ancienne position de lecture de l'onglet concerné.
 Si un artefact ouvert a été supprimé pendant le masquage, alors le système doit indiquer qu'il est introuvable à la restauration de son onglet.

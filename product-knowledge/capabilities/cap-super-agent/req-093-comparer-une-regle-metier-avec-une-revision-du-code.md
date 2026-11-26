@@ -15,7 +15,7 @@ adrs: []
 
 # req-093 · Comparer une règle métier avec une révision du code lié
 
-## Requirement
+## Énoncé
 
 Quand un membre demande de vérifier une règle métier, le système doit comparer son requirement au code lié accessible et fournir une conclusion accompagnée des références et révisions consultées ou d'une absence de preuve explicite.
 

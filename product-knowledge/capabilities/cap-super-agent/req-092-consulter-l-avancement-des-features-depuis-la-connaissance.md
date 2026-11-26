@@ -15,7 +15,7 @@ adrs: []
 
 # req-092 · Consulter l'avancement des features depuis la connaissance du produit
 
-## Requirement
+## Énoncé
 
 Quand un membre demande l'avancement du produit, le système doit présenter les features et leurs états à partir du vault en distinguant ce qui est terminé, en cours et encore à préparer.
 

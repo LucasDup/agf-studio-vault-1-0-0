@@ -15,7 +15,7 @@ adrs: [adr-015, adr-022]
 
 # req-040 · La plateforme est disponible 99,5 % du temps chaque mois
 
-## Requirement
+## Énoncé
 
 Le système doit être disponible pour ouvrir un espace et lancer une conversation au moins 99,5 % du temps chaque mois, sur son déploiement partagé.
 

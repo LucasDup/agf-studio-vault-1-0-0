@@ -15,7 +15,7 @@ adrs: []
 
 # req-097 · Approuver une personnalisation d'agent propre à l'espace
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur demande une personnalisation d'agent, le système doit la faire proposer par les skills de la méthode avec son périmètre d'application, puis l'appliquer à cet espace seulement après relecture et « OK ».
 

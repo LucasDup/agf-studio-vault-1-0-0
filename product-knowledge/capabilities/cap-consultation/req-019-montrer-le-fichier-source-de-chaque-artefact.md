@@ -17,7 +17,7 @@ adrs: []
 
 # req-019 · Montrer le fichier source de chaque artefact
 
-## Requirement
+## Énoncé
 
 Quand le système affiche un artefact, dans la liste du vault ou sur sa page, il doit montrer le chemin du fichier source de l'artefact dans le vault.
 

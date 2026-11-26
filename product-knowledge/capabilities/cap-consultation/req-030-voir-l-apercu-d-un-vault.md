@@ -17,7 +17,7 @@ adrs: []
 
 # req-030 · Voir l'aperçu d'un vault
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre un vault, le système doit afficher le nombre d'artefacts par type et par statut, regroupés en « en cours », « prévu » et « en vigueur », et lister les artefacts du statut qu'il choisit.
 Si le vault ne contient aucun artefact, alors le système doit dire que le vault est vide, sans afficher de compte.

@@ -16,7 +16,7 @@ adrs: []
 
 # req-007 · Un échec de capture de snapshot déclenche un signal d'alerte
 
-## Requirement
+## Énoncé
 
 Quand la capture du snapshot d'un artefact échoue, le système doit compter cet échec dans un signal d'alerte exposé à l'exploitation, dans les 15 minutes qui suivent l'échec.
 

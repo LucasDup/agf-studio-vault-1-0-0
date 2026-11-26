@@ -15,7 +15,7 @@ adrs: []
 
 # req-091 · Rédiger un texte réutilisable à partir des sources du vault
 
-## Requirement
+## Énoncé
 
 Quand un membre demande un texte à partir de la connaissance du produit, le système doit lui fournir un brouillon qui cite ses sources et distingue ce que le vault ne documente pas, sans l'envoyer à un tiers.
 

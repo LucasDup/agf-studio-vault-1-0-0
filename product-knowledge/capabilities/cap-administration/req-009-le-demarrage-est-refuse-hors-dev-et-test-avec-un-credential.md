@@ -17,7 +17,7 @@ adrs:
 
 # req-009 · Le démarrage est refusé hors dev et test avec un credential de développement
 
-## Requirement
+## Énoncé
 
 Si le profil actif n'est ni `dev` ni `test` et que le mot de passe du rôle d'écriture du journal d'approbations garde sa valeur de développement, alors le système doit refuser de démarrer en nommant la variable `EVENT_LOG_WRITER_DB_PASSWORD`.
 

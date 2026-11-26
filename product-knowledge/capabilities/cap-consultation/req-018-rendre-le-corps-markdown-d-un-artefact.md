@@ -18,7 +18,7 @@ adrs: []
 
 # req-018 · Rendre le corps markdown d'un artefact
 
-## Requirement
+## Énoncé
 
 Quand le système affiche la page d'un artefact, il doit rendre le corps markdown de l'artefact en texte mis en forme assaini, sans les symboles du markdown.
 

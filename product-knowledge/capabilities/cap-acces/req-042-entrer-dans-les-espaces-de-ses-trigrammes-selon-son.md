@@ -19,7 +19,7 @@ adrs:
 
 # req-042 · Entrer dans les espaces de ses trigrammes selon son habilitation
 
-## Requirement
+## Énoncé
 
 Tant qu'un utilisateur est connecté, le système doit lui montrer et lui laisser ouvrir seulement les espaces des trigrammes pour lesquels il a l'habilitation agf-studio.
 Si l'utilisateur n'a l'habilitation agf-studio pour aucun trigramme, alors le système doit afficher un message qui dit qu'il faut demander cette habilitation.

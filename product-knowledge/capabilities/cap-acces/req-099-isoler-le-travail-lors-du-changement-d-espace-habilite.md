@@ -15,7 +15,7 @@ adrs: [adr-022, adr-025]
 
 # req-099 · Isoler le travail lors du changement d'espace habilité
 
-## Requirement
+## Énoncé
 
 Quand un membre change d'espace, le système doit lui donner uniquement les données et les actions permises dans l'espace choisi et refuser tout accès après retrait de son habilitation.
 

@@ -16,7 +16,7 @@ adrs: []
 
 # req-108 · Montrer le titre de chaque feature dans la navigation de la livraison
 
-## Requirement
+## Énoncé
 
 Quand le système affiche la section de livraison de l'arbre de navigation, il doit écrire pour chaque feature son titre avant son nom de dossier.
 Si le titre d'une feature est illisible, alors le système doit écrire son nom de dossier seul.

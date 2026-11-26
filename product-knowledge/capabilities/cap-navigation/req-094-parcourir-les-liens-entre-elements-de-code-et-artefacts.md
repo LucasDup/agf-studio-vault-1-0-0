@@ -15,7 +15,7 @@ adrs: []
 
 # req-094 · Parcourir les liens entre éléments de code et artefacts
 
-## Requirement
+## Énoncé
 
 Quand un membre ouvre le code graph d'un espace, le système doit présenter les liens documentés entre éléments de code et artefacts avec leur origine et leur révision, sans présenter un lien supposé comme vérifié.
 

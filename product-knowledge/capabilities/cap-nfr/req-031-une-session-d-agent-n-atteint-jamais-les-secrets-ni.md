@@ -15,7 +15,7 @@ adrs: [adr-024, adr-022]
 
 # req-031 · Une session d'agent n'atteint jamais les secrets ni les fichiers d'une autre session
 
-## Requirement
+## Énoncé
 
 Le système doit empêcher toute session d'agent de lire le jeton, l'environnement ou les fichiers d'une autre session, la clé de chiffrement du back end et les jetons GitLab des espaces.
 

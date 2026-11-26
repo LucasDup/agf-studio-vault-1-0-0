@@ -15,7 +15,7 @@ adrs: []
 
 # req-071 · Dire en place tout état sans contenu d'un écran
 
-## Requirement
+## Énoncé
 
 Quand un écran n'a pas de contenu à montrer (chargement, artefact introuvable, adresse inconnue, lecture en échec), le système doit le dire à l'emplacement du contenu, par un message d'état qui donne une phrase et une sortie, et ne doit jamais laisser une page blanche.
 

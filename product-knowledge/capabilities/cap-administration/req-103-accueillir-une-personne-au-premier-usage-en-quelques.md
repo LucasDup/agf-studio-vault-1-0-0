@@ -16,7 +16,7 @@ adrs: []
 
 # req-103 · Accueillir une personne au premier usage en quelques lignes
 
-## Requirement
+## Énoncé
 
 Quand une personne ouvre l'accueil d'un espace pour la première fois, le système doit afficher en tête de l'accueil un bloc de bienvenue qui dit en quelques lignes ce qu'est agf-studio et ce que contient le vault de l'espace, d'après son état, et qui propose trois gestes, le premier étant le prochain pas calculé sur l'état du vault.
 Le système doit laisser retrouver ce bloc depuis la navigation après qu'il a été masqué.

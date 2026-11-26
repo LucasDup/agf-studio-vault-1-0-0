@@ -16,7 +16,7 @@ adrs: []
 
 # req-107 · Lire les types et les statuts de la liste et de la page avec les mots de la méthode
 
-## Requirement
+## Énoncé
 
 Quand le système affiche le type et le statut d'un artefact dans la liste, sur sa page ou dans son historique, il doit les écrire comme la méthode installée les écrit, de la même façon sur l'accueil, et offrir pour chacun la même explication à la demande (`req-105`).
 

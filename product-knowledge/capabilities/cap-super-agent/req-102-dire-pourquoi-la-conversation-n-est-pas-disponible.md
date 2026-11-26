@@ -16,7 +16,7 @@ adrs: []
 
 # req-102 · Dire pourquoi la conversation n'est pas disponible et quoi faire
 
-## Requirement
+## Énoncé
 
 Tant que la conversation n'est pas disponible, le système doit afficher dans le panneau de conversation la cause lue dans la découverte des capacités de conversation, en mots simples, avec ce qu'il y a à faire, et ne proposer l'action « Actualiser » que si une nouvelle lecture peut changer cette cause.
 Si la découverte ne donne aucune cause connue, alors le système doit dire que la conversation n'est pas disponible sans nommer de cause.

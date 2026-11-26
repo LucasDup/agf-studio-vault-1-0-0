@@ -18,7 +18,7 @@ adrs:
 
 # req-049 · Relire les changements et les valider par OK
 
-## Requirement
+## Énoncé
 
 Quand un agent propose des changements dans une conversation, le système doit les afficher en diff en ligne, un par artefact touché, et ne les fusionner dans la branche principale du vault que lorsqu'un participant de la conversation clique « OK », avec l'identité de ce participant.
 

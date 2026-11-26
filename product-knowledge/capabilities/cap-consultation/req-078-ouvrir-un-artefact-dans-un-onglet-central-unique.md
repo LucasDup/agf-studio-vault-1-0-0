@@ -15,7 +15,7 @@ adrs: []
 
 # req-078 · Ouvrir un artefact dans un onglet central unique
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre un artefact depuis l'arbre, un résultat de recherche, un lien de conversation ou une invitation de l'aperçu, le système doit afficher cet artefact dans le panneau central rendu visible, en sélectionnant son onglet existant ou en créant un seul onglet pour cet artefact, à la section ciblée si le lien en désigne une ; un lien de conversation ouvre son propre onglet « · conversation », celui de la version du worktree de la conversation.
 Si l'artefact n'existe plus, alors le système doit indiquer qu'il est introuvable sans afficher une page vide.

@@ -15,7 +15,7 @@ adrs: []
 
 # req-083 · Comprendre la méthode depuis ses rubriques dédiées
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur consulte une rubrique Méthode, le système doit présenter les explications correspondantes sur les rôles des agents, les types d'artefacts et leurs transitions de statut, ou la personnalisation de la méthode, conformément à la méthode de l'espace.
 

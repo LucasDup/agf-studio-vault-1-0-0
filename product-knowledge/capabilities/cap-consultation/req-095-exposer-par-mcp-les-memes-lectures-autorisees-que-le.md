@@ -15,7 +15,7 @@ adrs: []
 
 # req-095 · Exposer par MCP les mêmes lectures autorisées que le front
 
-## Requirement
+## Énoncé
 
 Quand un membre lit le produit par MCP, le système doit lui donner les mêmes données de l'espace que les lectures du front autorisées à son identité, avec les mêmes restrictions d'accès.
 

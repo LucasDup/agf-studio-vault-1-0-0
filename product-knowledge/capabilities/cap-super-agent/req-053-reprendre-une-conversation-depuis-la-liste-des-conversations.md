@@ -16,7 +16,7 @@ adrs:
 
 # req-053 · Reprendre une conversation depuis la liste des conversations
 
-## Requirement
+## Énoncé
 
 Le système doit lister les conversations autorisées de l'utilisateur dans l'espace avec leur état et lui permettre de reprendre une conversation non close dont l'exécution est suspendue, avec ses messages et son travail conservé.
 Quand l'utilisateur abandonne explicitement une conversation après confirmation, le système doit la clore sans rien fusionner et sans permettre sa reprise.

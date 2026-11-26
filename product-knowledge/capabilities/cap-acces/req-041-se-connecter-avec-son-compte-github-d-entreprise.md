@@ -17,7 +17,7 @@ adrs:
 
 # req-041 · Se connecter avec son compte GitHub d'entreprise
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur se connecte à agf-studio, le système doit l'authentifier par son compte GitHub d'entreprise, sans mot de passe propre à agf-studio.
 Si le compte GitHub n'appartient pas à l'organisation GitHub de l'entreprise, alors le système doit refuser la connexion sans montrer aucun espace.

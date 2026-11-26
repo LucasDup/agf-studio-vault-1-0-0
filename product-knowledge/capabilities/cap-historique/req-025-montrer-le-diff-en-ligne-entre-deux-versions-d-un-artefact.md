@@ -17,7 +17,7 @@ adrs: []
 
 # req-025 · Montrer le diff en ligne entre deux versions d'un artefact
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur choisit deux versions d'un artefact dans la liste des modifications de cet artefact (voir `req-024`), le système doit afficher leur diff en ligne, avec les passages ajoutés et retirés visibles dans le texte de l'artefact.
 Si les deux versions ont le même contenu, alors le système doit dire qu'il n'y a aucune différence.

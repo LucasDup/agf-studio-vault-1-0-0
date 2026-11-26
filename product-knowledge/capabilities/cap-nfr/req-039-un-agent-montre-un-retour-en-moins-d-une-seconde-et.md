@@ -15,7 +15,7 @@ adrs: [adr-024]
 
 # req-039 · Un agent montre un retour en moins d'une seconde et commence à répondre en moins de dix
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur envoie un message à un agent, le système doit montrer qu'il est pris en compte, puis afficher le début de la réponse de l'agent, dans les limites de temps de réponse du marché.
 

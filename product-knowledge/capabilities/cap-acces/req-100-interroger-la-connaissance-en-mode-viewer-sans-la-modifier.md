@@ -15,7 +15,7 @@ adrs: [adr-022, adr-025]
 
 # req-100 · Interroger la connaissance en mode viewer sans la modifier
 
-## Requirement
+## Énoncé
 
 Tant qu'un membre a le rôle viewer, le système doit lui permettre de lire et d'interroger la connaissance autorisée de l'espace sans modifier les artefacts, les credentials ou les repositories liés, ni approuver des changements.
 

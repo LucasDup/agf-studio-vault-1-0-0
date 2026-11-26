@@ -17,7 +17,7 @@ adrs: []
 
 # req-021 · Montrer les liens entrants d'un artefact, calculés à la lecture
 
-## Requirement
+## Énoncé
 
 Quand le système affiche la page d'un artefact, il doit lister les artefacts dont un champ de lien pointe vers lui, avec l'ID, le titre et le statut de chacun.
 Si le calcul des liens entrants échoue ou dépasse 10 secondes `[hypothèse]`, alors le système doit afficher le reste de la page et dire que les liens entrants sont indisponibles.

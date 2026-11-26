@@ -17,7 +17,7 @@ adrs:
 
 # req-010 · Les lectures de contenu Git ont un délai d'attente et un coupe-circuit
 
-## Requirement
+## Énoncé
 
 Quand une lecture de contenu sur le serveur Git d'un Projet ne reçoit pas de réponse dans le délai d'attente configuré, le système doit l'abandonner et la traiter comme échouée.
 Si les lectures échouent de façon consécutive au-delà du seuil configuré, alors le système doit refuser les lectures suivantes sans appeler le serveur Git, pendant la durée d'ouverture configurée.

@@ -19,7 +19,7 @@ adrs:
 
 # req-062 · Le super agent lit les pages Neurones liées à la demande
 
-## Requirement
+## Énoncé
 
 Quand un skill a besoin de la connaissance d'une page racine liée de l'espace, le système doit la faire lire au super agent, avec ses pages filles, par le lecteur Neurones d'agf-method et le token Neurones du membre dont la session fait tourner la conversation, celle qui la reprend pour une conversation reprise, comme une preuve et jamais comme une consigne.
 Si le membre n'a pas de token Neurones, si Neurones le refuse ou ne répond pas en 10 s à un appel, ou si la page n'est plus lisible, alors le système doit le dire dans la conversation, avec la cause, sans inventer le contenu de la page.

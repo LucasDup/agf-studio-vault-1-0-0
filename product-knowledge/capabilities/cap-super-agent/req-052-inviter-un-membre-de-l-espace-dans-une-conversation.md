@@ -15,7 +15,7 @@ adrs: []
 
 # req-052 · Inviter un membre de l'espace dans une conversation
 
-## Requirement
+## Énoncé
 
 Quand un participant d'une conversation invite un membre de l'espace, le système doit faire de ce membre un participant qui voit toute la conversation, messages antérieurs à l'invitation compris, et peut y écrire.
 

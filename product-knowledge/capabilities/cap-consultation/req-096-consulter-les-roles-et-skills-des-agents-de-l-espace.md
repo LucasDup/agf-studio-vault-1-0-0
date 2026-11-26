@@ -15,7 +15,7 @@ adrs: []
 
 # req-096 · Consulter les rôles et skills des agents de l'espace
 
-## Requirement
+## Énoncé
 
 Quand un membre consulte l'équipe d'agents de son espace, le système doit présenter les agents configurés, leur rôle et leurs skills à partir de la configuration effective de cet espace.
 

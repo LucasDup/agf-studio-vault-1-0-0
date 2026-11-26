@@ -16,7 +16,7 @@ adrs: []
 
 # req-014 · Le panneau du guide par rôle utilise les tokens de design
 
-## Requirement
+## Énoncé
 
 Le système doit afficher le panneau du guide par rôle avec la taille de police, la hauteur de ligne, les espacements et les décalages de positionnement définis par les tokens de design du projet.
 

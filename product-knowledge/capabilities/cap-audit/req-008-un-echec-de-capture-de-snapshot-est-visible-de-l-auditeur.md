@@ -17,7 +17,7 @@ adrs:
 
 # req-008 · Un échec de capture de snapshot est visible de l'Auditeur dans l'audit trail
 
-## Requirement
+## Énoncé
 
 Quand la capture du snapshot d'un artefact échoue, le système doit faire apparaître cet échec, avec sa date et le commit concerné, dans l'audit trail de l'artefact que consulte l'Auditeur.
 

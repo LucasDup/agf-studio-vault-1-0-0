@@ -18,7 +18,7 @@ adrs:
 
 # req-050 · Bloquer une fusion en conflit ou en erreur de contrôle
 
-## Requirement
+## Énoncé
 
 Si, après « OK », la fusion rencontre un conflit avec la branche principale du vault, ou si le contrôle de cohérence trouve une erreur, identifiant en double compris, alors le système doit ne rien fusionner et dire dans la conversation la cause du blocage.
 Quand le super agent a résolu un conflit, le système doit montrer les changements résolus en diff à relire et ne les faire entrer dans la branche principale qu'après l'approbation de l'utilisateur.

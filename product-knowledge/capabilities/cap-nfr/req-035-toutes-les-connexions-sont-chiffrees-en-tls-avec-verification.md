@@ -15,7 +15,7 @@ adrs: [adr-018, adr-024]
 
 # req-035 · Toutes les connexions sont chiffrées en TLS avec vérification du certificat
 
-## Requirement
+## Énoncé
 
 Le système doit chiffrer en TLS toutes ses connexions, internes comprises, avec vérification du certificat.
 

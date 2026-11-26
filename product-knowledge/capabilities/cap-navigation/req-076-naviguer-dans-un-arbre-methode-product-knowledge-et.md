@@ -15,7 +15,7 @@ adrs: []
 
 # req-076 · Naviguer dans un arbre Méthode, Product Knowledge et Product Delivery
 
-## Requirement
+## Énoncé
 
 Tant qu'un espace est ouvert, le système doit présenter à gauche un arbre dépliable séparant Méthode, Product Knowledge et Product Delivery, avec les artefacts du vault dans leur section respective et les entrées Équipe des agents, Artefacts et cycles de vie, Personnalisation dans Méthode.
 

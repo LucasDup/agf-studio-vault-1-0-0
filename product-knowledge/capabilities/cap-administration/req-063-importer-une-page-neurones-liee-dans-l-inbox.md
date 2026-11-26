@@ -19,7 +19,7 @@ adrs:
 
 # req-063 · Importer une page Neurones liée dans l'inbox
 
-## Requirement
+## Énoncé
 
 Quand un membre importe une page racine liée, le système doit relire dans Neurones, au moment de l'import, cette page et ses pages filles, et les copier dans le dossier `inbox/neurones-cache/<identifiant de la page racine>/` du vault, un fichier par page nommé par l'identifiant de la page, avec l'adresse de la page et la date de cette lecture, par une conversation relue et validée par « OK », puis les laisser suivre le parcours habituel de l'inbox, où `agf-inbox` écrit leur résumé.
 Si une page a déjà été importée, alors le système doit remplacer sa copie par la version actuelle, l'historique git gardant l'ancienne, et retirer les fichiers et les résumés des pages qui ne sont plus dans l'arborescence de la page racine.

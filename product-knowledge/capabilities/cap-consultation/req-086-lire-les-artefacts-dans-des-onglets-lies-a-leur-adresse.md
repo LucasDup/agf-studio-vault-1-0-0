@@ -15,7 +15,7 @@ adrs: []
 
 # req-086 · Lire les artefacts dans des onglets liés à leur adresse
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre un artefact depuis l'arbre, la recherche, la liste, un lien d'artefact ou son adresse, le système doit sélectionner un onglet unique par couple espace et clé, afficher sa lecture rendue et permettre de revenir aux lectures précédentes par les commandes du navigateur.
 Si la cible est absente ou indisponible, alors le système doit expliquer cet état sans présenter un ancien contenu comme courant.

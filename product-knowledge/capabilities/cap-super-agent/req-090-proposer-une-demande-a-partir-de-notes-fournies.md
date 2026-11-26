@@ -15,7 +15,7 @@ adrs: []
 
 # req-090 · Proposer une demande à partir de notes fournies
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur fournit des notes au super agent pour capter une demande, le système doit proposer leur transformation en artefacts par les skills de la méthode, avec relecture avant toute écriture approuvée.
 

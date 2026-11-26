@@ -15,7 +15,7 @@ adrs: []
 
 # req-073 · Lister les artefacts en groupes repliables par type
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre l'aperçu d'un espace, le système doit lister les artefacts en un groupe repliable par type, replié à l'ouverture, dont chaque ligne montre le type, le titre, l'ID, la pastille de statut et le fichier source.
 

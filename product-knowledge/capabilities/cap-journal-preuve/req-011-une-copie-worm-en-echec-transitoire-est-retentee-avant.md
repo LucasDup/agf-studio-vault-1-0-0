@@ -18,7 +18,7 @@ adrs:
 
 # req-011 · Une copie WORM en échec transitoire est retentée avant d'être signalée
 
-## Requirement
+## Énoncé
 
 Quand la copie WORM d'une entrée du journal d'approbations échoue pour une cause transitoire (erreur réseau, délai dépassé, erreur du serveur de stockage), le système doit retenter la copie, avec une attente croissante entre les tentatives, jusqu'au nombre de tentatives configuré.
 Si toutes les tentatives échouent, alors le système doit consigner l'échec avec l'identifiant de l'entrée et la dernière erreur reçue.

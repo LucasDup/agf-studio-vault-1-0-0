@@ -19,7 +19,7 @@ adrs:
 
 # req-056 · Faire tourner le super agent par le harnais réutilisé, agents et skills d'agf-method chargés
 
-## Requirement
+## Énoncé
 
 Le système doit faire tourner chaque conversation avec le harnais d'agents existant retenu par l'architecture (le Copilot SDK et son CLI, `adr-024`), dans un conteneur de session piloté par le back end, en chargeant les agents et les skills d'agf-method tels qu'installés dans le vault de l'espace, sans harnais propre à agf-studio (`prd#d13`).
 Si le harnais ne peut pas ouvrir une session (politique de l'organisation, modèle refusé, CLI absent), alors le système doit le dire dans la conversation en nommant la cause, et laisser l'artefact lisible (`req-029#ac3`).

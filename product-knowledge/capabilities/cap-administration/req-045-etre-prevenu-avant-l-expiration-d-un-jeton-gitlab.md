@@ -17,7 +17,7 @@ adrs:
 
 # req-045 · Être prévenu avant l'expiration d'un jeton GitLab
 
-## Requirement
+## Énoncé
 
 Le système doit montrer aux membres de l'espace la date d'expiration de chaque jeton GitLab de l'espace et, dès que l'échéance d'un jeton entre dans le délai d'avertissement de 14 jours, soit 0 ≤ échéance − aujourd'hui ≤ 14 jours, la date du jour étant celle du fuseau horaire du poste, les prévenir avec un accès direct au remplacement de ce jeton.
 

@@ -15,7 +15,7 @@ adrs: [adr-019]
 
 # req-033 · Les jetons GitLab et les conversations sont chiffrés en base
 
-## Requirement
+## Énoncé
 
 Le système doit chiffrer en base les jetons GitLab des espaces et le contenu des messages des conversations.
 

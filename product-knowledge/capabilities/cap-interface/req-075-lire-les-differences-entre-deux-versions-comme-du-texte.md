@@ -15,7 +15,7 @@ adrs: []
 
 # req-075 · Lire les différences entre deux versions comme du texte rendu
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur choisit deux versions d'un artefact, le système doit montrer leurs différences comme le texte rendu de l'artefact, sous une phrase qui date les changements, avec les passages changés marqués en place.
 

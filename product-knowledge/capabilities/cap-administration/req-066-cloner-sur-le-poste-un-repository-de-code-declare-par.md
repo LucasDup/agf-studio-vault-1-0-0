@@ -20,7 +20,7 @@ adrs:
 
 # req-066 · Cloner sur le poste un repository de code déclaré par le vault
 
-## Requirement
+## Énoncé
 
 Quand un membre de l'espace lie un repository de code que le vault déclare, le système doit l'ajouter aux repositories liés de l'espace, le cloner en lecture seule, avec le jeton du code, sur la branche déclarée, dans le dossier de travail du poste, hors du vault, le montrer lié tant qu'il est lié et que son clone est complet, et avancer ce clone à la dernière révision de la branche déclarée à chaque relecture du remote.
 Quand un membre délie un repository lié, le système doit le retirer des repositories liés et supprimer son clone du dossier de travail du poste.

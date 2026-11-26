@@ -17,7 +17,7 @@ adrs: []
 
 # req-017 · Rendre le frontmatter en tags et en pastilles de statut
 
-## Requirement
+## Énoncé
 
 Quand le système affiche la page d'un artefact, il doit rendre son frontmatter en tags et en pastille de statut à code couleur, et non en YAML.
 Si le frontmatter de l'artefact est illisible, alors le système doit dire que le frontmatter est illisible et afficher quand même le corps.

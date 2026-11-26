@@ -18,7 +18,7 @@ adrs:
 
 # req-048 · Faire écrire un artefact par un agent dans une conversation
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur demande dans une conversation de son espace qu'un artefact soit écrit, le système doit faire écrire cet artefact par l'agent de la méthode concerné, avec le skill d'agf-method qui couvre ce type d'artefact, la conversation étant affichée en panneau à côté de l'artefact ou en page entière.
 

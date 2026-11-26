@@ -15,7 +15,7 @@ adrs: [adr-024]
 
 # req-101 · Bloquer les erreurs de cohérence introduites par une fusion
 
-## Requirement
+## Énoncé
 
 Le système doit empêcher une fusion qui introduit une erreur bloquante de cohérence dans la branche principale du vault, sans bloquer pour les erreurs préexistantes ni pour les règles explicitement exclues du blocage.
 

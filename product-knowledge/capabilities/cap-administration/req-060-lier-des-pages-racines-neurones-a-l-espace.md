@@ -19,7 +19,7 @@ adrs:
 
 # req-060 · Lier des pages racines Neurones à l'espace
 
-## Requirement
+## Énoncé
 
 Quand un membre de l'espace lie une page Neurones par son adresse ou son identifiant, le système doit vérifier qu'il peut la lire avec son token Neurones, puis la déclarer dans la configuration d'agf-method du vault comme page racine liée, avec son titre, par une conversation relue et validée par « OK ».
 Le système doit lister les pages racines liées de l'espace à tous ses membres, chacune avec son titre, relu dans Neurones à chaque affichage avec le token du membre qui consulte, ou le titre enregistré au lien quand ce membre ne peut pas la lire, et un lien vers Neurones, et permettre d'en délier une de la même façon.

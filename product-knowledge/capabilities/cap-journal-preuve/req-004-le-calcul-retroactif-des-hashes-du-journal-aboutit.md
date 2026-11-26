@@ -17,7 +17,7 @@ adrs:
 
 # req-004 · Le calcul rétroactif des hashes du journal aboutit après une interruption
 
-## Requirement
+## Énoncé
 
 Quand le calcul rétroactif des hashes et des signatures du journal d'approbations est relancé après une interruption, le système doit aboutir à un journal dont toutes les entrées sont chaînées et signées, quel que soit le point d'interruption.
 Si le service de signature échoue pendant le calcul, alors le système doit terminer le calcul en erreur sans le déclarer réussi.

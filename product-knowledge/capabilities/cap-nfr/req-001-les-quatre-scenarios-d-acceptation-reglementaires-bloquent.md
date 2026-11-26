@@ -17,7 +17,7 @@ adrs:
 
 # req-001 · Les quatre scénarios d'acceptation réglementaires bloquent la branche par défaut
 
-## Requirement
+## Énoncé
 
 Quand le pipeline d'une merge request vers la branche par défaut du repository, ou celui de cette branche, s'exécute, le système doit exécuter les quatre scénarios d'acceptation réglementaires sur un runner de la CI et faire échouer le pipeline si l'un d'eux échoue ou n'est pas exécuté.
 

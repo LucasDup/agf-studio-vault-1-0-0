@@ -15,7 +15,7 @@ adrs: []
 
 # req-037 · Une page s'ouvre dans les seuils « bons » des Core Web Vitals
 
-## Requirement
+## Énoncé
 
 Le système doit afficher chacune de ses pages dans les seuils « bons » des Core Web Vitals.
 

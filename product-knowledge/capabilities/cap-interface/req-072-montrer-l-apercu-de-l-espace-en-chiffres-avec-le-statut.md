@@ -15,7 +15,7 @@ adrs: []
 
 # req-072 · Montrer l'aperçu de l'espace en chiffres, avec le statut choisi par sa pastille
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre l'aperçu d'un espace, le système doit montrer les trois tuiles de chiffres sur toute la largeur du contenu, puis le décompte par type avec une pastille de statut et son compte, et laisser choisir un statut en cliquant sa pastille.
 

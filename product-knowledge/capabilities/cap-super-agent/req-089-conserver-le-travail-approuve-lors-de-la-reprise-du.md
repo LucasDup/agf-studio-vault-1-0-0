@@ -15,7 +15,7 @@ adrs: [adr-018, adr-019, adr-024, adr-025]
 
 # req-089 · Conserver le travail approuvé lors de la reprise du runtime
 
-## Requirement
+## Énoncé
 
 Quand le runtime d'une conversation redémarre, le système doit retrouver le dernier travail approuvé et rendre explicite le résultat de sa publication avant de reprendre les modifications.
 Si le travail ne peut être récupéré ou publié, alors le système doit signaler cette situation sans annoncer une réussite.

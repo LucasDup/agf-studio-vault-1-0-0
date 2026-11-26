@@ -16,7 +16,7 @@ adrs: []
 
 # req-105 · Expliquer à la demande un type, un statut ou une transition
 
-## Requirement
+## Énoncé
 
 Quand le système affiche un type, un statut ou une transition d'artefact, il doit l'écrire comme la méthode installée dans le vault l'écrit (pour un statut, son libellé français) et offrir, à la demande, l'explication que cette méthode en donne, lue par ses commandes.
 Si la méthode installée ne donne pas l'explication, alors le système doit dire qu'elle est indisponible, sans texte de remplacement.

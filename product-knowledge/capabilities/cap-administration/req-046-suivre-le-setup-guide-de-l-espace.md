@@ -18,7 +18,7 @@ adrs:
 
 # req-046 · Suivre le setup guidé de l'espace
 
-## Requirement
+## Énoncé
 
 Tant qu'un membre de l'espace n'a ni terminé ni sauté son guide de premier usage, le système doit lui montrer les quatre étapes du branchement de l'espace (connexions, repositories liés, inbox, démarrage), chacune faite ou à faire selon l'état actuel de l'espace, dans l'ordre qu'il choisit, en ouvrant d'abord la première étape non faite.
 Quand toutes les étapes sont faites, le système doit remplacer le guide par la progression de l'espace (`req-047`).

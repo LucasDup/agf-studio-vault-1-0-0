@@ -16,7 +16,7 @@ adrs: []
 
 # req-012 · Un export forensique qui échoue le dit à l'utilisateur
 
-## Requirement
+## Énoncé
 
 Si l'export forensique échoue à l'une de ses étapes (demande d'export, téléchargement de l'archive, remise du fichier par le navigateur), alors le système doit afficher à l'Auditeur un message d'erreur, ne pas afficher le message de réussite et rendre de nouveau disponible l'action d'export.
 

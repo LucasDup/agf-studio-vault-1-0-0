@@ -17,7 +17,7 @@ adrs:
 
 # req-057 · Compter une fois un utilisateur actif dans plusieurs espaces
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur envoie un message à un agent dans plusieurs espaces pendant la même semaine calendaire, le système doit le compter une seule fois dans out-001 pour cette semaine.
 Ce requirement appartient à la tranche partagée (`prd#d32`) : la tranche locale n'a qu'un espace déclaré. Il complète `req-054`, qui calcule out-001 pour un espace.

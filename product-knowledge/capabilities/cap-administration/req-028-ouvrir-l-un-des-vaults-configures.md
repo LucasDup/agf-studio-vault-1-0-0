@@ -18,7 +18,7 @@ adrs:
 
 # req-028 · Ouvrir l'espace déclaré dans la configuration
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre l'application, le système doit ouvrir l'espace déclaré dans la configuration du poste et montrer son aperçu.
 Si le dossier déclaré est introuvable, alors le système doit dire quel espace ne s'ouvre pas, sans afficher les artefacts d'un autre espace.

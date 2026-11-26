@@ -17,7 +17,7 @@ adrs: [adr-019, adr-006]
 
 # req-065 · Les jetons GitLab, les tokens Neurones et les conversations sont chiffrés en base
 
-## Requirement
+## Énoncé
 
 Le système doit chiffrer en base les jetons GitLab des espaces, le token Neurones de chaque membre et le contenu des messages des conversations.
 

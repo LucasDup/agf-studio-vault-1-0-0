@@ -16,7 +16,7 @@ adrs: []
 
 # req-013 · Le nom d'un fichier téléchargé suit la RFC 5987 pour les caractères non ASCII
 
-## Requirement
+## Énoncé
 
 Quand la réponse d'un téléchargement porte un nom de fichier encodé selon la RFC 5987 (paramètre `filename*` de l'en-tête `Content-Disposition`), le système doit proposer à l'utilisateur le nom décodé de ce paramètre, de préférence au paramètre `filename`.
 

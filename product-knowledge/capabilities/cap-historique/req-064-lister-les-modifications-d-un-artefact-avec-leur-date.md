@@ -17,7 +17,7 @@ adrs:
 
 # req-064 · Lister les modifications d'un artefact avec leur date affichée en JJ/MM/AAAA et leur auteur
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre l'historique d'un artefact, le système doit lister les modifications du fichier de cet artefact enregistrées dans l'historique git du vault, de la plus récente à la plus ancienne, avec la date de la modification affichée en JJ/MM/AAAA et son auteur.
 Si le vault n'est pas un repository git, alors le système doit dire qu'aucun historique n'est disponible et afficher quand même l'artefact.

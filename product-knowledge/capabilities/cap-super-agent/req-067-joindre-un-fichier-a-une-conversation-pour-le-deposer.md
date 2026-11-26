@@ -19,7 +19,7 @@ adrs:
 
 # req-067 · Joindre un fichier à une conversation pour le déposer dans l'inbox
 
-## Requirement
+## Énoncé
 
 Quand un membre joint un fichier à une conversation avec le super agent, le système doit l'écrire dans le dossier `inbox/` du worktree de la conversation, faire écrire son résumé par l'agent avec `agf-inbox` dans ce worktree, montrer le fichier et son résumé dans les changements proposés, et ne les faire entrer dans la branche principale du vault que par la relecture et « OK ».
 Quand le fichier joint est une archive ZIP, le système doit la décompresser dans `inbox/<nom de l'archive>/`, ou dans `inbox/<nom de l'archive>-2/` quand ce dossier existe déjà, en gardant son arborescence et en sautant, nommé, chaque fichier d'un format refusé ; chaque document décompressé suit le même parcours.

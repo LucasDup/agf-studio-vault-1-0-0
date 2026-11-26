@@ -16,7 +16,7 @@ adrs: []
 
 # req-104 · Dire sur l'accueil ce que chaque chiffre compte
 
-## Requirement
+## Énoncé
 
 Quand le système affiche sur l'accueil d'un espace un chiffre d'artefacts, il doit écrire avec lui ce qu'il compte : l'unité (des artefacts) et les statuts qu'il additionne, ou le type et le statut de son compte, les statuts étant écrits par le libellé que la méthode installée leur donne.
 

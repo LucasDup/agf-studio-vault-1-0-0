@@ -15,7 +15,7 @@ adrs: []
 
 # req-069 · Afficher les écrans d'un espace dans une coque commune
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre un écran d'un espace, le système doit l'afficher sous un bandeau commun qui nomme l'application, l'espace et les écrans de l'espace, dans un contenu centré de largeur bornée.
 

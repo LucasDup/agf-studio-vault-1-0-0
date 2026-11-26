@@ -16,7 +16,7 @@ adrs: []
 
 # req-023 · Afficher le graphe global des artefacts d'un vault
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur demande le graphe global d'un vault ouvert, le système doit afficher un point par artefact du vault et un trait orienté par paire source-cible distincte issue des champs de lien du frontmatter, sans auto-lien ni citation du corps.
 

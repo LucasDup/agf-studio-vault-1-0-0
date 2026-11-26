@@ -15,7 +15,7 @@ adrs: []
 
 # req-109 · Naviguer dans un arbre Méthode et dossiers du vault
 
-## Requirement
+## Énoncé
 
 Tant qu'un espace est ouvert, le système doit présenter à gauche un arbre dépliable séparant Méthode et les dossiers racine du vault, écrits tels que la liste des artefacts les renvoie, avec les artefacts du vault rangés dans les dossiers de leur chemin et les entrées Équipe des agents, Artefacts et cycles de vie, Personnalisation dans Méthode.
 

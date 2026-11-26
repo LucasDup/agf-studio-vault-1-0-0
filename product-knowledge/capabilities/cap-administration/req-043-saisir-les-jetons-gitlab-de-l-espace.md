@@ -18,7 +18,7 @@ adrs:
 
 # req-043 · Saisir les jetons GitLab de l'espace
 
-## Requirement
+## Énoncé
 
 Quand un membre de l'espace saisit les jetons GitLab de l'espace, le système doit masquer la saisie, enregistrer un jeton de lecture et d'écriture sur le vault et un jeton de lecture seule sur le code, et ne plus jamais réafficher leur valeur.
 Si le jeton du code donne un droit d'écriture, alors le système doit refuser ce jeton sans rien enregistrer.

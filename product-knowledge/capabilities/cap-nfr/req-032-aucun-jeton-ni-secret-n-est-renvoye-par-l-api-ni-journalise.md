@@ -15,7 +15,7 @@ adrs: [adr-019]
 
 # req-032 · Aucun jeton ni secret n'est renvoyé par l'API ni journalisé
 
-## Requirement
+## Énoncé
 
 Le système ne doit jamais renvoyer dans une réponse de l'API ni écrire dans un journal un jeton GitHub, un jeton GitLab, une clé ou un autre secret.
 

@@ -15,7 +15,7 @@ adrs: []
 
 # req-081 · Ouvrir les références aux artefacts depuis la conversation
 
-## Requirement
+## Énoncé
 
 Quand un agent fournit une référence à un artefact du vault dans un message, le système doit la présenter comme un lien ouvrant l'artefact et, le cas échéant, sa section cible dans le panneau central.
 

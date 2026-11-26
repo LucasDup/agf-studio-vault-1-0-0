@@ -16,7 +16,7 @@ adrs: []
 
 # req-106 · Nommer chaque ID cité sur l'accueil par son titre
 
-## Requirement
+## Énoncé
 
 Quand le système cite sur l'accueil d'un espace l'ID d'un artefact connu du catalogue, il doit écrire son titre à côté de l'ID.
 Si l'ID n'est pas connu du catalogue, alors le système doit l'écrire seul, sans lien.

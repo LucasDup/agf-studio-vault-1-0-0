@@ -17,7 +17,7 @@ adrs:
 
 # req-054 · Calculer chaque semaine les utilisateurs actifs avec un agent
 
-## Requirement
+## Énoncé
 
 Le système doit calculer out-001 pour chaque semaine calendaire à partir des événements d'usage que le UsageEventPort d'adr-018 écrit pour chaque message d'utilisateur, chacun avec un pseudonyme stable de l'utilisateur, sans rôle et sans qu'aucune identité n'apparaisse dans les données d'usage ; out-001 compte les pseudonymes distincts, sans distinguer de rôle ; les autres événements d'usage (connexion, ouverture d'un espace, « OK ») viennent avec la tranche partagée (`cap-mesure-usage#d2`).
 Le décompte d'un utilisateur présent dans plusieurs espaces est `req-057`, de la tranche partagée (`prd#d32`).

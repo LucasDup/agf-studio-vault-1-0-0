@@ -19,7 +19,7 @@ adrs:
 
 # req-061 · Saisir son token Neurones
 
-## Requirement
+## Énoncé
 
 Quand un membre connecté saisit son token personnel Neurones, le système doit masquer la saisie, vérifier le token auprès de Neurones, l'enregistrer pour ce seul membre, chiffré, et ne plus jamais réafficher sa valeur.
 Quand un membre remplace ou retire son token pendant qu'une de ses conversations est ouverte, le système doit lui dire que le changement s'applique à ses conversations ouvertes après le redémarrage de ses conteneurs de session, et l'y appliquer à ce moment.

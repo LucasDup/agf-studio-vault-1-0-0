@@ -17,7 +17,7 @@ adrs:
 
 # req-055 · Conserver les journaux d'agf-method écrits dans une session d'agent
 
-## Requirement
+## Énoncé
 
 Quand une session d'agent se termine, le système doit conserver les journaux qu'agf-method a écrits dans `agf-method/logs/` de son worktree (usage, feedbacks, snapshots), tels quels, rattachés à l'espace et à la date, pour que les responsables de la méthode puissent les lire.
 Si la session se termine sans avoir écrit de journal, alors le système ne doit rien conserver ni signaler d'erreur.

@@ -17,7 +17,7 @@ adrs: []
 
 # req-026 · Afficher le journal des décisions d'un produit
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre le journal des décisions d'un vault, le système doit lister les décisions et les questions encore dans les artefacts et celles de `product-delivery/history/`, de la plus récente à la plus ancienne, avec pour chacune l'artefact dont elle vient, sa date, son texte, le rôle qui l'a écrite, son état de question ou sa raison d'historique, et la décision qu'elle remplace quand il y en a une.
 Si le vault n'a aucune entrée, alors le système doit dire que le journal est vide.

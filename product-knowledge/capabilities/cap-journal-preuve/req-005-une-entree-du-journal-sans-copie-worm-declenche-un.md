@@ -17,7 +17,7 @@ adrs:
 
 # req-005 · Une entrée du journal sans copie WORM déclenche un signal d'alerte
 
-## Requirement
+## Énoncé
 
 Tant qu'une entrée du journal d'approbations n'a pas de copie WORM plus de 15 minutes après son écriture, le système doit compter cette entrée dans un signal d'alerte exposé à l'exploitation.
 

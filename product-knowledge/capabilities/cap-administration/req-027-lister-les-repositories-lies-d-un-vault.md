@@ -17,7 +17,7 @@ adrs: []
 
 # req-027 · Lister les repositories liés de l'espace
 
-## Requirement
+## Énoncé
 
 Quand l'utilisateur ouvre l'affichage des repositories de l'espace ouvert, le système doit lister chaque repository que le vault de l'espace déclare, avec son nom, son remote, sa branche et son rôle, le remote étant montré sans le credential qu'il peut contenir, et le rôle étant le champ `kind` de l'artefact du repository dans `product-knowledge/architecture/repositories/`.
 Si aucun artefact de repository de l'architecture ne décrit un repository déclaré, alors le système doit le lister sans rôle et le dire sur sa ligne.

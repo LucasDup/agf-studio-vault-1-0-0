@@ -15,7 +15,7 @@ adrs: []
 
 # req-098 · Déléguer un travail préparé à l'orchestrateur existant
 
-## Requirement
+## Énoncé
 
 Quand un utilisateur confie un travail préparé à un agent, le système doit le transmettre à la factory existante et restituer son état, ses résultats et ses décisions attendues sans contourner ses prérequis.
 

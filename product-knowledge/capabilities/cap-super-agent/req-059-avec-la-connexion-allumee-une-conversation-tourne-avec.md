@@ -18,7 +18,7 @@ adrs:
 
 # req-059 · Avec la connexion allumée, une conversation tourne avec le jeton de son utilisateur et « OK » pousse le vault
 
-## Requirement
+## Énoncé
 
 Tant que la connexion du poste est allumée, le système doit faire tourner chaque conversation avec le jeton GitHub de l'utilisateur qui l'a ouverte, écrire ses commits sous l'identité de cet utilisateur et, au « OK », pousser la branche principale du vault avec le jeton du vault avant de déclarer la fusion faite.
 Si la branche distante ne se relit pas, si le push est refusé ou si l'espace n'a pas de jeton du vault utilisable, alors le système ne doit laisser aucune fusion dans le clone du poste et doit le dire dans la conversation, les changements restant à relire.

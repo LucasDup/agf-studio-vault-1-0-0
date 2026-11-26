@@ -15,7 +15,7 @@ adrs: [adr-024]
 
 # req-085 · Relire le cumul Git de la conversation avant « Terminer et publier »
 
-## Requirement
+## Énoncé
 
 Quand l’utilisateur prépare la fin explicite de son workflow par « Terminer et publier », le système doit présenter dans le panneau central le diff Git cumulé des fichiers sources à intégrer, distinct du diff d'un seul commit, en conservant la portée de cette fin de workflow sur l'ensemble des changements de la conversation.
 

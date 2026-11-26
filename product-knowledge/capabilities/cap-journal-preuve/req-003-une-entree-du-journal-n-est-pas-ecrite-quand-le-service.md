@@ -17,7 +17,7 @@ adrs:
 
 # req-003 · Une entrée du journal n'est pas écrite quand le service de signature est indisponible
 
-## Requirement
+## Énoncé
 
 Si le service de signature est indisponible, ou ne répond pas dans son délai d'attente, pendant l'écriture d'une entrée du journal d'approbations, alors le système doit refuser l'écriture sans conserver aucune trace de l'événement qui empêcherait de le rejouer.
 

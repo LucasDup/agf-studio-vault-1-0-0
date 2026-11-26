@@ -15,7 +15,7 @@ adrs: [adr-024]
 
 # req-036 · Aucune fusion dans un vault ne laisse une erreur de check.py
 
-## Requirement
+## Énoncé
 
 Le système ne doit fusionner dans la branche principale d'un vault qu'un résultat où le contrôle de cohérence d'agf-method (`check.py`) ne trouve aucune erreur.
 

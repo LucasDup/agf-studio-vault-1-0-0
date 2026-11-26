@@ -15,7 +15,7 @@ adrs: [adr-024]
 
 # req-088 · Relire les changements indexés et approuver exactement leur commit
 
-## Requirement
+## Énoncé
 
 Quand l’utilisateur approuve une relecture des changements indexés de son évolution, le système doit créer uniquement le commit de cet instantané relu ; sans approbation ou si cet instantané a changé, aucun commit ne doit être créé.
 

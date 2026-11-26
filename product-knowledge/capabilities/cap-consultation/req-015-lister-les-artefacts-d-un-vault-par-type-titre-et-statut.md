@@ -17,7 +17,7 @@ adrs: []
 
 # req-015 · Lister les artefacts d'un vault par type, titre et statut
 
-## Requirement
+## Énoncé
 
 Tant qu'un vault est ouvert, le système doit lister ses artefacts, classés par type puis par titre, avec le type, le titre et le statut de chacun.
 

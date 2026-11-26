@@ -15,7 +15,7 @@ adrs: []
 
 # req-034 · Toute réponse HTTP porte les en-têtes de sécurité
 
-## Requirement
+## Énoncé
 
 Le système doit poser les en-têtes HTTP de sécurité obligatoires de l'entreprise sur toute réponse du back end et du front.
 

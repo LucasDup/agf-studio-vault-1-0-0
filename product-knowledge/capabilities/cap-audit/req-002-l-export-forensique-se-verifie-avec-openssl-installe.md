@@ -17,7 +17,7 @@ adrs:
 
 # req-002 · L'export forensique se vérifie avec OpenSSL installé par le pipeline
 
-## Requirement
+## Énoncé
 
 Quand un Auditeur demande l'export forensique d'un Projet, le système doit produire une archive signée que la vérification par OpenSSL accepte, tel qu'installé par le job de la CI sur un runner qui ne l'embarque pas, et qu'elle rejette dès qu'un octet de l'archive est modifié.
 

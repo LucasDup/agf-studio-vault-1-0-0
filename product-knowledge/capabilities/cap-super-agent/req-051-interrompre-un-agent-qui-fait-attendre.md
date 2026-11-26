@@ -16,7 +16,7 @@ adrs: []
 
 # req-051 · Interrompre un agent qui fait attendre
 
-## Requirement
+## Énoncé
 
 Tant qu'un agent travaille depuis plus de 10 s après un message, le système doit afficher dans la conversation un bouton « Interrompre » qui arrête l'agent sans rien fusionner, et une indication de progression tant qu'il n'a pas commencé à répondre.
 

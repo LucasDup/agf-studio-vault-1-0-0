@@ -15,7 +15,7 @@ adrs: []
 
 # req-080 · Garder explicite et stable le contexte de travail de la conversation
 
-## Requirement
+## Énoncé
 
 Tant qu'une conversation est ouverte, le système doit afficher son contexte de travail et le conserver lors de la consultation d'autres artefacts, son changement résultant uniquement d'une action explicite de l'utilisateur.
 

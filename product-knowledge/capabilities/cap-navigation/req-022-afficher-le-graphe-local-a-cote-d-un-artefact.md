@@ -17,7 +17,7 @@ adrs: []
 
 # req-022 · Afficher le graphe local à côté d'un artefact
 
-## Requirement
+## Énoncé
 
 Quand le système affiche la page d'un artefact, il doit afficher à côté de lui un graphe local qui relie l'artefact aux artefacts auxquels il est relié, dans les deux sens.
 Si la lecture des liens échoue, alors le système doit dire que les liens sont indisponibles, sans montrer un graphe à un seul point.

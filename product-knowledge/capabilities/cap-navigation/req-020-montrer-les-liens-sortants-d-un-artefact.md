@@ -17,7 +17,7 @@ adrs: []
 
 # req-020 · Montrer les liens sortants d'un artefact
 
-## Requirement
+## Énoncé
 
 Quand le système affiche la page d'un artefact, il doit lister les artefacts vers lesquels pointent les champs de lien de cet artefact, avec l'ID, le titre et le statut de chacun.
 Si un champ de lien pointe vers un ID absent du vault, alors le système doit montrer cet ID marqué comme introuvable.
