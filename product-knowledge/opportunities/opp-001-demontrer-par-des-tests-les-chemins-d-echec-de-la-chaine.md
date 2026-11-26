@@ -20,7 +20,7 @@ La revue de code a laissé de côté plusieurs comportements qu'elle juge « pro
 L'équipe de développement veut que ce qui protège la preuve soit prouvé par des tests, pas seulement relu.
 Ces trous deviennent un sujet pour le sponsor dès que la Direction des Risques et de la Conformité ou un Auditeur demande ce qui est vérifié [hypothèse].
 
-## Demandes
+## Demandes identifiées
 
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.1 : « Aucun test ne simule `VaultTemplate` indisponible/en timeout pendant `EventLogWriter.logAndReturn()` ou le backfill ; le comportement […] est probablement correct mais non démontré. » [document]
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.1 : « Aucun test ne simule un crash à mi-parcours (ex. Vault qui échoue sur l'entrée 5000/10000) suivi d'un redémarrage » du backfill du hachage chaîné, pourtant conçu pour être relançable. [document]

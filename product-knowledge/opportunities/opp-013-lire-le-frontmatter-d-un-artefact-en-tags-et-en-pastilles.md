@@ -19,6 +19,6 @@ Aujourd'hui le frontmatter s'affiche comme du YAML au sommet de la page `[décla
 Il le veut rendu avec des tags et une pastille de statut à code couleur, qui dit si l'artefact est actif, encore en cours, etc. `[déclaré]`.
 La capability qui porte ce besoin est cap-consultation `[hypothèse]`.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-20** · Product owner d'agf-studio, équipe Agentic Factory · transcription vocale de cadrage : « Quand on ouvre une page, le frontmatter doit être rendu avec des petits tags, des pastilles, quelque chose de plus sympa que du YAML au sommet, avec un code couleur pour montrer si c'est actif, encore en cours, ce genre de choses. » `[déclaré]`

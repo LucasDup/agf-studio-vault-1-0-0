@@ -27,6 +27,6 @@ Quatre points ne sont pas connus, à demander au product owner d'agf-studio (un 
 
 Voir aussi : opp-015, opp-018, opp-021, opp-023.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : même les techniques l'ont ouvert, parce qu'ils voient le graphe du code relié au graphe de la connaissance et vérifient l'architecture, ce qui est en place, le runbook, si tout est à jour. `[déclaré]`

@@ -20,7 +20,7 @@ Des réglages par défaut, des appels sans délai d'attente et des structures sa
 L'Admin et l'exploitation veulent que le produit échoue clairement au démarrage, ou se protège, plutôt que de tomber en production sur un mot de passe de développement, un serveur Git lent, un Vault qui ne répond plus ou une mémoire qui grossit.
 Aucune de ces situations n'a causé d'incident connu [document].
 
-## Demandes
+## Demandes identifiées
 
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.1 : `EventLogConfiguration.eventLogDataSource()` retombe sur un mot de passe de développement si `EVENT_LOG_WRITER_DB_PASSWORD` n'est pas positionné ; « un oubli en production utiliserait ce mot de passe faible sans échec explicite au démarrage ». [document]
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.3 : `GitContentFetcherAdapter.fetchAndReadBlob()` n'a pas de timeout réseau explicite ; un serveur Git lent « pourrait bloquer le traitement du webhook plus longtemps que souhaitable ». [document]

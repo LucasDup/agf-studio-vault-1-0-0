@@ -27,6 +27,6 @@ Trois points ne sont pas connus, à demander au product owner d'agf-studio (un t
 
 Voir aussi : opp-019, opp-031.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-31** · Product owner novice, agf-studio · revue du premier usage de l'application réelle (`src-014`, § 4 et § 6.4) : « la carte de la question montre qui l'a posée, le responsable et si elle bloque, mais aucun bouton "Répondre" » ; proposition : un « Répondre » qui ouvre la conversation avec la question déjà citée. `[document]`

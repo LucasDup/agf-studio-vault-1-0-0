@@ -20,7 +20,7 @@ Plusieurs choix délibérés du produit laissent la chaîne de preuve continuer 
 La détection de ces échecs repose sur des alertes que personne n'a encore construites : requêtes de rapprochement, surveillance du partitionnement, visibilité pour l'Auditeur.
 L'équipe de développement et l'exploitation veulent savoir qu'une entrée manque avant qu'un Auditeur ne la cherche [hypothèse].
 
-## Demandes
+## Demandes identifiées
 
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.1 : « Aucune surveillance/alerting sur la santé du partitionnement `pg_partman` » ; avec `premake = 12`, un défaut de maintenance cause un échec d'INSERT sur `event_log` « environ 12 mois » plus tard. À instruire avec l'équipe infra/observabilité. [document]
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.2 : pas de nouvelle tentative sur échec WORM transitoire ; « la détection repose entièrement sur une requête d'alerting (`event_log LEFT JOIN event_log_worm_ref ... WHERE worm_ref IS NULL`) qui n'est elle-même pas encore implémentée (job planifié, alerte PagerDuty) ». [document]

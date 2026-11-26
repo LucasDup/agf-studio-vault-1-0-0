@@ -19,6 +19,6 @@ Pour cela, l'application doit pouvoir ouvrir un vault agf-method : le choisir, p
 La source ne dit ni quels vaults ouvrir en premier, ni comment on les désigne.
 La capability qui porte ce besoin est cap-consultation `[hypothèse]`.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-20** · Product owner d'agf-studio, équipe Agentic Factory · transcription vocale de cadrage : « L'idée est de construire cette surcouche pour product owners et business analysts, qu'ils s'y connectent pour voir la connaissance du produit, ce qui est en cours, ce qui est prévu. » `[déclaré]`

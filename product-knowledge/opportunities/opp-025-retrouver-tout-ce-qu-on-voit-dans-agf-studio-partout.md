@@ -26,7 +26,7 @@ Quatre points ne sont pas connus, à demander au product owner d'agf-studio (un 
 
 Voir aussi : opp-019.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : c'est fait d'un MCP et d'un front, donc tout ce qu'ils voient est disponible partout où ils vont. `[déclaré]`
 

@@ -27,6 +27,6 @@ Quatre points ne sont pas connus, à demander au product owner d'agf-studio (un 
 
 Voir aussi : opp-019.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : les gens du produit ont l'onglet toujours ouvert pour capter une demande, envoyer des notes de réunion, poser une question, regarder leur roadmap, rédiger un e-mail ; « Leur expérience est additive, tout est fluide et compréhensible. » `[déclaré]`

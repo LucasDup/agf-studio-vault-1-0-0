@@ -20,7 +20,7 @@ Aujourd'hui l'Approbation vaut enregistrement d'audit horodaté, et le produit d
 Le sponsor garde deux évolutions possibles pour les cas où le métier ou une entité française l'exigerait : porter l'Approbation au niveau qualifié, et produire un archivage au format NF Z42-013 / Z42-020.
 Les deux sont conditionnelles : le document ne dit pas qu'un métier les demande aujourd'hui [hypothèse].
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Growth Features : porter l'Approbation au niveau qualifié eIDAS (électronique), « si requise par le métier » ; l'exigence de conformité la dit « déférable v2 si requis métier ». [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Growth Features : « Format archivage NF Z42-013 / Z42-020 pour entités françaises. » [document]

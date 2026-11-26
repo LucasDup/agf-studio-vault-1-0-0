@@ -18,6 +18,6 @@ Le product owner d'agf-studio veut qu'un product owner ou un business analyst vo
 Il le présente comme un point très important `[déclaré]`.
 La capability qui porte ce besoin est cap-administration `[hypothèse]`.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-20** · Product owner d'agf-studio, équipe Agentic Factory · transcription vocale de cadrage : « Autre point très important : on a la possibilité de lier des repositories ; il faudrait un affichage qui montre les repositories qui ont été liés. » `[déclaré]`

@@ -18,6 +18,6 @@ Le product owner d'agf-studio voudrait, idéalement, qu'un product owner ou un b
 Le cadrage place cette discussion dans le périmètre du PRD mais hors de la première feature `[déclaré]`.
 La capability qui porte ce besoin est cap-super-agent `[hypothèse]`.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-20** · Product owner d'agf-studio, équipe Agentic Factory · transcription vocale de cadrage : « Idéalement, pouvoir discuter avec le super agent sur le côté, pour interagir directement avec ces artefacts. » `[déclaré]`

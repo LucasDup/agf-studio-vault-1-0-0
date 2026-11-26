@@ -18,6 +18,6 @@ Le product owner d'agf-studio veut qu'en lisant un artefact, un product owner ou
 Il les veut dans un petit graphe local, sur le côté de la page `[déclaré]`.
 La capability qui porte ce besoin est cap-navigation `[hypothèse]`.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-20** · Product owner d'agf-studio, équipe Agentic Factory · transcription vocale de cadrage : « Il faut pouvoir voir tous les artefacts reliés, avec un petit graphe sur le côté. » `[déclaré]`

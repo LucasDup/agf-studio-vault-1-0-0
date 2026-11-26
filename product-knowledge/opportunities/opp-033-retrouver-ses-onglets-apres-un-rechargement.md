@@ -26,6 +26,6 @@ Deux points ne sont pas connus, à demander au product owner d'agf-studio (un ty
 
 Voir aussi : opp-022.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-31** · Product owner novice, agf-studio · revue du premier usage de l'application réelle (`src-014`, § 5) : « Les onglets ouverts disparaissent au rechargement de la page. » `[document]`

@@ -24,6 +24,6 @@ Trois points ne sont pas connus, à demander au product owner d'agf-studio (un t
 
 Voir aussi : opp-019, opp-024.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · déclaration écrite au coordinateur (`src-002`, section 1) : les business analysts l'ont ouvert pour vérifier ce qu'ils ont écrit, s'assurer que les règles métier sont bien implémentées ; dès qu'ils ont une question, ils y vont et trouvent la réponse. `[déclaré]`

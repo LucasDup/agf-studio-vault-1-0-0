@@ -23,6 +23,6 @@ Trois points ne sont pas connus, à demander au product owner d'agf-studio (un t
 - ce que couvre la « synchronisation » : dans quel sens, et pour quels artefacts ;
 - où le statut s'affiche dans agf-studio.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-21** · Product owner d'agf-studio, équipe Agentic Factory · demande orale au coordinateur : il construit un « outil de documentation rétro », veut qu'agf-studio l'intègre et montre un « sync status » de la documentation du produit avec cet outil. `[déclaré]`

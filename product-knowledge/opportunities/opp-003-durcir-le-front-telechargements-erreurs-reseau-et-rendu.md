@@ -20,7 +20,7 @@ Les revues de code ont relevé, côté interface, des défauts réels mais jugé
 Les Lecteurs, Validateurs et Auditeurs ne doivent pas rester devant un bouton qui échoue sans message, surtout pour l'export forensique.
 L'équipe de développement renvoie ces points à « un sprint de durcissement front » [document].
 
-## Demandes
+## Demandes identifiées
 
 - **2026-09-07** · Revue de code (développement), BMAD-IHM · revue de code, Story 2.10 : les tailles de police du panneau de guide par rôle (18px/14px) sont codées en dur au lieu de venir des tokens de typographie du projet ; « incohérence de style mineure, pas un défaut fonctionnel ». [document]
 - **2026-09-07** · Revue de code (développement), BMAD-IHM · revue de code, Story 2.10 : les décalages de positionnement du panneau (CDK Overlay) et sa hauteur maximale sont codés en dur plutôt qu'en tokens `--space-*` ; cela « nécessite une petite réflexion de conception (lire la valeur du token en TS) ». [document]

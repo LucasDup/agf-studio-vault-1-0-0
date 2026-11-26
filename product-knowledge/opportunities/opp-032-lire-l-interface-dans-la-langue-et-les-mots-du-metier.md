@@ -26,6 +26,6 @@ Trois points ne sont pas connus, à demander au product owner d'agf-studio (un t
 
 Voir aussi : opp-009 (abandonnée : l'anglais), opp-013, opp-030.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-31** · Product owner novice, agf-studio · revue du premier usage de l'application réelle (`src-014`, § 2, § 4 et § 6.3) : types et statuts « en anglais et en capitales dans une interface en français », compteurs sans explication, noms de dossiers au lieu de titres, mélange de vault, artefact et Product Knowledge ; proposition : « types et statuts en français, titre à côté de chaque ID, infobulle sur chaque compteur ». `[document]`

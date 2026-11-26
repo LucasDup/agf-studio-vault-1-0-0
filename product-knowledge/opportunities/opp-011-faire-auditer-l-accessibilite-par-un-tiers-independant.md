@@ -19,7 +19,7 @@ Le produit vise la conformité WCAG 2.1 niveau AA et RGAA 4, parce que la banque
 Cette conformité n'a pas été vérifiée par un tiers : le sponsor attend un audit indépendant avant un déploiement large, et le document demande de prévoir le budget d'un cabinet d'accessibilité externe.
 Aucune source ne donne de date pour cet audit.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Accessibility : « Audit RGAA tiers prévu post-MVP avant déploiement large. » [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, question ouverte TODO #6 : « à programmer post-MVP avant déploiement large. Prévoir un budget cabinet d'accessibilité externe. » [document]

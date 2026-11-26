@@ -20,7 +20,7 @@ Il s'agit du registre des tiers ICT de l'hébergement, de la pré-revue informel
 Sans eux, la démonstration devant la Direction des Risques et de la Conformité et le déploiement large restent sans feu vert.
 Aucune source ne donne d'échéance ; le PRD du produit la porte en question ouverte (`prd#q7`).
 
-## Demandes
+## Demandes identifiées
 
 - **2026-09-23** · Revue de code (développement), BMAD-IHM · revue de code, Story 5.3 : « AC#2 (documentation du registre ICT tiers) n'est pas livrée » ; c'est une « action sponsor déjà annoncée », qui « ne peut pas être corrigée par du code » : le contenu du registre (tenant dédié, plan de sortie, localisation eu-west-3) reste à rédiger et à valider. [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, question ouverte TODO #7 : identifier le RSSI ou l'architecte sécurité ; « sign-off hash-chain + WORM + PKIX nécessaire avant déploiement large. Mobilisation dès le sprint 0 recommandée. » [document]

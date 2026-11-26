@@ -26,6 +26,6 @@ Deux points ne sont pas connus, à demander au product owner d'agf-studio (un ty
 
 Voir aussi : opp-019, opp-030.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-31** · Product owner novice, agf-studio · revue du premier usage de l'application réelle (`src-014`, § 4 et § 6.1) : « La conversation n'est pas disponible sur ce serveur », avec un bouton « Actualiser » sans effet ; proposition : « La conversation n'est pas activée sur ce poste. Demandez à votre tech lead. » `[document]`

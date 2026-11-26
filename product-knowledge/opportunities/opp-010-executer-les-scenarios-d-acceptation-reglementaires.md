@@ -20,7 +20,7 @@ Le sponsor doit démontrer à la Direction des Risques et de la Conformité quat
 Les tests existent dans le dépôt, mais aucune chaîne CI n'existe pour les exécuter comme porte bloquante, et l'exécution sur un vrai runner, sans OpenSSL préinstallé, n'est pas établie.
 Sans cette exécution, la démonstration repose sur des tests que personne n'a vus passer dans le pipeline qui doit les garder.
 
-## Demandes
+## Demandes identifiées
 
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.6 : « le pipeline CI n'existe pas dans ce dépôt » ; le test `isVerifiableByRealOpenssl` prouve la vérifiabilité en JUnit mais la porte bloquante NFR46 (exécution sur un agent CI sans OpenSSL préinstallé) « reste ouverte ». [document]
 - **2026-09-10** · Revue de code (développement), BMAD-IHM · revue de code, Story 4.7 (confirmée par la seconde revue) : le test Playwright du deuxième Scénario d'acceptation réglementaire (journal exploitable après suppression du dépôt) n'a « aucune pipeline CI » où se brancher en porte bloquante ; « à reprendre lors de la mise en place du pipeline CI ». [document]

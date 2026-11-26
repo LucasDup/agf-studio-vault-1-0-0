@@ -18,6 +18,6 @@ Le product owner d'agf-studio veut qu'un membre puisse lier à son espace un ou 
 Aujourd'hui, une page Neurones ne se lit qu'à la demande, quand un skill d'agf-method la récupère avec le token personnel de l'utilisateur (`fetch_confluence.py`) `[observé]`.
 Le lien serait une étape du guide de premier usage (`ftr-004#d15`).
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-22** · Product owner d'agf-studio, équipe Agentic Factory · réponse à ftr-004#q2, en séance : « lier un espace Neurones (ou plusieurs) > we need a feature for that btw »

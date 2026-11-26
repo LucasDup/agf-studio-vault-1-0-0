@@ -19,7 +19,7 @@ Le sponsor veut que les rôles de suivi (Scrum Master, pilotage agile) et les Va
 Aujourd'hui l'interface liste les artefacts et un Validateur doit venir y chercher ce qui l'attend ; il n'existe ni écran de suivi de portefeuille ni notification.
 Le sponsor range ces évolutions en v2, après la première version, qui « consulte directement l'IHM » [document].
 
-## Demandes
+## Demandes identifiées
 
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Growth Features : « Kanban interactif des phases BMad avec assignations d'agents. » [document]
 - **2026-10-14** · CTO (sponsor du produit), banque régulée · PRD de planification, section Growth Features : « Métriques d'avancement & dashboard de pilotage portefeuille. » [document]
