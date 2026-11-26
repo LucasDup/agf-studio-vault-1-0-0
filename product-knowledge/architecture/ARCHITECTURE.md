@@ -130,7 +130,7 @@ Le contrat HTTP est `agf-studio-back:contracts/openapi.yaml` `[observé]` : 70 c
 - Connexion allumée, toute route sous `/api/v1/vaults` et `/api/v1/spaces` répond `401` (`session-required`) sans session et `403` (`space-forbidden`) hors de la liste de l'espace ; connexion éteinte, `session`, `GET /api/v1/spaces` et `space-gitlab-tokens` répondent `404` `login-disabled` (`adr-025`, `req-042`).
 - Avant chaque fusion, l'auxiliaire git du pod extrait les deux arbres (la tête rebasée et `main`), contrôlés par `agf-method check` sous un autre utilisateur système : dans un conteneur de contrôle éphémère sur le poste (`adr-025`), dans un Job qui reçoit les arbres de l'auxiliaire sur ticket sur EKS (`adr-032`), avec `PYTHONSAFEPATH=1` (`architecture#d128`). Le back end n'appelle ni `entries verdict` ni `vault-git` ; `adr-015` reste.
 
-## Pile technique
+## Stack technique
 
 Versions lues dans les fichiers de build au 2026-11-09 `[observé]` ; le code en reste propriétaire.
 
@@ -193,7 +193,7 @@ flowchart TB
 
 Le même conteneur de back end doit tourner en local et sur EKS (`adr-025`) ; la cible : chaque conversation qui écrit a son pod jetable et le back end n'a aucun système de fichiers de conversation (`adr-030`). Le jeton de lancement est en vigueur (`agf-studio-back:src/main/java/fr/bpifrance/agfstudio/infrastructure/local/LocalOriginFilter.java`). Connexion éteinte, un espace, les jetons pris dans l'environnement du back end ; connexion allumée, le jeton GitHub fine-grained collé (`adr-005`). MongoDB : Atlas sur AWS en cible, conteneur sans port publié sur le poste (`adr-018`, `adr-025`). Les pratiques EKS et CloudFront de l'entreprise sont à obtenir (`architecture#q28`) ; un déploiement partagé attend la revue de l'exception `adr-002`. Contrats préparés : `product-knowledge/architecture/documents/runtime-isole-durable.md` et `product-knowledge/architecture/documents/persistence-espaces-et-secrets.md`.
 
-## Carte capabilities → architecture
+## Capabilities dans le code
 
 Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `[hypothèse]`.
 
@@ -208,7 +208,7 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `cap-mesure-usage` | à créer : aucun `UsageEvent` n'existe dans le code `[observé]` (`grep -rl UsageEvent agf-studio-back:src` vide) ; événements d'usage dans MongoDB | `adr-018`, `adr-019` |
 | `cap-nfr` | transverse | conventions, `adr-012`, `adr-002`, `adr-015`, `adr-025` |
 
-## Écarts
+## Écarts du code
 
 Écarts du code de `main` au 2026-11-09 `[observé]`, un par adr dont la règle n'est pas suivie.
 
@@ -239,7 +239,7 @@ Les capabilities `retired` ne sont pas reprises ; un emplacement à créer est `
 | `adr-019` | Le chiffrement est en place (`AesGcmSecretCipher`) ; `SecretMask` du profil éphémère reste. | Disparaît avec `infrastructure/local`. |
 | `adr-029` | Le choix d'un vault GitHub étend la portée GitLab des adr-019, adr-023, adr-025 ; les credentials des repositories de code GitHub sont hors de la tranche ; la preuve de revue, publication et reprise reste à établir. | Preuves de `sty-106` ; revue de l'exception. |
 
-## Reporté
+## Décisions reportées
 
 - Plus de deux rôles dans un espace : deux rôles, utilisateur et viewer, seul l'utilisateur lie (`prd#d51`) ; le périmètre du viewer reste à décider (`prd#q25`).
 - La délégation GitLab par utilisateur : à décider quand l'outil s'ouvre au-delà du premier cercle (`prd#d30`).
