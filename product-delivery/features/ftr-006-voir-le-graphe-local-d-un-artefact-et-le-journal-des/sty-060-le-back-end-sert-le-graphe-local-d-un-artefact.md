@@ -29,7 +29,7 @@ La route du graphe d'un artefact renvoie l'artefact et ses voisins directs, dans
 - `req-022#ac8` « Deux artefacts qui se citent l'un l'autre »
 - `req-022#ac9` « Un artefact qui se cite lui-même »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la route `artifact-links` et la lecture des liens de `ftr-003`.
 - Hors périmètre : les voisins des voisins.

@@ -70,7 +70,7 @@ Et les fichiers et commits restent sur disque sans suppression, rejeu ou déclar
 Et aucune ancienne conversation n’est reconstituée
 ```
 
-## Limites
+## À préserver
 
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 

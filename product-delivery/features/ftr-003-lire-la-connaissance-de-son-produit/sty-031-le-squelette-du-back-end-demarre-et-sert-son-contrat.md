@@ -50,7 +50,7 @@ Story de mise en place sans requirement propre : elle crée l'application Spring
    **Quand** l'image décrite par `.agf/app.Dockerfile` est construite depuis la racine du dépôt, puis lancée avec le profil `local`
    **Alors** la route de santé répond 200 sur le port 8080
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les scripts de CI et le Dockerfile de l'application du dépôt ; l'application s'y conforme.
 - À ne pas modifier : le fichier de contrat de la feature, source de la forme des routes.

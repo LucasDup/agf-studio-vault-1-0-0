@@ -36,7 +36,7 @@ Cette story applique l'évolution compatible de l'interface vault-overview : cha
    **Alors** `dependency-unavailable` n'y est plus déclarée
    **Et** le back end n'émet toujours aucune `dependency-unavailable` : `RuntimeV2Controller` renvoie `runtime-disabled` ou `activation-incomplete` (`ftr-028#d20`)
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le rattachement des statuts aux groupes (`req-030`), le calcul des comptes par type et par statut, et les libellés « en cours », « prévu », « en vigueur », qui restent au front.
 - À ne pas modifier : les autres opérations du contrat de l'aperçu ; seule exception, le retrait de `dependency-unavailable` du contrat des conversations (`sty-124#c3`, `ftr-028#d20`).

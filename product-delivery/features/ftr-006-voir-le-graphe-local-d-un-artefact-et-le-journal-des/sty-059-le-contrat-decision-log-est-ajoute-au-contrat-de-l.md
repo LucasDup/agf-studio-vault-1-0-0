@@ -29,7 +29,7 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `dec
    **Alors** la ligne porte l'artefact d'origine, la date, le texte, le rôle, l'état de question ou la raison d'historique, la décision remplacée, la destination d'une question déplacée et l'indication d'une origine introuvable
    **Et** la date et le rôle peuvent manquer
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les routes `artifact-history` et `artifact-diff` et leur comportement.
 

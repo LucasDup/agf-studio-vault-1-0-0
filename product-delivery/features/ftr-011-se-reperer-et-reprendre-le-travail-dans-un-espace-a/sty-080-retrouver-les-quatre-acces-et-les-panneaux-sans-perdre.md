@@ -34,7 +34,7 @@ Quand l’utilisateur ouvre la question puis choisit Travailler sur cet artefact
 Alors la lecture précède toute interaction, le changement demande confirmation et le brouillon proposé reste à envoyer explicitement
 ```
 
-## Limites
+## À préserver
 
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 

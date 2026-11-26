@@ -34,7 +34,7 @@ Le front reprend les écarts restés après la vague 2 : la relecture du guide r
    **Étant donné** une navigation d'onglet au clavier refusée par le routeur
    **Alors** le drapeau de focus à l'arrivée est effacé et le prochain onglet affiché ne vole pas le focus
 
-## Limites
+## À préserver
 
 - À ne pas modifier : tout nouveau comportement ; les routes.
 

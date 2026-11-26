@@ -38,7 +38,7 @@ Le back end reprend les écarts restés après la vague 2 : le saut du guide n'e
    **Étant donné** la section « Lancement local sans Docker »
    **Alors** elle dit `./mvnw` là où le script le lance
 
-## Limites
+## À préserver
 
 - À ne pas modifier : tout nouveau comportement ; les contrats.
 

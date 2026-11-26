@@ -36,7 +36,7 @@ Cette story de livraison applique l'évolution compatible de l'interface space-p
    **Quand** ses tests et sa construction sont exécutés après l'ajout du contrat
    **Alors** ils passent sans activation de MongoDB, du profil runtime complet ou d'une route factice renvoyant des comptes inventés
 
-## Limites
+## À préserver
 
 - Cette tranche ne prouve aucun critère de req-047 : la lecture réelle et son affichage appartiennent aux stories de comportement.
 - Le contrat existant de vault-overview reste inchangé.

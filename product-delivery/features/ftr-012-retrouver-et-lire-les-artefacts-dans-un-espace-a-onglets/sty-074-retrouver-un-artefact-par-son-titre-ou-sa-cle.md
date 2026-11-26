@@ -30,7 +30,7 @@ Le membre recherche localement dans les métadonnées de son espace et ouvre le 
 
 Vérifier : jeu de titres et clés couvrant chacun des rangs, accents composés et décomposés, espaces et égalités, puis permutation de l'ordre reçu ; retarder et faire échouer la liste. Contrôler qu'aucun corps ni service de recherche distant n'est appelé. Démontrer résultat vers lecture sur le back end existant, filtre de statut actif compris.
 
-## Limites
+## À préserver
 
 - La recherche ne filtre ni ne réordonne silencieusement l'arbre ou l'aperçu ; elle ne change aucun contexte de conversation.
 

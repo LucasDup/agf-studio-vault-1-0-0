@@ -35,7 +35,7 @@ Suite de sty-087 : les refus d'admission et les échéances des lectures de l'hi
    **Quand** le back end répond 503
    **Alors** le journal garde l'avertissement avec sa pile
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les valeurs du limiteur, les échéances et la règle « complet ou indisponible ».
 - À ne pas modifier : le mécanisme de journal limité de sty-087, réutilisé tel quel.

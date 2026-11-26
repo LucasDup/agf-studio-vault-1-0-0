@@ -58,7 +58,7 @@ L'utilisateur poursuit normalement sa conversation après une revue, avec ou san
    **Alors** le refus est explicite, le travail et les preuves d'approbation restent conservés, et aucun contexte fournisseur vide n'est présenté comme une continuation réussie
    **Et** ce cas négatif ne remplace pas la réussite des deux parcours normaux prouvés par le harnais réel
 
-## Limites
+## À préserver
 
 - Continuation normale dans le runtime courant, sans panne ni redémarrage du backend : la récupération durable reste sty-103, sans ajout implicite de critères à cette story.
 - Les résolutions, confirmations de nouvelle base et corrections de contrôle restent sty-102 ; cette tranche fournit la continuité nécessaire à leurs échanges, sans revendiquer leur preuve intégrée.

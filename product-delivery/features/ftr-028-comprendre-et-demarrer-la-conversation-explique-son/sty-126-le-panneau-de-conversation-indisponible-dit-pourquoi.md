@@ -26,7 +26,7 @@ Cette story remplace la phrase unique du panneau de conversation indisponible pa
 - `req-102#ac6` « La lecture de la découverte échoue »
 - `req-102#ac7` « Le même panneau pour tout membre »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'activation technique de la conversation et les réglages du serveur, qui restent à `ftr-015`.
 - À ne pas modifier : la conversation disponible, ses messages et son champ de saisie.

@@ -25,7 +25,7 @@ Le product owner ne voit jamais une page blanche : un chargement montre des bloc
 - `req-071#ac5` « Un seul message d'état »
 - `req-071#ac6` « La lecture échoue »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les phrases fixées par `req-016#ac2`, `req-015#ac3` et `req-028#ac3` à `req-028#ac5` ; les identifiants de test des écrans déjà livrés (`sc-003`).
 

@@ -31,7 +31,7 @@ Un membre retrouve la progression à jour dans la navigation et sur l'accueil de
    **Alors** l'accueil et la navigation utilisent la même réponse, sans requêtes périodiques concurrentes pour ces deux emplacements
    **Et** après changement d'espace, une ancienne réponse ne remplace jamais la progression du nouvel espace
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la mise en page des écrans de lecture des artefacts.
 - Cette tranche fournit le rafraîchissement du front, pas la preuve de fraîcheur distante de req-047#ac7, détenue par sty-093.

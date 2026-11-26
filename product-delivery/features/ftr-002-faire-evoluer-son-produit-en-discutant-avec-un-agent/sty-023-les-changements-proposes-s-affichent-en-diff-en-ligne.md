@@ -33,7 +33,7 @@ Un product owner ou un business analyst relit, dans l'écran de relecture de la 
    **Alors** l'écran dit qu'il n'y a aucun changement à relire
    **Et** ni « Valider et enregistrer le commit » ni « Terminer et publier » ne peuvent être déclenchés
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la branche principale du vault, qui ne change qu'à « Terminer et publier » (sty-024).
 

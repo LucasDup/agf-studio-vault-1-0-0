@@ -58,7 +58,7 @@ Le guide de premier usage liste les repositories déclarés dans son étape des 
    **Étant donné** la liste de l'étape
    **Alors** chaque ligne nomme son repository et son état pour un lecteur d'écran, les boutons sont atteignables au clavier, et les messages d'état sont annoncés (`role="status"`)
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la page « Connaissances reliées » (sty-139) ; le calcul des états, qui est celui du back (sty-142, sty-143) ; les branches principales (st33 : rien n'est montré).
 

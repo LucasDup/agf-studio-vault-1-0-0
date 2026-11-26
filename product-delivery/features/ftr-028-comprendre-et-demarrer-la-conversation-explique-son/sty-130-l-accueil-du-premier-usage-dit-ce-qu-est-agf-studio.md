@@ -26,7 +26,7 @@ Cette story ajoute en tête de l'accueil un bloc de bienvenue qui dit en quelque
 - `req-103#ac7` « Afficher le bloc ne bloque rien et n'envoie rien »
 - `req-103#ac8` « Un geste sans cible est omis »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la reprise du travail et son calcul (`req-082`), et la progression de l'espace (`req-047`).
 - À ne pas modifier : le guide de mise en route en quatre étapes de `ftr-004`, que le bloc précède sans le refaire.

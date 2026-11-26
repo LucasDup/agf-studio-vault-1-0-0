@@ -23,7 +23,7 @@ Un membre de l'équipe qui colle un mauvais jeton lit pourquoi la connexion est 
 - `req-058#ac4` « GitHub injoignable, en erreur ou à sa limite de requêtes »
 - `req-058#ac9` « Un jeton vide ou entouré d'espaces »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la connexion par un jeton valide (sty-051).
 - À ne pas modifier : le jeton collé n'est jamais renvoyé ni journalisé, même quand il est refusé.

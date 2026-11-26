@@ -29,7 +29,7 @@ La route du journal couvre les cas limites : vault sans entrée, entrée sans da
 - `req-026#ac11` « Une entrée dont l'artefact d'origine n'existe plus »
   Partie livrée : l'indication d'origine introuvable dans la réponse.
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ordre du plus récent au plus ancien de `sty-062`.
 

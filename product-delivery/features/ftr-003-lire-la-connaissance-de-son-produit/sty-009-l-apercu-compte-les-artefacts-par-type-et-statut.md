@@ -23,7 +23,7 @@ Un product owner ouvre son vault et voit le nombre d'artefacts par type et par s
 - `req-030#ac3`
 - `req-030#ac4`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la liste des artefacts et son classement.
 

@@ -41,7 +41,7 @@ Pour ID04-F1, contrôler séparément l'ordre des réponses HTTP de deux restaur
 
 Avec une lecture de X en attente, exercer séparément la fermeture de X avec un voisin, la fermeture du dernier onglet vers l'aperçu, la sélection de Y et la fermeture puis réouverture de X. Pour chaque action, livrer ensuite un succès puis, dans un cas distinct, une erreur de l'ancienne lecture ; vérifier l'absence de réouverture ou de sélection imposée, de remplacement du panneau courant et de déplacement du focus ou de la lecture. Pour X rouvert, faire aboutir la nouvelle lecture avant l'ancienne et vérifier que son résultat reste affiché. Conserver le cas déjà prévu de réponse de l'espace A après ouverture de B. Ces contrôles portent sur les résultats visibles, sans imposer de mécanisme de gestion des lectures.
 
-## Limites
+## À préserver
 
 - Aucun stockage persistant ni conversation ajoutée. Le retour navigateur reste fonctionnel après fermeture d'un onglet.
 

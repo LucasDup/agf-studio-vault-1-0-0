@@ -28,7 +28,7 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
    **Quand** un outil de validation OpenAPI le lit
    **Alors** il le déclare valide
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le fichier de contrat de la feature, qui reste la source de la forme du contrat.
 - À ne pas modifier : les routes de lecture des artefacts décrites par ftr-003.

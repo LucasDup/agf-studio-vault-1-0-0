@@ -20,7 +20,7 @@ Cette story laisse masquer le bloc de bienvenue, retient ce choix dans le naviga
 
 - `req-103#ac6` « Masqué, puis retrouvé »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le contenu du bloc et ses gestes, posés par la story précédente.
 - Aucune écriture dans le vault ni dans le back end pour retenir le masquage : la mémoire est propre au navigateur et à l'espace (`prd#d54`).

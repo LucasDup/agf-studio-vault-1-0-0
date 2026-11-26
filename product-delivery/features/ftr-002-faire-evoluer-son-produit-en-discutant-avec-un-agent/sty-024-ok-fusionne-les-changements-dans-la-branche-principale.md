@@ -56,7 +56,7 @@ Un participant demande « Terminer et publier » dans l'écran de relecture et r
    **Alors** la demande est refusée en disant ce qui manque
    **Et** rien n'est fusionné et aucun mode « local seul » n'est activé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les repositories de code, qui ne sont jamais écrits.
 

@@ -41,7 +41,7 @@ Un product owner ou un business analyst arrive dans son espace à l'ouverture de
    **Et** l'écran « Choix du vault » ne s'affiche pas
    **Et** aucun artefact de « DEF » n'est affiché
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la liste des artefacts, la page d'un artefact et son historique.
 

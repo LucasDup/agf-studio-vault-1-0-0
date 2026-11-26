@@ -49,7 +49,7 @@ Le membre voit son guide de premier usage à l'ouverture de l'espace, avec ses q
    **Étant donné** une étape à faire ouverte
    **Alors** elle dit en une phrase ce qui la fait passer faite et propose un accès vers l'écran où cela se fait (connexions : la saisie des jetons ; repositories liés : la page « Connaissances reliées » ; inbox et démarrage : une nouvelle conversation) `[hypothèse]` pour les phrases
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les écrans propres à chaque étape (jetons, repositories, inbox, PRD) ; la liste des repositories déclarés et ses boutons « Lier » (sc-012 st15 à st34), qui attendent req-066 ; le calcul des étapes, qui est celui du back (sty-137).
 

@@ -54,7 +54,7 @@ Cette story de livraison fournit le chiffrement partagé consommé par les crede
    **Alors** aucun marqueur n'est exposé et aucune clé n'est enregistrée dans un fichier ou un composant de session
    **Et** le profil local existant démarre sans clé de chiffrement puisque cette fondation ne l'active pas ; seul le consommateur explicite exige ses clés.
 
-## Limites
+## À préserver
 
 - Ni MongoDB, ni API de credentials, ni écriture de conversation : leurs services restent les seuls écrivains. La présence d'un primitive chiffrante ne prouve pas que tous leurs champs sont déjà chiffrés.
 - La forme de l'AAD et le contrat interne restent soumis à la revue indépendante avant ready ; la clé ne vient jamais d'une valeur par défaut commitée.

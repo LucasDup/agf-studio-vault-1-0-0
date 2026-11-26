@@ -37,7 +37,7 @@ Quand « OK » ne peut pas aboutir, le participant lit la cause dans la conversa
    **Et** le participant peut demander à l'agent de corriger, et les changements corrigés sont à relire et à approuver comme un nouveau commit
    **Et** « Terminer et publier » est de nouveau possible
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la branche principale du vault, qui reste telle qu'elle était après un blocage.
 

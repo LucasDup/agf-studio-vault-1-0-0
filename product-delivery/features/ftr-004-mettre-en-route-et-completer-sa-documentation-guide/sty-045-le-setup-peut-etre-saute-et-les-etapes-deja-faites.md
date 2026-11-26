@@ -31,7 +31,7 @@ Un utilisateur saute son guide pour lui seul et le reprend depuis la navigation 
    **Quand** un membre de l'espace ouvre l'accueil
    **Alors** la progression de l'espace est visible
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'état des étapes faites, que le saut ne défait pas.
 

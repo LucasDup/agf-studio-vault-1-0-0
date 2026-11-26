@@ -38,7 +38,7 @@ Cette story de livraison applique le contrat interne métier, nécessaire aux co
    **Quand** le contrôle de contrat et les tests de cas limites sont lancés
    **Alors** ils valident chaque opération, les deux variantes check et les refus sans activer le runtime
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

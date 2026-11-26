@@ -48,7 +48,7 @@ Quand la session d'un membre se ferme pendant un tour, le tour s'interrompt sans
    **Quand** les conteneurs de la conversation sont inspectés
    **Alors** aucun ne porte le jeton de la session fermée, ni dans son environnement ni dans sa configuration
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la fermeture d'une session par déconnexion, expiration ou nouvelle connexion, livrée par `ftr-007` (sty-053).
 - À ne pas modifier : la rétention du pod, le commit de travail sur la ref `agf-studio/conv-{id}/draft` et la fermeture explicite d'une conversation (sty-104).

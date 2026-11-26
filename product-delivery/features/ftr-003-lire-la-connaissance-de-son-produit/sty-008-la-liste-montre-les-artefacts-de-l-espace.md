@@ -30,7 +30,7 @@ Un product owner ou un business analyst voit, de l'écran du vault au back end, 
    **Alors** la réponse est une erreur qui nomme le vault
    **Et** aucun artefact d'un autre vault n'est renvoyé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les fichiers du vault, qui ne se lisent que par les scripts d'agf-method.
 

@@ -40,7 +40,7 @@ Le navigateur choisit explicitement la famille durable et conserve tous ses parc
    **Quand** les parcours sont vérifiés en vues étroite et large
    **Alors** la découverte ne les mélange pas, les contrôles d'accès restent efficaces et le mode éphémère conserve ses comportements livrés
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

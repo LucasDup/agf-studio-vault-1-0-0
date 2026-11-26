@@ -24,7 +24,7 @@ Cette story reprend le libellé et le contrôle d'explication de la balle traça
 - `req-107#ac4` « Un statut hors des familles du design garde son mot »
 - `req-105#ac3` « L'explication d'une transition dit ce qu'elle demande » — la part livrée est celle de l'historique d'un artefact.
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les couleurs et les familles de la pastille (`req-070`, `req-017`), ni le choix d'un statut par la pastille de l'aperçu.
 - À ne pas modifier : le texte et les sources de l'explication, posés par la balle traçante ; cette tranche les affiche, elle ne les réécrit pas.

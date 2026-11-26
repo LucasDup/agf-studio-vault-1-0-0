@@ -44,7 +44,7 @@ Sur un poste dont la connexion est éteinte, le back end lit les jetons GitLab d
    **Quand** il démarre
    **Alors** il démarre sans contrôler de jeton, et les jetons restent ceux du document de l'espace
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la saisie des jetons GitLab, qui n'existe pas connexion éteinte (`session`, `spaces` et `space-gitlab-tokens` répondent `404` `login-disabled`).
 - À ne pas modifier : le démarrage du profil éphémère actuel, qui ne contrôle aucun jeton GitLab.

@@ -38,7 +38,7 @@ Quand le lien est ouvert
 Alors la question est visible sans dépendre des seuls titres Markdown
 ```
 
-## Limites
+## À préserver
 
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 

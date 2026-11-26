@@ -46,7 +46,7 @@ Sur un poste avec Docker et un jeton Copilot, l'équipe montre que le vrai Copil
    **Alors** le jeton est lu depuis l'entrée standard, sans argument ni variable posée avant le lancement
    **Et** le jeton n'est exporté que dans l'environnement du processus du CLI, pas dans celui de l'entrypoint ni d'un autre processus du conteneur
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les fichiers du vault, que le code d'agf-studio n'écrit jamais.
 - Cette story est la porte de recette de la tranche locale de ftr-002 : elle n'est pas un test unitaire et ne peut être faite que sur un poste avec Docker, l'image de session et un jeton Copilot.

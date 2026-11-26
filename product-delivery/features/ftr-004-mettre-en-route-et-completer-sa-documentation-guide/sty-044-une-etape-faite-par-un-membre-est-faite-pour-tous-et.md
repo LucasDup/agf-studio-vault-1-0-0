@@ -37,7 +37,7 @@ Le guide calcule les étapes à partir de l'état actuel de l'espace, commun aux
    **Alors** le setup reprend à l'étape inbox
    **Et** l'étape démarrage reste montrée comme faite
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ordre des étapes de `sty-043`.
 

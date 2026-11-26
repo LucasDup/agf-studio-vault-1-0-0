@@ -43,7 +43,7 @@ Le front reprend les écarts restés après la vague maquette (libellés d'état
    **Étant donné** `ci/lint`
    **Alors** sa base de violations ne compte que les violations présentes et le message « baselined violation fixed » n'apparaît plus
 
-## Limites
+## À préserver
 
 - À ne pas modifier : tout nouveau comportement ; les tokens de `tokens.css` ; les routes et le gabarit du rail (`app.routes.ts`, `workspace.component.html`).
 

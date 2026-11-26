@@ -34,7 +34,7 @@ Cette story de livraison applique côté front l'évolution compatible de l'inte
    **Alors** aucune opération, aucun schéma ni aucune valeur du fichier n'a changé
    **Et** le front traite `dependency-unavailable` comme une cause inconnue, et son retrait du contrat revient à `sty-124` (`ftr-028#d20`)
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le texte et les éléments du panneau d'indisponibilité, qui appartiennent à la story du panneau.
 - À ne pas modifier : la lecture des autres champs de la découverte (`mode`, `activation`) et des autres routes de conversation.

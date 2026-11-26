@@ -39,7 +39,7 @@ Un utilisateur du poste, connexion éteinte et jeton du vault configuré, voit �
    **Alors** rien n'est fusionné et les changements restent à relire
    **Et** la conversation dit que le jeton du vault est à corriger dans la configuration du poste, sans écran de saisie
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la conversation connexion éteinte sans jeton du vault, qui fusionne sans push (`ftr-002`).
 - À ne pas modifier : les credentials git du poste, clé SSH et credential helper, qui ne servent jamais.

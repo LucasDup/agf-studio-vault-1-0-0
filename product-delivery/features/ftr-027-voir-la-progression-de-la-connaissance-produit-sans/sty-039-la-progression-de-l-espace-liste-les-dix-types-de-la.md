@@ -38,7 +38,7 @@ Un membre voit sur l'accueil les dix types de la connaissance produit avec leurs
    **Mais** sans liaison pour le vault affiché, le front indique « Aucun espace lié à ce vault », sans comptes ni choix du premier vault
    **Et** un trigramme dupliqué ou un vault inconnu donne « Progression indisponible », sans comptes, chemin ni secret
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les routes de lecture des artefacts et le contrat `vault-overview`.
 - À ne pas modifier : les types de la livraison (feature, story, spike, bug), qui ne comptent pas dans la progression.

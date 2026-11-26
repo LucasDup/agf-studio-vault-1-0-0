@@ -39,7 +39,7 @@ Le membre ouvre une page « Mes conversations » qui liste les conversations dur
    **Étant donné** un profil où les conversations durables ne sont pas disponibles
    **Alors** la page le dit en place, avec le même panneau que le panneau de conversation
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ouverture d'une conversation par son adresse ; la rétention et le refus de reprise échue (sty-028) ; le rail.
 

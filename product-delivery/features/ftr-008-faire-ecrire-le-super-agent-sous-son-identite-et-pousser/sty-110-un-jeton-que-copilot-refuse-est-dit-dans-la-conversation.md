@@ -43,7 +43,7 @@ Un membre dont le jeton est refusé par Copilot voit la conversation dire que Co
    **Alors** la lecture des refus est décrite et rend la refusal écrite avec l'état final de l'opération, sans rien changer aux routes et aux schémas de la base
    **Et** une conversation d'un autre membre ou d'un compte retiré de la liste répond comme les autres routes de la conversation
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le message d'un refus de modèle, d'une politique d'organisation ou d'un CLI absent, ni le profil éphémère.
 - À ne pas modifier : `ErrorCode` du profil éphémère, ni `Operation`, `Event`, `Message`, `Snapshot` et `Problem` de la base, qui restent fermés.

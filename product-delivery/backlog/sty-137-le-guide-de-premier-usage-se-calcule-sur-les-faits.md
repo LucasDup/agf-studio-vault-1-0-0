@@ -60,7 +60,7 @@ Le back end calcule le guide de premier usage de chaque membre, ses quatre étap
    **Quand** le back end redémarre
    **Alors** le `state` du membre reste saute ; l'état est rangé par espace et par membre dans un fichier sous le dossier des données du poste (`~/.agf-studio` par défaut, configurable) `[hypothèse]`, jamais dans le vault
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'étape « repositories liés », qui reste à faire tant que req-066 n'est pas livré (aucun clone de repository de code n'existe) ; la relecture du remote toutes les 60 s (req-046#ac2, second alinéa) ; les étapes « lier un espace Neurones » (ftr-009) ; le dépôt de fichiers joints (req-067).
 

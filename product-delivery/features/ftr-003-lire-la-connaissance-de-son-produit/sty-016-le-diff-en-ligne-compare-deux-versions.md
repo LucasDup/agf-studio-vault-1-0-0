@@ -24,7 +24,7 @@ Un product owner choisit deux versions dans l'historique d'un artefact et lit le
 - `req-025#ac4` — le changement de statut seul ; les autres champs du frontmatter attendent la réponse à `ftr-003#q1`
 - `req-025#ac5`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la liste des modifications de l'artefact.
 

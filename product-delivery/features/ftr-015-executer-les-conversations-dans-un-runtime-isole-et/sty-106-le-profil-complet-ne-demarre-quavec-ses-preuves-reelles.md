@@ -40,7 +40,7 @@ L'utilisateur active explicitement le profil complet seulement après les vérif
    **Quand** les parcours de lancement, lecture et conversation sont exécutés
    **Alors** aucun Mongo implicite, migration de session ou nouveau conteneur complet n'est activé et les tests de non-régression passent
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

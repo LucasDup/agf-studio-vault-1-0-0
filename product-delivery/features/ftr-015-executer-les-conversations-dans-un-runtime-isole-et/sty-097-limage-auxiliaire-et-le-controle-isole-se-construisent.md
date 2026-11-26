@@ -43,7 +43,7 @@ Cette story de livraison fournit les images et la vérification Docker sans lesq
    **Quand** la nouvelle image est ajoutée
    **Alors** ses versions et son protocole ne sont pas remplacés par un harnais maison
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

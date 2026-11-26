@@ -43,7 +43,7 @@ Un membre dont « OK » ne peut pas aboutir (push refusé, branche distante illi
    **Et** la rotation finie, la refusal est `vault-token-replaced` et les changements relus restent à relire
    **Et** si la sonde du nouveau jeton le refuse, le pod et le travail sont gardés et la refusal est `vault-token-rejected`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le push d'un « OK » qui réussit et la fusion annoncée seulement après le push (sty-111).
 - À ne pas modifier : la saisie et l'affichage des jetons GitLab de l'espace (`ftr-007`) ; cette tranche y mène seulement par un accès direct.

@@ -36,7 +36,7 @@ Un bloc ```mermaid du corps d'un artefact est dessiné comme un diagramme, dans 
    **Alors** le moteur de dessin est servi par l'application elle-même, chargé seulement quand un diagramme est présent
    **Et** la taille du bundle initial ne change pas
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la coloration du code des autres langages ; le rendu du diff et de l'historique.
 

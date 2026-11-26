@@ -33,7 +33,7 @@ Story de livraison sans requirement propre : elle installe dans les styles globa
    **Quand** la construction du front est lancée
    **Alors** elle réussit
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les écrans déjà livrés (liste, page, liens, historique, repositories liés).
 

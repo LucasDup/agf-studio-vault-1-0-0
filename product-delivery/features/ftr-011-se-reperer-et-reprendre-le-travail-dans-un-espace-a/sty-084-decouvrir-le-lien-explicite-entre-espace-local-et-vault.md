@@ -57,7 +57,7 @@ Et il annonce la perte des conversations avec conservation des fichiers et commi
 Et il propose une nouvelle conversation sans interface de récupération inventée
 ```
 
-## Limites
+## À préserver
 
 Pas de ftr-004, clonage, provisionnement, authentification, stockage de conversation ni déplacement de fichiers. L'interface est additive ; absence de découverte ne vaut jamais autorisation de fabriquer un espace. Le runtime épinglé et sa preuve fournisseur de backend45 restent un travail distinct, réutilisable sans attendre cette interface.
 

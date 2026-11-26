@@ -49,7 +49,7 @@ Cette seconde moitié de la livraison des images de session est une story de mis
    **Quand** les contrôles de la conversation locale et du profil complet (`ci/local-chat-test`, `ci/local-full-test`) et les tests marqués `testcontainers` s'exécutent
    **Alors** chacun se termine avec le code 0
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'isolation des deux conteneurs, leurs identités, les secrets qu'ils reçoivent ou non et le réseau du pod (adr-028), et la façon dont le démarrage refuse un outil de version différente.
 - À ne pas modifier : les images de session déjà construites sur la méthode 0.11.0, qui restent sur la machine tant que personne ne les retire.

@@ -73,7 +73,7 @@ L'utilisateur interrompt le tour en cours d'une conversation durable : le back e
    **Alors** la route admet la demande avec 202 et une Operation, qui devient blocked de cause review-outdated
    **Et** aucun commit ni aucun push n'est créé, et l'approbation existante, la revue et la conversation sont inchangées
 
-## Limites
+## À préserver
 
 - c8 est la garde de l'approbation durable (ftr-015#q3) : elle ne change ni la route ni le schéma, et sty-100, qui possède l'approbation, n'est pas remaniée.
 - À ne pas modifier : l'interruption éphémère de la famille v1 et ses consommateurs.

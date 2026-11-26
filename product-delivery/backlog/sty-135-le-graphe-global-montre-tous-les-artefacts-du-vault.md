@@ -43,7 +43,7 @@ Le critère ac8 (droits de la tranche partagée) n'est pas livré par cette tran
    **Alors** chaque point reçoit le focus avec le nom de son artefact, Entrée l'ouvre
    **Et** un complément textuel replié liste chaque artefact avec ses liens
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le graphe local d'un artefact (req-022) ; le contrat asynchrone `vault-graph.yaml` de ftr-016, non réalisé par cette tranche.
 - Aucun filtre par type ou statut (req-023, hors périmètre).

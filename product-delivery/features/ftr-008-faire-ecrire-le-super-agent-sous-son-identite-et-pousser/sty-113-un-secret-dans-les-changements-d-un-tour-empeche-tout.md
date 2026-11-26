@@ -42,7 +42,7 @@ Un membre dont le super agent a écrit un secret dans les changements d'un tour 
    **Quand** le tour se termine
    **Alors** la relecture et l'approbation se passent comme avant
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la relecture exacte, l'approbation et le commit déterministe de sty-100 quand il n'y a aucun secret.
 - À ne pas modifier : le profil éphémère, dont le contrôle des secrets dit déjà le fichier et la vérification qui l'a refusé.

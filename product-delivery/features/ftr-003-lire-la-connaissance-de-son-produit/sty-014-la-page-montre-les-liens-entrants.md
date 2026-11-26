@@ -23,7 +23,7 @@ Un product owner voit, dans le panneau latéral de la page d'un artefact, les ar
 - `req-021#ac3`
 - `req-021#ac4`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les liens sortants et le reste de la page, qui s'affichent même quand les liens entrants sont indisponibles.
 

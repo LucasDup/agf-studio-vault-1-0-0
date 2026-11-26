@@ -50,7 +50,7 @@ Quand le limiteur de lectures de la méthode refuse une lecture, le journal du b
    **Alors** il attend au moins 5 secondes `[hypothèse]` avant la relecture suivante
    **Et** il n'enchaîne jamais deux relectures sans délai
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les valeurs du limiteur (places, file, agrégations), les échéances (adr-015, adr-011) et le code de réponse des lectures.
 - À ne pas modifier : la règle « complet ou indisponible », aucun résultat partiel n'est rendu.

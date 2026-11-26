@@ -23,7 +23,7 @@ Un product owner voit, à côté de la page d'un artefact, les artefacts vers le
 - `req-020#ac3`
 - `req-020#ac4`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le reste de la page de l'artefact, qui s'affiche même quand les liens sont indisponibles.
 

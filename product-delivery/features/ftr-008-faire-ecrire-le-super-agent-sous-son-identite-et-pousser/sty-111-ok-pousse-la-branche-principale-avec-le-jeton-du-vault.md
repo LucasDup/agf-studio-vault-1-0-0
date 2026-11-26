@@ -40,7 +40,7 @@ Un membre connecté qui clique sur « OK » voit sa conversation fusionnée et l
    **Alors** aucun push n'est tenté
    **Et** l'opération reste bloquée avec sa cause, sans fusion annoncée
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le rebase, la confirmation de la nouvelle base, le contrôle de cohérence et la reprise après redémarrage, livrés par sty-101, sty-102 et sty-103.
 - À ne pas modifier : le clone de lecture des espaces du profil éphémère, qui garde son jeton lu par le nom de variable déclaré.

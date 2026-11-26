@@ -32,7 +32,7 @@ Le premier PRD approuvé et fusionné termine l'étape démarrage, puis le guide
    **Alors** le type PRD est à faire
    **Et** l'étape démarrage n'est pas montrée comme faite
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la relecture des changements et la fusion sur « OK » de `ftr-002`.
 

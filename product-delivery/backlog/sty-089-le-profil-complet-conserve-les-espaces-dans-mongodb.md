@@ -50,7 +50,7 @@ Story de livraison partagée par ftr-007 et ftr-015 : le back end dispose de la 
    **Alors** le second espace reste inchangé
    **Et** les autres champs du premier espace sont conservés
 
-## Limites
+## À préserver
 
 - Aucun endpoint de credentials ni valeur de token n'est ajouté par cette story ; leur chiffrement appartient à sty-055.
 - L'activation du runtime complet dépend de ftr-015 ; cette fondation ne doit pas remplacer le profil local par une variante partiellement persistante.

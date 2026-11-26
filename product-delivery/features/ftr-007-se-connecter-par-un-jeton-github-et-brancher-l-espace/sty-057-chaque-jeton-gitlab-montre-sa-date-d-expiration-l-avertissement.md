@@ -27,7 +27,7 @@ Un membre de l'espace démo voit la date d'expiration des deux jetons GitLab, es
 - `req-045#ac7` « Un jeton qui expire aujourd'hui »
 - `req-043#ac8` « Un jeton qui ne se déchiffre plus »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la saisie et les refus des jetons (sty-055).
 - À ne pas modifier : la valeur d'un jeton n'est jamais affichée, même pour un jeton à saisir de nouveau.

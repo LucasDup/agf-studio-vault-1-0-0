@@ -41,7 +41,7 @@ Alors elle est refusée sans commit ni fuite du secret
 Et aucun outil de l’agent ne peut contourner le propriétaire backend des opérations Git
 ```
 
-## Limites
+## À préserver
 
 Six contrôles ; une tranche de comportement complète avant la publication de sty-081. Aucun moteur de propositions en base, aucun SDK fictif, aucun commit par tour. Les preuves incluent une mutation de chaque source de la révision et l’égalité de l’arbre du commit avec l’index relu ; elles restent à produire.
 

@@ -26,7 +26,7 @@ Permettre de masquer les panneaux de lecture et de conversation, de retrouver la
 - `req-079#ac8` — Rouvrir sans notification automatique.
 - `req-079#ac9` — Rechercher pendant que seule la conversation est visible.
 
-## Limites
+## À préserver
 
 La mémoire reste limitée à l’espace ouvert ; aucun brouillon n’est promis après rechargement ou reconnexion. Une lecture devenue introuvable ne conserve pas un ancien corps comme contenu courant. Le changement de contexte reste explicite selon adr-021.
 

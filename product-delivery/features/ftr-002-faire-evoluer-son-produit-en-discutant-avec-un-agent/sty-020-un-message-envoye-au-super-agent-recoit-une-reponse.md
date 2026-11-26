@@ -39,7 +39,7 @@ Un product owner ou un business analyst ouvre une conversation, envoie un messag
    **Quand** le super agent répond
    **Alors** les fragments de la réponse apparaissent dans la conversation avant la fin de la réponse
 
-## Limites
+## À préserver
 
 La story est restreinte à c1 à c4 : les anciens c5 à c9 (preuves avec le vrai CLI, le vrai SDK et l'entrypoint) sont dans sty-086, la démonstration réelle. La question q2 est en partie périmée (la route de relecture existe). Le prototype e76f2c4 est une base de réutilisation, pas une intégration acceptée. Les fixtures déterministes doivent exercer la frontière du SDK réel ; un aller-retour auprès du fournisseur authentique est une preuve séparée. Le transport /agent-script de l’ancien harnais reste non confirmé et ne justifie aucun adaptateur factice en production. Les observations historiques de q2 sont conservées, mais son hypothèse de transport ne prescrit pas une nouvelle route de production.
 

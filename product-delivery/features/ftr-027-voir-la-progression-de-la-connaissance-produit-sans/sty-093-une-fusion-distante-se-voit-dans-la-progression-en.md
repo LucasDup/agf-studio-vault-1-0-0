@@ -31,7 +31,7 @@ Un membre déjà sur l'espace voit les artefacts fusionnés depuis un autre post
    **Alors** l'indisponibilité remplace les comptes conformément au contrat
    **Et** après rétablissement la progression retrouve les vrais comptes sans recharger toute l'application
 
-## Limites
+## À préserver
 
 - La preuve ne peut pas remplacer le remote par une réponse HTTP simulée ni modifier seulement le clone local.
 - La somme des intervalles de 30 secondes n'est pas une preuve : admission, lecture et affichage font partie des 60 secondes observées.

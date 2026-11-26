@@ -28,7 +28,7 @@ Story de livraison seule : elle applique l'évolution compatible du contrat `art
    **Quand** on lit la description d'un trait du graphe
    **Alors** le trait porte le sens du lien et la liste des champs qui le portent
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les routes `artifact`, `artifact-links` et `artifact-history` et leur comportement.
 

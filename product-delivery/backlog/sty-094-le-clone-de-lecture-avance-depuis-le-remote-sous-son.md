@@ -58,7 +58,7 @@ Cet enabler partagé de livraison donne au runtime et à la progression un clone
    **Alors** il obtient une preuve du HEAD servi sous le même verrou, ou un échec explicite, sans opération git concurrente sur ce clone
    **Et** une tête déjà atteinte réussit sans mutation supplémentaire ; aucune annonce de fusion n'est produite par cet enabler.
 
-## Limites
+## À préserver
 
 - Cette tranche réalise l'adapter de lecture et ses consommateurs ; la mesure navigateur de 60 secondes reste sty-093.
 - Les clones de code liés, les pods de session et les tokens persistants de la connexion ne sont pas ajoutés ; leur périmètre reste ftr-004, ftr-007 et ftr-015.

@@ -38,7 +38,7 @@ Cette story de livraison applique la nouvelle famille publique nécessaire au cl
    **Quand** les exemples négatifs et schémas sont vérifiés
    **Alors** les refus précèdent cache/SSE/mutation et les listes/messages sont paginés sans perte silencieuse
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

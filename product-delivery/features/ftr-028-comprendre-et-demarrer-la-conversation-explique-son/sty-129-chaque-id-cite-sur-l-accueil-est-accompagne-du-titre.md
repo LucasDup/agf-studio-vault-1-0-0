@@ -23,7 +23,7 @@ Cette story écrit à côté de chaque ID cité dans une invitation de l'accueil
 - `req-106#ac3` « Un ID inconnu reste un ID »
 - `req-106#ac4` « Un ID connu au titre illisible reste un ID lié »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la sélection des invitations, leur ordre et leur ouverture (`req-082`).
 - À ne pas modifier : les IDs cités dans le corps d'un artefact ou d'une conversation (`req-018`, `req-081`).

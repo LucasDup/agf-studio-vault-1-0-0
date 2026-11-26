@@ -34,7 +34,7 @@ Le back end reprend les écarts restés après la lecture du graphe global (jour
    **Quand** le développeur lance `ci/local-dev --vault <chemin> --space <trigramme>`
    **Alors** le back end démarre sur 127.0.0.1:8080 sur le profil local, sans Docker ni MongoDB, lit ce vault, et la commande dit comment lancer le front (`npm start`) ; le README le documente
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le contrat `getVaultGraph` ; le limiteur lui-même.
 

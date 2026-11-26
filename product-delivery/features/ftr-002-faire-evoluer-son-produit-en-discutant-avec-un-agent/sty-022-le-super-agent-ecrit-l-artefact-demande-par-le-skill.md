@@ -37,7 +37,7 @@ Quand l'utilisateur demande un artefact, le super agent prend la voix de l'agent
    **Quand** l'agent exécute le skill et ses commandes `uv run agf-method/scripts/…`
    **Alors** aucun appel d'outil de la session n'attend l'approbation d'une personne
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la branche principale du vault, que seule la fin de workflow « Terminer et publier » change (sty-024).
 

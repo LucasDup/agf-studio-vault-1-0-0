@@ -23,7 +23,7 @@ Un product owner ou un business analyst voit, de l'écran des repositories liés
 - `req-027#ac3`
 - `req-027#ac4` — le credential du remote est retiré comme `ftr-005#d20` le précise
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les fichiers du vault, qui ne se lisent que par les scripts d'agf-method.
 - À ne pas modifier : les routes de lecture des artefacts.

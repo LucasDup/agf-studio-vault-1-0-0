@@ -42,7 +42,7 @@ Une reprise après panne restaure la phase prouvée de la conversation et rend u
    **Quand** l'utilisateur consulte sa conversation
    **Alors** perdue et unknown sont distincts, aucun clone vide ne remplace le travail et aucune fusion concurrente ne contourne unknown
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 - La preuve de reprise ne couvre pas une reprise complète sur le démon réel avec un remote Git réel et l'image réelle du CLI, ni une seconde mort du back end au milieu d'une reprise sur le démon réel (les arrêts pendant reprise utilisent le double de démon) : ces preuves réelles restent à sty-106#c1. La garde 409 d'une approbation déjà existante pour le même reviewId est une question non bloquante de la feature (ftr-015#q3). Cette clôture ne vaut ni activation de req-089, dont req-089#ac2 reste cité par sty-104 et sty-105, ni clôture de ftr-015.

@@ -24,7 +24,7 @@ Le product owner voit chaque écran construit dans les couleurs, les polices et 
 - `req-068#ac4` « Un titre d'onglet par écran »
 - `req-068#ac5` « Un seul anneau de focus »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les identifiants de test des écrans déjà livrés (`sc-003`) ; le contenu et le comportement des écrans.
 

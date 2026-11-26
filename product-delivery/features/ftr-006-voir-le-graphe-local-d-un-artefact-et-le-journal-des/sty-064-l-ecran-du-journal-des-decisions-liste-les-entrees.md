@@ -42,7 +42,7 @@ Un écran, ouvert depuis la navigation, affiche le journal des décisions de l'e
    **Alors** l'écran du journal des décisions s'affiche
    **Et** le reste de la navigation est inchangé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la navigation existante, hors l'entrée qui ouvre le journal.
 - Hors périmètre : le filtre, la recherche, la pagination et l'écriture d'une entrée.

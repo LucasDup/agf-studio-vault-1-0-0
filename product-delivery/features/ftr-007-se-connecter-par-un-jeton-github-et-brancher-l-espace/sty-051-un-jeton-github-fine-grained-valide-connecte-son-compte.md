@@ -36,7 +36,7 @@ Un membre de l'équipe colle son jeton GitHub sur l'écran de connexion du poste
    **Quand** les réponses du back end et ses journaux sont lus
    **Alors** la valeur du jeton n'y figure nulle part
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les routes de lecture des artefacts et des repositories liés, qui restent ouvertes connexion éteinte.
 - À ne pas modifier : le comportement des conversations connexion éteinte (ftr-002).

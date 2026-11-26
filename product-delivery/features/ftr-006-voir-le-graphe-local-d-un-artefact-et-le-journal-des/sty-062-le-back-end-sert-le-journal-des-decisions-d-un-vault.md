@@ -31,7 +31,7 @@ La route du journal renvoie les décisions et les questions encore dans les arte
    **Quand** la lecture du journal est livrée
    **Alors** le code nomme cette lecture « provisoire » au sens d'`adr-015`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les routes `artifact-history` et `artifact-diff`.
 - Hors périmètre : le filtre, la recherche et l'écriture d'une entrée.

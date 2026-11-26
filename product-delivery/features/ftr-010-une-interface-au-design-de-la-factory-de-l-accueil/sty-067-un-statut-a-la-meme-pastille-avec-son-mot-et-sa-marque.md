@@ -21,7 +21,7 @@ Le product owner lit un statut sous la même pastille, avec son mot et la marque
 - `req-070#ac2` « La marque de chaque famille »
 - `req-070#ac3` « Un statut qui n'est dans aucune famille »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le code couleur par statut de `req-017` ; les identifiants de test des écrans déjà livrés (`sc-003`) ; le décompte par type de l'aperçu, que sty-069 écrit en pastilles (`req-070#ac1` et `req-070#ac4` sont vérifiés par sty-069, quand les quatre écrans portent la pastille).
 

@@ -31,7 +31,7 @@ Quand la rubrique est ouverte
 Alors elle indique son indisponibilité et propose Réessayer sans contenu générique ni configuration brute
 ```
 
-## Limites
+## À préserver
 
 Les critères des requirements restent entiers. Cette story ne vaut ni acceptation de la feature ni preuve de ses autres tranches. Les décisions de navigation et de reprise déjà acceptées restent applicables.
 

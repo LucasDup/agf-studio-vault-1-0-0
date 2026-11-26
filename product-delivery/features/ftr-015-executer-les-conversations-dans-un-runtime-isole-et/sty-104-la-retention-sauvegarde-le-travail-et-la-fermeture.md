@@ -60,7 +60,7 @@ Le runtime suspend puis reprend le travail conservé et clôt explicitement la c
    **Alors** l'état du nettoyage de la conversation reste pending, ou unknown quand une preuve manque, et devient completed seulement quand l'absence des deux refs propres à la conversation puis celle de chaque reste du pod est prouvée
    **Et** il devient failed quand une suppression est refusée avec preuve du refus, sans retirer la publication déjà prouvée
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 - La destruction du pod d'une conversation abandonnée n'a pas de source (c3 supprime les refs seulement) et celle du pod d'une conversation perdue relève de la reprise de sty-103 : ni l'une ni l'autre n'entre dans c6 et c7.

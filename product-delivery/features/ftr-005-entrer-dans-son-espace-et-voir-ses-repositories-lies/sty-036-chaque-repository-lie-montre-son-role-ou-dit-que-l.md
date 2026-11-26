@@ -28,7 +28,7 @@ Un product owner ou un business analyst lit le rôle de chaque repository lié, 
    **Et** sa ligne dit que l'architecture ne décrit pas ce repository
    **Et** les autres repositories gardent leur rôle
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le nom, le remote et la branche de chaque ligne.
 

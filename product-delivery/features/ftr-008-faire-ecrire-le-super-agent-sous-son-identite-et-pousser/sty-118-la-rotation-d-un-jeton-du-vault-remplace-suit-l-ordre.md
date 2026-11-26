@@ -53,7 +53,7 @@ Mise en place sans requirement : sty-112 ne peut refuser « OK » pour un jeton 
    **Alors** la rotation n'est pas lancée et le pod est gardé inchangé
    **Et** le résultat dit « bloqué » pour un jeton remplacé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la rétention du pod, la fermeture explicite et la rotation d'origine de sty-104 ; cette tranche s'appuie sur elles et ne les change pas.
 - La route de reprise (`POST resumptions`) est celle de sty-103 ; cette tranche ne la décrit pas, elle ne fait que la refuser tant qu'un travail gardé n'est pas poussé.

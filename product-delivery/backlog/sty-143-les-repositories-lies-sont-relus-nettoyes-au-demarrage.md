@@ -44,7 +44,7 @@ Le back end relit les remotes des repositories liés au moins toutes les 30 s, r
    **Étant donné** un repository en `echec`
    **Alors** la relecture suivante relance son clone `[hypothèse]`, comme le contrat le dit de l'état `echec`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la route `refresh` ; les branches principales (ftr-004#d30) ; le volume du profil partagé (architecture#q45) ; l'interface (sty-144).
 

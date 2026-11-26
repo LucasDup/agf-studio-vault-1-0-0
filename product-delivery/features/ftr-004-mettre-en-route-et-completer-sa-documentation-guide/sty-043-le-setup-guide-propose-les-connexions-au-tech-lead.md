@@ -26,7 +26,7 @@ Un utilisateur ouvre son propre guide sur la première étape non faite et peut 
    **Quand** un membre de l'espace ouvre le setup
    **Alors** le setup répond 503 (`space-setup-unavailable`) et aucune des quatre étapes n'est montrée à faire
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les écrans de connexion et de repositories liés, que le setup ne fait que relier.
 - À ne pas modifier : les artefacts du vault, que seule une conversation avec « OK » écrit (`adr-007`).

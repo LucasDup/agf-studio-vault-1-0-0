@@ -59,7 +59,7 @@ Alors les IDs et le contexte restent stables sans doublon ni perte silencieuse
 Et le masquage ou la déconnexion du client ne termine pas le tour
 ```
 
-## Limites
+## À préserver
 
 Le tour écrit dans la branche/worktree dédiés et termine sans commit automatique selon adr-024 (la version locale suit encore la règle remplacée telle qu'écrite : ARCHITECTURE.md, Écarts) ; contexte et rejeu restent ceux de cette story. L’approbation indexée appartient à sty-085.
 

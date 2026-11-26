@@ -54,7 +54,7 @@ Cette story de livraison fournit le protocole interne signé réutilisable par l
    **Alors** aucun marqueur ni corps brut ne s'y retrouve et un handler absent ne renvoie aucun succès simulé
    **Et** le workflow local existant et ses routes restent inchangés, sans dépendance à MongoDB ou au démarrage d'un pod réel.
 
-## Limites
+## À préserver
 
 - Cette tranche prouve le protocole avec un handler contrôlable ; les opérations git, les compteurs durables du producteur et la reprise de pods restent ftr-015. Les tests ne doivent pas être présentés comme la preuve d'isolation réelle de req-031.
 - Le contrat filaire proposé reste soumis à la revue indépendante avant ready ; le builder ne complète pas silencieusement les payloads métier non spécifiés.

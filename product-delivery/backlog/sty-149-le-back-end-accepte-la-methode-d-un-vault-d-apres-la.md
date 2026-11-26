@@ -57,7 +57,7 @@ Le back end accepte la méthode d'un vault à partir de la 0.13.0 quand ses sort
    **Alors** la clé est reconnue comme celle d'un `outcome`
    **Et** une clé `out-001` n'est celle d'aucun type
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le choix, l'ordre et la déduplication des invitations de la reprise (req-082#ac5) ; le plafond de quatre processus, la file et les échéances d'adr-015 ; les lectures du vault, qui restent fraîches.
 - À ne pas modifier : la réponse d'indisponibilité, qui garde sa forme : la cause se lit au journal seulement, aucun contrat n'est changé.

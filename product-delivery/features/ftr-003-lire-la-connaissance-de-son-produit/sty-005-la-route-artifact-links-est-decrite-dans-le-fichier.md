@@ -28,7 +28,7 @@ Story de livraison sans requirement propre : elle ajoute au fichier OpenAPI du b
    **Alors** il le déclare valide
    **Et** les routes déjà décrites n'ont pas changé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le fichier de contrat de la feature, ni les autres routes du fichier OpenAPI.
 

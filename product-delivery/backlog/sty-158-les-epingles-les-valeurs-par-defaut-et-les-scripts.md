@@ -49,7 +49,7 @@ Cette première moitié de la livraison des images de session est une story de m
    **Alors** il passe, sans Docker ni réseau
    **Et** aucun test ne nomme `0.11.0` hors de ceux qui affirment le refus d'une version plus ancienne que `0.13.0`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le démarrage refuse toujours un vault dont le manifeste annonce une autre version que celle de l'image, et refuse une version d'outil qui diffère de la version épinglée (adr-020).
 - À ne pas modifier : les preuves datées déjà enregistrées, qui restent ce qu'elles ont mesuré.

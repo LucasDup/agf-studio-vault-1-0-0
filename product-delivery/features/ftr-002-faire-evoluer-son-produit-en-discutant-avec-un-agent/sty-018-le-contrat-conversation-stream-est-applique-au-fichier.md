@@ -28,7 +28,7 @@ Story de livraison sans requirement propre : elle met dans le fichier OpenAPI du
    **Alors** il le déclare valide
    **Et** les routes déjà décrites ne changent pas
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le fichier de contrat de la feature, qui reste la source de la forme du contrat.
 

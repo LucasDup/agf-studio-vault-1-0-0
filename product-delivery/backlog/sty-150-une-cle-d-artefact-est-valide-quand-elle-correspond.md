@@ -41,7 +41,7 @@ Le back end valide une clé d'artefact contre les motifs des types de la méthod
    **Alors** la réponse est « indisponible », avec l'indisponibilité qui existe déjà
    **Et** la clé n'est jamais jugée valide par un repli permissif, ni jugée invalide à cause de l'indisponibilité
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les formes de clé que adr-015 donne en exemple (`cap-administration`, `sc-002`, `req-082`, `architecture`), qui restent valides avec la méthode 0.14.0 ; une forme valide ne prouve pas l'existence.
 - À ne pas modifier : le contrat de l'API, ses schémas de clé et les listes de types qu'il porte (type de connaissance d'une conversation, lignes de progression) : ils relèvent de la vague du contrat. L'égalité entre les motifs de clé du contrat et l'ancienne expression, affirmée par un test aujourd'hui, disparaît ici ; la story du contrat rétablit une assertion sur le motif lexical quand elle change le fichier.

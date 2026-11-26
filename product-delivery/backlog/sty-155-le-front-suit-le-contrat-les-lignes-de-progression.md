@@ -49,7 +49,7 @@ La page de progression affiche les lignes que le back end envoie, avec les libel
    **Alors** aucune occurrence ne reste, hors des jetons de design, des spécifications et des preuves datées de `ci/evidence/`
    **Et** les scripts de vérification de la connexion et celui de l'espace de travail de bureau portent une progression avec `outcome`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les statuts « vert » et « à faire » d'une ligne, le refus du type `journey` pour une conversation durable (une règle du produit), la carte de la méthode, la page d'un artefact et les références (sty-151).
 - Les stories du back end (sty-153 et sty-154) et celle-ci se livrent ensemble : le front d'aujourd'hui valide les lignes contre sa liste fixe de dix types et refuse un contexte qu'il ne liste pas, le back end d'après envoie d'autres lignes et refuse les anciens noms pluriels. Entre leurs fusions, la page de progression et un contexte nommé par le nom de type de la méthode ne sont pas censés fonctionner.

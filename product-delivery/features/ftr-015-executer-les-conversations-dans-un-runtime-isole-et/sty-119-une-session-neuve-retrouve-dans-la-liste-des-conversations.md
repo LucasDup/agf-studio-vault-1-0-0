@@ -45,7 +45,7 @@ Après un redémarrage du back end, une session neuve retrouve dans la liste les
    **Alors** toute la page échoue avec le refus d'origine
    **Et** aucune ligne n'est omise à la place de ce refus
 
-## Limites
+## À préserver
 
 - La route, le schéma et les champs de la liste ne changent pas ; le contrat dit déjà « conversations autorisées de l'espace ».
 - La reprise, sa règle de lecture et le rattachement d'une session neuve restent ceux de sty-103 (ftr-015#d27).

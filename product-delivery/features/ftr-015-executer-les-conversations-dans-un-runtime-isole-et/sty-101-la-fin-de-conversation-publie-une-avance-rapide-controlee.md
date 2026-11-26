@@ -41,7 +41,7 @@ L'utilisateur termine une conversation sans conflit et reçoit un résultat publ
    **Quand** l'opération est suivie
    **Alors** les gardes SHA empêchent l'écrasement, trois nouvelles tentatives au plus ont lieu quand permises, unknown bloque les autres fusions jusqu'à preuve
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 - Les cas de req-101 qui exigent un consentement humain (base changée à confirmer, conflit) ne sont pas prouvés par sty-101 : ils sont livrés et prouvés par sty-102, sous l'interface gelée par ftr-015#d25 ; l'exception de clôture acceptée est consignée ci-dessous. Cette clôture ne vaut ni acceptation complète de req-101 ou de req-032, ni clôture de ftr-015.

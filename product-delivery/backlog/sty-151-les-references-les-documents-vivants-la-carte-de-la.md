@@ -52,7 +52,7 @@ Le front reconnaît une référence d'artefact, un document vivant, la place d'u
    **Alors** le premier type envoyé, `bug`, est sélectionné
    **Et** le front ne nomme aucun type par défaut
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la forme de l'identifiant d'entrée d'une référence (`q` ou `d` suivi d'un entier), la résolution d'une question et l'ouverture dans le panneau central.
 - À ne pas modifier : les agents de la rubrique Équipe (ordre, portraits, nom construit depuis le propriétaire d'un type), la couleur des familles et des genres de statut, les libellés des groupes de l'aperçu : la méthode n'envoie pas de quoi les remplacer.

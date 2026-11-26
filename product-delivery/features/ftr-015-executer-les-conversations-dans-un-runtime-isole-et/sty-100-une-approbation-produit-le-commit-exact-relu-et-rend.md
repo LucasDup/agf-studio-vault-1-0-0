@@ -42,7 +42,7 @@ L'utilisateur relit son travail entier puis approuve un commit exact dont la pub
    **Quand** son push est accepté, rejeté ou sans réponse
    **Alors** le navigateur distingue pending-push, pushed prouvé et résultat inconnu, et le pod n'est pas détruit pour inactivité avant réconciliation
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 - La reprise complète après redémarrage et sa publication exactement une fois restent exigées et non prouvées dans sty-103 ; l'exception de clôture acceptée est consignée ci-dessous. La continuation normale du contexte fournisseur reste à prouver dans sty-107. Cette clôture ne vaut ni acceptation complète de req-032, req-088 ou req-089, ni clôture de ftr-015.

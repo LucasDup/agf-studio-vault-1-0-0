@@ -21,7 +21,7 @@ Cette story écrit avec chaque tuile et chaque compte de l'accueil l'unité et l
 - `req-104#ac1` « Une tuile dit ce qu'elle compte »
 - `req-104#ac3` « Un compte par type dit son type et son statut »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le regroupement des statuts en « en cours », « prévu » et « en vigueur » et la disposition des tuiles (`req-030`, `req-072`).
 - À ne pas modifier : le chiffre lui-même ; la somme des statuts annoncés est prouvée côté back end par `req-104#ac2`.

@@ -40,7 +40,7 @@ Quand il est lu au clavier et au lecteur d’écran
 Alors le contenu reste inerte, les commandes sont accessibles et les marqueurs restent lisibles dans le patch original
 ```
 
-## Limites
+## À préserver
 
 Les commits consultés sont ceux approuvés après relecture indexée, pas des commits automatiques par tour. La première vue d’approbation indexée est livrée par sty-085 ; cette story conserve la consultation historique et cumulée.
 

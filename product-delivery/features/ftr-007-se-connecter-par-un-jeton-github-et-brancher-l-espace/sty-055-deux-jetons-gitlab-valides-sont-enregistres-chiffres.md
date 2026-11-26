@@ -32,7 +32,7 @@ Un utilisateur de l'espace démo saisit le jeton du vault et le jeton du code da
    **Alors** aucun des deux jetons n'y figure en clair
    **Et** chaque jeton porte la version de la clé qui l'a chiffré
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'espace démo s'ouvre sans jeton GitLab, et les jetons déjà enregistrés ne changent que par une saisie qui réussit.
 - À ne pas modifier : la valeur d'un jeton n'est ni renvoyée par l'API ni journalisée.

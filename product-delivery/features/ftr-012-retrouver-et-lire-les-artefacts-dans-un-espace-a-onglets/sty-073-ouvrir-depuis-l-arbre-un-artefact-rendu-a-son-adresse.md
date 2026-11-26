@@ -32,7 +32,7 @@ Un membre parcourt l'arbre alimenté par le back end existant et ouvre une lectu
 
 Vérifier : tests front avec réponses liste/détail contrôlées pour erreurs, absence et ordre ; démonstration intégrée sur le back end et un vault de test avec document vivant, liens et ancre. Vérifier précédent/suivant et une adresse rechargée ; ne pas déclarer la preuve intégrée acquise sur des réponses simulées seules.
 
-## Limites
+## À préserver
 
 - Conserver les accès existants à l'aperçu, à la liste filtrée, aux repositories, au journal et à l'historique ; ne pas introduire de conversation factice.
 

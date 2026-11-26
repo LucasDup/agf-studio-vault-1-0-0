@@ -24,7 +24,7 @@ Le product owner lit la liste d'un espace en groupes repliés par type, ouvre ce
 - `req-073#ac4` « Survol et focus d'une ligne »
 - `req-073#ac5` « Un statut choisi réduit la liste »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le tri, le contenu et l'ouverture d'un artefact depuis une ligne (`req-015`, `req-016`, `req-019`) ; les identifiants de test de `sc-003`.
 - Les critères de `req-015`, `req-016` et `req-030` qui lisent une ligne s'entendent sur les lignes d'un groupe ouvert (`ftr-010#d1`).

@@ -22,7 +22,7 @@ Un product owner ou un business analyst lit quel espace ne s'ouvre pas et pourqu
 - `req-028#ac4`
 - `req-028#ac5`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'aperçu de l'espace qui s'ouvre (`req-028#ac2`).
 

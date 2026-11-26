@@ -59,7 +59,7 @@ Le builder remplace la validation générale des préfixes par les motifs connus
    **Et** chaque réponse de reprise respecte les dix secondes depuis son arrivée, nettoyage compris ; annulation et expiration retirent les tâches en file, terminent et récoltent les enfants avant de libérer leurs places, sans processus orphelin au scénario nominal de nettoyage
    **Et** une récolte système retardée garde sa place en quarantaine sans dépasser le plafond ; les comptes restent une requête indépendante et aucune liste partielle n’est servie.
 
-## Limites
+## À préserver
 
 - Aucune modification des critères acceptés de navigation, aucun envoi de message ni activation de capability.
 - Les comptes et leur filtre restent indépendants ; les tuiles de groupe ne deviennent pas des filtres.

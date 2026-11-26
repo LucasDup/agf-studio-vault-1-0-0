@@ -24,7 +24,7 @@ Un product owner ouvre l'historique d'un artefact et lit ses modifications, de l
 - `req-024#ac4`
 - `req-024#ac5`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la page de l'artefact, qui reste accessible quand le vault n'est pas un repository git.
 

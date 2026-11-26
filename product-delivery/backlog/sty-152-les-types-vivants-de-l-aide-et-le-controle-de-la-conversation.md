@@ -37,7 +37,7 @@ L'aide de la méthode marque comme vivants les types dont la règle d'identifian
    **Quand** le contrôle de la conversation vérifie la méthode
    **Alors** le contrôle échoue comme `method-incompatible`, comme aujourd'hui
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le chemin du document de produit et la compétence `agf-prd` que le contrôle attend, les libellés et les descriptions des types dans l'aide, les agents de l'aide.
 - À ne pas modifier : le registre et la règle d'acceptation eux-mêmes (sty-149), qu'elle applique sans les redéfinir.

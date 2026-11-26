@@ -24,7 +24,7 @@ Le product owner lit les différences entre deux versions d'un artefact comme le
 - `req-075#ac4` « Aller au passage changé suivant »
 - `req-075#ac5` « La frise garde le design »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le diff en ligne, ses pastilles de changement de statut et le cas sans différence (`req-025`) ; les dates de la frise en JJ/MM/AAAA (`req-064`) ; les identifiants de test de `sc-003`.
 

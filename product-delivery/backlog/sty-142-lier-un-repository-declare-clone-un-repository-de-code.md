@@ -73,7 +73,7 @@ Le back end liste les repositories que le vault déclare, clone en lecture seule
     **Alors** le jeton du code est la variable `AGF_STUDIO_GITLAB_CODE_TOKEN` du poste, lue sans la tranche runtime `[hypothèse]`, et `ci/local-dev` et le README disent comment la donner
     **Et** connexion allumée, le jeton est celui de l'espace (ftr-007)
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la relecture périodique du remote et l'avance du clone (req-066#ac3, ac11), le nettoyage au démarrage (ac10) et le retrait d'un repository que le vault ne déclare plus (ac12), portés par sty-143 ; les branches principales (ftr-004#d30 : `mainBranches` reste absent) ; l'étape « connexions » du guide (sty-137, inchangée) ; l'interface (sty-144) ; le volume du profil partagé (architecture#q45).
 

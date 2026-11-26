@@ -37,7 +37,7 @@ Quand le back end meurt avant d'avoir envoyé CLOSE pour une conversation fusion
    **Quand** le back end démarre
    **Alors** aucune de leurs refs n'est supprimée par ce mécanisme
 
-## Limites
+## À préserver
 
 - Cette story est obligatoire avant la production : sans elle, une conversation close dont le back end est mort avant CLOSE garde ses deux refs et un nettoyage unknown, sans rien qui puisse les supprimer (sty-104, limite acceptée).
 - La conversation perdue n'entre pas ici : sa reprise relève de sty-103.

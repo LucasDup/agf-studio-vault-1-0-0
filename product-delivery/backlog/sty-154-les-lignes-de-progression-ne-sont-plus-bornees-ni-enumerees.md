@@ -45,7 +45,7 @@ Le contrat ne borne plus à dix ni n'énumère les lignes de la progression, le 
    **Alors** la liste des lignes et la définition de « fait » portent chacune un tel commentaire
    **Et** aucun de ces éléments n'est présenté comme une valeur de la méthode
 
-## Limites
+## À préserver
 
 - À ne pas modifier : ce qui rend un artefact fait (les statuts de fin, la règle des opportunités promues, l'exclusion des artefacts retired et dropped), le délai de lecture, la progression indisponible qui ne marque aucun type à faire.
 - À ne pas modifier : le type de connaissance des conversations et la clé d'artefact du contrat (sty-153), et ce que le front affiche (sty-155).

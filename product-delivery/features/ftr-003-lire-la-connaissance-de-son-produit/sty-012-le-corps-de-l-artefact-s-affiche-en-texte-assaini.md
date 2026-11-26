@@ -23,7 +23,7 @@ Un product owner lit le corps markdown d'un artefact en texte mis en forme, sans
 - `req-018#ac3`
 - `req-018#ac4`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le frontmatter de la page, rendu par une autre story.
 

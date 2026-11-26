@@ -42,7 +42,7 @@ Dans la coque, le membre voit le raccourci clavier de chaque action qui en a un 
    **Étant donné** la palette de recherche ouverte
    **Alors** son pied indique « ↑ ↓ choisir · ⏎ ouvrir · Échap fermer »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le comportement du compositeur de conversation (Entrée envoie), la recherche elle-même (artefacts seulement).
 - Aucune nouvelle conversation par raccourci tant que ⌘N est réservé par le navigateur (src-013 §8.9).

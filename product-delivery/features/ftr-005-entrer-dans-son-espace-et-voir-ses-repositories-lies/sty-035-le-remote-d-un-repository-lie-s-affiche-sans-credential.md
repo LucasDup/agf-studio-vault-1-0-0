@@ -35,7 +35,7 @@ Un product owner ou un business analyst ne voit jamais l'identifiant ni le mot d
    **Quand** l'utilisateur ouvre l'affichage des repositories
    **Alors** la ligne de « api » montre le remote `git@example.org:produit/api.git`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : un remote sans credential, envoyé tel que le vault le déclare (`req-027#ac1`).
 

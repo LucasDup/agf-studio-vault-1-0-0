@@ -81,7 +81,7 @@ L'arbre de gauche et la recherche écrivent les dossiers tels que la liste les r
    **Alors** son onglet écrit ce titre, non le nom de son fichier
    **Et** l'onglet d'un artefact sans titre écrit sa clé, comme sa ligne
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ouverture d'une ligne de l'arbre, identique pour toutes ; la section Méthode et ses trois entrées ; la page d'un artefact, ses onglets hors de leur libellé (`sty-148#c8`) et ses liens ; le contrat de la liste et le champ `family`.
 - Non spécifié ici : l'ouverture de la ligne d'un artefact illisible ; la page d'un artefact garde sa lecture actuelle.

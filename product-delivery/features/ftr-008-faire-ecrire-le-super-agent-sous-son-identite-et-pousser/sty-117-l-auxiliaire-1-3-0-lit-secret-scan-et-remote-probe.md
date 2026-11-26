@@ -48,7 +48,7 @@ Mise en place sans requirement, qui applique l'évolution d'interface git-auxili
    **Alors** les schémas des ordres `rebase` et `merge` 1.3.0 existent sans élargir ceux de 1.2.0
    **Et** le contrôle de contrat du back end passe
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les ordres et les résultats de git-auxiliary 1.1.0 et 1.2.0, le canal de lecture de 1.2.0 hors l'ajout des deux lectures, la signature, la fraîcheur et le fence.
 - Aucun texte de GitLab ni de git ne sort de l'auxiliaire.

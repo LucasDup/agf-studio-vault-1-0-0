@@ -23,7 +23,7 @@ Le product owner voit, sur chaque écran construit de l'espace, le même bandeau
 - `req-069#ac3` « Un contenu centré et borné »
 - `req-069#ac4` « Le bandeau reste en place d'un écran à l'autre »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les identifiants de test des écrans déjà livrés (`sc-003`) ; le contenu des écrans.
 

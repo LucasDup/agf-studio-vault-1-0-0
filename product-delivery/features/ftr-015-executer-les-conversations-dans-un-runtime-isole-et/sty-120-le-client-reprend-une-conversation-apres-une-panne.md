@@ -51,7 +51,7 @@ Le critère `sty-120#c4` ne cite aucun requirement : l'avis du contexte perdu vi
    **Et** l'avis reste affiché jusqu'à l'envoi de son premier message, y compris après un rechargement de la page
    **Et** il n'apparaît ni pour une conversation fusionnée ou perdue par la reprise ni pour une continuation après revue
 
-## Limites
+## À préserver
 
 - L'avis n'est pas rétabli après la fermeture de l'onglet, ni dans un autre navigateur ou sur un autre appareil : aucun champ de l'API ne porte le fait qu'une reprise a relancé un CLI neuf (ftr-015#q5).
 - Le client ne branche que sur le kind, l'état et la cause de l'Operation et sur l'état de la conversation, jamais sur le texte de la phase.

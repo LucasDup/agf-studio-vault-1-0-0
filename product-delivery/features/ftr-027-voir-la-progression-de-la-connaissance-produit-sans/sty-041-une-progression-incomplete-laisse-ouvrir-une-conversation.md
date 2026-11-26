@@ -35,7 +35,7 @@ Un utilisateur de l'espace peut ouvrir une conversation et créer une feature m�
    **Quand** un membre de l'espace choisit le type journey dans la progression
    **Alors** une conversation avec le super agent s'ouvre, dont le sujet nomme le type journey (`[hypothèse]`)
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ouverture d'une conversation et la création d'une feature de `ftr-002`, que cette tranche ne fait que laisser ouvertes.
 

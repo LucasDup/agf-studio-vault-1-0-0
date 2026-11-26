@@ -35,7 +35,7 @@ Cette story est la balle traçante : elle lit le libellé et l'explication d'un 
    **Alors** `method-explanation-text` écrit le même texte sur les deux
    **Et** la rubrique est lue une fois par espace et par version de la méthode, avec les mêmes reprises que la rubrique Méthode quand la lecture est en préparation
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le choix d'un statut par la pastille de l'aperçu (`req-072`), qui reste son propre bouton.
 - À ne pas modifier : la rubrique Méthode et sa lecture des cycles de vie.

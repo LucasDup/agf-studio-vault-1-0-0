@@ -46,7 +46,7 @@ L'utilisateur arbitre chaque conflit et confirme la somme rebasée quand main a 
    **Alors** le message est admis comme après le retrait d'un reçu resolution ou correction, sans revue ni approbation préalable
    **Et** le CLI, resté suspended, est repris par la reprise native de sty-107, ou le message est refusé explicitement, jamais servi avec un contexte vide
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

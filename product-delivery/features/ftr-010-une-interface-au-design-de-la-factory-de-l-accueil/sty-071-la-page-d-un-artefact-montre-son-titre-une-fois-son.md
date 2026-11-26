@@ -25,7 +25,7 @@ Le product owner lit la page d'un artefact avec son titre une seule fois, une li
 - `req-074#ac5` « Les blocs de code se lisent en entier »
 - `req-074#ac6` « La hiérarchie des titres du corps »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le contenu de la page, les liens sortants et entrants (`req-017` à `req-021`) ; les identifiants de test de `sc-003`.
 - Une ligne de lien ne s'ouvre pas (`experience#d10`).

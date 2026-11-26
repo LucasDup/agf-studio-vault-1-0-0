@@ -43,7 +43,7 @@ Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun 
    **Alors** la note dit que des noms de type sont des mots ordinaires (`design`, `story`, `source`, `bug`) dont les occurrences y figurent sans lien avec la méthode
    **Et** `ci/unit` passe, sans Docker ni réseau
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les règles d'architecture gelées et leurs fichiers, que le test complète sans les changer.
 - À ne pas modifier : le comportement du back end ; cette story n'écrit aucune ligne de code principal, elle ne fait qu'ajouter un test, son fichier de départ et la note qui les décrit.

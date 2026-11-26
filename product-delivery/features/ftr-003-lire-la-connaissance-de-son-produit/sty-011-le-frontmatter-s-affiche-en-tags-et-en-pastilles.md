@@ -25,7 +25,7 @@ Un product owner lit le frontmatter d'un artefact en tags et en pastille de stat
 - `req-017#ac5`
 - `req-017#ac6`
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le corps de l'artefact, rendu par une autre story.
 

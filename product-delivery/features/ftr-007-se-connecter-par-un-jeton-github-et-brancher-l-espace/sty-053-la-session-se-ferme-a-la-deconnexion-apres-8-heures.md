@@ -26,7 +26,7 @@ Un membre connecté voit sa session se fermer et revient à l'écran de connexio
 - `req-058#ac11` « Une session perdue ramène à la connexion »
 - `req-058#ac13` « GitHub injoignable à une revérification »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la connexion par un jeton valide (sty-051) et les refus à la connexion (sty-052).
 - À ne pas modifier : les routes de lecture ouvertes connexion éteinte, qui ne vérifient aucune session.

@@ -20,7 +20,7 @@ Un membre dont les jetons GitLab ont changé depuis l'ouverture de l'écran lit 
 
 - `req-043#ac7` « Deux saisies en même temps »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la saisie d'un seul membre, qui s'enregistre comme avant (sty-055).
 

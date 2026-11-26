@@ -55,7 +55,7 @@ Le contrat de l'API ne liste plus ni préfixes de clé ni types de connaissance 
    **Alors** ils passent, et un test affirme le motif lexical des six clés et l'absence d'énumération des types de connaissance
    **Et** ils échouent quand le motif d'une des six clés redevient une liste de préfixes ou qu'un type de connaissance redevient une énumération
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les clés valides d'aujourd'hui (`cap-administration`, `sc-002`, `req-082`, `architecture`, `out-001`) restent valides ; une forme valide ne prouve pas l'existence ; un artefact absent reste introuvable.
 - À ne pas modifier : les lignes de progression et leur type dans le contrat (sty-154), la validation d'une clé par le registre (sty-150), la version acceptée de la méthode et le registre (sty-149).

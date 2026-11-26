@@ -36,7 +36,7 @@ La navigation existe déjà : le front a le lien « Connaissances reliées » du
    **Étant donné** l'onglet Repositories
    **Alors** la liste, ses messages de vide et d'indisponibilité et ses identifiants de test sont ceux d'aujourd'hui
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la liste des repositories elle-même et ses états ; lier, délier ou cloner un repository (req-066) ; tout ce qui touche Neurones au-delà de l'annonce (ftr-009, req-060 à req-063).
 

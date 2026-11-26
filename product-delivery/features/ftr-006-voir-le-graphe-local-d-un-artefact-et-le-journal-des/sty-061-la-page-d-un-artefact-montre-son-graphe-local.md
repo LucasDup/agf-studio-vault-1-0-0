@@ -42,7 +42,7 @@ La page d'un artefact affiche dans son panneau latéral le graphe local de l'art
    **Alors** la page de A reste affichée
    **Et** le système dit que la page de ce point n'est pas encore disponible, sans message d'erreur
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'affichage du corps de la page, des liens et de l'historique de `ftr-003`.
 - Hors périmètre : le graphe global (`req-023`).

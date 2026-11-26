@@ -26,7 +26,7 @@ Le product owner ouvre l'aperçu d'un espace sur trois tuiles de chiffres, lit l
 - `req-070#ac1` « La même pastille partout »
 - `req-070#ac4` « Un seul composant »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les groupes « en cours », « prévu » et « en vigueur » et leur compte (`req-030`) ; les identifiants de test des écrans déjà livrés (`sc-003`).
 

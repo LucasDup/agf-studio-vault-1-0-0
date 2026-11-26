@@ -43,7 +43,7 @@ Cet enabler de livraison rend l'agrégat conversation et ses verrous durables av
    **Quand** un nouveau propriétaire veut le reprendre
    **Alors** l'expiration seule n'autorise aucun effet ; le jeton de clôture durable exige une preuve de fence avant reprise
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

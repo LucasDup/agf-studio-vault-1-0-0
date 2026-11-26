@@ -46,7 +46,7 @@ L'utilisateur ouvre une conversation durable depuis le navigateur et voit un pre
    **Quand** le navigateur le lit
    **Alors** le backend obtient l'objet via la réponse signée de l'auxiliaire et refuse chemin interdit, mauvais HEAD ou signature invalide
 
-## Limites
+## À préserver
 
 - Le profil éphémère et ses consommateurs v1 gardent leur comportement ; aucun enabler n'active seul le profil complet.
 

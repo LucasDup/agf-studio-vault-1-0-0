@@ -31,7 +31,7 @@ Un membre connecté voit et ouvre l'espace démo si son login est dans la liste 
    **Alors** il refuse de démarrer
    **Et** le message nomme le trigramme refusé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ouverture directe de l'espace déclaré, connexion éteinte (ftr-005).
 - À ne pas modifier : la connexion et la fermeture de la session (sty-051 à sty-053).

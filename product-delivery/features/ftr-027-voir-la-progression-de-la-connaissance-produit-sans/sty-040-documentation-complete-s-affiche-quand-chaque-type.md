@@ -22,7 +22,7 @@ Un membre de l'espace voit la mention « Documentation complète » dès que les
 - `req-047#ac3` — Un seul type manquant
 - `req-047#ac8` — Un type dont tous les artefacts sont exclus
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la liste des dix types et leurs marques (`sty-039`).
 

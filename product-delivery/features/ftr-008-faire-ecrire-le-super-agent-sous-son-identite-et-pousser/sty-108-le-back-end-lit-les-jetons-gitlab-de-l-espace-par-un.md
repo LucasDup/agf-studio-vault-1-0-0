@@ -41,7 +41,7 @@ Mise en place sans requirement : la première conversation connectée ne peut re
    **Alors** il reçoit le jeton du vault seul et rien ne refuse
    **Et** quand les deux existent, le jeton du code n'est jamais rendu à la place de celui du vault
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'enregistrement, le chiffrement et l'affichage des jetons GitLab livrés par `ftr-007`.
 - À ne pas modifier : le clone de lecture, dont le passage à ce port est sty-111.

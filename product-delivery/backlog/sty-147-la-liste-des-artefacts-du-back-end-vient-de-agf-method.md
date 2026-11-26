@@ -58,7 +58,7 @@ Le back end sert la liste des artefacts d'un vault à partir de la commande `agf
    **Alors** l'élément porte ce titre vide, sans qu'une clé ou un nom de fichier le remplace
    **Et** le back end ne devine rien, comme pour un artefact illisible
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le contrat de la liste et le champ `family` ; le tri par type puis par titre et le filtre par type et par statut (req-015) ; la lecture d'un artefact, ses liens sortants et son graphe, qui gardent leur lecture actuelle ; la validation de la clé du vault avant toute lecture ; le délai et le limiteur eux-mêmes.
 - À ne pas modifier : le choix des dossiers que la commande lit, qui est celui de la méthode installée.

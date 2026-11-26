@@ -23,7 +23,7 @@ Un product owner choisit un artefact dans la liste et arrive sur sa page, avec s
 - `req-016#ac3`
 - `req-019#ac2` — chemin du fichier source sur la page
 
-## Limites
+## À préserver
 
 - À ne pas modifier : la liste des artefacts et son classement.
 

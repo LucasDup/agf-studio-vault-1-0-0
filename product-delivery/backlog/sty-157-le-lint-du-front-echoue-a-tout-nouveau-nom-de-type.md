@@ -43,7 +43,7 @@ Cette story de garde ne livre aucun comportement pour l'utilisateur, donc aucun 
    **Quand** le lint s'exécute
    **Alors** il échoue avec le message de la garde des dossiers du vault, inchangé
 
-## Limites
+## À préserver
 
 - À ne pas modifier : le comportement du front ; cette story n'écrit aucune ligne de code de l'application, elle ne fait que changer la configuration du lint, le fichier de départ et la sortie enregistrée.
 - À ne pas modifier : les autres règles du lint et leurs comptes dans le fichier de départ.

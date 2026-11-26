@@ -47,7 +47,7 @@ Story de mise en place sans requirement propre : elle crée le projet Angular du
    **Alors** la page d'accueil répond 200 sur le port 80
    **Et** une route inconnue hors de `/api/` répond 200 avec la même page
 
-## Limites
+## À préserver
 
 - À ne pas modifier : les scripts de CI, la configuration Karma de la CI, le Dockerfile de l'application et le modèle de configuration nginx du dépôt ; le projet s'y conforme.
 

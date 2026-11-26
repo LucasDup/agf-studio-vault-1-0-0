@@ -22,7 +22,7 @@ Cette story écrit dans la section de livraison de l'arbre de navigation le titr
 - `req-108#ac2` « Chaque feature a son titre »
 - `req-108#ac3` « Un titre illisible n'est pas inventé »
 
-## Limites
+## À préserver
 
 - À ne pas modifier : l'ordre et le regroupement des features, les autres sections de l'arbre et la recherche (`req-077`).
 - À ne pas modifier : l'ouverture d'une ligne de l'arbre, identique pour toutes.
