@@ -117,3 +117,7 @@ Le product owner fixe la cible : back end sur EKS, mémoire dans MongoDB, agents
 *L'ordre de la fin.* Le pod tient seul le jeton d'écriture et exécute les ordres de l'auxiliaire : supprimer le pod avant CLOSE, comme l'écrivait l'étape 5 d'adr-024, ne laisse personne pour supprimer les refs. Cet adr reprend adr-024 à l'identique, hors cet ordre.
 
 Écartés : le volume partagé EFS ; un `exec` Kubernetes à la place de l'API de l'auxiliaire ; un pool de pods pré-démarrés, à mesurer d'abord ; un pod partagé par N CLI ; un pod gardé sans limite avec le jeton GitHub de l'utilisateur ; fusionner `main` dans la branche ; un commit par tour ; `feat/{conv-slug}` ; un slug calculé par le front ; rejouer le rebase après une résolution ; des branches `agf-studio/*` non protégées ; réserver les IDs dans le back end, second numéroteur à côté de la méthode (prd#d5) ; le contrôle dans le conteneur du CLI ; bloquer sur toute erreur du vault ; un verrou tenu par l'auxiliaire ; un seul verrou pour conversation et espace ; le verrou d'espace dans l'agrégat espace.
+
+## Décidé par
+
+Product owner d'agf-studio pour la cible, le cycle et les choix de résolution ; Architect pour la règle ; exécution headless pour l'ordre de l'étape 5, sur la délégation du product owner du 2026-11-03 (architecture#d102)
