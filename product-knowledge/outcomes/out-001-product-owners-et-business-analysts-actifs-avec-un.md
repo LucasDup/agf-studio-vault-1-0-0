@@ -31,7 +31,7 @@ Le PM écrit cette section au prochain changement de l'outcome.
 |---|---|---|---|
 | v1 | 0 utilisateur par semaine, agf-studio n'ayant pas encore de discussion avec les agents `[observé]` (PRD, « Ce que le produit fait aujourd'hui »). | à préciser [hypothèse] | [observé] |
 
-## Effets pervers
+## Points d'attention
 
 Le PM écrit cette section au prochain changement de l'outcome.
 
