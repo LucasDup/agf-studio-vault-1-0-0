@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-11-03
 decided_by: "Product owner d’agf-studio pour le fournisseur et la séparation des jetons ; proposition de formalisation par l’architect, soumise à revue."
-review_before: null
+review_before: 2027-02-03
 ---
 
 # adr-029 · Exception locale : un vault GitHub utilise un jeton de repository distinct du jeton de connexion Copilot

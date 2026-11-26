@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-10-20
 decided_by: "exécution headless"
-review_before: null
+review_before: 2026-11-15
 ---
 
 # adr-002 · Exception : le socle garde Java 21, Spring Boot 3.5.3 et Angular 20.3 contre les standards d'entreprise

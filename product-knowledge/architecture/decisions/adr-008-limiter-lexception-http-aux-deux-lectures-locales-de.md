@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-10-29
 decided_by: "Architecte, proposition sur délégation explicite du product owner ; acceptation réservée à la revue indépendante."
-review_before: null
+review_before: 2026-11-15
 ---
 
 # adr-008 · Limiter l’exception HTTP aux deux lectures locales de reprise

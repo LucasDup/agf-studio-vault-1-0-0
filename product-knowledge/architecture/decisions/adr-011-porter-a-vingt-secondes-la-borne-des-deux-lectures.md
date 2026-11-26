@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-11-01
 decided_by: "product owner d'agf-studio"
-review_before: null
+review_before: 2026-12-01
 ---
 
 # adr-011 · Porter à vingt secondes la borne des deux lectures locales de reprise, en attendant un appel unique de la méthode

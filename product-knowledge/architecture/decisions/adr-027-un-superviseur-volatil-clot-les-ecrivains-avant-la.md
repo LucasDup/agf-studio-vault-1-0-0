@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-11-02
 decided_by: "Architecte, sur mandat d'implémentation bornée du product owner ; revue indépendante avant acceptation."
-review_before: null
+review_before: 2026-11-15
 ---
 
 # adr-027 · Un superviseur volatil clôt les écrivains avant la reprise native du fournisseur

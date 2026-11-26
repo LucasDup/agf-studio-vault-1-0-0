@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-10-22
 decided_by: "Architect, avec le product owner d'agf-studio"
-review_before: null
+review_before: 2026-12-22
 ---
 
 # adr-005 · Exception : sur le poste, la connexion se fait par un jeton GitHub personnel collé, sans SSO

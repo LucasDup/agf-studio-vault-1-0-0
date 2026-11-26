@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-10-29
 decided_by: "Product owner pour le choix de phase ; architecte pour sa formalisation, sous délégation"
-review_before: null
+review_before: 2026-11-15
 ---
 
 # adr-009 · La première version locale Docker garde les conversations en mémoire et lie explicitement espace et vault

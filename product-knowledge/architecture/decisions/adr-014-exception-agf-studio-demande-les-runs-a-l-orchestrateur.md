@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-11-01
 decided_by: "Architect, avec le product owner d'agf-studio"
-review_before: null
+review_before: 2027-03-31
 ---
 
 # adr-014 · Exception : agf-studio demande les runs à l'orchestrateur et ne fait tourner aucun rôle de la factory, mais garde jusqu'au 2027-03-31 son runtime de conversation, en double du sien

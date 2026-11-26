@@ -8,7 +8,7 @@ kind: exception
 supersedes: null
 accepted_on: 2026-11-24
 decided_by: "Product owner d'agf-studio (choix du 2026-11-24) ; texte rédigé par l'Architect."
-review_before: null
+review_before: 2027-02-24
 ---
 
 # adr-033 · Exception pour le POC sur EKS : sans NetworkPolicy ni Policy Kyverno d'agf-studio, l'agent et l'auxiliaire sont confinés dans le pod par Landlock et seccomp derrière un proxy du pod, et le back end garde lui-même les Jobs qu'il crée
