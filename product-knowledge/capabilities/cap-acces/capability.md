@@ -3,7 +3,7 @@ id: cap-acces
 type: capability
 title: Connexion et accès aux espaces
 status: active
-template_version: 1
+template_version: 4
 without_journey: null
 ---
 

@@ -3,7 +3,7 @@ id: cap-navigation
 type: capability
 title: Navigation entre les artefacts
 status: active
-template_version: 1
+template_version: 4
 without_journey: null
 ---
 

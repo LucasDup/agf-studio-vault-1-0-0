@@ -3,7 +3,7 @@ id: cap-historique
 type: capability
 title: Historique et journal des décisions
 status: active
-template_version: 1
+template_version: 4
 without_journey: null
 ---
 

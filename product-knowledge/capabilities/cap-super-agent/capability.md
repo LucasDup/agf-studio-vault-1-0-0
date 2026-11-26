@@ -3,7 +3,7 @@ id: cap-super-agent
 type: capability
 title: Discussion avec les agents
 status: active
-template_version: 1
+template_version: 4
 without_journey: null
 ---
 

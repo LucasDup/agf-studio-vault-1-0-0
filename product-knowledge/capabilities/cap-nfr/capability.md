@@ -3,7 +3,7 @@ id: cap-nfr
 type: capability
 title: Non-functional requirements du produit
 status: active
-template_version: 1
+template_version: 4
 without_journey: null
 ---
 
